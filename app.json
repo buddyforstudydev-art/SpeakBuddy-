@@ -1,1 +1,25 @@
-{"expo":{"name":"SpeakBuddy","slug":"speakbuddy","scheme":"speakbuddy","version":"0.1.0","orientation":"portrait","userInterfaceStyle":"automatic","newArchEnabled":true,"plugins":["expo-router","expo-sqlite"],"android":{"package":"com.speakbuddy.app","adaptiveIcon":{"backgroundColor":"#0A0C12"}},"experiments":{"typedRoutes":true}}}
+{
+  "expo": {
+    "name": "SpeakBuddy",
+    "slug": "speakbuddy",
+    "scheme": "speakbuddy",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "expo-font"
+    ],
+    "android": {
+      "package": "com.speakbuddy.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0C12"
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
