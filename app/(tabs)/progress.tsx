@@ -1,0 +1,1 @@
+import { FeaturePlaceholder } from "@/components/FeaturePlaceholder"; export default function ProgressScreen(){return <FeaturePlaceholder title="Progress" description="See evidence of your speaking practice and skill development." icon="📈"/>;}
