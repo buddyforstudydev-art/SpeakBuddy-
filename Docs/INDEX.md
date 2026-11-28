@@ -1,0 +1,24 @@
+# SpeakBuddy Documentation Index
+
+## Product and architecture authority
+- Product & Engineering Documentation Pack.md — authoritative product requirements, system architecture, model evaluation, vocabulary, adaptation, data, testing and privacy.
+- UI-UX-Instructions.md — page-by-page learner UI, shared design system, interactions and navigation.
+- ROUTES_AND_NAVIGATION.md — proposed logical routes and navigation guards; reconcile with accepted ADR-001 before adding routes.
+- FEATURES_AND_USER_FLOWS.md — MVP journeys and phase boundaries.
+- USER_AND_ADMIN_EXPERIENCE_SPECIFICATION.md — learner experience and open product decisions.
+- TESTING_AND_ACCEPTANCE_CRITERIA.md — test strategy and acceptance gates.
+- ERROR_HANDLING_AND_RECOVERY.md — failure and recovery behaviour.
+
+## Engineering status and decisions
+- IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
+- AI_HANDOFF.md — instructions and verified next task for the next development session.
+- DECISIONS/ADR-001-android-app-foundation.md — accepted Android framework, navigation and scope decision.
+
+## Change history
+- ../CHANGELOG.md — implementation changes by version.
+
+## Documentation rules
+- The parent Product & Engineering Documentation Pack remains authoritative.
+- Labels such as PROPOSED, ASSUMED and OPEN retain their meaning; do not silently promote them to approved requirements.
+- Verify all implementation claims against the active branch code.
+- Update implementation status, changelog, relevant decision records and AI_HANDOFF.md at the end of every development session.
