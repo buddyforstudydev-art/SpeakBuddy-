@@ -14,6 +14,10 @@ All notable project changes are documented here.
 ### Fixed
 - Added the root app route redirect so opening / navigates to /(tabs)/learn instead of showing Expo Router's Unmatched Route page.
 
+### Verification infrastructure
+- Added a GitHub Actions workflow for locked dependency installation, Expo Doctor, TypeScript, ESLint and Android JavaScript bundle export.
+- Confirmed the npm lockfile exists and its root dependency declarations align with package.json.
+
 ### Notes
-- Foundation code is not yet install/build/device verified.
+- CI results and native Android build/device validation are pending.
 - Feature routes beyond the starter Learn screen are placeholders.
