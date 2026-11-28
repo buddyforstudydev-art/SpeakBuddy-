@@ -1,0 +1,1 @@
+import { FeaturePlaceholder } from "@/components/FeaturePlaceholder"; export default function WordsScreen(){return <FeaturePlaceholder title="Words" description="Build your Core-3000 vocabulary and review words at the right time." icon="📚"/>;}
