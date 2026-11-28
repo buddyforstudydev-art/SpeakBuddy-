@@ -1,0 +1,1 @@
+import { FeaturePlaceholder } from "@/components/FeaturePlaceholder"; export default function PracticeScreen(){return <FeaturePlaceholder title="Practice" description="Choose a guided activity or practise speaking with Buddy." icon="🎙️"/>;}
