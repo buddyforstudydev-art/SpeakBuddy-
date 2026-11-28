@@ -1,0 +1,4 @@
+import { View, StyleSheet } from "react-native";
+import { AppText } from "./AppText"; import { GlassCard } from "./GlassCard"; import { Screen } from "./Screen"; import { spacing } from "@/design-system/tokens";
+export function FeaturePlaceholder({title,description,icon}:{title:string;description:string;icon:string}){return <Screen><View style={styles.header}><AppText variant="h1">{title}</AppText><AppText muted>{description}</AppText></View><GlassCard><AppText variant="display">{icon}</AppText><AppText variant="h3">Your {title.toLowerCase()} space</AppText><AppText muted>Foundation screen is ready. Feature workflows will be implemented in their dedicated milestone.</AppText></GlassCard></Screen>;}
+const styles=StyleSheet.create({header:{gap:spacing.sm}});
