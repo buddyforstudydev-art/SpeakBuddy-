@@ -6,13 +6,13 @@ Active branch: feat/android-frontend-foundation
 
 ## Read first
 1. Docs/Product & Engineering Documentation Pack.md — authoritative product and engineering source.
-2. Docs/UI-UX-Instructions.md — accepted page-by-page UI and component specification.
+2. Docs/UI-UX-Instructions.md — page-by-page learner UI and accepted navigation specification.
 3. Docs/ROUTES_AND_NAVIGATION.md — proposed logical route catalogue; its six-destination suggestion conflicts with the accepted five-tab UI navigation decision.
-4. Docs/FEATURES_AND_USER_FLOWS.md — end-to-end MVP behaviours and phase boundaries.
+4. Docs/FEATURES_AND_USER_FLOWS.md — MVP journeys and phase boundaries.
 5. Docs/USER_AND_ADMIN_EXPERIENCE_SPECIFICATION.md — learner journeys and explicit open decisions.
-6. Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md — quality and release gates.
-7. Docs/DECISIONS/ADR-001-android-app-foundation.md — approved implementation decisions.
-8. Docs/IMPLEMENTATION_STATUS.md — actual milestone state.
+6. Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md — proposed test strategy and acceptance gates.
+7. Docs/DECISIONS/ADR-001-android-app-foundation.md — accepted implementation decisions.
+8. Docs/IMPLEMENTATION_STATUS.md — current milestone state and evidence.
 
 ## Approved decisions
 - Android-first React Native + Expo development build + TypeScript.
@@ -24,19 +24,20 @@ Active branch: feat/android-frontend-foundation
 - Admin web console, iOS parity and Phase 2/3 features excluded from current scope.
 
 ## Current code baseline
-Milestone 1 adds Expo config and package manifest, strict TypeScript config, NativeWind/Tailwind Metro and Babel config, Expo Router root and five tab routes, shared design tokens/theme hook, reusable screen/text/glass card/primary button/feature placeholder components, and a presentation-only Learn starter screen.
+Milestone 1 adds Expo config, package manifest and npm lockfile, strict TypeScript config, NativeWind/Tailwind Metro and Babel config, Expo Router root and five tab routes, shared design tokens/theme hook, reusable screen/text/glass card/primary button/feature placeholder components, and a presentation-only Learn starter screen.
 
-The root route app/index.tsx now redirects / to /(tabs)/learn. This addresses the missing root route reported when opening http://localhost:8081/. Confirm it in the user's local Expo session after the bundler reloads.
+The root route app/index.tsx redirects / to /(tabs)/learn.
+
+A GitHub Actions workflow at .github/workflows/android-foundation.yml now runs npm ci, Expo Doctor, TypeScript, ESLint and an Android JavaScript bundle export on pushes to this branch and pull requests targeting main. Review the actual workflow run before marking these checks complete.
 
 The starter is not a completed product feature. Practice, Words, Progress and Me are placeholders.
 
-## Known limitations and next steps
-- No dependency lockfile yet.
-- Package versions have not been installed or verified in a local runtime.
-- No Android build or emulator/device test has been run.
+## Known limitations
+- No native Android Gradle build or emulator/device test is confirmed.
 - No SQLite schema/repository, onboarding persistence, authentication, AI runtime, audio capture, model pack manager or real learning flows are implemented.
 - Start lesson is intentionally inert until its destination/workflow is implemented.
-- Validate Expo SDK and NativeWind compatibility during dependency installation.
+- CI Android bundle export does not replace a native debug APK build.
+- Validate Expo SDK and NativeWind compatibility from Expo Doctor and runtime results; do not infer success from the manifest.
 
 ## Next task
-Finish Milestone 1 verification: install dependencies and generate lockfile; run Expo Doctor and strict TypeScript typecheck; fix install/config/type errors; run Android debug build and emulator smoke test; verify five tabs, safe areas, dark/light theme, Android back behaviour and accessibility semantics. Update this handoff and implementation status with actual results. Begin Milestone 2 only after Milestone 1 is verified.
+Complete Milestone 1 verification using the workflow results. Fix all install, Expo Doctor, TypeScript, lint and bundle failures. Then generate/build the native Android debug app and run emulator/device smoke tests for the root redirect, five tabs, safe areas, theme, Android back behaviour and accessibility. Update this handoff and implementation status with actual evidence. Begin Milestone 2 only after Milestone 1 is verified.
