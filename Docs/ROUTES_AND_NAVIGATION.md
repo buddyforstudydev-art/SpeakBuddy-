@@ -1,0 +1,135 @@
+# SpeakBuddy — Routes and Navigation Specification
+
+**Status:** [PROPOSED] target contract · **Parent:** Product & Engineering Documentation Pack v0.1 (24 Nov 2026)  
+**Repository audit:** The default branch currently contains documentation only. No router, screens, navigation library, app entry point or route implementation was present in the audited tree. All route IDs below are proposed logical destinations, not observed code routes.
+
+## 1. Rules and scope
+
+- [SOURCE] Android-first, offline-first, on-device inference. Core MVP features must work after required packs are downloaded.
+- [SOURCE] MVP has no cloud sync, no real-person rooms, and no server-side AI.
+- [OPEN] Authentication, account recovery, remote accounts, server API routing and admin web application are not defined. Do not build remote auth routes or claim user accounts exist without approval.
+- [PROPOSED] Use typed navigation parameters and stable route IDs. Route names are implementation-neutral; map them to the selected React Native or Flutter navigation system after the framework decision.
+- Every screen must handle loading, empty, error, offline, permission-denied and low-resource states where applicable.
+
+## 2. Route catalogue
+
+| Route ID | Screen | Phase | Access / guard | Main purpose |
+|---|---|---:|---|---|
+| `app.welcome` | Welcome | M | First launch | Explain SpeakBuddy and begin setup |
+| `app.privacy-notice` | Privacy notice | M | Before applicable processing | Explain local processing, audio handling and optional diagnostics |
+| `app.permissions.microphone` | Microphone pre-permission | M | Only when learner starts speaking | Explain purpose, then invoke OS permission |
+| `onboarding.goal` | Learning goal | M | Setup incomplete | Capture goal |
+| `onboarding.deadline` | Deadline | M | Setup incomplete | Capture target timeframe |
+| `onboarding.daily-time` | Daily time | M | Setup incomplete | Capture available minutes |
+| `onboarding.native-language` | Native language | M | Setup incomplete | Capture first language |
+| `onboarding.comfort` | Speaking comfort | M | Setup incomplete | Capture self-reported comfort |
+| `assessment.intro` | Diagnostic introduction | M | Five answers saved | Explain three-minute spoken placement |
+| `assessment.task` | Diagnostic task | M | Assessment active | Capture one task at a time |
+| `assessment.results` | Placement result | M | Assessment completed / fallback result | Show supported CEFR band and evidence/limitations |
+| `plan.overview` | Four-week plan | M | Placement available | Show plan and “why this lesson” |
+| `pack-manager` | Model and content packs | M | Any learner | Download, resume, verify and delete packs |
+| `home.today` | Today | M | Local learner initialized | Daily action, progress snapshot and next lesson |
+| `learning.path` | Learning path | M | Local learner initialized | Browse ordered plan and lessons |
+| `lesson.detail` | Lesson overview | M | Lesson available | Objectives, duration estimate, required pack and start |
+| `lesson.player` | Lesson player | M | Valid lesson/activity | Run six MVP activity types |
+| `lesson.summary` | Lesson summary | M | Lesson attempt completed / partial | Show result, skills and next step |
+| `vocabulary.home` | Vocabulary | M | Local learner initialized | Coverage meter and saved vocabulary |
+| `vocabulary.review` | Spaced review | M | Due items exist | Review due words |
+| `talk.home` | AI Talk | M | Required models available or fallback | Choose free talk or role-play |
+| `talk.session` | Conversation | M | Mic permission and runtime ready | Hands-free local conversation |
+| `talk.summary` | Conversation feedback | M | Session ended | Show corrections and target words |
+| `progress.overview` | Progress | M | Local learner initialized | Skills, streak, coverage and speaking activity |
+| `progress.skill-detail` | Skill detail | M | Skill ID valid | Show evidence-backed history |
+| `reminders.settings` | Reminders and streak repair | M | Local learner initialized | Local reminder schedule and repair controls |
+| `profile.home` | Me / learner profile | M | Local learner initialized | Preferences and local identity |
+| `settings.home` | Settings | M | Any learner | App, audio, accessibility and privacy preferences |
+| `settings.audio` | Audio settings | M | Any learner | Speech rate, captions and voice configuration |
+| `settings.accessibility` | Accessibility | M | Any learner | Text size, reduced motion and assistive options |
+| `settings.privacy` | Privacy controls | M | Any learner | Telemetry choices, data explanation and deletion |
+| `settings.storage` | Storage | M | Any learner | Pack/storage status and cleanup |
+| `settings.about` | About and licenses | M | Any learner | Version, model/content notices and licenses |
+| `admin.*` | Admin console | [OPEN] | Proposed trusted operator only | Not part of the defined MVP; see User and Admin Experience Specification |
+
+## 3. Navigation structure
+
+**Proposed primary navigation:** Today, Path, Talk, Vocabulary, Progress, Me. Keep high-frequency actions reachable without exposing diagnostic/admin setup controls in the learner tab bar.
+
+```text
+Welcome → Privacy → Onboarding (5 answers) → Diagnostic → Placement
+                                                ↓
+                                      Four-week plan → Pack manager
+                                                ↓
+Today ─┬─ Path → Lesson detail → Lesson player → Lesson summary
+       ├─ Talk → Free talk / role-play → Conversation → Feedback
+       ├─ Vocabulary → Review
+       ├─ Progress → Skill detail
+       └─ Me → Settings → Privacy / Audio / Accessibility / Storage
+```
+
+## 4. Parameters and validation
+
+| Route | Parameters | Validation |
+|---|---|---|
+| `lesson.detail` | `lessonId` | Must resolve in installed/current content catalogue; otherwise show unavailable-content state |
+| `lesson.player` | `lessonId`, optional `activityId`, optional `attemptId` | Validate IDs and content version; restore only a compatible checkpoint |
+| `lesson.summary` | `attemptId` | Must reference a locally stored attempt |
+| `assessment.task` | `assessmentAttemptId`, `taskIndex` | Index in range; persist checkpoint before leaving |
+| `progress.skill-detail` | `skillId` | Must match controlled skill registry |
+| `talk.session` | `mode`, `scenarioId?` | Mode is `free_talk` or `role_play`; scenario must be installed and approved |
+| `vocabulary.review` | `reviewQueueId?` | Resolve due queue locally; stale item is skipped safely |
+| `pack-manager` | `packId?` | Pack ID must match manifest schema and allowlisted delivery origin |
+
+Never accept arbitrary filesystem paths, model URLs, deep-link JavaScript, raw SQL or untrusted file identifiers as navigation parameters.
+
+## 5. Deep links and external entry points
+
+[OPEN] No external deep-link requirements are specified. [PROPOSED] MVP may support only safe internal links to a lesson or vocabulary item once content IDs and link verification are defined. Reject unknown schemes, unknown hosts, malformed IDs, expired content references and links that try to bypass onboarding/consent/permission gates. Deep links never grant admin access.
+
+## 6. Guards and transitions
+
+1. First launch routes to welcome; returning local learner routes to Today unless setup is incomplete.
+2. A missing privacy notice acknowledgement routes to the notice before the relevant data processing.
+3. Microphone permission is requested just-in-time, never at app launch.
+4. Diagnostic placement requires five onboarding answers; if speech cannot be evaluated, preserve the attempt and offer retry/skip only where the diagnostic spec allows it.
+5. A lesson requiring a missing content pack routes to Pack Manager with a return destination.
+6. A model unavailable or memory-constrained routes to a scripted fallback, not a dead end.
+7. Any screen may be left safely; active recording must stop and audio buffers must be cleaned before navigation completes.
+8. Admin access is not a hidden learner route. It needs a separately approved authentication and authorization design.
+
+## 7. Cross-route edge cases
+
+- Process death: resume from the last durable checkpoint; do not replay audio or repeat a completed attempt.
+- Back navigation during recording: stop capture, close the mic and dispose buffers.
+- Offline: all downloaded lesson/talk workflows remain available. Manifest refresh failure uses cached manifest; show stale-version warning where relevant.
+- Missing pack: show exact pack requirement, size where known, download/resume/delete actions.
+- Corrupt content: quarantine the pack and route to retry; never parse unchecked content as trusted.
+- Low memory/thermal pressure: degrade runtime tier or move to scripted dialogue.
+- Permission denied: explain why a speaking feature needs it; offer typing/skip/fallback where supported; do not loop permission prompts.
+- Database migration failure: preserve recoverable DB, stop writes, present recovery instructions.
+- Locale/time-zone change: preserve stored timestamps consistently and render local time.
+- Duplicate taps: disable or idempotently handle navigation-triggering actions.
+
+## 8. Accessibility requirements
+
+Every route must have a meaningful screen title, predictable focus order, accessible labels/hints, scalable text, non-colour-only status indicators, sufficient touch targets and TalkBack verification. Audio controls must announce recording/listening/speaking state. Caption and slow-speech controls must be accessible.
+
+## 9. Route acceptance checklist
+
+- [ ] Every route maps to one documented user goal.
+- [ ] Every parameter has a typed schema and validation.
+- [ ] Back, process-death and offline transitions are covered.
+- [ ] Permission prompts are just-in-time.
+- [ ] Audio stops on every exit path.
+- [ ] Missing/corrupt packs recover without losing learner history.
+- [ ] No auth or admin route is treated as implemented while [OPEN].
+- [ ] Deep links cannot bypass gates or grant privileges.
+- [ ] TalkBack and large-text QA completed.
+
+## 10. Related specifications
+
+- [USER_AND_ADMIN_EXPERIENCE_SPECIFICATION.md](USER_AND_ADMIN_EXPERIENCE_SPECIFICATION.md)
+- [FEATURES_AND_USER_FLOWS.md](FEATURES_AND_USER_FLOWS.md)
+- [API_AND_DATA_CONTRACTS.md](API_AND_DATA_CONTRACTS.md)
+- [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md)
+- [ERROR_HANDLING_AND_RECOVERY.md](ERROR_HANDLING_AND_RECOVERY.md)
+- [Product & Engineering Documentation Pack.md](Product%20%26%20Engineering%20Documentation%20Pack.md)
