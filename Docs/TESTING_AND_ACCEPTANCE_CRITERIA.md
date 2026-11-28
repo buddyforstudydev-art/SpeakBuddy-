@@ -1,0 +1,150 @@
+# SpeakBuddy — Testing Strategy and Acceptance Criteria
+
+**Status:** [PROPOSED] test plan. No source/test tree or CI configuration was present in the audited default branch.
+
+## 1. Quality goals
+
+- Correct, evidence-aware placement and feedback.
+- Reliable local learning progress and recovery.
+- Offline operation after pack installation.
+- Safe audio lifecycle and no audio/transcript network leakage.
+- Usable performance on supported low-end Android devices.
+- Deterministic adaptive decisions.
+- Accessibility for core journeys.
+- Valid, licensed model/content artifacts.
+
+Parent-pack latency, crash-free and model-accuracy figures are provisional targets until measured.
+
+## 2. Test pyramid
+
+| Level | Coverage |
+|---|---|
+| Unit | Domain rules, assessment scoring, adaptation triggers, vocabulary scheduling, validation and state machines |
+| Component | Navigation guards, activity controls, audio states, pack status, permission messaging |
+| Integration | SQLite transactions/migrations, native adapters, pack download/verify/install, notification scheduler |
+| End-to-end | First launch, onboarding, placement, plan, lesson, talk, review, progress and deletion |
+| Device/system | Android versions, RAM tiers, process death, interruptions, thermal/memory pressure, audio routes |
+| Security/privacy | Network inspection, malformed packs, prompt injection, telemetry consent, log redaction |
+| Accessibility | TalkBack, font scaling, contrast, touch targets, captions and motion |
+| Linguistic/model QA | Indian-accented learner audio, teacher-rated feedback, tutor quality and TTS clarity |
+
+## 3. Critical acceptance scenarios
+
+### Activation and onboarding
+- Five answers persist across app kill.
+- Incomplete answers are not silently submitted.
+- Mic prompt appears only when the first speaking activity begins.
+- Learner can understand privacy/local-processing notice.
+- First spoken sentence activation is measured against the stated two-minute target.
+
+### Diagnostic
+- Three-minute assessment can complete offline with required packs.
+- Result is A1–B2 only when evidence supports it.
+- Low confidence does not create false weak-area tags.
+- Interrupted attempt resumes safely or restarts with clear explanation.
+- Teacher comparison uses a controlled, consented evaluation set.
+
+### Learning plan and lessons
+- Plan covers four weeks and every card has a rationale.
+- Six activity types load their correct content and scoring path.
+- Completed activities persist exactly once.
+- Three consecutive failures trigger the defined re-plan path.
+- Weekly re-plan is deterministic and explainable.
+
+### AI Talk and speech
+- Pipeline follows Idle → Listening → Endpointing → Transcribing → Thinking → Speaking → Listening.
+- A1–A2 tutor replies use one or two short sentences.
+- Maximum one correction per turn.
+- Low STT confidence causes repeat prompt, not false negative feedback.
+- Half-duplex is enforced without headset.
+- User stop, route leave, interruption and exception close mic and clear buffers.
+- Every model failure reaches a scripted/TTS fallback.
+
+### Packs/offline
+- Manifest cache works offline.
+- Download resumes after network loss and process death.
+- Hash mismatch prevents install and retries once.
+- Install is atomic.
+- App works in airplane mode for all MVP features once required packs are installed.
+- Pack deletion does not erase learner progress.
+
+### Privacy/security
+- Network capture shows no audio, transcript or learner progress upload.
+- Telemetry opt-out is effective.
+- Crash data is redacted and opt-in.
+- Deep links cannot bypass permissions/consent or grant admin access.
+- Prompt injection, unsafe replies and personal-data solicitation test cases pass.
+- License inventory is complete before release.
+
+### Recovery
+- Process killed during every major transaction.
+- Device storage exhausted during download.
+- Model unload under memory pressure.
+- Thermal-throttle test.
+- SQLite migration interrupted.
+- Corrupt database does not trigger silent destructive reset.
+- Duplicate taps never grant duplicate completion credit.
+
+## 4. Device test matrix
+
+Test representative real devices, not emulators alone.
+
+| Class | Minimum coverage |
+|---|---|
+| Tier L | 4 GB RAM or less, older supported Android, constrained storage |
+| Tier M | Around 6 GB RAM, common mid-range hardware |
+| Tier H | 8 GB+ RAM, modern hardware |
+| Audio | Built-in mic/speaker, wired headset, Bluetooth headset where supported |
+| Connectivity | Wi-Fi, slow mobile data, packet loss, airplane mode, reconnect |
+| Lifecycle | Background, screen lock, incoming call, app kill, reboot |
+| System | Low storage, thermal warning, memory pressure, permission revocation |
+
+Exact Android version/device support list remains [OPEN] and must be approved before release.
+
+## 5. Fixed regression assets and gates
+
+Parent pack proposes a fixed suite of 200 prompts and 100 audio clips after model or prompt changes. Dataset licensing and consent must be verified.
+
+Provisional model gates from parent pack (not yet measured):
+- WER ≤20% on A2+ samples.
+- Target-word recall ≥90%.
+- Confidence threshold with 80% precision.
+- Tutor quality mean ≥4/5.
+- Zero unsafe replies in fixed suite.
+- False correction <3%.
+- TTS clarity ≥4/5.
+- Phase 2 pronunciation correlation ≥0.6.
+
+Do not report these as achieved until a reproducible evaluation run produces results and reviewer approval.
+
+## 6. Test data governance
+
+- Use synthetic/fabricated profiles for routine tests.
+- Evaluation audio must be consented and access-restricted.
+- No production learner audio/transcript in CI.
+- Track dataset source, license, consent, label method and deletion obligations.
+- Keep test snapshots free of personal identifiers.
+
+## 7. Release gates
+
+1. Product requirements and open decisions approved.
+2. Android device matrix and supported tier minimum approved.
+3. All P0/P1 correctness, recovery, privacy and safety tests pass.
+4. Audio never leaves device verified in network capture.
+5. No critical accessibility issue in core flows.
+6. Model/content/runtime licensing verified.
+7. Installation and pack download recovery pass.
+8. No known data-loss issue.
+9. Provisional performance targets either met or explicitly accepted with user-facing fallback.
+10. Legal/privacy age policy and notices approved.
+
+## 8. Definition of done for every feature
+
+- User story and acceptance criteria approved.
+- Loading, empty, error, offline and permission states implemented.
+- Unit and integration tests added.
+- Accessibility semantics and TalkBack checked.
+- Privacy implications reviewed.
+- Logs/events are redacted and minimized.
+- Process-death/retry behavior tested where persistence/network/runtime is involved.
+- No hidden backend dependency introduced.
