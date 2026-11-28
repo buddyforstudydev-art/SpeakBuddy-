@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-11-28  
+Updated: 2026-11-29  
 Repository: buddyforstudydev-art/SpeakBuddy-  
 Active branch: feat/android-frontend-foundation
 
@@ -25,6 +25,8 @@ Active branch: feat/android-frontend-foundation
 
 ## Current code baseline
 Milestone 1 adds Expo config and package manifest, strict TypeScript config, NativeWind/Tailwind Metro and Babel config, Expo Router root and five tab routes, shared design tokens/theme hook, reusable screen/text/glass card/primary button/feature placeholder components, and a presentation-only Learn starter screen.
+
+The root route app/index.tsx now redirects / to /(tabs)/learn. This addresses the missing root route reported when opening http://localhost:8081/. Confirm it in the user's local Expo session after the bundler reloads.
 
 The starter is not a completed product feature. Practice, Words, Progress and Me are placeholders.
 
