@@ -1,0 +1,1 @@
+import { FeaturePlaceholder } from "@/components/FeaturePlaceholder"; export default function MeScreen(){return <FeaturePlaceholder title="Me" description="Manage your learner profile, preferences and app settings." icon="👤"/>;}
