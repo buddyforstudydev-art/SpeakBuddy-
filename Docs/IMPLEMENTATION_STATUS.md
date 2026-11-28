@@ -7,8 +7,8 @@ Current scope: Milestone 0 and Milestone 1.
 
 ## Repository audit
 - Default branch contained product/specification documents only.
-- No package manifest, app entry point, navigation implementation, application source tree, tests or CI configuration was found in the audited paths.
-- Existing specifications are the implementation source of truth; proposed/assumed features remain unapproved unless separately accepted.
+- The implementation branch now contains the Expo app shell, package manifest and npm lockfile.
+- Existing specifications remain the implementation source of truth; proposed/assumed features remain unapproved unless separately accepted.
 
 ## Decisions
 - Platform: Android first.
@@ -23,20 +23,23 @@ Current scope: Milestone 0 and Milestone 1.
 | Milestone | Status | Notes |
 |---|---|---|
 | 0 — Audit and architecture | Complete | Baseline audit and ADR-001 recorded |
-| 1 — App foundation and navigation | In progress | Expo config, route shell, design tokens and reusable primitives added. Added app/index.tsx redirect from / to /(tabs)/learn to resolve the Expo Router unmatched root route. Dependency install/build/device validation still required |
+| 1 — App foundation and navigation | In progress | Root route redirects to Learn. package-lock.json is present and aligned with package.json root dependency declarations. Added GitHub Actions checks for npm ci, Expo Doctor, TypeScript, ESLint and Android JS bundle export. Actual workflow results and Android device validation remain pending |
 | 2 — Welcome, privacy, onboarding, diagnostic | Not started | |
 | 3 — Learn dashboard, Path and lesson activities | Not started | Learn route contains presentation-only starter content |
 | 4 — Vocabulary, AI Talk and pronunciation | Not started | |
 | 5 — Progress, profile and settings | Not started | |
 | 6 — Quality, accessibility and Android release readiness | Not started | |
 
-## Verification
-- [ ] Install dependencies and generate lockfile
-- [ ] Run Expo Doctor
-- [ ] Run strict TypeScript typecheck
-- [ ] Build Android debug variant
+## Verification evidence
+- [x] package-lock.json exists (lockfileVersion 3; root dependencies match package.json declarations)
+- [ ] GitHub Actions: npm ci
+- [ ] Expo Doctor
+- [ ] Strict TypeScript typecheck
+- [ ] ESLint
+- [ ] Android JavaScript bundle export
+- [ ] Android debug build (Gradle/native)
 - [ ] Android emulator smoke test
 - [ ] Physical-device smoke test
 - [ ] TalkBack and 200% font scaling checks
 
-The root route correction is committed, but this environment has not executed the app locally. Confirm that http://localhost:8081/ now redirects to Learn after Expo reload. No test/build result is claimed until executed.
+The workflow is configured but no passing result is claimed until GitHub Actions reports it. A successful JS bundle export is not equivalent to a native APK build or device test.
