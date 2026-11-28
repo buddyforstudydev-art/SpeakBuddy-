@@ -11,6 +11,9 @@ All notable project changes are documented here.
 - Reusable screen, text, glass card, primary button and feature placeholder components.
 - ADR-001 and implementation handoff/status documentation.
 
+### Fixed
+- Added the root app route redirect so opening / navigates to /(tabs)/learn instead of showing Expo Router's Unmatched Route page.
+
 ### Notes
 - Foundation code is not yet install/build/device verified.
 - Feature routes beyond the starter Learn screen are placeholders.
