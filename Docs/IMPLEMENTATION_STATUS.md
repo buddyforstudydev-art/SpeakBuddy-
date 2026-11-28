@@ -1,6 +1,6 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-11-28  
+Last updated: 2026-11-29  
 Active branch: feat/android-frontend-foundation  
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80  
 Current scope: Milestone 0 and Milestone 1.
@@ -23,7 +23,7 @@ Current scope: Milestone 0 and Milestone 1.
 | Milestone | Status | Notes |
 |---|---|---|
 | 0 — Audit and architecture | Complete | Baseline audit and ADR-001 recorded |
-| 1 — App foundation and navigation | In progress | Expo config, route shell, design tokens and reusable primitives added; dependency install/build/device validation still required |
+| 1 — App foundation and navigation | In progress | Expo config, route shell, design tokens and reusable primitives added. Added app/index.tsx redirect from / to /(tabs)/learn to resolve the Expo Router unmatched root route. Dependency install/build/device validation still required |
 | 2 — Welcome, privacy, onboarding, diagnostic | Not started | |
 | 3 — Learn dashboard, Path and lesson activities | Not started | Learn route contains presentation-only starter content |
 | 4 — Vocabulary, AI Talk and pronunciation | Not started | |
@@ -39,4 +39,4 @@ Current scope: Milestone 0 and Milestone 1.
 - [ ] Physical-device smoke test
 - [ ] TalkBack and 200% font scaling checks
 
-No test/build result is claimed until executed.
+The root route correction is committed, but this environment has not executed the app locally. Confirm that http://localhost:8081/ now redirects to Learn after Expo reload. No test/build result is claimed until executed.
