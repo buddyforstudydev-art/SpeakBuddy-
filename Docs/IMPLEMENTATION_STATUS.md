@@ -29,7 +29,7 @@ Current scope: Milestones 0–2.
 - [x] Android JavaScript bundle export passed in CI run 46268257730 and run 46277274650.
 - [x] Web bundle export passed in CI run 46277274650 after adding SQLite WASM asset handling to Metro.
 - [x] Native Android debug APK successfully assembled and uploaded as speakbuddy-android-debug in CI run 46269818251 (58,897,027 bytes).
-- [ ] New route-guard regression suite (CI run after this change pending verification).
+- [x] Onboarding and route-guard unit suites executed together in an isolated Node test harness: 9/9 cases passed. Full repository CI validation is still pending.
 - [ ] Native isolated SQLite self-test run on Android development build.
 - [ ] Process-restart persistence confirmed by force-stopping and relaunching the Android app.
 - [ ] Android emulator and physical-device smoke tests.
@@ -70,7 +70,7 @@ A successful web export or native APK assembly is not equivalent to browser runt
 The QA harness uses a dedicated persistent test database. It may overwrite its own synthetic QA profile; it does not touch the normal learner profile or contain a database reset/delete control.
 
 ## Known limitations
-- New route-guard and QA harness CI checks are awaiting verification.
+- The isolated unit execution used the exact committed test/source contents and passed 9/9 cases; it does not replace npm ci, Expo Doctor, TypeScript, ESLint, Android/web bundling or CI validation.
 - The isolated native database runtime and process-restart flow have not yet been observed on an Android emulator or physical device.
 - npm ci reported 17 audit findings (12 moderate, 5 high). Inspect package paths before changing pinned Expo/React Native dependencies; do not apply npm audit fix --force blindly.
 - Speaking comfort is self-reported and must not determine CEFR placement.
