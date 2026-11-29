@@ -40,7 +40,7 @@ All notable project changes are documented here.
 - CI run 46269818251 assembled and uploaded the native Android debug APK artifact speakbuddy-android-debug.
 - CI run 46277274650 passed Android and web bundle exports but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
 - Onboarding and route-guard regression suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 test cases passed. This does not replace full repository CI.
-- Native speech module and capture QA have been added. CI run 46293732360 exposed a pre-existing generated Android folder/CNG mismatch in Expo Doctor; the folder is now removed from source control and follow-up run 46294080050 is queued. Native module build and physical-device capture remain pending.
+- Native speech module and capture QA have been added. CI run 46293732360 exposed a generated Android folder/CNG mismatch; generated android/ is now removed from source control and android/ios are ignored. CI run 46294080050 passed Expo Doctor and TypeScript but found an unescaped JSX apostrophe, now fixed. CI run 46294174339 passed Expo Doctor, TypeScript, ESLint, both logic suites, Android/web exports, Prebuild and autolinking; Gradle assembly was still in progress at last check. Physical-device capture remains pending.
 - Emulator/device tests, native PCM capture on Tier L/M physical devices, SQLite process-restart checks and accessibility checks remain outstanding.
 - npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
 
