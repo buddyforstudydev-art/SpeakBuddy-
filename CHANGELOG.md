@@ -19,7 +19,7 @@ All notable project changes are documented here.
 
 ### Verification
 - CI run 46268257730 at commit 30d81c8811429c69d71738025100be9cc30d8db0: npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export passed.
-- CI runs for the first two Milestone 2 commits exposed TypeScript issues; fixes are committed. The latest run for commit ceceaecdc387170e83df862927edcb171d226713 must pass before marking this slice CI-verified.
+- Initial Milestone 2 CI runs exposed TypeScript issues in SQL quoting and a percentage width style; both were fixed. CI run 46269270153 at commit ceceaecdc387170e83df862927edcb171d226713 then passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
 - Native Android Gradle build, emulator/device tests and accessibility checks remain outstanding.
 - npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
 
