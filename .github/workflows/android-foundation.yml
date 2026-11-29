@@ -4,9 +4,32 @@ on:
   push:
     branches:
       - feat/android-frontend-foundation
+    paths:
+      - "app/**"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - "*.js"
+      - "*.ts"
+      - "*.tsx"
+      - "*.json"
+      - "global.css"
+      - ".github/workflows/android-foundation.yml"
   pull_request:
     branches:
       - main
+    paths:
+      - "app/**"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
+      - "*.js"
+      - "*.ts"
+      - "*.tsx"
+      - "*.json"
+      - "global.css"
+      - ".github/workflows/android-foundation.yml"
+  workflow_dispatch:
 
 concurrency:
   group: speakbuddy-foundation-${{ github.ref }}
