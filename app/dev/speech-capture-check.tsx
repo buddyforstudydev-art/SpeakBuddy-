@@ -64,7 +64,7 @@ export default function SpeechCaptureCheckScreen() {
       }
 
       setCapturing(true);
-      const captureResult = await capturePcmDiagnostics(5000);
+      const captureResult = await capturePcmDiagnostics(4800);
       if (mountedRef.current) setResult(captureResult);
     } catch (caught) {
       if (mountedRef.current) {
@@ -135,7 +135,7 @@ export default function SpeechCaptureCheckScreen() {
         </View>
         <AppText variant="caption" muted>Permission status: {permissionStatus}</AppText>
         <PrimaryButton
-          label={busy ? (capturing ? 'Capturing microphone…' : 'Requesting permission…') : 'Start 5-second microphone test'}
+          label={busy ? (capturing ? 'Capturing microphone…' : 'Requesting permission…') : 'Start ~5-second microphone test'}
           disabled={busy || Platform.OS !== 'android'}
           onPress={() => void startCapture()}
         />
