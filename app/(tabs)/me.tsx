@@ -28,6 +28,10 @@ export default function MeScreen() {
             label="Open local storage checks"
             onPress={() => router.push('/dev/native-storage-check')}
           />
+          <PrimaryButton
+            label="Open speech input feasibility"
+            onPress={() => router.push('/dev/speech-capture-check')}
+          />
         </View>
       ) : null}
     </Screen>
