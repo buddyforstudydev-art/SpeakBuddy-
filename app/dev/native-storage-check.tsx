@@ -98,7 +98,7 @@ export default function NativeStorageCheckScreen() {
           onPress={() => void runChecks()}
         />
         <AppText variant="bodySmall" muted style={styles.instructions}>
-          To verify Android process persistence: wait for this run to finish, force-stop SpeakBuddy from Android Settings, reopen the app, and open this check again from Welcome. Do not use Fast Refresh or the reload button for this step.
+          To verify Android process persistence: wait for this run to finish, force-stop SpeakBuddy from Android Settings, reopen the app, and open this check again from Me. Do not use Fast Refresh or the reload button for this step.
         </AppText>
       </View>
     </Screen>
