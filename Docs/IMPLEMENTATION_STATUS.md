@@ -62,7 +62,7 @@ A successful web export or native APK assembly is not equivalent to browser runt
 - [x] Added local Android Expo module modules/speakbuddy-audio using Android AudioRecord.
 - [x] Added development-only route /dev/speech-capture-check, linked from Me.
 - [x] Capture permission is requested only after the developer explicitly taps Start.
-- [x] Capture is bounded to five seconds and targets 16 kHz mono, 16-bit PCM in 480-sample / 30 ms chunks.
+- [x] Capture is bounded to five seconds; the screen requests 4.8 seconds (160 complete frames) at 16 kHz mono, 16-bit PCM in 480-sample / 30 ms chunks.
 - [x] Native module returns summary statistics only; raw PCM is not returned to JavaScript and no audio file is created.
 - [x] Module cancels capture on explicit stop, screen exit, app backgrounding and module destruction.
 - [x] Android 11/API 30+ uses AudioRecord's privacy-sensitive capture option.
