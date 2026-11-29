@@ -5,6 +5,7 @@ All notable project changes are documented here.
 ## [0.2.0] - 2026-11-29
 
 ### Added
+- Expo Continuous Native Generation policy: generated Android/iOS project folders are ignored and recreated through Prebuild from app configuration and local native modules.
 - Android-only local Expo module for a five-second, in-memory 16 kHz mono PCM capture feasibility check.
 - Development-only Me → Open speech input feasibility screen with just-in-time microphone permission, stop controls and capture metadata.
 - Native capture lifecycle cancellation on explicit stop, screen exit, app backgrounding and module destruction.
@@ -39,7 +40,7 @@ All notable project changes are documented here.
 - CI run 46269818251 assembled and uploaded the native Android debug APK artifact speakbuddy-android-debug.
 - CI run 46277274650 passed Android and web bundle exports but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
 - Onboarding and route-guard regression suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 test cases passed. This does not replace full repository CI.
-- Route-guard regression suite and native QA screen have been added; latest full CI and Android runtime checks are pending verification.
+- Native speech module and capture QA have been added. CI run 46293732360 exposed a pre-existing generated Android folder/CNG mismatch in Expo Doctor; the folder is now removed from source control and follow-up run 46294080050 is queued. Native module build and physical-device capture remain pending.
 - Emulator/device tests, native PCM capture on Tier L/M physical devices, SQLite process-restart checks and accessibility checks remain outstanding.
 - npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
 
