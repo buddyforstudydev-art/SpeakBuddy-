@@ -7,12 +7,14 @@
 - FEATURES_AND_USER_FLOWS.md — MVP journeys and phase boundaries.
 - USER_AND_ADMIN_EXPERIENCE_SPECIFICATION.md — learner experience and open product decisions.
 - TESTING_AND_ACCEPTANCE_CRITERIA.md — test strategy and acceptance gates.
+- SPEECH_RUNTIME_FEASIBILITY_SPIKE.md — Android native PCM input proof of concept, candidate speech runtimes and device validation plan.
 - ERROR_HANDLING_AND_RECOVERY.md — failure and recovery behaviour.
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
 - AI_HANDOFF.md — instructions and verified next task for the next development session.
 - DECISIONS/ADR-001-android-app-foundation.md — accepted Android framework, navigation and scope decision.
+- DECISIONS/ADR-002-android-speech-capture-spike.md — development-only Android AudioRecord feasibility spike; production speech runtime remains open.
 
 ## Change history
 - ../CHANGELOG.md — implementation changes by version.
