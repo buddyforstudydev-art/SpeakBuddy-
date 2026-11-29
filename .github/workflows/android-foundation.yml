@@ -7,6 +7,7 @@ on:
     paths:
       - "app/**"
       - "src/**"
+      - "modules/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
@@ -22,6 +23,7 @@ on:
     paths:
       - "app/**"
       - "src/**"
+      - "modules/**"
       - "scripts/**"
       - "package.json"
       - "package-lock.json"
