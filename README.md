@@ -29,6 +29,7 @@ The Learn route contains starter presentation content. Practice, Words, Progress
 3. Run on Android: npm run android
 4. Check types: npm run typecheck
 5. Lint: npm run lint
+6. Onboarding domain tests: npm run test:onboarding
 
 Use an Expo development build for native AI modules. Expo Go is not the target runtime for native speech/model integration.
 
