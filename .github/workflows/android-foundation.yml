@@ -16,6 +16,7 @@ on:
       - "*.tsx"
       - "*.json"
       - "global.css"
+      - ".gitignore"
       - ".github/workflows/android-foundation.yml"
   pull_request:
     branches:
@@ -32,6 +33,7 @@ on:
       - "*.tsx"
       - "*.json"
       - "global.css"
+      - ".gitignore"
       - ".github/workflows/android-foundation.yml"
   workflow_dispatch:
 
