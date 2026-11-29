@@ -3,41 +3,64 @@
 Last updated: 2026-11-29  
 Active branch: feat/android-frontend-foundation  
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80  
-Current scope: Milestone 0 and Milestone 1.
+Current scope: Milestones 0–2.
 
 ## Repository audit
 - Default branch contained product/specification documents only.
-- The implementation branch contains the Expo app shell, package manifest and npm lockfile.
+- The implementation branch now contains the Expo app shell, package manifest, npm lockfile, first-run onboarding screens and local learner-profile persistence.
 - Existing specifications remain the implementation source of truth; proposed/assumed features remain unapproved unless separately accepted.
 
 ## Accepted decisions
 - Android-first React Native + Expo development build + TypeScript; Expo Router.
-- Five tabs exactly as Docs/UI-UX-Instructions.md: Learn, Practice, Words, Progress, Me.
+- Five tabs exactly as accepted: Learn, Practice, Words, Progress, Me.
 - Midnight Luxe dark-first visual system and Ivory light theme tokens.
-- Local-first; SQLite is intended source of truth. No remote auth, cloud sync, server AI or audio upload introduced.
-- Admin console and Phase 2/3 features excluded from this foundation.
+- Local-first; SQLite is the intended source of truth. No remote auth, cloud sync, server AI or audio upload introduced.
+- No mandatory account. The local learner profile is not a remote authenticated account.
+- Admin console and Phase 2/3 features excluded from this MVP foundation.
 
 ## Milestones
 | Milestone | Status | Notes |
 |---|---|---|
 | 0 — Audit and architecture | Complete | Baseline audit and ADR-001 recorded |
-| 1 — App foundation and navigation | In progress | npm ci, Expo Doctor and TypeScript passed in CI run 46180139646. ESLint identified one unescaped apostrophe and one unused import; both corrected. CI now uses Node 22.13.0 to satisfy the ESLint Expo plugin engine. Re-run is pending. Native build and device validation remain outstanding |
-| 2 — Welcome, privacy, onboarding, diagnostic | Not started | Wait until Milestone 1 verification gates pass |
-| 3 — Learn dashboard, Path and lesson activities | Not started | Learn route is presentation-only starter content |
-| 4 — Vocabulary, AI Talk and pronunciation | Not started | |
+| 1 — App foundation and navigation | In progress — CI gates passed | Expo/TypeScript/lint/Android JS bundle CI passed in run 46268257730 at commit 30d81c8. Native Gradle build, emulator, physical device and accessibility validation remain open |
+| 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice implemented | Welcome and privacy notice, five-question onboarding, resumable SQLite draft, route gate and diagnostic briefing/deferral implemented. Actual speech capture, offline recognition, scoring and placement are not implemented |
+| 3 — Learn dashboard, Path and lesson activities | Not started | Learn route remains presentation-only starter content |
+| 4 — Vocabulary, AI Talk and pronunciation | Not started | No speech runtime or vocabulary review engine is implemented |
 | 5 — Progress, profile and settings | Not started | |
 | 6 — Quality, accessibility and Android release readiness | Not started | |
 
-## Verification evidence
+## Milestone 1 verification evidence
 - [x] package-lock.json exists (lockfileVersion 3; root dependency declarations match package.json)
-- [x] npm ci — CI run 46180139646
-- [x] Expo Doctor — 18/18 checks passed in CI run 46180139646
-- [x] TypeScript — passed in CI run 46180139646
-- [ ] ESLint — initial failure diagnosed and fixed; rerun pending
-- [ ] Android JavaScript bundle export — skipped after initial lint failure; rerun pending
+- [x] npm ci — CI run 46268257730
+- [x] Expo Doctor — 18/18 checks passed in CI run 46268257730
+- [x] TypeScript — passed in CI run 46268257730
+- [x] ESLint — passed in CI run 46268257730
+- [x] Android JavaScript bundle export — passed in CI run 46268257730
 - [ ] Native Android debug build (Gradle/native)
 - [ ] Android emulator smoke test
 - [ ] Physical-device smoke test
 - [ ] TalkBack and 200% font scaling checks
 
-The dependency install reported 17 audit findings (12 moderate, 5 high). Do not apply `npm audit fix --force` blindly; inspect the dependency paths and compatibility before changing pinned Expo/React Native versions. A JS bundle export is not equivalent to a native APK build or device test.
+A successful Android JavaScript bundle export is not equivalent to a native APK build or a device test.
+
+## Milestone 2 implementation evidence
+- [x] Welcome and product-introduction route.
+- [x] Privacy notice that distinguishes current build behaviour from intended on-device speech processing.
+- [x] Five parent-spec onboarding answers: goal, timeline, daily minutes, native language and speaking comfort.
+- [x] Draft answers saved after each step to a local SQLite learner_profile table.
+- [x] SQLite initialization enables WAL and foreign-key enforcement and sets schema version 1.
+- [x] Startup and tab-route guards keep incomplete onboarding out of the learner tabs.
+- [x] Diagnostic briefing reflects the proposed five-task, approximately three-minute assessment sequence.
+- [x] Diagnostic briefing clearly states that the speech engine/scoring pipeline is not connected; Continue to Learn records that assessment was deferred.
+- [ ] Native on-device microphone capture and speech-recognition proof of concept.
+- [ ] Five-task diagnostic execution, response evidence, confidence model and conservative A1–B2 placement.
+- [ ] On-device assessment persistence and interruption recovery.
+- [ ] Android runtime validation of onboarding persistence and route guards.
+
+## Known risks and limitations
+- npm ci reported 17 audit findings (12 moderate, 5 high). Inspect package paths and production/development reachability before changing pinned Expo/React Native dependencies. Do not apply npm audit fix --force blindly.
+- The five onboarding answers are kept separate from objective diagnostic evidence. Speaking comfort is self-reported and must not directly determine CEFR placement.
+- Hindi is the first reviewed MVP help language. The language selector stores additional native-language context but does not promise reviewed translations for those languages.
+- No raw audio is recorded by the current onboarding flow. The future diagnostic must request microphone permission only when the learner starts the speaking activity and must not upload audio.
+- SQLCipher/encryption-at-rest is not enabled or claimed.
+- Automated CI checks do not replace emulator, real-device, TalkBack and large-font testing.
