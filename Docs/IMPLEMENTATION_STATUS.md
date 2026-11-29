@@ -29,6 +29,8 @@ Current scope: Milestones 0–2.
 | 5 — Progress, profile and settings | Not started | |
 | 6 — Quality, accessibility and Android release readiness | Not started | |
 
+- [x] Onboarding regression tests — passed in CI run 46269526434; the same test step also passed in run 46269818251 before its later Android runner setup failure.
+
 ## Milestone 1 verification evidence
 - [x] package-lock.json exists (lockfileVersion 3; root dependency declarations match package.json)
 - [x] npm ci — CI run 46268257730
@@ -36,7 +38,7 @@ Current scope: Milestones 0–2.
 - [x] TypeScript — passed in CI run 46268257730
 - [x] ESLint — passed in CI run 46268257730
 - [x] Android JavaScript bundle export — passed in CI run 46268257730
-- [ ] Native Android debug build (Gradle/native)
+- [ ] Native Android debug build (Gradle/native) — workflow added; first run failed in the Android setup action because it attempted to install the retired SDK tools package. Revised run 46269818251 is in progress.
 - [ ] Android emulator smoke test
 - [ ] Physical-device smoke test
 - [ ] TalkBack and 200% font scaling checks
@@ -58,6 +60,7 @@ A successful Android JavaScript bundle export is not equivalent to a native APK 
 - [ ] Five-task diagnostic execution, response evidence, confidence model and conservative A1–B2 placement.
 - [ ] On-device assessment persistence and interruption recovery.
 - [ ] Android runtime validation of onboarding persistence and route guards.
+- [x] Onboarding domain regression suite added at scripts/test-onboarding.mjs and wired into CI as npm run test:onboarding.
 
 ## Known risks and limitations
 - npm ci reported 17 audit findings (12 moderate, 5 high). Inspect package paths and production/development reachability before changing pinned Expo/React Native dependencies. Do not apply npm audit fix --force blindly.
