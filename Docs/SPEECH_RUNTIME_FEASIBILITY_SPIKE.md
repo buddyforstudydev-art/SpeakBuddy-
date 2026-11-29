@@ -36,9 +36,9 @@ The Android capture configuration requests:
 | Encoding | 16-bit PCM |
 | Frame size | 480 samples |
 | Frame duration | 30 ms |
-| Maximum capture duration | 5 seconds |
+| Maximum capture duration | 5 seconds; this screen requests 4.8 seconds (160 complete frames) |
 
-The native code measures sample count, complete 30 ms frames, trailing samples, capture duration, RMS and peak amplitude. It returns summary metadata only.
+The developer screen requests 4,800 ms: exactly 160 × 30 ms frames at 16 kHz. The native code measures sample count, complete 30 ms frames, trailing samples, capture duration, RMS and peak amplitude. It returns summary metadata only.
 
 ### Privacy and lifecycle boundaries
 
