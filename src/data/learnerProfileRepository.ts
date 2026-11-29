@@ -65,7 +65,7 @@ export async function saveOnboardingDraft(draft: OnboardingDraft): Promise<void>
   const now = new Date().toISOString();
 
   await database.runAsync(
-    'INSERT INTO learner_profile (learner_id, goal, goal_detail, deadline, daily_minutes, native_language_code, native_language_name, speaking_comfort, onboarding_completed, diagnostic_status, created_at, updated_at) VALUES (1, ?, ?, ?, ?, ?, ?, ?, 0, \\'not_started\\', ?, ?) ON CONFLICT(learner_id) DO UPDATE SET goal = excluded.goal, goal_detail = excluded.goal_detail, deadline = excluded.deadline, daily_minutes = excluded.daily_minutes, native_language_code = excluded.native_language_code, native_language_name = excluded.native_language_name, speaking_comfort = excluded.speaking_comfort, updated_at = excluded.updated_at',
+    "INSERT INTO learner_profile (learner_id, goal, goal_detail, deadline, daily_minutes, native_language_code, native_language_name, speaking_comfort, onboarding_completed, diagnostic_status, created_at, updated_at) VALUES (1, ?, ?, ?, ?, ?, ?, ?, 0, 'not_started', ?, ?) ON CONFLICT(learner_id) DO UPDATE SET goal = excluded.goal, goal_detail = excluded.goal_detail, deadline = excluded.deadline, daily_minutes = excluded.daily_minutes, native_language_code = excluded.native_language_code, native_language_name = excluded.native_language_name, speaking_comfort = excluded.speaking_comfort, updated_at = excluded.updated_at",
     draft.goal,
     draft.goalDetail.trim() || null,
     draft.deadline,
