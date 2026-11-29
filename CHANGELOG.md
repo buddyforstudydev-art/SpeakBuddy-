@@ -9,15 +9,16 @@ All notable project changes are documented here.
 - Expo Router root and five-tab navigation: Learn, Practice, Words, Progress, Me.
 - Midnight Luxe / Ivory design tokens and theme hook.
 - Reusable screen, text, glass card, primary button and feature placeholder components.
+- GitHub Actions foundation verification workflow and npm lockfile.
 - ADR-001 and implementation handoff/status documentation.
 
 ### Fixed
-- Added the root app route redirect so opening / navigates to /(tabs)/learn instead of showing Expo Router's Unmatched Route page.
+- Added the root route redirect to the Learn destination.
+- Escaped the Learn screen's JSX apostrophe and removed an unused import found by CI linting.
+- Updated CI to Node 22.13.0 to satisfy the installed Expo ESLint plugin's engine requirement.
 
-### Verification infrastructure
-- Added a GitHub Actions workflow for locked dependency installation, Expo Doctor, TypeScript, ESLint and Android JavaScript bundle export.
-- Confirmed the npm lockfile exists and its root dependency declarations align with package.json.
-
-### Notes
-- CI results and native Android build/device validation are pending.
-- Feature routes beyond the starter Learn screen are placeholders.
+### Verification
+- CI run 46180139646: npm ci, Expo Doctor (18/18), and TypeScript passed; ESLint failed on the two Learn screen issues, which have since been fixed. Android bundle export was skipped after lint failed.
+- A fresh CI run is required to verify the fixes.
+- Native Android build and device validation remain pending.
+- npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
