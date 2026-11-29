@@ -31,7 +31,8 @@ Current scope: Milestones 0–2 and Android speech input feasibility spike.
 - [x] Web bundle export passed in CI run 46277274650 after adding SQLite WASM asset handling to Metro.
 - [x] Native Android debug APK successfully assembled and uploaded as speakbuddy-android-debug in CI run 46269818251 (58,897,027 bytes).
 - [x] Onboarding and route-guard unit suites executed together in an isolated Node test harness: 9/9 cases passed. Full repository CI validation is still pending.
-- [ ] Follow-up full CI run 46294080050, including Expo Doctor, local native speech-module autolinking and Gradle compilation.
+- [x] CI run 46294174339 passed Expo Doctor, TypeScript, ESLint, onboarding and route-guard suites, Android/web exports, native Prebuild and local speech-module autolinking.
+- [ ] CI run 46294174339 Android Gradle APK assembly and artifact upload (in progress at last check).
 - [ ] Native isolated SQLite self-test run on Android development build.
 - [ ] Process-restart persistence confirmed by force-stopping and relaunching the Android app.
 - [ ] PCM capture-format check on a Tier L physical device.
