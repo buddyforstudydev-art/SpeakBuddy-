@@ -2,6 +2,27 @@
 
 All notable project changes are documented here.
 
+## [0.2.0] - 2026-11-29
+
+### Added
+- Welcome and privacy-notice first-run screens.
+- Five-step onboarding matching the parent MVP requirements: goal, timeline, daily practice minutes, native language and speaking comfort.
+- SQLite learner-profile persistence with WAL, foreign-key enforcement and schema versioning.
+- Per-step onboarding draft saves and first-unanswered-step resume behaviour.
+- Startup and tab navigation guards for incomplete onboarding.
+- Diagnostic briefing for the proposed five-task, approximately three-minute placement assessment.
+- Explicit diagnostic deferral; no microphone request, audio recording or unsupported CEFR score is produced in this build.
+
+### Fixed
+- Corrected SQLite repository SQL quoting after the first Milestone 2 TypeScript CI attempt exposed invalid string delimiters.
+- Corrected the onboarding progress indicator percentage width type identified by TypeScript CI.
+
+### Verification
+- CI run 46268257730 at commit 30d81c8811429c69d71738025100be9cc30d8db0: npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export passed.
+- CI runs for the first two Milestone 2 commits exposed TypeScript issues; fixes are committed. The latest run for commit ceceaecdc387170e83df862927edcb171d226713 must pass before marking this slice CI-verified.
+- Native Android Gradle build, emulator/device tests and accessibility checks remain outstanding.
+- npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added
@@ -13,12 +34,6 @@ All notable project changes are documented here.
 - ADR-001 and implementation handoff/status documentation.
 
 ### Fixed
-- Added the root route redirect to the Learn destination.
-- Escaped the Learn screen's JSX apostrophe and removed an unused import found by CI linting.
-- Updated CI to Node 22.13.0 to satisfy the installed Expo ESLint plugin's engine requirement.
-
-### Verification
-- CI run 46180139646: npm ci, Expo Doctor (18/18), and TypeScript passed; ESLint failed on the two Learn screen issues, which have since been fixed. Android bundle export was skipped after lint failed.
-- A fresh CI run is required to verify the fixes.
-- Native Android build and device validation remain pending.
-- npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
+- Added the original root route redirect to the Learn destination.
+- Escaped the Learn screen JSX apostrophe and removed an unused import found by CI linting.
+- Updated CI to Node 22.13.0 to satisfy the installed Expo ESLint plugin engine requirement.
