@@ -104,7 +104,7 @@ export default function SpeechCaptureCheckScreen() {
         <AppText variant="caption" muted>DEVELOPER QA · ANDROID ONLY</AppText>
         <AppText variant="display">Speech input feasibility</AppText>
         <AppText muted>
-          This test checks whether Android can provide the 16 kHz mono PCM input required by SpeakBuddy's planned offline speech pipeline.
+          This test checks whether Android can provide the 16 kHz mono PCM input required by SpeakBuddy&apos;s planned offline speech pipeline.
         </AppText>
       </View>
 
