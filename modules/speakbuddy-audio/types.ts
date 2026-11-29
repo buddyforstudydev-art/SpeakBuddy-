@@ -9,6 +9,7 @@ export type PcmCaptureDiagnostics = {
   requestedDurationMs: number;
   wallDurationMs: number;
   sampleRateHz: number;
+  privacySensitiveCapture: boolean;
   channelCount: 1;
   bitsPerSample: 16;
   frameDurationMs: 30;
