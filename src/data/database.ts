@@ -1,6 +1,7 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
 let databasePromise: Promise<SQLiteDatabase> | null = null;
+let isolatedQaDatabasePromise: Promise<SQLiteDatabase> | null = null;
 
 export function getDatabase(): Promise<SQLiteDatabase> {
   if (!databasePromise) {
@@ -23,7 +24,13 @@ export function openIsolatedDatabaseForTesting(databaseName: string): Promise<SQ
   if (databaseName !== 'speakbuddy-native-qa.db') {
     throw new Error('Only the isolated SpeakBuddy native QA database can be opened here.');
   }
-  return initializeDatabase(databaseName);
+  if (!isolatedQaDatabasePromise) {
+    isolatedQaDatabasePromise = initializeDatabase(databaseName).catch((error: unknown) => {
+      isolatedQaDatabasePromise = null;
+      throw error;
+    });
+  }
+  return isolatedQaDatabasePromise;
 }
 
 async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase> {
