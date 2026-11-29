@@ -53,6 +53,23 @@ The harness checks:
 
 For process-restart acceptance, complete one run, force-stop the Android app from system settings, relaunch, and open the QA screen again without Fast Refresh. Only report restart success if the prior runtime checkpoint differs and the completed/deferred synthetic learner profile remains in the test database. The test harness is not considered passed until this manual Android check has been executed and recorded.
 
+### Android speech input feasibility (development-only spike)
+The route Me → Open speech input feasibility must run on a rebuilt Android development client. It requests `RECORD_AUDIO` only after an explicit tap and captures at most five seconds using the local Android AudioRecord module.
+
+Acceptance for each tested device:
+- Requested and reported sample rate is 16,000 Hz.
+- Mono, 16-bit PCM input is initialized.
+- At least one complete 480-sample / 30 ms frame is read.
+- A full-duration run has no partial trailing samples.
+- The audio input is released on duration completion and explicit stop.
+- App backgrounding and route unmount stop the capture.
+- Permission denial does not start AudioRecord.
+- No raw audio file is created; raw PCM is not returned to JavaScript or transmitted.
+
+Run on one physical Tier L device and one physical Tier M device. Record model, Android version, RAM tier and numeric capture metadata, not spoken content. An emulator may test permission UI and module availability, but it does not prove device microphone quality or performance.
+
+The spike is not a speech-recognition test. No VAD, STT, transcription, learner score or CEFR placement is expected at this stage. A passing native build alone does not satisfy the physical-device acceptance criteria.
+
 ### Diagnostic
 - Three-minute assessment can complete offline with required packs.
 - Result is A1–B2 only when evidence supports it.
