@@ -25,9 +25,26 @@ Active branch: feat/android-frontend-foundation
 - Admin web console, iOS parity and Phase 2/3 experiences are outside the current MVP implementation.
 
 ## Current code baseline
-Milestone 1 provides Expo configuration, package manifest and npm lockfile, strict TypeScript, NativeWind/Tailwind configuration, Expo Router root and five tabs, design tokens/theme hook and reusable UI primitives. Practice, Words, Progress and Me remain placeholders.
+Milestone 1 provides Expo configuration, package manifest and npm lockfile, strict TypeScript, NativeWind/Tailwind configuration, Expo Router root and five tabs, design tokens/theme hook and reusable UI primitives. Practice, Words, Progress and Me remain feature-incomplete.
 
-Milestone 2 first slice adds welcome and privacy screens, five-answer onboarding, SQLite learner profile persistence, startup and tab-route guards, and a transparent diagnostic briefing/deferral. Draft answers save after each step and resume at the first unanswered question. Speaking comfort is self-reported context, not a placement score.
+Milestone 2 includes welcome/privacy screens, five-answer onboarding, SQLite learner-profile persistence, startup and tab-route guards, and a transparent diagnostic briefing/deferral. Draft answers save after each step and resume at the first unanswered question. Speaking comfort is self-reported context, not a placement score.
+
+Navigation decisions are centralized in src/navigation/guards.ts and are used by app/index.tsx and app/(tabs)/_layout.tsx. Pure regression coverage is in scripts/test-route-guards.mjs.
+
+## Native SQLite QA harness
+A development-only route /dev/native-storage-check is linked from the Me tab in development builds. It opens only the isolated speakbuddy-native-qa.db and reuses the same learner repository SQL through createLearnerProfileRepository. It never opens or modifies speakbuddy.db.
+
+The harness validates:
+- Save and restore an incomplete five-question draft.
+- Reject completing onboarding when required answers are missing.
+- Persist all five synthetic onboarding answers and the completion flag.
+- Resolve the initial destination to the diagnostic before deferral.
+- Persist diagnostic deferral and resolve to Learn.
+- Apply the same incomplete-profile learner-tab gate used by the actual tab layout.
+
+For an actual Android process-restart check, complete the run, force-stop SpeakBuddy from Android Settings, relaunch and open Me → Open local storage checks. Do not use Fast Refresh or developer reload: those can recreate the JavaScript runtime without proving an Android process restart. The screen reports restart success only when a previous checkpoint, different runtime-session ID and the previous completed/deferred synthetic profile are all present.
+
+This is a harness, not proof that Android persistence has passed. The test must still be run on an Android emulator or physical development build. It uses synthetic data and the separate QA database; it does not use personal learner data.
 
 ## SQLite web bundling fix
 The command npx expo start --web --clear previously failed because Metro did not recognize the WASM asset imported by expo-sqlite/web/worker.ts.
@@ -37,7 +54,7 @@ metro.config.js now:
 - Preserves NativeWind's Metro configuration.
 - Wraps existing Metro development middleware and sets Cross-Origin-Embedder-Policy: credentialless plus Cross-Origin-Opener-Policy: same-origin, required by the SQLite web worker for SharedArrayBuffer.
 
-The workflow now runs npx expo export --platform web --output-dir dist/web. That step passed in CI run 46277274650, confirming the previous WASM module resolution error no longer blocks Expo web bundling. Production hosting must set the same COEP/COOP headers; Metro development headers do not configure production hosting.
+The workflow runs npx expo export --platform web --output-dir dist/web. That step passed in CI run 46277274650, confirming the previous WASM module resolution error no longer blocks Expo web bundling. Production hosting must set the same COEP/COOP headers; Metro development headers do not configure production hosting.
 
 For local Windows verification after pulling the branch:
 1. Stop Metro with Ctrl+C.
@@ -58,18 +75,21 @@ The parent specification proposes five tasks: personal response (20s), read alou
 - CI run 46269270153 passed npm ci, Expo Doctor, TypeScript, ESLint and Android bundle export.
 - CI run 46269526434 passed onboarding regression tests and standard checks.
 - CI run 46269818251 successfully assembled and uploaded native debug APK artifact speakbuddy-android-debug.
-- CI run 46277274650 passed Android and web bundle export steps, including SQLite WASM resolution. The full run was still completing native toolchain steps at the time of this update; do not mark the full run green until its final conclusion is success.
+- CI run 46277274650 passed Android and web bundle export steps, including SQLite WASM resolution; full native Gradle build status was not yet confirmed at last check.
+- The new route-guard test and native-storage QA harness have been pushed, but their CI outcome is not yet verified.
 
 ## Known limitations
-- Native Android APK assembly has CI evidence, but no emulator or physical-device smoke test has been performed.
+- No emulator or physical-device smoke test has been performed.
+- Native QA harness has not yet been run on an Android runtime; process-restart persistence is unverified.
 - No on-device speech runtime, audio capture, model pack manager, diagnostic scoring, plan generator or lesson workflow is implemented.
 - npm ci reported 17 audit findings (12 moderate, 5 high); inspect dependency paths before changing pinned Expo/React Native versions or applying automatic fixes.
 - SQLCipher and encryption-at-rest are not enabled or claimed.
 - No remote account, cloud sync, server AI or learner-data API is part of this implementation.
 
 ## Next tasks
-1. Add native SQLite repository tests and Android runtime checks for onboarding save/resume and route guards.
-2. Complete emulator/device foundation checks and TalkBack/large-font validation.
-3. Run a native speech/runtime feasibility spike on a representative low-end Android device before implementing the actual diagnostic.
-4. Implement diagnostic execution only after local audio/STT adapters and evidence/confidence contracts are proven. Never infer CEFR from self-reported comfort or low-confidence transcripts.
-5. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
+1. Verify the new CI run, route-guard tests, TypeScript, lint, Expo Doctor, Android/web bundles and APK build.
+2. Run Me → Open local storage checks on Android; confirm the synthetic SQLite checks pass, then force-stop/relaunch to verify persistence.
+3. Complete emulator/physical-device foundation checks, TalkBack and large-font validation.
+4. Run a native speech/runtime feasibility spike on a representative low-end Android device before implementing the actual diagnostic.
+5. Implement diagnostic execution only after local audio/STT adapters and evidence/confidence contracts are proven. Never infer CEFR from self-reported comfort or low-confidence transcripts.
+6. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
