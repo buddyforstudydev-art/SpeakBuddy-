@@ -3,7 +3,7 @@
 Last updated: 2026-11-29
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
-Current scope: Milestones 0–2.
+Current scope: Milestones 0–2 and Android speech input feasibility spike.
 
 ## Accepted decisions
 - Android-first React Native + Expo development build + TypeScript; Expo Router.
@@ -11,15 +11,16 @@ Current scope: Milestones 0–2.
 - Midnight Luxe dark-first visual system and Ivory light theme.
 - Local-first SQLite source of truth. No remote auth, cloud sync, server AI or audio upload.
 - No mandatory account. Admin console and Phase 2/3 features remain outside the MVP.
+- The native audio capture work is a development-only feasibility spike; it does not enable the learner diagnostic or AI Talk.
 
 ## Milestones
 | Milestone | Status | Notes |
 |---|---|---|
 | 0 — Audit and architecture | Complete | Baseline audit and ADR-001 recorded |
 | 1 — App foundation and navigation | In progress — build checks passed | Expo Doctor, TypeScript, ESLint, Android/web exports and a native Android debug APK build have passed in their recorded CI runs. Emulator, physical device and accessibility validation remain open |
-| 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. A development-only isolated SQLite self-test and shared route-guard regression tests are added; Android process-restart validation remains unperformed |
+| 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
 | 3 — Learn dashboard, Path and lesson activities | Not started | Learn remains presentation-only starter content |
-| 4 — Vocabulary, AI Talk and pronunciation | Not started | No speech runtime or vocabulary review engine |
+| 4 — Vocabulary, AI Talk and pronunciation | Not started | No VAD, STT, tutor LLM, TTS or vocabulary review engine is integrated |
 | 5 — Progress, profile and settings | Not started | |
 | 6 — Quality, accessibility and Android release readiness | Not started | |
 
@@ -30,8 +31,11 @@ Current scope: Milestones 0–2.
 - [x] Web bundle export passed in CI run 46277274650 after adding SQLite WASM asset handling to Metro.
 - [x] Native Android debug APK successfully assembled and uploaded as speakbuddy-android-debug in CI run 46269818251 (58,897,027 bytes).
 - [x] Onboarding and route-guard unit suites executed together in an isolated Node test harness: 9/9 cases passed. Full repository CI validation is still pending.
+- [ ] Latest full CI run, including local native speech-module autolinking and Gradle compilation.
 - [ ] Native isolated SQLite self-test run on Android development build.
 - [ ] Process-restart persistence confirmed by force-stopping and relaunching the Android app.
+- [ ] PCM capture-format check on a Tier L physical device.
+- [ ] PCM capture-format check on a Tier M physical device.
 - [ ] Android emulator and physical-device smoke tests.
 - [ ] TalkBack and 200% font scaling checks.
 
@@ -49,10 +53,26 @@ A successful web export or native APK assembly is not equivalent to browser runt
 - [x] Onboarding domain regression suite exists at scripts/test-onboarding.mjs and runs as npm run test:onboarding.
 - [x] Route-guard regression suite exists at scripts/test-route-guards.mjs and runs as npm run test:route-guards.
 - [x] Development-only QA screen at /dev/native-storage-check uses an isolated speakbuddy-native-qa.db and synthetic learner answers; it does not write to the production learner database.
-- [ ] Native self-test execution and persistence across a force-stop/relaunch.
+- [ ] Native SQLite self-test execution and persistence across a force-stop/relaunch.
 - [ ] Emulator/device smoke test of real onboarding save, resume and route guards.
-- [ ] Native on-device microphone capture and speech-recognition proof of concept.
 - [ ] Five-task diagnostic execution, evidence, confidence model and conservative A1–B2 placement.
+
+## Android speech input feasibility spike
+- [x] Reviewed Expo SDK 54's bundled Expo Audio package. Its file-based recorder preset does not directly supply the parent pipeline's live 16 kHz mono PCM frames.
+- [x] Added local Android Expo module modules/speakbuddy-audio using Android AudioRecord.
+- [x] Added development-only route /dev/speech-capture-check, linked from Me.
+- [x] Capture permission is requested only after the developer explicitly taps Start.
+- [x] Capture is bounded to five seconds and targets 16 kHz mono, 16-bit PCM in 480-sample / 30 ms chunks.
+- [x] Native module returns summary statistics only; raw PCM is not returned to JavaScript and no audio file is created.
+- [x] Module cancels capture on explicit stop, screen exit, app backgrounding and module destruction.
+- [x] Android 11/API 30+ uses AudioRecord's privacy-sensitive capture option.
+- [ ] Expo Autolinking verification and native Gradle build in CI.
+- [ ] Capture-format test on a Tier L physical Android device.
+- [ ] Capture-format test on a Tier M physical Android device.
+- [ ] Permission-denial and background-stop behaviour observed on-device.
+- [ ] Whisper.cpp / sherpa-onnx model evaluation; no ASR runtime or speech model has been added yet.
+
+The spike is input-capture feasibility only. It does not implement VAD, transcription, tutor inference, TTS, pronunciation scoring, diagnostic placement or learner-facing speaking functionality. Android 16 kHz capture is not guaranteed on every device and must be measured on representative hardware.
 
 ## Web preview configuration
 - metro.config.js preserves NativeWind and registers .wasm as a Metro asset extension for expo-sqlite web.
@@ -69,12 +89,26 @@ A successful web export or native APK assembly is not equivalent to browser runt
 
 The QA harness uses a dedicated persistent test database. It may overwrite its own synthetic QA profile; it does not touch the normal learner profile or contain a database reset/delete control.
 
+## Speech input QA instructions
+1. Pull feat/android-frontend-foundation and rebuild the Android development app because the spike adds native Kotlin code.
+2. Open Me → Open speech input feasibility.
+3. Review the notice and tap Start 5-second microphone test. The system permission prompt should appear only after this action.
+4. Speak normally for five seconds. Review the actual reported sample rate, frame count, RMS/peak values and stop reason.
+5. Repeat on at least one Tier L and one Tier M physical device.
+6. Deny permission in a separate run and verify that capture does not start. Start another run and background the app to verify automatic stop.
+7. Record device model, Android version, RAM tier, results and errors. Do not record or share spoken content.
+
+A successful result requires 16,000 Hz, mono 16-bit PCM, complete 30 ms frames, no partial trailing samples, no persisted audio and no raw PCM sent to JavaScript. Do not mark the device gate complete from a build-only result.
+
 ## Known limitations
+- Latest full repository CI is not confirmed after the native speech module was added.
 - The isolated unit execution used the exact committed test/source contents and passed 9/9 cases; it does not replace npm ci, Expo Doctor, TypeScript, ESLint, Android/web bundling or CI validation.
 - The isolated native database runtime and process-restart flow have not yet been observed on an Android emulator or physical device.
+- The new PCM capture spike has not yet been run on a physical Android device; 16 kHz may not be supported on every device.
+- No VAD, speech-recognition runtime, tutor model, TTS, model pack manager, diagnostic scoring, plan generator or lesson workflow is implemented.
 - npm ci reported 17 audit findings (12 moderate, 5 high). Inspect package paths before changing pinned Expo/React Native dependencies; do not apply npm audit fix --force blindly.
 - Speaking comfort is self-reported and must not determine CEFR placement.
 - Hindi is the first reviewed MVP help language; additional stored language preferences do not guarantee translations.
-- No raw audio is recorded by current onboarding. Future diagnostic must request microphone permission only when started and must not upload audio.
+- Raw audio is not recorded during onboarding. Only the development-only capture screen currently opens the microphone, after an explicit tap; it keeps PCM in native memory and does not persist or upload it.
 - SQLCipher/encryption-at-rest is not enabled or claimed.
 - Automated CI checks do not replace emulator, real-device, TalkBack and large-font testing.
