@@ -49,6 +49,13 @@ For an actual Android process-restart check, complete the run, force-stop SpeakB
 
 This is a harness, not proof that Android persistence has passed. The test must still be run on an Android emulator or physical development build. It uses synthetic data and the separate QA database; it does not use personal learner data.
 
+## Native project generation (CNG)
+The project uses Expo Continuous Native Generation. Generated `android/` and `ios/` directories are ignored by Git; app configuration and local native modules are the source of truth. CI runs Expo Doctor, generates Android through Prebuild, checks that SpeakBuddyAudio is autolinked, and then assembles the APK.
+
+The previous native Android project was generated scaffolding only; its launcher resources and manifests are recreated from app.json and plugins. The local Kotlin module remains tracked in `modules/speakbuddy-audio`. Running `npx expo run:android` locally generates the native Android project when it is absent. Do not commit generated `android/` or `ios/` directories.
+
+CI run 46293732360 failed before TypeScript because the old generated `android/` directory was tracked alongside Prebuild configuration. It was removed from Git and added to .gitignore; follow-up run 46294080050 was queued at last check.
+
 ## Android speech input feasibility spike
 The local native module lives in modules/speakbuddy-audio and is Android-only. The development route /dev/speech-capture-check is linked from Me → Developer Tools.
 
@@ -101,7 +108,7 @@ The parent specification proposes five tasks: personal response (20s), read alou
 - CI run 46269818251 successfully assembled and uploaded native debug APK artifact speakbuddy-android-debug.
 - CI run 46277274650 passed Android and web bundle export steps, including SQLite WASM resolution, but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
 - Onboarding and route-guard suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 passed. This is not a substitute for full repository CI.
-- The native speech module, development capture screen and Android Autolinking CI gate have been added; full CI for this branch state and physical-device capture results are pending.
+- The native speech module, development capture screen and Android Autolinking CI gate have been added. CI run 46293732360 failed only at Expo Doctor because of the generated native folder/config mismatch; the follow-up run 46294080050 was queued after the CNG cleanup. Physical-device capture results remain pending.
 
 ## Known limitations
 - The isolated native SQLite persistence and process-restart checks remain unverified on Android.
