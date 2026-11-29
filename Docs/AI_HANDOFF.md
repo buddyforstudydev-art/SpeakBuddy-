@@ -6,38 +6,60 @@ Active branch: feat/android-frontend-foundation
 
 ## Read first
 1. Docs/Product & Engineering Documentation Pack.md — authoritative product and engineering source.
-2. Docs/UI-UX-Instructions.md — page-by-page learner UI and accepted navigation specification.
-3. Docs/ROUTES_AND_NAVIGATION.md — proposed logical route catalogue; its six-destination suggestion conflicts with the accepted five-tab UI navigation decision.
-4. Docs/FEATURES_AND_USER_FLOWS.md — MVP journeys and phase boundaries.
-5. Docs/USER_AND_ADMIN_EXPERIENCE_SPECIFICATION.md — learner journeys and explicit open decisions.
-6. Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md — proposed test strategy and acceptance gates.
-7. Docs/DECISIONS/ADR-001-android-app-foundation.md — accepted implementation decisions.
-8. Docs/IMPLEMENTATION_STATUS.md — current milestone state and evidence.
+2. Docs/UI-UX-Instructions.md — accepted visual system and five-tab navigation decision.
+3. Docs/FEATURES_AND_USER_FLOWS.md — five-answer onboarding, first-launch journey and phase boundaries.
+4. Docs/Diagnostic_Assessment_and_Learner_Placement_Specification.md — five onboarding answers and proposed five-task diagnostic.
+5. Docs/Languages_Accessibility_and_Privacy_Specification.md — language support, microphone timing, audio handling and accessibility.
+6. Docs/Technical_Architecture_and_Database_Specification.md — SQLite and storage boundaries.
+7. Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md — proposed test strategy and acceptance gates.
+8. Docs/DECISIONS/ADR-001-android-app-foundation.md — accepted foundation decisions.
+9. Docs/IMPLEMENTATION_STATUS.md — current milestone state and evidence.
 
 ## Approved decisions
 - Android-first React Native + Expo development build + TypeScript, using Expo Router.
-- Five bottom tabs exactly as UI-UX-Instructions: Learn, Practice, Words, Progress, Me.
+- Five bottom tabs: Learn, Practice, Words, Progress, Me.
 - Midnight Luxe dark-first tokens and Ivory light palette.
-- Local-first product; SQLite is intended source of truth.
+- Local-first product; SQLite is the local source of truth.
 - No mandatory remote account, cloud sync, cloud inference or speech/audio upload in MVP.
-- Admin web console, iOS parity and Phase 2/3 features excluded from current scope.
+- Hindi is the first reviewed MVP help language; other stored language preferences do not imply translated-content availability.
+- Admin web console, iOS parity and Phase 2/3 experiences are outside the current MVP implementation.
 
 ## Current code baseline
-Milestone 1 adds Expo config, package manifest and npm lockfile, strict TypeScript config, NativeWind/Tailwind Metro and Babel config, Expo Router root and five tab routes, shared design tokens/theme hook, reusable screen/text/glass card/primary button/feature placeholder components, and a presentation-only Learn starter screen.
+Milestone 1 provides Expo configuration, package manifest and npm lockfile, strict TypeScript, NativeWind/Tailwind configuration, Expo Router root and five tabs, design tokens/theme hook, reusable UI primitives and a presentation-only Learn starter screen. Practice, Words, Progress and Me remain placeholders.
 
-The root route app/index.tsx redirects / to /(tabs)/learn. Practice, Words, Progress and Me remain placeholders. The Learn screen's Start a lesson control remains intentionally inert until its real flow is implemented.
+Milestone 2 first slice adds:
+- app/welcome.tsx and app/privacy.tsx for first-run introduction and privacy notice.
+- app/onboarding.tsx for the five source-defined answers: goal, desired timeline, daily practice time, native language and self-reported speaking comfort.
+- src/data/database.ts for SQLite initialization, WAL, foreign keys and schema version 1.
+- src/data/learnerProfileRepository.ts and src/data/onboarding.ts for local draft persistence and validation.
+- app/index.tsx startup routing and a tab-layout gate for incomplete onboarding.
+- app/diagnostic.tsx for the proposed five-task assessment briefing and a transparent deferral into Learn.
 
-## CI workflow and latest fix
-.github/workflows/android-foundation.yml runs npm ci, Expo Doctor, TypeScript, ESLint and Android JS bundle export. The first complete run (46180139646) passed dependency installation, Expo Doctor (18/18) and TypeScript. ESLint found an unescaped apostrophe in the Learn screen and an unused `spacing` import. Both were corrected. CI Node was moved to 22.13.0 because the installed eslint-config-expo dependency requires Node >=22.13.0. Check the latest workflow run before marking the remaining checks passed.
+Draft answers are saved after each completed step so the route can resume at the first unanswered question after process restart. Speaking comfort is self-reported context only; it is not a placement score.
+
+## Diagnostic boundary — do not fake completion
+The current build does not contain native microphone capture, offline STT, the tutor runtime or a calibrated scoring pipeline. The diagnostic screen therefore does not request microphone access, record audio, score the learner or assign a CEFR level. It shows the expected task structure and allows the learner to continue to Learn while recording that the diagnostic was deferred.
+
+The parent specification's proposed sequence is five tasks: personal response (20s), read aloud (25s), listening response (30s), description (45s), and follow-up (40s), with remaining time reserved for instructions and transitions. Do not treat these proposed timings as validated performance data.
+
+## CI evidence
+- Workflow: .github/workflows/android-foundation.yml.
+- CI run 46268257730 at commit 30d81c8811429c69d71738025100be9cc30d8db0 passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
+- The first Milestone 2 CI attempt at commit e6d8ea2 failed TypeScript due escaped backticks in the SQLite repository SQL strings. Those strings were rewritten with normal quoted SQL in commit 29ddb55.
+- The next CI attempt at commit 29ddb559447dd6a5e2717d05a462b56d971595ff then identified a percentage width type error in app/onboarding.tsx. That was corrected in commit ceceaecdc387170e83df862927edcb171d226713. Check run 46269270153 before treating the current code as verified.
+- CI Android bundle export does not prove a native Gradle build or runtime behaviour.
 
 ## Known limitations
-- No native Android Gradle build or emulator/device test is confirmed.
-- No SQLite schema/repository, onboarding persistence, authentication, AI runtime, audio capture, model pack manager or real learning flows are implemented.
-- CI Android bundle export does not replace a native debug APK build.
-- `npm ci` reported 17 audit findings (12 moderate, 5 high); inspect dependency paths before changing Expo/React Native versions or applying automatic fixes.
+- Native Android Gradle build, emulator/device, TalkBack and large-font checks are outstanding.
+- No on-device speech runtime, audio capture, model pack manager, diagnostic scoring, learning plan generator or lesson workflow is implemented.
+- npm ci reported 17 audit findings (12 moderate, 5 high); inspect dependency paths before changing pinned Expo/React Native versions or applying automatic fixes.
+- SQLCipher and encryption-at-rest are not enabled or claimed.
+- No auth, remote account, cloud sync, server AI or learner-data API is part of this implementation.
 
-## Next task
-1. Confirm the new CI run passes ESLint and Android bundle export; fix any diagnostics without weakening lint rules.
-2. Review the npm audit findings and determine whether they affect production dependencies or only tooling; avoid breaking upgrades.
-3. Generate/build the native Android debug app and run emulator/device smoke tests for root redirect, five tabs, safe areas, theme, Android back behaviour and accessibility.
-4. Update status and this handoff with actual evidence. Start Milestone 2 only after Milestone 1 is verified.
+## Next tasks
+1. Verify the corrected Milestone 2 commit in CI; fix diagnostics without weakening lint or type safety.
+2. Add focused tests for onboarding validation, restart/resume and SQLite repository behaviour where the test environment supports native SQLite.
+3. Complete the Milestone 1 native Android build and emulator/device foundation checks.
+4. Run a separate native speech/runtime feasibility spike on a representative low-end Android device before implementing the actual diagnostic.
+5. Implement diagnostic task execution only after the local audio/STT adapter and evidence/confidence contracts are proven. Do not infer CEFR from self-reported comfort or a low-confidence transcript.
+6. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
