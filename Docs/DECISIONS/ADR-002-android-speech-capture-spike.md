@@ -17,7 +17,7 @@ For a bounded technical proof of concept, add a local Android-only Expo module u
 The development-only capture screen:
 - requests microphone permission after an explicit tap;
 - requests 16 kHz, mono, 16-bit PCM input;
-- reads 480-sample / 30 ms chunks;
+- reads 480-sample / 30 ms chunks for a 4.8-second full-frame check;
 - measures capture metadata and amplitude only;
 - does not write audio to storage or return raw PCM to JavaScript;
 - stops on the time limit, explicit stop, screen exit, app backgrounding or module destruction.
