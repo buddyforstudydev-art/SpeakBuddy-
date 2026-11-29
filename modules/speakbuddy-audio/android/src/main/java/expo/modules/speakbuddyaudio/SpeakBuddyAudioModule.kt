@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.media.AudioFormat
 import android.media.AudioRecord
 import android.media.MediaRecorder
+import android.os.Build
 import android.os.SystemClock
 import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
@@ -76,13 +77,20 @@ class SpeakBuddyAudioModule : Module() {
     }
 
     val frameBufferBytes = FRAME_SAMPLES * 2
-    val recorder = AudioRecord(
-      MediaRecorder.AudioSource.VOICE_RECOGNITION,
-      SAMPLE_RATE_HZ,
-      channelConfig,
-      encoding,
-      maxOf(minBufferBytes, frameBufferBytes * 4)
-    )
+    val audioFormat = AudioFormat.Builder()
+      .setSampleRate(SAMPLE_RATE_HZ)
+      .setChannelMask(channelConfig)
+      .setEncoding(encoding)
+      .build()
+    val recorderBuilder = AudioRecord.Builder()
+      .setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
+      .setAudioFormat(audioFormat)
+      .setBufferSizeInBytes(maxOf(minBufferBytes, frameBufferBytes * 4))
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+      recorderBuilder.setPrivacySensitive(true)
+    }
+    val recorder = recorderBuilder.build()
+    val actualSampleRate = recorder.sampleRate
 
     if (recorder.state != AudioRecord.STATE_INITIALIZED) {
       recorder.release()
@@ -151,7 +159,6 @@ class SpeakBuddyAudioModule : Module() {
     }
 
     val wallDurationMs = (SystemClock.elapsedRealtime() - startElapsedMs).toInt()
-    val actualSampleRate = recorder.sampleRate
     val rms = if (totalSamples > 0) sqrt(squareSum / totalSamples) else 0.0
     val stopReason = session.stopReason.get() ?: "duration_reached"
 
@@ -159,6 +166,7 @@ class SpeakBuddyAudioModule : Module() {
       "requestedDurationMs" to requestedDurationMs,
       "wallDurationMs" to wallDurationMs,
       "sampleRateHz" to actualSampleRate,
+      "privacySensitiveCapture" to (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R),
       "channelCount" to 1,
       "bitsPerSample" to 16,
       "frameDurationMs" to FRAME_DURATION_MS,
