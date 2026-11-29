@@ -6,7 +6,10 @@ All notable project changes are documented here.
 
 ### Added
 - Onboarding domain regression suite using Node's built-in test runner and the installed TypeScript compiler API.
-- CI step to run onboarding regression tests.
+- Shared route-guard helpers and automated regression tests for first-launch, incomplete onboarding, diagnostic and Learn destinations.
+- Development-only Android native-storage QA screen, linked from Me, backed by a dedicated SQLite database and synthetic learner data.
+- Repository factory injection so the same learner-profile persistence logic can be exercised against an isolated QA database without touching the production learner profile.
+- CI step to run onboarding and route-guard regression tests.
 - Expo prebuild and Android debug APK assembly steps in CI, with APK artifact upload on success.
 - CI web bundle export to validate SQLite WebAssembly asset resolution.
 - Welcome and privacy first-run screens.
@@ -22,13 +25,15 @@ All notable project changes are documented here.
 - Added Cross-Origin-Embedder-Policy and Cross-Origin-Opener-Policy headers to Metro development middleware for SharedArrayBuffer.
 - Corrected SQLite repository SQL quoting after TypeScript CI identified invalid string delimiters.
 - Corrected the onboarding progress indicator percentage width type identified by TypeScript CI.
+- Avoided nesting a second scroll container inside the Me screen while adding the development-only QA entry point.
 
 ### Verification
 - CI run 46268257730 passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
 - CI run 46269270153 passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
 - CI run 46269526434 passed onboarding domain regression tests.
 - CI run 46269818251 assembled and uploaded the native Android debug APK artifact speakbuddy-android-debug.
-- CI run 46277274650 passed Android and web bundle export steps; the full run's native build steps were still in progress at the time of this entry.
+- CI run 46277274650 passed Android and web bundle export steps; the full run's native Gradle completion and artifact upload were not confirmed at last check.
+- Route-guard regression suite and native QA screen have been added; their new CI outcome and Android runtime checks are pending verification.
 - Emulator/device tests and accessibility checks remain outstanding.
 - npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
 
