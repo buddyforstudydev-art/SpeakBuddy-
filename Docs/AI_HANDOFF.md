@@ -15,8 +15,7 @@ Active branch: feat/android-frontend-foundation
 8. Docs/IMPLEMENTATION_STATUS.md — current milestone state and evidence.
 
 ## Approved decisions
-- Android-first React Native + Expo development build + TypeScript.
-- Expo Router.
+- Android-first React Native + Expo development build + TypeScript, using Expo Router.
 - Five bottom tabs exactly as UI-UX-Instructions: Learn, Practice, Words, Progress, Me.
 - Midnight Luxe dark-first tokens and Ivory light palette.
 - Local-first product; SQLite is intended source of truth.
@@ -26,18 +25,19 @@ Active branch: feat/android-frontend-foundation
 ## Current code baseline
 Milestone 1 adds Expo config, package manifest and npm lockfile, strict TypeScript config, NativeWind/Tailwind Metro and Babel config, Expo Router root and five tab routes, shared design tokens/theme hook, reusable screen/text/glass card/primary button/feature placeholder components, and a presentation-only Learn starter screen.
 
-The root route app/index.tsx redirects / to /(tabs)/learn.
+The root route app/index.tsx redirects / to /(tabs)/learn. Practice, Words, Progress and Me remain placeholders. The Learn screen's Start a lesson control remains intentionally inert until its real flow is implemented.
 
-A GitHub Actions workflow at .github/workflows/android-foundation.yml now runs npm ci, Expo Doctor, TypeScript, ESLint and an Android JavaScript bundle export on pushes to this branch and pull requests targeting main. Review the actual workflow run before marking these checks complete.
-
-The starter is not a completed product feature. Practice, Words, Progress and Me are placeholders.
+## CI workflow and latest fix
+.github/workflows/android-foundation.yml runs npm ci, Expo Doctor, TypeScript, ESLint and Android JS bundle export. The first complete run (46180139646) passed dependency installation, Expo Doctor (18/18) and TypeScript. ESLint found an unescaped apostrophe in the Learn screen and an unused `spacing` import. Both were corrected. CI Node was moved to 22.13.0 because the installed eslint-config-expo dependency requires Node >=22.13.0. Check the latest workflow run before marking the remaining checks passed.
 
 ## Known limitations
 - No native Android Gradle build or emulator/device test is confirmed.
 - No SQLite schema/repository, onboarding persistence, authentication, AI runtime, audio capture, model pack manager or real learning flows are implemented.
-- Start lesson is intentionally inert until its destination/workflow is implemented.
 - CI Android bundle export does not replace a native debug APK build.
-- Validate Expo SDK and NativeWind compatibility from Expo Doctor and runtime results; do not infer success from the manifest.
+- `npm ci` reported 17 audit findings (12 moderate, 5 high); inspect dependency paths before changing Expo/React Native versions or applying automatic fixes.
 
 ## Next task
-Complete Milestone 1 verification using the workflow results. Fix all install, Expo Doctor, TypeScript, lint and bundle failures. Then generate/build the native Android debug app and run emulator/device smoke tests for the root redirect, five tabs, safe areas, theme, Android back behaviour and accessibility. Update this handoff and implementation status with actual evidence. Begin Milestone 2 only after Milestone 1 is verified.
+1. Confirm the new CI run passes ESLint and Android bundle export; fix any diagnostics without weakening lint rules.
+2. Review the npm audit findings and determine whether they affect production dependencies or only tooling; avoid breaking upgrades.
+3. Generate/build the native Android debug app and run emulator/device smoke tests for root redirect, five tabs, safe areas, theme, Android back behaviour and accessibility.
+4. Update status and this handoff with actual evidence. Start Milestone 2 only after Milestone 1 is verified.
