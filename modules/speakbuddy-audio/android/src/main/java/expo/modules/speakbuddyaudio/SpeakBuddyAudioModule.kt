@@ -99,6 +99,10 @@ class SpeakBuddyAudioModule : Module() {
       recorder.release()
       throw IllegalStateException("Android could not initialize a 16 kHz mono microphone input.")
     }
+    if (actualSampleRate != SAMPLE_RATE_HZ) {
+      recorder.release()
+      throw IllegalStateException("Android reported $actualSampleRate Hz instead of the required 16,000 Hz.")
+    }
 
     val session = CaptureSession(recorder)
     synchronized(captureLock) {
