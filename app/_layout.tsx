@@ -17,6 +17,7 @@ function RootNavigator() {
         <Stack.Screen name="onboarding" />
         <Stack.Screen name="diagnostic" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="dev/native-storage-check" />
       </Stack>
     </>
   );
