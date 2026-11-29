@@ -46,7 +46,7 @@ The parent specification's proposed sequence is five tasks: personal response (2
 - Workflow: .github/workflows/android-foundation.yml.
 - CI run 46268257730 at commit 30d81c8811429c69d71738025100be9cc30d8db0 passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
 - The first Milestone 2 CI attempt at commit e6d8ea2 failed TypeScript due escaped backticks in the SQLite repository SQL strings. Those strings were rewritten with normal quoted SQL in commit 29ddb55.
-- The next CI attempt at commit 29ddb559447dd6a5e2717d05a462b56d971595ff then identified a percentage width type error in app/onboarding.tsx. That was corrected in commit ceceaecdc387170e83df862927edcb171d226713. Check run 46269270153 before treating the current code as verified.
+- The next CI attempt at commit 29ddb559447dd6a5e2717d05a462b56d971595ff identified a percentage width type error in app/onboarding.tsx. That was corrected in commit ceceaecdc387170e83df862927edcb171d226713. CI run 46269270153 then passed all steps: npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
 - CI Android bundle export does not prove a native Gradle build or runtime behaviour.
 
 ## Known limitations
@@ -57,9 +57,8 @@ The parent specification's proposed sequence is five tasks: personal response (2
 - No auth, remote account, cloud sync, server AI or learner-data API is part of this implementation.
 
 ## Next tasks
-1. Verify the corrected Milestone 2 commit in CI; fix diagnostics without weakening lint or type safety.
-2. Add focused tests for onboarding validation, restart/resume and SQLite repository behaviour where the test environment supports native SQLite.
-3. Complete the Milestone 1 native Android build and emulator/device foundation checks.
-4. Run a separate native speech/runtime feasibility spike on a representative low-end Android device before implementing the actual diagnostic.
-5. Implement diagnostic task execution only after the local audio/STT adapter and evidence/confidence contracts are proven. Do not infer CEFR from self-reported comfort or a low-confidence transcript.
-6. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
+1. Add focused tests for onboarding validation, restart/resume and SQLite repository behaviour where the test environment supports native SQLite.
+2. Complete the Milestone 1 native Android build and emulator/device foundation checks.
+3. Run a separate native speech/runtime feasibility spike on a representative low-end Android device before implementing the actual diagnostic.
+4. Implement diagnostic task execution only after the local audio/STT adapter and evidence/confidence contracts are proven. Do not infer CEFR from self-reported comfort or a low-confidence transcript.
+5. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
