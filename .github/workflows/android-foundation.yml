@@ -70,6 +70,9 @@ jobs:
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 
+      - name: Export web bundle (SQLite WASM resolution)
+        run: npx expo export --platform web --output-dir dist/web
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
