@@ -93,6 +93,7 @@ export default function SpeechCaptureCheckScreen() {
       result.bitsPerSample === 16 &&
       result.completeFramesCaptured > 0 &&
       result.partialSamples === 0 &&
+      result.peak > 0 &&
       !result.rawAudioPersisted &&
       !result.rawPcmReturnedToJavaScript,
   );
@@ -113,7 +114,7 @@ export default function SpeechCaptureCheckScreen() {
           After you tap Start, Android asks for microphone permission. The native module then captures up to five seconds in memory, measures the PCM frames and releases the microphone.
         </AppText>
         <AppText muted>
-          No audio file is created. Raw samples stay inside the Android module and are not passed to JavaScript, transcribed, scored or sent over the network.
+          Speak normally while the test runs so the input meter can detect a signal. No audio file is created. Raw samples stay inside the Android module and are not passed to JavaScript, transcribed, scored or sent over the network.
         </AppText>
         <View style={styles.specification}>
           <View style={styles.specRow}>
