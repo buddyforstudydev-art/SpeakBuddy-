@@ -1,6 +1,6 @@
 # SpeakBuddy — Testing Strategy and Acceptance Criteria
 
-**Status:** [PROPOSED] test plan. No source/test tree or CI configuration was present in the audited default branch.
+**Status:** [PROPOSED] test plan grounded in the parent pack; native runtime results must be recorded separately from CI unit-test results.
 
 ## 1. Quality goals
 
@@ -19,9 +19,9 @@ Parent-pack latency, crash-free and model-accuracy figures are provisional targe
 
 | Level | Coverage |
 |---|---|
-| Unit | Domain rules, assessment scoring, adaptation triggers, vocabulary scheduling, validation and state machines |
+| Unit | Domain rules, assessment scoring, adaptation triggers, vocabulary scheduling, validation, shared route guards and state machines |
 | Component | Navigation guards, activity controls, audio states, pack status, permission messaging |
-| Integration | SQLite transactions/migrations, native adapters, pack download/verify/install, notification scheduler |
+| Integration | SQLite transactions/migrations, native repository persistence, process-restart recovery, native adapters, pack download/verify/install, notification scheduler |
 | End-to-end | First launch, onboarding, placement, plan, lesson, talk, review, progress and deletion |
 | Device/system | Android versions, RAM tiers, process death, interruptions, thermal/memory pressure, audio routes |
 | Security/privacy | Network inspection, malformed packs, prompt injection, telemetry consent, log redaction |
@@ -33,9 +33,25 @@ Parent-pack latency, crash-free and model-accuracy figures are provisional targe
 ### Activation and onboarding
 - Five answers persist across app kill.
 - Incomplete answers are not silently submitted.
+- Onboarding resumes at the first unanswered required question.
+- Shared route resolver sends a new learner to Welcome, an incomplete learner to Onboarding, a completed learner to Diagnostic until deferral, and a deferred learner to Learn.
+- The learner-tab guard blocks incomplete profiles.
 - Mic prompt appears only when the first speaking activity begins.
 - Learner can understand privacy/local-processing notice.
 - First spoken sentence activation is measured against the stated two-minute target.
+
+### Native storage QA harness
+The development-only route Me → Open local storage checks must run on an Android development build. It uses speakbuddy-native-qa.db, a separate persistent database containing synthetic data, and runs the same repository implementation as the production learner profile without touching speakbuddy.db.
+
+The harness checks:
+- Save and restore an incomplete draft.
+- Reject onboarding completion when required answers are missing.
+- Persist all five answers and the completion flag.
+- Resolve the completed profile to Diagnostic before deferral.
+- Persist diagnostic deferral and resolve to Learn.
+- Use the same tab-access guard as the tab layout.
+
+For process-restart acceptance, complete one run, force-stop the Android app from system settings, relaunch, and open the QA screen again without Fast Refresh. Only report restart success if the prior runtime checkpoint differs and the completed/deferred synthetic learner profile remains in the test database. The test harness is not considered passed until this manual Android check has been executed and recorded.
 
 ### Diagnostic
 - Three-minute assessment can complete offline with required packs.
