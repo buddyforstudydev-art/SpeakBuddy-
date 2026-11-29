@@ -95,6 +95,11 @@ jobs:
       - name: Generate Android native project
         run: npx expo prebuild --platform android --non-interactive --no-install
 
+      - name: Verify local speech module autolinking
+        run: |
+          npx expo-modules-autolinking resolve --platform android > "$RUNNER_TEMP/android-modules.json"
+          grep -q "SpeakBuddyAudioModule" "$RUNNER_TEMP/android-modules.json"
+
       - name: Assemble Android debug APK
         run: cd android && ./gradlew assembleDebug --no-daemon
 
