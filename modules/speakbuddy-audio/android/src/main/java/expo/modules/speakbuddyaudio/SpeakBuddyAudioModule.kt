@@ -143,6 +143,9 @@ class SpeakBuddyAudioModule : Module() {
           throw IllegalStateException("Android microphone read failed with code $samplesRead.")
         }
       }
+      if (!session.cancelled.get()) {
+        session.stopReason.compareAndSet(null, "duration_reached")
+      }
     } finally {
       try {
         if (recorder.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
