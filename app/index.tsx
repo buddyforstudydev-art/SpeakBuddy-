@@ -6,12 +6,11 @@ import { AppText } from '@/components/AppText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { loadLearnerProfile } from '@/data/learnerProfileRepository';
-
-type Destination = '/welcome' | '/onboarding' | '/diagnostic' | '/(tabs)/learn';
+import { resolveInitialDestination, type InitialDestination } from '@/navigation/guards';
 
 export default function IndexRoute() {
   const { colors } = useSpeakBuddyTheme();
-  const [destination, setDestination] = useState<Destination | null>(null);
+  const [destination, setDestination] = useState<InitialDestination | null>(null);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
@@ -19,11 +18,7 @@ export default function IndexRoute() {
     let active = true;
     loadLearnerProfile()
       .then((profile) => {
-        if (!active) return;
-        if (!profile) setDestination('/welcome');
-        else if (!profile.onboardingCompleted) setDestination('/onboarding');
-        else if (profile.diagnosticStatus === 'not_started') setDestination('/diagnostic');
-        else setDestination('/(tabs)/learn');
+        if (active) setDestination(resolveInitialDestination(profile));
       })
       .catch(() => {
         if (active) setError(true);
