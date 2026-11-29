@@ -14,7 +14,7 @@ The active implementation branch is feat/android-frontend-foundation. The reposi
 
 The first-run welcome, privacy notice and five-answer onboarding are implemented with local SQLite draft persistence. A diagnostic briefing is present, but the offline speech engine and scoring pipeline are not connected; the app does not yet run the spoken assessment or assign a placement level.
 
-The Learn route contains starter presentation content. Practice, Words, Progress and Me remain explicit placeholders. No AI, lesson progression, vocabulary review, model-pack download or backend workflow is claimed as implemented.
+The Learn route contains starter presentation content. Practice, Words, Progress and Me remain placeholders. No AI, lesson progression, vocabulary review, model-pack download or backend workflow is claimed as implemented.
 
 ## Requirements
 
@@ -32,6 +32,14 @@ The Learn route contains starter presentation content. Practice, Words, Progress
 6. Onboarding domain tests: npm run test:onboarding
 
 Use an Expo development build for native AI modules. Expo Go is not the target runtime for native speech/model integration.
+
+## Local web preview (developer use only)
+
+To run the current UI in a browser:
+
+    npx expo start --web --clear
+
+Metro registers .wasm assets and adds the browser isolation headers required by the expo-sqlite web worker. If deploying a web build, configure Cross-Origin-Embedder-Policy: credentialless and Cross-Origin-Opener-Policy: same-origin response headers on the production host. This preview does not indicate web-platform release parity; Android remains the supported product target.
 
 ## Product and engineering source of truth
 
