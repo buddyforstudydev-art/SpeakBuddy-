@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { hasCompletedOnboarding } from '@/data/learnerProfileRepository';
+import { canEnterLearnerTabs } from '@/navigation/guards';
 
 const tabIcons = {
   learn: ['home', 'home-outline'],
@@ -25,7 +26,7 @@ export default function TabLayout() {
     hasCompletedOnboarding()
       .then((complete) => {
         if (!active) return;
-        if (!complete) router.replace('/welcome');
+        if (!canEnterLearnerTabs(complete)) router.replace('/welcome');
         else setReady(true);
       })
       .catch(() => {
