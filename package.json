@@ -8,7 +8,8 @@
     "android": "expo start --android",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
-    "test:onboarding": "node scripts/test-onboarding.mjs"
+    "test:onboarding": "node scripts/test-onboarding.mjs",
+    "test:route-guards": "node scripts/test-route-guards.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
