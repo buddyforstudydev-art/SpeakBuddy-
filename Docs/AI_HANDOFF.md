@@ -75,11 +75,12 @@ The parent specification proposes five tasks: personal response (20s), read alou
 - CI run 46269270153 passed npm ci, Expo Doctor, TypeScript, ESLint and Android bundle export.
 - CI run 46269526434 passed onboarding regression tests and standard checks.
 - CI run 46269818251 successfully assembled and uploaded native debug APK artifact speakbuddy-android-debug.
-- CI run 46277274650 passed Android and web bundle export steps, including SQLite WASM resolution; full native Gradle build status was not yet confirmed at last check.
-- The new route-guard test and native-storage QA harness have been pushed, but their CI outcome is not yet verified.
+- CI run 46277274650 passed Android and web bundle export steps, including SQLite WASM resolution, but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
+- The onboarding and route-guard suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 passed. This is not a substitute for running the repo's full CI workflow.
+- The new route-guard test and native-storage QA harness have been pushed; full repository CI for the latest branch state is not confirmed.
 
 ## Known limitations
-- No emulator or physical-device smoke test has been performed.
+- No emulator or physical-device smoke test has been performed; the isolated native SQLite persistence and app-process restart checks remain pending.
 - Native QA harness has not yet been run on an Android runtime; process-restart persistence is unverified.
 - No on-device speech runtime, audio capture, model pack manager, diagnostic scoring, plan generator or lesson workflow is implemented.
 - npm ci reported 17 audit findings (12 moderate, 5 high); inspect dependency paths before changing pinned Expo/React Native versions or applying automatic fixes.
