@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AppState, PermissionsAndroid, Platform, StyleSheet, View } from 'react-native';
+import { PermissionsAndroid, Platform, StyleSheet, View } from 'react-native';
 import { Redirect } from 'expo-router';
 
 import { AppText } from '@/components/AppText';
@@ -24,15 +24,8 @@ export default function SpeechCaptureCheckScreen() {
 
   useEffect(() => {
     mountedRef.current = true;
-    const subscription = AppState.addEventListener('change', (nextState) => {
-      if (nextState !== 'active') {
-        stopPcmCapture('screen_unmounted');
-      }
-    });
-
     return () => {
       mountedRef.current = false;
-      subscription.remove();
       stopPcmCapture('screen_unmounted');
     };
   }, []);
@@ -178,6 +171,10 @@ export default function SpeechCaptureCheckScreen() {
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>RMS / peak amplitude</AppText>
               <AppText tabularNums>{result.rms.toFixed(4)} / {result.peak.toFixed(4)}</AppText>
+            </View>
+            <View style={styles.specRow}>
+              <AppText variant="bodySmall" muted>Privacy-sensitive input</AppText>
+              <AppText>{result.privacySensitiveCapture ? 'Enabled' : 'Not supported by Android version'}</AppText>
             </View>
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>Stop reason</AppText>
