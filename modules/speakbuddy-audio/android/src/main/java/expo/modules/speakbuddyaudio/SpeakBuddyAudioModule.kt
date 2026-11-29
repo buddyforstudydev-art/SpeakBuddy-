@@ -57,8 +57,11 @@ class SpeakBuddyAudioModule : Module() {
   }
 
   private fun capturePcmDiagnostics(requestedDurationMs: Int): Map<String, Any> {
-    require(requestedDurationMs in MIN_CAPTURE_DURATION_MS..MAX_CAPTURE_DURATION_MS) {
-      "Capture duration must be between 1000 and 5000 milliseconds."
+    require(
+      requestedDurationMs in MIN_CAPTURE_DURATION_MS..MAX_CAPTURE_DURATION_MS &&
+        requestedDurationMs % FRAME_DURATION_MS == 0
+    ) {
+      "Capture duration must be between 1000 and 5000 milliseconds and a multiple of 30 ms."
     }
 
     val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
@@ -110,6 +113,7 @@ class SpeakBuddyAudioModule : Module() {
     var totalSamples = 0
     var peakAmplitude = 0
     var squareSum = 0.0
+    val targetSamples = SAMPLE_RATE_HZ * requestedDurationMs / 1_000
     val startElapsedMs = SystemClock.elapsedRealtime()
 
     try {
@@ -117,14 +121,12 @@ class SpeakBuddyAudioModule : Module() {
         recorder.startRecording()
       }
 
-      while (
-        !session.cancelled.get() &&
-        SystemClock.elapsedRealtime() - startElapsedMs < requestedDurationMs
-      ) {
+      while (!session.cancelled.get() && totalSamples < targetSamples) {
+        val requestedSamples = minOf(frameBuffer.size, targetSamples - totalSamples)
         val samplesRead = recorder.read(
           frameBuffer,
           0,
-          frameBuffer.size,
+          requestedSamples,
           AudioRecord.READ_BLOCKING
         )
 
@@ -143,7 +145,7 @@ class SpeakBuddyAudioModule : Module() {
           throw IllegalStateException("Android microphone read failed with code $samplesRead.")
         }
       }
-      if (!session.cancelled.get()) {
+      if (!session.cancelled.get() && totalSamples >= targetSamples) {
         session.stopReason.compareAndSet(null, "duration_reached")
       }
     } finally {
