@@ -4,7 +4,7 @@ let databasePromise: Promise<SQLiteDatabase> | null = null;
 
 export function getDatabase(): Promise<SQLiteDatabase> {
   if (!databasePromise) {
-    databasePromise = initializeDatabase().catch((error: unknown) => {
+    databasePromise = initializeDatabase('speakbuddy.db').catch((error: unknown) => {
       databasePromise = null;
       throw error;
     });
@@ -12,8 +12,22 @@ export function getDatabase(): Promise<SQLiteDatabase> {
   return databasePromise;
 }
 
-async function initializeDatabase(): Promise<SQLiteDatabase> {
-  const database = await openDatabaseAsync('speakbuddy.db');
+/**
+ * Opens a separate, persistent database for development-only native storage checks.
+ * The fixed filename is deliberately isolated from the learner's production database.
+ */
+export function openIsolatedDatabaseForTesting(databaseName: string): Promise<SQLiteDatabase> {
+  if (!__DEV__) {
+    throw new Error('Test databases are available only in development builds.');
+  }
+  if (databaseName !== 'speakbuddy-native-qa.db') {
+    throw new Error('Only the isolated SpeakBuddy native QA database can be opened here.');
+  }
+  return initializeDatabase(databaseName);
+}
+
+async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase> {
+  const database = await openDatabaseAsync(databaseName);
   await database.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
 
   const versionRow = await database.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
