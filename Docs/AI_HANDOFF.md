@@ -13,7 +13,9 @@ Active branch: feat/android-frontend-foundation
 6. Docs/Technical_Architecture_and_Database_Specification.md — SQLite and storage boundaries.
 7. Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md — proposed test strategy and acceptance gates.
 8. Docs/DECISIONS/ADR-001-android-app-foundation.md — accepted foundation decisions.
-9. Docs/IMPLEMENTATION_STATUS.md — current milestone state and evidence.
+9. Docs/DECISIONS/ADR-002-android-speech-capture-spike.md — capture spike scope and constraints.
+10. Docs/SPEECH_RUNTIME_FEASIBILITY_SPIKE.md — native PCM capture proof, inference options and device test procedure.
+11. Docs/IMPLEMENTATION_STATUS.md — current milestone state and evidence.
 
 ## Approved decisions
 - Android-first React Native + Expo development build + TypeScript, using Expo Router.
@@ -23,6 +25,7 @@ Active branch: feat/android-frontend-foundation
 - No mandatory remote account, cloud sync, cloud inference or speech/audio upload in MVP.
 - Hindi is the first reviewed MVP help language; other stored language preferences do not imply translated-content availability.
 - Admin web console, iOS parity and Phase 2/3 experiences are outside the current MVP implementation.
+- The native microphone work is a development-only feasibility spike; it does not enable the learner diagnostic or AI Talk.
 
 ## Current code baseline
 Milestone 1 provides Expo configuration, package manifest and npm lockfile, strict TypeScript, NativeWind/Tailwind configuration, Expo Router root and five tabs, design tokens/theme hook and reusable UI primitives. Practice, Words, Progress and Me remain feature-incomplete.
@@ -46,6 +49,27 @@ For an actual Android process-restart check, complete the run, force-stop SpeakB
 
 This is a harness, not proof that Android persistence has passed. The test must still be run on an Android emulator or physical development build. It uses synthetic data and the separate QA database; it does not use personal learner data.
 
+## Android speech input feasibility spike
+The local native module lives in modules/speakbuddy-audio and is Android-only. The development route /dev/speech-capture-check is linked from Me → Developer Tools.
+
+It requests Android RECORD_AUDIO permission only after the developer taps Start. Native AudioRecord requests 16 kHz mono 16-bit PCM and reads 480-sample / 30 ms frames for a maximum of five seconds. It returns only summary metadata (sample count, complete frames, trailing samples, duration, RMS/peak and stop reason); no audio file is created and raw PCM is not returned to JavaScript.
+
+Capture stops on duration limit, explicit stop, screen unmount, app backgrounding or native module destruction. Android 11/API 30+ uses AudioRecord's privacy-sensitive capture option. The module is a capture proof only: no VAD, STT, LLM, TTS or learner-facing placement exists.
+
+**Rebuild the native app after pulling** because the local Kotlin module and microphone permission require a new development binary:
+```powershell
+git switch feat/android-frontend-foundation
+git pull --ff-only origin feat/android-frontend-foundation
+npx expo run:android
+```
+
+Then open **Me → Open speech input feasibility**. Tap the five-second test and grant the permission prompt. Test at least one Tier L and one Tier M physical Android device. Deny permission in another run and background the app during capture in a separate run. Record device model, Android version, RAM tier and metadata, not spoken content.
+
+The requested 16 kHz rate is not guaranteed on every Android device. A successful Gradle build is not evidence that the physical device supports it. Do not silently substitute another rate and call it 16 kHz.
+
+## Model candidates — not yet integrated
+The parent-pack baseline remains quantized Whisper Base through whisper.cpp (Whisper Small for Tier H), Silero VAD, and the existing tutor/TTS choices. Official whisper.cpp Android JNI samples exist. sherpa-onnx has Android/Kotlin offline ASR/VAD/TTS examples and may be benchmarked as a comparator, but streaming Zipformer is Phase 2 in the parent pack. Do not replace the baseline without a documented product/architecture decision and model evaluation.
+
 ## SQLite web bundling fix
 The command npx expo start --web --clear previously failed because Metro did not recognize the WASM asset imported by expo-sqlite/web/worker.ts.
 
@@ -56,7 +80,7 @@ metro.config.js now:
 
 The workflow runs npx expo export --platform web --output-dir dist/web. That step passed in CI run 46277274650, confirming the previous WASM module resolution error no longer blocks Expo web bundling. Production hosting must set the same COEP/COOP headers; Metro development headers do not configure production hosting.
 
-For local Windows verification after pulling the branch:
+For local Windows web preview:
 1. Stop Metro with Ctrl+C.
 2. git fetch origin
 3. git switch feat/android-frontend-foundation
@@ -66,31 +90,31 @@ For local Windows verification after pulling the branch:
 This is a developer web preview only. The product remains Android-first; web release parity is not implied.
 
 ## Diagnostic boundary — do not fake completion
-The current build does not contain native microphone capture, offline STT, tutor runtime or calibrated scoring. The diagnostic screen therefore does not request microphone access, record audio, score the learner or assign a CEFR level. It presents the planned task structure and lets the learner continue to Learn while recording that the diagnostic was deferred.
+The normal diagnostic screen still does not request microphone access, record audio, score the learner or assign a CEFR level. It presents the planned task structure and lets the learner continue to Learn while recording that the diagnostic was deferred.
 
 The parent specification proposes five tasks: personal response (20s), read aloud (25s), listening response (30s), description (45s), and follow-up (40s), with remaining time for instructions and transitions. These are proposed timings, not validated performance data.
 
-## CI evidence
+## CI evidence and current verification
 - CI run 46268257730 passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
 - CI run 46269270153 passed npm ci, Expo Doctor, TypeScript, ESLint and Android bundle export.
 - CI run 46269526434 passed onboarding regression tests and standard checks.
 - CI run 46269818251 successfully assembled and uploaded native debug APK artifact speakbuddy-android-debug.
 - CI run 46277274650 passed Android and web bundle export steps, including SQLite WASM resolution, but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
-- The onboarding and route-guard suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 passed. This is not a substitute for running the repo's full CI workflow.
-- The new route-guard test and native-storage QA harness have been pushed; full repository CI for the latest branch state is not confirmed.
+- Onboarding and route-guard suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 passed. This is not a substitute for full repository CI.
+- The native speech module, development capture screen and Android Autolinking CI gate have been added; full CI for this branch state and physical-device capture results are pending.
 
 ## Known limitations
-- No emulator or physical-device smoke test has been performed; the isolated native SQLite persistence and app-process restart checks remain pending.
-- Native QA harness has not yet been run on an Android runtime; process-restart persistence is unverified.
-- No on-device speech runtime, audio capture, model pack manager, diagnostic scoring, plan generator or lesson workflow is implemented.
+- The isolated native SQLite persistence and process-restart checks remain unverified on Android.
+- The PCM capture proof has not yet been built and run on a physical Android device; 16 kHz may not be supported on every device.
+- No offline speech-recognition runtime, tutor model, TTS, model pack manager, diagnostic scoring, plan generator or lesson workflow is implemented.
 - npm ci reported 17 audit findings (12 moderate, 5 high); inspect dependency paths before changing pinned Expo/React Native versions or applying automatic fixes.
 - SQLCipher and encryption-at-rest are not enabled or claimed.
 - No remote account, cloud sync, server AI or learner-data API is part of this implementation.
 
 ## Next tasks
-1. Verify the new CI run, route-guard tests, TypeScript, lint, Expo Doctor, Android/web bundles and APK build.
-2. Run Me → Open local storage checks on Android; confirm the synthetic SQLite checks pass, then force-stop/relaunch to verify persistence.
-3. Complete emulator/physical-device foundation checks, TalkBack and large-font validation.
-4. Run a native speech/runtime feasibility spike on a representative low-end Android device before implementing the actual diagnostic.
+1. Verify the latest CI run, especially local-module autolinking, TypeScript, lint, web/Android bundle exports and Android Gradle assembly.
+2. Run the PCM capture check on at least one Tier L and one Tier M physical Android device; also test permission denial and background-stop.
+3. Complete the SQLite QA, emulator/device foundation checks, TalkBack and large-font validation.
+4. If capture meets the device gate, integrate a small offline STT adapter with the parent-pack Whisper baseline and measure WER, target-word recall, confidence and latency before adding scoring.
 5. Implement diagnostic execution only after local audio/STT adapters and evidence/confidence contracts are proven. Never infer CEFR from self-reported comfort or low-confidence transcripts.
 6. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
