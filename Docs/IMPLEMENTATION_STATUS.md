@@ -43,6 +43,8 @@ Current scope: Milestones 0–2.
 
 A successful Android JavaScript bundle export is not equivalent to a native APK build or a device test.
 
+- [x] Milestone 2 static CI validation — run 46269270153 passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export at commit ceceaecdc387170e83df862927edcb171d226713.
+
 ## Milestone 2 implementation evidence
 - [x] Welcome and product-introduction route.
 - [x] Privacy notice that distinguishes current build behaviour from intended on-device speech processing.
