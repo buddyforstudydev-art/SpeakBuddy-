@@ -165,7 +165,7 @@ export default function OnboardingScreen() {
         <AppText variant="caption" muted>STEP {step + 1} OF 5</AppText>
       </View>
       <View style={[styles.progressTrack, { backgroundColor: colors.border }]}>
-        <View style={[styles.progressFill, { backgroundColor: colors.gold, width: ((step + 1) * 20) + '%' }]} />
+        <View style={[styles.progressFill, { backgroundColor: colors.gold, width: `${(step + 1) * 20}%` as `${number}%` }]} />
       </View>
       <View style={styles.heading}>
         <AppText variant="display">{questionTitles[step]}</AppText>
