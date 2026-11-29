@@ -11,7 +11,7 @@ import {
   capturePcmDiagnostics,
   stopPcmCapture,
   type PcmCaptureDiagnostics,
-} from '../../modules/speakbuddy-audio';
+} from '../../modules/speakbuddy-audio/index';
 
 export default function SpeechCaptureCheckScreen() {
   const { colors } = useSpeakBuddyTheme();
