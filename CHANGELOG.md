@@ -32,8 +32,9 @@ All notable project changes are documented here.
 - CI run 46269270153 passed npm ci, Expo Doctor (18/18), TypeScript, ESLint and Android JavaScript bundle export.
 - CI run 46269526434 passed onboarding domain regression tests.
 - CI run 46269818251 assembled and uploaded the native Android debug APK artifact speakbuddy-android-debug.
-- CI run 46277274650 passed Android and web bundle export steps; the full run's native Gradle completion and artifact upload were not confirmed at last check.
-- Route-guard regression suite and native QA screen have been added; their new CI outcome and Android runtime checks are pending verification.
+- CI run 46277274650 passed Android and web bundle exports but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
+- Onboarding and route-guard regression suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 test cases passed. This does not replace full repository CI.
+- Route-guard regression suite and native QA screen have been added; latest full CI and Android runtime checks are pending verification.
 - Emulator/device tests and accessibility checks remain outstanding.
 - npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
 
