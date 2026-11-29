@@ -31,7 +31,7 @@ Current scope: Milestones 0–2 and Android speech input feasibility spike.
 - [x] Web bundle export passed in CI run 46277274650 after adding SQLite WASM asset handling to Metro.
 - [x] Native Android debug APK successfully assembled and uploaded as speakbuddy-android-debug in CI run 46269818251 (58,897,027 bytes).
 - [x] Onboarding and route-guard unit suites executed together in an isolated Node test harness: 9/9 cases passed. Full repository CI validation is still pending.
-- [ ] Latest full CI run, including local native speech-module autolinking and Gradle compilation.
+- [ ] Follow-up full CI run 46294080050, including Expo Doctor, local native speech-module autolinking and Gradle compilation.
 - [ ] Native isolated SQLite self-test run on Android development build.
 - [ ] Process-restart persistence confirmed by force-stopping and relaunching the Android app.
 - [ ] PCM capture-format check on a Tier L physical device.
@@ -73,6 +73,13 @@ A successful web export or native APK assembly is not equivalent to browser runt
 - [ ] Whisper.cpp / sherpa-onnx model evaluation; no ASR runtime or speech model has been added yet.
 
 The spike is input-capture feasibility only. It does not implement VAD, transcription, tutor inference, TTS, pronunciation scoring, diagnostic placement or learner-facing speaking functionality. Android 16 kHz capture is not guaranteed on every device and must be measured on representative hardware.
+
+## Native project generation policy (CNG)
+- `android/` and `ios/` are generated native project directories and are ignored by Git.
+- The repository tracks app configuration and local Expo modules under `modules/`; Expo Prebuild regenerates the Android project from those sources.
+- CI runs Expo Doctor before Prebuild, then runs `npx expo prebuild --platform android --non-interactive --no-install`, verifies local module autolinking and assembles the debug APK.
+- CI run 46293732360 failed at Expo Doctor because a generated `android/` project was committed while `app.json` also used Prebuild config. The generated project was removed from source control and the ignore policy corrected. Follow-up CI run 46294080050 was queued; its result was not yet available when this status was written.
+- Local native development uses `npx expo run:android`, which regenerates `android/` when needed. Native module code remains tracked under `modules/speakbuddy-audio`.
 
 ## Web preview configuration
 - metro.config.js preserves NativeWind and registers .wasm as a Metro asset extension for expo-sqlite web.
