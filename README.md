@@ -33,6 +33,16 @@ The Learn route contains starter presentation content. Practice, Words, Progress
 
 Use an Expo development build for native AI modules. Expo Go is not the target runtime for native speech/model integration.
 
+## Native Android development
+
+The repository uses Expo Continuous Native Generation. The `android/` and `ios/` folders are generated and ignored by Git; the tracked source of truth is `app.json`, Expo plugins and local native modules under `modules/`.
+
+To build or rebuild the Android development client after pulling native module changes:
+
+    npx expo run:android
+
+Expo CLI generates the Android project through Prebuild when it is absent, then builds and installs the development app. Do not commit generated `android/` or `ios/` directories.
+
 ## Local web preview (developer use only)
 
 To run the current UI in a browser:
