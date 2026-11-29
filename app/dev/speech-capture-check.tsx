@@ -21,6 +21,7 @@ export default function SpeechCaptureCheckScreen() {
   const [result, setResult] = useState<PcmCaptureDiagnostics | null>(null);
   const [error, setError] = useState('');
   const mountedRef = useRef(true);
+  const busyRef = useRef(false);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -31,8 +32,9 @@ export default function SpeechCaptureCheckScreen() {
   }, []);
 
   const startCapture = useCallback(async () => {
-    if (Platform.OS !== 'android' || busy) return;
+    if (Platform.OS !== 'android' || busyRef.current) return;
 
+    busyRef.current = true;
     setBusy(true);
     setCapturing(false);
     setResult(null);
@@ -73,8 +75,9 @@ export default function SpeechCaptureCheckScreen() {
         setCapturing(false);
         setBusy(false);
       }
+      busyRef.current = false;
     }
-  }, [busy]);
+  }, []);
 
   const stopCapture = useCallback(() => {
     stopPcmCapture('user');
@@ -154,23 +157,23 @@ export default function SpeechCaptureCheckScreen() {
           <View style={styles.specification}>
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>Actual sample rate</AppText>
-              <AppText tabularNums>{result.sampleRateHz.toLocaleString()} Hz</AppText>
+              <AppText>{result.sampleRateHz.toLocaleString()} Hz</AppText>
             </View>
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>Captured duration</AppText>
-              <AppText tabularNums>{Math.round(result.capturedAudioDurationMs)} ms</AppText>
+              <AppText>{Math.round(result.capturedAudioDurationMs)} ms</AppText>
             </View>
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>Complete 30 ms frames</AppText>
-              <AppText tabularNums>{result.completeFramesCaptured}</AppText>
+              <AppText>{result.completeFramesCaptured}</AppText>
             </View>
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>Partial trailing samples</AppText>
-              <AppText tabularNums>{result.partialSamples}</AppText>
+              <AppText>{result.partialSamples}</AppText>
             </View>
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>RMS / peak amplitude</AppText>
-              <AppText tabularNums>{result.rms.toFixed(4)} / {result.peak.toFixed(4)}</AppText>
+              <AppText>{result.rms.toFixed(4)} / {result.peak.toFixed(4)}</AppText>
             </View>
             <View style={styles.specRow}>
               <AppText variant="bodySmall" muted>Privacy-sensitive input</AppText>
