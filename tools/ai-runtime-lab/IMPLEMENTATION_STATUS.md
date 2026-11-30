@@ -91,7 +91,7 @@ cd tools/ai-runtime-lab
 npm install
 npm test
 npm run typecheck
-npx expo doctor
+npx expo-doctor
 \`\`\`
 
 Android build, once the Android SDK/JDK are configured:
