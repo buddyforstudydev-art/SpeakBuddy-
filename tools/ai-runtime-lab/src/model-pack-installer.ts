@@ -140,9 +140,13 @@ async function installModelPackInternal(
 
   const artifact = getConfiguredModelPack(packId);
   const locations = getFileLocations(packId, artifact.fileName);
-  const savedPartialBytes = locations.partialFile.exists
-    ? Math.min(locations.partialFile.size, artifact.expectedSizeBytes)
+  const partialSize = locations.partialFile.exists
+    ? locations.partialFile.size
     : 0;
+  const savedPartialBytes =
+    partialSize > 0 && partialSize <= artifact.expectedSizeBytes
+      ? partialSize
+      : 0;
   const remainingBytes = artifact.expectedSizeBytes - savedPartialBytes;
 
   if (Paths.availableDiskSpace < remainingBytes) {
