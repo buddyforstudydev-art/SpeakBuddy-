@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-11-29
+Updated: 2026-11-30
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -85,7 +85,7 @@ metro.config.js now:
 - Preserves NativeWind's Metro configuration.
 - Wraps existing Metro development middleware and sets Cross-Origin-Embedder-Policy: credentialless plus Cross-Origin-Opener-Policy: same-origin, required by the SQLite web worker for SharedArrayBuffer.
 
-The workflow runs npx expo export --platform web --output-dir dist/web. That step passed in CI run 46277274650, confirming the previous WASM module resolution error no longer blocks Expo web bundling. Production hosting must set the same COEP/COOP headers; Metro development headers do not configure production hosting.
+The workflow runs npx expo export --platform web --output-dir dist/web. Web export passed in CI run 46295805278. A separate browser runtime error showed the developer capture screen was resolving the native audio module entry on web; commit ace895622b13c07346ab3d8c4450ca32b7de9695 changes the import to an explicit platform-resolvable module entry, allowing Metro to select index.web.ts. Local browser verification after pulling remains outstanding. Production hosting must set the same COEP/COOP headers; Metro development headers do not configure production hosting.
 
 For local Windows web preview:
 1. Stop Metro with Ctrl+C.
@@ -108,7 +108,7 @@ The parent specification proposes five tasks: personal response (20s), read alou
 - CI run 46269818251 successfully assembled and uploaded native debug APK artifact speakbuddy-android-debug.
 - CI run 46277274650 passed Android and web bundle export steps, including SQLite WASM resolution, but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
 - Onboarding and route-guard suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 passed. This is not a substitute for full repository CI.
-- The native speech module, development capture screen and Android Autolinking CI gate have been added. CI run 46293732360 failed only at Expo Doctor because of the generated native folder/config mismatch; the follow-up run 46294080050 was queued after the CNG cleanup. Physical-device capture results remain pending.
+- The native speech module, development capture screen and Android Autolinking CI gate have been added. CI run 46295805278 passed the full workflow, including web export, Prebuild, native autolinking, Gradle APK assembly and artifact upload. The web native-module resolution fix is commit ace895622b13c07346ab3d8c4450ca32b7de9695. Physical-device capture results remain pending.
 
 ## Known limitations
 - The isolated native SQLite persistence and process-restart checks remain unverified on Android.
@@ -119,9 +119,9 @@ The parent specification proposes five tasks: personal response (20s), read alou
 - No remote account, cloud sync, server AI or learner-data API is part of this implementation.
 
 ## Next tasks
-1. Verify the latest CI run, especially local-module autolinking, TypeScript, lint, web/Android bundle exports and Android Gradle assembly.
-2. Run the PCM capture check on at least one Tier L and one Tier M physical Android device; also test permission denial and background-stop.
-3. Complete the SQLite QA, emulator/device foundation checks, TalkBack and large-font validation.
-4. If capture meets the device gate, integrate a small offline STT adapter with the parent-pack Whisper baseline and measure WER, target-word recall, confidence and latency before adding scoring.
+1. CI run 46295805278 is verified successful: Expo Doctor, TypeScript, lint, regression suites, Android/web exports, Prebuild, speech-module autolinking, Gradle APK assembly and artifact upload all passed.
+2. User/device gate: install the new development build and run PCM capture on at least one Tier L and one Tier M physical Android device; also test permission denial and app-background stop. Record only device metadata and numeric diagnostics, never spoken content.
+3. Complete native SQLite QA, force-stop/relaunch persistence, emulator/device foundation checks, TalkBack and large-font validation.
+4. Only after capture passes the device gate, integrate a small offline STT adapter using the parent-pack quantized Whisper baseline; measure WER, target-word recall, confidence precision and latency before any learner scoring.
 5. Implement diagnostic execution only after local audio/STT adapters and evidence/confidence contracts are proven. Never infer CEFR from self-reported comfort or low-confidence transcripts.
 6. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
