@@ -1,6 +1,6 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
 Current scope: Milestones 0–2 and Android speech input feasibility spike.
@@ -31,8 +31,8 @@ Current scope: Milestones 0–2 and Android speech input feasibility spike.
 - [x] Web bundle export passed in CI run 46277274650 after adding SQLite WASM asset handling to Metro.
 - [x] Native Android debug APK successfully assembled and uploaded as speakbuddy-android-debug in CI run 46269818251 (58,897,027 bytes).
 - [x] Onboarding and route-guard unit suites executed together in an isolated Node test harness: 9/9 cases passed. Full repository CI validation is still pending.
-- [x] CI run 46294174339 passed Expo Doctor, TypeScript, ESLint, onboarding and route-guard suites, Android/web exports, native Prebuild and local speech-module autolinking.
-- [ ] CI run 46294174339 Android Gradle APK assembly and artifact upload (in progress at last check).
+- [x] CI run 46294174339 completed successfully, including Android Gradle APK assembly and artifact upload.
+- [x] CI run 46295805278 passed Expo Doctor, TypeScript, ESLint, onboarding and route-guard suites, Android/web exports, native Prebuild, local speech-module autolinking, Android Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`: 58,903,659 bytes.
 - [ ] Native isolated SQLite self-test run on Android development build.
 - [ ] Process-restart persistence confirmed by force-stopping and relaunching the Android app.
 - [ ] PCM capture-format check on a Tier L physical device.
@@ -67,7 +67,7 @@ A successful web export or native APK assembly is not equivalent to browser runt
 - [x] Native module returns summary statistics only; raw PCM is not returned to JavaScript and no audio file is created.
 - [x] Module cancels capture on explicit stop, screen exit, app backgrounding and module destruction.
 - [x] Android 11/API 30+ uses AudioRecord's privacy-sensitive capture option.
-- [ ] Expo Autolinking verification and native Gradle build in CI.
+- [x] Expo Autolinking verification and native Gradle build in CI (runs 46294174339 and 46295805278).
 - [ ] Capture-format test on a Tier L physical Android device.
 - [ ] Capture-format test on a Tier M physical Android device.
 - [ ] Permission-denial and background-stop behaviour observed on-device.
@@ -79,13 +79,13 @@ The spike is input-capture feasibility only. It does not implement VAD, transcri
 - `android/` and `ios/` are generated native project directories and are ignored by Git.
 - The repository tracks app configuration and local Expo modules under `modules/`; Expo Prebuild regenerates the Android project from those sources.
 - CI runs Expo Doctor before Prebuild, then runs `npx expo prebuild --platform android --non-interactive --no-install`, verifies local module autolinking and assembles the debug APK.
-- CI run 46293732360 failed at Expo Doctor because a generated `android/` project was committed while `app.json` also used Prebuild config. The generated project was removed from source control and the ignore policy corrected. Follow-up CI run 46294080050 was queued; its result was not yet available when this status was written.
+- CI run 46293732360 exposed the generated-project/CNG mismatch. Generated `android/` was removed from source control and `android/`/`ios/` are ignored. The corrected pipeline passed in CI run 46295805278.
 - Local native development uses `npx expo run:android`, which regenerates `android/` when needed. Native module code remains tracked under `modules/speakbuddy-audio`.
 
 ## Web preview configuration
 - metro.config.js preserves NativeWind and registers .wasm as a Metro asset extension for expo-sqlite web.
 - Metro development middleware sets Cross-Origin-Embedder-Policy: credentialless and Cross-Origin-Opener-Policy: same-origin for SharedArrayBuffer.
-- Web export passed in CI run 46277274650. Browser runtime on the user's Windows machine has not been directly observed.
+- Web export passed in CI run 46295805278. A browser runtime error exposed resolution of the native audio entry on web; the developer screen now imports the explicit module entry so Metro can select `index.web.ts`. The user still needs to confirm the local browser runtime after pulling the fix.
 - Production web hosting must provide the same headers; the local preview does not make web a supported product platform or establish web release readiness.
 
 ## Native storage QA instructions
@@ -109,8 +109,8 @@ The QA harness uses a dedicated persistent test database. It may overwrite its o
 A successful result requires 16,000 Hz, mono 16-bit PCM, complete 30 ms frames, no partial trailing samples, no persisted audio and no raw PCM sent to JavaScript. Do not mark the device gate complete from a build-only result.
 
 ## Known limitations
-- Latest full repository CI is not confirmed after the native speech module was added.
-- The isolated unit execution used the exact committed test/source contents and passed 9/9 cases; it does not replace npm ci, Expo Doctor, TypeScript, ESLint, Android/web bundling or CI validation.
+- Latest full repository CI passed in run 46295805278, including the native Android build and web export.
+- The isolated unit execution used the exact committed test/source contents and passed 9/9 cases. Full CI validation has since passed in run 46295805278; device QA remains separate.
 - The isolated native database runtime and process-restart flow have not yet been observed on an Android emulator or physical device.
 - The new PCM capture spike has not yet been run on a physical Android device; 16 kHz may not be supported on every device.
 - No VAD, speech-recognition runtime, tutor model, TTS, model pack manager, diagnostic scoring, plan generator or lesson workflow is implemented.
