@@ -7,6 +7,10 @@ import { MODEL_PACKS } from '../src/model-pack-manifest.mjs';
 import { getModelPackReadiness } from '../src/model-pack-readiness.mjs';
 import { installModelPack } from '../src/model-pack-installer';
 import { isAssetIntegritySupported } from '../modules/speakbuddy-asset-integrity';
+import {
+  addModelDownloadProgressListener,
+  isModelDownloaderSupported,
+} from '../modules/speakbuddy-model-downloader';
 
 const C = {
   background: '#090B10',
@@ -31,12 +35,25 @@ function roleLabel(role: string) {
 
 export default function ModelCatalogueScreen() {
   const [installingPackId, setInstallingPackId] = useState<string | null>(null);
-  const androidNativeSupported = isAssetIntegritySupported();
+  const [installProgress, setInstallProgress] = useState<{
+    packId: string;
+    bytesDownloaded: number;
+    expectedSizeBytes: number;
+    resumedFromBytes: number;
+  } | null>(null);
+  const androidNativeSupported =
+    isAssetIntegritySupported() && isModelDownloaderSupported();
   const [installMessage, setInstallMessage] = useState('');
 
   const startInstall = async (packId: string) => {
     setInstallingPackId(packId);
+    setInstallProgress(null);
     setInstallMessage('');
+    const subscription = addModelDownloadProgressListener((progress) => {
+      if (progress.packId === packId) {
+        setInstallProgress(progress);
+      }
+    });
 
     try {
       const installed = await installModelPack(packId);
@@ -50,6 +67,7 @@ export default function ModelCatalogueScreen() {
         error instanceof Error ? error.message : 'Model installation failed.',
       );
     } finally {
+      subscription.remove();
       setInstallingPackId(null);
     }
   };
@@ -113,6 +131,43 @@ export default function ModelCatalogueScreen() {
                 </View>
               ) : null}
 
+              {installingPackId === pack.id && installProgress?.packId === pack.id ? (
+                <View style={styles.progressBlock}>
+                  <View style={styles.progressHeader}>
+                    <Text style={styles.progressLabel}>MODEL DOWNLOAD</Text>
+                    <Text style={styles.progressValue}>
+                      {Math.min(
+                        100,
+                        Math.round(
+                          (installProgress.bytesDownloaded / installProgress.expectedSizeBytes) * 100,
+                        ),
+                      )}%
+                    </Text>
+                  </View>
+                  <View style={styles.progressTrack}>
+                    <View
+                      style={[
+                        styles.progressTrackFill,
+                        {
+                          width: Math.min(
+                            100,
+                            (installProgress.bytesDownloaded / installProgress.expectedSizeBytes) * 100,
+                          ) + '%',
+                        },
+                      ]}
+                    />
+                  </View>
+                  <Text style={styles.progressDetail}>
+                    {(installProgress.bytesDownloaded / (1024 * 1024)).toFixed(1)} MiB of {(installProgress.expectedSizeBytes / (1024 * 1024)).toFixed(1)} MiB
+                  </Text>
+                  {installProgress.resumedFromBytes > 0 ? (
+                    <Text style={styles.progressResume}>
+                      Resumed from {(installProgress.resumedFromBytes / (1024 * 1024)).toFixed(1)} MiB
+                    </Text>
+                  ) : null}
+                </View>
+              ) : null}
+
               {readiness.canInstall ? (
                 <Pressable
                   accessibilityRole="button"
@@ -125,7 +180,13 @@ export default function ModelCatalogueScreen() {
                   ]}
                 >
                   <Text style={styles.installButtonText}>
-                    {installingPackId === pack.id ? 'Installing…' : androidNativeSupported ? 'Install locally' : 'Android build required'}
+                    {installingPackId === pack.id
+                      ? installProgress?.packId === pack.id
+                        ? 'Downloading…'
+                        : 'Preparing…'
+                      : androidNativeSupported
+                        ? 'Install locally'
+                        : 'Android build required'}
                   </Text>
                 </Pressable>
               ) : null}
@@ -214,6 +275,14 @@ const styles = StyleSheet.create({
   buttonDimmed: { opacity: 0.55 },
   installMessageBlock: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 12 },
   installMessageText: { color: C.text, fontSize: 11, lineHeight: 17 },
+  progressBlock: { backgroundColor: '#0E121B', borderRadius: 10, padding: 11, gap: 7 },
+  progressHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  progressLabel: { color: C.accent, fontSize: 9, fontWeight: '800', letterSpacing: 0.8 },
+  progressValue: { color: C.text, fontSize: 11, fontWeight: '800' },
+  progressTrack: { height: 7, backgroundColor: C.border, borderRadius: 8, overflow: 'hidden' },
+  progressTrackFill: { height: 7, backgroundColor: C.accent, borderRadius: 8 },
+  progressDetail: { color: C.muted, fontSize: 10 },
+  progressResume: { color: C.success, fontSize: 10 },
   integrityButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.accent, paddingHorizontal: 14 },
   integrityButtonText: { color: C.accent, fontSize: 12, fontWeight: '800' },
   registryButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.border, paddingHorizontal: 14 },
