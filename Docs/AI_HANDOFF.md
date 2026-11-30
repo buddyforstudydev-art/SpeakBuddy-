@@ -220,3 +220,33 @@ No Android permissions or network access were added. The local registry is still
 Validation remains pending: run npm install, npm test, npm run typecheck, Expo Doctor, Prebuild, verify both modules are autolinked, assemble the debug APK, then run the self-test on Android. Do not mark native hashing as verified until the on-device self-test passes.
 
 The user's Android Studio / SDK setup remains deferred by request. Continue source-side development without asking the user to install Android Studio or run the app until they say the setup is ready.
+
+
+## Runtime Lab — persistent SQLite model asset registry (30 Nov 2026)
+
+The lab now has a persistent registry implementation under tools/ai-runtime-lab/src/asset-registry-database.ts.
+
+Implemented in source:
+- Expo SDK 54-compatible expo-sqlite dependency (~16.0.10).
+- Separate local database speakbuddy-runtime-lab.db.
+- Schema version tracked with PRAGMA user_version; migration creates the model_asset_installs table and state/update indexes.
+- WAL mode and exclusive transactions for writes and state transitions.
+- Composite primary key on pack ID + exact model version.
+- Registry stores expected artifact metadata, local file URI, measured hash/size, state, failure reason and timestamps.
+- Explicit install state machine with tests for accepted/rejected transitions.
+- createInstallRecord reads the checked-in manifest and refuses installation while the selected model artifact metadata is incomplete.
+- transitionInstallRecord cannot transition into verified.
+- verifyInstallRecord calls the native Android file-measurement module itself, compares the measured SHA-256 and size with the pinned values, and only then commits verified.
+- getVerifiedInstallForLoad re-hashes the file before returning it to a future loader; missing or altered files are demoted to failed.
+- deleteInstallRecord refuses to remove the database row unless it has entered removing state.
+- Added the asset-registry screen, linked from the model catalogue.
+- src/local-asset-integrity.ts now delegates to the persistent registry API.
+
+Important boundaries:
+- No model artifact is currently pinned; all model manifest artifact versions, filenames, sizes, hashes and URLs remain null. No install record can yet be created and downloads remain disabled.
+- File download, resumable transfer, atomic installation/deletion and inference are not implemented.
+- The registry is source-only and has not been run against Android SQLite. Persistence after force-stop/relaunch is unverified.
+- Node tests, typecheck, Expo Doctor, Prebuild, Gradle and device tests have not yet been run for these new changes.
+- Use `npm test`, `npm run typecheck` and the Android run procedure after the user completes the Android SDK/Studio setup. Do not mark the new modules as verified before the Android checks pass.
+
+User instruction: keep source development moving now. Defer Android Studio setup, Android builds and device execution until the user explicitly says the environment is ready.
