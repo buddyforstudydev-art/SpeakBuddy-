@@ -44,7 +44,7 @@ cd tools/ai-runtime-lab
 npm install
 npm test
 npm run typecheck
-npx expo doctor
+npx expo-doctor
 \`\`\`
 
 ## Run on Android
