@@ -20,7 +20,8 @@ Branch: feat/android-frontend-foundation
 - Versioned schema v1 manifest for Silero VAD, Whisper Base/Small, Qwen3-0.6B/1.7B, optional Gemma 3n E2B, Kokoro-82M and Piper English-voice fallback.
 - Stable IDs, categories, roles, target tiers and runtime notes.
 - Exact model versions, filenames, byte sizes, SHA-256 digests and download URLs intentionally remain unset.
-- Manifest validator rejects duplicate IDs, incomplete artifact metadata, malformed checksums and non-HTTPS download URLs.
+- Manifest validator rejects duplicate IDs, incomplete artifact metadata, malformed checksums, non-HTTPS URLs and unsafe filenames.
+- Licence metadata records the identified licence, review status and redistribution permission; install creation is blocked until redistribution is explicitly approved.
 - Pure registry integrity gate blocks loading until measured SHA-256 and byte size match expected values.
 - Model catalogue UI reads the manifest instead of duplicating model choices.
 
@@ -48,6 +49,7 @@ Branch: feat/android-frontend-foundation
 - Only the dedicated verifyInstallRecord operation can commit verified state, after the native Android module measures the actual app-private file.
 - getVerifiedInstallForLoad re-hashes the file before returning an install to a future model loader; a mismatch or missing file marks the record failed.
 - Record deletion is blocked unless the record is already in removing state.
+- createInstallRecord reads artifact metadata from the manifest and refuses creation unless the exact artifact is pinned and its licence review is approved for redistribution.
 - Local registry UI to inspect persisted model installation records.
 - Pure Node tests cover legal and illegal lifecycle transitions.
 
