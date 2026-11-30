@@ -212,6 +212,16 @@ function requireConfiguredPack(packId: string) {
     throw new Error('Unknown model pack: ' + packId);
   }
 
+  if (
+    pack.license.reviewStatus !== 'approved' ||
+    pack.license.redistributionAllowed !== true
+  ) {
+    throw new Error(
+      'Model pack ' + packId +
+      ' is blocked: its exact artifact/voice licence has not been approved for redistribution.',
+    );
+  }
+
   const artifact = pack.artifact;
   if (
     typeof artifact.modelVersion !== 'string' ||
