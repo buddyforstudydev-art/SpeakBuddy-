@@ -1,9 +1,11 @@
+import { useState } from 'react';
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MODEL_PACKS } from '../src/model-pack-manifest.mjs';
 import { getModelPackReadiness } from '../src/model-pack-readiness.mjs';
+import { installModelPack } from '../src/model-pack-installer';
 
 const C = {
   background: '#090B10',
@@ -27,6 +29,29 @@ function roleLabel(role: string) {
 }
 
 export default function ModelCatalogueScreen() {
+  const [installingPackId, setInstallingPackId] = useState<string | null>(null);
+  const [installMessage, setInstallMessage] = useState('');
+
+  const startInstall = async (packId: string) => {
+    setInstallingPackId(packId);
+    setInstallMessage('');
+
+    try {
+      const installed = await installModelPack(packId);
+      setInstallMessage(
+        installed.state === 'verified'
+          ? installed.packId + ' was installed and locally verified.'
+          : installed.packId + ' installation ended in state ' + installed.state + '.',
+      );
+    } catch (error) {
+      setInstallMessage(
+        error instanceof Error ? error.message : 'Model installation failed.',
+      );
+    } finally {
+      setInstallingPackId(null);
+    }
+  };
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -85,9 +110,32 @@ export default function ModelCatalogueScreen() {
                   ))}
                 </View>
               ) : null}
+
+              {readiness.canInstall ? (
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={'Install ' + pack.name + ' locally'}
+                  onPress={() => void startInstall(pack.id)}
+                  disabled={installingPackId !== null}
+                  style={({ pressed }) => [
+                    styles.installButton,
+                    (pressed || installingPackId !== null) && styles.buttonDimmed,
+                  ]}
+                >
+                  <Text style={styles.installButtonText}>
+                    {installingPackId === pack.id ? 'Installing…' : 'Install locally'}
+                  </Text>
+                </Pressable>
+              ) : null}
             </View>
           );
         })}
+
+        {installMessage ? (
+          <View style={styles.installMessageBlock}>
+            <Text style={styles.installMessageText}>{installMessage}</Text>
+          </View>
+        ) : null}
 
         <Pressable
           accessibilityRole="button"
@@ -159,6 +207,11 @@ const styles = StyleSheet.create({
   blockerBlock: { backgroundColor: '#0E121B', borderRadius: 10, padding: 11, gap: 5 },
   blockerTitle: { color: C.warning, fontSize: 9, fontWeight: '800', letterSpacing: 0.8 },
   blockerText: { color: C.muted, fontSize: 10, lineHeight: 15 },
+  installButton: { minHeight: 44, justifyContent: 'center', alignItems: 'center', borderRadius: 11, backgroundColor: C.accent, paddingHorizontal: 14 },
+  installButtonText: { color: C.background, fontSize: 12, fontWeight: '800' },
+  buttonDimmed: { opacity: 0.55 },
+  installMessageBlock: { backgroundColor: C.surface, borderWidth: 1, borderColor: C.border, borderRadius: 12, padding: 12 },
+  installMessageText: { color: C.text, fontSize: 11, lineHeight: 17 },
   integrityButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.accent, paddingHorizontal: 14 },
   integrityButtonText: { color: C.accent, fontSize: 12, fontWeight: '800' },
   registryButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.border, paddingHorizontal: 14 },
