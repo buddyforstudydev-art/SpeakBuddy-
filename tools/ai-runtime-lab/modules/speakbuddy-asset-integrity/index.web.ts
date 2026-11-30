@@ -1,4 +1,7 @@
-import type { LocalAssetMeasurement } from './types';
+import type {
+  LocalAssetIntegritySelfTest,
+  LocalAssetMeasurement,
+} from './types';
 
 export async function measureAppPrivateFile(
   _fileUri: string,
@@ -6,8 +9,12 @@ export async function measureAppPrivateFile(
   throw new Error('Local model-file integrity measurement is available only in the Android development build.');
 }
 
+export async function runNativeIntegritySelfTest(): Promise<LocalAssetIntegritySelfTest> {
+  throw new Error('The native integrity self-test is available only in the Android development build.');
+}
+
 export function isAssetIntegritySupported(): boolean {
   return false;
 }
 
-export type { LocalAssetMeasurement } from './types';
+export type { LocalAssetIntegritySelfTest, LocalAssetMeasurement } from './types';
