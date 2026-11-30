@@ -49,8 +49,11 @@ class SpeakBuddyModelDownloaderModule : Module() {
     }
 
     val parsedUrl = URL(url)
-    if (parsedUrl.protocol.lowercase(Locale.US) != "https") {
-      throw IllegalArgumentException("Model downloads require an HTTPS URL.")
+    if (
+      parsedUrl.protocol.lowercase(Locale.US) != "https" ||
+      parsedUrl.userInfo != null
+    ) {
+      throw IllegalArgumentException("Model downloads require an HTTPS URL without embedded credentials.")
     }
 
     val partialUri = Uri.parse(partialFileUri)
@@ -159,6 +162,8 @@ class SpeakBuddyModelDownloaderModule : Module() {
                 written - lastProgressBytes >= PROGRESS_BYTE_INTERVAL ||
                 now - lastProgressAt >= PROGRESS_TIME_INTERVAL_MS
               ) {
+                output.flush()
+                output.fd.sync()
                 sendProgress(packId, written, expectedSizeBytes, resumedFromBytes)
                 lastProgressBytes = written
                 lastProgressAt = now
@@ -217,8 +222,11 @@ class SpeakBuddyModelDownloaderModule : Module() {
     var currentUrl = URL(sourceUrl)
 
     for (redirectCount in 0..MAX_REDIRECTS) {
-      if (currentUrl.protocol.lowercase(Locale.US) != "https") {
-        throw SecurityException("Model download redirects must remain on HTTPS.")
+      if (
+        currentUrl.protocol.lowercase(Locale.US) != "https" ||
+        currentUrl.userInfo != null
+      ) {
+        throw SecurityException("Model download redirects must remain on HTTPS without embedded credentials.")
       }
 
       val connection = currentUrl.openConnection() as HttpURLConnection
@@ -266,7 +274,12 @@ class SpeakBuddyModelDownloaderModule : Module() {
     val total = match.groupValues[3].toLongOrNull()
       ?: throw IllegalStateException("The Content-Range total value is invalid.")
 
-    if (start != expectedStart || total != expectedTotal || end < start || end >= total) {
+    if (
+      start != expectedStart ||
+      total != expectedTotal ||
+      end < start ||
+      end != expectedTotal - 1L
+    ) {
       throw IllegalStateException("The server Content-Range does not match the pinned model artifact.")
     }
   }
