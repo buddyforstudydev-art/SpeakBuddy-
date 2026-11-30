@@ -199,3 +199,24 @@ Next engineering sequence:
 5. Integrate VAD only after the verified local-file path and selected Android runtime are ready.
 
 The user's Android Studio / Android SDK setup and physical-device execution are intentionally deferred until the user says the environment is ready. Continue source development without representing the new features as device-tested.
+
+
+## Runtime Lab — Android app-private SHA-256 adapter (30 Nov 2026)
+
+The model-pack asset-integrity increment now also includes native Android file measurement under tools/ai-runtime-lab/modules/speakbuddy-asset-integrity.
+
+Source implementation:
+- New Android-only Expo module SpeakBuddyAssetIntegrity.
+- Asynchronous SHA-256 calculation over the actual app-private file bytes in 64 KiB chunks.
+- Accepts only file:// URIs whose canonical path is a child of the app's files, cache or no-backup directory.
+- Rejects content://, network URLs, external paths, missing/empty/unreadable files and files that change while being measured.
+- Returns only the SHA-256 digest and byte count.
+- A native synthetic self-test writes a known 48-byte fixture under filesDir, runs the same measurement path, compares fixed expected digest/size values and removes the temporary file in a finally block.
+- The Model decisions UI links to the self-test route.
+- The TypeScript verification bridge applies the measurement to the in-memory asset registry.
+
+No Android permissions or network access were added. The local registry is still not persisted. No model download or inference is implemented.
+
+Validation remains pending: run npm install, npm test, npm run typecheck, Expo Doctor, Prebuild, verify both modules are autolinked, assemble the debug APK, then run the self-test on Android. Do not mark native hashing as verified until the on-device self-test passes.
+
+The user's Android Studio / SDK setup remains deferred by request. Continue source-side development without asking the user to install Android Studio or run the app until they say the setup is ready.
