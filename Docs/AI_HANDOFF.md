@@ -306,3 +306,17 @@ Additional installer safeguards:
 - The installer uses a same-directory temporary file and rename promotion; do not claim atomic/crash-safe semantics until the Android behavior is actually tested.
 
 No dependency install, Node tests, TypeScript check, Expo Doctor, Prebuild, Gradle build or Android device validation has been run for these changes in this session.
+
+
+## Runtime Lab — pre-download storage and explicit CI autolinking check (30 Nov 2026)
+
+Final source-side safeguards:
+- installModelPack now checks Expo's available internal storage against the exact pinned artifact byte size before beginning a download.
+- Same-pack removal refuses to run while an install promise is active, preventing a download/removal race.
+- The model installer explicitly requires Android native integrity support for install and removal.
+- Before reusing an existing registry record, the installer checks its file URI, filename, expected byte size and expected SHA-256 against the current manifest. A manifest artifact change requires removing the old record rather than silently reusing it.
+- The Android hash module now validates canonical paths under Expo's persistentFilesDirectory and cacheDirectory plus Android filesDir/noBackupFilesDir. The synthetic self-test writes inside persistentFilesDirectory.
+- CI now runs `expo-modules-autolinking resolve --platform android --json` from the nested Runtime Lab root and asserts that both speakbuddy-device-info and speakbuddy-asset-integrity are discovered before Expo Prebuild and Gradle assembly.
+- README and handoff commands use `npx expo-doctor` to match the dedicated CI workflow.
+
+Verification is still pending. No local dependency installation, node tests, TypeScript check, Expo Doctor, autolinking execution, Prebuild, Gradle build or Android device validation has been performed for this increment. Keep the installer marked source-implemented but unverified. Current model manifest entries remain non-installable until artifact files/metadata and redistribution approvals are explicitly completed.
