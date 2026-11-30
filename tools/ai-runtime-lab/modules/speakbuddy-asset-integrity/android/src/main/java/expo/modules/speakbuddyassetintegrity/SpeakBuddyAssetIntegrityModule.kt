@@ -1,0 +1,87 @@
+package expo.modules.speakbuddyassetintegrity
+
+import android.content.Context
+import android.net.Uri
+import expo.modules.kotlin.exception.Exceptions
+import expo.modules.kotlin.modules.Module
+import expo.modules.kotlin.modules.ModuleDefinition
+import java.io.File
+import java.io.FileInputStream
+import java.security.MessageDigest
+import java.util.Locale
+
+class SpeakBuddyAssetIntegrityModule : Module() {
+  override fun definition() = ModuleDefinition {
+    Name("SpeakBuddyAssetIntegrity")
+
+    AsyncFunction("measureAppPrivateFile") { fileUri: String ->
+      val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
+      measureAppPrivateFile(context, fileUri)
+    }
+  }
+
+  private fun measureAppPrivateFile(context: Context, fileUri: String): Map<String, Any> {
+    val uri = Uri.parse(fileUri)
+    if (uri.scheme != "file") {
+      throw IllegalArgumentException("Only app-private file:// URIs are accepted.")
+    }
+
+    val rawPath = uri.path ?: throw IllegalArgumentException("The file URI has no path.")
+    val file = File(rawPath).canonicalFile
+    val allowedRoots = listOf(
+      context.filesDir.canonicalFile,
+      context.cacheDir.canonicalFile,
+      context.noBackupFilesDir.canonicalFile
+    )
+
+    if (allowedRoots.none { root -> isChildPath(file, root) }) {
+      throw SecurityException("The requested file is outside the app-private storage directories.")
+    }
+    if (!file.exists() || !file.isFile || !file.canRead()) {
+      throw IllegalArgumentException("The app-private model file does not exist or cannot be read.")
+    }
+
+    val initialSize = file.length()
+    val initialModifiedAt = file.lastModified()
+    if (initialSize <= 0L) {
+      throw IllegalArgumentException("The model file is empty.")
+    }
+
+    val digest = MessageDigest.getInstance("SHA-256")
+    var measuredSize = 0L
+    val buffer = ByteArray(64 * 1024)
+
+    FileInputStream(file).use { input ->
+      while (true) {
+        val count = input.read(buffer)
+        if (count < 0) break
+        if (count == 0) continue
+
+        digest.update(buffer, 0, count)
+        measuredSize += count.toLong()
+      }
+    }
+
+    if (measuredSize != initialSize ||
+      file.length() != initialSize ||
+      file.lastModified() != initialModifiedAt
+    ) {
+      throw IllegalStateException("The model file changed during integrity measurement.")
+    }
+
+    val sha256 = digest.digest().joinToString("") { byte ->
+      String.format(Locale.US, "%02x", byte.toInt() and 0xff)
+    }
+
+    return mapOf(
+      "sha256" to sha256,
+      "sizeBytes" to measuredSize.toDouble()
+    )
+  }
+
+  private fun isChildPath(file: File, root: File): Boolean {
+    val rootPath = root.path.trimEnd(File.separatorChar)
+    val filePath = file.path
+    return filePath.startsWith(rootPath + File.separator)
+  }
+}
