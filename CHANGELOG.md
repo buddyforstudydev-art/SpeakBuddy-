@@ -2,6 +2,15 @@
 
 All notable project changes are documented here.
 
+## [0.2.1] - 2026-11-30
+
+### Fixed
+- Made the development speech-capture screen import the explicit audio-module entry so Metro can select the web fallback instead of invoking the Android-only native module in browsers.
+
+### Verification
+- CI run 46295805278 passed Expo Doctor, TypeScript, ESLint, onboarding and route-guard tests, Android/web exports, Expo Prebuild, local native-module autolinking, Android Gradle APK assembly and artifact upload. Uploaded `speakbuddy-android-debug` artifact: 58,903,659 bytes.
+- Physical Android PCM capture, SQLite process-restart validation, TalkBack and large-font checks remain open.
+
 ## [0.2.0] - 2026-11-29
 
 ### Added
@@ -40,7 +49,7 @@ All notable project changes are documented here.
 - CI run 46269818251 assembled and uploaded the native Android debug APK artifact speakbuddy-android-debug.
 - CI run 46277274650 passed Android and web bundle exports but was later cancelled during Android Gradle APK assembly; no artifact was uploaded.
 - Onboarding and route-guard regression suites were executed together in an isolated Node harness using the committed source/test contents: 9/9 test cases passed. This does not replace full repository CI.
-- Native speech module and capture QA have been added. CI run 46293732360 exposed a generated Android folder/CNG mismatch; generated android/ is now removed from source control and android/ios are ignored. CI run 46294080050 passed Expo Doctor and TypeScript but found an unescaped JSX apostrophe, now fixed. CI run 46294174339 passed Expo Doctor, TypeScript, ESLint, both logic suites, Android/web exports, Prebuild and autolinking; Gradle assembly was still in progress at last check. Physical-device capture remains pending.
+- Native speech module and capture QA were added. CI run 46293732360 exposed a generated Android folder/CNG mismatch; generated android/ was removed from source control and android/ios are ignored. CI run 46294080050 exposed an unescaped JSX apostrophe, now fixed. CI runs 46294174339 and 46295805278 completed successfully; run 46295805278 also assembled and uploaded the Android debug APK. A web-only native-module resolution issue was fixed in commit ace895622b13c07346ab3d8c4450ca32b7de9695. Physical-device capture remains pending.
 - Emulator/device tests, native PCM capture on Tier L/M physical devices, SQLite process-restart checks and accessibility checks remain outstanding.
 - npm ci reported 17 audit findings (12 moderate, 5 high); dependency-path review remains open.
 
