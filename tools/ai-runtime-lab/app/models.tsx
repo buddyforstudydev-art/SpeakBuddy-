@@ -77,6 +77,15 @@ export default function ModelCatalogueScreen() {
           <Text style={styles.integrityButtonText}>Run local SHA-256 self-test</Text>
         </Pressable>
 
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open local model asset registry"
+          onPress={() => router.push('/asset-registry')}
+          style={styles.registryButton}
+        >
+          <Text style={styles.registryButtonText}>View local asset registry</Text>
+        </Pressable>
+
         <Text style={styles.section}>DEVICE TIER MODEL MATRIX</Text>
         <View style={styles.tierCard}>
           <Text style={styles.tierName}>Tier L · Up to 4 GiB RAM</Text>
@@ -127,9 +136,13 @@ const styles = StyleSheet.create({
   warning: { color: '#E28C83', fontSize: 9, letterSpacing: 0.7, fontWeight: '800' },
   integrityButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.accent, paddingHorizontal: 14 },
   integrityButtonText: { color: C.accent, fontSize: 12, fontWeight: '800' },
+  registryButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.border, paddingHorizontal: 14 },
+  registryButtonText: { color: C.text, fontSize: 12, fontWeight: '800' },
   section: { color: C.accent, fontSize: 10, letterSpacing: 1.4, fontWeight: '800', marginTop: 8 },
   tierCard: { backgroundColor: C.surface, borderRadius: 15, borderWidth: 1, borderColor: C.border, padding: 15, gap: 9 },
   tierName: { color: C.text, fontSize: 15, fontWeight: '800' },
   tierModels: { color: C.muted, fontSize: 12, lineHeight: 19 },
   footer: { color: C.muted, fontSize: 11, lineHeight: 17, textAlign: 'center', paddingTop: 8 },
 });
+
+
