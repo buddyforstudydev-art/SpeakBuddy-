@@ -20,6 +20,7 @@ const C = {
   muted: '#9AA5B8',
   accent: '#C9A96E',
   warning: '#E9B96E',
+  success: '#61C69A',
 };
 
 function roleLabel(role: string) {
@@ -152,7 +153,7 @@ export default function ModelCatalogueScreen() {
                           width: Math.min(
                             100,
                             (installProgress.bytesDownloaded / installProgress.expectedSizeBytes) * 100,
-                          ) + '%',
+                          ) + '%' as `${number}%`,
                         },
                       ]}
                     />
