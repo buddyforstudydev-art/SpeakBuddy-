@@ -13,14 +13,14 @@ type ModelDownloaderEvents = {
   onModelDownloadProgress: (event: ModelDownloadProgress) => void;
 };
 
-type SpeakBuddyModelDownloaderNativeModule = NativeModule<ModelDownloaderEvents> & {
+declare class SpeakBuddyModelDownloaderNativeModule extends NativeModule<ModelDownloaderEvents> {
   downloadResumable(
     url: string,
     partialFileUri: string,
     expectedSizeBytes: number,
     packId: string,
   ): Promise<ModelDownloadResult>;
-};
+}
 
 const nativeModule = requireNativeModule<SpeakBuddyModelDownloaderNativeModule>(
   'SpeakBuddyModelDownloader',
