@@ -1,9 +1,13 @@
 import { requireNativeModule } from 'expo-modules-core';
 
-import type { LocalAssetMeasurement } from './types';
+import type {
+  LocalAssetIntegritySelfTest,
+  LocalAssetMeasurement,
+} from './types';
 
 type SpeakBuddyAssetIntegrityNativeModule = {
   measureAppPrivateFile(fileUri: string): Promise<LocalAssetMeasurement>;
+  runSelfTest(): Promise<LocalAssetIntegritySelfTest>;
 };
 
 const nativeModule = requireNativeModule<SpeakBuddyAssetIntegrityNativeModule>(
@@ -14,8 +18,12 @@ export function measureAppPrivateFile(fileUri: string): Promise<LocalAssetMeasur
   return nativeModule.measureAppPrivateFile(fileUri);
 }
 
+export function runNativeIntegritySelfTest(): Promise<LocalAssetIntegritySelfTest> {
+  return nativeModule.runSelfTest();
+}
+
 export function isAssetIntegritySupported(): boolean {
   return true;
 }
 
-export type { LocalAssetMeasurement } from './types';
+export type { LocalAssetIntegritySelfTest, LocalAssetMeasurement } from './types';
