@@ -10,6 +10,8 @@ const ARTIFACT_NOT_CONFIGURED = Object.freeze({
 
 const ARTIFACT_LICENSE_PENDING = Object.freeze({
   declaredSpdx: null,
+  licenseUrl: null,
+  redistributionAllowed: null,
   reviewStatus: 'needs-artifact-review',
 });
 
@@ -25,7 +27,12 @@ export const MODEL_PACKS = Object.freeze([
     runtime: 'Android inference adapter not selected',
     notes: 'Speech and silence segmentation before transcription. The selected model family is recorded; the exact distributable artifact is not.',
     artifact: { ...ARTIFACT_NOT_CONFIGURED },
-    license: { declaredSpdx: 'MIT', reviewStatus: 'needs-artifact-review' },
+    license: {
+      declaredSpdx: 'MIT',
+      licenseUrl: null,
+      redistributionAllowed: null,
+      reviewStatus: 'needs-artifact-review',
+    },
   },
   {
     id: 'whisper-base-quantized',
@@ -38,7 +45,12 @@ export const MODEL_PACKS = Object.freeze([
     runtime: 'whisper.cpp Android adapter not integrated',
     notes: 'The parent specification selects quantized Whisper Base. Exact quantization, model file, version and checksum must be pinned before distribution.',
     artifact: { ...ARTIFACT_NOT_CONFIGURED },
-    license: { declaredSpdx: 'MIT', reviewStatus: 'needs-artifact-review' },
+    license: {
+      declaredSpdx: 'MIT',
+      licenseUrl: null,
+      redistributionAllowed: null,
+      reviewStatus: 'needs-artifact-review',
+    },
   },
   {
     id: 'whisper-small',
@@ -51,7 +63,12 @@ export const MODEL_PACKS = Object.freeze([
     runtime: 'whisper.cpp Android adapter not integrated',
     notes: 'Higher-capacity Tier H option. Quantization and the exact distributable artifact remain open.',
     artifact: { ...ARTIFACT_NOT_CONFIGURED },
-    license: { declaredSpdx: 'MIT', reviewStatus: 'needs-artifact-review' },
+    license: {
+      declaredSpdx: 'MIT',
+      licenseUrl: null,
+      redistributionAllowed: null,
+      reviewStatus: 'needs-artifact-review',
+    },
   },
   {
     id: 'qwen3-06b-q4',
@@ -64,7 +81,12 @@ export const MODEL_PACKS = Object.freeze([
     runtime: 'llama.cpp Android adapter not integrated',
     notes: 'Scripted dialogue remains the lower-memory fallback. Do not assume free-form Indian-language explanations are reliable.',
     artifact: { ...ARTIFACT_NOT_CONFIGURED },
-    license: { declaredSpdx: 'Apache-2.0', reviewStatus: 'needs-artifact-review' },
+    license: {
+      declaredSpdx: 'Apache-2.0',
+      licenseUrl: null,
+      redistributionAllowed: null,
+      reviewStatus: 'needs-artifact-review',
+    },
   },
   {
     id: 'qwen3-17b-q4',
@@ -77,7 +99,12 @@ export const MODEL_PACKS = Object.freeze([
     runtime: 'llama.cpp Android adapter not integrated',
     notes: 'Non-thinking mode is the selected Tier M baseline. Actual context length, memory and latency must be measured on-device.',
     artifact: { ...ARTIFACT_NOT_CONFIGURED },
-    license: { declaredSpdx: 'Apache-2.0', reviewStatus: 'needs-artifact-review' },
+    license: {
+      declaredSpdx: 'Apache-2.0',
+      licenseUrl: null,
+      redistributionAllowed: null,
+      reviewStatus: 'needs-artifact-review',
+    },
   },
   {
     id: 'gemma-3n-e2b',
@@ -90,7 +117,7 @@ export const MODEL_PACKS = Object.freeze([
     runtime: 'Runtime not selected',
     notes: 'Optional comparator only. Applicable model terms and redistribution conditions must be reviewed before packaging.',
     artifact: { ...ARTIFACT_NOT_CONFIGURED },
-    license: { declaredSpdx: null, reviewStatus: 'needs-artifact-review' },
+    license: { ...ARTIFACT_LICENSE_PENDING },
   },
   {
     id: 'kokoro-82m',
@@ -103,7 +130,12 @@ export const MODEL_PACKS = Object.freeze([
     runtime: 'Android TTS adapter not integrated',
     notes: 'The exact voice asset must be selected and its individual license verified before distribution.',
     artifact: { ...ARTIFACT_NOT_CONFIGURED },
-    license: { declaredSpdx: 'Apache-2.0', reviewStatus: 'needs-artifact-review' },
+    license: {
+      declaredSpdx: 'Apache-2.0',
+      licenseUrl: null,
+      redistributionAllowed: null,
+      reviewStatus: 'needs-artifact-review',
+    },
   },
   {
     id: 'piper-english-voice',
