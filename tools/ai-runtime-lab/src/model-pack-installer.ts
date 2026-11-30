@@ -5,6 +5,7 @@ import {
 } from 'expo-file-system';
 
 import { isAssetIntegritySupported } from '../modules/speakbuddy-asset-integrity';
+import { downloadModelPackResumable, isModelDownloaderSupported } from '../modules/speakbuddy-model-downloader';
 
 import {
   createInstallRecord,
@@ -133,20 +134,24 @@ async function prepareInstallRecord(
 async function installModelPackInternal(
   packId: string,
 ): Promise<AssetInstallRecord> {
-  if (!isAssetIntegritySupported()) {
-    throw new Error('Model installation requires the Android development build.');
+  if (!isAssetIntegritySupported() || !isModelDownloaderSupported()) {
+    throw new Error('Model installation requires the Android native development build.');
   }
 
   const artifact = getConfiguredModelPack(packId);
-  if (Paths.availableDiskSpace < artifact.expectedSizeBytes) {
+  const locations = getFileLocations(packId, artifact.fileName);
+  const savedPartialBytes = locations.partialFile.exists
+    ? Math.min(locations.partialFile.size, artifact.expectedSizeBytes)
+    : 0;
+  const remainingBytes = artifact.expectedSizeBytes - savedPartialBytes;
+
+  if (Paths.availableDiskSpace < remainingBytes) {
     throw new Error(
-      'Insufficient internal storage. The model requires ' +
-      artifact.expectedSizeBytes + ' bytes; available storage is ' +
-      Paths.availableDiskSpace + ' bytes.',
+      'Insufficient internal storage to continue this model download. ' +
+      remainingBytes + ' additional bytes are required; ' +
+      Paths.availableDiskSpace + ' bytes are available.',
     );
   }
-
-  const locations = getFileLocations(packId, artifact.fileName);
 
   if (locations.finalFile.exists) {
     const existing = await getInstallRecord(packId, artifact.modelVersion);
@@ -169,7 +174,8 @@ async function installModelPackInternal(
   }
 
   try {
-    await removeFileIfPresent(locations.partialFile);
+    // Keep an incomplete .part file so the native downloader can resume it.
+    // A previous failed final file is never reusable without passing the hash gate.
     await removeFileIfPresent(locations.finalFile);
 
     await transitionInstallRecord(
@@ -178,12 +184,17 @@ async function installModelPackInternal(
       'downloading',
     );
 
-    const downloadedFile = await File.downloadFileAsync(
+    const downloadResult = await downloadModelPackResumable(
       artifact.downloadUrl,
-      locations.partialFile,
-      { idempotent: false },
+      locations.partialFile.uri,
+      artifact.expectedSizeBytes,
+      packId,
     );
+    if (downloadResult.fileUri !== locations.partialFile.uri) {
+      throw new Error('The native downloader returned an unexpected file URI.');
+    }
 
+    const downloadedFile = new File(downloadResult.fileUri);
     if (!downloadedFile.exists) {
       throw new Error('The download completed without creating a local model file.');
     }
@@ -229,7 +240,16 @@ async function installModelPackInternal(
     const current = await getInstallRecord(packId, artifact.modelVersion);
 
     if (current?.state !== 'verified') {
-      await removeFileIfPresent(locations.partialFile);
+      const partialBytes = locations.partialFile.exists
+        ? locations.partialFile.size
+        : 0;
+      const canResume = partialBytes > 0 && partialBytes <= artifact.expectedSizeBytes;
+
+      // Preserve only a bounded incomplete/complete .part file for the next attempt.
+      // Oversized partials and failed final files are discarded.
+      if (!canResume) {
+        await removeFileIfPresent(locations.partialFile);
+      }
       await removeFileIfPresent(locations.finalFile);
       await markFailedIfPossible(packId, artifact.modelVersion, reason);
     }
