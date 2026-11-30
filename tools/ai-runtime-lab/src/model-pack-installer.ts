@@ -138,6 +138,14 @@ async function installModelPackInternal(
   }
 
   const artifact = getConfiguredModelPack(packId);
+  if (Paths.availableDiskSpace < artifact.expectedSizeBytes) {
+    throw new Error(
+      'Insufficient internal storage. The model requires ' +
+      artifact.expectedSizeBytes + ' bytes; available storage is ' +
+      Paths.availableDiskSpace + ' bytes.',
+    );
+  }
+
   const locations = getFileLocations(packId, artifact.fileName);
 
   if (locations.finalFile.exists) {
