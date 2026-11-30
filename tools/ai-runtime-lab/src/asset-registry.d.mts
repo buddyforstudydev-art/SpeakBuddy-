@@ -1,4 +1,10 @@
-export type AssetRegistryState = 'downloaded-unverified' | 'verified' | 'failed';
+export type AssetRegistryState =
+  | 'planned'
+  | 'downloading'
+  | 'downloaded-unverified'
+  | 'verified'
+  | 'failed'
+  | 'removing';
 
 export type AssetRegistryRecord = {
   schemaVersion: 1;
