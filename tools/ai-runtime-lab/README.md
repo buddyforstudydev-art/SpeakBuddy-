@@ -8,19 +8,21 @@ An isolated Android-first Expo application for evaluating the on-device AI stack
 - Android device diagnostics from a local Expo native module.
 - RAM, available RAM, Android version/API level, CPU logical core count, supported ABIs, Android low-RAM flag and data-partition storage.
 - A provisional device-tier recommendation based on the agreed Tier L/M/H bands.
-- A versioned model-pack manifest covering the selected VAD, STT, LLM and TTS model families and tier variants.
+- A versioned model-pack manifest for the selected VAD, STT, LLM and TTS choices.
 - Manifest validation that blocks partial artifact metadata and non-HTTPS download sources.
-- A local asset-registry core that blocks model loading until measured SHA-256 and byte size match the pinned manifest values.
-- Node tests for RAM-tier classification, manifest validation and asset-integrity decisions.
+- A local asset-registry gate that blocks model loading until measured SHA-256 and byte size match the pinned values.
+- An Android native SHA-256 file measurement module restricted to the app's private internal files, cache and no-backup directories.
+- A synthetic native integrity self-test screen. It creates a temporary test file inside app-private storage and deletes it after measurement.
+- Node tests for RAM-tier classification, manifest validation and registry integrity decisions.
 
 **Not implemented**
-- Native file hashing from the local filesystem.
-- Persistent registry storage, model downloads, resumable transfer or atomic installation.
+- Persistent registry storage.
+- Model downloads, resumable transfer, atomic installation or model loading.
 - VAD inference, Whisper transcription, tutor LLM inference or TTS playback.
 - Battery/thermal measurement or sustained-load testing.
 - Any production learner workflow.
 
-The manifest intentionally leaves exact artifact versions, filenames, byte sizes, SHA-256 digests and download URLs unset until the distributable model files are selected and reviewed. License review remains open at artifact/voice level. The UI must show a capability as unavailable until a real native runtime is integrated. Never present simulated model output or invented benchmark data.
+The manifest intentionally leaves exact artifact versions, filenames, byte sizes, SHA-256 digests and download URLs unset until the distributable model files are selected and reviewed. License review remains open at artifact/voice level. The native hashing module is source code only until Android Prebuild, Gradle and on-device self-test pass.
 
 See docs/MODEL_PACK_AND_ASSET_INTEGRITY.md for the manifest and registry contract.
 
@@ -43,7 +45,9 @@ cd tools/ai-runtime-lab
 npx expo run:android
 ```
 
-Use an Android development build. Expo Go cannot load the local speakbuddy-device-info native module. The first native build requires the Android SDK, JDK and Android build tools to be installed on the machine.
+Use an Android development build. Expo Go cannot load the local native modules. The first native build requires the Android SDK, JDK and Android build tools to be installed on the machine.
+
+After the app starts, open Model decisions → Run local SHA-256 self-test. A passing result checks the native file measurement code against a small fixed test fixture. It does not verify a real model or inference.
 
 For subsequent launches:
 
@@ -58,8 +62,9 @@ npx expo start
 - Its node_modules, Android build output and Metro cache are local to this app.
 - Do not add its dependencies to the root SpeakBuddy application.
 - Do not import lab modules from the production app.
-- No microphone permission is declared or requested by the device-diagnostics increment.
-- No model file is downloaded or loaded by the manifest/registry increment.
+- Device diagnostics and the integrity self-test request no runtime permissions.
+- The integrity module accepts only file URIs inside app-private internal directories; it does not read arbitrary user files.
+- No model file is downloaded or loaded by the current implementation.
 
 ## Device-tier interpretation
 
@@ -72,4 +77,4 @@ A tier suggestion is not a certification that every selected model will fit or r
 
 ## Privacy
 
-Device information is read locally on the Android device. The diagnostics module requests no permissions, performs no network requests, does not read personal files, and does not access the microphone. The current model-pack manifest and pure registry core do not transmit or persist learner data.
+Device metadata is read locally. The hashing module reads only an explicitly supplied file path that resolves under the app-private internal storage directories. It performs no network requests and requests no storage or microphone permission. Its self-test uses synthetic bytes only and deletes the temporary file after use.
