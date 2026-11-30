@@ -89,7 +89,7 @@ removeInstalledModelPack transitions the record to removing, removes the final a
 
 Source: modules/speakbuddy-asset-integrity and src/asset-registry-database.ts
 
-The Android module measures a caller-supplied file URI asynchronously. It accepts only file:// URIs whose canonical paths are children of the app's internal files, cache or no-backup directories. It rejects arbitrary external paths, missing/empty/unreadable files, and a file that changes size or modification time during measurement.
+The Android module measures a caller-supplied file URI asynchronously. It accepts only file:// URIs whose canonical paths are children of Expo's persistentFilesDirectory, Expo's cacheDirectory, Android filesDir or noBackupFilesDir. It rejects arbitrary external paths, missing/empty/unreadable files, and a file that changes size or modification time during measurement.
 
 SHA-256 is calculated from the bytes read from the local file in 64 KiB chunks. The module returns only the digest and measured byte count. It does not upload content, read user-selected files or request storage permission.
 
