@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { MODEL_PACKS } from '../src/model-pack-manifest.mjs';
 import { getModelPackReadiness } from '../src/model-pack-readiness.mjs';
 import { installModelPack } from '../src/model-pack-installer';
+import { isAssetIntegritySupported } from '../modules/speakbuddy-asset-integrity';
 
 const C = {
   background: '#090B10',
@@ -30,6 +31,7 @@ function roleLabel(role: string) {
 
 export default function ModelCatalogueScreen() {
   const [installingPackId, setInstallingPackId] = useState<string | null>(null);
+  const androidNativeSupported = isAssetIntegritySupported();
   const [installMessage, setInstallMessage] = useState('');
 
   const startInstall = async (packId: string) => {
@@ -98,7 +100,7 @@ export default function ModelCatalogueScreen() {
               <View style={styles.statusRow}>
                 <Text style={styles.status}>{roleLabel(pack.role)}</Text>
                 <Text style={readiness.canInstall ? styles.ready : styles.warning}>
-                  {readiness.canInstall ? 'READY TO INSTALL' : 'INSTALL BLOCKED'}
+                  {!readiness.canInstall ? 'INSTALL BLOCKED' : androidNativeSupported ? 'READY TO INSTALL' : 'ANDROID BUILD REQUIRED'}
                 </Text>
               </View>
 
@@ -116,14 +118,14 @@ export default function ModelCatalogueScreen() {
                   accessibilityRole="button"
                   accessibilityLabel={'Install ' + pack.name + ' locally'}
                   onPress={() => void startInstall(pack.id)}
-                  disabled={installingPackId !== null}
+                  disabled={installingPackId !== null || !androidNativeSupported}
                   style={({ pressed }) => [
                     styles.installButton,
                     (pressed || installingPackId !== null) && styles.buttonDimmed,
                   ]}
                 >
                   <Text style={styles.installButtonText}>
-                    {installingPackId === pack.id ? 'Installing…' : 'Install locally'}
+                    {installingPackId === pack.id ? 'Installing…' : androidNativeSupported ? 'Install locally' : 'Android build required'}
                   </Text>
                 </Pressable>
               ) : null}
@@ -176,7 +178,7 @@ export default function ModelCatalogueScreen() {
         </View>
 
         <Text style={styles.footer}>
-          Downloads remain blocked until exact artifact metadata and artifact/voice redistribution approval are complete. The installer verifies downloaded bytes in app-private storage before the database allows a model to be treated as verified.
+          An install action is available only when exact artifact metadata, artifact/voice redistribution approval and Android native support are all present. The installer verifies downloaded bytes in app-private storage before the database allows a model to be treated as verified.
         </Text>
       </ScrollView>
     </SafeAreaView>
