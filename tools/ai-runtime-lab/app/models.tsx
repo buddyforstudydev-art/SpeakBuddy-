@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MODEL_PACKS } from '../src/model-pack-manifest.mjs';
+import { getModelPackReadiness } from '../src/model-pack-readiness.mjs';
 
 const C = {
   background: '#090B10',
@@ -40,10 +41,14 @@ export default function ModelCatalogueScreen() {
 
         {MODEL_PACKS.map((pack) => (
           <View key={pack.id} style={styles.card}>
-            <View style={styles.titleRow}>
-              <Text style={styles.title}>{pack.name}</Text>
-              <Text style={styles.category}>{pack.category.toUpperCase()}</Text>
-            </View>
+            {(() => {
+              const readiness = getModelPackReadiness(pack.id);
+              return (
+                <>
+                  <View style={styles.titleRow}>
+                    <Text style={styles.title}>{pack.name}</Text>
+                    <Text style={styles.category}>{pack.category.toUpperCase()}</Text>
+                  </View>
             <Text style={styles.primary}>{pack.variant}</Text>
             <Text style={styles.fallback}>
               Target tiers: {pack.targetTiers.join(' · ')}
@@ -64,10 +69,23 @@ export default function ModelCatalogueScreen() {
               </Text>
               <Text style={styles.metadataValue}>Runtime: {pack.runtime}</Text>
             </View>
-            <View style={styles.statusRow}>
-              <Text style={styles.status}>{roleLabel(pack.role)}</Text>
-              <Text style={styles.warning}>NOT DOWNLOADABLE</Text>
-            </View>
+                  <View style={styles.statusRow}>
+                    <Text style={styles.status}>{roleLabel(pack.role)}</Text>
+                    <Text style={readiness.canInstall ? styles.ready : styles.warning}>
+                      {readiness.canInstall ? 'READY TO INSTALL' : 'INSTALL BLOCKED'}
+                    </Text>
+                  </View>
+                  {!readiness.canInstall ? (
+                    <View style={styles.blockerBlock}>
+                      <Text style={styles.blockerTitle}>INSTALL REQUIREMENTS</Text>
+                      {readiness.blockers.map((blocker) => (
+                        <Text key={blocker} style={styles.blockerText}>• {blocker}</Text>
+                      ))}
+                    </View>
+                  ) : null}
+                </>
+              );
+            })()}
           </View>
         ))}
 
@@ -137,6 +155,10 @@ const styles = StyleSheet.create({
   statusRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginTop: 2 },
   status: { color: C.warning, fontSize: 9, letterSpacing: 0.7, fontWeight: '800' },
   warning: { color: '#E28C83', fontSize: 9, letterSpacing: 0.7, fontWeight: '800' },
+  ready: { color: '#61C69A', fontSize: 9, letterSpacing: 0.7, fontWeight: '800' },
+  blockerBlock: { backgroundColor: '#0E121B', borderRadius: 10, padding: 11, gap: 5 },
+  blockerTitle: { color: C.warning, fontSize: 9, fontWeight: '800', letterSpacing: 0.8 },
+  blockerText: { color: C.muted, fontSize: 10, lineHeight: 15 },
   integrityButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.accent, paddingHorizontal: 14 },
   integrityButtonText: { color: C.accent, fontSize: 12, fontWeight: '800' },
   registryButton: { minHeight: 46, justifyContent: 'center', alignItems: 'center', borderRadius: 12, borderWidth: 1, borderColor: C.border, paddingHorizontal: 14 },
