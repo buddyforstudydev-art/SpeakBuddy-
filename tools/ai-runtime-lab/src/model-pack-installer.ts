@@ -259,6 +259,10 @@ export async function removeInstalledModelPack(
   packId: string,
   modelVersion: string,
 ): Promise<void> {
+  if (activeInstalls.has(packId)) {
+    throw new Error('Wait for the active installation to finish before removing this model pack.');
+  }
+
   if (!isAssetIntegritySupported()) {
     throw new Error('Model removal requires the Android development build.');
   }
