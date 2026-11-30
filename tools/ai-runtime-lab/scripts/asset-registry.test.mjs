@@ -60,15 +60,20 @@ test('byte-size mismatch marks the asset failed and blocks loading', () => {
   assert.equal(isAssetLoadable(verified), false);
 });
 
-test('invalid digest, size and non-local URI are rejected at record creation', () => {
-  assert.throws(() => createUnverifiedAssetRecord({
-    packId: 'test-model',
-    modelVersion: '1.0.0',
-    fileName: 'model.bin',
-    fileUri: 'https://example.invalid/model.bin',
-    expectedSha256: HASH,
-    expectedSizeBytes: 100,
-  }), /local file:\/\/ or content:\/\//);
+test('invalid digest, size and non-private URI are rejected at record creation', () => {
+  for (const fileUri of [
+    'https://example.invalid/model.bin',
+    'content://example.invalid/model.bin',
+  ]) {
+    assert.throws(() => createUnverifiedAssetRecord({
+      packId: 'test-model',
+      modelVersion: '1.0.0',
+      fileName: 'model.bin',
+      fileUri,
+      expectedSha256: HASH,
+      expectedSizeBytes: 100,
+    }), /app-private file:\/\//);
+  }
 
   assert.throws(() => createUnverifiedAssetRecord({
     packId: 'test-model',
