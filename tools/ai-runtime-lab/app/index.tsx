@@ -8,7 +8,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Link } from 'expo-router';
+import { router } from 'expo-router';
 
 import {
   getDeviceDiagnostics,
@@ -204,11 +204,13 @@ export default function DashboardScreen() {
             <Text style={styles.stackName}>TTS · Kokoro / Piper fallback</Text>
             <Text style={styles.status}>NOT INTEGRATED</Text>
           </View>
-          <Link href="/models" asChild>
-            <Pressable style={styles.secondaryButton} accessibilityRole="button">
-              <Text style={styles.secondaryButtonText}>View model and tier decisions</Text>
-            </Pressable>
-          </Link>
+          <Pressable
+            style={styles.secondaryButton}
+            accessibilityRole="button"
+            onPress={() => router.push('/models')}
+          >
+            <Text style={styles.secondaryButtonText}>View model and tier decisions</Text>
+          </Pressable>
         </View>
 
         <Text style={styles.footer}>
