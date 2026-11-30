@@ -32,7 +32,7 @@ getModelPackReadiness is used by both the UI and the installer. It validates the
 - the exact artifact/voice licence review is not approved; or
 - redistributionAllowed is not explicitly true.
 
-The checked-in catalogue currently blocks all packs. This is intentional. The UI displays the actual blockers and does not show an install action for a blocked pack. The installer calls requireInstallableModelPack again; it does not trust UI visibility or button state as an authorization check.
+The checked-in catalogue currently blocks all packs. This is intentional. The UI displays the actual blockers and does not show an install action for a blocked pack. Even if a pack later passes metadata and licence review, the action remains disabled in web preview because model installation requires the Android native integrity module. The installer calls requireInstallableModelPack again; it does not trust UI visibility or button state as an authorization check.
 
 ## Install state machine
 
@@ -112,7 +112,7 @@ A failed or incomplete check must never fall back to a permissive load path. No 
 Run from tools/ai-runtime-lab:
 - npm test — RAM/device tier, manifest schema, model readiness, asset integrity and install-state transition tests.
 - npm run typecheck — TypeScript checks for the lab.
-- npx expo doctor — Expo configuration diagnostics.
+- npx expo-doctor — Expo configuration diagnostics.
 - npx expo prebuild --platform android — generate the Android project and verify local module linking.
 - npx expo run:android — build/install the development app, then open Model decisions → Run local SHA-256 self-test and View local asset registry.
 
