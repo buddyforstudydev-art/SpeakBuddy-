@@ -18,6 +18,11 @@ class SpeakBuddyAssetIntegrityModule : Module() {
       val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
       measureAppPrivateFile(context, fileUri)
     }
+
+    AsyncFunction("runSelfTest") {
+      val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
+      runSelfTest(context)
+    }
   }
 
   private fun measureAppPrivateFile(context: Context, fileUri: String): Map<String, Any> {
@@ -77,6 +82,35 @@ class SpeakBuddyAssetIntegrityModule : Module() {
       "sha256" to sha256,
       "sizeBytes" to measuredSize.toDouble()
     )
+  }
+
+  private fun runSelfTest(context: Context): Map<String, Any> {
+    val payload = "SpeakBuddy AI Runtime Lab integrity self-test v1".toByteArray(Charsets.UTF_8)
+    val expectedSha256 = "513b65c62525bef795e9057abdbbf068e213c907730bc3cade6d62c16bb4dd3d"
+    val testFile = File.createTempFile("speakbuddy-integrity-", ".tmp", context.filesDir)
+
+    try {
+      testFile.writeBytes(payload)
+      val measured = measureAppPrivateFile(context, Uri.fromFile(testFile).toString())
+      val actualSha256 = measured["sha256"] as String
+      val actualSizeBytes = measured["sizeBytes"] as Double
+      val expectedSizeBytes = payload.size.toDouble()
+
+      return mapOf(
+        "expectedSha256" to expectedSha256,
+        "actualSha256" to actualSha256,
+        "expectedSizeBytes" to expectedSizeBytes,
+        "actualSizeBytes" to actualSizeBytes,
+        "passed" to (
+          actualSha256 == expectedSha256 &&
+            actualSizeBytes == expectedSizeBytes
+          )
+      )
+    } finally {
+      if (testFile.exists() && !testFile.delete()) {
+        throw IllegalStateException("The temporary integrity self-test file could not be deleted.")
+      }
+    }
   }
 
   private fun isChildPath(file: File, root: File): Boolean {
