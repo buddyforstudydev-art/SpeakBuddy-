@@ -63,3 +63,20 @@ Read Docs/AI_HANDOFF.md and Docs/IMPLEMENTATION_STATUS.md first, then follow Doc
 - No mandatory account, cloud AI or cloud sync is introduced by the current implementation.
 - SQLCipher/encryption-at-rest is not enabled or claimed.
 - Admin, iOS parity and Phase 2/3 experiences are outside the current MVP work.
+
+
+## Isolated AI Runtime Lab
+
+The separate model-evaluation app lives at `tools/ai-runtime-lab/`. It has its own Expo configuration, dependency manifest, routes and Android native module. It does not change the production app entry point or its learner database.
+
+To run it after Android SDK setup:
+
+```powershell
+cd tools/ai-runtime-lab
+npm install
+npm test
+npm run typecheck
+npx expo run:android
+```
+
+Use an Android development build, not Expo Go. The current lab increment reads permission-free device diagnostics and displays the agreed model catalogue. **VAD, STT, tutor LLM and TTS inference are not integrated yet.** See `tools/ai-runtime-lab/README.md` for the scope and manual checks.
