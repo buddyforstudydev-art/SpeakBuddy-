@@ -73,10 +73,32 @@ Branch: feat/android-frontend-foundation
 
 **Not implemented or not yet verified**
 - No current model pack can install. Exact artifact metadata and redistribution approvals remain intentionally unset.
-- Resumable transfer, background downloads and pause/resume.
+- Background downloads, persistent work scheduling, pause/cancel controls and network policy controls.
 - Atomic replacement semantics beyond the same-directory file rename; Android behavior must be validated.
 - Runtime tests for download failure cleanup, file tamper rejection, removal and SQLite persistence.
 - VAD, STT, LLM or TTS inference.
+
+## Increment 6 — Resumable Android model downloads
+
+**Source implementation added**
+- New Android Expo module speakbuddy-model-downloader.
+- Resumable HTTP Range requests to a pack-specific app-private .part file.
+- HTTPS-only initial URLs and manually validated HTTPS redirects (bounded redirect count).
+- Validates HTTP 206 Content-Range start and total against the saved offset and manifest size.
+- If a server ignores Range with HTTP 200, the partial file is safely reset and the download restarts from zero.
+- HTTP 416 can trigger one reset/retry from zero.
+- Streams in bounded 64 KiB chunks, writes progress events and syncs file data before reporting completion.
+- Rejects data exceeding the pinned artifact byte size; incomplete responses retain the partial file for retry.
+- If the partial file already has the exact expected size, the native downloader returns it without another request; the installer still performs local SHA-256 verification after promotion.
+- Installer now preserves bounded partial data after interruption and uses remaining bytes for its pre-download free-space check.
+- Model catalogue subscribes to native progress events and displays percentage, transferred MiB and resume offset.
+- CI autolinking assertion includes the new downloader module.
+
+**Not implemented or not yet verified**
+- Range support, CDN redirects, resume after process kill, and interruption handling have not been tested against a real model host or Android device.
+- Background downloads, persistent work scheduling, pause/cancel controls and network policy controls are not implemented.
+- No model artifact is currently downloadable because exact artifact metadata and redistribution approval remain unset.
+- No VAD, STT, LLM or TTS inference.
 
 ## Verification state
 
@@ -108,7 +130,7 @@ npx expo run:android
 - [ ] All Node test suites pass.
 - [ ] TypeScript typecheck passes.
 - [ ] Expo Doctor passes.
-- [ ] The Expo SDK autolinking resolver lists SpeakBuddyDeviceInfoModule and SpeakBuddyAssetIntegrityModule.
+- [ ] The Expo SDK autolinking resolver lists SpeakBuddyDeviceInfoModule, SpeakBuddyAssetIntegrityModule and SpeakBuddyModelDownloaderModule.
 - [ ] Android Prebuild discovers both local modules.
 - [ ] Debug APK assembles with npx expo run:android.
 - [ ] Dashboard reports the actual Android device and RAM/storage metadata.
@@ -118,7 +140,9 @@ npx expo run:android
 - [ ] SQLite schema initializes and lists registry records.
 - [ ] A registry record survives Android force-stop/relaunch.
 - [ ] Native verification blocks mismatched/modified local files.
-- [ ] Failed transfers remove partial files and preserve a failure record.
+- [ ] Interrupted transfers retain only bounded partial files and resume from the correct HTTP Range offset.
+- [ ] Range-ignoring servers restart safely and HTTP 416 recovery is validated.
+- [ ] Failed/tampered final files are removed and a failure record is preserved.
 - [ ] Model removal deletes the app-private file and then its registry row.
 - [ ] Install action is unavailable outside the Android native development build.
 - [ ] No model is loaded before integrity verification passes.
