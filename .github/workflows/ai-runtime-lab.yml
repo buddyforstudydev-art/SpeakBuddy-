@@ -62,6 +62,7 @@ jobs:
           npx expo-modules-autolinking resolve --platform android --json > autolinking.json
           grep -q '"packageName":"speakbuddy-device-info"' autolinking.json
           grep -q '"packageName":"speakbuddy-asset-integrity"' autolinking.json
+          grep -q '"packageName":"speakbuddy-model-downloader"' autolinking.json
 
       - name: Generate native Android project
         run: npx expo prebuild --platform android --non-interactive --no-install
