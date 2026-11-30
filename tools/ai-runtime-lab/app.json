@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "SpeakBuddy AI Runtime Lab",
+    "slug": "speakbuddy-ai-runtime-lab",
+    "scheme": "speakbuddy-lab",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "plugins": [
+      "expo-router"
+    ],
+    "android": {
+      "package": "com.speakbuddy.airuntimelab"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
