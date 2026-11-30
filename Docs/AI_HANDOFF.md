@@ -320,3 +320,37 @@ Final source-side safeguards:
 - README and handoff commands use `npx expo-doctor` to match the dedicated CI workflow.
 
 Verification is still pending. No local dependency installation, node tests, TypeScript check, Expo Doctor, autolinking execution, Prebuild, Gradle build or Android device validation has been performed for this increment. Keep the installer marked source-implemented but unverified. Current model manifest entries remain non-installable until artifact files/metadata and redistribution approvals are explicitly completed.
+
+
+## Runtime Lab — resumable Android model downloader (30 Nov 2026)
+
+The isolated Runtime Lab now includes a third local Expo native module under tools/ai-runtime-lab/modules/speakbuddy-model-downloader.
+
+Source implementation:
+- Android-only Expo module SpeakBuddyModelDownloader.
+- Native downloader uses HTTPS-only URLs and manually follows a bounded redirect chain, rejecting any redirect to non-HTTPS or URLs containing embedded credentials.
+- Partial model bytes are kept in a pack-specific app-private .part file under Expo persistent files storage.
+- Retries send HTTP Range: bytes=<saved-offset>-.
+- HTTP 206 is accepted only when Content-Range begins at the exact saved offset and declares the manifest's expected total size.
+- When the server ignores Range and returns HTTP 200, the partial file is truncated and the transfer restarts from byte zero.
+- HTTP 416 can reset and retry once from zero.
+- Streaming uses bounded 64 KiB buffers, progress events and periodic file sync.
+- Incomplete transfers retain the partial file for retry; oversized or invalid data is rejected.
+- If a partial file already has the exact expected size, the native downloader avoids a second network request; the installer still performs the local SHA-256 verification step before marking the record verified.
+- UI displays progress percentage, transferred MiB and the resume offset.
+- The installer now preserves bounded incomplete partial files, calculates the free-space requirement using remaining bytes and uses the new native downloader instead of File.downloadFileAsync.
+- CI autolinking checks now require all three local modules: device info, asset integrity and model downloader.
+- Runtime Lab app configuration explicitly declares INTERNET as its only Android permission.
+
+Important boundaries:
+- This is resumable foreground download, not Android background work. No WorkManager scheduling, pause/cancel controls or progress persistence is implemented.
+- Range behavior, CDN redirects, HTTP 416 recovery, process-kill resume and native progress events remain unverified until tests run on Android against an actual model host.
+- No model pack can currently download because the checked-in manifest intentionally lacks exact distributable model metadata and redistribution approval.
+- No VAD/STT/LLM/TTS model inference is implemented.
+
+CI discovery:
+- The first Android Runtime Lab workflow failed at npm install because npm selected react-dom@19.3.1, incompatible with React 19.1.0 required by this SDK 54 app.
+- react-dom is now pinned to 19.1.0 and react-native-web to ~0.21.0, matching the SDK 54 bundled module versions.
+- Latest validation run was started for the pinning commit; inspect that run before treating the dependency issue as resolved.
+
+Do not claim the new module passes TypeScript, autolinking, Gradle or device validation until the current Actions run and Android checks pass.
