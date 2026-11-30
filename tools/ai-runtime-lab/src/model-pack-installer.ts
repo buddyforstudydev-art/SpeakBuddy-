@@ -4,6 +4,8 @@ import {
   Paths,
 } from 'expo-file-system';
 
+import { isAssetIntegritySupported } from '../modules/speakbuddy-asset-integrity';
+
 import {
   createInstallRecord,
   deleteInstallRecord,
