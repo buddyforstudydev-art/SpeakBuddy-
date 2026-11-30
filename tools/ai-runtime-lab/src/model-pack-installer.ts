@@ -1,0 +1,248 @@
+import {
+  Directory,
+  File,
+  Paths,
+} from 'expo-file-system';
+
+import {
+  createInstallRecord,
+  deleteInstallRecord,
+  getConfiguredModelPack,
+  getInstallRecord,
+  transitionInstallRecord,
+  verifyInstallRecord,
+  type AssetInstallRecord,
+} from './asset-registry-database';
+
+const MODEL_DIRECTORY = 'model-packs';
+
+function createModelDirectory(packId: string): Directory {
+  const directory = new Directory(Paths.document, MODEL_DIRECTORY, packId);
+  directory.create({ intermediates: true, idempotent: true });
+  return directory;
+}
+
+function getFileLocations(packId: string, fileName: string) {
+  const directory = createModelDirectory(packId);
+  return {
+    directory,
+    finalFile: new File(directory, fileName),
+    partialFile: new File(directory, fileName + '.part'),
+  };
+}
+
+function safeErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : 'Unknown model installation error.';
+}
+
+async function removeFileIfPresent(file: File): Promise<void> {
+  if (file.exists) file.delete();
+}
+
+async function markFailedIfPossible(
+  packId: string,
+  modelVersion: string,
+  reason: string,
+): Promise<void> {
+  const record = await getInstallRecord(packId, modelVersion);
+  if (!record || record.state === 'failed' || record.state === 'verified') return;
+
+  await transitionInstallRecord(
+    packId,
+    modelVersion,
+    'failed',
+    reason,
+  );
+}
+
+async function prepareInstallRecord(
+  packId: string,
+  modelVersion: string,
+  finalUri: string,
+): Promise<AssetInstallRecord> {
+  const existing = await getInstallRecord(packId, modelVersion);
+
+  if (!existing) {
+    return createInstallRecord(packId, finalUri);
+  }
+
+  if (existing.state === 'verified') {
+    return existing;
+  }
+
+  if (existing.state === 'removing') {
+    throw new Error('This model pack is currently being removed. Finish removal before installing it again.');
+  }
+
+  if (existing.state === 'downloaded-unverified' && new File(existing.fileUri).exists) {
+    const verified = await verifyInstallRecord(packId, modelVersion);
+    if (verified.state === 'verified') return verified;
+  }
+
+  if (existing.state !== 'failed') {
+    await transitionInstallRecord(
+      packId,
+      modelVersion,
+      'failed',
+      'Previous installation was interrupted or did not complete.',
+    );
+  }
+
+  const failed = await getInstallRecord(packId, modelVersion);
+  if (!failed) throw new Error('The previous installation record disappeared.');
+
+  await transitionInstallRecord(packId, modelVersion, 'planned');
+
+  const planned = await getInstallRecord(packId, modelVersion);
+  if (!planned) throw new Error('The model installation could not be reset.');
+  return planned;
+}
+
+/**
+ * Downloads only an artifact with complete metadata and explicit
+ * redistribution approval. It downloads to a same-directory .part file,
+ * checks the declared size, renames it into place, then asks the database
+ * layer to hash the final app-private file before committing verified.
+ */
+export async function installModelPack(
+  packId: string,
+): Promise<AssetInstallRecord> {
+  const artifact = getConfiguredModelPack(packId);
+  const locations = getFileLocations(packId, artifact.fileName);
+
+  if (locations.finalFile.exists) {
+    const existing = await getInstallRecord(packId, artifact.modelVersion);
+    if (!existing || existing.state !== 'verified') {
+      throw new Error(
+        'A model file already exists without a verified registry record. Remove the orphaned file before retrying.',
+      );
+    }
+  }
+
+  const record = await prepareInstallRecord(
+    packId,
+    artifact.modelVersion,
+    locations.finalFile.uri,
+  );
+
+  if (record.state === 'verified') {
+    return record;
+  }
+
+  try {
+    await removeFileIfPresent(locations.partialFile);
+    await removeFileIfPresent(locations.finalFile);
+
+    await transitionInstallRecord(
+      packId,
+      artifact.modelVersion,
+      'downloading',
+    );
+
+    const downloadedFile = await File.downloadFileAsync(
+      artifact.downloadUrl,
+      locations.partialFile,
+      { idempotent: false },
+    );
+
+    if (!downloadedFile.exists) {
+      throw new Error('The download completed without creating a local model file.');
+    }
+
+    if (downloadedFile.size !== artifact.expectedSizeBytes) {
+      throw new Error(
+        'Downloaded model size mismatch. Expected ' +
+        artifact.expectedSizeBytes + ' bytes, received ' +
+        downloadedFile.size + ' bytes.',
+      );
+    }
+
+    if (locations.finalFile.exists) {
+      throw new Error('The final model filename already exists. Refusing to overwrite it.');
+    }
+
+    downloadedFile.rename(artifact.fileName);
+
+    if (!locations.finalFile.exists) {
+      throw new Error('The downloaded model could not be promoted from its temporary filename.');
+    }
+
+    await transitionInstallRecord(
+      packId,
+      artifact.modelVersion,
+      'downloaded-unverified',
+    );
+
+    const verified = await verifyInstallRecord(
+      packId,
+      artifact.modelVersion,
+    );
+
+    if (verified.state !== 'verified') {
+      throw new Error(
+        verified.failureReason ?? 'The downloaded model failed local integrity verification.',
+      );
+    }
+
+    return verified;
+  } catch (error) {
+    const reason = safeErrorMessage(error);
+    const current = await getInstallRecord(packId, artifact.modelVersion);
+
+    if (current?.state !== 'verified') {
+      await removeFileIfPresent(locations.partialFile);
+      await removeFileIfPresent(locations.finalFile);
+      await markFailedIfPossible(packId, artifact.modelVersion, reason);
+    }
+
+    throw new Error('Model installation failed: ' + reason);
+  }
+}
+
+/**
+ * Removes a registered model file and its partial-download sibling.
+ * The database row is deleted only after the registry enters removing
+ * and both app-private files have been removed successfully.
+ */
+export async function removeInstalledModelPack(
+  packId: string,
+  modelVersion: string,
+): Promise<void> {
+  const record = await getInstallRecord(packId, modelVersion);
+  if (!record) return;
+
+  const directory = new Directory(record.fileUri.replace(/\/[^/]+$/, ''));
+  const modelRoot = new Directory(Paths.document, MODEL_DIRECTORY);
+  const allowedPrefix = modelRoot.uri.replace(/\/+$/, '') + '/';
+
+  if (!record.fileUri.startsWith(allowedPrefix)) {
+    throw new Error('The registry file path is outside the Runtime Lab model directory.');
+  }
+
+  const finalFile = new File(record.fileUri);
+  const partialFile = new File(directory, finalFile.name + '.part');
+
+  if (record.state !== 'removing') {
+    await transitionInstallRecord(packId, modelVersion, 'removing');
+  }
+
+  try {
+    await removeFileIfPresent(partialFile);
+    await removeFileIfPresent(finalFile);
+    await deleteInstallRecord(packId, modelVersion);
+  } catch (error) {
+    const reason = safeErrorMessage(error);
+    const latest = await getInstallRecord(packId, modelVersion);
+
+    if (latest?.state === 'removing') {
+      await transitionInstallRecord(
+        packId,
+        modelVersion,
+        'failed',
+        'Removal failed: ' + reason,
+      );
+    }
+
+    throw new Error('Model removal failed: ' + reason);
+  }
+}
