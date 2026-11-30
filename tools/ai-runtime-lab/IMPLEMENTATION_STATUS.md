@@ -67,7 +67,8 @@ Branch: feat/android-frontend-foundation
 - In-process duplicate install requests for the same pack reuse the active promise.
 - Existing interrupted install states are recovered through the failed → planned retry path.
 - removeInstalledModelPack transitions through removing, removes the app-private file and partial sibling, then deletes the database row.
-- Model catalogue displays actual install blockers and shows Install locally only when readiness passes.
+- Model catalogue displays actual install blockers and shows Install locally only when readiness passes and Android native integrity support is available.
+- Web preview labels eligible packs as Android build required and disables the install action.
 - Local asset registry screen exposes model removal.
 
 **Not implemented or not yet verified**
@@ -119,6 +120,7 @@ npx expo run:android
 - [ ] Native verification blocks mismatched/modified local files.
 - [ ] Failed transfers remove partial files and preserve a failure record.
 - [ ] Model removal deletes the app-private file and then its registry row.
+- [ ] Install action is unavailable outside the Android native development build.
 - [ ] No model is loaded before integrity verification passes.
 
 Do not mark these increments device-validated until the Android build and physical-device checks are completed. Do not claim model inference or downloads are working until actual approved artifacts are installed and tested.
