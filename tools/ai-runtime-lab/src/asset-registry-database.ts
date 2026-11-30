@@ -198,7 +198,7 @@ async function markInstallFailed(
   return updated;
 }
 
-function requireConfiguredPack(packId: string) {
+export function getConfiguredModelPack(packId: string) {
   const validation = validateModelPackManifest({
     schemaVersion: 1,
     packs: MODEL_PACKS,
@@ -241,6 +241,7 @@ function requireConfiguredPack(packId: string) {
     fileName: artifact.fileName,
     expectedSizeBytes: artifact.sizeBytes,
     expectedSha256: artifact.sha256.toLowerCase(),
+    downloadUrl: artifact.downloadUrl,
   };
 }
 
@@ -255,7 +256,7 @@ export async function createInstallRecord(
   fileUri: string,
 ): Promise<AssetInstallRecord> {
   assertAppPrivateFileUri(fileUri);
-  const configured = requireConfiguredPack(packId);
+  const configured = getConfiguredModelPack(packId);
   const now = Date.now();
   const db = await getDatabase();
 
