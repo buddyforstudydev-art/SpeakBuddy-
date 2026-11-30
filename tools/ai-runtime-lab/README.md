@@ -4,22 +4,27 @@ An isolated Android-first Expo application for evaluating the on-device AI stack
 
 ## Current scope
 
-**Implemented in this increment**
+**Implemented in source**
 - Android device diagnostics from a local Expo native module.
 - RAM, available RAM, Android version/API level, CPU logical core count, supported ABIs, Android low-RAM flag and data-partition storage.
 - A provisional device-tier recommendation based on the agreed Tier L/M/H bands.
-- A read-only model catalogue reflecting the current product choices.
-- Unit tests for the RAM-tier classifier.
+- A versioned model-pack manifest covering the selected VAD, STT, LLM and TTS model families and tier variants.
+- Manifest validation that blocks partial artifact metadata and non-HTTPS download sources.
+- A local asset-registry core that blocks model loading until measured SHA-256 and byte size match the pinned manifest values.
+- Node tests for RAM-tier classification, manifest validation and asset-integrity decisions.
 
 **Not implemented**
+- Native file hashing from the local filesystem.
+- Persistent registry storage, model downloads, resumable transfer or atomic installation.
 - VAD inference, Whisper transcription, tutor LLM inference or TTS playback.
-- Model downloads, pack installation, benchmarking or accuracy measurement.
 - Battery/thermal measurement or sustained-load testing.
 - Any production learner workflow.
 
-The UI must show a capability as unavailable until a real native runtime is integrated. Never present simulated model output or invented benchmark data.
+The manifest intentionally leaves exact artifact versions, filenames, byte sizes, SHA-256 digests and download URLs unset until the distributable model files are selected and reviewed. License review remains open at artifact/voice level. The UI must show a capability as unavailable until a real native runtime is integrated. Never present simulated model output or invented benchmark data.
 
-## Run on Android
+See docs/MODEL_PACK_AND_ASSET_INTEGRITY.md for the manifest and registry contract.
+
+## Run source checks
 
 From the repository root:
 
@@ -29,10 +34,16 @@ npm install
 npm test
 npm run typecheck
 npx expo doctor
+```
+
+## Run on Android
+
+```powershell
+cd tools/ai-runtime-lab
 npx expo run:android
 ```
 
-Use an Android development build. Expo Go cannot load the local `speakbuddy-device-info` native module. The first native build requires the Android SDK, JDK and Android build tools to be installed on the machine.
+Use an Android development build. Expo Go cannot load the local speakbuddy-device-info native module. The first native build requires the Android SDK, JDK and Android build tools to be installed on the machine.
 
 For subsequent launches:
 
@@ -44,10 +55,11 @@ npx expo start
 ## Project boundary
 
 - This directory is a standalone Expo project nested in the repository.
-- Its `node_modules`, Android build output and Metro cache are local to this app.
+- Its node_modules, Android build output and Metro cache are local to this app.
 - Do not add its dependencies to the root SpeakBuddy application.
 - Do not import lab modules from the production app.
-- No microphone permission is declared or requested by this diagnostics increment.
+- No microphone permission is declared or requested by the device-diagnostics increment.
+- No model file is downloaded or loaded by the manifest/registry increment.
 
 ## Device-tier interpretation
 
@@ -60,4 +72,4 @@ A tier suggestion is not a certification that every selected model will fit or r
 
 ## Privacy
 
-Device information is read locally on the Android device. This module requests no permissions, performs no network requests, does not read personal files, and does not access the microphone. The lab currently does not persist or upload diagnostic results.
+Device information is read locally on the Android device. The diagnostics module requests no permissions, performs no network requests, does not read personal files, and does not access the microphone. The current model-pack manifest and pure registry core do not transmit or persist learner data.
