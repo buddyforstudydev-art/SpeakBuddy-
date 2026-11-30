@@ -81,13 +81,30 @@ installModelPack re-runs the shared readiness check, creates or recovers the SQL
 
 On failure, the installer removes non-verified partial/final files and records the failure. A same-pack in-process request reuses the currently active install promise. Interrupted states can be returned to planned through the explicit failed retry transition.
 
-The current implementation is a one-shot download. It does not implement byte-range resume, background execution, pause/resume or progress reporting. The same-directory rename is intended to promote only a completed file; its behavior and failure cleanup must still be verified on Android. Do not describe this as a proven crash-safe atomic installer until that validation is complete.
+The Android transfer implementation is resumable across retries when the model host supports HTTP Range. Source: modules/speakbuddy-model-downloader.
+
+The native downloader:
+- Requires HTTPS and manually checks every redirect remains HTTPS.
+- Stores partial data in the pack-specific app-private .part file.
+- Sends Range: bytes=<saved-offset>- when a partial file exists.
+- Accepts HTTP 206 only when Content-Range begins at the saved offset and declares the pinned total size.
+- If the server ignores Range and responds with HTTP 200, truncates the partial file and restarts from byte zero.
+- On HTTP 416, resets and retries once from byte zero.
+- Streams in bounded 64 KiB chunks, emits progress events and syncs the file descriptor.
+- Rejects a transfer that exceeds the pinned size. An incomplete transfer retains the partial file so a later retry can continue.
+- Returns immediately without a network request when the .part file already has the exact pinned size; the installer still promotes it and runs the independent native SHA-256 gate.
+
+The catalogue displays percentage and resume offset through native progress events. The installer preserves only partial files whose sizes are within the expected bounds. On the next attempt, it checks free space only for the remaining bytes.
+
+This is resumable foreground transfer, not Android background scheduling. Pause/cancel controls, persistent WorkManager tasks and network policy settings are not implemented. Range handling, CDN redirects, HTTP 416 recovery and process-death resume remain unverified until tested against real hosts on Android.
+
+The same-directory rename promotes a completed file; its behavior and failure cleanup must still be verified on Android. Do not describe it as a proven crash-safe atomic installer until that validation is complete.
 
 removeInstalledModelPack transitions the record to removing, removes the final and partial files under the Runtime Lab model directory, then deletes the SQLite record. If file cleanup fails, the registry is moved to failed rather than silently deleting the record.
 
 ## Verification enforcement
 
-Source: modules/speakbuddy-asset-integrity and src/asset-registry-database.ts
+Sources: modules/speakbuddy-asset-integrity, modules/speakbuddy-model-downloader and src/asset-registry-database.ts
 
 The Android module measures a caller-supplied file URI asynchronously. It accepts only file:// URIs whose canonical paths are children of Expo's persistentFilesDirectory, Expo's cacheDirectory, Android filesDir or noBackupFilesDir. It rejects arbitrary external paths, missing/empty/unreadable files, and a file that changes size or modification time during measurement.
 
@@ -116,7 +133,7 @@ Run from tools/ai-runtime-lab:
 - npx expo prebuild --platform android — generate the Android project and verify local module linking.
 - npx expo run:android — build/install the development app, then open Model decisions → Run local SHA-256 self-test and View local asset registry.
 
-After an exact artifact is approved, test successful download, size mismatch, hash mismatch, interrupted transfer cleanup, same-directory rename, database persistence after force-stop/relaunch, removal and tamper rejection on Android.
+After an exact artifact is approved, test successful download, Range resume after interrupted transfer and process restart, Range-ignored HTTP 200 restart, HTTP 416 recovery, malformed Content-Range rejection, HTTPS redirect policy, size mismatch, hash mismatch, same-directory rename, database persistence after force-stop/relaunch, removal and tamper rejection on Android.
 
 Pure Node tests do not validate Android SQLite, native hashing, file-system rename semantics or model inference. The native self-test and registry persistence must be run on a built Android app.
 
