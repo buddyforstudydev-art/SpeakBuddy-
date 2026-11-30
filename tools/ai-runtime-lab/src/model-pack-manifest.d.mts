@@ -1,5 +1,9 @@
 export type ModelPackCategory = 'vad' | 'stt' | 'llm' | 'tts';
 export type ModelPackRole = 'selected-baseline' | 'fallback' | 'optional';
+export type ModelPackLicenseReviewStatus =
+  | 'needs-artifact-review'
+  | 'approved'
+  | 'blocked';
 
 export type ModelPackArtifact = {
   modelVersion: string | null;
@@ -22,7 +26,9 @@ export type ModelPack = {
   artifact: ModelPackArtifact;
   license: {
     declaredSpdx: string | null;
-    reviewStatus: 'needs-artifact-review';
+    licenseUrl: string | null;
+    redistributionAllowed: boolean | null;
+    reviewStatus: ModelPackLicenseReviewStatus;
   };
 };
 
