@@ -125,3 +125,44 @@ The parent specification proposes five tasks: personal response (20s), read alou
 4. Only after capture passes the device gate, integrate a small offline STT adapter using the parent-pack quantized Whisper baseline; measure WER, target-word recall, confidence precision and latency before any learner scoring.
 5. Implement diagnostic execution only after local audio/STT adapters and evidence/confidence contracts are proven. Never infer CEFR from self-reported comfort or low-confidence transcripts.
 6. Keep all changes on feat/android-frontend-foundation; no merge or deployment has been authorized.
+
+
+## Isolated AI Runtime Lab — separate engineering tool
+
+The standalone Expo app is nested at `tools/ai-runtime-lab/`. It is isolated from the root SpeakBuddy app: separate package manifest, Expo configuration, routes and native module namespace. Do not import it into production learner flows or move its dependencies into the root package without an explicit architecture decision.
+
+### Current implementation
+
+- Android-only `speakbuddy-device-info` Expo module reads manufacturer/brand/model, Android release/API, logical CPU core count, supported ABIs, total/available RAM, Android low-RAM flag, app memory class and data-partition total/free storage.
+- The module requests no permissions, does not open the microphone and performs no network or file reads.
+- The dashboard displays a hardware snapshot and a provisional RAM-based tier recommendation.
+- The model catalogue records the selected Silero VAD, Whisper/whisper.cpp, Qwen3/optional Gemma and Kokoro/Piper decisions. Each is clearly marked not integrated.
+- Node tests cover RAM-tier boundaries and byte formatting.
+
+### Tier classification caveat
+
+Tier L is mapped to up to 4 GiB, Tier H to 8 GiB or more, and 5–below-8 GiB is labelled Tier M candidate. The middle band is a tooling heuristic around the specification's “around 6 GB” description, not a final device support rule. Values in the 4–5 GiB gap remain unclassified.
+
+### Run the lab
+
+From the repository root:
+
+```powershell
+cd tools/ai-runtime-lab
+npm install
+npm test
+npm run typecheck
+npx expo run:android
+```
+
+The local native module requires a new Android development build. Expo Go is not supported for this tool. The app has not yet been installed or run on the user's Android device; device diagnostics, native autolinking and runtime output still need local validation.
+
+### Next lab increments
+
+1. Install and validate the diagnostics module on a physical Android device; compare reported values with Android Settings/ADB.
+2. Add a model-pack manifest and integrity-checked local asset registry before implementing model downloads.
+3. Integrate Silero VAD with a real Android inference runtime and labeled test clips; do not mark it available until native inference and measurements pass.
+4. Add Whisper runtime after confirming native build, ABI, storage and memory constraints.
+5. Add Qwen3 tutor and Kokoro/Piper TTS only after separate runtime and device benchmarks.
+
+No AI inference, model download, benchmark, accuracy or privacy claim is complete solely because this app builds.
