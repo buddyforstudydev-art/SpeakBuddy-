@@ -8,8 +8,7 @@ import {
   verifyAssetIntegrity,
   type MeasuredAsset,
 } from './asset-registry.mjs';
-import { MODEL_PACKS } from './model-pack-manifest.mjs';
-import { validateModelPackManifest } from './model-pack-validation.mjs';
+import { requireInstallableModelPack } from './model-pack-readiness.mjs';
 import {
   isAssetIntegritySupported,
   measureAppPrivateFile,
@@ -199,49 +198,14 @@ async function markInstallFailed(
 }
 
 export function getConfiguredModelPack(packId: string) {
-  const validation = validateModelPackManifest({
-    schemaVersion: 1,
-    packs: MODEL_PACKS,
-  });
-  if (!validation.valid) {
-    throw new Error('The model-pack manifest is invalid: ' + validation.errors.join(' '));
-  }
-
-  const pack = MODEL_PACKS.find((item) => item.id === packId);
-  if (!pack) {
-    throw new Error('Unknown model pack: ' + packId);
-  }
-
-  if (
-    pack.license.reviewStatus !== 'approved' ||
-    pack.license.redistributionAllowed !== true
-  ) {
-    throw new Error(
-      'Model pack ' + packId +
-      ' is blocked: its exact artifact/voice licence has not been approved for redistribution.',
-    );
-  }
-
-  const artifact = pack.artifact;
-  if (
-    typeof artifact.modelVersion !== 'string' ||
-    typeof artifact.fileName !== 'string' ||
-    typeof artifact.sizeBytes !== 'number' ||
-    typeof artifact.sha256 !== 'string' ||
-    typeof artifact.downloadUrl !== 'string'
-  ) {
-    throw new Error(
-      'Model pack ' + packId +
-      ' is not downloadable: exact artifact version, filename, byte size, SHA-256 and HTTPS URL are not pinned.',
-    );
-  }
+  const configured = requireInstallableModelPack(packId);
 
   return {
-    modelVersion: artifact.modelVersion,
-    fileName: artifact.fileName,
-    expectedSizeBytes: artifact.sizeBytes,
-    expectedSha256: artifact.sha256.toLowerCase(),
-    downloadUrl: artifact.downloadUrl,
+    modelVersion: configured.modelVersion,
+    fileName: configured.fileName,
+    expectedSizeBytes: configured.sizeBytes,
+    expectedSha256: configured.sha256,
+    downloadUrl: configured.downloadUrl,
   };
 }
 
