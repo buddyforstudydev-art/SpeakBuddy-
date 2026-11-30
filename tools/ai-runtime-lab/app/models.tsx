@@ -57,7 +57,10 @@ export default function ModelCatalogueScreen() {
                   : 'Not pinned — version, filename, size, URL and SHA-256 pending'}
               </Text>
               <Text style={styles.metadataValue}>
-                License: {pack.license.declaredSpdx ?? 'Not specified'} · artifact review required
+                License: {pack.license.declaredSpdx ?? pack.license.licenseUrl ?? 'Not specified'} · {pack.license.reviewStatus}
+              </Text>
+              <Text style={styles.metadataValue}>
+                Redistribution: {pack.license.redistributionAllowed === true ? 'Approved' : 'Not approved'}
               </Text>
               <Text style={styles.metadataValue}>Runtime: {pack.runtime}</Text>
             </View>
