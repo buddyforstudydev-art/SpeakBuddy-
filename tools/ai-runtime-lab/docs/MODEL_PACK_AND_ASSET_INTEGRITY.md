@@ -21,7 +21,7 @@ The catalogue currently records:
 
 The model choices reflect the current SpeakBuddy product specification. They do not certify that a particular file, quantization, voice, runtime, model license or redistribution package has been approved.
 
-Exact model versions, filenames, byte sizes, SHA-256 digests and download URLs are intentionally null. The validator rejects partial download metadata. All five fields must be supplied together, and the URL must use HTTPS, before a pack can be considered configured for download. License entries remain marked needs-artifact-review, because licensing must be checked against the exact artifact and, for Piper/Kokoro, the selected voice.
+Exact model versions, filenames, byte sizes, SHA-256 digests and download URLs are intentionally null. The validator rejects partial download metadata. All five fields must be supplied together, the filename must be a safe basename without path traversal, and the URL must use HTTPS before a pack can be considered configured for download. Licence metadata separately records an SPDX identifier or licence URL, redistribution permission and review status. Installation is blocked unless the exact artifact/voice licence review is approved and redistributionAllowed is explicitly true. Every current catalogue entry remains marked needs-artifact-review.
 
 ## Install state machine
 
@@ -54,7 +54,7 @@ Schema version 1 is tracked with PRAGMA user_version. The database enables WAL m
 
 A composite pack/version primary key prevents duplicate active records for the same exact artifact. Registry writes and transitions use exclusive SQLite transactions. The database is separate from the production learner database.
 
-The createInstallRecord method reads exact artifact metadata from the checked-in model manifest. Since all artifact metadata is currently unset, it intentionally refuses to create a downloadable install record until an exact model artifact has been pinned.
+The createInstallRecord method reads exact artifact metadata from the checked-in model manifest. It refuses to create a downloadable install record until the exact model artifact is pinned, the filename/URL/checksum are valid, and the artifact/voice licence is approved for redistribution. The current manifest does not meet those conditions, so no install record can currently be created.
 
 ## Verification enforcement
 
