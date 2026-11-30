@@ -61,11 +61,12 @@ class SpeakBuddyModelDownloaderModule : Module() {
     val rawPath = partialUri.path ?: throw IllegalArgumentException("The partial file URI has no path.")
     val partialFile = File(rawPath).canonicalFile
     val modelRoot = File(appContext.persistentFilesDirectory, MODEL_DIRECTORY).canonicalFile
+    val packDirectory = File(modelRoot, packId).canonicalFile
     val parent = partialFile.parentFile?.canonicalFile
       ?: throw IllegalArgumentException("The partial file must have a parent directory.")
 
-    if (!isChildPath(parent, modelRoot)) {
-      throw SecurityException("The partial model file is outside the Runtime Lab model directory.")
+    if (parent != packDirectory || !isChildPath(parent, modelRoot)) {
+      throw SecurityException("The partial model file is outside its Runtime Lab pack directory.")
     }
     if (!partialFile.name.endsWith(".part")) {
       throw IllegalArgumentException("Resumable downloads must target a .part file.")
@@ -97,14 +98,12 @@ class SpeakBuddyModelDownloaderModule : Module() {
 
     var restartedFromZero = false
     while (true) {
-      val response = openHttpsResponse(url, currentSize)
-      val connection = response.first
-      val finalUrl = response.second
+      val connection = openHttpsResponse(url, currentSize)
 
       try {
         val status = connection.responseCode
 
-        if (status == HttpURLConnection.HTTP_REQUESTED_RANGE_NOT_SATISFIABLE && currentSize > 0L && !restartedFromZero) {
+        if (status == HTTP_RANGE_NOT_SATISFIABLE && currentSize > 0L && !restartedFromZero) {
           if (!partialFile.delete() && partialFile.exists()) {
             throw IllegalStateException("The invalid partial model file could not be reset.")
           }
@@ -214,7 +213,7 @@ class SpeakBuddyModelDownloaderModule : Module() {
   private fun openHttpsResponse(
     sourceUrl: String,
     offsetBytes: Long
-  ): Pair<HttpURLConnection, URL> {
+  ): HttpURLConnection {
     var currentUrl = URL(sourceUrl)
 
     for (redirectCount in 0..MAX_REDIRECTS) {
@@ -243,7 +242,7 @@ class SpeakBuddyModelDownloaderModule : Module() {
         continue
       }
 
-      return Pair(connection, currentUrl)
+      return connection
     }
 
     throw IllegalStateException("The model server exceeded the redirect limit.")
@@ -287,8 +286,9 @@ class SpeakBuddyModelDownloaderModule : Module() {
     private const val MAX_REDIRECTS = 5
     private const val REDIRECT_STATUS_MIN = 300
     private const val REDIRECT_STATUS_MAX = 399
+    private const val HTTP_RANGE_NOT_SATISFIABLE = 416
     private const val MAX_SAFE_JS_INTEGER = 9_007_199_254_740_991L
     private val PACK_ID_PATTERN = Regex("^[a-z0-9][a-z0-9-]{0,79}$")
-    private val CONTENT_RANGE_PATTERN = Regex("^bytes (\\\\d+)-(\\\\d+)/(\\\\d+)$")
+    private val CONTENT_RANGE_PATTERN = Regex("^bytes (\\d+)-(\\d+)/(\\d+)$")
   }
 }
