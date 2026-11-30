@@ -57,13 +57,14 @@ jobs:
       - name: Install Android build dependencies
         run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
 
+      - name: Resolve Android Expo modules
+        run: |
+          npx expo-modules-autolinking resolve --platform android --json > autolinking.json
+          grep -q '"packageName":"speakbuddy-device-info"' autolinking.json
+          grep -q '"packageName":"speakbuddy-asset-integrity"' autolinking.json
+
       - name: Generate native Android project
         run: npx expo prebuild --platform android --non-interactive --no-install
-
-      - name: Confirm both local Expo modules are autolinked
-        run: |
-          grep -R -q -E "speakbuddy-device-info|speakbuddydeviceinfo|SpeakBuddyDeviceInfoModule" android
-          grep -R -q -E "speakbuddy-asset-integrity|speakbuddyassetintegrity|SpeakBuddyAssetIntegrityModule" android
 
       - name: Assemble Android debug APK
         run: cd android && ./gradlew :app:assembleDebug
