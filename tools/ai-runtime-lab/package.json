@@ -7,7 +7,7 @@
     "start": "expo start",
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
-    "test": "node --test scripts/device-tier.test.mjs"
+    "test": "node --test"
   },
   "dependencies": {
     "expo": "~54.0.0",
