@@ -60,11 +60,27 @@ async function prepareInstallRecord(
   packId: string,
   modelVersion: string,
   finalUri: string,
+  artifact: {
+    fileName: string;
+    expectedSizeBytes: number;
+    expectedSha256: string;
+  },
 ): Promise<AssetInstallRecord> {
   const existing = await getInstallRecord(packId, modelVersion);
 
   if (!existing) {
     return createInstallRecord(packId, finalUri);
+  }
+
+  if (
+    existing.fileUri !== finalUri ||
+    existing.fileName !== artifact.fileName ||
+    existing.expectedSizeBytes !== artifact.expectedSizeBytes ||
+    existing.expectedSha256.toLowerCase() !== artifact.expectedSha256.toLowerCase()
+  ) {
+    throw new Error(
+      'An existing registry record uses different artifact metadata. Remove that installed record before using the updated manifest.',
+    );
   }
 
   if (existing.state === 'verified') {
@@ -115,6 +131,10 @@ async function prepareInstallRecord(
 async function installModelPackInternal(
   packId: string,
 ): Promise<AssetInstallRecord> {
+  if (!isAssetIntegritySupported()) {
+    throw new Error('Model installation requires the Android development build.');
+  }
+
   const artifact = getConfiguredModelPack(packId);
   const locations = getFileLocations(packId, artifact.fileName);
 
@@ -131,6 +151,7 @@ async function installModelPackInternal(
     packId,
     artifact.modelVersion,
     locations.finalFile.uri,
+    artifact,
   );
 
   if (record.state === 'verified') {
@@ -236,6 +257,10 @@ export async function removeInstalledModelPack(
   packId: string,
   modelVersion: string,
 ): Promise<void> {
+  if (!isAssetIntegritySupported()) {
+    throw new Error('Model removal requires the Android development build.');
+  }
+
   const record = await getInstallRecord(packId, modelVersion);
   if (!record) return;
 
