@@ -11,53 +11,65 @@ An isolated Android-first Expo application for evaluating the on-device AI stack
 - A versioned model-pack manifest for the selected VAD, STT, LLM and TTS choices.
 - Manifest validation that blocks partial artifact metadata, non-HTTPS sources and unsafe filenames.
 - Artifact-specific licence metadata; installation is blocked until the exact model/voice licence approves redistribution.
+- A single model-readiness API shared by the catalogue UI and installer.
 - A model asset state machine with explicit planned, downloading, downloaded-unverified, verified, failed and removing states.
 - A dedicated local SQLite database with schema versioning and transactional state changes.
 - A registry API that cannot mark an asset verified from caller-provided digest data; it uses the Android native file-measurement module.
-- A native SHA-256 measurement module restricted to the app's private internal files, cache and no-backup directories.
+- An Android-only SHA-256 measurement module restricted to the app's private internal files, cache and no-backup directories.
 - A synthetic native integrity self-test screen and a local asset registry screen.
-- Node tests for RAM-tier classification, manifest validation, integrity rules and asset state transitions.
+- A guarded one-shot model-pack installer: downloads into a same-directory part file, checks byte size, renames to the final filename, and asks native code to hash the final file before SQLite records it as verified.
+- A model removal path that enters the removing state, deletes app-private model/partial files, then deletes the registry row.
+- Catalogue install actions appear only when exact artifact metadata and redistribution approval pass the shared readiness check.
+- Node tests for RAM-tier classification, manifest validation, install readiness, integrity rules and asset state transitions.
 
-**Not implemented**
-- Persistent registry migration tests against a real Android SQLite runtime.
-- Model downloads, resumable transfer, atomic installation or model loading.
+**Not implemented or not yet verified**
+- No model artifact is currently downloadable: all manifest entries still lack exact version, filename, byte size, SHA-256 and URL metadata, and all licence reviews remain pending.
+- Resumable downloads, retry-from-byte-offset and background downloads.
+- Runtime verification of same-directory rename behavior, partial-file cleanup and removal on Android.
+- Persistent SQLite migration tests on a real Android runtime or after force-stop/relaunch.
 - VAD inference, Whisper transcription, tutor LLM inference or TTS playback.
 - Battery/thermal measurement or sustained-load testing.
 - Any production learner workflow.
 
-The manifest intentionally leaves exact artifact versions, filenames, byte sizes, SHA-256 digests and download URLs unset until distributable model files are selected and reviewed. Licence review remains open at artifact/voice level; the install API requires explicit approval and redistribution permission. The native modules and SQLite database are source code only until Android Prebuild, Gradle compilation and on-device checks pass.
+The installer is source code, not evidence that a model has already been downloaded or tested. It refuses every current model pack until both exact artifact metadata and artifact/voice redistribution approval are complete. The native modules and SQLite database remain unverified until Android Prebuild, Gradle compilation and on-device checks pass.
 
-See docs/MODEL_PACK_AND_ASSET_INTEGRITY.md for the manifest, registry, database and verification contract.
+See docs/MODEL_PACK_AND_ASSET_INTEGRITY.md for the manifest, readiness rules, installer, registry and verification contract.
 
 ## Run source checks
 
 From the repository root:
 
-```powershell
+\`\`\`powershell
 cd tools/ai-runtime-lab
 npm install
 npm test
 npm run typecheck
 npx expo doctor
-```
+\`\`\`
 
 ## Run on Android
 
-```powershell
+\`\`\`powershell
 cd tools/ai-runtime-lab
 npx expo run:android
-```
+\`\`\`
 
 Use an Android development build. Expo Go cannot load the local native modules. The first native build requires the Android SDK, JDK and Android build tools to be installed on the machine.
 
-After the app starts, open **Model decisions → Run local SHA-256 self-test**. Then open **View local asset registry** to inspect persisted install metadata. A passing self-test checks the hashing path for a synthetic fixture; it does not verify a real model or inference.
+After the app starts:
+1. Open **Model decisions → Run local SHA-256 self-test**.
+2. Open **View local asset registry** to inspect persisted install metadata.
+3. Review each model card's install blockers. No install action should appear until that model's exact artifact metadata and redistribution approval are complete.
+4. Once a pack is approved, its **Install locally** action runs the guarded download and native verification flow.
+
+A passing synthetic self-test checks the local hashing path; it does not verify a real model or inference.
 
 For subsequent launches:
 
-```powershell
+\`\`\`powershell
 cd tools/ai-runtime-lab
 npx expo start
-```
+\`\`\`
 
 ## Project boundary
 
@@ -67,7 +79,7 @@ npx expo start
 - Do not import lab modules from the production app.
 - Device diagnostics, registry access and integrity self-test request no runtime permissions.
 - The integrity module accepts only file URIs inside app-private internal directories; it does not read arbitrary user files.
-- No model file is downloaded or loaded by the current implementation.
+- Model downloads, when a pack is approved, are static model assets only. Learner speech, raw audio and learner records are not uploaded by the installer.
 
 ## Device-tier interpretation
 
@@ -80,4 +92,4 @@ A tier suggestion is not a certification that every selected model will fit or r
 
 ## Privacy
 
-Device metadata is read locally. The hashing module reads only an explicitly supplied file path that resolves under app-private internal storage directories. The SQLite registry stores model installation metadata only, not learner or audio data. No network request or microphone access is used by these increments.
+Device metadata is read locally. The hashing module reads only an explicitly supplied file path that resolves under app-private internal storage directories. The SQLite registry stores model installation metadata only, not learner or audio data. The guarded installer downloads only the approved static model artifact from its pinned HTTPS URL; it does not upload learner data or audio.
