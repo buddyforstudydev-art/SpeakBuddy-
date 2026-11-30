@@ -67,6 +67,7 @@ test('manifest rejects file paths and traversal-style artifact filenames', () =>
 test('licence approval requires redistribution permission and an identifiable licence', () => {
   const manifest = structuredClone(MODEL_PACK_MANIFEST);
   const license = manifest.packs[0].license;
+  license.declaredSpdx = null;
   license.reviewStatus = 'approved';
 
   let result = validateModelPackManifest(manifest);
