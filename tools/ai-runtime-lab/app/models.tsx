@@ -150,7 +150,7 @@ export default function ModelCatalogueScreen() {
                       style={[
                         styles.progressTrackFill,
                         {
-                          width: Math.min(
+                          width: `${Math.min(
                             100,
                             (installProgress.bytesDownloaded / installProgress.expectedSizeBytes) * 100,
                           )}%` as DimensionValue,
