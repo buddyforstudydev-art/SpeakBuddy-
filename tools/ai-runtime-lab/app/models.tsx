@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, type DimensionValue } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { MODEL_PACKS } from '../src/model-pack-manifest.mjs';
@@ -153,7 +153,7 @@ export default function ModelCatalogueScreen() {
                           width: Math.min(
                             100,
                             (installProgress.bytesDownloaded / installProgress.expectedSizeBytes) * 100,
-                          ) + '%' as `${number}%`,
+                          )}%` as DimensionValue,
                         },
                       ]}
                     />
