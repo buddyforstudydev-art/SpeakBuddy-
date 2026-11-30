@@ -15,17 +15,17 @@ class SpeakBuddyAssetIntegrityModule : Module() {
     Name("SpeakBuddyAssetIntegrity")
 
     AsyncFunction("measureAppPrivateFile") { fileUri: String ->
-      val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
-      measureAppPrivateFile(context, fileUri)
+      if (appContext.reactContext == null) throw Exceptions.ReactContextLost()
+      measureAppPrivateFile(fileUri)
     }
 
     AsyncFunction("runSelfTest") {
-      val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
-      runSelfTest(context)
+      if (appContext.reactContext == null) throw Exceptions.ReactContextLost()
+      runSelfTest()
     }
   }
 
-  private fun measureAppPrivateFile(context: Context, fileUri: String): Map<String, Any> {
+  private fun measureAppPrivateFile(fileUri: String): Map<String, Any> {
     val uri = Uri.parse(fileUri)
     if (uri.scheme != "file") {
       throw IllegalArgumentException("Only app-private file:// URIs are accepted.")
@@ -33,11 +33,13 @@ class SpeakBuddyAssetIntegrityModule : Module() {
 
     val rawPath = uri.path ?: throw IllegalArgumentException("The file URI has no path.")
     val file = File(rawPath).canonicalFile
+    val context = appContext.reactContext ?: throw Exceptions.ReactContextLost()
     val allowedRoots = listOf(
+      appContext.persistentFilesDirectory.canonicalFile,
+      appContext.cacheDirectory.canonicalFile,
       context.filesDir.canonicalFile,
-      context.cacheDir.canonicalFile,
       context.noBackupFilesDir.canonicalFile
-    )
+    ).distinct()
 
     if (allowedRoots.none { root -> isChildPath(file, root) }) {
       throw SecurityException("The requested file is outside the app-private storage directories.")
@@ -84,14 +86,18 @@ class SpeakBuddyAssetIntegrityModule : Module() {
     )
   }
 
-  private fun runSelfTest(context: Context): Map<String, Any> {
+  private fun runSelfTest(): Map<String, Any> {
     val payload = "SpeakBuddy AI Runtime Lab integrity self-test v1".toByteArray(Charsets.UTF_8)
     val expectedSha256 = "513b65c62525bef795e9057abdbbf068e213c907730bc3cade6d62c16bb4dd3d"
-    val testFile = File.createTempFile("speakbuddy-integrity-", ".tmp", context.filesDir)
+    val testFile = File.createTempFile(
+      "speakbuddy-integrity-",
+      ".tmp",
+      appContext.persistentFilesDirectory
+    )
 
     try {
       testFile.writeBytes(payload)
-      val measured = measureAppPrivateFile(context, Uri.fromFile(testFile).toString())
+      val measured = measureAppPrivateFile(Uri.fromFile(testFile).toString())
       val actualSha256 = measured["sha256"] as String
       val actualSizeBytes = measured["sizeBytes"] as Double
       val expectedSizeBytes = payload.size.toDouble()
