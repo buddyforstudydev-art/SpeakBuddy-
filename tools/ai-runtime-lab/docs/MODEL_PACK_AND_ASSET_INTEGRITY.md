@@ -72,7 +72,7 @@ Source: src/model-pack-installer.ts
 
 installModelPack re-runs the shared readiness check, creates or recovers the SQLite install record, then:
 1. Creates an app-private model directory under Expo document storage.
-2. Downloads to a same-directory part file.
+2. Checks available internal storage against the pinned byte size and downloads to a same-directory part file.
 3. Requires the completed file's byte size to equal the pinned manifest size.
 4. Renames the completed part file to its final model filename.
 5. Moves the registry state to downloaded-unverified.
