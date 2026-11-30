@@ -14,14 +14,6 @@ Branch: feat/android-frontend-foundation
 - RAM-based provisional Tier L / Tier M candidate / Tier H / Unclassified recommendation.
 - Documentation for collected fields, privacy and manual validation.
 
-**Not yet verified**
-- Dependency installation and Expo Doctor from this nested project.
-- TypeScript typecheck and Metro bundle.
-- Expo native autolinking for the nested module.
-- Android Prebuild / Gradle build.
-- Device diagnostics on an emulator or physical Android device.
-- Accuracy of reported memory/storage values against Android Settings or ADB.
-
 ## Increment 2 — Model-pack manifest and asset-integrity core
 
 **Source implementation added**
@@ -29,34 +21,48 @@ Branch: feat/android-frontend-foundation
 - Stable IDs, categories, roles, target tiers and runtime notes.
 - Exact model versions, filenames, byte sizes, SHA-256 digests and download URLs intentionally remain unset.
 - Manifest validator rejects duplicate IDs, incomplete artifact metadata, malformed checksums and non-HTTPS download URLs.
-- Local registry record creation and integrity gate.
-- Registry only marks an asset verified when measured SHA-256 and file size match the expected values.
-- Model loading is blocked for unverified, failed or altered registry records.
-- Model catalogue UI reads the manifest rather than duplicating model choices.
-- Documentation at docs/MODEL_PACK_AND_ASSET_INTEGRITY.md.
+- Pure registry integrity gate blocks loading until measured SHA-256 and byte size match expected values.
+- Model catalogue UI reads the manifest instead of duplicating model choices.
 
 ## Increment 3 — Android app-private file hashing adapter
 
 **Source implementation added**
 - Android-only Expo module speakbuddy-asset-integrity.
 - Async SHA-256 measurement in bounded 64 KiB chunks.
-- Restricts file URIs to the app's private files, cache and no-backup directories after canonical-path resolution.
+- Restricts file URIs to app-private files, cache and no-backup directories after canonical-path resolution.
 - Rejects external paths, non-file URIs, missing/empty/unreadable files and files that change during measurement.
 - Returns only the computed SHA-256 and measured byte count.
-- Synthetic native self-test creates a known 48-byte fixture in app-private storage, measures it and deletes it.
+- Synthetic native self-test creates a known fixture in app-private storage, measures it and deletes it.
 - Model catalogue links to the self-test screen.
 - No Android permission or network capability added.
 
+## Increment 4 — Persistent model asset registry
+
+**Source implementation added**
+- Expo SQLite dependency pinned to the SDK 54 compatible version.
+- Separate database file: speakbuddy-runtime-lab.db.
+- SQLite schema version 1 and PRAGMA user_version migration.
+- WAL mode and exclusive transactions for registry state changes.
+- Composite pack/version key, expected and measured integrity metadata, lifecycle state, failure reason and timestamps.
+- Install lifecycle: planned → downloading → downloaded-unverified → verified, with failed/removing paths and an explicit failed → planned retry.
+- Only the dedicated verifyInstallRecord operation can commit verified state, after the native Android module measures the actual app-private file.
+- getVerifiedInstallForLoad re-hashes the file before returning an install to a future model loader; a mismatch or missing file marks the record failed.
+- Record deletion is blocked unless the record is already in removing state.
+- Local registry UI to inspect persisted model installation records.
+- Pure Node tests cover legal and illegal lifecycle transitions.
+
 **Not implemented**
-- Durable SQLite registry persistence.
-- Model downloads, resume, atomic install or inference.
-- Exact distributable model artifacts or licensing approval.
+- Real model download or transfer.
+- Atomic file installation/deletion coordinated with the registry.
+- Persistent database tests on Android or after force-stop/relaunch.
+- Exact distributable model artifact metadata or licensing approval.
+- VAD, STT, LLM or TTS inference.
 
 ## Verification state
 
-No local install, Node test, TypeScript, Expo Doctor, Prebuild, Gradle build or physical-device run has been executed for the new Runtime Lab changes in this session. Test suites and the native self-test are committed as source but still require execution.
+No local install, Node test, TypeScript, Expo Doctor, Prebuild, Gradle build or physical-device run has been executed for the new Runtime Lab changes in this session. Test suites, SQLite migrations and native self-tests are committed as source but still require execution.
 
-The app-private file hashing module must not be considered validated until its Gradle build and on-device self-test pass.
+The native modules and SQLite database must not be considered validated until the Android build and device checks pass.
 
 ## Commands
 
@@ -88,7 +94,9 @@ npx expo run:android
 - [ ] No permission prompt appears during device diagnostics or integrity self-test.
 - [ ] Reported device metadata is compared against Android Settings/ADB.
 - [ ] Native self-test displays matching expected/measured SHA-256 and byte count.
-- [ ] Registry persistence survives process restart.
+- [ ] SQLite schema initializes and lists registry records.
+- [ ] A registry record survives Android force-stop/relaunch.
+- [ ] Native verification blocks mismatched/modified local files.
 - [ ] No model is loaded before integrity verification passes.
 
 Do not mark these increments device-validated until the Android build and physical-device checks are completed. Do not claim model inference or download support until their native implementations are tested.
