@@ -7,14 +7,9 @@
     "orientation": "portrait",
     "userInterfaceStyle": "dark",
     "newArchEnabled": true,
-    "plugins": [
-      "expo-router"
-    ],
+    "plugins": ["expo-router"],
     "android": {
       "package": "com.speakbuddy.airuntimelab"
-    },
-    "experiments": {
-      "typedRoutes": true
     }
   }
 }
