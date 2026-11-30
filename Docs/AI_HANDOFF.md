@@ -166,3 +166,36 @@ The local native module requires a new Android development build. Expo Go is not
 5. Add Qwen3 tutor and Kokoro/Piper TTS only after separate runtime and device benchmarks.
 
 No AI inference, model download, benchmark, accuracy or privacy claim is complete solely because this app builds.
+
+
+## Runtime Lab — model-pack manifest and integrity increment (30 Nov 2026)
+
+The isolated AI Runtime Lab at tools/ai-runtime-lab now includes a versioned model-pack manifest and a pure local asset-integrity registry core, on feat/android-frontend-foundation.
+
+Added:
+- Versioned schema v1 catalogue for Silero VAD, Whisper Base/Small, Qwen3-0.6B/1.7B, optional Gemma 3n E2B, Kokoro-82M and Piper English-voice fallback.
+- Manifest validation for stable unique IDs, categories, model roles, target device tiers, explicit undecided artifact fields, complete download metadata and HTTPS-only sources.
+- A local registry record starts as downloaded-unverified. It becomes verified only when measured SHA-256 and byte size match the pinned expectations. Mismatches become failed.
+- A loadability predicate denies all records except verified local assets whose expected and measured digests/sizes still match.
+- Model catalogue screen now renders from the manifest.
+- New pure Node tests for manifest and registry rules.
+- Design and boundary details: tools/ai-runtime-lab/docs/MODEL_PACK_AND_ASSET_INTEGRITY.md.
+
+Important limitations:
+- Exact model versions, filenames, byte sizes, checksums and download URLs remain unset. No download should be enabled until an exact distributable artifact is selected and reviewed.
+- The core registry compares measurements supplied by a caller. It does not yet read local files or calculate SHA-256 itself.
+- Registry state is not persisted to SQLite.
+- No downloads, model loading, VAD/STT/LLM/TTS inference, or performance measurements are implemented by this increment.
+- Artifact/voice-level license review remains open.
+- New tests, typecheck, Expo Doctor, Prebuild, Gradle build and device validation have not yet been run for this increment.
+
+The lab test script now uses Node's test discovery so both the existing device-tier suite and the new suites are included.
+
+Next engineering sequence:
+1. Run npm install, npm test and npm run typecheck inside tools/ai-runtime-lab.
+2. Fix any source-level or Expo compatibility errors from those checks.
+3. Add durable registry persistence and an Android native file adapter that computes SHA-256 over the actual installed file.
+4. Pin exact model artifact metadata and verify licenses before implementing resumable download and atomic installation.
+5. Integrate VAD only after the verified local-file path and selected Android runtime are ready.
+
+The user's Android Studio / Android SDK setup and physical-device execution are intentionally deferred until the user says the environment is ready. Continue source development without representing the new features as device-tested.
