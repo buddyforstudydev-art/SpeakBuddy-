@@ -9,7 +9,7 @@ test('the checked-in model-pack manifest passes schema validation', () => {
   assert.deepEqual(result, { valid: true, errors: [] });
 });
 
-test('every catalogue entry has a unique stable id and explicit unconfigured artifact metadata', () => {
+test('every catalogue entry has a unique stable id and explicit undecided artifact/license metadata', () => {
   const ids = MODEL_PACK_MANIFEST.packs.map((pack) => pack.id);
   assert.equal(new Set(ids).size, ids.length);
 
@@ -20,6 +20,7 @@ test('every catalogue entry has a unique stable id and explicit unconfigured art
     assert.equal(pack.artifact.sha256, null);
     assert.equal(pack.artifact.downloadUrl, null);
     assert.equal(pack.license.reviewStatus, 'needs-artifact-review');
+    assert.equal(pack.license.redistributionAllowed, null);
   }
 });
 
@@ -46,4 +47,59 @@ test('manifest rejects insecure URLs and malformed checksums', () => {
   assert.equal(result.valid, false);
   assert.ok(result.errors.some((error) => error.includes('64-character hexadecimal SHA-256')));
   assert.ok(result.errors.some((error) => error.includes('must use HTTPS')));
+});
+
+test('manifest rejects file paths and traversal-style artifact filenames', () => {
+  const manifest = structuredClone(MODEL_PACK_MANIFEST);
+  manifest.packs[0].artifact = {
+    modelVersion: '1.0.0',
+    fileName: '../outside/model.onnx',
+    sizeBytes: 100,
+    sha256: 'a'.repeat(64),
+    downloadUrl: 'https://example.invalid/model.onnx',
+  };
+
+  const result = validateModelPackManifest(manifest);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes('safe basename')));
+});
+
+test('licence approval requires redistribution permission and an identifiable licence', () => {
+  const manifest = structuredClone(MODEL_PACK_MANIFEST);
+  const license = manifest.packs[0].license;
+  license.reviewStatus = 'approved';
+
+  let result = validateModelPackManifest(manifest);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes('redistributionAllowed is true')));
+
+  license.redistributionAllowed = true;
+  result = validateModelPackManifest(manifest);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some((error) => error.includes('licence identifier or licence URL')));
+
+  license.declaredSpdx = 'MIT';
+  result = validateModelPackManifest(manifest);
+  assert.equal(result.valid, true);
+  assert.deepEqual(result.errors, []);
+});
+
+test('a complete artifact and explicitly approved redistribution licence pass validation', () => {
+  const manifest = structuredClone(MODEL_PACK_MANIFEST);
+  manifest.packs[0].artifact = {
+    modelVersion: '1.0.0',
+    fileName: 'silero-vad.onnx',
+    sizeBytes: 1024,
+    sha256: 'a'.repeat(64),
+    downloadUrl: 'https://example.invalid/silero-vad.onnx',
+  };
+  manifest.packs[0].license = {
+    declaredSpdx: 'MIT',
+    licenseUrl: null,
+    redistributionAllowed: true,
+    reviewStatus: 'approved',
+  };
+
+  const result = validateModelPackManifest(manifest);
+  assert.deepEqual(result, { valid: true, errors: [] });
 });
