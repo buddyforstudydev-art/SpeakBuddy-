@@ -10,9 +10,15 @@ import {
 } from './asset-registry.mjs';
 import { MODEL_PACKS } from './model-pack-manifest.mjs';
 import { validateModelPackManifest } from './model-pack-validation.mjs';
+import {
+  isAssetIntegritySupported,
+  measureAppPrivateFile,
+} from '../modules/speakbuddy-asset-integrity';
 
 const DATABASE_NAME = 'speakbuddy-runtime-lab.db';
 const DATABASE_SCHEMA_VERSION = 1;
+
+type AssetInstallTransitionTarget = Exclude<AssetInstallState, 'verified'>;
 
 type AssetInstallRow = {
   pack_id: string;
@@ -63,6 +69,22 @@ function mapInstallRow(row: AssetInstallRow): AssetInstallRecord {
   };
 }
 
+function toIntegrityRecord(row: AssetInstallRow) {
+  return {
+    schemaVersion: 1 as const,
+    packId: row.pack_id,
+    modelVersion: row.model_version,
+    fileName: row.file_name,
+    fileUri: row.file_uri,
+    expectedSha256: row.expected_sha256,
+    expectedSizeBytes: row.expected_size_bytes,
+    actualSha256: row.actual_sha256,
+    actualSizeBytes: row.actual_size_bytes,
+    state: row.state,
+    failureReason: row.failure_reason,
+  };
+}
+
 async function initializeDatabase(): Promise<SQLite.SQLiteDatabase> {
   const db = await SQLite.openDatabaseAsync(DATABASE_NAME);
 
@@ -90,40 +112,31 @@ async function initializeDatabase(): Promise<SQLite.SQLiteDatabase> {
       const latestVersion = latestVersionRow?.user_version ?? 0;
 
       if (latestVersion < 1) {
-        await txn.execAsync(`
-          CREATE TABLE IF NOT EXISTS model_asset_installs (
-            pack_id TEXT NOT NULL,
-            model_version TEXT NOT NULL,
-            file_name TEXT NOT NULL,
-            file_uri TEXT NOT NULL,
-            expected_sha256 TEXT NOT NULL,
-            expected_size_bytes INTEGER NOT NULL CHECK (expected_size_bytes > 0),
-            actual_sha256 TEXT,
-            actual_size_bytes INTEGER CHECK (
-              actual_size_bytes IS NULL OR actual_size_bytes > 0
-            ),
-            state TEXT NOT NULL CHECK (
-              state IN (
-                'planned',
-                'downloading',
-                'downloaded-unverified',
-                'verified',
-                'failed',
-                'removing'
-              )
-            ),
-            failure_reason TEXT,
-            created_at_epoch_ms INTEGER NOT NULL,
-            updated_at_epoch_ms INTEGER NOT NULL,
-            PRIMARY KEY (pack_id, model_version)
-          );
-
-          CREATE INDEX IF NOT EXISTS idx_model_asset_installs_state
-            ON model_asset_installs (state);
-
-          CREATE INDEX IF NOT EXISTS idx_model_asset_installs_updated
-            ON model_asset_installs (updated_at_epoch_ms DESC);
-        `);
+        await txn.execAsync(
+          "CREATE TABLE IF NOT EXISTS model_asset_installs (" +
+          "pack_id TEXT NOT NULL, " +
+          "model_version TEXT NOT NULL, " +
+          "file_name TEXT NOT NULL, " +
+          "file_uri TEXT NOT NULL, " +
+          "expected_sha256 TEXT NOT NULL, " +
+          "expected_size_bytes INTEGER NOT NULL CHECK (expected_size_bytes > 0), " +
+          "actual_sha256 TEXT, " +
+          "actual_size_bytes INTEGER CHECK (actual_size_bytes IS NULL OR actual_size_bytes > 0), " +
+          "state TEXT NOT NULL CHECK (state IN ('planned','downloading','downloaded-unverified','verified','failed','removing')), " +
+          "failure_reason TEXT, " +
+          "created_at_epoch_ms INTEGER NOT NULL, " +
+          "updated_at_epoch_ms INTEGER NOT NULL, " +
+          "PRIMARY KEY (pack_id, model_version)" +
+          ");"
+        );
+        await txn.execAsync(
+          'CREATE INDEX IF NOT EXISTS idx_model_asset_installs_state ' +
+          'ON model_asset_installs (state);'
+        );
+        await txn.execAsync(
+          'CREATE INDEX IF NOT EXISTS idx_model_asset_installs_updated ' +
+          'ON model_asset_installs (updated_at_epoch_ms DESC);'
+        );
         await txn.execAsync('PRAGMA user_version = 1;');
       }
     });
@@ -141,6 +154,48 @@ async function getDatabase(): Promise<SQLite.SQLiteDatabase> {
   }
 
   return databasePromise;
+}
+
+async function markInstallFailed(
+  packId: string,
+  modelVersion: string,
+  failureReason: string,
+  measuredAsset?: MeasuredAsset,
+): Promise<AssetInstallRecord> {
+  const db = await getDatabase();
+  const now = Date.now();
+
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    const row = await txn.getFirstAsync<AssetInstallRow>(
+      'SELECT * FROM model_asset_installs WHERE pack_id = ? AND model_version = ?;',
+      packId,
+      modelVersion,
+    );
+    if (!row) {
+      throw new Error('Install record not found: ' + packId + ' ' + modelVersion);
+    }
+
+    if (row.state !== 'failed') {
+      assertAssetInstallTransition(row.state, 'failed');
+    }
+
+    await txn.runAsync(
+      'UPDATE model_asset_installs SET state = ?, actual_sha256 = ?, ' +
+      'actual_size_bytes = ?, failure_reason = ?, updated_at_epoch_ms = ? ' +
+      'WHERE pack_id = ? AND model_version = ?;',
+      'failed',
+      measuredAsset?.sha256.toLowerCase() ?? row.actual_sha256,
+      measuredAsset?.sizeBytes ?? row.actual_size_bytes,
+      failureReason,
+      now,
+      packId,
+      modelVersion,
+    );
+  });
+
+  const updated = await getInstallRecord(packId, modelVersion);
+  if (!updated) throw new Error('Failed install record could not be reloaded.');
+  return updated;
 }
 
 function requireConfiguredPack(packId: string) {
@@ -172,7 +227,6 @@ function requireConfiguredPack(packId: string) {
   }
 
   return {
-    pack,
     modelVersion: artifact.modelVersion,
     fileName: artifact.fileName,
     expectedSizeBytes: artifact.sizeBytes,
@@ -197,8 +251,7 @@ export async function createInstallRecord(
 
   await db.withExclusiveTransactionAsync(async (txn) => {
     const existing = await txn.getFirstAsync<AssetInstallRow>(
-      `SELECT * FROM model_asset_installs
-       WHERE pack_id = ? AND model_version = ?;`,
+      'SELECT * FROM model_asset_installs WHERE pack_id = ? AND model_version = ?;',
       packId,
       configured.modelVersion,
     );
@@ -210,18 +263,17 @@ export async function createInstallRecord(
     }
 
     await txn.runAsync(
-      `INSERT INTO model_asset_installs (
-        pack_id, model_version, file_name, file_uri,
-        expected_sha256, expected_size_bytes,
-        actual_sha256, actual_size_bytes, state, failure_reason,
-        created_at_epoch_ms, updated_at_epoch_ms
-      ) VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, 'planned', NULL, ?, ?);`,
+      'INSERT INTO model_asset_installs (' +
+      'pack_id, model_version, file_name, file_uri, expected_sha256, expected_size_bytes, ' +
+      'actual_sha256, actual_size_bytes, state, failure_reason, created_at_epoch_ms, updated_at_epoch_ms' +
+      ') VALUES (?, ?, ?, ?, ?, ?, NULL, NULL, ?, NULL, ?, ?);',
       packId,
       configured.modelVersion,
       configured.fileName,
       fileUri,
       configured.expectedSha256,
       configured.expectedSizeBytes,
+      'planned',
       now,
       now,
     );
@@ -240,8 +292,7 @@ export async function getInstallRecord(
 ): Promise<AssetInstallRecord | null> {
   const db = await getDatabase();
   const row = await db.getFirstAsync<AssetInstallRow>(
-    `SELECT * FROM model_asset_installs
-     WHERE pack_id = ? AND model_version = ?;`,
+    'SELECT * FROM model_asset_installs WHERE pack_id = ? AND model_version = ?;',
     packId,
     modelVersion,
   );
@@ -252,8 +303,7 @@ export async function getInstallRecord(
 export async function listInstallRecords(): Promise<AssetInstallRecord[]> {
   const db = await getDatabase();
   const rows = await db.getAllAsync<AssetInstallRow>(
-    `SELECT * FROM model_asset_installs
-     ORDER BY updated_at_epoch_ms DESC, pack_id ASC;`,
+    'SELECT * FROM model_asset_installs ORDER BY updated_at_epoch_ms DESC, pack_id ASC;',
   );
 
   return rows.map(mapInstallRow);
@@ -262,19 +312,20 @@ export async function listInstallRecords(): Promise<AssetInstallRecord[]> {
 export async function transitionInstallRecord(
   packId: string,
   modelVersion: string,
-  nextState: AssetInstallState,
-  options: {
-    measuredAsset?: MeasuredAsset;
-    failureReason?: string;
-  } = {},
+  nextState: AssetInstallTransitionTarget,
+  failureReason?: string,
 ): Promise<AssetInstallRecord> {
+  if (nextState === 'failed' &&
+    (typeof failureReason !== 'string' || failureReason.trim().length === 0)) {
+    throw new Error('A failure reason is required when an install enters failed state.');
+  }
+
   const db = await getDatabase();
   const now = Date.now();
 
   await db.withExclusiveTransactionAsync(async (txn) => {
     const row = await txn.getFirstAsync<AssetInstallRow>(
-      `SELECT * FROM model_asset_installs
-       WHERE pack_id = ? AND model_version = ?;`,
+      'SELECT * FROM model_asset_installs WHERE pack_id = ? AND model_version = ?;',
       packId,
       modelVersion,
     );
@@ -284,67 +335,15 @@ export async function transitionInstallRecord(
 
     assertAssetInstallTransition(row.state, nextState);
 
-    let actualSha256 = row.actual_sha256;
-    let actualSizeBytes = row.actual_size_bytes;
-    let failureReason: string | null = null;
-
-    if (nextState === 'verified') {
-      if (!options.measuredAsset) {
-        throw new Error('A local SHA-256 and byte-size measurement is required before verification.');
-      }
-
-      const integrity = verifyAssetIntegrity(
-        {
-          schemaVersion: 1,
-          packId: row.pack_id,
-          modelVersion: row.model_version,
-          fileName: row.file_name,
-          fileUri: row.file_uri,
-          expectedSha256: row.expected_sha256,
-          expectedSizeBytes: row.expected_size_bytes,
-          actualSha256: null,
-          actualSizeBytes: null,
-          state: 'downloaded-unverified',
-          failureReason: null,
-        },
-        options.measuredAsset,
-      );
-      if (!integrity.verified) {
-        throw new Error('Model asset integrity verification failed: ' + integrity.reason);
-      }
-
-      actualSha256 = options.measuredAsset.sha256.toLowerCase();
-      actualSizeBytes = options.measuredAsset.sizeBytes;
-    } else if (nextState === 'failed') {
-      if (
-        typeof options.failureReason !== 'string' ||
-        options.failureReason.trim().length === 0
-      ) {
-        throw new Error('A failure reason is required when an install enters failed state.');
-      }
-      failureReason = options.failureReason.trim();
-
-      if (options.measuredAsset) {
-        actualSha256 = options.measuredAsset.sha256.toLowerCase();
-        actualSizeBytes = options.measuredAsset.sizeBytes;
-      }
-    } else if (nextState === 'planned') {
-      actualSha256 = null;
-      actualSizeBytes = null;
-    }
-
+    const reset = nextState === 'planned';
     await txn.runAsync(
-      `UPDATE model_asset_installs
-       SET state = ?,
-           actual_sha256 = ?,
-           actual_size_bytes = ?,
-           failure_reason = ?,
-           updated_at_epoch_ms = ?
-       WHERE pack_id = ? AND model_version = ?;`,
+      'UPDATE model_asset_installs SET state = ?, actual_sha256 = ?, ' +
+      'actual_size_bytes = ?, failure_reason = ?, updated_at_epoch_ms = ? ' +
+      'WHERE pack_id = ? AND model_version = ?;',
       nextState,
-      actualSha256,
-      actualSizeBytes,
-      failureReason,
+      reset ? null : row.actual_sha256,
+      reset ? null : row.actual_size_bytes,
+      nextState === 'failed' ? failureReason!.trim() : null,
       now,
       packId,
       modelVersion,
@@ -358,6 +357,149 @@ export async function transitionInstallRecord(
   return updated;
 }
 
+/**
+ * Marks an install verified only after the native Android adapter hashes
+ * the actual app-private file. Callers cannot supply their own digest.
+ */
+export async function verifyInstallRecord(
+  packId: string,
+  modelVersion: string,
+): Promise<AssetInstallRecord> {
+  if (!isAssetIntegritySupported()) {
+    throw new Error('Model-file verification requires the Android development build.');
+  }
+
+  const current = await getInstallRecord(packId, modelVersion);
+  if (!current) throw new Error('Install record not found: ' + packId + ' ' + modelVersion);
+  if (current.state !== 'downloaded-unverified') {
+    throw new Error('Only downloaded-unverified assets can be verified.');
+  }
+
+  let measured: MeasuredAsset;
+  try {
+    measured = await measureAppPrivateFile(current.fileUri);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : 'Native file measurement failed.';
+    return markInstallFailed(packId, modelVersion, reason);
+  }
+
+  const integrity = verifyAssetIntegrity(
+    {
+      schemaVersion: 1,
+      packId: current.packId,
+      modelVersion: current.modelVersion,
+      fileName: current.fileName,
+      fileUri: current.fileUri,
+      expectedSha256: current.expectedSha256,
+      expectedSizeBytes: current.expectedSizeBytes,
+      actualSha256: null,
+      actualSizeBytes: null,
+      state: 'downloaded-unverified',
+      failureReason: null,
+    },
+    measured,
+  );
+
+  if (!integrity.verified) {
+    return markInstallFailed(
+      packId,
+      modelVersion,
+      integrity.reason ?? 'Model asset integrity verification failed.',
+      measured,
+    );
+  }
+
+  const db = await getDatabase();
+  const now = Date.now();
+  await db.withExclusiveTransactionAsync(async (txn) => {
+    const row = await txn.getFirstAsync<AssetInstallRow>(
+      'SELECT * FROM model_asset_installs WHERE pack_id = ? AND model_version = ?;',
+      packId,
+      modelVersion,
+    );
+    if (!row) throw new Error('Install record disappeared during verification.');
+
+    assertAssetInstallTransition(row.state, 'verified');
+    const finalCheck = verifyAssetIntegrity(toIntegrityRecord(row), measured);
+    if (!finalCheck.verified) {
+      throw new Error(finalCheck.reason ?? 'Integrity check failed before state commit.');
+    }
+
+    await txn.runAsync(
+      'UPDATE model_asset_installs SET state = ?, actual_sha256 = ?, ' +
+      'actual_size_bytes = ?, failure_reason = NULL, updated_at_epoch_ms = ? ' +
+      'WHERE pack_id = ? AND model_version = ?;',
+      'verified',
+      measured.sha256.toLowerCase(),
+      measured.sizeBytes,
+      now,
+      packId,
+      modelVersion,
+    );
+  });
+
+  const verified = await getInstallRecord(packId, modelVersion);
+  if (!verified) throw new Error('Verified install record could not be reloaded.');
+  return verified;
+}
+
+/**
+ * Re-hashes the file before a future model loader uses it. A changed or
+ * missing file is demoted to failed instead of being returned as loadable.
+ */
+export async function getVerifiedInstallForLoad(
+  packId: string,
+  modelVersion: string,
+): Promise<AssetInstallRecord> {
+  if (!isAssetIntegritySupported()) {
+    throw new Error('Model-file verification requires the Android development build.');
+  }
+
+  const current = await getInstallRecord(packId, modelVersion);
+  if (!current) throw new Error('Install record not found: ' + packId + ' ' + modelVersion);
+  if (current.state !== 'verified') {
+    throw new Error('Model asset is not in verified state.');
+  }
+
+  let measured: MeasuredAsset;
+  try {
+    measured = await measureAppPrivateFile(current.fileUri);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : 'Native file measurement failed.';
+    await markInstallFailed(packId, modelVersion, reason);
+    throw new Error('Model asset cannot be loaded: ' + reason);
+  }
+
+  const integrity = verifyAssetIntegrity(
+    {
+      schemaVersion: 1,
+      packId: current.packId,
+      modelVersion: current.modelVersion,
+      fileName: current.fileName,
+      fileUri: current.fileUri,
+      expectedSha256: current.expectedSha256,
+      expectedSizeBytes: current.expectedSizeBytes,
+      actualSha256: current.actualSha256,
+      actualSizeBytes: current.actualSizeBytes,
+      state: current.state,
+      failureReason: current.failureReason,
+    },
+    measured,
+  );
+
+  if (!integrity.verified) {
+    await markInstallFailed(
+      packId,
+      modelVersion,
+      integrity.reason ?? 'Model asset failed re-verification.',
+      measured,
+    );
+    throw new Error('Model asset cannot be loaded: ' + integrity.reason);
+  }
+
+  return current;
+}
+
 export async function deleteInstallRecord(
   packId: string,
   modelVersion: string,
@@ -365,9 +507,8 @@ export async function deleteInstallRecord(
   const db = await getDatabase();
 
   await db.withExclusiveTransactionAsync(async (txn) => {
-    const row = await txn.getFirstAsync<AssetInstallRow>(
-      `SELECT state FROM model_asset_installs
-       WHERE pack_id = ? AND model_version = ?;`,
+    const row = await txn.getFirstAsync<{ state: AssetInstallState }>(
+      'SELECT state FROM model_asset_installs WHERE pack_id = ? AND model_version = ?;',
       packId,
       modelVersion,
     );
