@@ -69,7 +69,7 @@ function mapInstallRow(row: AssetInstallRow): AssetInstallRecord {
   };
 }
 
-function toIntegrityRecord(row: AssetInstallRow) {
+function toIntegrityRecord(row: Pick<AssetInstallRow, 'pack_id' | 'model_version' | 'file_name' | 'file_uri' | 'expected_sha256' | 'expected_size_bytes' | 'actual_sha256' | 'actual_size_bytes' | 'state' | 'failure_reason'>) {
   return {
     schemaVersion: 1 as const,
     packId: row.pack_id,
@@ -487,14 +487,17 @@ export async function getVerifiedInstallForLoad(
     measured,
   );
 
-  if (!integrity.verified) {
-    await markInstallFailed(
-      packId,
-      modelVersion,
-      integrity.reason ?? 'Model asset failed re-verification.',
-      measured,
-    );
-    throw new Error('Model asset cannot be loaded: ' + integrity.reason);
+  if (
+    !integrity.verified ||
+    current.actualSha256?.toLowerCase() !== measured.sha256.toLowerCase() ||
+    current.actualSizeBytes !== measured.sizeBytes
+  ) {
+    const reason = !integrity.verified
+      ? integrity.reason ?? 'Model asset failed re-verification.'
+      : 'Stored verification measurements no longer match the local file.';
+
+    await markInstallFailed(packId, modelVersion, reason, measured);
+    throw new Error('Model asset cannot be loaded: ' + reason);
   }
 
   return current;
