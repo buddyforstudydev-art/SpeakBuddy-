@@ -293,3 +293,16 @@ Next sequence:
 6. Integrate VAD first only after verified file installation is validated.
 
 User instruction remains: keep source-side development moving now. Defer Android Studio setup, Android builds and physical-device execution until the user explicitly says the environment is ready.
+
+
+## Runtime Lab — Expo private-storage alignment and installer guard (30 Nov 2026)
+
+A source review against Expo SDK 54's file-system implementation showed that the document directory is provided by Expo's persistentFilesDirectory abstraction. The native integrity module has been aligned to allow canonical child paths under Expo persistentFilesDirectory and cacheDirectory, while retaining Android filesDir and noBackupFilesDir as app-private roots. The native synthetic self-test now writes under persistentFilesDirectory, the same root used by the model installer.
+
+Additional installer safeguards:
+- Model install and removal explicitly require the Android native integrity module.
+- Existing registry entries must match the currently pinned model version, filename, final URI, expected byte size and expected SHA-256 before reuse. Manifest changes therefore require explicit removal/reinstall rather than reusing stale registry metadata.
+- Removal refuses to race with an active same-pack install.
+- The installer uses a same-directory temporary file and rename promotion; do not claim atomic/crash-safe semantics until the Android behavior is actually tested.
+
+No dependency install, Node tests, TypeScript check, Expo Doctor, Prebuild, Gradle build or Android device validation has been run for these changes in this session.
