@@ -15,6 +15,7 @@ import {
   type AssetInstallRecord,
 } from '../src/asset-registry-database';
 import { isAssetIntegritySupported } from '../modules/speakbuddy-asset-integrity';
+import { removeInstalledModelPack } from '../src/model-pack-installer';
 
 const C = {
   background: '#090B10',
@@ -43,6 +44,8 @@ export default function AssetRegistryScreen() {
   const [records, setRecords] = useState<AssetInstallRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [activeRemovalKey, setActiveRemovalKey] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState('');
 
   const refresh = useCallback(async () => {
     setLoading(true);
@@ -65,6 +68,25 @@ export default function AssetRegistryScreen() {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  const removeRecord = async (record: AssetInstallRecord) => {
+    const key = record.packId + '@' + record.modelVersion;
+    setActiveRemovalKey(key);
+    setActionMessage('');
+    setError('');
+
+    try {
+      await removeInstalledModelPack(record.packId, record.modelVersion);
+      setActionMessage(record.packId + ' was removed from this device.');
+      await refresh();
+    } catch (caught) {
+      setError(
+        caught instanceof Error ? caught.message : 'Could not remove the model asset.',
+      );
+    } finally {
+      setActiveRemovalKey(null);
+    }
+  };
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -108,6 +130,12 @@ export default function AssetRegistryScreen() {
             )}
           </Pressable>
         </View>
+
+        {actionMessage ? (
+          <View style={styles.card}>
+            <Text style={styles.body}>{actionMessage}</Text>
+          </View>
+        ) : null}
 
         {error ? (
           <View style={styles.card}>
@@ -153,6 +181,24 @@ export default function AssetRegistryScreen() {
             <Text style={styles.timestamp}>
               Updated: {formatTimestamp(record.updatedAtEpochMs)}
             </Text>
+            {record.state !== 'removing' ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={'Remove ' + record.packId + ' from this device'}
+                onPress={() => void removeRecord(record)}
+                disabled={activeRemovalKey !== null}
+                style={({ pressed }) => [
+                  styles.removeButton,
+                  (pressed || activeRemovalKey !== null) && styles.buttonDimmed,
+                ]}
+              >
+                <Text style={styles.removeButtonText}>
+                  {activeRemovalKey === record.packId + '@' + record.modelVersion
+                    ? 'Removing…'
+                    : 'Remove model and registry record'}
+                </Text>
+              </Pressable>
+            ) : null}
           </View>
         ))}
 
@@ -188,5 +234,7 @@ const styles = StyleSheet.create({
   state: { fontSize: 9, fontWeight: '900', letterSpacing: 0.8 },
   digest: { color: C.text, fontSize: 9, lineHeight: 15 },
   timestamp: { color: C.muted, fontSize: 9, marginTop: 3 },
+  removeButton: { minHeight: 42, borderRadius: 11, borderWidth: 1, borderColor: C.danger, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12, marginTop: 4 },
+  removeButtonText: { color: C.danger, fontSize: 11, fontWeight: '800' },
   footer: { color: C.muted, fontSize: 11, lineHeight: 18, textAlign: 'center', paddingTop: 5 },
 });
