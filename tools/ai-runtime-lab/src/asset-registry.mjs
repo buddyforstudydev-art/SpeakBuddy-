@@ -26,8 +26,8 @@ export function createUnverifiedAssetRecord({
   if (typeof fileName !== 'string' || fileName.trim().length === 0) {
     throw new TypeError('fileName is required.');
   }
-  if (typeof fileUri !== 'string' || !/^(file|content):\/\//.test(fileUri)) {
-    throw new TypeError('fileUri must be a local file:// or content:// URI.');
+  if (typeof fileUri !== 'string' || !/^file:\/\//.test(fileUri)) {
+    throw new TypeError('fileUri must be an app-private file:// URI.');
   }
   if (typeof expectedSha256 !== 'string' || !SHA256_PATTERN.test(expectedSha256)) {
     throw new TypeError('expectedSha256 must be a valid SHA-256 digest.');
@@ -68,7 +68,13 @@ export function verifyAssetIntegrity(record, measuredAsset) {
   if (!isPositiveSafeInteger(actualSizeBytes)) {
     return { verified: false, reason: 'Measured file size is invalid.' };
   }
-  if (actualSha256 !== record.expectedSha256) {
+  if (!SHA256_PATTERN.test(normalizeDigest(record.expectedSha256))) {
+    return { verified: false, reason: 'Expected SHA-256 digest is invalid.' };
+  }
+  if (!isPositiveSafeInteger(record.expectedSizeBytes)) {
+    return { verified: false, reason: 'Expected file size is invalid.' };
+  }
+  if (actualSha256 !== normalizeDigest(record.expectedSha256)) {
     return { verified: false, reason: 'SHA-256 mismatch.' };
   }
   if (actualSizeBytes !== record.expectedSizeBytes) {
@@ -99,8 +105,9 @@ export function applyAssetIntegrityResult(record, measuredAsset) {
 export function isAssetLoadable(record) {
   if (!record || record.schemaVersion !== REGISTRY_SCHEMA_VERSION) return false;
   if (record.state !== 'verified') return false;
-  if (typeof record.fileUri !== 'string' ||
-      !/^(file|content):\/\//.test(record.fileUri)) return false;
+  if (typeof record.fileUri !== 'string' || !/^file:\/\//.test(record.fileUri)) return false;
+  if (!SHA256_PATTERN.test(normalizeDigest(record.expectedSha256))) return false;
+  if (!SHA256_PATTERN.test(normalizeDigest(record.actualSha256))) return false;
   if (normalizeDigest(record.expectedSha256) !== normalizeDigest(record.actualSha256)) return false;
   return isPositiveSafeInteger(record.expectedSizeBytes) &&
     record.expectedSizeBytes === record.actualSizeBytes;
