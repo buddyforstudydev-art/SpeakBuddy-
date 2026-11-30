@@ -9,6 +9,7 @@ import {
   deleteInstallRecord,
   getConfiguredModelPack,
   getInstallRecord,
+  getVerifiedInstallForLoad,
   transitionInstallRecord,
   verifyInstallRecord,
   type AssetInstallRecord,
@@ -67,7 +68,11 @@ async function prepareInstallRecord(
   }
 
   if (existing.state === 'verified') {
-    return existing;
+    try {
+      return await getVerifiedInstallForLoad(packId, modelVersion);
+    } catch {
+      // The database API has already demoted an altered/missing file to failed.
+    }
   }
 
   if (existing.state === 'removing') {
@@ -79,7 +84,10 @@ async function prepareInstallRecord(
     if (verified.state === 'verified') return verified;
   }
 
-  if (existing.state !== 'failed') {
+  const latest = await getInstallRecord(packId, modelVersion);
+  if (!latest) throw new Error('The previous installation record disappeared.');
+
+  if (latest.state !== 'failed') {
     await transitionInstallRecord(
       packId,
       modelVersion,
@@ -104,7 +112,7 @@ async function prepareInstallRecord(
  * checks the declared size, renames it into place, then asks the database
  * layer to hash the final app-private file before committing verified.
  */
-export async function installModelPack(
+async function installModelPackInternal(
   packId: string,
 ): Promise<AssetInstallRecord> {
   const artifact = getConfiguredModelPack(packId);
@@ -112,9 +120,9 @@ export async function installModelPack(
 
   if (locations.finalFile.exists) {
     const existing = await getInstallRecord(packId, artifact.modelVersion);
-    if (!existing || existing.state !== 'verified') {
+    if (!existing) {
       throw new Error(
-        'A model file already exists without a verified registry record. Remove the orphaned file before retrying.',
+        'A model file already exists without a registry record. Refusing to overwrite an orphaned file.',
       );
     }
   }
@@ -204,6 +212,26 @@ export async function installModelPack(
  * The database row is deleted only after the registry enters removing
  * and both app-private files have been removed successfully.
  */
+const activeInstalls = new Map<string, Promise<AssetInstallRecord>>();
+
+export function installModelPack(packId: string): Promise<AssetInstallRecord> {
+  const active = activeInstalls.get(packId);
+  if (active) return active;
+
+  const task = installModelPackInternal(packId);
+  activeInstalls.set(packId, task);
+
+  void task.finally(() => {
+    if (activeInstalls.get(packId) === task) {
+      activeInstalls.delete(packId);
+    }
+  }).catch(() => {
+    // The original task promise is returned to the caller and carries the error.
+  });
+
+  return task;
+}
+
 export async function removeInstalledModelPack(
   packId: string,
   modelVersion: string,
@@ -211,7 +239,8 @@ export async function removeInstalledModelPack(
   const record = await getInstallRecord(packId, modelVersion);
   if (!record) return;
 
-  const directory = new Directory(record.fileUri.replace(/\/[^/]+$/, ''));
+  const finalFile = new File(record.fileUri);
+  const directory = finalFile.parentDirectory;
   const modelRoot = new Directory(Paths.document, MODEL_DIRECTORY);
   const allowedPrefix = modelRoot.uri.replace(/\/+$/, '') + '/';
 
@@ -219,7 +248,6 @@ export async function removeInstalledModelPack(
     throw new Error('The registry file path is outside the Runtime Lab model directory.');
   }
 
-  const finalFile = new File(record.fileUri);
   const partialFile = new File(directory, finalFile.name + '.part');
 
   if (record.state !== 'removing') {
