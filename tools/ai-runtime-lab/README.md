@@ -9,7 +9,8 @@ An isolated Android-first Expo application for evaluating the on-device AI stack
 - RAM, available RAM, Android version/API level, CPU logical core count, supported ABIs, Android low-RAM flag and data-partition storage.
 - A provisional device-tier recommendation based on the agreed Tier L/M/H bands.
 - A versioned model-pack manifest for the selected VAD, STT, LLM and TTS choices.
-- Manifest validation that blocks partial artifact metadata and non-HTTPS download sources.
+- Manifest validation that blocks partial artifact metadata, non-HTTPS sources and unsafe filenames.
+- Artifact-specific licence metadata; installation is blocked until the exact model/voice licence approves redistribution.
 - A model asset state machine with explicit planned, downloading, downloaded-unverified, verified, failed and removing states.
 - A dedicated local SQLite database with schema versioning and transactional state changes.
 - A registry API that cannot mark an asset verified from caller-provided digest data; it uses the Android native file-measurement module.
@@ -24,7 +25,7 @@ An isolated Android-first Expo application for evaluating the on-device AI stack
 - Battery/thermal measurement or sustained-load testing.
 - Any production learner workflow.
 
-The manifest intentionally leaves exact artifact versions, filenames, byte sizes, SHA-256 digests and download URLs unset until distributable model files are selected and reviewed. License review remains open at artifact/voice level. The native modules and SQLite database are source code only until Android Prebuild, Gradle compilation and on-device checks pass.
+The manifest intentionally leaves exact artifact versions, filenames, byte sizes, SHA-256 digests and download URLs unset until distributable model files are selected and reviewed. Licence review remains open at artifact/voice level; the install API requires explicit approval and redistribution permission. The native modules and SQLite database are source code only until Android Prebuild, Gradle compilation and on-device checks pass.
 
 See docs/MODEL_PACK_AND_ASSET_INTEGRITY.md for the manifest, registry, database and verification contract.
 
