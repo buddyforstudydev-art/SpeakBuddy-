@@ -59,6 +59,7 @@ Branch: feat/android-frontend-foundation
 - Explicit blocker reporting for incomplete artifact metadata and missing artifact/voice redistribution approval.
 - Readiness tests cover current blocked catalogue entries, unknown pack IDs, complete approved metadata and invalid filenames.
 - installModelPack uses the shared readiness guard, so no unapproved/unpinned model can download.
+- Checks available internal storage against the pinned artifact size before starting.
 - Download goes to a same-directory part file under app-private document storage.
 - Completed transfer must have the exact manifest byte size; the temporary file is then renamed to the final filename.
 - SQLite moves to downloaded-unverified and calls native file hashing on the final file. Only the database verification operation can commit verified.
@@ -106,7 +107,8 @@ npx expo run:android
 - [ ] All Node test suites pass.
 - [ ] TypeScript typecheck passes.
 - [ ] Expo Doctor passes.
-- [ ] Android Prebuild discovers SpeakBuddyDeviceInfoModule and SpeakBuddyAssetIntegrityModule.
+- [ ] The Expo SDK autolinking resolver lists SpeakBuddyDeviceInfoModule and SpeakBuddyAssetIntegrityModule.
+- [ ] Android Prebuild discovers both local modules.
 - [ ] Debug APK assembles with npx expo run:android.
 - [ ] Dashboard reports the actual Android device and RAM/storage metadata.
 - [ ] No permission prompt appears during device diagnostics or integrity self-test.
