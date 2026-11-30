@@ -45,5 +45,20 @@ jobs:
       - name: Expo configuration check
         run: npx expo-doctor
 
-      - name: Android Prebuild
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android build dependencies
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+
+      - name: Generate native Android project and autolink local module
         run: npx expo prebuild --platform android --non-interactive --no-install
+
+      - name: Assemble Android debug APK
+        run: cd android && ./gradlew :app:assembleDebug
