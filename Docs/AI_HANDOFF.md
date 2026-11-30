@@ -250,3 +250,46 @@ Important boundaries:
 - Use `npm test`, `npm run typecheck` and the Android run procedure after the user completes the Android SDK/Studio setup. Do not mark the new modules as verified before the Android checks pass.
 
 User instruction: keep source development moving now. Defer Android Studio setup, Android builds and device execution until the user explicitly says the environment is ready.
+
+
+## Runtime Lab — guarded model readiness, install and removal flow (30 Nov 2026)
+
+The isolated lab under tools/ai-runtime-lab now includes the source implementation for a guarded model-pack installer and local removal flow.
+
+Added:
+- Pure readiness module src/model-pack-readiness.mjs shared by the model catalogue UI and the database installer gate.
+- The readiness check requires complete version, safe filename, byte size, SHA-256, HTTPS URL and explicit artifact/voice redistribution approval.
+- Current model catalogue entries all remain blocked because exact distributable artifacts are not pinned and licence review remains pending.
+- installModelPack downloads only when the shared readiness gate passes.
+- The one-shot installer downloads to a same-directory part file under app-private document storage, checks the exact byte size, renames to the final filename, moves the SQLite record to downloaded-unverified, then calls verifyInstallRecord.
+- Only the Android native file-measurement module can provide the measured SHA-256 used by the database to commit verified.
+- Failed installations clean up partial/final non-verified files and retain a failure record. Duplicate in-process installs for a pack share one active promise. Interrupted states use the failed → planned retry transition.
+- removeInstalledModelPack uses the removing state, deletes the final/partial files from the dedicated model directory, then removes the SQLite row. Cleanup failure leaves a failed registry record.
+- The Model decisions screen displays the specific blockers and only displays Install locally when the readiness gate passes.
+- The local asset registry screen exposes removal actions.
+- Tests were added for current blocked catalogues, unknown pack IDs, complete metadata plus approved redistribution, invalid manifest data and readiness failure.
+
+Boundaries:
+- No current model pack can install. The source installer is not evidence that any model has been downloaded.
+- This is a one-shot downloader. Resumable transfer, byte-range resume, background transfer, pause/resume and progress reporting are not implemented.
+- Same-directory rename semantics, partial cleanup, SQLite behavior and native hashing have not been executed on Android. Do not call the installer atomic or crash-safe until tested.
+- No VAD, STT, tutor LLM or TTS inference is implemented by this increment.
+- No local dependency install, node test, typecheck, Expo Doctor, Prebuild, Gradle build or on-device test has been run for these changes in this session.
+
+Relevant files:
+- tools/ai-runtime-lab/src/model-pack-readiness.mjs
+- tools/ai-runtime-lab/src/model-pack-installer.ts
+- tools/ai-runtime-lab/src/asset-registry-database.ts
+- tools/ai-runtime-lab/app/models.tsx
+- tools/ai-runtime-lab/app/asset-registry.tsx
+- tools/ai-runtime-lab/docs/MODEL_PACK_AND_ASSET_INTEGRITY.md
+
+Next sequence:
+1. Run npm install, npm test, npm run typecheck and npx expo doctor inside tools/ai-runtime-lab.
+2. Fix any source/type errors before adding more capabilities.
+3. Once Android SDK/JDK setup is complete, run Prebuild, confirm both local Expo modules are autolinked, assemble the APK and execute the native file integrity self-test.
+4. Verify registry schema initialization, install-state recovery, failed-download cleanup, local-file tamper rejection, removal and force-stop/relaunch persistence.
+5. Pin exact model file/voice artifacts and obtain licence/redistribution approval before attempting any actual model downloads.
+6. Integrate VAD first only after verified file installation is validated.
+
+User instruction remains: keep source-side development moving now. Defer Android Studio setup, Android builds and physical-device execution until the user explicitly says the environment is ready.
