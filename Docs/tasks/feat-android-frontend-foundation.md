@@ -477,3 +477,16 @@
 - [TESTED] TypeScript, ESLint, all domain/accessibility/route/contrast tests, Android/web exports, Android SDK setup, Prebuild and speech-module autolinking passed in CI run 47328382388 as of this update.
 - [IN PROGRESS] Gradle APK assembly remains in progress; artifact upload is pending.
 - [OPEN] Physical Android safe-area, keyboard, TalkBack, large-text and audio checks remain manual gates.
+
+
+## FE-14 — Application boundaries and reusable async screen state — 4 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+
+- [IMPLEMENTED — NOT VERIFIED] Added typed application facades for learner profile/onboarding, learning, practice, vocabulary, progress and pack availability.
+- [IMPLEMENTED — NOT VERIFIED] Migrated learner routes away from direct data repository imports.
+- [TESTED] Added CI guard for Presentation → Application → Data; developer-only QA routes are the sole explicit exemption.
+- [IMPLEMENTED — NOT VERIFIED] Added typed Result and application error/recoverability contracts with safe allowlisted context.
+- [IMPLEMENTED — NOT VERIFIED] Added unmount-safe async resource loading/error/retry hook and adopted it in root startup, Today, Me and Profile.
+- [TESTED] CI run 47333659567 passed TypeScript, ESLint, regression and architecture/accessibility suites, Android/web exports, Prebuild and speech-module autolinking.
+- [IN PROGRESS] Android Gradle debug APK assembly and artifact upload.

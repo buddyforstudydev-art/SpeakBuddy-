@@ -98,3 +98,18 @@ The MVP does not require a conventional remote learner REST API. The next engine
 ## 8. Definition of production-integrated
 
 A route is production-integrated only when approved behaviour and typed data contracts, real repository/use-case integration, required loading/empty/error/offline/permission states, persistence/migration/restart tests, accessibility and manual device gates, privacy/security and content/licence gates are complete. A preview, successful JS export or debug APK alone does not satisfy this definition.
+
+
+## Application boundary and asynchronous screen-state update — 4 December 2026
+
+**Source commit:** `ca46cde6df9f319d0259754d609afa3a1c1b0475`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47333659567
+
+- [IMPLEMENTED — NOT VERIFIED] Added typed application facades for learner profile/onboarding, learning previews, practice previews, vocabulary, progress and pack availability.
+- [IMPLEMENTED — NOT VERIFIED] Migrated learner presentation routes to application facades. Learner screens no longer import `@/data/` repositories directly; developer-only `app/dev/**` routes remain explicitly exempt because they exercise native/storage QA.
+- [TESTED] A CI dependency-boundary test enforces Presentation → Application → Data.
+- [IMPLEMENTED — NOT VERIFIED] Added typed `Result<T>`, stable application error codes/categories/recoverability and allowlisted diagnostic context without raw learner text, audio or stack traces.
+- [IMPLEMENTED — NOT VERIFIED] Added `useAsyncResource` for reusable loading/error/retry and unmount-safe async reads in root startup, Today, Me and Profile.
+- [TESTED] CI run 47333659567 passed TypeScript, ESLint, all learner regression suites, accessibility/layout, dependency-boundary, typed error/result, route and contrast tests, Android/web exports, Android SDK setup, Expo Prebuild and speech-module autolinking.
+- [IN PROGRESS] Android debug APK assembly; artifact upload pending. Verify the linked run before recording a successful artifact.
+- [OPEN] Physical-device install, TalkBack, 200% font scale, keyboard/safe-area visual QA, SQLite process restart, offline/low-storage, privacy network inspection and Tier L/Tier M audio remain manual gates.

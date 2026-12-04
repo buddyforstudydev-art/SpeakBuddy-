@@ -97,3 +97,12 @@ All notable project changes are documented here.
 - Added the original root route redirect to the Learn destination.
 - Escaped the Learn screen JSX apostrophe and removed an unused import found by CI linting.
 - Updated CI to Node 22.13.0 to satisfy the installed Expo ESLint plugin engine requirement.
+
+
+## Frontend architecture continuation — 2026-12-04
+
+- Added application-service facades for learner profile/onboarding, learning previews, practice previews, vocabulary, progress and pack availability; migrated learner routes to use them.
+- Added a CI architecture guard prohibiting direct data-repository imports from learner presentation screens.
+- Added typed application Result/error/recoverability contracts with privacy-safe context and regression tests.
+- Added an unmount-safe shared async resource hook and adopted it in root startup, Today, Me and Profile.
+- Latest CI run 47333659567 passed typecheck, lint, all regression/architecture/accessibility suites, Android/web exports, Prebuild and speech-module autolinking; Gradle APK assembly was still running at the time of this update.

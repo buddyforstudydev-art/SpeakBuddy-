@@ -638,3 +638,18 @@ Run 47328382388 passed TypeScript, ESLint, all regression suites including new g
 Read `Docs/FRONTEND_COMPLETION_MATRIX.md` before the next source changes. The MVP architecture is local-first and has no conventional remote learner REST backend. Continue with typed local application/domain repositories and use cases, static content manifest/pack integration and approved on-device runtime adapters. Do not introduce remote auth, cloud sync, audio upload, cloud inference or admin CMS without an approved architecture change.
 
 Physical Android install, TalkBack, 200% font scale, SQLite process restart, offline/low-storage, privacy network inspection and Tier L/Tier M audio gates remain unverified.
+
+
+---
+
+# Application boundary and async state continuation — 4 December 2026
+
+**Source commit:** ca46cde6df9f319d0259754d609afa3a1c1b0475  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47333659567
+
+- Application facades now cover profile/onboarding, learning, practice, vocabulary, progress and pack availability.
+- Learner UI routes depend on `src/application/**`; direct `@/data/` imports are blocked by a static CI test. Only developer QA routes under `app/dev/**` are exempt.
+- Added typed Result and application error/recovery metadata contracts with regression tests.
+- Added `useAsyncResource` for safe async read loading, error and retry states. Root startup, Today, Me and Profile use it.
+- Latest workflow passed typecheck, lint, all domain/UI/architecture regression suites, Android/web JS exports, Prebuild and speech-module autolinking. APK assembly is still running; do not claim artifact availability yet.
+- Next: extend the shared async-state pattern to Learning settings, then continue local content/lesson-attempt and evidence-backed progress use cases. Preserve the local-first architecture and keep backend-dependent states honest.

@@ -218,3 +218,13 @@ The current workflow has passed:
 - [ ] Privacy/network inspection confirms no audio/transcript leakage.
 
 Automated source checks are not a substitute for TalkBack or physical-device acceptance.
+
+
+## 10. Application boundary and async resource verification — 4 December 2026
+
+**Source commit:** `ca46cde6df9f319d0259754d609afa3a1c1b0475`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47333659567
+
+Passed: Expo Doctor, TypeScript, ESLint, onboarding/navigation/learning/practice/grammar/vocabulary/progress/profile/pack tests, accessibility/layout contracts, Presentation/Application dependency boundary, typed Result/error tests, route registry, theme contrast, Android and web bundle exports, Android SDK/toolchain, Expo Prebuild and SpeakBuddyAudio autolinking.
+
+Still running at documentation update: Android Gradle debug APK assembly. Artifact upload is pending. Physical-device acceptance remains separate and open.
