@@ -120,6 +120,9 @@ jobs:
       - name: Lesson content structure validation tests
         run: npm run test:lesson-content-validator
 
+      - name: Exercise content structure validation tests
+        run: npm run test:exercise-content-validator
+
       - name: Speaking task metadata validation tests
         run: npm run test:speaking-task-validator
 
