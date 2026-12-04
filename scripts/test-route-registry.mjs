@@ -140,7 +140,14 @@ test('literal navigation destinations resolve to an Expo Router screen', () => {
         if (!rawTarget.startsWith('/')) continue;
 
         const target = canonicalRoute(rawTarget);
-        if (!availableRoutes.has(target)) {
+        const targetSegments = target.split('/').filter(Boolean);
+        const matchedRoute = [...availableRoutes.keys()].find((route) => {
+          const routeSegments = route.split('/').filter(Boolean);
+          return routeSegments.length === targetSegments.length &&
+            routeSegments.every((segment, index) => segment === ':id' || segment === targetSegments[index]);
+        });
+
+        if (!matchedRoute) {
           missing.push(screen.relative + ': ' + pattern.target(match) + ' -> ' + target);
         }
       }
