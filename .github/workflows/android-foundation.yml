@@ -102,6 +102,9 @@ jobs:
       - name: Shared layout and interaction contract regression tests
         run: npm run test:layout-contract
 
+      - name: Presentation/application dependency boundary regression tests
+        run: npm run test:presentation-boundary
+
       - name: Expo Router route registry regression tests
         run: npm run test:route-registry
 
