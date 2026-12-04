@@ -35,7 +35,8 @@
     "test:learning-evidence-quality": "node scripts/test-learning-evidence-quality.mjs",
     "test:grammar-content-validator": "node scripts/test-grammar-content-validator.mjs",
     "test:lesson-content-validator": "node scripts/test-lesson-content-validator.mjs",
-    "test:competency-evidence-summary": "node scripts/test-competency-evidence-summary.mjs"
+    "test:competency-evidence-summary": "node scripts/test-competency-evidence-summary.mjs",
+    "test:speaking-task-validator": "node scripts/test-speaking-task-validator.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
