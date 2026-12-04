@@ -873,7 +873,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-15 — Read-only local progress projection contract — 4 December 2026
 
-**Status:** IN PROGRESS  
+**Status:** IMPLEMENTED — NOT VERIFIED  
 **Scope:** Compose existing deterministic lesson completion, evidence eligibility and competency evidence summaries behind one typed application API. No SQLite writes, assessment scoring, CEFR, mastery or learner-facing integration.
 
 ### Ordered subtasks
@@ -883,7 +883,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 3. [IMPLEMENTED — NOT VERIFIED] Derive required activity completion from the existing assignment/attempt contract.
 4. [IMPLEMENTED — NOT VERIFIED] Evaluate evidence using an explicitly caller-supplied versioned quality policy; keep observation time timezone-qualified and normalized.
 5. [IMPLEMENTED — NOT VERIFIED] Produce per-competency evidence summaries from eligible/inconclusive/excluded observations without computing a score or proficiency band.
-6. [NOT STARTED] Add and execute focused integration regression tests for composition, invalid references, empty evidence, duplicates and separation of completion from evidence quality.
+6. [TESTED] Focused integration regression tests cover composition, invalid references, empty evidence, duplicates and separation of completion from evidence quality.
 7. [NOT STARTED] Wire the application projection to a local repository only after the logical event/attempt/assignment schema is approved in the technical architecture documents.
 8. [NOT STARTED] Expose progress projection in learner screens only after evidence and presentation semantics are approved; keep current demo facades distinct meanwhile.
 
@@ -899,5 +899,6 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ### Validation
 
-- [IN PROGRESS] TypeScript, ESLint, application-boundary and focused regression checks pending.
+- [TESTED] Workflow `47396706196` passed Expo Doctor, TypeScript, ESLint, all configured regression suites including `test:progress-projection`, Android/web JavaScript exports, Expo Prebuild and native audio-module autolinking.
+- [IN PROGRESS] Gradle debug APK assembly remains active; artifact upload has not run. This native packaging gate is tracked separately from FE-15 source/test verification.
 - [DEFERRED] Android device QA remains tracked separately.
