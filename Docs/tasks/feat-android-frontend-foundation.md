@@ -490,3 +490,47 @@
 - [IMPLEMENTED — NOT VERIFIED] Added unmount-safe async resource loading/error/retry hook and adopted it in root startup, Today, Me and Profile.
 - [TESTED] CI run 47333659567 passed TypeScript, ESLint, regression and architecture/accessibility suites, Android/web exports, Prebuild and speech-module autolinking.
 - [IN PROGRESS] Android Gradle debug APK assembly and artifact upload.
+
+
+## FE-UX-01 — Design-system maturity and reusable visual primitives — 4 December 2026
+
+**Status:** IN PROGRESS  
+**Priority:** P0  
+**Scope:** Improve the shared UI foundation before changing individual screen compositions. Preserve the existing Midnight Luxe / Ivory visual direction and local-first architecture; do not introduce new product capabilities.
+
+### Ordered subtasks
+
+1. [TESTED] Audit current design tokens, typography, shared cards/buttons, accessibility rules and the existing UI/UX reference documents.
+2. [IN PROGRESS] Centralize typography weights and define documented, reusable component sizing/surface tokens without changing existing default appearance unexpectedly.
+3. [NOT STARTED] Add semantic GlassCard surface variants (default, soft and raised) using the existing theme palette and restrained elevation.
+4. [NOT STARTED] Add accessible large, medium and compact PrimaryButton size variants; preserve the current default size and all existing variant behaviour.
+5. [NOT STARTED] Add deterministic design-system contract tests for token completeness, component size minimums and theme-surface mappings.
+6. [NOT STARTED] Run TypeScript, ESLint, all root regression suites and Android/web bundle exports through CI; record outcomes separately from device visual QA.
+7. [NOT STARTED] Update the UI/UX specification, implementation status, backlog, changelog, documentation index and AI handoff.
+
+### Acceptance criteria
+
+- Existing dark/light palettes, spacing, radii and public component defaults remain compatible with existing screens.
+- Shared typography values have one source of truth; no duplicate hard-coded typography scale remains in AppText.
+- Card variants use semantic theme surfaces; raised treatment uses restrained, platform-supported elevation and does not impair contrast.
+- Every button size retains a minimum 48dp interaction height and accessible role, name, disabled and busy states.
+- Tests validate the pure token/variant contracts; no visual QA result is inferred from unit tests or bundle compilation.
+- No new dependency, remote service, account, audio upload, cloud inference or production AI claim is introduced.
+- Existing screens continue to render without requiring call-site changes unless an explicit visual improvement needs one.
+
+### Deferred visual workstreams
+
+- FE-UX-02 Navigation shell and shared screen-layout refinement.
+- FE-UX-03 Today, Path and Lesson visual experience.
+- FE-UX-04 Practice, conversation previews and Buddy identity.
+- FE-UX-05 Vocabulary, Progress, Profile and Settings visual experience.
+
+### Validation gates
+
+- [ ] TypeScript and ESLint pass on the task commit.
+- [ ] All existing and new regression suites pass on the task commit.
+- [ ] Android/web exports and native Prebuild/autolinking pass where CI runs them.
+- [ ] Dark and light visual review on Android phone form factors.
+- [ ] TalkBack, 200% font scale, contrast, focus and minimum touch-target review.
+
+Visual/device gates remain open until performed on an actual Android device or emulator.

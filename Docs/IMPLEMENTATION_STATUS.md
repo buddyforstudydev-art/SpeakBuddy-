@@ -282,3 +282,15 @@ See `Docs/FRONTEND_COMPLETION_MATRIX.md` for the complete route inventory and in
 - [TESTED] CI run 47333659567 passed TypeScript, ESLint, all learner regression suites, accessibility/layout, dependency-boundary, typed error/result, route and contrast tests, Android/web exports, Android SDK setup, Expo Prebuild and speech-module autolinking.
 - [IN PROGRESS] Android debug APK assembly; artifact upload pending. Verify the linked run before recording a successful artifact.
 - [OPEN] Physical-device install, TalkBack, 200% font scale, keyboard/safe-area visual QA, SQLite process restart, offline/low-storage, privacy network inspection and Tier L/Tier M audio remain manual gates.
+
+
+## Frontend visual quality programme — 4 December 2026
+
+**Status:** IN PROGRESS  
+**Active task:** FE-UX-01 — Design-system maturity and reusable visual primitives  
+**Plan:** `Docs/FRONTEND_DESIGN_QUALITY_PLAN.md`
+
+- [TESTED] Audited existing shared tokens, components, five-tab shell, representative learner screens and UI/UX specifications against the active frontend branch.
+- [IN PROGRESS] Establishing token-driven typography, semantic card surfaces and button sizing while preserving current defaults and accessibility contracts.
+- [NOT STARTED] Navigation/layout polish, core learning-screen redesign, Buddy/practice identity and supporting learner-screen redesign remain separate tasks in the approved sequence.
+- Existing CI and device verification results remain unchanged; this planning entry does not upgrade prior implementation statuses or claim visual validation.

@@ -1,0 +1,59 @@
+# SpeakBuddy — Frontend Design Quality Plan
+
+**Revision:** 0.1  
+**Updated:** 4 December 2026  
+**Status:** [PROPOSED] visual implementation programme; task FE-UX-01 is active on the frontend branch.  
+**Scope:** Android-first learner application UI/UX quality.  
+**Authority:** The parent Product & Engineering Documentation Pack and accepted ADRs remain authoritative. This plan does not approve new product capabilities.
+
+## 1. Objective
+
+Bring the learner frontend to a cohesive, production-quality visual and interaction standard. Improve visual hierarchy, layout differentiation, branded expression and interaction feedback without restarting the app, changing the approved stack, fabricating functionality or rewriting completed domain work.
+
+## 2. Existing baseline
+
+- [APPROVED] Expo SDK 54, React Native 0.81, TypeScript and Expo Router remain the app foundation.
+- [APPROVED] Android-first, local-first learner architecture and five tabs: Learn, Practice, Words, Progress and Me.
+- [IMPLEMENTED] A dark ink / warm light palette with gold and violet accents, spacing/radius tokens, shared typography variants, GlassCard, PrimaryButton, Screen, StatePanel and shared navigation.
+- [SOURCE] The existing UI/UX reference describes a dark-first Midnight Luxe direction with a corresponding light Ivory theme. Individual legacy assumptions and web/admin requirements are not promoted to MVP requirements by this plan.
+- [SOURCE] Existing screens use deterministic previews and informational availability states where production content or runtime capabilities are not integrated.
+
+## 3. Guardrails
+
+1. Preserve all existing screen routes, navigation destinations, learner data, SQLite persistence and application/data boundaries unless a task explicitly requires a reviewed change.
+2. Keep preview/demo data separate from production interfaces and label it honestly.
+3. Never represent scripted conversation as live AI, sample activity as scored learning, or missing progress evidence as a fabricated metric.
+4. Do not add cloud backend, mandatory authentication, cloud synchronization, remote inference, audio uploads, payments or analytics without explicit approval.
+5. Keep accessibility, system font scaling, contrast, safe areas, focus order and touch targets as design requirements, not afterthoughts.
+6. Preserve the existing visual direction while improving its execution. New brand assets or a materially different identity require product-owner review.
+
+## 4. Staged workstreams
+
+| ID | Status | Scope | Exit criteria |
+|---|---|---|---|
+| FE-UX-01 | IN PROGRESS | Shared design tokens, typography consistency, semantic card surfaces, button sizing and contract tests. | Shared components use centralized tokens; defaults remain compatible; automated contracts pass. |
+| FE-UX-02 | NOT STARTED | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
+| FE-UX-03 | NOT STARTED | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
+| FE-UX-04 | NOT STARTED | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
+| FE-UX-05 | NOT STARTED | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
+
+## 5. Cross-cutting visual acceptance
+
+- Each screen has a clear primary action and meaningful information hierarchy.
+- Repeated content uses consistent components, spacing and typography; materially different tasks use suitable layouts rather than a single generic card pattern.
+- Surfaces, borders, elevation, colour and iconography use theme-aware semantic tokens.
+- Dark and light themes remain legible; status is not communicated by colour alone.
+- Loading, empty, error, offline, permission and unavailable states are designed for their context and provide a truthful recovery path.
+- Touch targets remain at least 48dp where interactive; text reflows at up to 200% font scale.
+- Motion respects reduced-motion preferences and does not create decorative latency.
+- No new screen is marked complete on the basis of code generation alone; automated and manual validation are reported separately.
+
+## 6. Verification strategy
+
+Each workstream must have a branch checklist entry before implementation, focused unit/contract tests for pure logic, the existing root regression/type/lint suite, route and accessibility checks where relevant, Android/web exports and CI evidence. Manual Android visual QA, TalkBack and large-font checks remain separate gates.
+
+## 7. Revision history
+
+| Revision | Date | Change |
+|---|---|---|
+| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |
