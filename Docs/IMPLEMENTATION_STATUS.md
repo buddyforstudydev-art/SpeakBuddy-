@@ -513,3 +513,14 @@ FE-UX-05 remains IMPLEMENTED — NOT VERIFIED overall until the APK workflow and
 ### Next exact step
 
 Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update FE-15 status based on executed evidence. Do not add persistence tables or UI integration until the source schemas and product evidence policies are approved.
+
+
+---
+
+## FE-15 verification update — 4 December 2026
+
+- [IMPLEMENTED] Added a pure read-only progress projection composing required lesson activity completion, caller-policy-driven evidence quality and competency evidence summaries.
+- [TESTED] Workflow 47396706196 passed Expo Doctor, TypeScript, ESLint, the focused progress projection suite and all configured existing root/domain/UI/content regression suites.
+- [TESTED] Android and web JavaScript exports, Expo Prebuild and SpeakBuddyAudio autolinking passed.
+- [IN PROGRESS] Gradle debug APK assembly is still running; artifact upload and final workflow conclusion remain pending.
+- [OPEN] SQLite/event/assignment persistence and learner-facing evidence presentation remain blocked on approval of the proposed schemas and assessment policy.
