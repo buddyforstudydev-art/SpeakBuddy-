@@ -1058,3 +1058,17 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 2. Mark FE-15 automated tests separately from source implementation and APK packaging.
 3. Do not connect the projection to SQLite or learner progress screens yet: the full learning-event/attempt/assignment schema and evidence presentation policy remain proposed/open.
 4. Continue only source-defined, testable work; keep Android Studio and physical-device checks in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+---
+
+# FE-15 verification checkpoint — 4 December 2026
+
+**Source/test revision:** `0c160f1ed373c5f333d762d4cde6c94bde6615f4`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47396706196
+
+- FE-15 source and regression test are implemented.
+- [TESTED] Expo Doctor, TypeScript, ESLint, the new progress-projection suite, all configured root/domain/UI/content regression suites, Android/web JavaScript exports, Expo Prebuild and SpeakBuddyAudio autolinking passed.
+- [IN PROGRESS] Gradle debug APK assembly remains active; no final conclusion or artifact upload is available yet.
+- Keep FE-15 disconnected from SQLite and learner UI until the logical event/attempt/assignment schema and evidence presentation policy are approved.
+- Next exact step: confirm the final workflow conclusion and APK artifact, then continue the next unblocked source-side task.
