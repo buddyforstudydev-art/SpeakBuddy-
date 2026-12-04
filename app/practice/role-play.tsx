@@ -7,13 +7,13 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoPracticeScenarios } from '@/data/demoPracticeRepository';
+import { getPracticeScenarioPreviews } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function RolePlayPreviewScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const scenarios = getDemoPracticeScenarios('role-play');
+  const scenarios = getPracticeScenarioPreviews('role-play');
 
   return (
     <Screen>

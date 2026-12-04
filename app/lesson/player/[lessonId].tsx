@@ -10,10 +10,10 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
 import {
-  getDemoLesson,
-  isDemoSentenceAnswerCorrect,
+  getLessonPreview,
+  checkSampleSentenceAnswer,
   type DemoActivity,
-} from '@/data/demoLearningRepository';
+} from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
@@ -28,7 +28,7 @@ function activityActionLabel(activity: DemoActivity, readyForNext: boolean): str
 export default function LessonPlayerScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const { colors } = useSpeakBuddyTheme();
-  const lesson = getDemoLesson(lessonId);
+  const lesson = getLessonPreview(lessonId);
   const [activityIndex, setActivityIndex] = useState(0);
   const [answer, setAnswer] = useState('');
   const [choiceId, setChoiceId] = useState<string | null>(null);
@@ -57,7 +57,7 @@ export default function LessonPlayerScreen() {
 
   function checkAnswer() {
     if (activity.type === 'sentence-completion') {
-      const correct = isDemoSentenceAnswerCorrect(answer, activity.acceptedAnswers ?? []);
+      const correct = checkSampleSentenceAnswer(answer, activity.acceptedAnswers ?? []);
       setFeedback(correct
         ? 'That completes this sample sentence. This is a simple text check, not a proficiency score.'
         : `Try “${activity.acceptedAnswers?.[0] ?? 'the example word'}” in the blank. This is only a sample exercise.`);

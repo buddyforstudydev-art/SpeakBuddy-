@@ -8,14 +8,14 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoLesson } from '@/data/demoLearningRepository';
+import { getLessonPreview } from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function LessonDetailScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const { colors } = useSpeakBuddyTheme();
-  const lesson = getDemoLesson(lessonId);
+  const lesson = getLessonPreview(lessonId);
 
   if (!lesson) {
     return (

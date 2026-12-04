@@ -7,7 +7,7 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoPracticeScenario, type DemoPracticeMode } from '@/data/demoPracticeRepository';
+import { getPracticeScenarioPreview, type DemoPracticeMode } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
@@ -20,7 +20,7 @@ export default function PracticeSessionPreviewScreen() {
   const { colors } = useSpeakBuddyTheme();
   const mode = isPracticeMode(params.mode) ? params.mode : 'free-talk';
   const scenarioId = Array.isArray(params.scenarioId) ? params.scenarioId[0] : params.scenarioId;
-  const scenario = getDemoPracticeScenario(mode, scenarioId);
+  const scenario = getPracticeScenarioPreview(mode, scenarioId);
   const [learnerText, setLearnerText] = useState('');
   const [showExample, setShowExample] = useState(false);
 

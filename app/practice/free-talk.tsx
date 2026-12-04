@@ -7,13 +7,13 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoPracticeScenario } from '@/data/demoPracticeRepository';
+import { getPracticeScenarioPreview } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function FreeTalkPreviewScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const scenario = getDemoPracticeScenario('free-talk');
+  const scenario = getPracticeScenarioPreview('free-talk');
 
   if (!scenario) {
     return (
