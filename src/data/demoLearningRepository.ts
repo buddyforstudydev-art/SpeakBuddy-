@@ -47,6 +47,32 @@ export type DemoWeek = {
   lessons: DemoLessonSummary[];
 };
 
+function cloneActivity(activity: DemoActivity): DemoActivity {
+  return {
+    ...activity,
+    acceptedAnswers: activity.acceptedAnswers ? [...activity.acceptedAnswers] : undefined,
+    choices: activity.choices?.map((choice) => ({ ...choice })),
+  };
+}
+
+function cloneLesson(lesson: DemoLesson): DemoLesson {
+  return {
+    ...lesson,
+    activities: lesson.activities.map(cloneActivity),
+  };
+}
+
+function cloneLessonSummary(lesson: DemoLessonSummary): DemoLessonSummary {
+  return { ...lesson };
+}
+
+function cloneWeek(week: DemoWeek): DemoWeek {
+  return {
+    ...week,
+    lessons: week.lessons.map(cloneLessonSummary),
+  };
+}
+
 const introLesson: DemoLesson = {
   id: 'intro-basics',
   title: 'Your first introduction',
@@ -196,13 +222,13 @@ export function getDemoTodaySnapshot(dailyGoalMinutes = 10): DemoTodaySnapshot {
   return {
     label: 'DEMO PREVIEW',
     dailyGoalMinutes: safeMinutes,
-    suggestedLesson: availableLessons[0],
+    suggestedLesson: cloneLessonSummary(availableLessons[0]),
     note: 'Sample content only. It does not represent a generated or adaptive learner plan.',
   };
 }
 
 export function getDemoLearningPath(): DemoWeek[] {
-  return learningPath;
+  return learningPath.map(cloneWeek);
 }
 
 export function getDemoPlanOverview(): {
@@ -215,12 +241,12 @@ export function getDemoPlanOverview(): {
     title: 'A four-week starter path',
     durationWeeks: 4,
     note: 'This is a fixed demonstration outline, not a personalized plan or proficiency estimate.',
-    weeks: learningPath,
+    weeks: learningPath.map(cloneWeek),
   };
 }
 
 export function getDemoLesson(lessonId: string): DemoLesson | null {
-  return lessonId === introLesson.id ? introLesson : null;
+  return lessonId === introLesson.id ? cloneLesson(introLesson) : null;
 }
 
 export function normalizeDemoAnswer(answer: string): string {

@@ -44,3 +44,17 @@ test('skill detail returns null for unknown identifiers', () => {
   assert.equal(getDemoSkillDetail('speaking').name, 'Speaking');
   assert.equal(getDemoSkillDetail('unknown-skill'), null);
 });
+
+
+test('progress overview and skill detail return defensive copies', () => {
+  const overview = getDemoProgressOverview();
+  overview.skills[0].name = 'Mutated skill';
+
+  const detail = getDemoSkillDetail('speaking');
+  detail.description = 'Mutated description';
+
+  const nextOverview = getDemoProgressOverview();
+  const nextDetail = getDemoSkillDetail('speaking');
+  assert.equal(nextOverview.skills[0].name, 'Speaking');
+  assert.notEqual(nextDetail.description, 'Mutated description');
+});

@@ -49,3 +49,17 @@ test('search filters both word and meaning without changing the source catalogue
   assert.equal(searchDemoVocabulary('no matching term').length, 0);
   assert.equal(getDemoVocabulary().length, all.length);
 });
+
+
+test('catalogue, detail and search return defensive copies', () => {
+  const catalogue = getDemoVocabulary();
+  catalogue[0].word = 'mutated';
+  const detail = getDemoVocabularyWord('introduce');
+  detail.meaning = 'mutated meaning';
+  const matches = searchDemoVocabulary('confident');
+  matches[0].word = 'mutated match';
+
+  assert.equal(getDemoVocabulary()[0].word, 'introduce');
+  assert.notEqual(getDemoVocabularyWord('introduce').meaning, 'mutated meaning');
+  assert.equal(searchDemoVocabulary('confident')[0].word, 'confident');
+});

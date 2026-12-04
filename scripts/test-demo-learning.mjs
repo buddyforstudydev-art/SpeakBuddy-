@@ -73,3 +73,28 @@ test('sentence completion uses normalized exact sample answers, not speech or CE
   assert.equal(isDemoSentenceAnswerCorrect('are', ['is']), false);
   assert.equal(isDemoSentenceAnswerCorrect('   ', ['is']), false);
 });
+
+
+test('repository reads return defensive copies of path, plan and nested lesson data', () => {
+  const path = getDemoLearningPath();
+  path[0].title = 'Mutated week';
+  path[0].lessons[0].title = 'Mutated path lesson';
+
+  const nextPath = getDemoLearningPath();
+  assert.notEqual(nextPath[0].title, 'Mutated week');
+  assert.notEqual(nextPath[0].lessons[0].title, 'Mutated path lesson');
+
+  const lesson = getDemoLesson('intro-basics');
+  lesson.activities[0].title = 'Mutated activity';
+  lesson.activities[2].acceptedAnswers.push('wrong-answer');
+  lesson.activities[4].choices[0].label = 'Mutated choice';
+
+  const nextLesson = getDemoLesson('intro-basics');
+  assert.notEqual(nextLesson.activities[0].title, 'Mutated activity');
+  assert.deepEqual(nextLesson.activities[2].acceptedAnswers, ['is']);
+  assert.notEqual(nextLesson.activities[4].choices[0].label, 'Mutated choice');
+
+  const plan = getDemoPlanOverview();
+  plan.weeks[0].lessons.pop();
+  assert.equal(getDemoPlanOverview().weeks[0].lessons.length, nextPath[0].lessons.length);
+});

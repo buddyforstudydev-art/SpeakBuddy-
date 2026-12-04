@@ -83,19 +83,26 @@ const sampleWords: DemoVocabularyEntry[] = [
   },
 ];
 
+function cloneVocabularyEntry(entry: DemoVocabularyEntry): DemoVocabularyEntry {
+  return { ...entry };
+}
+
 export function getDemoVocabulary(): DemoVocabularyEntry[] {
-  return sampleWords;
+  return sampleWords.map(cloneVocabularyEntry);
 }
 
 export function getDemoVocabularyWord(wordId: string): DemoVocabularyEntry | null {
-  return sampleWords.find((entry) => entry.id === wordId) ?? null;
+  const entry = sampleWords.find((item) => item.id === wordId);
+  return entry ? cloneVocabularyEntry(entry) : null;
 }
 
 export function searchDemoVocabulary(query: string): DemoVocabularyEntry[] {
   const normalized = query.trim().toLocaleLowerCase('en-US');
-  if (!normalized) return sampleWords;
-  return sampleWords.filter((entry) => (
-    entry.word.toLocaleLowerCase('en-US').includes(normalized) ||
-    entry.meaning.toLocaleLowerCase('en-US').includes(normalized)
-  ));
+  const matching = !normalized
+    ? sampleWords
+    : sampleWords.filter((entry) => (
+      entry.word.toLocaleLowerCase('en-US').includes(normalized) ||
+      entry.meaning.toLocaleLowerCase('en-US').includes(normalized)
+    ));
+  return matching.map(cloneVocabularyEntry);
 }

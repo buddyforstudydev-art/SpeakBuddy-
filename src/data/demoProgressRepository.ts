@@ -51,15 +51,20 @@ export type DemoProgressOverview = {
   skills: DemoSkill[];
 };
 
+function cloneSkill(skill: DemoSkill): DemoSkill {
+  return { ...skill };
+}
+
 export function getDemoProgressOverview(): DemoProgressOverview {
   return {
     hasVerifiedEvidence: false,
     statusLabel: 'NOT YET MEASURED',
     note: 'No completed lesson attempts or validated speaking assessments are available in this build. Progress will appear when real local learning evidence is recorded.',
-    skills,
+    skills: skills.map(cloneSkill),
   };
 }
 
 export function getDemoSkillDetail(skillId: string): DemoSkill | null {
-  return skills.find((skill) => skill.id === skillId) ?? null;
+  const skill = skills.find((entry) => entry.id === skillId);
+  return skill ? cloneSkill(skill) : null;
 }
