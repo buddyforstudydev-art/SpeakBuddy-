@@ -44,3 +44,8 @@ All dates use the project team's local working date. This file records material 
 - Extended application-result tests to reject unknown envelope/context properties and malformed scalar values.
 - Kept retry orchestration, telemetry, recovery UX and device failure injection out of scope pending approved policy.
 - Verification status: IMPLEMENTED — NOT VERIFIED; CI is pending.
+
+
+### FE-16 verification correction
+
+- The first CI attempt identified an optional-union narrowing issue in the feature allowlist check. Narrowing was corrected; workflow `47398390133` is the verification run.
