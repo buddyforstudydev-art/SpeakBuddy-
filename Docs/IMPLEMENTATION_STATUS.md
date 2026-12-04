@@ -461,3 +461,32 @@ FE-UX-05 remains IMPLEMENTED — NOT VERIFIED overall until the APK workflow and
 - [ ] Device installation, TalkBack, 200% font scale, visual, keyboard/safe-area, SQLite restart, Tier L/Tier M PCM and privacy network checks are DEFERRED in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
 - FE-12 adds a policy-injected vocabulary review scheduling core; its tests are now wired into the root CI. Production intervals, persistence and UI connection remain open.
 - Continue source implementation without waiting for device checks. Keep curriculum, assessment, mastery, review-interval, schema and retention decisions open until approved.
+
+---
+
+## CONTENT-01 — Educational content validation foundation — 4 December 2026
+
+**Branch:** `feat/android-frontend-foundation`  
+**Current source head:** `67fc44093369814bfedadd152a0598aec3174d95`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47393256932
+
+### Implemented source scope
+
+- [IMPLEMENTED] Domain validators exist for vocabulary, grammar, lessons, exercises, phrases, speaking tasks, assessments, conversation scenarios and dialogues.
+- [IMPLEMENTED] Source-rights and versioned content-pack manifest validators exist.
+- [IMPLEMENTED] Pack preflight combines structure, mandatory review, source-rights and measured asset-integrity checks.
+- [IMPLEMENTED] End-to-end content-pack validation requires explicit content-type declarations and returns a pack-build readiness decision only; it does not release, download or install a pack.
+- [IMPLEMENTED] FE-12 policy-injected vocabulary scheduler remains independent and disconnected from sample review UI, SQLite and production intervals.
+
+### Verification state at this update
+
+- [TESTED] Workflow 47393256932 passed Expo Doctor (18/18), TypeScript, ESLint, configured root regression suites (including all listed content validators, rights, manifest, preflight and orchestration), Android/web JS exports, Android SDK/toolchain setup, Expo Prebuild and SpeakBuddyAudio autolinking.
+- [IN PROGRESS] Gradle debug APK assembly is still active; artifact upload has not run and the workflow has no final conclusion.
+- [DEFERRED] Device installation, Android visual/accessibility, SQLite force-stop/relaunch, Tier L/Tier M PCM capture and privacy network inspection remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+### Boundaries
+
+- [SOURCE] `Docs/Educational_Content_Library_Specification (1).md` remains Version 0.1, Proposed for review and approval.
+- [OPEN] Final content schema governance, editorial acceptance policy, content data, exact source/legal decisions and pack-release policy are not approved by this implementation.
+- [NOT IMPLEMENTED] No pack publication, download, installation, learner-facing content-catalogue integration or production content corpus is claimed.
+- [NOT IMPLEMENTED] No assessment scoring, CEFR placement, audio inference, tutor model or pronunciation feedback is added by CONTENT-01.
