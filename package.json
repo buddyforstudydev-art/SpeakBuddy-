@@ -29,7 +29,8 @@
     "test:practice-experience-contract": "node scripts/test-practice-experience-contract.mjs",
     "test:learner-evidence-settings-contract": "node scripts/test-learner-evidence-settings-contract.mjs",
     "test:vocabulary-review-scheduler": "node scripts/test-vocabulary-review-scheduler.mjs",
-    "test:lesson-attempt-lifecycle": "node scripts/test-lesson-attempt-lifecycle.mjs"
+    "test:lesson-attempt-lifecycle": "node scripts/test-lesson-attempt-lifecycle.mjs",
+    "test:vocabulary-content-validator": "node scripts/test-vocabulary-content-validator.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

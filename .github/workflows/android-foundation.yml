@@ -102,6 +102,9 @@ jobs:
       - name: Policy-driven vocabulary review scheduler tests
         run: npm run test:vocabulary-review-scheduler
 
+      - name: Vocabulary content structure validation tests
+        run: npm run test:vocabulary-content-validator
+
       - name: Deterministic demo progress regression tests
         run: npm run test:demo-progress
 
