@@ -10,7 +10,6 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getSkillEvidenceStatusPreview } from '@/application/progressPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { spacing } from '@/design-system/tokens';
 
 export default function SkillDetailScreen() {
   const { skillId } = useLocalSearchParams<{ skillId: string }>();
