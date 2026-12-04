@@ -123,6 +123,9 @@ jobs:
       - name: Speaking task metadata validation tests
         run: npm run test:speaking-task-validator
 
+      - name: Phrase content structure validation tests
+        run: npm run test:phrase-content-validator
+
       - name: Deterministic demo progress regression tests
         run: npm run test:demo-progress
 
