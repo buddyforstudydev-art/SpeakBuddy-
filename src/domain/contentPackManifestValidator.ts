@@ -27,11 +27,11 @@ function validDate(value: unknown): boolean {
 }
 function validateStringList(
   value: unknown, path: string, errors: ContentPackManifestIssue[],
-  options: Readonly<{ required: boolean; identifiers: boolean; allowed?: ReadonlySet<string> }>,
+  options: Readonly<{ required: boolean; identifiers: boolean; allowed?: ReadonlySet<string>; allowEmpty?: boolean }>,
 ): void {
   if ((value === undefined || value === null) && !options.required) return;
   if (!Array.isArray(value)) { issue(errors, 'EXPECTED_ARRAY', path); return; }
-  if (options.required && value.length === 0) issue(errors, 'ARRAY_MUST_NOT_BE_EMPTY', path);
+  if (options.required && !options.allowEmpty && value.length === 0) issue(errors, 'ARRAY_MUST_NOT_BE_EMPTY', path);
   const seen = new Set<string>();
   value.forEach((item, index) => {
     const valid = typeof item === 'string' &&
@@ -71,7 +71,7 @@ function validateManifest(value: unknown, path: string, errors: ContentPackManif
       if (typeof language === 'string' && !BCP47.test(language)) issue(errors, 'INVALID_LANGUAGE_TAG', path + '.languages[' + index + ']');
     });
   }
-  validateStringList(value.dependencies, path + '.dependencies', errors, { required: true, identifiers: true });
+  validateStringList(value.dependencies, path + '.dependencies', errors, { required: true, identifiers: true, allowEmpty: true });
   if (!isText(value.content_schema_version)) issue(errors, 'CONTENT_SCHEMA_VERSION_REQUIRED', path + '.content_schema_version');
   if (!isText(value.curriculum_version)) issue(errors, 'CURRICULUM_VERSION_REQUIRED', path + '.curriculum_version');
   validateStringList(value.cefr_level_coverage, path + '.cefr_level_coverage', errors, {

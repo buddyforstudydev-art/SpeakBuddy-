@@ -40,6 +40,12 @@ test('validates optional RAM, language metadata, CEFR coverage and release date'
   assert.equal(hasIssue(result, 'UNSUPPORTED_VALUE'), true);
   assert.equal(hasIssue(result, 'INVALID_RELEASE_DATE'), true);
 });
+test('requires the dependency array but permits a pack with no dependencies', () => {
+  assert.equal(validate([{ ...validManifest, dependencies: [] }]).structurallyValid, true);
+  const missing = { ...validManifest };
+  delete missing.dependencies;
+  assert.equal(hasIssue(validate([missing]), 'EXPECTED_ARRAY'), true);
+});
 test('requires stable pack ID, type, schema, curriculum and language/dependency fields', () => {
   const result = validate([{
     ...validManifest, pack_id: 'bad id', pack_type: '', schema_version: '',
