@@ -490,3 +490,26 @@ FE-UX-05 remains IMPLEMENTED — NOT VERIFIED overall until the APK workflow and
 - [OPEN] Final content schema governance, editorial acceptance policy, content data, exact source/legal decisions and pack-release policy are not approved by this implementation.
 - [NOT IMPLEMENTED] No pack publication, download, installation, learner-facing content-catalogue integration or production content corpus is claimed.
 - [NOT IMPLEMENTED] No assessment scoring, CEFR placement, audio inference, tutor model or pronunciation feedback is added by CONTENT-01.
+
+
+---
+
+## FE-15 — Read-only local progress projection — 4 December 2026
+
+**Branch:** `feat/android-frontend-foundation`  
+**Source implementation commit:** `81333aa000027ccc6d94f230787b8372777931f6`  
+**Focused test commit:** `58714809c4ade0a01b4b55957006b501ae1e7876`  
+**CI registration commits:** `586eed721bf268943e04484bc3a4e6169d804835`, `07d5bcb2c157fb6546c373ed134c90b60a3a0684`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47396233850
+
+- [IMPLEMENTED — NOT VERIFIED] Added a pure application projection that composes the lesson activity completion metric, caller-policy-driven evidence quality and competency evidence summary.
+- [IMPLEMENTED — NOT VERIFIED] Normalizes explicit timezone observation time to UTC and rejects missing/duplicate evidence event IDs.
+- [IMPLEMENTED — NOT VERIFIED] Completion is reported independently from evidence eligibility; a completed activity is not automatically treated as competency evidence.
+- [IMPLEMENTED — NOT VERIFIED] Empty/inconclusive evidence does not produce zero skill estimates, scores, mastery or CEFR output.
+- [IMPLEMENTED — NOT VERIFIED] Added a focused regression harness and registered it in the root package scripts and Android foundation workflow.
+- [IN PROGRESS] Final CI run 47396233850 has started against commit 07d5bcb2c157fb6546c373ed134c90b60a3a0684. At the time of this update the runner is in setup; test/typecheck results and APK assembly remain pending.
+- [DEFERRED] No SQLite integration or learner UI wiring is added. The schema/event/assignment data model remains proposed in the architecture documents; no product scoring or learner-facing evidence semantics have been approved.
+
+### Next exact step
+
+Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update FE-15 status based on executed evidence. Do not add persistence tables or UI integration until the source schemas and product evidence policies are approved.
