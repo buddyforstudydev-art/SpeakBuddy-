@@ -148,3 +148,30 @@
 - [ ] Adaptation has deterministic, explainable triggers.
 - [ ] Every learner-facing flow handles permission denial, offline and low-resource states.
 - [ ] No mandatory login/admin workflows are shipped until their [OPEN] decisions are approved.
+
+
+---
+
+## 12. Current feature implementation boundary — 4 December 2026
+
+The flows in Sections 2–9 describe intended MVP product behaviour. The table below records what is implemented on feat/android-frontend-foundation and must be used when describing the current build.
+
+| Feature flow | Current branch implementation | Not yet implemented |
+|---|---|---|
+| First launch | Welcome, current-build privacy notice, five saved onboarding answers, local SQLite profile, diagnostic deferral | Active microphone assessment, CEFR placement and generated plan |
+| Today / Path / Plan | Today reads saved daily goal; fixed four-week sample outline and authored lesson reasons | Personalized/adaptive plan and installed curriculum |
+| Lesson | Lesson detail and six preview activity patterns; text-only sample summary | Production lesson content, speech activities, durable attempts/checkpoints and validated scoring |
+| Practice / AI Talk | Separate Free Talk and Role-play entries with fixed scripted scenarios and temporary text session | VAD/STT/LLM/TTS, microphone session, live AI reply and learner feedback |
+| Vocabulary | Searchable small sample catalogue and word detail | Approved Core-3000 catalogue, audio and spaced-review scheduling |
+| Progress | Skill areas and not-yet-measured states | Streaks, skill metrics, CEFR estimates and evidence-backed history |
+| Profile / Settings | Local read-only profile, grouped Settings and system font/reduced-motion readouts | Profile editing, reminder configuration, export/deletion and remote account features |
+| Packs | Learner-facing availability inventory | Production registry, verified lesson-pack installation and approved model downloads |
+
+### Required copy and data rules
+
+- Fixed lesson, vocabulary and role-play examples remain labelled as preview/sample content.
+- Typed responses in sample activities and conversations are temporary component state; they are not uploaded, persisted, assessed or counted as progress.
+- Do not present the fixed four-week outline as a generated personalized plan.
+- Do not show due-word counts or review dates until a spaced-review engine exists.
+- Do not display skill percentages, CEFR level, streaks or mastery before verified local evidence exists.
+- Do not expose model install/download controls until exact artifact metadata, integrity verification and redistribution approval pass.

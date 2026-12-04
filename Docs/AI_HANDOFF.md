@@ -520,3 +520,36 @@ FE01–FE10 frontend implementation slices are in source and have automated regr
 - No remote accounts, cloud sync, cloud AI, audio upload or backend should be added without product approval.
 
 Runtime Lab remains a separate developer application. Do not import its database or installer into learner flows before a separate architecture decision.
+
+
+---
+
+# FE-11 continuation update — 4 December 2026
+
+**Active branch:** feat/android-frontend-foundation  
+**Latest committed source at this update:** 090016f4e0acfb46235fec66dc4961243545e465  
+**Latest validation:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47312984933
+
+## FE-11 work completed in source
+
+- Enumerated route tree across Welcome, Privacy, onboarding, diagnostic, five learner tabs, learning path/plan/lesson, Free Talk/Role-play, vocabulary, progress, profile, Settings, Pack Manager and developer QA routes.
+- Added a route-registry test that validates route-file existence, explicit root-stack registration and the five accessible tab registrations.
+- Tab guard now displays a retryable state on local profile read errors instead of redirecting to Welcome.
+- Diagnostic deferral now communicates saving state, prevents duplicate submits and provides a retryable error.
+- Light theme text palette adjusted to improve contrast; goldSurface is separate from gold text/icon accent.
+- Added contrast calculation utility and tests for semantic text colours and primary button labels in light and dark themes.
+
+## Latest CI evidence
+
+Run 47312984933 passed TypeScript, ESLint, onboarding, navigation guards, demo learning/practice/vocabulary/progress, profile presentation, pack availability, accessibility contracts, route registry, theme contrast and Android/web JavaScript exports. SDK installation/native build stage had not finished at the time of this handoff update. Do not claim APK assembly passed until the workflow concludes successfully.
+
+## Small staged correction
+
+A second onboarding pass found that an empty native-language search needed a no-results message. The source blob is prepared but not yet committed; include it in the next source validation commit. Continue to preserve the Other language option.
+
+## Next exact tasks
+
+1. Commit the onboarding no-results message and rerun source CI.
+2. Verify final workflow result including Prebuild, SpeakBuddyAudio autolinking and Gradle APK artifact.
+3. Perform visual QA and device-accessibility tests only when an Android device/emulator is available.
+4. Keep unverified/device gates open; do not merge or deploy.

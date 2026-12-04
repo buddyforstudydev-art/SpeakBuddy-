@@ -181,3 +181,39 @@ Do not report these as achieved until a reproducible evaluation run produces res
 - Logs/events are redacted and minimized.
 - Process-death/retry behavior tested where persistence/network/runtime is involved.
 - No hidden backend dependency introduced.
+
+
+---
+
+## 9. Current feature-branch verification record — 4 December 2026
+
+**Branch:** feat/android-frontend-foundation  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47312984933
+
+At the time this record was written, the workflow had passed:
+
+- Expo Doctor.
+- TypeScript and ESLint.
+- Onboarding and route-guard regression suites.
+- Deterministic demo-learning, demo-practice, demo-vocabulary and demo-progress suites.
+- Local profile-presentation and learner-pack-availability suites.
+- Shared accessibility contract suite.
+- Expo Router route-registry suite.
+- Design-token light/dark contrast suite.
+- Android and web JavaScript bundle exports.
+
+Android SDK installation and native build steps were still running. Check the linked workflow for final Prebuild, autolinking and APK assembly results; do not infer native packaging success from JavaScript exports.
+
+### Manual/system gates — still open
+
+- [ ] Physical Android install, cold launch and route navigation.
+- [ ] TalkBack focus order, group announcements, state announcements and action labels.
+- [ ] System font scale up to 200% across all routes with no clipped or inaccessible content.
+- [ ] Light/dark visual contrast checked on actual composited surfaces, not only base semantic tokens.
+- [ ] Reduced-motion behaviour checked with the Android system preference enabled.
+- [ ] Keyboard overlap, back navigation and orientation/resize behaviour checked on device.
+- [ ] SQLite process restart and database recovery test completed.
+- [ ] Offline, low-storage and permission-denied lifecycle checks.
+- [ ] Native audio capture on representative Tier L and Tier M hardware.
+
+Automated source checks are not a substitute for TalkBack or physical-device acceptance.

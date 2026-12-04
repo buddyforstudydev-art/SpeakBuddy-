@@ -80,3 +80,17 @@ npx expo run:android
 ```
 
 Use an Android development build, not Expo Go. The current lab increment reads permission-free device diagnostics and displays the agreed model catalogue. **VAD, STT, tutor LLM and TTS inference are not integrated yet.** See `tools/ai-runtime-lab/README.md` for the scope and manual checks.
+
+
+## Frontend implementation status — 4 December 2026
+
+The current learner UI implementation is on feat/android-frontend-foundation, not the default branch. It includes deterministic preview flows across the five learner tabs, a read-only local profile, grouped Settings and an availability-only Pack Manager. Sample lesson, vocabulary and conversation interactions are not real speech assessment or production learning progress.
+
+The latest automated workflow is https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47312984933. It has passed source checks, all regression suites and Android/web JavaScript exports; native packaging and physical-device/TalkBack checks must be verified separately.
+
+See:
+- Docs/IMPLEMENTATION_STATUS.md
+- Docs/tasks/feat-android-frontend-foundation.md
+- Docs/ROUTES_AND_NAVIGATION.md
+- Docs/FEATURES_AND_USER_FLOWS.md
+- Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md

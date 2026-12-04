@@ -208,3 +208,19 @@ Latest root Android foundation workflow run: [47310123476](https://github.com/bu
 ### Explicit production gaps
 
 The new screens are frontend previews and truthful read-only surfaces. Production diagnostic scoring, CEFR placement, real lesson content, persistent lesson attempts, spaced-review scheduling, VAD/STT/tutor LLM/TTS, pronunciation feedback, adaptive planning and a learner-connected pack registry remain unimplemented or blocked. No cloud backend, mandatory authentication, cloud AI or audio upload was introduced.
+
+
+## FE-11 integration audit — 4 December 2026
+
+**Branch:** feat/android-frontend-foundation  
+**Latest validation workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47312984933
+
+- [IMPLEMENTED] Fixed learner-tab profile-read failure so it displays a retryable error instead of redirecting to Welcome.
+- [IMPLEMENTED] Added busy and recoverable save-error handling to diagnostic deferral.
+- [IMPLEMENTED] Added semantic colour contrast helper; adjusted the light-theme tertiary, gold text/icon accent and success text colours; split gold text/icon accent from primary button surface.
+- [IMPLEMENTED] Added Expo Router route-registry regression checks.
+- [IMPLEMENTED] Added WCAG AA token contrast regression checks for light/dark semantic text colours and primary button label contrast.
+- [TESTED] On the latest workflow: Expo Doctor, TypeScript, ESLint, all existing and new domain/accessibility/profile/pack regression suites, route-registry and theme-contrast tests passed; Android and web JS exports passed.
+- [OPEN] Android SDK, Prebuild, native autolinking and Gradle packaging result not yet confirmed in this record.
+- [OPEN] Physical-device, TalkBack, 200% font scale, keyboard/focus, reduced-motion and local SQLite restart gates remain pending.
+- [IMPLEMENTED — NOT VERIFIED] Added a clear no-results message for onboarding language search while preserving the Other language option; this small source correction is staged for the next source validation commit.

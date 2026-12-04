@@ -133,3 +133,51 @@ Every route must have a meaningful screen title, predictable focus order, access
 - [SECURITY_AND_PRIVACY.md](SECURITY_AND_PRIVACY.md)
 - [ERROR_HANDLING_AND_RECOVERY.md](ERROR_HANDLING_AND_RECOVERY.md)
 - [Product & Engineering Documentation Pack.md](Product%20%26%20Engineering%20Documentation%20Pack.md)
+
+
+---
+
+## 11. Current branch route implementation audit — 4 December 2026
+
+**Branch:** feat/android-frontend-foundation. The earlier note that the audited tree contained documentation only referred to the default-branch baseline; this feature branch contains the current Expo Router implementation.
+
+### Actual route map
+
+| Route | Source file | Current state |
+|---|---|---|
+| / | app/index.tsx | Local-profile resolver and retryable storage failure |
+| /welcome | app/welcome.tsx | Implemented |
+| /privacy | app/privacy.tsx | Current-build privacy notice |
+| /onboarding | app/onboarding.tsx | Five-question, SQLite-backed onboarding |
+| /diagnostic | app/diagnostic.tsx | Briefing and defer flow only; assessment engine inactive |
+| /(tabs)/learn | app/(tabs)/learn.tsx | Today dashboard preview |
+| /(tabs)/practice | app/(tabs)/practice.tsx | Free Talk / Role-play entry |
+| /(tabs)/words | app/(tabs)/words.tsx | Sample vocabulary catalogue |
+| /(tabs)/progress | app/(tabs)/progress.tsx | Evidence-empty progress overview |
+| /(tabs)/me | app/(tabs)/me.tsx | Local profile and Settings entry |
+| /path and /plan | app/path.tsx and app/plan.tsx | Fixed four-week demonstration outline |
+| /lesson/[lessonId] | app/lesson/[lessonId].tsx | Included sample lesson detail |
+| /lesson/player/[lessonId] | app/lesson/player/[lessonId].tsx | Six text-only activity previews |
+| /lesson/summary/[lessonId] | app/lesson/summary/[lessonId].tsx | Non-persistent preview summary |
+| /practice/free-talk and /practice/role-play | app/practice/* | Scripted mode and scenario selection |
+| /practice/session and /practice/summary | app/practice/* | Text-only scripted preview; no live AI |
+| /word/[wordId] and /words/review | app/word/* and app/words/* | Sample word detail; review unavailable |
+| /progress/skill/[skillId] | app/progress/skill/[skillId].tsx | Not-yet-measured skill detail |
+| /profile | app/profile.tsx | Read-only local learner profile |
+| /settings and /settings/[section] | app/settings/* | Six settings areas with unavailable capabilities stated |
+| /packs | app/packs/index.tsx | Pack availability only; no install/remove controls |
+| /dev/native-storage-check and /dev/speech-capture-check | app/dev/* | Development-only QA tools |
+
+The learner tab bar is five items: Learn, Practice, Words, Progress and Me. This is the approved current Android implementation decision; web/admin routes remain out of scope.
+
+### Guard and recovery behaviour
+
+- New or incomplete learners are directed through Welcome/Onboarding.
+- Completed learners see the diagnostic briefing until they defer it; this build does not assign a placement level.
+- A deferred learner can enter Learn.
+- A local database read failure in the learner-tab guard now remains on an error/retry state; it is not treated as a missing profile and does not redirect to Welcome.
+- Diagnostic deferral now shows a busy state and a recoverable save error.
+
+### Automated route verification
+
+The Android foundation workflow runs npm run test:route-registry. It checks route-file existence, explicit root-stack registration and the five accessible tab labels. This is a static route-integrity check, not an end-to-end device navigation test.

@@ -14,10 +14,13 @@ All notable project changes are documented here.
 ### Improved
 - Shared button variants, loading/accessibility state and minimum touch dimensions.
 - Text scaling up to 200%, keyboard-aware screen scrolling, safe-area spacing and five-tab accessibility labels.
+- Route guard recovery for local profile read failures and saving/error states for diagnostic deferral.
+- Light-theme semantic contrast improvements and a separate gold primary-button surface.
+- Automated route-registry and theme-contrast regression suites.
 
 ### Verification
-- Root CI run 47305020597 passed Expo Doctor, TypeScript, ESLint, onboarding, navigation-guard and demo-learning tests, Android/web exports, Prebuild and SpeakBuddyAudio autolinking.
-- Android Gradle APK assembly was still in progress when this changelog entry was prepared; confirm the run's final conclusion separately.
+- Root CI run 47312984933 passed Expo Doctor, TypeScript, ESLint, onboarding, navigation-guard, learning, practice, vocabulary, progress, profile, pack availability, accessibility, route-registry and theme-contrast tests, plus Android/web JS exports.
+- Android SDK and native packaging stages were still in progress when this changelog entry was prepared; confirm the run's final conclusion separately.
 - Emulator, physical-device, TalkBack and large-font validation remain open.
 
 

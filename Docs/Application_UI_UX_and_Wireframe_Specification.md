@@ -1332,3 +1332,37 @@ The UI/UX specification is ready for implementation when:
 15. Add component, navigation, integration, accessibility, offline, and device-level tests.
 
 **End of Document 6 — Application UI/UX and Wireframe Specification**
+
+
+---
+
+## Implementation alignment appendix — 4 December 2026
+
+This appendix records the current implementation on feat/android-frontend-foundation. It does not promote proposed requirements in this specification into completed production features.
+
+### Current navigation and screen set
+
+The current Android learner navigation is five tabs: Learn, Practice, Words, Progress and Me. The first-launch flow is Welcome → Privacy notice → five-question onboarding → diagnostic briefing/deferral → Learn. Secondary routes cover Path, Plan, sample Lesson detail/player/summary, scripted Practice previews, sample Word detail/review-unavailable state, Progress skill details, Profile, Settings and Pack Manager.
+
+### Shared component implementation
+
+- Shared typography, screen/safe-area/keyboard container, section header, card, button, choice, progress and state-panel primitives.
+- Display and heading text expose heading accessibility semantics by default.
+- Choice cards expose radio/selected/disabled semantics; progress controls expose their current value.
+- State panels announce errors assertively and loading politely with a busy state.
+- System text scale is respected up to the app's 200% component cap.
+- Light-theme semantic text/accent colours were adjusted and a separate primary-button gold surface was introduced.
+- Automated tests check semantic palette text contrast and primary-button label contrast.
+
+### Implementation boundaries
+
+- Today, Path, Plan, Lesson and Practice screens are deterministic previews, not production curriculum or live speech experiences.
+- Words is a small sample catalogue; no 3,000-word coverage or review scheduling is claimed.
+- Progress is intentionally not measured because validated attempts/assessment evidence are unavailable.
+- Profile and Settings are read-only where edit semantics or platform functionality are not yet implemented.
+- Pack Manager reports availability and blockers only; it has no fake installation controls.
+- Diagnostic screens defer scoring rather than inventing a CEFR result.
+
+### QA rule
+
+The workflow's route-registry and theme-contrast tests are source-level checks. TalkBack, font scaling, composited colour surfaces, focus order, keyboard behaviour, offline state and process-restart behaviour must still be tested on Android hardware before release.
