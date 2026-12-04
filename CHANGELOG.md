@@ -162,3 +162,10 @@ All notable project changes are documented here.
 - Summary reports only the preview explored and does not claim a saved or assessed result.
 - Added `test:practice-experience-contract` to the Android foundation workflow. CI run 47343119321 is pending; no test/build result is claimed yet.
 - Buddy uses existing iconography only; no new character art or live speech/AI capability was introduced.
+
+
+## FE-UX-04 verification and FE-UX-05 audit — 2026-12-04
+
+- FE-UX-04 source/UI work is committed; the practice contract assertion wording was corrected in test commit `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7`.
+- Run 47343516014 passed TypeScript, ESLint, practice contract, root regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly remains active.
+- Audited Words, review, Progress, Profile and Settings for FE-UX-05. The next visual work will preserve sample vocabulary, no-mastery/no-due-review, evidence-first progress, read-only local profile and informational Settings boundaries.

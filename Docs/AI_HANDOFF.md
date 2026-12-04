@@ -865,3 +865,42 @@ CI workflow 47343119321 is validating the current source and contract-test commi
 1. Confirm the final result of workflow 47343119321 and fix only concrete failures introduced by FE-UX-04.
 2. After automated tests/bundles/native gates pass, keep FE-UX-04 marked IMPLEMENTED — NOT VERIFIED until device visual/accessibility acceptance is performed.
 3. Continue FE-UX-05: Vocabulary, Progress, Profile and Settings visual refinement with evidence-backed progress and explicit local privacy boundaries.
+
+
+---
+
+# FE-UX-04 verification and FE-UX-05 continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Current docs HEAD:** `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7`  
+**Latest CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47343516014
+
+## FE-UX-04 current state
+
+- UI source commit: `47bd97d7ff2d422405701475ec1a20c9771913b9`.
+- Contract-test commit: `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7`.
+- The earlier run 47343119321 failed only because two new tests required different literal copy than the implemented screens. Assertions were aligned with the actual visible strings; no app behaviour was changed for that test failure.
+- Run 47343516014 passed TypeScript, ESLint, the corrected practice-experience contract, all root regression suites, Android/web JS exports, Expo Prebuild and SpeakBuddyAudio autolinking. Gradle debug APK assembly is the active final step; artifact upload is pending.
+- Manual Android dark/light visual QA, TalkBack, large fonts, focus, keyboard, safe-area and touch-target checks remain blocked pending device availability.
+
+## Current task — FE-UX-05 Vocabulary, Progress, Profile and Settings
+
+Audit completed. Target screens:
+- Words list, word detail and sample review.
+- Progress overview and skill detail.
+- Me summary and read-only Profile.
+- Settings home and Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, About & Licenses sections.
+
+Non-negotiable data boundaries:
+- Vocabulary is the eight-word sample bank, not the Core-3000 catalogue. Do not show coverage/mastery/due dates.
+- Sample review is temporary; it does not persist outcomes or schedule the next review.
+- Progress is evidence-first. Keep “not yet measured” rather than using zero/percent/CEFR placeholders.
+- Profile is the real device-local onboarding profile and is read-only; do not invent edit actions.
+- Settings reads actual Android system text scale/reduced motion and presents unsupported features as information, not fake switches.
+- No database mutation, new settings control, reminders, streak repair, export/delete, analytics, network calls or new dependencies.
+
+The full FE-UX-05 checklist and acceptance criteria are now in `Docs/tasks/feat-android-frontend-foundation.md`.
+
+## Next exact step
+
+First confirm the final conclusion/artifact state of run 47343516014. Then implement the FE-UX-05 visual slices and new contract tests in the same frontend branch. Do not mark device visual/accessibility gates complete without actually reviewing on an Android emulator/device.

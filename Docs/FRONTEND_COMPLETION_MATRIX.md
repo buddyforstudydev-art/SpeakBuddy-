@@ -124,3 +124,10 @@ A route is production-integrated only when approved behaviour and typed data con
 - [TESTED] CI run 47341654669 passed TypeScript, ESLint, learner-experience contract, all regression suites, route/accessibility/layout/contrast, application-boundary and design-system checks, plus Android/web JS exports.
 - [IN PROGRESS] Android SDK/native toolchain installation; native build and APK artifact steps remain to be confirmed.
 - [BLOCKED] Device visual/accessibility and physical Android lifecycle checks remain open until the product owner makes the device environment available.
+
+
+## FE-UX-04 and FE-UX-05 visual implementation status — 4 December 2026
+
+- FE-UX-04 practice screens have a source-level visual refinement and a new route/content/privacy contract test. Workflow 47343516014 passed TypeScript, ESLint, that test, all existing regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking; APK assembly remains in progress.
+- FE-UX-05 is now in audit-complete/planning state for Words, Review, Progress, skill detail, Me, Profile and Settings. Source work has not started yet.
+- FE-UX-05 must retain the existing sample vocabulary and review semantics, evidence-first “not yet measured” status, read-only device-local profile, Android system-derived accessibility values and informational-only unavailable settings.

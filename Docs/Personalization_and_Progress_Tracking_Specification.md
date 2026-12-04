@@ -1312,3 +1312,19 @@ This specification is ready for implementation when:
 - Privacy behavior for learner history and local data is agreed.
 
 Until those decisions are made, implement only the approved data foundations and deterministic framework. Do not ship unvalidated mastery, promotion or stagnation claims.
+
+
+---
+
+## FE-UX-05 frontend presentation guardrails — 4 December 2026
+
+The planned UI refinement of Vocabulary, Progress, Profile and Settings must not be treated as implementation of the production personalization, progress-evaluation or spaced-repetition systems specified in this document.
+
+- The current eight-word bank is demonstration content, not evidence of Core-3000 catalogue coverage.
+- Sample review does not create mastery, retention, next-review dates, due queues or review history.
+- Skill reports remain “not yet measured” until valid local learning evidence and the deterministic evaluator exist. Do not show placeholder zeroes or uncalibrated scores.
+- Device-local profile fields remain read-only until preference mutation and plan-recalculation contracts are implemented.
+- Settings should show actual platform-derived accessibility values and truthful feature availability; informational status is not a working control.
+- Reminder scheduling, streak repair, export/deletion, cloud sync and other deferred capabilities must not be added as decorative or inactive controls.
+
+This note authorizes visual hierarchy improvements only; it does not approve new product or persistence behaviour.

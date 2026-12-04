@@ -33,7 +33,8 @@
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
 | FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |
-| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | IN PROGRESS | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
+| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |
+| FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | IMPLEMENTED — NOT VERIFIED | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | IN PROGRESS | Preserve sample/evidence boundaries |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -674,7 +675,7 @@ FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall until native build and man
 6. [IMPLEMENTED — NOT VERIFIED] Redesigned the Summary as a truthful preview-end state with next navigation actions; do not imply that typed text was assessed, stored, or responded to by a live model.
 7. [IMPLEMENTED — NOT VERIFIED] Established a restrained Buddy visual language using only existing icon and token primitives; bespoke artwork remains [PROPOSED] and unapproved using existing token/typography/icon primitives (name, speaker label, neutral companion mark and scripted-state label). Any bespoke character illustration, pose library or production brand asset remains [PROPOSED] and requires owner approval before creation/use.
 8. [IMPLEMENTED — NOT VERIFIED] Added focused regression contracts for the five routes, stable scenario links, scripted/demo markers, temporary response handling and the absence of microphone/audio/network/AI actions for the five routes, stable scenario links, explicit scripted/demo markers, temporary response handling, and absence of microphone/audio/network/AI inference actions.
-9. [IN PROGRESS] CI run 47343119321 is validating source commit 47bd97d7ff2d422405701475ec1a20c9771913b9 plus test commit 8ef8a4ae1da8657bb10d4517ae8dc5a94d75354c.
+9. [IN PROGRESS] CI run 47343516014 is validating source commit 47bd97d7ff2d422405701475ec1a20c9771913b9 plus corrected test commit 62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7.
 10. [IMPLEMENTED — NOT VERIFIED] Synchronized the speaking UX specification, implementation status, design-quality plan, changelog and AI handoff.
 
 ### Acceptance criteria
@@ -704,8 +705,8 @@ Manual device visual/accessibility gates remain separate from CI.
 ### FE-UX-04 source implementation record — 4 December 2026
 
 **UI source commit:** `47bd97d7ff2d422405701475ec1a20c9771913b9`  
-**Contract-test commit:** `8ef8a4ae1da8657bb10d4517ae8dc5a94d75354c`  
-**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47343119321
+**Contract-test commit:** `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7`  
+**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47343516014
 
 - [IMPLEMENTED — NOT VERIFIED] Practice hub now groups Speaking and Language Skills clearly, retains all five existing destinations and uses a concise privacy/capability note instead of a large global unavailable-state panel.
 - [IMPLEMENTED — NOT VERIFIED] Free Talk and Role-play use the shared ScreenHeader with distinct purpose copy; Free Talk emphasizes one everyday topic and goal.
@@ -714,7 +715,55 @@ Manual device visual/accessibility gates remain separate from CI.
 - [IMPLEMENTED — NOT VERIFIED] Summary presents a preview-end state, lists what the sample included, and states that no session result was recorded.
 - [IMPLEMENTED — NOT VERIFIED] A restrained Buddy mark uses the existing chat icon, violet token and speaker label. No character artwork, external asset, personality lore or new runtime capability was added.
 - [IMPLEMENTED — NOT VERIFIED] Added `test:practice-experience-contract` to Android foundation CI. It checks five destinations, stable scenario IDs, authored dialogue, temporary text boundaries and absence of microphone/audio/network actions.
-- [IN PROGRESS] CI run 47343119321 is validating the code and test commits. No automated pass is claimed until this run completes.
+- [IN PROGRESS] CI run 47343516014 is validating the code and corrected test commits. No automated pass is claimed until this run completes.
 - [BLOCKED] Physical Android dark/light visual QA, TalkBack, large-font, keyboard, focus, safe-area and touch-target checks remain deferred pending device availability.
 
 FE-UX-04 remains IMPLEMENTED — NOT VERIFIED overall until CI and manual device acceptance gates are separately confirmed.
+
+
+### FE-UX-04 validation update — 4 December 2026
+
+- CI run 47343119321 passed TypeScript, ESLint and the existing regression groups but exposed two overly strict string assertions in the new practice UI contract. The actual app labels were already accurate; the assertions expected earlier wording variants.
+- [IMPLEMENTED] Updated the test contract to match the exact user-facing labels in commit `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7`.
+- [IN PROGRESS] Run 47343516014 passed TypeScript, ESLint, the corrected practice UI contract, all regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly remains active and artifact upload has not yet occurred.
+
+
+## Active task — FE-UX-05 Vocabulary, Progress, Profile and Settings — 4 December 2026
+
+**Status:** IN PROGRESS — AUDIT COMPLETE, SOURCE NOT STARTED  
+**Priority:** P1  
+**Scope:** Improve the Vocabulary list/detail/review, Progress overview/skill detail, Me/Profile and Settings home/sections. Preserve current application/data contracts and device-local privacy semantics.
+
+### Ordered subtasks
+
+1. [TESTED] Audit current Words, word detail, review, Progress/skill detail, Me/Profile and Settings routes, application preview facades, UI specs and evidence/privacy boundaries.
+2. [NOT STARTED] Refine Words screen hierarchy: search, sample-bank status, result count, word list and review entry. Keep the eight-word demo catalogue explicitly labelled as sample data.
+3. [NOT STARTED] Refine word detail hierarchy around meaning, example and learning hint. Keep unavailable pronunciation audio/review scheduling informational and do not add non-working audio controls.
+4. [NOT STARTED] Refine sample review into a clear one-word-at-a-time preview with meaningful reveal/continue actions and honest finish state. It must not write mastery, review dates, coverage or due-state.
+5. [NOT STARTED] Refine Progress overview and skill detail around evidence availability and the existing “NOT YET MEASURED” status. Do not add charts, percentages, streaks, CEFR estimates or evidence claims without data.
+6. [NOT STARTED] Refine Me and Profile around the actual device-local onboarding values, read-only state and clear navigation to Settings. Do not add editing controls until preference mutation and plan recalculation contracts exist.
+7. [NOT STARTED] Refine Settings home and six informational sections (Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, About & Licenses). Preserve real Android system font-scale/reduced-motion values; unavailable capabilities remain informational, with no fake toggles or destructive controls.
+8. [NOT STARTED] Add focused regression contracts for routes, sample vocabulary boundaries, no mastery/review scheduling, evidence-first progress, local profile read-only semantics and informational Settings states.
+9. [NOT STARTED] Run TypeScript, ESLint, all root regressions, route/accessibility/layout/contrast checks and Android/web exports in CI.
+10. [NOT STARTED] Update the personalization/progress UX specification, frontend completion matrix, implementation status, design-quality plan, changelog and AI handoff.
+
+### Acceptance criteria
+
+- Words list/detail/review continue to use `@/application/vocabularyPreview`; progress screens use `@/application/progressPreview`; profile/settings use `@/application/learnerProfile` and current platform APIs. No UI imports a data repository directly.
+- The current vocabulary set is shown as sample content, not as Core-3000 catalogue coverage. No mastery, due dates or spaced-review queue is invented.
+- Review interaction remains temporary demo state. A sample completion does not update vocabulary status, progress or persisted history.
+- Progress remains evidence-first. Skills without valid evidence remain “not yet measured”; no placeholder zero, percentage, CEFR band, streak or synthetic chart is introduced.
+- Profile values come from the existing saved local onboarding record. Profile and learning preferences remain read-only while editing/plan recomputation are not implemented.
+- Settings shows existing device-local and platform-derived values truthfully. Audio, cloud, pack, export/deletion and reminder settings remain unavailable or informational where the underlying capability does not exist.
+- No new database fields, mutations, routes, network calls, analytics, background jobs or runtime dependencies are introduced by this UI task.
+- Accessibility, system text scaling, reduced motion, safe areas, keyboard/focus and minimum 48dp controls remain preserved.
+
+### Validation gates
+
+- [ ] TypeScript and ESLint pass on FE-UX-05 source commit.
+- [ ] Existing and new vocabulary/progress/profile/settings UI contracts pass.
+- [ ] Route registry, accessibility/layout/contrast and Android/web exports pass.
+- [ ] Android dark/light visual review of Words, Review, Progress, Me, Profile and Settings routes.
+- [ ] TalkBack, large fonts, focus, safe-area and touch-target review.
+
+Manual device visual/accessibility gates remain separate from CI.

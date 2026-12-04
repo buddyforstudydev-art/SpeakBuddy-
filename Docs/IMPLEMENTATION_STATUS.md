@@ -408,3 +408,21 @@ FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall; source and automated chec
 - [IMPLEMENTED — NOT VERIFIED] Added `test:practice-experience-contract` to Android foundation CI.
 - [IN PROGRESS] Run 47343119321 is queued/running against the current FE-UX-04 source and test commits; typecheck, lint, regression and bundle/native outcomes remain pending.
 - [BLOCKED] Physical Android visual/accessibility QA remains deferred pending device availability.
+
+
+## FE-UX-04 and FE-UX-05 continuation — 4 December 2026
+
+### FE-UX-04 — IMPLEMENTED — NOT VERIFIED
+
+- [IMPLEMENTED — NOT VERIFIED] Practice hub, Free Talk, Role-play, scripted Session and Summary have a refreshed hierarchy using shared headers, cards and theme tokens.
+- [IMPLEMENTED — NOT VERIFIED] Existing Free Talk/Role-play scenario IDs and authored lines are unchanged. Buddy prompt, temporary learner text and fixed example reply are visually distinct.
+- [IMPLEMENTED — NOT VERIFIED] Added `test:practice-experience-contract`; corrected exact-copy assertions in test commit `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7` after run 47343119321 exposed wording mismatches in the test itself.
+- [TESTED] Run 47343516014 passed TypeScript, ESLint, the corrected practice contract, all regression suites, Android/web JS exports, Expo Prebuild and SpeakBuddyAudio autolinking. Gradle APK assembly is the remaining automated step.
+- [BLOCKED] Physical Android visual/accessibility review remains deferred.
+
+### FE-UX-05 — IN PROGRESS; AUDIT COMPLETE
+
+- [TESTED] Audited Words list/detail/review, Progress/skill detail, Me/Profile and Settings home/sections plus vocabulary/progress/profile application facades and the Personalization & Progress Tracking specification.
+- [IN PROGRESS] Preparing a focused visual pass across these six areas while preserving sample vocabulary, evidence-first progress, read-only local profile and informational Settings boundaries.
+- [NOT STARTED] Source implementation, focused UI contract tests and full CI validation.
+- No mastery, due review, streak, skill score, CEFR result, profile mutation, fake Settings toggle, export/delete action or new network/data capability is to be introduced.

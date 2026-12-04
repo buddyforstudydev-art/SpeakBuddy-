@@ -34,8 +34,8 @@ Bring the learner frontend to a cohesive, production-quality visual and interact
 | FE-UX-01 | IMPLEMENTED — NOT VERIFIED | Shared design tokens, typography consistency, semantic card surfaces, button sizing and contract tests. | Shared components use centralized tokens; defaults remain compatible; automated contracts pass. |
 | FE-UX-02 | IMPLEMENTED — NOT VERIFIED | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
 | FE-UX-03 | IMPLEMENTED — NOT VERIFIED | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
-| FE-UX-04 | IN PROGRESS | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
-| FE-UX-05 | NOT STARTED | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
+| FE-UX-04 | IMPLEMENTED — NOT VERIFIED | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
+| FE-UX-05 | IN PROGRESS | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
 
 ## 5. Cross-cutting visual acceptance
 
@@ -117,3 +117,10 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [IMPLEMENTED — NOT VERIFIED] Added a dedicated practice-experience UI contract and CI step. Workflow 47343119321 is validating the source/test commits; do not mark it passing until complete.
 - [PROPOSED] Any new Buddy character artwork, pose library or branded mascot is still awaiting product-owner approval; the implemented companion mark uses only existing iconography.
 - [BLOCKED] Manual Android visual and accessibility acceptance remains deferred pending device availability.
+
+
+## FE-UX-04 verification and FE-UX-05 audit — 4 December 2026
+
+- [TESTED] FE-UX-04 workflow 47343516014 passed TypeScript, ESLint, practice UI contract, all root regression suites, route/accessibility/layout/contrast, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly is still active.
+- [TESTED] FE-UX-05 audited Words/search/review, word detail, Progress/skill detail, Me/Profile and Settings home/sections against the Personalization & Progress Tracking specification and existing application facades.
+- [IN PROGRESS] FE-UX-05 scope covers visual hierarchy only; sample vocabulary, evidence-first “not yet measured” states, read-only local profile and informative platform Settings remain unchanged.
