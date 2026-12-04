@@ -36,3 +36,11 @@ All dates use the project team's local working date. This file records material 
 - [TESTED] Expo Prebuild and SpeakBuddyAudio autolinking passed.
 - [IN PROGRESS] Gradle APK assembly and artifact upload remain pending; the run has no final conclusion at the time of this entry.
 - No SQLite persistence, learner UI, scores, mastery, CEFR or recommendations were added.
+
+
+## 4 December 2026 — FE-16
+
+- Added strict runtime validation for application error envelopes and allowlisted diagnostic context fields.
+- Extended application-result tests to reject unknown envelope/context properties and malformed scalar values.
+- Kept retry orchestration, telemetry, recovery UX and device failure injection out of scope pending approved policy.
+- Verification status: IMPLEMENTED — NOT VERIFIED; CI is pending.
