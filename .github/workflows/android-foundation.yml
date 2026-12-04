@@ -87,6 +87,9 @@ jobs:
       - name: Lesson activity completion metric tests
         run: npm run test:lesson-activity-completion
 
+      - name: Learning evidence quality regression tests
+        run: npm run test:learning-evidence-quality
+
       - name: Practice experience UI contract regression tests
         run: npm run test:practice-experience-contract
 
