@@ -8,13 +8,13 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getLearnerPackAvailability } from '@/data/learnerPackAvailability';
+import { getPackAvailability } from '@/application/packAvailability';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function PackManagerScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const packs = getLearnerPackAvailability();
+  const packs = getPackAvailability();
 
   return (
     <Screen>

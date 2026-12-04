@@ -7,13 +7,13 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoPlanOverview } from '@/data/demoLearningRepository';
+import { getLearningPlanPreview } from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function PlanOverviewScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const plan = getDemoPlanOverview();
+  const plan = getLearningPlanPreview();
 
   return (
     <Screen>

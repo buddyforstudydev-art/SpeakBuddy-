@@ -16,12 +16,12 @@ import {
   learningGoals,
   nativeLanguages,
   type OnboardingDraft,
-} from '@/data/onboarding';
+} from '@/application/onboarding';
 import {
   completeOnboarding,
-  loadLearnerProfile,
+  getLearnerProfile,
   saveOnboardingDraft,
-} from '@/data/learnerProfileRepository';
+} from '@/application/onboarding';
 
 const questionTitles = [
   'What is your main goal for learning spoken English?',
@@ -53,7 +53,7 @@ export default function OnboardingScreen() {
     setLoading(true);
     setLoadFailed(false);
     try {
-      const profile = await loadLearnerProfile();
+      const profile = await getLearnerProfile();
       const nextDraft = profile?.draft ?? emptyOnboardingDraft;
       setDraft(nextDraft);
       setStep(firstIncompleteStep(nextDraft));

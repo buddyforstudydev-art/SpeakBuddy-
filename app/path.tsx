@@ -8,13 +8,13 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoLearningPath } from '@/data/demoLearningRepository';
+import { getLearningPathPreview } from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 export default function LearningPathScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const weeks = getDemoLearningPath();
+  const weeks = getLearningPathPreview();
 
   return (
     <Screen>

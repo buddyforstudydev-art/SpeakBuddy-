@@ -8,7 +8,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { deferDiagnostic } from '@/data/learnerProfileRepository';
+import { deferDiagnostic } from '@/application/learnerProfile';
 
 const tasks = [
   { title: 'Personal response', time: '20 sec', detail: 'Answer a simple question about yourself.' },

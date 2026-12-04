@@ -9,8 +9,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { loadLearnerProfile } from '@/data/learnerProfileRepository';
-import { presentLearnerProfile } from '@/data/profilePresentation';
+import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { spacing } from '@/design-system/tokens';
 
 type Section = 'learning' | 'audio' | 'accessibility' | 'privacy' | 'storage' | 'about';
@@ -34,7 +33,7 @@ export default function SettingsSectionScreen() {
   const sectionValue = Array.isArray(params.section) ? params.section[0] : params.section;
   const section = isSection(sectionValue) ? sectionValue : null;
   const { fontScale } = useWindowDimensions();
-  const [profile, setProfile] = useState<ReturnType<typeof presentLearnerProfile>>(null);
+  const [profile, setProfile] = useState<Awaited<ReturnType<typeof getLearnerProfilePresentation>>>(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileError, setProfileError] = useState(false);
   const [reduceMotion, setReduceMotion] = useState<boolean | null>(null);
@@ -44,7 +43,7 @@ export default function SettingsSectionScreen() {
     setProfileLoading(true);
     setProfileError(false);
     try {
-      setProfile(presentLearnerProfile(await loadLearnerProfile()));
+      setProfile(await getLearnerProfilePresentation());
     } catch {
       setProfileError(true);
     } finally {
