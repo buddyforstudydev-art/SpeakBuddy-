@@ -1335,3 +1335,11 @@ This note authorizes visual hierarchy improvements only; it does not approve new
 - [IMPLEMENTED — NOT VERIFIED] Refined Vocabulary, Progress, Me/Profile and Settings presentation without implementing production personalization, spaced repetition, learner evidence scoring, preference mutation or data deletion.
 - [TESTED] Run 47345313357 passed the dedicated FE-UX-05 UI contract and all combined regression/source checks through Android/web JS exports, Expo Prebuild and native module autolinking.
 - [IN PROGRESS] Native Gradle APK assembly is the remaining CI gate; manual Android visual/accessibility review remains open.
+
+---
+
+## Implementation note — policy-injected review scheduler — 4 December 2026
+
+The active source branch adds src/domain/vocabularyReviewScheduler.ts, a pure deterministic transition engine. The caller supplies a versioned policy with interval values and reason codes; no production interval values are defined in this module because the exact schedule remains OPEN under section 10.4.
+
+The engine validates timezone-qualified timestamps, calculates the next UTC review timestamp, preserves state/dates for not_assessable outcomes and prevents one review from assigning retained or needs_relearning. It does not persist review events, calculate mastery, expose due queues or connect to the sample vocabulary screen. Those integrations remain gated by an approved policy, event schema, persistence and retention contracts. Test fixture intervals are test-only and are not product settings.
