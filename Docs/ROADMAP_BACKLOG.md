@@ -67,3 +67,12 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 - Product/legal approvals remain explicit; code presence does not imply approval.
 - Never claim runtime/device/accuracy verification based only on source code or CI compilation.
 - Android Studio/emulator/physical-device gates are listed in Docs/ANDROID_STUDIO_DEFERRED_WORK.md and do not stop source-side implementation.
+
+
+## Content validation infrastructure
+
+| ID | Work item | Status | Dependency / notes |
+|---|---|---|---|
+| BL-28 | Review CONTENT-01 content validator/preflight edge cases against an approved content schema and editorial policy | NOT STARTED | The current Educational Content Library Specification is proposed v0.1; do not treat its proposed fields/numbers as approved |
+| BL-29 | Author and editorially review the first real MVP content corpus and provenance records | NOT STARTED | Requires academic/editorial review, licensing evidence and versioned source records |
+| BL-30 | Approve pack release governance and connect validated packs to a publisher/downloader/installer | BLOCKED | Current CONTENT-01 returns pack-build readiness only; release/install semantics, artifact rights and distribution policy require approval |
