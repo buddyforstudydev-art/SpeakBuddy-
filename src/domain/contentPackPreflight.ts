@@ -59,6 +59,8 @@ function isSafeRelativePath(value: string): boolean {
  */
 export function evaluateContentPackPreflight(input: Readonly<{
   manifestValidation: Readonly<{ structurallyValid: boolean; errors: readonly unknown[] }>;
+  sourceRegistryValidation: Readonly<{ structurallyValid: boolean; errors: readonly unknown[] }>;
+  requiredStructureCheckNames: readonly string[];
   structureChecks: readonly ContentStructureCheck[];
   requiredContentIds: readonly string[];
   contentReviews: readonly ContentReviewRecord[];
@@ -72,10 +74,21 @@ export function evaluateContentPackPreflight(input: Readonly<{
   if (!input.manifestValidation.structurallyValid || input.manifestValidation.errors.length > 0) {
     addIssue(issues, 'MANIFEST_VALIDATION_FAILED', 'manifest');
   }
+  if (!input.sourceRegistryValidation.structurallyValid || input.sourceRegistryValidation.errors.length > 0) {
+    addIssue(issues, 'SOURCE_REGISTRY_VALIDATION_FAILED', 'sources');
+  }
+  if (!Array.isArray(input.requiredStructureCheckNames) || input.requiredStructureCheckNames.length === 0) {
+    addIssue(issues, 'REQUIRED_STRUCTURE_CHECK_NAMES', 'requiredStructureCheckNames');
+  }
   if (!Array.isArray(input.structureChecks) || input.structureChecks.length === 0) {
     addIssue(issues, 'STRUCTURE_CHECKS_REQUIRED', 'structureChecks');
   } else {
     const seenCheckNames = new Set<string>();
+    input.requiredStructureCheckNames.forEach((name, index) => {
+      if (typeof name !== 'string' || !STABLE_ID.test(name.replace(/ /g, '-'))) {
+        addIssue(issues, 'INVALID_REQUIRED_STRUCTURE_CHECK_NAME', 'requiredStructureCheckNames[' + index + ']');
+      }
+    });
     input.structureChecks.forEach((check, index) => {
       if (!check || typeof check.name !== 'string' || !STABLE_ID.test(check.name.replace(/ /g, '-'))) {
         addIssue(issues, 'INVALID_STRUCTURE_CHECK_NAME', 'structureChecks[' + index + '].name');
@@ -91,6 +104,11 @@ export function evaluateContentPackPreflight(input: Readonly<{
         addIssue(issues, 'CONTENT_STRUCTURE_VALIDATION_FAILED', 'structureChecks[' + index + ']');
       }
     });
+    for (const requiredName of input.requiredStructureCheckNames) {
+      if (!input.structureChecks.some((check) => check.name === requiredName)) {
+        addIssue(issues, 'REQUIRED_STRUCTURE_CHECK_MISSING', 'structureChecks.' + requiredName);
+      }
+    }
   }
 
   const requiredContentIds = new Set<string>();

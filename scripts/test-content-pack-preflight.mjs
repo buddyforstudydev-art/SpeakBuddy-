@@ -20,6 +20,8 @@ const validSource = {
 };
 const baseInput = {
   manifestValidation: { structurallyValid: true, errors: [] },
+  sourceRegistryValidation: { structurallyValid: true, errors: [] },
+  requiredStructureCheckNames: ['vocabulary', 'lessons'],
   structureChecks: [
     { name: 'vocabulary', structurallyValid: true, errorCount: 0 },
     { name: 'lessons', structurallyValid: true, errorCount: 0 },
@@ -56,6 +58,17 @@ test('blocks failed manifest and structure checks', () => {
   assert.equal(result.readyForPackBuild, false);
   assert.ok(result.issues.some((item) => item.code === 'MANIFEST_VALIDATION_FAILED'));
   assert.ok(result.issues.some((item) => item.code === 'CONTENT_STRUCTURE_VALIDATION_FAILED'));
+});
+
+test('blocks a missing required validator result and an invalid source registry', () => {
+  const missingCheck = evaluateContentPackPreflight({
+    ...baseInput, requiredStructureCheckNames: ['vocabulary', 'lessons', 'dialogues'],
+  });
+  assert.ok(missingCheck.issues.some((item) => item.code === 'REQUIRED_STRUCTURE_CHECK_MISSING'));
+  const sourceFailure = evaluateContentPackPreflight({
+    ...baseInput, sourceRegistryValidation: { structurallyValid: false, errors: [{ code: 'bad-rights' }] },
+  });
+  assert.ok(sourceFailure.issues.some((item) => item.code === 'SOURCE_REGISTRY_VALIDATION_FAILED'));
 });
 
 test('blocks draft content and incomplete mandatory editorial review', () => {
