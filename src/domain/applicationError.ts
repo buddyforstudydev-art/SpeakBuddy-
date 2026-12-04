@@ -103,7 +103,7 @@ function isNonEmptyString(value: unknown): value is string {
 
 function isApplicationErrorContext(value: unknown): value is ApplicationErrorContext {
   if (!isRecord(value) || !hasOnlyKeys(value, CONTEXT_KEYS)) return false;
-  if ('feature' in value && !FEATURE_VALUES.includes(value.feature as ApplicationErrorContext['feature'])) return false;
+  if ('feature' in value && !FEATURE_VALUES.includes(value.feature as NonNullable<ApplicationErrorContext['feature']>)) return false;
   if ('route' in value && !isNonEmptyString(value.route)) return false;
   if ('packId' in value && !isNonEmptyString(value.packId)) return false;
   if ('retryCount' in value && (!Number.isSafeInteger(value.retryCount) || (value.retryCount as number) < 0)) return false;
