@@ -86,7 +86,7 @@ Use an Android development build, not Expo Go. The current lab increment reads p
 
 The current learner UI implementation is on feat/android-frontend-foundation, not the default branch. It includes deterministic preview flows across the five learner tabs, a read-only local profile, grouped Settings and an availability-only Pack Manager. Sample lesson, vocabulary and conversation interactions are not real speech assessment or production learning progress.
 
-The latest combined automated workflow is https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357. It has passed TypeScript, ESLint, all FE-UX-01–05 UI contracts and regression suites, Android/web JavaScript exports, Expo Prebuild and native audio-module autolinking. At the latest check, Gradle debug APK assembly was still running and no artifact had been published. Physical-device/TalkBack acceptance remains open.
+The latest combined automated workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357 completed successfully. TypeScript, ESLint, FE-UX-01–05 contracts, regression suites, Android/web exports, Expo Prebuild, native autolinking and Gradle APK assembly passed. It uploaded speakbuddy-android-debug (58,903,665 bytes). Physical-device/TalkBack acceptance is deferred.
 
 See:
 - Docs/IMPLEMENTATION_STATUS.md
@@ -95,6 +95,7 @@ See:
 - Docs/FEATURES_AND_USER_FLOWS.md
 - Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md
 - Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md — step-by-step Android install, visual, TalkBack, persistence and privacy acceptance checklist
+- Docs/ANDROID_STUDIO_DEFERRED_WORK.md — separate Android Studio/emulator/physical-device deferred-work log
 
 
 ## Frontend completion and integration handoff

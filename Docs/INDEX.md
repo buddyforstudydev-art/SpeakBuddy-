@@ -8,6 +8,7 @@
 - USER_AND_ADMIN_EXPERIENCE_SPECIFICATION.md — learner experience and open product decisions.
 - TESTING_AND_ACCEPTANCE_CRITERIA.md — test strategy and acceptance gates.
 - ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md — exact physical Android installation, visual, TalkBack, persistence and privacy acceptance steps.
+- ANDROID_STUDIO_DEFERRED_WORK.md — separate list of Android Studio, SDK, emulator and physical-device tasks deferred while source development continues.
 - SPEECH_RUNTIME_FEASIBILITY_SPIKE.md — Android native PCM input proof of concept, candidate speech runtimes and device validation plan.
 - ERROR_HANDLING_AND_RECOVERY.md — failure and recovery behaviour.
 

@@ -12,8 +12,8 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 
 | ID | Work item | Status | Dependency / notes |
 |---|---|---|---|
-| BL-01 | Run Android storage persistence and force-stop/relaunch QA | BLOCKED | Requires product owner to make Android Studio / Android SDK and a test device available |
-| BL-02 | Validate 16 kHz mono PCM capture on Tier L and Tier M devices | BLOCKED | Requires physical Android devices; no sample-rate guarantee before measurement |
+| BL-01 | Run Android storage persistence and force-stop/relaunch QA | DEFERRED | Tracked in Docs/ANDROID_STUDIO_DEFERRED_WORK.md; resume when Android SDK/emulator or physical test device is available |
+| BL-02 | Validate 16 kHz mono PCM capture on Tier L and Tier M devices | DEFERRED | Tracked in Docs/ANDROID_STUDIO_DEFERRED_WORK.md; requires two physical Android devices and measured capture metadata |
 | BL-03 | Approve Android device/API and minimum RAM support matrix | NOT STARTED | Product owner decision + measured low-end hardware data |
 | BL-04 | Finalize age eligibility, child privacy and consent policy | BLOCKED | Product/legal approval; not inferred by frontend implementation |
 
@@ -58,6 +58,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-24 | Add learner export and deletion workflows | NOT STARTED | Confirm data inventory, consequences and recovery before exposing destructive controls |
 | BL-25 | Tablet/foldable responsive navigation rail and master-detail layouts | NOT STARTED | Android-first mobile is first release target; tablet work follows core phone UX |
 | BL-26 | Visual regression and automated UI test harness | NOT STARTED | Select minimal test tooling only after route/screen foundation is stable |
+| BL-27 | Android device, native SQLite, accessibility and Runtime Lab native acceptance | DEFERRED | See Docs/ANDROID_STUDIO_DEFERRED_WORK.md; source development and CI continue independently |
 
 ## Backlog policy
 
@@ -65,3 +66,4 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 - Promote a backlog item to a branch task only when the current dependency and acceptance criteria are clear.
 - Product/legal approvals remain explicit; code presence does not imply approval.
 - Never claim runtime/device/accuracy verification based only on source code or CI compilation.
+- Android Studio/emulator/physical-device gates are listed in Docs/ANDROID_STUDIO_DEFERRED_WORK.md and do not stop source-side implementation.
