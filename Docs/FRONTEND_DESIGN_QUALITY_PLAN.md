@@ -32,7 +32,7 @@ Bring the learner frontend to a cohesive, production-quality visual and interact
 | ID | Status | Scope | Exit criteria |
 |---|---|---|---|
 | FE-UX-01 | IMPLEMENTED — NOT VERIFIED | Shared design tokens, typography consistency, semantic card surfaces, button sizing and contract tests. | Shared components use centralized tokens; defaults remain compatible; automated contracts pass. |
-| FE-UX-02 | NOT STARTED | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
+| FE-UX-02 | IN PROGRESS | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
 | FE-UX-03 | NOT STARTED | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
 | FE-UX-04 | NOT STARTED | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
 | FE-UX-05 | NOT STARTED | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
@@ -62,4 +62,17 @@ Each workstream must have a branch checklist entry before implementation, focuse
 
 | Revision | Date | Change |
 |---|---|---|
-| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |
+| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |\n| 0.3 | 4 December 2026 | Recorded FE-UX-01 automated verification and opened FE-UX-02 navigation/header refinement. |
+
+
+## FE-UX-01 verification record — 4 December 2026
+
+- [TESTED] CI run 47338440760 passed TypeScript, ESLint, every regression suite (including the corrected shared layout contract and new design-system contract), Android/web exports, Expo Prebuild and native audio-module autolinking.
+- [IN PROGRESS] Gradle debug APK assembly and artifact upload remain pending.
+- [BLOCKED] Physical Android visual/accessibility acceptance remains deferred until the device environment is available.
+
+## FE-UX-02 active scope — 4 December 2026
+
+- [TESTED] Audited Learn, Practice, Words, Progress and Me headers, the five-tab shell and Screen safe-area/keyboard handling.
+- [IN PROGRESS] Build a reusable, theme-aware ScreenHeader and use it across the five tab roots; refine selected/inactive tab treatment without changing route order or destinations.
+- [PROPOSED] Keep nested-screen header changes out of this task unless the five-tab integration reveals a shared issue; avoid scope expansion.

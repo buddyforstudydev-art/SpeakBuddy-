@@ -32,7 +32,7 @@
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
-| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |
+| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |\n| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IN PROGRESS | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | NOT STARTED | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | NOT STARTED | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -494,56 +494,80 @@
 
 ## FE-UX-01 — Design-system maturity and reusable visual primitives — 4 December 2026
 
-**Status:** IN PROGRESS  
+**Status:** IMPLEMENTED — NOT VERIFIED  
 **Priority:** P0  
 **Scope:** Improve the shared UI foundation before changing individual screen compositions. Preserve the existing Midnight Luxe / Ivory visual direction and local-first architecture; do not introduce new product capabilities.
 
 ### Ordered subtasks
 
 1. [TESTED] Audit current design tokens, typography, shared cards/buttons, accessibility rules and the existing UI/UX reference documents.
-2. [IN PROGRESS] Centralize typography weights and define documented, reusable component sizing/surface tokens without changing existing default appearance unexpectedly.
-3. [NOT STARTED] Add semantic GlassCard surface variants (default, soft and raised) using the existing theme palette and restrained elevation.
-4. [NOT STARTED] Add accessible large, medium and compact PrimaryButton size variants; preserve the current default size and all existing variant behaviour.
-5. [NOT STARTED] Add deterministic design-system contract tests for token completeness, component size minimums and theme-surface mappings.
-6. [NOT STARTED] Run TypeScript, ESLint, all root regression suites and Android/web bundle exports through CI; record outcomes separately from device visual QA.
-7. [NOT STARTED] Update the UI/UX specification, implementation status, backlog, changelog, documentation index and AI handoff.
+2. [TESTED] Centralize typography weights and define reusable component sizing/surface tokens without changing existing defaults.
+3. [TESTED] Add semantic GlassCard surfaces (default, soft and raised) using the existing theme palette and restrained elevation.
+4. [TESTED] Add accessible large, medium and compact PrimaryButton size variants; preserve the current 52dp default and 48dp minimum.
+5. [TESTED] Add deterministic design-system contract tests for typography completeness, button size minimums and theme-surface mappings.
+6. [TESTED] Run TypeScript, ESLint, all root regression suites, Android/web exports, Expo Prebuild and native module autolinking in CI run 47338440760. Gradle APK assembly is still in progress and tracked separately from this task's source/test acceptance.
+7. [TESTED] Synchronize the UI/UX specification, implementation status, backlog, changelog, design-quality plan and AI handoff.
 
 ### Acceptance criteria
 
 - Existing dark/light palettes, spacing, radii and public component defaults remain compatible with existing screens.
-- Shared typography values have one source of truth; no duplicate hard-coded typography scale remains in AppText.
-- Card variants use semantic theme surfaces; raised treatment uses restrained, platform-supported elevation and does not impair contrast.
+- Shared typography values have one source of truth; AppText no longer duplicates the typography scale.
+- Card variants use semantic theme surfaces; raised treatment uses restrained, platform-supported elevation.
 - Every button size retains a minimum 48dp interaction height and accessible role, name, disabled and busy states.
-- Tests validate the pure token/variant contracts; no visual QA result is inferred from unit tests or bundle compilation.
+- Automated contracts pass; no visual QA result is inferred from unit tests or bundle compilation.
 - No new dependency, remote service, account, audio upload, cloud inference or production AI claim is introduced.
-- Existing screens continue to render without requiring call-site changes unless an explicit visual improvement needs one.
 
-### Deferred visual workstreams
+### Implementation and verification record
 
-- FE-UX-02 Navigation shell and shared screen-layout refinement.
-- FE-UX-03 Today, Path and Lesson visual experience.
-- FE-UX-04 Practice, conversation previews and Buddy identity.
-- FE-UX-05 Vocabulary, Progress, Profile and Settings visual experience.
+**Source:** `58e32c68140c0fc21b727ead19dec2af1265218a`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47338440760
+
+- [IMPLEMENTED] AppText consumes centralized font-weight tokens; current font sizes and line heights are unchanged.
+- [IMPLEMENTED] GlassCard supports default, soft and raised semantic surfaces; unchanged call sites retain the default glass surface.
+- [IMPLEMENTED] PrimaryButton supports large, medium and compact sizes; the existing 52dp medium default is preserved and every size is at least 48dp high.
+- [TESTED] CI passed Expo Doctor, TypeScript, ESLint, all existing/new regression suites, Android/web exports, Android SDK/toolchain setup, Expo Prebuild and SpeakBuddyAudio autolinking.
+- [TESTED] The layout-contract suite now validates token-driven sizing rather than requiring a duplicated hard-coded `minHeight: 52` in the component.
+- [IN PROGRESS] Gradle debug APK assembly and artifact upload remain pending in the same workflow.
+- [BLOCKED] Dark/light visual review on Android, TalkBack, 200% font scaling, focus order and physical touch-target validation remain blocked until the Android test environment is made available.
+
+FE-UX-01 is source- and automation-tested, but remains IMPLEMENTED — NOT VERIFIED overall because device visual/accessibility acceptance has not been performed.
+
+---
+
+## FE-UX-02 — Navigation shell and shared screen-layout refinement — 4 December 2026
+
+**Status:** IN PROGRESS  
+**Priority:** P0  
+**Scope:** Improve visual consistency and hierarchy across the five existing tab roots and shared navigation shell. Preserve route names, navigation destinations, tab order and all current screen behaviour.
+
+### Ordered subtasks
+
+1. [TESTED] Audit the five tab-root headers, tab-bar configuration, Screen layout/safe-area handling and relevant mobile navigation/UI specifications.
+2. [NOT STARTED] Add a reusable ScreenHeader supporting eyebrow, title, optional description and an optional trailing accessory, using existing typography/theme tokens.
+3. [NOT STARTED] Migrate Learn, Practice, Words, Progress and Me tab roots to ScreenHeader while preserving their existing copy, quick actions and navigation.
+4. [NOT STARTED] Refine five-tab visual states, spacing, active/inactive icon treatment and system safe-area handling without changing the accepted tab order or labels.
+5. [NOT STARTED] Add/extend layout and accessibility contract tests for header semantics, optional content, tap targets and tab-shell invariants.
+6. [NOT STARTED] Run TypeScript, ESLint, all root regression suites, route/accessibility/contrast tests and Android/web exports in CI.
+7. [NOT STARTED] Update the relevant navigation/UI specification, implementation status, changelog and AI handoff.
+
+### Acceptance criteria
+
+- Exactly five tabs remain: Learn, Practice, Words, Progress and Me, in that order.
+- No route path, destination or first-launch guard changes as part of this task.
+- Every tab root has consistent title/description hierarchy while retaining its existing content and primary action.
+- Header titles expose heading semantics; optional descriptions and accessories do not create duplicate announcements.
+- Tab icons/labels expose clear selected state and preserve minimum accessible touch targets.
+- Top/bottom safe areas, keyboard behaviour and scroll reachability are preserved.
+- No decorative animation is added without reduced-motion handling.
+- No backend, new product capability or new dependency is introduced.
 
 ### Validation gates
 
 - [ ] TypeScript and ESLint pass on the task commit.
 - [ ] All existing and new regression suites pass on the task commit.
-- [ ] Android/web exports and native Prebuild/autolinking pass where CI runs them.
-- [ ] Dark and light visual review on Android phone form factors.
-- [ ] TalkBack, 200% font scale, contrast, focus and minimum touch-target review.
+- [ ] Route registry, Android/web exports and contrast checks pass.
+- [ ] Dark/light visual review across the five tab roots.
+- [ ] TalkBack, font scaling, safe-area, focus and tab hit-target review.
 
-Visual/device gates remain open until performed on an actual Android device or emulator.
+Device visual/accessibility gates remain separate from automated source checks.
 
-
-### FE-UX-01 implementation record — 4 December 2026
-
-**Source commit:** `362485ef7370810925d8c0d8e77fd8cd22b885c0`  
-**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47338051070
-
-- [IMPLEMENTED — NOT VERIFIED] Centralized AppText font weights through the shared typography tokens; the existing font sizes and line heights are unchanged.
-- [IMPLEMENTED — NOT VERIFIED] Added default, soft and raised GlassCard surfaces backed by existing dark/light theme semantic tokens. The default remains the existing glass surface.
-- [IMPLEMENTED — NOT VERIFIED] Added large, medium and compact PrimaryButton sizing tokens. The default remains 52dp and every size retains at least 48dp height.
-- [IMPLEMENTED — NOT VERIFIED] Added a design-system contract suite and wired it into Android foundation CI.
-- [IN PROGRESS] Run 47338051070 is queued. Do not mark test subtask complete until typecheck, lint, the full regression set and bundle/native checks complete on this source commit.
-- [NOT STARTED] Android visual comparison, TalkBack, 200% font scale, focus and real-device touch-target review remain separate manual gates.

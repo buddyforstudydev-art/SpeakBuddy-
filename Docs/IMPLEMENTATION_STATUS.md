@@ -307,3 +307,27 @@ See `Docs/FRONTEND_COMPLETION_MATRIX.md` for the complete route inventory and in
 - [IMPLEMENTED — NOT VERIFIED] Added `test:design-system-contract` and a CI step to validate typography, button sizing and semantic surfaces.
 - [IN PROGRESS] CI run 47338051070 is queued; no test/build outcome is claimed yet.
 - [OPEN] Visual QA in both themes, TalkBack and 200% font scaling remain device acceptance gates.
+
+
+## FE-UX-01 verification and FE-UX-02 start — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest source commit:** `58e32c68140c0fc21b727ead19dec2af1265218a`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47338440760
+
+### FE-UX-01 — IMPLEMENTED — NOT VERIFIED
+
+- [IMPLEMENTED] Centralized shared AppText font weights without changing the existing font-size/line-height scale.
+- [IMPLEMENTED] Added semantic default/soft/raised GlassCard surfaces backed by both existing theme palettes.
+- [IMPLEMENTED] Added large/medium/compact PrimaryButton size tokens; 52dp medium remains the default and all sizes remain at least 48dp.
+- [TESTED] Expo Doctor, TypeScript, ESLint, all regression suites including the corrected layout contract and new design-system contract, Android/web exports, Android SDK setup, Expo Prebuild and SpeakBuddyAudio autolinking passed in run 47338440760.
+- [IN PROGRESS] Gradle APK assembly and artifact upload are still running; do not claim artifact availability until confirmed.
+- [BLOCKED] Physical Android visual review, TalkBack, 200% font scale, focus and safe-area validation remain unavailable under the existing device-test deferral.
+
+### FE-UX-02 — IN PROGRESS
+
+- [TESTED] Audited the five tab-root screen headers, tab shell and shared Screen safe-area/keyboard behaviour.
+- [IN PROGRESS] Standardizing the five tab-root header pattern and refining the existing navigation shell.
+- [NOT STARTED] Reusable header implementation, tab-root migration, interaction contracts and final documentation synchronization.
+
+The app's routes, five-tab order, data boundaries, SQLite persistence and local-first constraints remain unchanged.

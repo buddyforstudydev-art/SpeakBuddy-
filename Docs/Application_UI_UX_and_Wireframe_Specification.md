@@ -1,7 +1,7 @@
 # SpeakBuddy — Application UI/UX and Wireframe Specification
 
 **Document:** 6 — Application UI/UX and Wireframes  
-**Version:** 0.1  
+**Version:** 0.2  
 **Status:** Draft for product and design review  
 **Scope:** MVP learner experience, proposed web experience, and separately scoped admin experience  
 **Authority:** Speak Buddy — Product & Engineering Documentation Pack, Draft v0.1, 24 November 2026
@@ -1377,3 +1377,19 @@ The workflow's route-registry and theme-contrast tests are source-level checks. 
 - GlassCard now supports semantic `default`, `soft` and `raised` surfaces backed by existing dark/light palettes. Existing call sites preserve the default glass treatment.
 - PrimaryButton now supports `large`, `medium` and `compact` sizes. The existing medium default remains 52dp; all sizes preserve a 48dp minimum height and existing accessibility states.
 - The FE-UX-01 task checklist defines the required type, lint, regression, CI and manual visual/accessibility acceptance. Source implementation is not equivalent to verified visual quality.
+
+
+## Frontend design-system implementation update — 4 December 2026
+
+- [IMPLEMENTED] AppText font weights now resolve from shared design tokens; the current size and line-height scale remains intact.
+- [IMPLEMENTED] GlassCard supports default, soft and raised theme-aware surfaces. Existing call sites preserve the default glass treatment.
+- [IMPLEMENTED] PrimaryButton supports large, medium and compact sizes with a minimum 48dp height; the default medium size remains 52dp.
+- [TESTED] Run 47338440760 passed the new design-system contract suite plus all existing regression tests, TypeScript, ESLint, Android/web exports, Expo Prebuild and native module autolinking.
+- [OPEN] Physical Android visual/TalkBack/large-font acceptance has not been performed.
+
+## Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.1 | 4 December 2026 | Existing application UI/UX and wireframe specification. |
+| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system implementation and automated verification boundary. |

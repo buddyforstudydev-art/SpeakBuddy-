@@ -114,3 +114,11 @@ All notable project changes are documented here.
 
 - FE-UX-01 shared visual primitives are implemented in source commit `362485ef7370810925d8c0d8e77fd8cd22b885c0`: AppText consumes centralized font-weight tokens; GlassCard exposes semantic default/soft/raised surfaces; PrimaryButton exposes large/medium/compact sizing with a 48dp minimum.
 - Added `npm run test:design-system-contract` and its Android foundation CI step. Run 47338051070 was queued at documentation time; validation is pending.
+
+
+## Frontend visual-quality foundation — 2026-12-04
+
+- FE-UX-01 centralized shared typography weights, added default/soft/raised GlassCard surfaces and added large/medium/compact PrimaryButton size tokens while preserving current defaults.
+- Added a design-system contract test and Android foundation CI step. The pre-existing layout contract was updated to validate token-driven button dimensions rather than a hard-coded style literal.
+- CI run 47338440760 passed Expo Doctor, TypeScript, ESLint, all regression suites, Android/web exports, Android SDK/toolchain setup, Expo Prebuild and native speech-module autolinking. Gradle APK assembly/artifact upload were still in progress at the time of this update.
+- Opened FE-UX-02 for reusable tab-root headers and navigation-shell refinement; no routes or tab ordering are to change.

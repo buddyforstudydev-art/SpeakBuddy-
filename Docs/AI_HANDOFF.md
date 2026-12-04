@@ -679,3 +679,36 @@ Workflow 47338051070 was queued when this handoff was written. TypeScript, ESLin
 1. Check workflow 47338051070 and record its exact conclusion and failed step, if any.
 2. Fix only issues introduced by FE-UX-01, retaining source/test/documentation synchronization.
 3. After automated checks are green, continue FE-UX-02: navigation shell and shared screen-layout refinement, using the branch checklist and FE-UX design plan.
+
+
+---
+
+# Frontend design-quality continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest source commit:** `58e32c68140c0fc21b727ead19dec2af1265218a`  
+**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47338440760
+
+## FE-UX-01 — shared design system
+
+- Centralized AppText font weights in the existing token module; existing font sizes and line heights remain unchanged.
+- GlassCard now has default, soft and raised semantic theme surfaces; default call sites preserve the prior surface.
+- PrimaryButton now supports large, medium and compact sizes; medium 52dp remains the default and all sizes are at least 48dp.
+- Added design-system contract tests and wired them into Android foundation CI.
+- The initial CI run exposed a brittle static test that expected `minHeight: 52` to be hard-coded inside PrimaryButton. The layout contract was corrected to verify token-driven sizing; the latest run passes that suite.
+
+## Verification state
+
+- Run 47338440760 passed Expo Doctor, TypeScript, ESLint, all regression suites (including layout and design-system contracts), Android/web exports, Android SDK/toolchain setup, Prebuild and SpeakBuddyAudio autolinking.
+- Gradle debug APK assembly and artifact upload were still in progress at the time of this handoff update. Check the run before claiming the APK artifact exists.
+- FE-UX-01 remains IMPLEMENTED — NOT VERIFIED overall because Android light/dark visual QA, TalkBack, 200% font scale, focus and safe-area checks remain blocked by the existing device-test deferral.
+
+## Current task — FE-UX-02 Navigation shell and shared screen-layout refinement
+
+The five tab-root headers were audited. Next implement a reusable theme-aware ScreenHeader (eyebrow, title, optional description and trailing accessory), migrate Learn/Practice/Words/Progress/Me, and refine tab selection/spacing without changing tab order, labels, route destinations, first-launch guards or safe-area/keyboard behaviour.
+
+Before implementation, the FE-UX-02 checklist and acceptance criteria are recorded in `Docs/tasks/feat-android-frontend-foundation.md`. Keep UI components presentation-only and preserve existing application facades and deterministic preview semantics.
+
+## Next exact step
+
+Implement `src/components/ScreenHeader.tsx`, migrate the five tab roots, add header/navigation contract tests, then run TypeScript, ESLint, all root regression suites, route/contrast checks and Android/web exports. Keep physical-device visual/accessibility checks open until actually performed.
