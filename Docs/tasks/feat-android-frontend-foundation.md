@@ -902,3 +902,36 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - [TESTED] Workflow `47396706196` passed Expo Doctor, TypeScript, ESLint, all configured regression suites including `test:progress-projection`, Android/web JavaScript exports, Expo Prebuild and native audio-module autolinking.
 - [IN PROGRESS] Gradle debug APK assembly remains active; artifact upload has not run. This native packaging gate is tracked separately from FE-15 source/test verification.
 - [DEFERRED] Android device QA remains tracked separately.
+
+
+---
+
+## FE-16 — Runtime validation for application error envelopes — 4 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED  
+**Scope:** Harden the existing typed application-error boundary so malformed envelopes and unapproved context fields are rejected at runtime. This is a contract-hardening task only; it does not implement retry orchestration, correlation-ID generation, localized message rendering, telemetry, or the proposed failure matrix.
+
+### Ordered subtasks
+
+1. [TESTED] Audit the existing `ApplicationError`, `createApplicationError`, `isRetryableApplicationError`, `Result` helpers and current regression suite.
+2. [IMPLEMENTED — NOT VERIFIED] Add `isApplicationError(value)` as a strict runtime type guard for the existing stable error code, category, recoverability, retryability and required safe metadata.
+3. [IMPLEMENTED — NOT VERIFIED] Validate optional context against the existing feature/route/retryCount/packId/schemaVersion allowlist; reject unknown fields and invalid scalar values.
+4. [IMPLEMENTED — NOT VERIFIED] Make `createApplicationError` validate its constructed envelope and throw a generic `TypeError` for invalid descriptors without copying raw causes, stack traces or free-form user content.
+5. [IMPLEMENTED — NOT VERIFIED] Extend the application-result regression suite with valid, malformed, unknown-field and sensitive-context cases.
+6. [IN PROGRESS] Run Android foundation CI: TypeScript, ESLint, application-result tests and the complete regression/build pipeline.
+7. [NOT STARTED] Keep native retry/backoff, user-facing recovery UI and failure-injection/device tests separate until the recovery policy is approved.
+
+### Acceptance criteria
+
+- The runtime guard accepts valid existing application-error envelopes and rejects unknown top-level/context fields.
+- Required strings are non-empty; retryability is boolean; retry count is a non-negative safe integer; schema version is a positive safe integer.
+- Only the existing declared context keys and feature values are accepted.
+- The factory does not include arbitrary exception objects, stack traces, transcripts or raw learner content.
+- Retry classification continues to require both `retryable === true` and `recoverability === 'retry'`.
+- No retry policy, backoff values, telemetry pipeline, correlation-ID generator, UI copy or product recovery behaviour is invented.
+- The generic Result success/failure/map semantics remain unchanged.
+
+### Validation
+
+- [IN PROGRESS] Workflow triggered by FE-16 source changes; confirm TypeScript, lint, focused test and full pipeline before marking tested.
+- [DEFERRED] Native lifecycle, permission, storage, migration, offline and process-kill failure injection remains in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
