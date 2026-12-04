@@ -187,23 +187,25 @@ Do not report these as achieved until a reproducible evaluation run produces res
 
 ## 9. Current feature-branch verification record — 4 December 2026
 
-**Branch:** feat/android-frontend-foundation  
-**Source commit:** `ce3f27d548f406ef3e502e6078b835ca2dfa9ae2`  
+**Branch:** `feat/android-frontend-foundation`  
+**Source commit under validation:** `ce3f27d548f406ef3e502e6078b835ca2dfa9ae2`  
 **Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47323845810
 
-The current workflow has passed TypeScript, ESLint, onboarding, navigation guards, demo learning/practice/vocabulary/progress, profile presentation, learner-pack availability, shared accessibility, route registry and theme contrast. Android/web JavaScript exports, Android SDK setup, Expo Prebuild and SpeakBuddyAudio autolinking have also passed. Gradle APK assembly is still running and artifact upload is pending. The route-registry suite now additionally checks the learner-tab guard's shared accessible loading state. Do not treat the run as passed until all remaining checks, APK assembly and artifact upload conclude successfully. The preceding run 47314329748 was cancelled during APK assembly when this source update triggered a replacement run. Earlier successful steps in that cancelled run are historical only.\n\nExpected current workflow coverage includes:
+The current run has passed:
 
-- Expo Doctor.
-- TypeScript and ESLint.
+- Expo Doctor, TypeScript and ESLint.
 - Onboarding and route-guard regression suites.
-- Deterministic demo-learning, demo-practice, demo-vocabulary and demo-progress suites.
+- Deterministic demo learning, practice, vocabulary and progress suites.
 - Local profile-presentation and learner-pack-availability suites.
 - Shared accessibility contract suite.
-- Expo Router route-registry suite.
+- Expo Router route registry, including the repository-wide literal navigation destination audit.
 - Design-token light/dark contrast suite.
 - Android and web JavaScript bundle exports.
+- Android SDK setup, Expo Prebuild and SpeakBuddyAudio autolinking.
 
-Android SDK installation, Prebuild and SpeakBuddyAudio autolinking have passed; Gradle APK assembly and artifact upload were still running. Check the linked workflow for final Prebuild, autolinking and APK assembly results; do not infer native packaging success from JavaScript exports.
+**Still running:** Android Gradle debug APK assembly. Artifact upload is pending. Do not mark this exact source commit's native package as verified until the run completes successfully.
+
+**Previously completed native package:** Workflow run [47316409959](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47316409959) completed successfully and uploaded `speakbuddy-android-debug` (58,903,664 bytes) for the earlier source commit `9391d74`. This artifact predates the literal navigation audit added in `ce3f27d`.
 
 ### Manual/system gates — still open
 
