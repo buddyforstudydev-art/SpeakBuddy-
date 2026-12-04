@@ -1,0 +1,77 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+function read(path) {
+  return readFileSync(new URL(path, import.meta.url), 'utf8');
+}
+
+const hub = read('../app/(tabs)/practice.tsx');
+const freeTalk = read('../app/practice/free-talk.tsx');
+const rolePlay = read('../app/practice/role-play.tsx');
+const session = read('../app/practice/session.tsx');
+const summary = read('../app/practice/summary.tsx');
+const scenarios = read('../src/data/demoPracticeRepository.ts');
+
+test('Practice hub keeps the five approved destinations and truthful capability states', () => {
+  for (const route of [
+    '/practice/free-talk',
+    '/practice/role-play',
+    '/practice/grammar',
+    '/practice/listening',
+    '/practice/pronunciation',
+  ]) {
+    assert.ok(hub.includes(route), `missing practice route ${route}`);
+  }
+  assert.match(hub, /availability="preview"/);
+  assert.match(hub, /availability="not-connected"/);
+  assert.match(hub, /does not open the microphone/);
+  assert.doesNotMatch(hub, /requestRecordingPermission|startRecording|playAudio|speechToText/);
+});
+
+test('Free Talk clearly presents a topic and keeps its existing stable scenario route', () => {
+  assert.match(freeTalk, /ScreenHeader/);
+  assert.match(freeTalk, /getPracticeScenarioPreview\('free-talk'\)/);
+  assert.match(freeTalk, /scenario\.openingLine/);
+  assert.match(freeTalk, /scenario\.objective/);
+  assert.match(freeTalk, /daily-reflection/);
+  assert.match(freeTalk, /scripted preview/i);
+});
+
+test('Role-play scenarios preserve application data, stable IDs and contextual details', () => {
+  assert.match(rolePlay, /ScreenHeader/);
+  assert.match(rolePlay, /getPracticeScenarioPreviews\('role-play'\)/);
+  assert.match(rolePlay, /scenario\.id/);
+  assert.match(rolePlay, /scenario\.setting/);
+  assert.match(rolePlay, /scenario\.objective/);
+  assert.match(rolePlay, /fixed example conversation/);
+});
+
+test('Session keeps Buddy turns scripted and learner text temporary', () => {
+  assert.match(session, /getPracticeScenarioPreview/);
+  assert.match(session, /FIXED SAMPLE PROMPT/);
+  assert.match(session, /learnerText/);
+  assert.match(session, /setLearnerText/);
+  assert.match(session, /sampleLearnerReply/);
+  assert.match(session, /sampleBuddyReply/);
+  assert.match(session, /does not react to the text you entered/);
+  assert.match(session, /No microphone, recording, audio playback or live AI/);
+  assert.doesNotMatch(session, /requestRecordingPermission|startRecording|uploadAudio|speechToText|fetch\(/);
+});
+
+test('Summary does not claim a real assessment, AI response or saved transcript', () => {
+  assert.match(summary, /No session result was recorded/);
+  assert.match(summary, /not saved, sent to an AI service or assessed/);
+  assert.match(summary, /Explore another practice/);
+  assert.match(summary, /Return to Today/);
+  assert.doesNotMatch(summary, /pronunciation score\s*[:=]|CEFR\s*[:=]|saved transcript/i);
+});
+
+test('scripted scenario records remain explicitly deterministic demo data', () => {
+  assert.match(scenarios, /demoOnly: true/);
+  assert.match(scenarios, /sampleLearnerReply/);
+  assert.match(scenarios, /sampleBuddyReply/);
+  for (const id of ['daily-reflection', 'order-a-drink', 'ask-for-directions', 'introduce-yourself']) {
+    assert.ok(scenarios.includes(`id: '${id}'`), `missing stable scenario ID ${id}`);
+  }
+});

@@ -81,6 +81,9 @@ jobs:
       - name: Deterministic demo learning regression tests
         run: npm run test:demo-learning
 
+      - name: Practice experience UI contract regression tests
+        run: npm run test:practice-experience-contract
+
       - name: Deterministic demo practice regression tests
         run: npm run test:demo-practice
 
