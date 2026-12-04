@@ -439,3 +439,11 @@
 
 - [IMPLEMENTED — NOT VERIFIED] Today’s “Explore your path” action now opens the Path route rather than Plan.
 - [IMPLEMENTED — NOT VERIFIED] Path and Lesson detail use neutral “Back” labels because either can be opened from more than one parent route.
+
+
+### FE-11 tab-loading accessibility refinement — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Replaced the learner-tab guard's standalone startup spinner with the shared StatePanel loading state, which announces a polite live-region and busy state through the existing accessibility contract.
+- [IMPLEMENTED — NOT VERIFIED] Extended the route-registry regression suite to require the shared loading and recoverable error panels in the tab guard.
+- [IN PROGRESS] CI run 47316409959 is validating source commit 9391d74ef18876db0e5f8e5862c486fc3e397209; APK assembly and artifact upload are not yet confirmed.
+- [OPEN] TalkBack and physical-device announcement checks remain manual gates.

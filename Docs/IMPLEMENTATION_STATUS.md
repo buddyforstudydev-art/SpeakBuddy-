@@ -224,3 +224,16 @@ The new screens are frontend previews and truthful read-only surfaces. Productio
 - [OPEN] Android SDK, Prebuild, native autolinking and Gradle packaging result not yet confirmed in this record.
 - [OPEN] Physical-device, TalkBack, 200% font scale, keyboard/focus, reduced-motion and local SQLite restart gates remain pending.
 - [IMPLEMENTED — NOT VERIFIED] Added a clear no-results message for onboarding language search while preserving the Other language option; this small source correction is staged for the next source validation commit.
+
+
+## FE-11 tab-loading accessibility refinement — 4 December 2026
+
+**Latest source commit:** 9391d74ef18876db0e5f8e5862c486fc3e397209  
+**Current CI run:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47316409959
+
+- [IMPLEMENTED — NOT VERIFIED] Learner-tab startup now renders the shared StatePanel loading state instead of a standalone ActivityIndicator. The shared component exposes a polite live-region and busy state.
+- [IMPLEMENTED — NOT VERIFIED] Route-registry regression coverage now asserts that the learner-tab guard uses shared loading and recoverable error panels and does not regress to an ActivityIndicator-only gate.
+- [IN PROGRESS] The current CI run has passed dependency installation and Expo configuration checks; TypeScript was running at the last check. Do not infer later checks, APK assembly or artifact upload until the run concludes.
+- [HISTORICAL] Run 47314329748 was cancelled during Gradle APK assembly after the new source commit triggered a replacement run.
+- [OPEN] Physical Android visual QA, TalkBack, large-text, SQLite process restart, native capture and Tier L/Tier M validation remain unverified.
+- No merge, deployment or changes to main were made.

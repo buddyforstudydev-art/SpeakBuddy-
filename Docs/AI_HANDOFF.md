@@ -552,3 +552,31 @@ Run 47314329748 passed TypeScript, ESLint, onboarding, navigation guards, demo l
 2. Complete the last documentation sync after the exact-head CI result.
 3. Perform visual QA and device-accessibility tests only when an Android device/emulator is available.
 4. Keep unverified/device gates open; do not merge or deploy.
+
+
+---
+
+# FE-11 tab-loading accessibility update — 4 December 2026
+
+**Active branch:** feat/android-frontend-foundation  
+**Latest source commit:** 9391d74ef18876db0e5f8e5862c486fc3e397209  
+**Current validation:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47316409959
+
+## Source change
+
+- The learner-tab access guard now uses the shared StatePanel loading presentation instead of a standalone ActivityIndicator.
+- StatePanel exposes the existing polite live-region and busy semantics while the local learner profile is checked.
+- The route-registry regression suite asserts the loading panel and retryable error panel remain present.
+
+## Validation state
+
+The current run is in progress. Dependency installation and Expo configuration checks passed; TypeScript was running at the last check. The previous run 47314329748 was cancelled during Gradle APK assembly after this source correction triggered a replacement run. Do not claim APK assembly or artifact upload until run 47316409959 completes successfully.
+
+Physical Android visual QA, TalkBack, 200% font scale, SQLite process restart, offline/low-storage lifecycle and Tier L/Tier M microphone checks remain open. Android Studio/device execution remains deferred until the product owner says the environment is ready.
+
+## Next exact tasks
+
+1. Verify TypeScript, lint, all root regression suites, Android/web bundle exports, Prebuild, native autolinking, Gradle APK assembly and artifact upload in run 47316409959.
+2. Update the testing record and changelog with only the final workflow outcome.
+3. Continue source review without adding simulated production learning, speech or model-pack behaviour.
+4. Keep manual device gates open; do not merge or deploy.

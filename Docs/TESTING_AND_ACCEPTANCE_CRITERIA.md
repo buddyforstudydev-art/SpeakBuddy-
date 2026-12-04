@@ -188,9 +188,10 @@ Do not report these as achieved until a reproducible evaluation run produces res
 ## 9. Current feature-branch verification record — 4 December 2026
 
 **Branch:** feat/android-frontend-foundation  
-**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47314329748
+**Source commit:** `9391d74ef18876db0e5f8e5862c486fc3e397209`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47316409959
 
-At the time this record was written, the workflow had passed:
+The current workflow is in progress. At the last check, dependency installation and Expo configuration checks had passed; TypeScript was running. The route-registry suite now additionally checks the learner-tab guard's shared accessible loading state. Do not treat the run as passed until all remaining checks, APK assembly and artifact upload conclude successfully. The preceding run 47314329748 was cancelled during APK assembly when this source update triggered a replacement run. Earlier successful steps in that cancelled run are historical only.\n\nExpected current workflow coverage includes:
 
 - Expo Doctor.
 - TypeScript and ESLint.

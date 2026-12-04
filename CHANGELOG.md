@@ -18,9 +18,11 @@ All notable project changes are documented here.
 - Light-theme semantic contrast improvements and a separate gold primary-button surface.
 - Automated route-registry and theme-contrast regression suites, including glass-card composites.
 - Root startup recovery, no-results guidance for native-language search and corrected Path/Lesson back navigation.
+- Learner-tab startup guard now uses the shared accessible loading panel and announces a polite busy state; route-registry regression coverage prevents a return to an ActivityIndicator-only state.
 
 ### Verification
-- Root CI run 47314329748 passed Expo Doctor, TypeScript, ESLint, onboarding, navigation-guard, learning, practice, vocabulary, progress, profile, pack availability, accessibility, route-registry and expanded theme-contrast tests, plus Android/web JS exports, Prebuild and SpeakBuddyAudio autolinking.
+- CI run 47314329748 was cancelled during Android Gradle APK assembly when a follow-up source correction triggered a replacement run; it did not produce a confirmed APK artifact.
+- CI run 47316409959 is running against source commit 9391d74ef18876db0e5f8e5862c486fc3e397209. Dependency installation and Expo configuration checks passed at the last check; TypeScript was still running. Confirm all remaining checks, Gradle APK assembly and artifact upload before claiming native packaging passed.
 - Android SDK and native packaging stages were still in progress when this changelog entry was prepared; confirm the run's final conclusion separately.
 - Emulator, physical-device, TalkBack and large-font validation remain open.
 
