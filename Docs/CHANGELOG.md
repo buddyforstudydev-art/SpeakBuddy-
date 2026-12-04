@@ -27,3 +27,12 @@ All dates use the project team's local working date. This file records material 
 - Registered the new test in the root Android foundation CI.
 - No persistence schema, learner UI, scoring, mastery, CEFR, streak or recommendation behavior was introduced.
 - CI workflow 47396233850 was running against the final CI-registration commit at the time of this entry; test and APK outcomes were not yet confirmed.
+
+
+### FE-15 progress projection verification — 4 December 2026
+
+- [IMPLEMENTED] Added the read-only progress application projection and a focused Node/TypeScript regression suite.
+- [TESTED] Workflow 47396706196 passed typecheck, lint, the focused projection test, configured root regression suites and Android/web bundle exports.
+- [TESTED] Expo Prebuild and SpeakBuddyAudio autolinking passed.
+- [IN PROGRESS] Gradle APK assembly and artifact upload remain pending; the run has no final conclusion at the time of this entry.
+- No SQLite persistence, learner UI, scores, mastery, CEFR or recommendations were added.
