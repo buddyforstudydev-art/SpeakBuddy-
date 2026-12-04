@@ -2,6 +2,25 @@
 
 All notable project changes are documented here.
 
+## [Unreleased] - 2026-12-04
+
+### Added
+- Accessible shared UI primitives for section headings, choice cards, progress indicators and recoverable screen states.
+- Today dashboard using the learner's locally saved daily practice goal.
+- Deterministic four-week learning path and plan overview preview with per-lesson rationale.
+- Lesson detail, six activity-pattern previews and a transparent preview summary.
+- Separate demo learning repository and regression suite.
+
+### Improved
+- Shared button variants, loading/accessibility state and minimum touch dimensions.
+- Text scaling up to 200%, keyboard-aware screen scrolling, safe-area spacing and five-tab accessibility labels.
+
+### Verification
+- Root CI run 47305020597 passed Expo Doctor, TypeScript, ESLint, onboarding, navigation-guard and demo-learning tests, Android/web exports, Prebuild and SpeakBuddyAudio autolinking.
+- Android Gradle APK assembly was still in progress when this changelog entry was prepared; confirm the run's final conclusion separately.
+- Emulator, physical-device, TalkBack and large-font validation remain open.
+
+
 ## [0.2.1] - 2026-11-30
 
 ### Fixed

@@ -1,9 +1,9 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-11-30
+Last updated: 2026-12-04
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
-Current scope: Milestones 0–2 and Android speech input feasibility spike.
+Current scope: Milestones 0–3 and Android speech input feasibility spike.
 
 ## Accepted decisions
 - Android-first React Native + Expo development build + TypeScript; Expo Router.
@@ -19,7 +19,7 @@ Current scope: Milestones 0–2 and Android speech input feasibility spike.
 | 0 — Audit and architecture | Complete | Baseline audit and ADR-001 recorded |
 | 1 — App foundation and navigation | In progress — build checks passed | Expo Doctor, TypeScript, ESLint, Android/web exports and a native Android debug APK build have passed in their recorded CI runs. Emulator, physical device and accessibility validation remain open |
 | 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
-| 3 — Learn dashboard, Path and lesson activities | Not started | Learn remains presentation-only starter content |
+| 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. No adaptive plan, production curriculum, persistent lesson progress or learner scoring is implemented |
 | 4 — Vocabulary, AI Talk and pronunciation | Not started | No VAD, STT, tutor LLM, TTS or vocabulary review engine is integrated |
 | 5 — Progress, profile and settings | Not started | |
 | 6 — Quality, accessibility and Android release readiness | Not started | |
@@ -120,3 +120,42 @@ A successful result requires 16,000 Hz, mono 16-bit PCM, complete 30 ms frames, 
 - Raw audio is not recorded during onboarding. Only the development-only capture screen currently opens the microphone, after an explicit tap; it keeps PCM in native memory and does not persist or upload it.
 - SQLCipher/encryption-at-rest is not enabled or claimed.
 - Automated CI checks do not replace emulator, real-device, TalkBack and large-font testing.
+
+
+## Frontend implementation slice — 4 December 2026
+
+**Branch:** feat/android-frontend-foundation  
+**Source baseline at this update:** a1be2bacbe7d16e8e29fc60449da12dad8224fdc
+
+### Shared UI and navigation
+- [IMPLEMENTED] Added reusable SectionHeader, OptionCard, ProgressBar and StatePanel components.
+- [IMPLEMENTED] Enhanced PrimaryButton with primary/secondary/danger/ghost variants, loading and accessible state.
+- [IMPLEMENTED] AppText now supports system font scaling up to 200%; Screen supports keyboard-aware scrolling and safe-area spacing.
+- [IMPLEMENTED] Refined the five approved tabs with active icon treatment, accessibility labels and keyboard hide behaviour.
+- [IMPLEMENTED] Existing onboarding and learner-tab route guards retained.
+
+### Today, Path, Plan and lesson preview
+- [IMPLEMENTED] Today dashboard loads the local learner profile's saved daily practice-minute preference.
+- [IMPLEMENTED] Added a separate typed deterministic preview repository for a fixed four-week learning outline.
+- [IMPLEMENTED] Added learning path and plan overview screens with authored reasons and explicit content availability.
+- [IMPLEMENTED] Added lesson detail, six activity pattern previews and a clear preview summary.
+- [IMPLEMENTED] Text answers remain temporary in component state; they are not persisted or represented as learner progress.
+- [IMPLEMENTED] Repeat and read-aloud activities are text-only previews; no microphone or speech scoring is invoked.
+
+### Verification evidence — CI run 47305020597
+- [TESTED] Expo Doctor passed.
+- [TESTED] TypeScript passed.
+- [TESTED] ESLint passed.
+- [TESTED] Onboarding and route-guard regression suites passed.
+- [TESTED] Deterministic demo-learning regression suite passed.
+- [TESTED] Android and web JavaScript bundle exports passed.
+- [TESTED] Android Prebuild passed.
+- [TESTED] Existing SpeakBuddyAudio native module autolinking passed.
+- [OPEN] Android Gradle debug APK assembly was still running when this status was written. Check Actions before recording its conclusion.
+- [OPEN] Emulator/device, TalkBack, large-font and actual native microphone tests have not been performed.
+
+### Explicit learner feature boundaries
+- The four-week plan is a fixed demonstration outline, not an AI-generated or personalized plan.
+- The six activity types are preview interactions, not the production lesson orchestration engine.
+- The diagnostic still records deferral; there is no speech-based CEFR placement.
+- Practice, vocabulary review, progress and full profile/settings workflows remain unfinished.

@@ -23,9 +23,9 @@
 |---|---|---|---|
 | FE-00 | Reconstruct branch baseline and reconcile docs | TESTED | Source tree and latest CI audited; see project handoff |
 | FE-01 | Complete shared UI system and learner navigation shell | IMPLEMENTED — NOT VERIFIED | Existing primitives are minimal; inspect and complete accessibility, screen states and tab behaviour |
-| FE-02 | Complete Today dashboard, learning path and plan overview | IN PROGRESS | Deterministic local demo data only until real curriculum/plan engine exists |
-| FE-03 | Lesson detail, player, six activity types and summary | NOT STARTED | Repeat, read aloud, sentence completion, quick-fire Q&A, listen-and-pick, guided dialogue |
-| FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | NOT STARTED | Simulated conversation only; no fake speech inference; microphone path stays gated |
+| FE-02 | Complete Today dashboard, learning path and plan overview | IMPLEMENTED — NOT VERIFIED | Deterministic local demo data only until real curriculum/plan engine exists |
+| FE-03 | Lesson detail, player, six activity types and summary | IMPLEMENTED — NOT VERIFIED | Repeat, read aloud, sentence completion, quick-fire Q&A, listen-and-pick, guided dialogue |
+| FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | IN PROGRESS | Simulated conversation only; no fake speech inference; microphone path stays gated |
 | FE-05 | Vocabulary home, word detail and spaced-review UI | NOT STARTED | Demo vocabulary and clearly labelled demo scheduling |
 | FE-06 | Progress overview and skill detail | NOT STARTED | Metrics must be evidence-backed or explicitly sample/demo data |
 | FE-07 | Profile and Settings | NOT STARTED | Learning, audio, accessibility, privacy/data, storage and about |
@@ -159,3 +159,55 @@
 - The player demonstrates all six activity patterns; microphone capture is not invoked by demo controls.
 - No cloud/API/auth/backend dependency is introduced.
 - Existing onboarding and tab guards are preserved.
+
+
+## FE-01 verification record — 2026-12-04
+
+- [IMPLEMENTED] Shared section/option/progress/state UI primitives and accessible button/text foundations.
+- [IMPLEMENTED] Five-tab navigation refinements and keyboard-aware, safe-area screen layout.
+- [TESTED] Expo Doctor, TypeScript, ESLint, onboarding regression tests, route-guard regression tests, demo-learning regression tests and Android/web JS exports passed in CI run 47305020597.
+- [TESTED] Android Prebuild and existing SpeakBuddyAudio module autolinking passed in CI run 47305020597.
+- [OPEN] Android Gradle APK assembly remained in progress at handoff preparation; verify the final Actions result before claiming native packaging passed.
+- [OPEN] No emulator, physical Android, TalkBack or 200% font-scale run was performed.
+
+## FE-02 / FE-03 implementation record — 2026-12-04
+
+- [IMPLEMENTED] Today dashboard reads the saved local daily-minute preference and includes a deterministic sample next action.
+- [IMPLEMENTED] Four-week sample learning path and plan overview with recommendation rationale and content-availability states.
+- [IMPLEMENTED] Lesson details, all six activity previews and a transparent non-persistent summary.
+- [IMPLEMENTED] Typed demo learning repository is independent from production learner-profile persistence.
+- [TESTED] Demo-learning tests verify goal clamping, week ordering, availability, all six activity types and exact sample answer checking.
+- [TESTED] TypeScript, ESLint, existing onboarding/navigation suites and Android/web JS exports passed in CI run 47305020597.
+- [OPEN] Full Android APK build/device behaviour and visual QA remain separate gates.
+
+## Active task — FE-04 Practice hub and scripted conversation preview
+
+**Status:** IN PROGRESS
+
+### Ordered subtasks
+
+1. [TESTED] Inspect current Practice route, conversation UX specification, speech pipeline and privacy constraints.
+2. [IN PROGRESS] Add a deterministic scripted-preview repository containing approved sample scenarios; keep it separate from speech/runtime and learner-progress repositories.
+3. [NOT STARTED] Build Practice hub with clear Free Talk and Role-play choices, availability messaging and accessible entry cards.
+4. [NOT STARTED] Build Free Talk and Role-play scenario selection and a shared text-only session screen.
+5. [NOT STARTED] Add transparent session summary; no microphone access, no LLM output, no saved transcript or learner score.
+6. [NOT STARTED] Add demo repository tests, package script and Android foundation CI step.
+7. [NOT STARTED] Update implementation status, feature/UI flow documentation, root changelog and AI handoff.
+
+### Acceptance criteria
+
+- Practice root has meaningful navigation and no generic feature-placeholder card.
+- Free Talk and Role-play are distinct entry modes.
+- Every prompt and Buddy response in this slice is authored, deterministic demonstration content.
+- User text remains temporary in memory; it is not stored, uploaded or used as a learner assessment.
+- No microphone permission is requested and no native audio module is invoked.
+- UI clearly states AI Talk is not connected in this build.
+- Loading/error/empty/unavailable routes provide safe navigation.
+- No authentication, cloud API or new dependency is added.
+
+### Required tests
+
+- Scenario IDs are unique and known modes only are accepted.
+- Every scripted scenario has a non-empty prompt, fixed response and explicit demo marker.
+- Unknown scenario IDs return an unavailable result rather than fabricated content.
+- Root TypeScript, ESLint, onboarding, navigation, demo-learning and demo-practice tests remain green.

@@ -354,3 +354,101 @@ CI discovery:
 - Latest validation run was started for the pinning commit; inspect that run before treating the dependency issue as resolved.
 
 Do not claim the new module passes TypeScript, autolinking, Gradle or device validation until the current Actions run and Android checks pass.
+
+
+---
+
+# Frontend continuation handoff — 4 December 2026
+
+**Repository:** buddyforstudydev-art/SpeakBuddy-  
+**Active branch:** feat/android-frontend-foundation  
+**Source baseline:** a1be2bacbe7d16e8e29fc60449da12dad8224fdc (check the branch HEAD before making changes; a documentation-only synchronization commit may follow this source commit).  
+**Default branch:** main — do not merge or deploy without approval.
+
+## Current development priority
+
+The product owner has explicitly directed that the entire Android-first learner UI/UX and frontend be completed. Continue the existing Expo SDK 54 / React Native / TypeScript app. Do not restart setup or framework selection.
+
+## Implemented frontend slice
+
+- Shared components: SectionHeader, OptionCard, ProgressBar and StatePanel.
+- PrimaryButton supports primary, secondary, danger and ghost variants, loading and accessibility states.
+- AppText caps system font scaling at 200%.
+- Screen handles safe-area spacing, keyboard-aware scrolling and configurable content layout.
+- Five tab navigation remains Learn, Practice, Words, Progress and Me.
+- Today dashboard reads the saved daily-minute preference from the local learner profile.
+- Path and Plan preview show a fixed, deterministic four-week outline with a rationale per lesson.
+- First sample lesson has six text-only activity previews: Repeat, Read Aloud, Sentence Completion, Quick-fire Q&A, Listen-and-pick and Guided Dialogue.
+- Sample lesson responses are temporary and are not saved or scored.
+- The actual diagnostic still defers; it does not produce a CEFR level.
+
+Source files:
+- src/components/SectionHeader.tsx
+- src/components/OptionCard.tsx
+- src/components/ProgressBar.tsx
+- src/components/StatePanel.tsx
+- src/components/PrimaryButton.tsx
+- src/components/AppText.tsx
+- src/components/Screen.tsx
+- src/data/demoLearningRepository.ts
+- app/(tabs)/learn.tsx
+- app/path.tsx
+- app/plan.tsx
+- app/lesson/[lessonId].tsx
+- app/lesson/player/[lessonId].tsx
+- app/lesson/summary/[lessonId].tsx
+
+Tests:
+- scripts/test-demo-learning.mjs
+- npm run test:demo-learning
+- Android foundation CI includes this suite.
+
+## Verification state
+
+GitHub Actions run 47305020597:
+- Expo Doctor, TypeScript, ESLint, onboarding tests, route-guard tests and demo-learning tests passed.
+- Android and web JavaScript bundle exports passed.
+- Android Prebuild and SpeakBuddyAudio autolinking passed.
+- At the time of this handoff update, Gradle APK assembly was still in progress. Verify final Actions status before claiming it passed.
+- No emulator/physical-device/TalkBack/200% font scaling check was performed in this session.
+
+## Active branch checklist
+
+Read `Docs/tasks/feat-android-frontend-foundation.md`.
+
+- FE-01 shared UI/navigation foundation: IMPLEMENTED — NOT VERIFIED (automated checks passed; native and accessibility device gates remain open).
+- FE-02 Today, Path and Plan preview: IMPLEMENTED — NOT VERIFIED.
+- FE-03 Lesson detail/player/six activity previews/summary: IMPLEMENTED — NOT VERIFIED.
+- FE-04 Practice hub, Free Talk and Role-play: IN PROGRESS.
+- FE-05 Vocabulary and review: NOT STARTED.
+- FE-06 Progress and skill detail: NOT STARTED.
+- FE-07 Profile and settings: NOT STARTED.
+- FE-08 Pack manager UI: NOT STARTED.
+- FE-09 Onboarding/diagnostic UX finalization: NOT STARTED.
+- FE-10 Accessibility and offline/error/permission/recovery coverage: NOT STARTED.
+- FE-11 full frontend regression and Android release readiness: NOT STARTED.
+
+## Next exact task — FE-04 Practice
+
+Build Free Talk and Role-play entry flows and a shared text-only scripted session preview. Use deterministic content in a separate demo repository. Every fixed reply must be labelled as scripted preview, not AI output. Typed learner text must remain temporary, must not be uploaded or stored, and must not be used for a score. No microphone or speech runtime should be invoked.
+
+Acceptance and test details are in the branch checklist.
+
+## Next work after FE-04
+
+1. FE-05 vocabulary list, word detail and truthful no-due-review state; demo catalogue only until reviewed content exists.
+2. FE-06 progress overview and skill detail; show insufficient evidence instead of fabricated metrics.
+3. FE-07 profile populated from local SQLite and truthful read-only Settings pages. Do not add inert toggles.
+4. FE-08 pack manager view must reflect actual artifact/licensing gates; no fake download controls.
+5. FE-09 diagnostic and placement screens remain neutral until evidence-based assessment pipeline is validated.
+6. FE-10 accessibility, TalkBack, large text, offline, error and permission states.
+7. FE-11 complete root CI and device gates.
+
+## Persistent architecture guardrails
+
+- SQLite remains the local learner source of truth.
+- No mandatory remote auth, cloud AI, cloud sync, backend, speech upload or learner transcript upload.
+- Runtime Lab remains separate from the production learner app.
+- Do not claim any VAD, STT, LLM, TTS, assessment, pronunciation score or model pack is working unless its implementation and measured acceptance gates pass.
+- Android Studio/device validation remains deferred by the prior product-owner instruction until explicitly made available.
+- Do not merge into main, deploy or delete branches without approval.
