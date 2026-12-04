@@ -17,12 +17,14 @@ All notable project changes are documented here.
 - Route guard recovery for local profile read failures and saving/error states for diagnostic deferral.
 - Light-theme semantic contrast improvements and a separate gold primary-button surface.
 - Automated route-registry and theme-contrast regression suites, including glass-card composites.
+- Added a repository-wide literal navigation destination audit for router actions, Redirect and Link references, including route groups, query strings and concrete IDs for dynamic segments.
 - Root startup recovery, no-results guidance for native-language search and corrected Path/Lesson back navigation.
 - Learner-tab startup guard now uses the shared accessible loading panel and announces a polite busy state; route-registry regression coverage prevents a return to an ActivityIndicator-only state.
 
 ### Verification
 - CI run 47314329748 was cancelled during Android Gradle APK assembly when a follow-up source correction triggered a replacement run; it did not produce a confirmed APK artifact.
-- CI run 47316409959 is running against source commit 9391d74ef18876db0e5f8e5862c486fc3e397209. Dependency installation and Expo configuration checks passed at the last check; TypeScript was still running. Confirm all remaining checks, Gradle APK assembly and artifact upload before claiming native packaging passed.
+- CI run 47316409959 passed TypeScript, lint, regression suites, Android/web exports, Prebuild, native autolinking, Gradle APK assembly and artifact upload. Uploaded `speakbuddy-android-debug` artifact: 58,903,664 bytes.
+- CI run 47323845810 is running against source commit ce3f27d548f406ef3e502e6078b835ca2dfa9ae2. TypeScript, ESLint, all domain/accessibility/profile/pack tests, corrected route registry, theme contrast, Android/web exports, Expo Prebuild and native audio-module autolinking passed. Gradle APK assembly is still running; artifact upload is pending.
 - Android SDK and native packaging stages were still in progress when this changelog entry was prepared; confirm the run's final conclusion separately.
 - Emulator, physical-device, TalkBack and large-font validation remain open.
 

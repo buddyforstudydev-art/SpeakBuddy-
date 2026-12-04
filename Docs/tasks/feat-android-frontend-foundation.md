@@ -447,3 +447,11 @@
 - [IMPLEMENTED — NOT VERIFIED] Extended the route-registry regression suite to require the shared loading and recoverable error panels in the tab guard.
 - [IN PROGRESS] CI run 47316409959 is validating source commit 9391d74ef18876db0e5f8e5862c486fc3e397209; APK assembly and artifact upload are not yet confirmed.
 - [OPEN] TalkBack and physical-device announcement checks remain manual gates.
+
+
+### FE-11 literal navigation destination audit — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Extended the route-registry suite to scan literal `router.push`, `router.replace`, `router.navigate`, `Redirect` and `Link` destinations across the app screen tree.
+- [IMPLEMENTED — NOT VERIFIED] The audit normalizes Expo Router route groups and query strings, maps bracket parameters to dynamic segments, and validates concrete IDs against dynamic routes.
+- [TESTED] The corrected route-registry suite passed in CI run 47323845810.
+- [IN PROGRESS] The same run has passed TypeScript, ESLint, all domain/accessibility/profile/pack tests, route registry, contrast, Android/web JS exports, Expo Prebuild and native module autolinking. Gradle APK assembly and artifact upload are still pending.

@@ -237,3 +237,15 @@ The new screens are frontend previews and truthful read-only surfaces. Productio
 - [HISTORICAL] Run 47314329748 was cancelled during Gradle APK assembly after the new source commit triggered a replacement run.
 - [OPEN] Physical Android visual QA, TalkBack, large-text, SQLite process restart, native capture and Tier L/Tier M validation remain unverified.
 - No merge, deployment or changes to main were made.
+
+
+## FE-11 literal navigation destination audit — 4 December 2026
+
+**Source commit:** `ce3f27d548f406ef3e502e6078b835ca2dfa9ae2`  
+**Current CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47323845810
+
+- [IMPLEMENTED — NOT VERIFIED] Route-registry coverage now scans literal navigation targets throughout the app screen tree and checks each target against a real Expo Router screen.
+- [IMPLEMENTED — NOT VERIFIED] Route matching supports group segments, query strings and concrete values for dynamic screen parameters.
+- [TESTED] The corrected route-registry suite passed; TypeScript, ESLint, all domain/accessibility/profile/pack regression suites, contrast, Android/web exports, Expo Prebuild and SpeakBuddyAudio autolinking also passed in run 47323845810.
+- [IN PROGRESS] Gradle Android debug APK assembly is running; artifact upload is pending. Do not claim APK packaging passed until the run concludes.
+- [OPEN] Physical Android install/launch, TalkBack, 200% font scale, SQLite restart, offline/low-storage lifecycle and Tier L/Tier M audio checks remain manual gates.

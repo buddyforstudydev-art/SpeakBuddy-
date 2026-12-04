@@ -580,3 +580,31 @@ Physical Android visual QA, TalkBack, 200% font scale, SQLite process restart, o
 2. Update the testing record and changelog with only the final workflow outcome.
 3. Continue source review without adding simulated production learning, speech or model-pack behaviour.
 4. Keep manual device gates open; do not merge or deploy.
+
+
+---
+
+# FE-11 navigation destination audit update — 4 December 2026
+
+**Active branch:** feat/android-frontend-foundation  
+**Latest source commit:** ce3f27d548f406ef3e502e6078b835ca2dfa9ae2  
+**Current validation:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47323845810
+
+## Source/test changes
+
+- Added a repository-wide static scan of literal navigation targets used by `router.push`, `router.replace`, `router.navigate`, `Redirect` and `Link`.
+- The scan resolves targets against the actual Expo Router screen files, normalizes route groups/query strings and accepts concrete values for dynamic route segments.
+- The tab-local-profile loading state remains standardized through the shared accessible StatePanel.
+
+## Current CI state
+
+The current workflow passed TypeScript, ESLint, onboarding/navigation/domain regression suites, profile/pack/accessibility tests, route registry, contrast, Android/web exports, Expo Prebuild and native audio-module autolinking. Gradle APK assembly was still in progress at this handoff update; artifact upload remains pending. Confirm the workflow before describing a new APK as available.
+
+Physical-device validation remains deferred until the product owner says Android device/Studio execution is ready. Do not merge, deploy or modify main.
+
+## Next exact tasks
+
+1. Confirm Gradle APK assembly and artifact upload in run 47323845810.
+2. Record the exact successful artifact metadata or any build failure.
+3. Continue source-only visual/accessibility review; preserve production feature boundaries.
+4. Keep TalkBack, large text, SQLite restart, offline/low-storage and Tier L/Tier M device gates open until executed.
