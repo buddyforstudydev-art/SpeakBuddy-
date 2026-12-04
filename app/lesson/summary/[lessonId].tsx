@@ -6,10 +6,11 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLessonPreview } from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { spacing } from '@/design-system/tokens';
+import { radius, spacing } from '@/design-system/tokens';
 
 export default function LessonSummaryScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
@@ -32,39 +33,62 @@ export default function LessonSummaryScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <View style={[styles.icon, { backgroundColor: colors.glassStrong }]}>
-          <Ionicons name="checkmark" size={28} color={colors.gold} />
+      <ScreenHeader
+        eyebrow="PREVIEW FINISHED"
+        title="You explored the sample lesson."
+        description={lesson.title}
+      />
+
+      <GlassCard variant="raised" style={styles.completionCard}>
+        <View style={[styles.completionIcon, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="checkmark" size={26} color={colors.gold} />
         </View>
-        <AppText variant="caption" muted>PREVIEW FINISHED</AppText>
-        <AppText variant="h1">You explored the sample lesson.</AppText>
-        <AppText muted>{lesson.title}</AppText>
-      </View>
+        <View style={styles.completionCopy}>
+          <AppText variant="h2">Sample activities explored</AppText>
+          <AppText muted>{lesson.activities.length} activity patterns were included in this walkthrough.</AppText>
+        </View>
+        <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>DEMO ONLY</AppText>
+        </View>
+      </GlassCard>
 
       <StatePanel
         state="notice"
         title="No learner result was recorded"
-        description="Your sample responses were held only while this screen was open. They were not saved, scored or used to estimate your English level."
+        description="Your sample responses were held only while this preview was open. They were not saved, scored or used to estimate your English level."
       />
 
-      <GlassCard>
-        <AppText variant="h3">What you previewed</AppText>
-        {lesson.activities.map((activity, index) => (
-          <View key={activity.id} style={styles.activity}>
-            <AppText variant="caption" muted>{index + 1}</AppText>
-            <AppText>{activity.title}</AppText>
-          </View>
-        ))}
-      </GlassCard>
+      <View style={styles.section}>
+        <AppText variant="h3">Activity patterns you explored</AppText>
+        <GlassCard>
+          {lesson.activities.map((activity, index) => (
+            <View key={activity.id} style={styles.activityRow}>
+              <View style={[styles.activityNumber, { backgroundColor: colors.glassStrong }]}>
+                <AppText variant="caption">{String(index + 1).padStart(2, '0')}</AppText>
+              </View>
+              <View style={styles.activityCopy}>
+                <AppText>{activity.title}</AppText>
+                <AppText variant="caption" muted>{activity.type.replaceAll('-', ' ')}</AppText>
+              </View>
+              <Ionicons name="checkmark-circle-outline" size={18} color={colors.tertiary} />
+            </View>
+          ))}
+        </GlassCard>
+      </View>
 
-      <PrimaryButton label="Explore learning path" onPress={() => router.replace('/path')} />
-      <PrimaryButton label="Return to Learn" variant="secondary" onPress={() => router.replace('/(tabs)/learn')} />
+      <PrimaryButton size="large" label="Explore learning path" onPress={() => router.replace('/path')} />
+      <PrimaryButton variant="secondary" label="Return to Learn" onPress={() => router.replace('/(tabs)/learn')} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm, alignItems: 'flex-start' },
-  icon: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  activity: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  completionCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.xl },
+  completionIcon: { width: 52, height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  completionCopy: { flex: 1, gap: spacing.xs },
+  previewTag: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
+  section: { gap: spacing.md },
+  activityRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
+  activityNumber: { width: 34, height: 34, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  activityCopy: { flex: 1, gap: 2 },
 });

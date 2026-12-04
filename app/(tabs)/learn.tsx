@@ -6,7 +6,6 @@ import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -64,64 +63,66 @@ export default function LearnScreen() {
         }
       />
 
-      <GlassCard style={styles.heroCard}>
-        <View style={styles.previewRow}>
-          <View style={[styles.previewDot, { backgroundColor: colors.violet }]} />
-          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>
-            {snapshot.label}
-          </AppText>
+      <GlassCard variant="raised" style={styles.nextCard}>
+        <View style={styles.cardTopline}>
+          <View style={[styles.sampleBadge, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="sparkles-outline" size={15} color={colors.violet} />
+            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>
+              TODAY'S SAMPLE STEP
+            </AppText>
+          </View>
+          <AppText variant="caption" muted>6 ACTIVITY PREVIEWS</AppText>
         </View>
-        <AppText variant="caption" muted>TODAY&apos;S SAMPLE STEP</AppText>
+
         <AppText variant="h2">{snapshot.suggestedLesson.title}</AppText>
         <AppText muted>{snapshot.suggestedLesson.recommendationReason}</AppText>
+
         <View style={styles.metaRow}>
-          <View style={styles.metaItem}>
+          <View style={[styles.metaPill, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="time-outline" size={16} color={colors.secondary} />
-            <AppText variant="bodySmall" muted>{snapshot.suggestedLesson.durationMinutes} minutes</AppText>
+            <AppText variant="bodySmall">{snapshot.suggestedLesson.durationMinutes} min</AppText>
           </View>
-          <View style={styles.metaItem}>
+          <View style={[styles.metaPill, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="chatbubble-ellipses-outline" size={16} color={colors.secondary} />
-            <AppText variant="bodySmall" muted>6 activity previews</AppText>
+            <AppText variant="bodySmall">Sample lesson</AppText>
           </View>
         </View>
+
         <PrimaryButton
+          size="large"
           label="Open sample lesson"
           onPress={() => router.push('/lesson/intro-basics')}
         />
-        <AppText variant="caption" muted>
-          {snapshot.note}
-        </AppText>
+        <AppText variant="caption" muted>{snapshot.note}</AppText>
       </GlassCard>
 
       <View style={styles.section}>
         <SectionHeader
           title="Your learning path"
-          description="A four-week outline to help you build everyday speaking skills."
+          description="A fixed four-week outline for everyday speaking."
           actionLabel="View path"
           onAction={() => router.push('/path')}
         />
-        <GlassCard>
-          <View style={styles.rowBetween}>
-            <View style={styles.pathIcon}>
-              <Ionicons name="map-outline" size={22} color={colors.gold} />
-            </View>
-            <View style={styles.pathCopy}>
-              <AppText variant="bodyLarge">Week 1 · First conversations</AppText>
-              <AppText variant="bodySmall" muted>Introductions, greetings and simple questions</AppText>
-            </View>
-            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>PREVIEW</AppText>
+        <GlassCard variant="soft" style={styles.pathCard}>
+          <View style={[styles.pathIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="map-outline" size={23} color={colors.gold} />
           </View>
-          <ProgressBar value={0} label="Sample path progress" />
-          <PrimaryButton
-            label="Explore your path"
-            variant="secondary"
-            onPress={() => router.push('/path')}
-          />
+          <View style={styles.pathCopy}>
+            <AppText variant="caption" muted>WEEK 1 · SAMPLE OUTLINE</AppText>
+            <AppText variant="h3">First conversations</AppText>
+            <AppText variant="bodySmall" muted>Introductions, greetings and simple questions</AppText>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={colors.tertiary} />
         </GlassCard>
+        <PrimaryButton
+          variant="secondary"
+          label="Explore the four-week path"
+          onPress={() => router.push('/path')}
+        />
       </View>
 
       <View style={styles.section}>
-        <SectionHeader title="Choose how to practise" description="Explore the available learning areas." />
+        <SectionHeader title="Choose how to practise" description="Jump into another learning area." />
         <View style={styles.quickGrid}>
           <Pressable
             accessibilityRole="button"
@@ -129,14 +130,14 @@ export default function LearnScreen() {
             onPress={() => router.navigate('/(tabs)/practice')}
             style={({ pressed }) => [
               styles.quickCard,
-              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
             ]}
           >
             <View style={[styles.quickIcon, { backgroundColor: colors.glassStrong }]}>
               <Ionicons name="mic-outline" size={22} color={colors.violet} />
             </View>
             <AppText variant="bodyLarge">Practice</AppText>
-            <AppText variant="bodySmall" muted>Guided and conversation previews</AppText>
+            <AppText variant="bodySmall" muted>Speaking and language skills</AppText>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -144,14 +145,14 @@ export default function LearnScreen() {
             onPress={() => router.navigate('/(tabs)/words')}
             style={({ pressed }) => [
               styles.quickCard,
-              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
             ]}
           >
             <View style={[styles.quickIcon, { backgroundColor: colors.glassStrong }]}>
               <Ionicons name="book-outline" size={22} color={colors.gold} />
             </View>
             <AppText variant="bodyLarge">Words</AppText>
-            <AppText variant="bodySmall" muted>Build useful everyday vocabulary</AppText>
+            <AppText variant="bodySmall" muted>Explore sample vocabulary</AppText>
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -159,7 +160,7 @@ export default function LearnScreen() {
             onPress={() => router.push('/words/review')}
             style={({ pressed }) => [
               styles.quickCard,
-              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
             ]}
           >
             <View style={[styles.quickIcon, { backgroundColor: colors.glassStrong }]}>
@@ -174,31 +175,27 @@ export default function LearnScreen() {
             onPress={() => router.navigate('/(tabs)/progress')}
             style={({ pressed }) => [
               styles.quickCard,
-              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
             ]}
           >
             <View style={[styles.quickIcon, { backgroundColor: colors.glassStrong }]}>
               <Ionicons name="analytics-outline" size={22} color={colors.gold} />
             </View>
             <AppText variant="bodyLarge">Progress</AppText>
-            <AppText variant="bodySmall" muted>Review available learning evidence</AppText>
+            <AppText variant="bodySmall" muted>View available learning evidence</AppText>
           </Pressable>
         </View>
       </View>
 
-      <View style={styles.section}>
-        <GlassCard style={styles.buddyCard}>
-          <View style={[styles.buddyOrb, { backgroundColor: colors.violet }]}>
-            <AppText variant="h2" style={{ color: '#FFFFFF' }}>B</AppText>
-          </View>
-          <View style={styles.buddyCopy}>
-            <AppText variant="h3">Meet Buddy</AppText>
-            <AppText muted>
-              Your future on-device speaking partner. Voice and AI conversation are not connected in this build.
-            </AppText>
-          </View>
-        </GlassCard>
-      </View>
+      <GlassCard style={styles.buddyCard}>
+        <View style={[styles.buddyOrb, { backgroundColor: colors.violet }]}>
+          <AppText variant="h2" style={{ color: '#FFFFFF' }}>B</AppText>
+        </View>
+        <View style={styles.buddyCopy}>
+          <AppText variant="h3">Meet Buddy</AppText>
+          <AppText muted>Your future on-device speaking partner. Voice and AI conversation are not connected in this build.</AppText>
+        </View>
+      </GlassCard>
     </Screen>
   );
 }
@@ -214,19 +211,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.xs,
   },
-  heroCard: { gap: spacing.md },
-  previewRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  previewDot: { width: 7, height: 7, borderRadius: radius.pill },
-  metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
-  metaItem: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  nextCard: { gap: spacing.md, padding: spacing.xl },
+  cardTopline: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  sampleBadge: { minHeight: 32, borderRadius: radius.pill, paddingHorizontal: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  metaPill: { minHeight: 36, borderRadius: radius.pill, paddingHorizontal: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   section: { gap: spacing.md },
-  rowBetween: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  pathIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  pathCopy: { flex: 1, gap: 2 },
+  pathCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  pathIcon: { width: 48, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  pathCopy: { flex: 1, gap: spacing.xs },
   quickGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   quickCard: { flexGrow: 1, flexBasis: '45%', minWidth: 128, borderWidth: 1, borderRadius: radius.lg, padding: spacing.card, gap: spacing.sm },
-  quickIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
+  quickIcon: { width: 44, height: 44, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   buddyCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  buddyOrb: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
+  buddyOrb: { width: 56, height: 56, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   buddyCopy: { flex: 1, gap: spacing.xs },
 });
