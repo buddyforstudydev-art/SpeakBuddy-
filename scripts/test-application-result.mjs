@@ -60,6 +60,31 @@ test('retry classification is bounded by explicit recoverability', () => {
   assert.equal(errors.isRetryableApplicationError(fallback), false);
 });
 
+test('application error runtime guard rejects malformed and sensitive envelopes', () => {
+  const valid = errors.createApplicationError({
+    code: 'DATABASE_BUSY',
+    category: 'database',
+    recoverability: 'retry',
+    correlationId: 'local-correlation-safe',
+    safeMessageKey: 'error.database.busy',
+    context: { feature: 'learning', retryCount: 1, schemaVersion: 2 },
+  });
+
+  assert.equal(errors.isApplicationError(valid), true);
+  assert.equal(errors.isApplicationError({ ...valid, stack: 'private stack trace' }), false);
+  assert.equal(errors.isApplicationError({ ...valid, context: { ...valid.context, transcript: 'private speech' } }), false);
+  assert.equal(errors.isApplicationError({ ...valid, context: { retryCount: -1 } }), false);
+  assert.equal(errors.isApplicationError({ ...valid, retryable: 'yes' }), false);
+  assert.throws(() => errors.createApplicationError({
+    code: 'DATABASE_BUSY',
+    category: 'database',
+    recoverability: 'retry',
+    correlationId: 'local-correlation-safe',
+    safeMessageKey: 'error.database.busy',
+    context: { ...valid.context, transcript: 'private speech' },
+  }), /Invalid application error descriptor/);
+});
+
 test('result helpers preserve success/failure values and support mapping', () => {
   const ok = results.success(4);
   const mapped = results.mapResult(ok, (value) => value * 2);
