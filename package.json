@@ -19,7 +19,8 @@
     "test:learner-pack-availability": "node scripts/test-learner-pack-availability.mjs",
     "test:accessibility-contract": "node scripts/test-accessibility-contract.mjs",
     "test:route-registry": "node scripts/test-route-registry.mjs",
-    "test:theme-contrast": "node scripts/test-theme-contrast.mjs"
+    "test:theme-contrast": "node scripts/test-theme-contrast.mjs",
+    "test:demo-practice-library": "node scripts/test-demo-practice-library.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

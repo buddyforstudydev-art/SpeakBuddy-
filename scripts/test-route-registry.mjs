@@ -24,6 +24,9 @@ const routeFiles = [
   ['/practice/role-play', 'app/practice/role-play.tsx', 'practice/role-play'],
   ['/practice/session', 'app/practice/session.tsx', 'practice/session'],
   ['/practice/summary', 'app/practice/summary.tsx', 'practice/summary'],
+  ['/practice/grammar', 'app/practice/grammar.tsx', 'practice/grammar'],
+  ['/practice/listening', 'app/practice/listening.tsx', 'practice/listening'],
+  ['/practice/pronunciation', 'app/practice/pronunciation.tsx', 'practice/pronunciation']
   ['/word/:wordId', 'app/word/[wordId].tsx', 'word/[wordId]'],
   ['/words/review', 'app/words/review.tsx', 'words/review'],
   ['/progress/skill/:skillId', 'app/progress/skill/[skillId].tsx', 'progress/skill/[skillId]'],

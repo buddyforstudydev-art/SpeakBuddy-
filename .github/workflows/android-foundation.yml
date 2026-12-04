@@ -81,6 +81,9 @@ jobs:
       - name: Deterministic demo practice regression tests
         run: npm run test:demo-practice
 
+      - name: Deterministic grammar practice library regression tests
+        run: npm run test:demo-practice-library
+
       - name: Deterministic demo vocabulary regression tests
         run: npm run test:demo-vocabulary
 
