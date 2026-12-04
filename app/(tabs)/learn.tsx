@@ -84,7 +84,7 @@ export default function LearnScreen() {
             {snapshot.label}
           </AppText>
         </View>
-        <AppText variant="caption" muted>TODAY'S SAMPLE STEP</AppText>
+        <AppText variant="caption" muted>TODAY&apos;S SAMPLE STEP</AppText>
         <AppText variant="h2">{snapshot.suggestedLesson.title}</AppText>
         <AppText muted>{snapshot.suggestedLesson.recommendationReason}</AppText>
         <View style={styles.metaRow}>
