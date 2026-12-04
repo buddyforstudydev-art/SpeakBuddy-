@@ -188,24 +188,21 @@ Do not report these as achieved until a reproducible evaluation run produces res
 ## 9. Current feature-branch verification record — 4 December 2026
 
 **Branch:** `feat/android-frontend-foundation`  
-**Source commit under validation:** `ce3f27d548f406ef3e502e6078b835ca2dfa9ae2`  
-**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47323845810
+**Source commit:** `66000a622f98b05ff8e6b8bdbbbd4c9b9d7dfc16`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47328382388
 
-The current run has passed:
+The current workflow has passed:
 
 - Expo Doctor, TypeScript and ESLint.
-- Onboarding and route-guard regression suites.
-- Deterministic demo learning, practice, vocabulary and progress suites.
-- Local profile-presentation and learner-pack-availability suites.
-- Shared accessibility contract suite.
-- Expo Router route registry, including the repository-wide literal navigation destination audit.
-- Design-token light/dark contrast suite.
+- Onboarding and navigation-guard regression suites.
+- Demo learning, practice, grammar library, vocabulary and progress regression suites.
+- Local profile presentation and learner pack availability suites.
+- Shared accessibility and layout/interaction contract suites.
+- Expo Router route registry and design-token contrast suites.
 - Android and web JavaScript bundle exports.
-- Android SDK setup, Expo Prebuild and SpeakBuddyAudio autolinking.
+- Android SDK/toolchain setup, Expo Prebuild and SpeakBuddyAudio autolinking.
 
-**Still running:** Android Gradle debug APK assembly. Artifact upload is pending. Do not mark this exact source commit's native package as verified until the run completes successfully.
-
-**Previously completed native package:** Workflow run [47316409959](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47316409959) completed successfully and uploaded `speakbuddy-android-debug` (58,903,664 bytes) for the earlier source commit `9391d74`. This artifact predates the literal navigation audit added in `ce3f27d`.
+**Still running:** Android Gradle debug APK assembly. Artifact upload is pending. Do not mark native packaging for this source commit as passed until the workflow completes successfully.
 
 ### Manual/system gates — still open
 
@@ -214,9 +211,10 @@ The current run has passed:
 - [ ] System font scale up to 200% across all routes with no clipped or inaccessible content.
 - [ ] Light/dark visual contrast checked on actual composited surfaces, not only base semantic tokens.
 - [ ] Reduced-motion behaviour checked with the Android system preference enabled.
-- [ ] Keyboard overlap, back navigation and orientation/resize behaviour checked on device.
+- [ ] Keyboard overlap, back navigation, top/bottom safe areas and resize behaviour checked on device.
 - [ ] SQLite process restart and database recovery test completed.
-- [ ] Offline, low-storage and permission-denied lifecycle checks.
+- [ ] Offline, low-storage, permission-denied and app lifecycle checks.
 - [ ] Native audio capture on representative Tier L and Tier M hardware.
+- [ ] Privacy/network inspection confirms no audio/transcript leakage.
 
 Automated source checks are not a substitute for TalkBack or physical-device acceptance.

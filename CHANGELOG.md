@@ -19,12 +19,15 @@ All notable project changes are documented here.
 - Automated route-registry and theme-contrast regression suites, including glass-card composites.
 - Added a repository-wide literal navigation destination audit for router actions, Redirect and Link references, including route groups, query strings and concrete IDs for dynamic segments.
 - Root startup recovery, no-results guidance for native-language search and corrected Path/Lesson back navigation.
+- Practice hub now adds Grammar in Use, Listening and Pronunciation journeys alongside Free Talk and Role-play; vocabulary review has a temporary five-word sample flow.
+- Demo learning/progress/vocabulary repositories return defensive copies; shared Screen now uses top and bottom safe-area insets with a layout/interaction contract suite.
 - Learner-tab startup guard now uses the shared accessible loading panel and announces a polite busy state; route-registry regression coverage prevents a return to an ActivityIndicator-only state.
 
 ### Verification
 - CI run 47314329748 was cancelled during Android Gradle APK assembly when a follow-up source correction triggered a replacement run; it did not produce a confirmed APK artifact.
 - CI run 47316409959 passed TypeScript, lint, regression suites, Android/web exports, Prebuild, native autolinking, Gradle APK assembly and artifact upload. Uploaded `speakbuddy-android-debug` artifact: 58,903,664 bytes.
 - CI run 47323845810 is running against source commit ce3f27d548f406ef3e502e6078b835ca2dfa9ae2. TypeScript, ESLint, all domain/accessibility/profile/pack tests, corrected route registry, theme contrast, Android/web exports, Expo Prebuild and native audio-module autolinking passed. Gradle APK assembly is still running; artifact upload is pending.
+- CI run 47328382388 is validating source commit 66000a622f98b05ff8e6b8bdbbbd4c9b9d7dfc16. TypeScript, ESLint, all domain/accessibility/profile/pack tests, new grammar and layout contracts, vocabulary defensive-copy/review tests, corrected route registry, theme contrast, Android/web exports, Expo Prebuild, Android SDK setup and native audio-module autolinking passed. Gradle APK assembly is still running; artifact upload is pending.
 - Android SDK and native packaging stages were still in progress when this changelog entry was prepared; confirm the run's final conclusion separately.
 - Emulator, physical-device, TalkBack and large-font validation remain open.
 

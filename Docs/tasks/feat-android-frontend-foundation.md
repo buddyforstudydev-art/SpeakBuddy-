@@ -455,3 +455,25 @@
 - [IMPLEMENTED — NOT VERIFIED] The audit normalizes Expo Router route groups and query strings, maps bracket parameters to dynamic segments, and validates concrete IDs against dynamic routes.
 - [TESTED] The corrected route-registry suite passed in CI run 47323845810.
 - [IN PROGRESS] The same run has passed TypeScript, ESLint, all domain/accessibility/profile/pack tests, route registry, contrast, Android/web JS exports, Expo Prebuild and native module autolinking. Gradle APK assembly and artifact upload are still pending.
+
+
+## FE-12 — Practice skill pathways and sample vocabulary review — 4 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+
+- [IMPLEMENTED — NOT VERIFIED] Practice hub now has organized Speaking and Language Skills sections with dedicated Free Talk, Role-play, Grammar in Use, Listening and Pronunciation cards.
+- [IMPLEMENTED — NOT VERIFIED] Added a deterministic three-question grammar sample flow with explanations and temporary screen state.
+- [IMPLEMENTED — NOT VERIFIED] Added truthful Listening and Pronunciation readiness screens. They do not expose fake audio/microphone controls or fabricate pronunciation results.
+- [IMPLEMENTED — NOT VERIFIED] Vocabulary review supports a five-word sample flow with reveal/next/finish states; it does not save mastery or due dates.
+- [TESTED] Grammar-library regression, expanded route-registry coverage and vocabulary review-set tests passed in CI run 47327662972 before a later source update; confirm current full run 47328382388 for the combined baseline.
+
+## FE-13 — Shared data isolation and screen-layout contracts — 4 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+
+- [IMPLEMENTED — NOT VERIFIED] Demo learning, vocabulary and progress repositories return defensive copies so UI/state-store mutations cannot alter shared fixtures.
+- [IMPLEMENTED — NOT VERIFIED] Shared Screen applies both top and bottom safe-area insets while retaining keyboard adjustment behaviour.
+- [IMPLEMENTED — NOT VERIFIED] Added a pure layout helper and layout/interaction contract suite for safe-area padding, keyboard settings, text scaling, accessible control roles and minimum target dimensions.
+- [TESTED] TypeScript, ESLint, all domain/accessibility/route/contrast tests, Android/web exports, Android SDK setup, Prebuild and speech-module autolinking passed in CI run 47328382388 as of this update.
+- [IN PROGRESS] Gradle APK assembly remains in progress; artifact upload is pending.
+- [OPEN] Physical Android safe-area, keyboard, TalkBack, large-text and audio checks remain manual gates.

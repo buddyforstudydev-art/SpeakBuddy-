@@ -249,3 +249,21 @@ The new screens are frontend previews and truthful read-only surfaces. Productio
 - [TESTED] The corrected route-registry suite passed; TypeScript, ESLint, all domain/accessibility/profile/pack regression suites, contrast, Android/web exports, Expo Prebuild and SpeakBuddyAudio autolinking also passed in run 47323845810.
 - [IN PROGRESS] Gradle Android debug APK assembly is running; artifact upload is pending. Do not claim APK packaging passed until the run concludes.
 - [OPEN] Physical Android install/launch, TalkBack, 200% font scale, SQLite restart, offline/low-storage lifecycle and Tier L/Tier M audio checks remain manual gates.
+
+
+## Frontend coverage and data-boundary update — 4 December 2026
+
+**Source commit under validation:** `66000a622f98b05ff8e6b8bdbbbd4c9b9d7dfc16`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47328382388
+
+- [IMPLEMENTED — NOT VERIFIED] Practice provides Free Talk, Role-play, Grammar in Use, Listening and Pronunciation entry points.
+- [IMPLEMENTED — NOT VERIFIED] Three-question grammar sample interactions include answer explanations and remain temporary; no proficiency or progress record is written.
+- [IMPLEMENTED — NOT VERIFIED] Listening and Pronunciation readiness screens do not expose fake audio or recording actions.
+- [IMPLEMENTED — NOT VERIFIED] Vocabulary review supports a five-word sample reveal/next/finish flow; no mastery or due dates are saved.
+- [IMPLEMENTED — NOT VERIFIED] Demo learning, progress and vocabulary repositories return defensive copies.
+- [IMPLEMENTED — NOT VERIFIED] Shared Screen applies both top and bottom safe-area insets while retaining keyboard-aware scrolling.
+- [TESTED] Latest run passed Expo Doctor, TypeScript, ESLint, onboarding/navigation/domain/profile/pack/accessibility/layout/route/contrast suites, Android/web exports, Android SDK setup, Prebuild and SpeakBuddyAudio autolinking.
+- [IN PROGRESS] Gradle APK assembly is running and artifact upload is pending.
+- [OPEN] Device/TalkBack/large-text, SQLite restart, offline/low-storage, privacy network capture and Tier L/Tier M audio gates remain open.
+
+See `Docs/FRONTEND_COMPLETION_MATRIX.md` for the complete route inventory and integration handoff.

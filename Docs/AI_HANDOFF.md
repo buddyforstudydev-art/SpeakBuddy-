@@ -608,3 +608,33 @@ Physical-device validation remains deferred until the product owner says Android
 2. Record the exact successful artifact metadata or any build failure.
 3. Continue source-only visual/accessibility review; preserve production feature boundaries.
 4. Keep TalkBack, large text, SQLite restart, offline/low-storage and Tier L/Tier M device gates open until executed.
+
+
+---
+
+# Frontend coverage and integration continuation — 4 December 2026
+
+**Active branch:** feat/android-frontend-foundation  
+**Source commit under validation:** 66000a622f98b05ff8e6b8bdbbbd4c9b9d7dfc16  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47328382388
+
+## Added UI/UX pathways and quality contracts
+
+- Practice hub: Free Talk, Role-play, Grammar in Use, Listening and Pronunciation.
+- Grammar: three deterministic authored sample questions, immediate explanation, no persistence or learner score.
+- Listening: reviewed offline audio is absent, so the route shows requirements and no false play action.
+- Pronunciation: word-level STT runtime/confidence is absent, so the route shows readiness and no false microphone/result action.
+- Vocabulary review: five-word reveal/next/finish sample flow, no Core-3000 mastery or spaced schedule.
+- Demo learning/progress/vocabulary repositories return defensive copies.
+- Shared Screen respects top and bottom safe-area insets and keyboard adjustment.
+- Added a layout/interaction contract test for insets, keyboard, font scaling, accessible roles and touch targets.
+
+## Current verification state
+
+Run 47328382388 passed TypeScript, ESLint, all regression suites including new grammar/vocabulary/layout tests, route registry, contrast, Android/web JS exports, Android SDK setup, Expo Prebuild and SpeakBuddyAudio autolinking. Gradle APK assembly is still running; artifact upload remains pending. Confirm the linked run before claiming a new APK artifact exists.
+
+## Next integration sequence
+
+Read `Docs/FRONTEND_COMPLETION_MATRIX.md` before the next source changes. The MVP architecture is local-first and has no conventional remote learner REST backend. Continue with typed local application/domain repositories and use cases, static content manifest/pack integration and approved on-device runtime adapters. Do not introduce remote auth, cloud sync, audio upload, cloud inference or admin CMS without an approved architecture change.
+
+Physical Android install, TalkBack, 200% font scale, SQLite process restart, offline/low-storage, privacy network inspection and Tier L/Tier M audio gates remain unverified.
