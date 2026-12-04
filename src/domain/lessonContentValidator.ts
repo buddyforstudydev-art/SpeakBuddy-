@@ -37,6 +37,7 @@ function addIssue(errors: LessonContentIssue[], code: string, path: string): voi
 function validateTextList(
   value: unknown, path: string, errors: LessonContentIssue[], required: boolean,
 ): string[] {
+  if ((value === undefined || value === null) && !required) return [];
   if (!Array.isArray(value)) {
     addIssue(errors, 'EXPECTED_TEXT_ARRAY', path);
     return [];
@@ -60,6 +61,7 @@ function validateReferenceList(
   value: unknown, path: string, errors: LessonContentIssue[], required: boolean,
   availableIds: readonly string[], missingCode: string,
 ): string[] {
+  if ((value === undefined || value === null) && !required) return [];
   if (!Array.isArray(value)) {
     addIssue(errors, 'EXPECTED_REFERENCE_ARRAY', path);
     return [];
