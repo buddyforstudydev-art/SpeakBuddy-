@@ -452,3 +452,71 @@ Acceptance and test details are in the branch checklist.
 - Do not claim any VAD, STT, LLM, TTS, assessment, pronunciation score or model pack is working unless its implementation and measured acceptance gates pass.
 - Android Studio/device validation remains deferred by the prior product-owner instruction until explicitly made available.
 - Do not merge into main, deploy or delete branches without approval.
+
+
+---
+
+# Frontend continuation handoff — 4 December 2026
+
+**Repository:** buddyforstudydev-art/SpeakBuddy-  
+**Active branch:** feat/android-frontend-foundation  
+**Latest source baseline:** 4c5cae3200f892a66130151f8d3526684ae1b1f1  
+**Default branch:** main — do not merge or deploy without approval.
+
+## Current product-owner direction
+
+Complete the Android-first UI/UX and frontend on the existing Expo SDK 54 / React Native / TypeScript application. Preserve existing progress and architecture. No setup restart.
+
+## Implemented frontend surfaces
+
+- Five learner tabs remain Learn, Practice, Words, Progress and Me.
+- Shared UI system includes SectionHeader, OptionCard, ProgressBar, StatePanel, ProfileValueRow, accessible button variants and scalable AppText.
+- Today reads the locally saved daily-practice goal.
+- Path and Plan display a deterministic four-week sample outline.
+- Lesson detail/player/summary demonstrate all six activity types using text-only sample interactions.
+- Practice exposes separate Free Talk and Role-play flows with authored scripts.
+- Words includes a searchable sample catalogue, word detail and truthful review-unavailable state.
+- Progress/skill detail show NOT YET MEASURED until valid evidence exists.
+- Me/Profile read the persisted five onboarding answers and diagnostic deferral from local SQLite.
+- Settings groups Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage and About.
+- Pack Manager distinguishes bundled demo content, production lessons not integrated, and speech-model packs blocked pending artifact/licence gates.
+- Onboarding retains the approved five answers and SQLite schema; load retry, save state, error announcement, radio-group semantics and accessible progress were improved.
+- Shared accessibility defaults expose heading semantics, accessible loading/error announcements and radio-group controls.
+
+## Verification
+
+Latest root Android foundation run: 47310123476.
+
+Recorded test groups include Expo Doctor, TypeScript, ESLint, onboarding, route guards, demo learning, demo practice, demo vocabulary, demo progress, profile presentation, pack availability and accessibility contract. Android/web JS exports, Prebuild and SpeakBuddyAudio autolinking are included. Check the workflow URL for final Gradle/APK result:
+https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47310123476
+
+No physical Android, TalkBack or 200% font-scale validation has been performed in this session. Do not claim device release readiness.
+
+## Active branch checklist
+
+Read `Docs/tasks/feat-android-frontend-foundation.md`.
+
+FE01–FE10 frontend implementation slices are in source and have automated regression coverage where applicable. Keep them marked IMPLEMENTED — NOT VERIFIED until full acceptance including native/device gates is complete.
+
+## Next exact task — FE11 frontend integration, visual QA and release-readiness audit
+
+1. Reconcile route registry and confirm every button/navigation path reaches an implemented route or a truthful unavailable state.
+2. Run final root CI for the exact latest commit; correct any TypeScript/lint/test/build regression.
+3. Audit visual consistency across every screen for spacing, typography, dark/light theme, safe areas, keyboard overlap, large text and touch target.
+4. Inspect offline, empty, error, permission-denied, unavailable and low-storage states. Do not add fake controls.
+5. Audit heading order, accessible labels, selected/disabled states, announcements and focus behaviour.
+6. Update the implementation status, changelog, README, relevant UX flow documentation and this handoff.
+7. Leave physical Android, TalkBack, 200% font, PCM capture, SQLite restart, and offline/device lifecycle gates open until actually run.
+
+## Production feature dependencies still open
+
+- Diagnostic assessment and conservative CEFR placement require local audio/STT, evidence and confidence contracts.
+- Production four-week plan requires approved curriculum, diagnostic evidence and adaptation rules.
+- Six lesson patterns require actual authored content, scoring contracts and durable attempt/checkpoint storage.
+- Vocabulary Core-3000 catalogue and spaced-review algorithm require finalized source content and approved scheduling semantics.
+- AI Talk requires on-device VAD/STT/LLM/TTS and real device benchmarks; scripts are UI previews only.
+- Pronunciation feedback requires reliable word timestamps/confidence and an evaluation set.
+- Learner Pack Manager requires a production content manifest/registry and licensed, integrity-pinned artifacts.
+- No remote accounts, cloud sync, cloud AI, audio upload or backend should be added without product approval.
+
+Runtime Lab remains a separate developer application. Do not import its database or installer into learner flows before a separate architecture decision.

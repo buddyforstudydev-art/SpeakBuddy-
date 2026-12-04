@@ -14,7 +14,7 @@ The active implementation branch is feat/android-frontend-foundation. The reposi
 
 The first-run welcome, privacy notice and five-answer onboarding are implemented with local SQLite draft persistence. A diagnostic briefing is present, but the offline speech engine and scoring pipeline are not connected; the app does not yet run the spoken assessment or assign a placement level.
 
-The Learn route contains starter presentation content. Practice, Words, Progress and Me remain placeholders. No AI, lesson progression, vocabulary review, model-pack download or backend workflow is claimed as implemented.
+The learner tabs now contain deterministic frontend preview experiences for Today, Path, Plan, lesson detail and six activity types, Free Talk and Role-play, sample vocabulary, evidence-aware Progress, local Profile and Settings, plus an availability-only Pack Manager. These screens are not equivalent to production learning engines: lesson attempts are not persisted, sample responses are not scored, vocabulary review is not scheduled, and no diagnostic placement or AI speech inference is connected.
 
 ## Requirements
 
@@ -33,7 +33,7 @@ The Learn route contains starter presentation content. Practice, Words, Progress
 
 Use an Expo development build for native AI modules. Expo Go is not the target runtime for native speech/model integration.
 
-## Native Android development
+## Current frontend implementation boundary\n\nThe learner UI is being implemented on `feat/android-frontend-foundation`. Sample lesson, vocabulary and conversation screens are deterministic demonstrations. They do not invoke the microphone, generate AI replies, calculate mastery or alter learner progress. See `Docs/IMPLEMENTATION_STATUS.md` and `Docs/tasks/feat-android-frontend-foundation.md` for the verified implementation and remaining device gates.\n\n## Native Android development
 
 The repository uses Expo Continuous Native Generation. The `android/` and `ios/` folders are generated and ignored by Git; the tracked source of truth is `app.json`, Expo plugins and local native modules under `modules/`.
 

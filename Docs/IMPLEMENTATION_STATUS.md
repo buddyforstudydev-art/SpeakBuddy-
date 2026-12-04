@@ -20,9 +20,9 @@ Current scope: Milestones 0–3 and Android speech input feasibility spike.
 | 1 — App foundation and navigation | In progress — build checks passed | Expo Doctor, TypeScript, ESLint, Android/web exports and a native Android debug APK build have passed in their recorded CI runs. Emulator, physical device and accessibility validation remain open |
 | 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
 | 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. No adaptive plan, production curriculum, persistent lesson progress or learner scoring is implemented |
-| 4 — Vocabulary, AI Talk and pronunciation | Not started | No VAD, STT, tutor LLM, TTS or vocabulary review engine is integrated |
-| 5 — Progress, profile and settings | Not started | |
-| 6 — Quality, accessibility and Android release readiness | Not started | |
+| 4 — Vocabulary, AI Talk and pronunciation | In progress — preview UI only | Sample vocabulary and scripted Free Talk/Role-play UI exist. Spaced review and VAD/STT/tutor LLM/TTS/pronunciation inference are not integrated |
+| 5 — Progress, profile and settings | In progress — read-only UI implemented | Progress truthfully shows no evidence; Profile reads local onboarding answers; Settings uses actual system readouts and availability notices |
+| 6 — Quality, accessibility and Android release readiness | In progress — automated checks added | CI includes new UI/data/accessibility regression suites. Physical-device, TalkBack, contrast and 200% font validation remain open |
 
 ## Verification evidence
 - [x] Locked dependencies installed, Expo Doctor (18/18), TypeScript and ESLint in recorded CI runs.
@@ -159,3 +159,52 @@ A successful result requires 16,000 Hz, mono 16-bit PCM, complete 30 ms frames, 
 - The six activity types are preview interactions, not the production lesson orchestration engine.
 - The diagnostic still records deferral; there is no speech-based CEFR placement.
 - Practice, vocabulary review, progress and full profile/settings workflows remain unfinished.
+
+
+## Frontend implementation status — 4 December 2026
+
+**Active branch:** feat/android-frontend-foundation  
+**Source baseline before this documentation-only update:** 4c5cae3200f892a66130151f8d3526684ae1b1f1
+
+### Implemented in source
+
+- [IMPLEMENTED] Shared UI components: SectionHeader, OptionCard, ProgressBar, StatePanel and ProfileValueRow.
+- [IMPLEMENTED] PrimaryButton variants and loading state; AppText scalable typography and heading semantics; keyboard-aware/safe-area Screen.
+- [IMPLEMENTED] Five-tab navigation: Learn, Practice, Words, Progress and Me.
+- [IMPLEMENTED] Today dashboard reads the saved daily-practice preference.
+- [IMPLEMENTED] Deterministic four-week sample Path and Plan screens with authored lesson rationale.
+- [IMPLEMENTED] Lesson detail, six text-only activity previews and non-persistent summary.
+- [IMPLEMENTED] Free Talk and Role-play scenario selection, scripted text-only conversation preview and transparent summary.
+- [IMPLEMENTED] Searchable sample vocabulary, word details and truthful review-unavailable state.
+- [IMPLEMENTED] Evidence-aware Progress and skill detail pages; no scores or CEFR level are fabricated.
+- [IMPLEMENTED] Read-only local Profile and six Settings categories.
+- [IMPLEMENTED] Learner Pack Manager distinguishes bundled preview, unintegrated production lessons and blocked speech-model packs.
+- [IMPLEMENTED] Five-question onboarding recovery/accessibility improvements without changing the approved questions or SQLite schema.
+- [IMPLEMENTED] Shared heading, radio-group, progress, loading/error announcement and 44dp touch-target improvements.
+
+### CI verification evidence
+
+Latest root Android foundation workflow run: [47310123476](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47310123476)
+
+- [TESTED] Expo Doctor, TypeScript and ESLint.
+- [TESTED] Onboarding and navigation-guard regression suites.
+- [TESTED] Demo learning, practice, vocabulary and progress regression suites.
+- [TESTED] Profile presentation and learner pack availability regression suites.
+- [TESTED] Shared accessibility contract regression suite.
+- [TESTED] Android and web JavaScript bundle exports.
+- [TESTED] Android Prebuild and existing SpeakBuddyAudio module autolinking.
+- [OPEN] Android Gradle debug APK assembly and artifact upload — workflow conclusion: in_progress. Verify the linked run for the artifact result.
+
+### Not yet verified on Android hardware
+
+- [ ] Install and launch on a physical Android device.
+- [ ] TalkBack navigation and announcements across all learner screens.
+- [ ] 200% font scale and layout clipping/reflow.
+- [ ] Contrast and reduced-motion behaviour across light/dark appearance.
+- [ ] Local SQLite process-restart persistence.
+- [ ] Native PCM capture on representative Tier L and Tier M hardware.
+- [ ] Offline/low-storage/permission-denial lifecycle checks.
+
+### Explicit production gaps
+
+The new screens are frontend previews and truthful read-only surfaces. Production diagnostic scoring, CEFR placement, real lesson content, persistent lesson attempts, spaced-review scheduling, VAD/STT/tutor LLM/TTS, pronunciation feedback, adaptive planning and a learner-connected pack registry remain unimplemented or blocked. No cloud backend, mandatory authentication, cloud AI or audio upload was introduced.
