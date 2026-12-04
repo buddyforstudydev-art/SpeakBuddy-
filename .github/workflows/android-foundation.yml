@@ -90,6 +90,9 @@ jobs:
       - name: Local learner profile presentation regression tests
         run: npm run test:profile-presentation
 
+      - name: Learner pack availability regression tests
+        run: npm run test:learner-pack-availability
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 

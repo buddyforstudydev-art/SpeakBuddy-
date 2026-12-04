@@ -29,7 +29,7 @@
 | FE-05 | Vocabulary home, word detail and spaced-review UI | IMPLEMENTED — NOT VERIFIED | Demo vocabulary and clearly labelled demo scheduling |
 | FE-06 | Progress overview and skill detail | IMPLEMENTED — NOT VERIFIED | Metrics must be evidence-backed or explicitly sample/demo data |
 | FE-07 | Profile and Settings | IMPLEMENTED — NOT VERIFIED | Learning, audio, accessibility, privacy/data, storage and about |
-| FE-08 | Pack manager and local storage experience | IN PROGRESS | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
+| FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | NOT STARTED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | NOT STARTED | TalkBack, large fonts, touch targets, focus, reduced motion |
 | FE-11 | Frontend regression, integration tests and Android release-readiness handoff | NOT STARTED | CI + device tests reported separately |
@@ -317,10 +317,10 @@
 ### Ordered subtasks
 
 1. [TESTED] Inspect Runtime Lab manifest/installer boundaries and learner app storage architecture.
-2. [IN PROGRESS] Define and render a truthful learner-facing pack inventory that distinguishes embedded preview content, production lesson packs and model packs.
-3. [NOT STARTED] Add a Pack Manager route reachable from Settings → Downloads & Storage.
-4. [NOT STARTED] Add explicit empty, unavailable, blocked-by-licence and Android-runtime-required states without invented download or install progress.
-5. [NOT STARTED] Add tests for pack availability presentation rules if a pure data helper is introduced.
+2. [IMPLEMENTED — NOT VERIFIED] Added a typed learner-facing pack availability registry that distinguishes embedded preview content, production lesson packs and speech-model packs.
+3. [IMPLEMENTED — NOT VERIFIED] Added the Pack Manager route and linked it from Settings → Downloads & Storage.
+4. [IMPLEMENTED — NOT VERIFIED] Added explicit bundled-preview, not-integrated and blocked states; no invented download/install progress or actions.
+5. [IMPLEMENTED — NOT VERIFIED] Added regression tests to ensure the learner-facing pack inventory cannot expose install/remove actions before production integration and exact model/licence gates.
 6. [NOT STARTED] Run root TypeScript, ESLint, regression tests and Android/web bundle exports.
 7. [NOT STARTED] Update feature/architecture docs, implementation status, changelog and AI handoff.
 

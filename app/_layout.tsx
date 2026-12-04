@@ -32,6 +32,7 @@ function RootNavigator() {
         <Stack.Screen name="profile" />
         <Stack.Screen name="settings/index" />
         <Stack.Screen name="settings/[section]" />
+        <Stack.Screen name="packs/index" />
         <Stack.Screen name="dev/native-storage-check" />
         <Stack.Screen name="dev/speech-capture-check" />
       </Stack>

@@ -169,6 +169,7 @@ export default function SettingsSectionScreen() {
             <ProfileValueRow label="Model downloads" value="Blocked pending artifact and licence review" />
           </GlassCard>
           <StatePanel state="notice" title="Pack manager is not ready" description="The isolated AI Runtime Lab is separate from learner flows. All current model artifacts remain blocked pending exact metadata and redistribution approval. No download, pause, resume or delete control is shown here." />
+          <PrimaryButton label="Open Pack Manager" variant="secondary" onPress={() => router.push('/packs')} />
         </>
       ) : null}
 
