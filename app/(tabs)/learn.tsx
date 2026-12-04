@@ -166,6 +166,36 @@ export default function LearnScreen() {
             <AppText variant="bodyLarge">Words</AppText>
             <AppText variant="bodySmall" muted>Build useful everyday vocabulary</AppText>
           </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open sample vocabulary review"
+            onPress={() => router.push('/words/review')}
+            style={({ pressed }) => [
+              styles.quickCard,
+              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+            ]}
+          >
+            <View style={[styles.quickIcon, { backgroundColor: colors.glassStrong }]}>
+              <Ionicons name="layers-outline" size={22} color={colors.violet} />
+            </View>
+            <AppText variant="bodyLarge">Sample review</AppText>
+            <AppText variant="bodySmall" muted>Explore five sample words</AppText>
+          </Pressable>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Open learning progress"
+            onPress={() => router.navigate('/(tabs)/progress')}
+            style={({ pressed }) => [
+              styles.quickCard,
+              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
+            ]}
+          >
+            <View style={[styles.quickIcon, { backgroundColor: colors.glassStrong }]}>
+              <Ionicons name="analytics-outline" size={22} color={colors.gold} />
+            </View>
+            <AppText variant="bodyLarge">Progress</AppText>
+            <AppText variant="bodySmall" muted>Review available learning evidence</AppText>
+          </Pressable>
         </View>
       </View>
 
@@ -208,8 +238,8 @@ const styles = StyleSheet.create({
   rowBetween: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   pathIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   pathCopy: { flex: 1, gap: 2 },
-  quickGrid: { flexDirection: 'row', gap: spacing.md },
-  quickCard: { flex: 1, borderWidth: 1, borderRadius: radius.lg, padding: spacing.card, gap: spacing.sm },
+  quickGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  quickCard: { flexGrow: 1, flexBasis: '45%', minWidth: 128, borderWidth: 1, borderRadius: radius.lg, padding: spacing.card, gap: spacing.sm },
   quickIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   buddyCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   buddyOrb: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
