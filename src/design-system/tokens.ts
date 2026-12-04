@@ -79,12 +79,14 @@ export const fontWeights = {
   caption: '500',
 } as const;
 
+/** Shared accessible button dimensions. Keep every interaction height at or above 48dp. */
 export const buttonSizes = {
   large: { minHeight: 56, paddingHorizontal: spacing.xl },
   medium: { minHeight: 52, paddingHorizontal: spacing.xl },
   compact: { minHeight: 48, paddingHorizontal: spacing.md },
 } as const;
 
+/** Semantic theme-aware card surfaces used by shared learner UI components. */
 export const cardSurfaces = {
   default: { background: 'glass', border: 'border', elevation: 'flat' },
   soft: { background: 'glassStrong', border: 'border', elevation: 'flat' },
