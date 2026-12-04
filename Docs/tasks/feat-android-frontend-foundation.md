@@ -433,3 +433,9 @@
 - [IMPLEMENTED — NOT VERIFIED] Root index loading/error states now use the shared accessible StatePanel, including a retry action that does not reset learner data.
 - [IMPLEMENTED — NOT VERIFIED] Empty native-language search now explains that no matching option was found and keeps Other language available.
 - [IMPLEMENTED — NOT VERIFIED] Theme contrast regression checks now cover background, raised, glass and glass-strong composited surfaces in both themes.
+
+
+### FE-11 navigation-copy audit — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Today’s “Explore your path” action now opens the Path route rather than Plan.
+- [IMPLEMENTED — NOT VERIFIED] Path and Lesson detail use neutral “Back” labels because either can be opened from more than one parent route.

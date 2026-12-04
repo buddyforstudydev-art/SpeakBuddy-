@@ -36,7 +36,7 @@ export default function LessonDetailScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <PrimaryButton label="Back to path" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to learning path" />
+        <PrimaryButton label="Back" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back" />
         <AppText variant="caption" muted>LESSON DETAILS · DEMO PREVIEW</AppText>
         <AppText variant="h1">{lesson.title}</AppText>
         <AppText muted>{lesson.objective}</AppText>

@@ -19,7 +19,7 @@ export default function LearningPathScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <PrimaryButton label="Back to Learn" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back" />
+        <PrimaryButton label="Back" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back" />
         <AppText variant="caption" muted>YOUR PATH</AppText>
         <AppText variant="h1">Build confidence step by step.</AppText>
         <AppText muted>

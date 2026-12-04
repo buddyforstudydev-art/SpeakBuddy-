@@ -128,7 +128,7 @@ export default function LearnScreen() {
           <PrimaryButton
             label="Explore your path"
             variant="secondary"
-            onPress={() => router.push('/plan')}
+            onPress={() => router.push('/path')}
           />
         </GlassCard>
       </View>
