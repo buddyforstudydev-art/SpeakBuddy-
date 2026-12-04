@@ -22,7 +22,8 @@
     "test:theme-contrast": "node scripts/test-theme-contrast.mjs",
     "test:demo-practice-library": "node scripts/test-demo-practice-library.mjs",
     "test:layout-contract": "node scripts/test-layout-contract.mjs",
-    "test:presentation-boundary": "node scripts/test-presentation-boundary.mjs"
+    "test:presentation-boundary": "node scripts/test-presentation-boundary.mjs",
+    "test:application-result": "node scripts/test-application-result.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
