@@ -825,3 +825,45 @@ FE-UX-05 is implemented and automated-source-tested, but remains IMPLEMENTED —
 - A single review cannot set retained or needs_relearning.
 - The engine never emits mastery, proficiency, score or CEFR values.
 - The existing sample review UI remains temporary and non-persistent.
+
+---
+
+## CONTENT-01 — Typed educational-content validation and pack preflight — 4 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED  
+**Scope:** Source-side structural validation and release-readiness preflight for reviewed, local-first content packs. This task does not author content, approve the proposed content specification, publish a pack, download assets or install a pack.
+
+### Ordered subtasks
+
+1. [TESTED] Inspect the proposed Educational Content Library Specification and existing content/domain contracts. Keep all unapproved fields, level allocations, content-count targets and licensing assumptions marked [PROPOSED] or [OPEN].
+2. [IMPLEMENTED — NOT VERIFIED] Add focused validators for vocabulary, grammar, lesson, exercise, phrase, speaking-task, assessment, conversation-scenario and dialogue records, including their documented cross-record/catalogue references.
+3. [IMPLEMENTED — NOT VERIFIED] Add content-source rights validation and versioned content-pack manifest validation.
+4. [IMPLEMENTED — NOT VERIFIED] Add pack preflight that requires successful structure checks, complete mandatory review results, source-rights decisions and measured asset size/SHA-256 agreement before returning `ready_for_pack_build`.
+5. [IMPLEMENTED — NOT VERIFIED] Add the end-to-end `validateSpeakBuddyContentPack` orchestration API. It requires explicitly declared content types, checks only their declared sections, joins validation/preflight results and does not report a pack as released or installed.
+6. [TESTED] Add and wire focused Node regression suites for each validator, content rights, manifest, preflight and end-to-end pack validation.
+7. [TESTED] Current head `67fc44093369814bfedadd152a0598aec3174d95`: TypeScript, ESLint, content validator suites (including the end-to-end pack pipeline), existing root regression suites, Android/web JS exports, Expo Doctor (18/18), Prebuild and SpeakBuddyAudio autolinking passed in workflow `47393256932`.
+8. [IN PROGRESS] Complete Gradle debug APK assembly and confirm artifact upload in workflow `47393256932`; do not mark this gate tested until GitHub reports a final successful run and artifact.
+9. [IMPLEMENTED — NOT VERIFIED] Synchronize implementation status, changelog, documentation index and AI handoff with the final CI conclusion.
+
+### Acceptance criteria
+
+- Each validator rejects malformed required fields, invalid enumerations and unresolved references within its defined contract.
+- Content categories are explicit; undeclared non-empty content sections are rejected rather than silently included.
+- Manifest schema/version, HTTPS source, checksum and size fields are structurally validated; no pack is downloaded by this task.
+- Content rights are explicit and tied to affected content; unclear/prohibited redistribution blocks pack-build readiness.
+- Every required content record has exactly one mandatory review result and every required asset has a safe relative path, expected/measured byte count and expected/measured SHA-256.
+- Incomplete review, missing rights, missing measurement, unsafe paths, mismatched bytes/hashes, missing references and failed validators block readiness.
+- The successful decision is only `ready_for_pack_build`; it does not imply release, installation or user availability.
+- The validators do not invent curriculum allocations, CEFR policy, scoring thresholds, review intervals, licensing permission or final schema approval.
+- No content download, learner-facing pack install, remote backend, cloud AI, audio upload, account, or new runtime dependency is introduced.
+
+### Validation record
+
+- [TESTED] Workflow `47393256932` passed Expo Doctor, TypeScript, ESLint, all configured root regression suites including content validation and pack orchestration, Android/web JS exports, Android SDK setup, Expo Prebuild and native audio-module autolinking.
+- [IN PROGRESS] Gradle APK assembly is still running; artifact list is empty at this handoff update.
+- [OPEN] Full workflow conclusion and artifact upload must be confirmed.
+- [DEFERRED] Android device acceptance remains in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+### Next exact task
+
+Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 validator edge cases against the proposed content specification and update only discrepancies supported by the source contract. Do not connect validators to production download, publishing or learner flows until the content specification and pack-release policy are approved.
