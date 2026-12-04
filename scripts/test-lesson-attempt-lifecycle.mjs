@@ -119,3 +119,75 @@ test('terminal attempts cannot accept more events and cannot store speech or raw
   assert.equal(Object.hasOwn(attempt, 'transcript'), false);
   assert.equal(Object.hasOwn(attempt, 'audioUri'), false);
 });
+test('replays an ordered local event history deterministically, including interruptions', () => {
+  const events = [
+    { type: 'activity_started', eventId: 'p1', occurredAt: '2026-12-04T10:01:00Z', activityId: 'objective-intro' },
+    { type: 'activity_checkpointed', eventId: 'p2', occurredAt: '2026-12-04T10:02:00Z', activityId: 'objective-intro', checkpointSequence: 1 },
+    { type: 'attempt_interrupted', eventId: 'p3', occurredAt: '2026-12-04T10:03:00Z' },
+    { type: 'attempt_resumed', eventId: 'p4', occurredAt: '2026-12-04T10:04:00Z' },
+    { type: 'activity_checkpointed', eventId: 'p5', occurredAt: '2026-12-04T10:05:00Z', activityId: 'objective-intro', checkpointSequence: 2 },
+    { type: 'activity_completed', eventId: 'p6', occurredAt: '2026-12-04T10:06:00Z', activityId: 'objective-intro' },
+  ];
+  const input = {
+    definition: {
+      attemptId: 'attempt-replay',
+      lessonId: 'lesson-greetings',
+      lessonVersion: '1.0',
+      startedAt: '2026-12-04T10:00:00Z',
+      activities: [{ id: 'objective-intro', required: true }],
+    },
+    events,
+  };
+  const first = moduleContext.exports.replayLessonAttempt(input);
+  const second = moduleContext.exports.replayLessonAttempt(input);
+  assert.equal(first.appliedEventCount, 6);
+  assert.equal(first.duplicateEventCount, 0);
+  assert.equal(first.attempt.status, 'in_progress');
+  assert.equal(first.attempt.activities[0].checkpointSequence, 2);
+  assert.equal(first.attempt.activities[0].status, 'completed');
+  assert.deepEqual(JSON.parse(JSON.stringify(second)), JSON.parse(JSON.stringify(first)));
+});
+
+test('replayed event history safely ignores exact duplicate delivery', () => {
+  const start = {
+    attemptId: 'attempt-duplicate-history',
+    lessonId: 'lesson-greetings',
+    lessonVersion: '1.0',
+    startedAt: '2026-12-04T10:00:00Z',
+    activities: [{ id: 'objective-intro', required: true }],
+  };
+  const event = {
+    type: 'activity_started', eventId: 'duplicate-history-event',
+    occurredAt: '2026-12-04T10:01:00Z', activityId: 'objective-intro',
+  };
+  const result = moduleContext.exports.replayLessonAttempt({
+    definition: start, events: [event, event],
+  });
+  assert.equal(result.appliedEventCount, 1);
+  assert.equal(result.duplicateEventCount, 1);
+  assert.equal(result.attempt.currentActivityId, 'objective-intro');
+});
+
+test('event replay rejects out-of-order and event-ID-conflicting histories', () => {
+  const definition = {
+    attemptId: 'attempt-invalid-history',
+    lessonId: 'lesson-greetings',
+    lessonVersion: '1.0',
+    startedAt: '2026-12-04T10:00:00Z',
+    activities: [{ id: 'objective-intro', required: true }, { id: 'guided-practice', required: true }],
+  };
+  const first = {
+    type: 'activity_started', eventId: 'history-event',
+    occurredAt: '2026-12-04T10:02:00Z', activityId: 'objective-intro',
+  };
+  const earlier = {
+    type: 'activity_completed', eventId: 'history-complete',
+    occurredAt: '2026-12-04T10:01:00Z', activityId: 'objective-intro',
+  };
+  assert.throws(() => moduleContext.exports.replayLessonAttempt({
+    definition, events: [first, earlier],
+  }), /chronological order/);
+  assert.throws(() => moduleContext.exports.replayLessonAttempt({
+    definition, events: [first, { ...first, activityId: 'guided-practice' }],
+  }), /cannot be reused/);
+});

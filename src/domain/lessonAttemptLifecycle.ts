@@ -346,3 +346,34 @@ export function applyLessonAttemptEvent(
   };
   return { outcome: 'applied', attempt: nextAttempt };
 }
+export type ReplayLessonAttemptInput = Readonly<{
+  definition: StartLessonAttemptInput;
+  events: readonly LessonAttemptEvent[];
+}>;
+
+export type ReplayLessonAttemptResult = Readonly<{
+  attempt: LessonAttemptSnapshot;
+  appliedEventCount: number;
+  duplicateEventCount: number;
+}>;
+
+/**
+ * Rebuilds an attempt from its initial immutable lesson configuration and
+ * ordered local event history. Duplicate event delivery is counted but
+ * cannot change the reconstructed state.
+ */
+export function replayLessonAttempt(
+  input: ReplayLessonAttemptInput,
+): ReplayLessonAttemptResult {
+  if (!Array.isArray(input.events)) throw new Error('Lesson attempt event history must be an array.');
+  let attempt = startLessonAttempt(input.definition);
+  let appliedEventCount = 0;
+  let duplicateEventCount = 0;
+  for (const event of input.events) {
+    const result = applyLessonAttemptEvent(attempt, event);
+    attempt = result.attempt;
+    if (result.outcome === 'applied') appliedEventCount += 1;
+    else duplicateEventCount += 1;
+  }
+  return { attempt, appliedEventCount, duplicateEventCount };
+}
