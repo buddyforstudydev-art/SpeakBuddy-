@@ -934,3 +934,25 @@ Gradle debug APK assembly is still in progress. Do not claim artifact upload or 
 2. Perform manual Android device/emulator visual and accessibility review when the test environment is available; do not infer it from CI.
 3. Keep current UX guardrails: no fake vocabulary mastery/review dates, no fabricated progress metrics, no profile edit controls, no fake Settings switches, and no microphone/AI/network functionality.
 4. Continue any further visual issues discovered by the device review as a new ordered branch task with acceptance criteria and focused tests.
+
+
+---
+
+# FE-11 Android release-readiness continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest code commit:** `999ce5a3085cf6abfcc63e4a1957d6ffead07640`  
+**Latest documentation commit before this runbook update:** `d3c333a137352c6e5032ea7a61b02e19022d991d`  
+**Combined CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357
+
+FE-UX-01 through FE-UX-05 are source-implemented and their automated contracts pass. The combined CI passed TypeScript, ESLint, all root regression suites, route/accessibility/layout/contrast, Android/web JavaScript exports, Expo Prebuild and SpeakBuddyAudio autolinking. At the latest verified check, Gradle debug APK assembly was still active and the artifact list was empty. Do not claim APK success without the completed workflow and downloadable `speakbuddy-android-debug` artifact.
+
+## Next exact task
+
+1. Confirm workflow 47345313357 completes successfully and that the debug APK artifact is present.
+2. Follow `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md` for install, cold launch, all-route smoke checks, light/dark theme, 200% font scale, keyboard/safe-area, TalkBack, reduced motion, synthetic SQLite process restart and privacy checks.
+3. Record device model, Android version, RAM tier, tested commit, pass/fail and redacted issue evidence. Do not use real learner speech or personal information.
+4. Keep Tier L/Tier M native capture feasibility separate from normal learner functionality and do not claim VAD/STT/LLM/TTS or scoring readiness.
+5. Update FE-11 only with observed test evidence. Manual device and accessibility gates cannot be closed from GitHub CI alone.
+
+No merge to `main`, production deployment, audio upload, cloud account or new runtime integration is authorized by this handoff.

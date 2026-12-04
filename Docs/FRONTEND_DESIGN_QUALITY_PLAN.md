@@ -35,7 +35,7 @@ Bring the learner frontend to a cohesive, production-quality visual and interact
 | FE-UX-02 | IMPLEMENTED — NOT VERIFIED | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
 | FE-UX-03 | IMPLEMENTED — NOT VERIFIED | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
 | FE-UX-04 | IMPLEMENTED — NOT VERIFIED | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
-| FE-UX-05 | IN PROGRESS | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
+| FE-UX-05 | IMPLEMENTED — NOT VERIFIED | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
 
 ## 5. Cross-cutting visual acceptance
 
@@ -132,3 +132,11 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [TESTED] Combined CI run 47345313357 passed TypeScript, ESLint, the FE-UX-05 evidence/profile/settings contract and all FE-UX-01–05 plus existing root regression/route/accessibility/layout/contrast tests.
 - [TESTED] Android/web JS exports, Expo Prebuild and native speech-module autolinking passed.
 - [IN PROGRESS] Gradle APK assembly remains active. [BLOCKED] Physical-device visual/accessibility checks remain open.
+
+
+## FE-UX-05 combined verification and FE-11 release gate — 4 December 2026
+
+- [TESTED] Combined workflow 47345313357 passed TypeScript, ESLint, all FE-UX-01–05 contract tests and root regression suites, route/accessibility/layout/contrast checks, Android/web JS exports, Expo Prebuild and native speech-module autolinking.
+- [IN PROGRESS] Gradle APK assembly and artifact upload remain the final automated native-build gate.
+- [BLOCKED] Physical Android visual review, TalkBack, 200% font scaling, keyboard/safe-area, SQLite process restart and Tier L/Tier M device validation remain open.
+- The step-by-step execution checklist is in `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.

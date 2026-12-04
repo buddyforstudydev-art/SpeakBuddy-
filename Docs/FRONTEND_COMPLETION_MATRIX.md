@@ -129,8 +129,9 @@ A route is production-integrated only when approved behaviour and typed data con
 ## FE-UX-04 and FE-UX-05 visual implementation status — 4 December 2026
 
 - FE-UX-04 practice screens have a source-level visual refinement and a new route/content/privacy contract test. Workflow 47343516014 passed TypeScript, ESLint, that test, all existing regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking; APK assembly remains in progress.
-- FE-UX-05 is now in audit-complete/planning state for Words, Review, Progress, skill detail, Me, Profile and Settings. Source work has not started yet.
-- FE-UX-05 must retain the existing sample vocabulary and review semantics, evidence-first “not yet measured” status, read-only device-local profile, Android system-derived accessibility values and informational-only unavailable settings.
+- FE-UX-05 source work is implemented on this branch: Words, Review, Progress, skill detail, Me, Profile and Settings use the refined shared presentation hierarchy.
+- FE-UX-05 preserves the sample vocabulary/review boundary, evidence-first “not yet measured” status, read-only device-local profile, Android system-derived accessibility values and informational-only unavailable settings.
+- Combined workflow 47345313357 passed all source/regression/Android-web export/Prebuild/autolinking gates; Gradle APK assembly remains active. See `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md` for manual device sign-off.
 
 
 ## FE-UX-05 — Vocabulary, Progress, Profile and Settings visual refinement — 4 December 2026

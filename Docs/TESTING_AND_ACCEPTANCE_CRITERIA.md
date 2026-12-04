@@ -188,21 +188,24 @@ Do not report these as achieved until a reproducible evaluation run produces res
 ## 9. Current feature-branch verification record — 4 December 2026
 
 **Branch:** `feat/android-frontend-foundation`  
-**Source commit:** `66000a622f98b05ff8e6b8bdbbbd4c9b9d7dfc16`  
-**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47328382388
+**Code commit:** `999ce5a3085cf6abfcc63e4a1957d6ffead07640`  
+**Documentation head:** `d3c333a137352c6e5032ea7a61b02e19022d991d`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357
 
 The current workflow has passed:
 
 - Expo Doctor, TypeScript and ESLint.
 - Onboarding and navigation-guard regression suites.
-- Demo learning, practice, grammar library, vocabulary and progress regression suites.
+- FE-UX-03 learner experience, FE-UX-04 Practice experience and FE-UX-05 learner evidence/Profile/Settings contracts.
+- Deterministic demo learning, practice, grammar, vocabulary and progress tests.
 - Local profile presentation and learner pack availability suites.
 - Shared accessibility and layout/interaction contract suites.
-- Expo Router route registry and design-token contrast suites.
+- Presentation/Application dependency-boundary and typed Result/error tests.
+- Expo Router route registry, theme contrast and design-system contracts.
 - Android and web JavaScript bundle exports.
 - Android SDK/toolchain setup, Expo Prebuild and SpeakBuddyAudio autolinking.
 
-**Still running:** Android Gradle debug APK assembly. Artifact upload is pending. Do not mark native packaging for this source commit as passed until the workflow completes successfully.
+**Still running at last check:** Android Gradle debug APK assembly. Artifact upload is pending. Do not mark native packaging as passed until the workflow completes and the `speakbuddy-android-debug` artifact is visible.
 
 ### Manual/system gates — still open
 
@@ -210,14 +213,14 @@ The current workflow has passed:
 - [ ] TalkBack focus order, group announcements, state announcements and action labels.
 - [ ] System font scale up to 200% across all routes with no clipped or inaccessible content.
 - [ ] Light/dark visual contrast checked on actual composited surfaces, not only base semantic tokens.
-- [ ] Reduced-motion behaviour checked with the Android system preference enabled.
-- [ ] Keyboard overlap, back navigation, top/bottom safe areas and resize behaviour checked on device.
-- [ ] SQLite process restart and database recovery test completed.
+- [ ] Reduced-motion behaviour checked with Android system preference enabled.
+- [ ] Keyboard overlap, Back navigation, top/bottom safe areas and resize behaviour checked on device.
+- [ ] Synthetic SQLite process restart and database recovery test completed.
 - [ ] Offline, low-storage, permission-denied and app lifecycle checks.
-- [ ] Native audio capture on representative Tier L and Tier M hardware.
+- [ ] Native audio capture on representative Tier L and Tier M hardware (separate feasibility gate).
 - [ ] Privacy/network inspection confirms no audio/transcript leakage.
 
-Automated source checks are not a substitute for TalkBack or physical-device acceptance.
+Follow `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md` and record real device/version evidence. Automated source checks are not a substitute for TalkBack or physical-device acceptance.
 
 
 ## 10. Application boundary and async resource verification — 4 December 2026

@@ -41,7 +41,7 @@
 
 ## Active task — FE-01 shared UI system and navigation shell
 
-**Status:** IN PROGRESS
+**Status:** IMPLEMENTED — NOT VERIFIED
 
 ### Ordered subtasks
 
@@ -49,8 +49,8 @@
 2. [IMPLEMENTED — NOT VERIFIED] Added SectionHeader, OptionCard, ProgressBar and StatePanel; enhanced PrimaryButton variants/loading/accessibility; updated AppText scaling; refined Screen keyboard/safe-area behaviour.
 3. [IMPLEMENTED — NOT VERIFIED] Applied 200% text scaling support, labelled roles/states, 48dp minimum primary controls and tab accessibility labels; device/TalkBack checks remain open.
 4. [IMPLEMENTED — NOT VERIFIED] Preserved five approved tabs, added icon pill active state, explicit labels and keyboard hide behaviour; onboarding guards retained.
-5. [IN PROGRESS] Root Android foundation CI run 47303751731 is running; local validation unavailable because repository network access is unavailable in this runtime.
-6. [NOT STARTED] Documentation synchronization is in progress; record CI result when it completes.
+5. [TESTED] The combined Android foundation workflow 47345313357 passed Expo Doctor, TypeScript, ESLint, all root regression suites, all FE-UX-01–05 contracts, Android/web exports, Expo Prebuild and native audio autolinking; Gradle APK assembly remains active.
+6. [IMPLEMENTED — NOT VERIFIED] Documentation, runbook and handoff synchronized to the current feature-branch state.
 
 ### Acceptance criteria
 
@@ -416,10 +416,10 @@
 4. [IMPLEMENTED — NOT VERIFIED] Add saving, duplicate-submit protection and recoverable error state to diagnostic deferral.
 5. [IMPLEMENTED — NOT VERIFIED] Correct light-theme semantic text contrast and split gold text/icon accent from primary-button gold surface.
 6. [IMPLEMENTED — NOT VERIFIED] Add automated WCAG AA contrast tests for light/dark semantic text colours and primary button label contrast.
-7. [IN PROGRESS] Run latest full CI including route registry and theme contrast, TypeScript, lint, all domain regressions, Android/web export, Prebuild, autolinking and APK assembly.
-8. [NOT STARTED] Run visual QA across screens for light/dark theme, safe areas, keyboard overlap, long copy, font scaling, touch targets and focus order.
-9. [BLOCKED] Physical Android device testing, TalkBack, 200% system font scale, SQLite process-restart and Tier L/Tier M capture validation; these need a real Android device/emulator and are not inferred from CI.
-10. [NOT STARTED] Synchronize implementation status, README, changelog, UI/navigation documentation and AI handoff with final CI evidence.
+7. [IN PROGRESS] Combined CI run 47345313357 passed all source, regression, Android/web export, Prebuild and native autolinking steps; Gradle APK assembly and artifact upload remain pending.
+8. [NOT STARTED] Execute the route/theme/keyboard/font-scale visual QA with `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
+9. [BLOCKED] Physical Android device testing, TalkBack, 200% system font scale, SQLite process-restart and Tier L/Tier M capture validation require real Android hardware/emulator and must not be inferred from CI.
+10. [IMPLEMENTED — NOT VERIFIED] Synchronize implementation status, README, changelog, UI/navigation documentation, Android acceptance runbook and AI handoff with current CI evidence.
 
 ### FE-11 acceptance criteria
 
@@ -676,8 +676,8 @@ FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall until native build and man
 4. [IMPLEMENTED — NOT VERIFIED] Redesigned Role-play scenario cards around setting, learner goal, role/context and a clear text-preview action. Preserve repository scenario IDs and authored copy.
 5. [IMPLEMENTED — NOT VERIFIED] Redesigned the shared Session preview as a readable, turn-based dialogue layout with visually distinct authored Buddy prompt, temporary learner text and fixed sample Buddy reply. Keep explicit labels that distinguish demonstration lines from actual generated output.
 6. [IMPLEMENTED — NOT VERIFIED] Redesigned the Summary as a truthful preview-end state with next navigation actions; do not imply that typed text was assessed, stored, or responded to by a live model.
-7. [IMPLEMENTED — NOT VERIFIED] Established a restrained Buddy visual language using only existing icon and token primitives; bespoke artwork remains [PROPOSED] and unapproved using existing token/typography/icon primitives (name, speaker label, neutral companion mark and scripted-state label). Any bespoke character illustration, pose library or production brand asset remains [PROPOSED] and requires owner approval before creation/use.
-8. [IMPLEMENTED — NOT VERIFIED] Added focused regression contracts for the five routes, stable scenario links, scripted/demo markers, temporary response handling and the absence of microphone/audio/network/AI actions for the five routes, stable scenario links, explicit scripted/demo markers, temporary response handling, and absence of microphone/audio/network/AI inference actions.
+7. [IMPLEMENTED — NOT VERIFIED] Established a restrained Buddy visual language using existing icon/token primitives, speaker labels and scripted-state labels. Bespoke character artwork or pose libraries remain [PROPOSED] and require product-owner approval.
+8. [IMPLEMENTED — NOT VERIFIED] Added focused regression contracts for five routes, stable scenario links, scripted/demo markers, temporary response handling and absence of microphone/audio/network/AI inference actions.
 9. [TESTED] Combined CI run 47345313357 passed TypeScript, ESLint, all FE-UX-01–05 contract/regression suites, Android/web exports, Expo Prebuild and SpeakBuddyAudio autolinking on branch head 999ce5a3085cf6abfcc63e4a1957d6ffead07640; Gradle APK assembly remains in progress.
 10. [IMPLEMENTED — NOT VERIFIED] Synchronized the speaking UX specification, implementation status, design-quality plan, changelog and AI handoff.
 
@@ -718,7 +718,7 @@ Manual device visual/accessibility gates remain separate from CI.
 - [IMPLEMENTED — NOT VERIFIED] Summary presents a preview-end state, lists what the sample included, and states that no session result was recorded.
 - [IMPLEMENTED — NOT VERIFIED] A restrained Buddy mark uses the existing chat icon, violet token and speaker label. No character artwork, external asset, personality lore or new runtime capability was added.
 - [IMPLEMENTED — NOT VERIFIED] Added `test:practice-experience-contract` to Android foundation CI. It checks five destinations, stable scenario IDs, authored dialogue, temporary text boundaries and absence of microphone/audio/network actions.
-- [IN PROGRESS] CI run 47343516014 is validating the code and corrected test commits. No automated pass is claimed until this run completes.
+- [TESTED] Combined run 47345313357 passed the practice-experience contract, deterministic practice scenarios and full root regression set; APK assembly remains pending.
 - [BLOCKED] Physical Android dark/light visual QA, TalkBack, large-font, keyboard, focus, safe-area and touch-target checks remain deferred pending device availability.
 
 FE-UX-04 remains IMPLEMENTED — NOT VERIFIED overall until CI and manual device acceptance gates are separately confirmed.
@@ -728,7 +728,7 @@ FE-UX-04 remains IMPLEMENTED — NOT VERIFIED overall until CI and manual device
 
 - CI run 47343119321 passed TypeScript, ESLint and the existing regression groups but exposed two overly strict string assertions in the new practice UI contract. The actual app labels were already accurate; the assertions expected earlier wording variants.
 - [IMPLEMENTED] Updated the test contract to match the exact user-facing labels in commit `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7`.
-- [IN PROGRESS] Run 47343516014 passed TypeScript, ESLint, the corrected practice UI contract, all regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly remains active and artifact upload has not yet occurred.
+- [TESTED] Combined run 47345313357 passed TypeScript, ESLint, the corrected practice UI contract, all regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly remains active and artifact upload has not yet occurred.
 
 
 
