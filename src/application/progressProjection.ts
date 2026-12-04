@@ -72,6 +72,12 @@ export function buildProgressProjection(input: ProgressProjectionInput): Progres
 
   const observedAt = new Date(Date.parse(input.observedAt)).toISOString();
   assertUniqueEvidenceIds(input.evidenceCandidates);
+  const declaredCompetencies = new Set(input.competencyIds);
+  for (const candidate of input.evidenceCandidates) {
+    if (!declaredCompetencies.has(candidate.competencyId)) {
+      throw new Error('Evidence references a competency not declared in the progress projection.');
+    }
+  }
   const lessonActivityCompletion = summarizeLessonActivityCompletion({
     attempts: input.attempts,
     assignments: input.assignments,
