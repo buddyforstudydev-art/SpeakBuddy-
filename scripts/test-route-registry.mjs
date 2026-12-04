@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 const routeFiles = [
@@ -72,4 +73,67 @@ test('learner-tab access uses the shared accessible panel while checking local p
   assert.match(tabsLayout, /state="error"/);
   assert.match(tabsLayout, /actionLabel="Try again"/);
   assert.doesNotMatch(tabsLayout, /ActivityIndicator/);
+});
+
+function collectScreenFiles(directory, prefix = '') {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const relative = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const absolute = new URL(relative, `file://${directory.replaceAll('\\\\', '/')}/`);
+    if (entry.isDirectory()) {
+      return collectScreenFiles(fileURLToPath(absolute), relative);
+    }
+    if (entry.isFile() && entry.name.endsWith('.tsx') && !entry.name.startsWith('_')) {
+      return [{ relative, absolute: fileURLToPath(absolute) }];
+    }
+    return [];
+  });
+}
+
+function canonicalRoute(path) {
+  const pathname = path.split(/[?#]/, 1)[0] ?? path;
+  const segments = pathname
+    .split('/')
+    .filter(Boolean)
+    .filter((segment) => !(segment.startsWith('(') && segment.endsWith(')')))
+    .map((segment) => segment.startsWith(':') || /^\\[.+\\]$/.test(segment) ? ':id' : segment);
+  return segments.length ? `/${segments.join('/')}` : '/';
+}
+
+function routeFromScreenFile(relative) {
+  let route = relative.replaceAll('\\\\', '/').replace(/\\.tsx$/, '');
+  if (route === 'index') return '/';
+  if (route.endsWith('/index')) route = route.slice(0, -'/index'.length);
+  return canonicalRoute(`/${route}`);
+}
+
+test('literal navigation destinations resolve to an Expo Router screen', () => {
+  const appDirectory = fileURLToPath(new URL('../app/', import.meta.url));
+  const screenFiles = collectScreenFiles(appDirectory);
+  const availableRoutes = new Map(
+    screenFiles.map((screen) => [routeFromScreenFile(screen.relative), screen.relative]),
+  );
+  const missing = [];
+
+  for (const screen of screenFiles) {
+    const content = readFileSync(screen.absolute, 'utf8');
+    const patterns = [
+      /\\brouter\\.(?:push|replace|navigate)\\(\\s*(['"])(.*?)\\1/g,
+      /\\brouter\\.(?:push|replace|navigate)\\(\\s*(&#96;|\\x60)(.*?)\\1/g,
+      /<(?:Redirect|Link)\\b[^>]*?\\bhref=(['"])(.*?)\\1/g,
+    ];
+
+    for (const pattern of patterns) {
+      let match;
+      while ((match = pattern.exec(content)) !== null) {
+        const rawTarget = match[2].replace(/\\$\\{[^}]+\\}/g, ':id');
+        if (!rawTarget.startsWith('/')) continue;
+        const target = canonicalRoute(rawTarget);
+        if (!availableRoutes.has(target)) {
+          missing.push(`${screen.relative}: ${match[2]} -> ${target}`);
+        }
+      }
+    }
+  }
+
+  assert.deepEqual(missing, [], `Navigation targets without screen files:\\n${missing.join('\\n')}`);
 });
