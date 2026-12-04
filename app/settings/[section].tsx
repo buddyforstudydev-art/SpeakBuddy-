@@ -1,13 +1,14 @@
 import Constants from 'expo-constants';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { AccessibilityInfo, Platform, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Platform, useWindowDimensions } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { spacing } from '@/design-system/tokens';
@@ -96,11 +97,18 @@ export default function SettingsSectionScreen() {
 
   return (
     <Screen>
-      <View style={{ gap: spacing.sm }}>
-        <PrimaryButton label="Back to Settings" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Settings" />
-        <AppText variant="caption" muted>APP PREFERENCES</AppText>
-        <AppText variant="h1">{sectionTitles[section]}</AppText>
-      </View>
+      <PrimaryButton
+        size="compact"
+        label="Back to Settings"
+        variant="ghost"
+        onPress={() => router.back()}
+        accessibilityLabel="Go back to Settings"
+      />
+      <ScreenHeader
+        eyebrow="APP PREFERENCES"
+        title={sectionTitles[section]}
+        description="Current settings and capability availability for this area."
+      />
 
       {section === 'learning' ? (
         <>

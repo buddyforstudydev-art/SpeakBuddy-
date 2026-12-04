@@ -5,6 +5,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
@@ -23,13 +24,13 @@ export default function SettingsHomeScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <AppText variant="caption" muted>APP PREFERENCES</AppText>
-        <AppText variant="h1">Settings</AppText>
-        <AppText muted>Manage what is available in this version of SpeakBuddy.</AppText>
-      </View>
+      <ScreenHeader
+        eyebrow="APP PREFERENCES"
+        title="Settings"
+        description="Review device preferences and the capabilities available in this build."
+      />
 
-      <GlassCard style={styles.localNotice}>
+      <GlassCard variant="soft" style={styles.localNotice}>
         <Ionicons name="phone-portrait-outline" size={22} color={colors.gold} />
         <View style={styles.noticeCopy}>
           <AppText variant="h3">Device-local by design</AppText>
@@ -70,7 +71,6 @@ export default function SettingsHomeScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
   localNotice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   noticeCopy: { flex: 1, gap: spacing.xs },
   group: { gap: spacing.md },

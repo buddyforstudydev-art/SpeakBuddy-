@@ -1,12 +1,12 @@
 import { useCallback } from 'react';
 import { router } from 'expo-router';
-import { View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
@@ -19,12 +19,12 @@ export default function ProfileScreen() {
 
   return (
     <Screen>
-      <View style={{ gap: spacing.sm }}>
-        <PrimaryButton label="Back to Me" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Me" />
-        <AppText variant="caption" muted>YOUR PROFILE</AppText>
-        <AppText variant="h1">Your learning preferences.</AppText>
-        <AppText muted>These are the answers saved during first-launch setup.</AppText>
-      </View>
+      <PrimaryButton label="Back to Me" size="compact" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Me" />
+      <ScreenHeader
+        eyebrow="YOUR PROFILE · DEVICE LOCAL"
+        title="Your learning preferences."
+        description="These are the answers saved during first-launch setup."
+      />
 
       {state.status === 'loading' ? (
         <StatePanel state="loading" title="Loading profile" description="Reading your local learner profile." />
@@ -38,11 +38,12 @@ export default function ProfileScreen() {
         />
       ) : summary ? (
         <>
-          <StatePanel
-            state="notice"
-            title="Stored on this device"
-            description="This is a local learner profile, not a registered cloud account. Editing and plan recalculation are not available in this build."
-          />
+          <GlassCard variant="soft" style={{ gap: spacing.xs }}>
+            <AppText variant="caption" muted>DEVICE-LOCAL PROFILE</AppText>
+            <AppText variant="bodySmall" muted>
+              This is stored on this device, not a cloud account. Editing and plan recalculation are not available in this build.
+            </AppText>
+          </GlassCard>
           <GlassCard>
             <ProfileValueRow label="Learning goal" value={summary.goal} />
             {summary.goalDetail ? <ProfileValueRow label="Additional goal detail" value={summary.goalDetail} /> : null}

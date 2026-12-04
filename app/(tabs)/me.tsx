@@ -37,7 +37,7 @@ export default function MeScreen() {
           onAction={retry}
         />
       ) : summary ? (
-        <GlassCard>
+        <GlassCard variant="raised">
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <Ionicons name="person-circle-outline" size={42} color="#8B7BFF" />
             <View style={{ flex: 1, gap: 2 }}>
