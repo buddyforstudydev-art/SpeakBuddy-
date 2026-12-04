@@ -1072,3 +1072,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - [IN PROGRESS] Gradle debug APK assembly remains active; no final conclusion or artifact upload is available yet.
 - Keep FE-15 disconnected from SQLite and learner UI until the logical event/attempt/assignment schema and evidence presentation policy are approved.
 - Next exact step: confirm the final workflow conclusion and APK artifact, then continue the next unblocked source-side task.
+
+
+## Continuation checkpoint — FE-16
+
+- Active branch: `feat/android-frontend-foundation`.
+- FE-16 hardens `src/domain/applicationError.ts` with `isApplicationError(value)`, strict top-level/context allowlists and runtime validation in `createApplicationError`.
+- Regression coverage added in `scripts/test-application-result.mjs`; the existing Android foundation workflow already invokes `npm run test:application-result`.
+- Source commit: `989abdae23084e83a7e4854ef80515f8779dfb10`; test commit: `c3a60c3c11e0e5cb0d52fec564e614b8e0d72cc9`.
+- FE-16 remains IMPLEMENTED — NOT VERIFIED until the newly triggered workflow completes.
+- Do not add retry loops, exponential backoff, telemetry, correlation-ID generation, or recovery screens based on the proposed error-handling document alone.
+- Continue to keep Android Studio/device-only acceptance in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
