@@ -136,3 +136,12 @@ All notable project changes are documented here.
 - FE-UX-02 introduced a reusable ScreenHeader and migrated all five learner tab roots. Tab spacing and selected-icon treatment were refined without changing route names, labels or order.
 - CI run 47339640464 passed source-level checks, regression suites (including header/tab contracts), Android/web exports, Expo Prebuild and native module autolinking; debug APK assembly remains pending.
 - Started FE-UX-03 to improve Today, Path, Plan and Lesson UI while preserving deterministic preview-data semantics and the no-fake-progress/no-fake-speech constraints.
+
+
+## Core learner experience visual redesign — 2026-12-04
+
+- Today now emphasizes one sample next step, the saved daily-goal preference, Path preview and quick-practice shortcuts; removed the misleading zero-percent sample progress indicator.
+- Path now presents four weeks as grouped connected sequences with real preview availability and recommendation reasons.
+- Plan overview is a fixed sample outline with weekly summaries.
+- Lesson detail/player/summary now use clearer hierarchy and focused activity presentation while preserving six deterministic demo activity types, temporary answers and no learner score/progress claims.
+- Added `test:learning-experience-contract` to Android foundation CI. Run 47341654669 passed TypeScript, ESLint, the new contract and all root regression/route/accessibility/contrast suites, plus Android/web JS exports. Android SDK/native build steps remain in progress.

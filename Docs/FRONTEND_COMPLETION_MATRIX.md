@@ -113,3 +113,14 @@ A route is production-integrated only when approved behaviour and typed data con
 - [TESTED] CI run 47333659567 passed TypeScript, ESLint, all learner regression suites, accessibility/layout, dependency-boundary, typed error/result, route and contrast tests, Android/web exports, Android SDK setup, Expo Prebuild and speech-module autolinking.
 - [IN PROGRESS] Android debug APK assembly; artifact upload pending. Verify the linked run before recording a successful artifact.
 - [OPEN] Physical-device install, TalkBack, 200% font scale, keyboard/safe-area visual QA, SQLite process restart, offline/low-storage, privacy network inspection and Tier L/Tier M audio remain manual gates.
+
+
+## FE-UX-03 learner experience visual refinement — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Today presents the sample next step as the primary action, displays the actual saved daily goal, links to the fixed sample Path and exposes practice shortcuts. The zero-percent sample progress bar was removed so no unearned learner-progress signal is displayed.
+- [IMPLEMENTED — NOT VERIFIED] Path uses source-backed four-week/week/lesson data, connected sequence markers and explicit content availability states. Only the included sample lesson exposes an open action.
+- [IMPLEMENTED — NOT VERIFIED] Plan overview stays a fixed demonstration outline and shows weekly topic counts/rationales without a personalized plan claim.
+- [IMPLEMENTED — NOT VERIFIED] Lesson detail/player/summary present the six activity patterns with temporary input and truthful speech/AI boundaries; summary records no learner outcome.
+- [TESTED] CI run 47341654669 passed TypeScript, ESLint, learner-experience contract, all regression suites, route/accessibility/layout/contrast, application-boundary and design-system checks, plus Android/web JS exports.
+- [IN PROGRESS] Android SDK/native toolchain installation; native build and APK artifact steps remain to be confirmed.
+- [BLOCKED] Device visual/accessibility and physical Android lifecycle checks remain open until the product owner makes the device environment available.

@@ -32,7 +32,7 @@
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
-| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |\n| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | IN PROGRESS | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | NOT STARTED | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
+| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |\n| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | NOT STARTED | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -599,22 +599,22 @@ Device visual/accessibility gates remain separate from automated source checks.
 
 ## Active task — FE-UX-03 Today, Learning Path, Plan and Lesson experience — 4 December 2026
 
-**Status:** IN PROGRESS  
+**Status:** IMPLEMENTED — NOT VERIFIED  
 **Priority:** P0  
 **Scope:** Improve visual hierarchy and task focus across Today, Path, Plan, Lesson detail, Lesson Player and Lesson Summary. Use existing application preview facades and deterministic demo content. Do not introduce new learning-engine behaviour.
 
 ### Ordered subtasks
 
 1. [TESTED] Audit current Today/Path/Plan/lesson routes, preview application contracts, shared UI components and approved Today/Path/Lesson UI specifications.
-2. [IN PROGRESS] Redesign Today composition around one clear sample next step, the existing daily-goal preference, Path preview and quick-practice shortcuts. Keep the recommendation and any displayed sample content explicitly identified as preview data.
-3. [NOT STARTED] Redesign Path as a readable four-week journey with clear week grouping, visual sequence and content-availability states. Do not invent lesson completion, mastery, proficiency or plan progress.
-4. [NOT STARTED] Refine Plan overview into a clear fixed-outline summary and weekly breakdown. Retain the explicit non-personalized preview boundary.
-5. [NOT STARTED] Redesign Lesson detail with a strong objective/skill/duration hierarchy, six-step activity preview and a clear start action.
-6. [NOT STARTED] Redesign Lesson Player as a focused activity workspace with visible step context, readable prompt, activity-appropriate response control and clear continuation. Keep Repeat/Read Aloud text-only; no fake audio, microphone or speech feedback controls.
-7. [NOT STARTED] Redesign Lesson Summary as a sample-exploration completion state, listing the activities previewed without learner score, stored progress or inferred proficiency.
-8. [NOT STARTED] Add/extend layout and interaction contract tests for journey grouping, availability labels, lesson step navigation and honest preview/result semantics.
-9. [NOT STARTED] Run TypeScript, ESLint, all root regressions, route/accessibility/contrast checks and Android/web exports in CI.
-10. [NOT STARTED] Update the relevant UX specifications, implementation status, changelog and AI handoff.
+2. [IMPLEMENTED — NOT VERIFIED] Redesigned Today composition around one clear sample next step, the existing daily-goal preference, Path preview and quick-practice shortcuts. Keep the recommendation and any displayed sample content explicitly identified as preview data.
+3. [IMPLEMENTED — NOT VERIFIED] Redesigned Path as a readable four-week journey with clear week grouping, visual sequence and content-availability states. Do not invent lesson completion, mastery, proficiency or plan progress.
+4. [IMPLEMENTED — NOT VERIFIED] Refined Plan overview into a clear fixed-outline summary and weekly breakdown. Retain the explicit non-personalized preview boundary.
+5. [IMPLEMENTED — NOT VERIFIED] Redesigned Lesson detail with a strong objective/skill/duration hierarchy, six-step activity preview and a clear start action.
+6. [IMPLEMENTED — NOT VERIFIED] Redesigned Lesson Player as a focused activity workspace with visible step context, readable prompt, activity-appropriate response control and clear continuation. Keep Repeat/Read Aloud text-only; no fake audio, microphone or speech feedback controls.
+7. [IMPLEMENTED — NOT VERIFIED] Redesigned Lesson Summary as a sample-exploration completion state, listing the activities previewed without learner score, stored progress or inferred proficiency.
+8. [TESTED] Added focused layout/interaction contract tests for preview data, availability labels, lesson activity semantics and honest summary states. for journey grouping, availability labels, lesson step navigation and honest preview/result semantics.
+9. [TESTED] CI run 47341654669 passed TypeScript, ESLint, all root regression suites, route/accessibility/contrast checks and Android/web exports on source commit 7ced1acb140a9491d20405280cbebad7043774f0. Android native packaging remains in progress.
+10. [IMPLEMENTED — NOT VERIFIED] Synchronized the UI/UX specification, frontend completion matrix, implementation status, design-quality plan, backlog, changelog and AI handoff.
 
 ### Acceptance criteria
 
@@ -631,10 +631,27 @@ Device visual/accessibility gates remain separate from automated source checks.
 
 ### Validation gates
 
-- [ ] TypeScript and ESLint pass on the FE-UX-03 source commit.
-- [ ] Existing and new root regression suites pass.
-- [ ] Route registry, contrast and Android/web exports pass.
+- [x] TypeScript and ESLint passed in CI run 47341654669.
+- [x] Existing and new root regression suites passed, including the FE-UX-03 learner-experience contract.
+- [x] Route registry, contrast and Android/web JS exports passed.
 - [ ] Android dark/light visual review of all six surfaces.
 - [ ] TalkBack, large font, keyboard, safe-area, focus order and touch-target review.
 
 Device visual/accessibility gates remain separate from automated source checks.
+
+### FE-UX-03 implementation and verification record — 4 December 2026
+
+**Source:** `7ced1acb140a9491d20405280cbebad7043774f0`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47341654669
+
+- [IMPLEMENTED — NOT VERIFIED] Today now foregrounds the sample next step, preserves the saved daily goal, presents the four-week path as an outline and removes the misleading 0% sample progress bar.
+- [IMPLEMENTED — NOT VERIFIED] Path uses week groupings, connected sequence markers, rationale and actual `preview-available` / `content-not-in-preview` repository states.
+- [IMPLEMENTED — NOT VERIFIED] Plan is a fixed sample outline with week summaries; it does not imply diagnostic personalization or adaptive generation.
+- [IMPLEMENTED — NOT VERIFIED] Lesson detail presents the authored objective, skill, duration and six activity patterns with one clear start action.
+- [IMPLEMENTED — NOT VERIFIED] Lesson Player has an activity-focused prompt/response layout and step context. Repeat/Read Aloud remain text-only; text responses are still temporary.
+- [IMPLEMENTED — NOT VERIFIED] Summary reports only sample activities explored and explicitly states no learner result was recorded.
+- [TESTED] The new `test:learning-experience-contract` passed alongside the full existing TypeScript, lint, regression, route, accessibility, layout, contrast, application-boundary and design-system test set. Android and web JS exports also passed.
+- [IN PROGRESS] Android SDK platform/native toolchain installation remains active in the workflow; Prebuild/autolinking/APK assembly are not yet confirmed for this source head.
+- [BLOCKED] Real Android visual QA, TalkBack, 200% font scale, keyboard/focus, safe-area and device touch-target acceptance remain deferred pending device availability.
+
+FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall until native build and manual Android visual/accessibility acceptance are separately confirmed.

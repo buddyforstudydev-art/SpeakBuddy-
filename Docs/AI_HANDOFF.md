@@ -771,3 +771,33 @@ The ordered FE-UX-03 task checklist and acceptance criteria are recorded in `Doc
 ## Next exact implementation step
 
 Redesign the Today dashboard composition first around one sample next action, the saved daily-goal preference, a Path preview and quick-practice shortcuts. Then implement the four-week Path and fixed Plan presentation, followed by Lesson detail/player/summary. Add focused regression contracts before running the full Android foundation CI.
+
+
+---
+
+# FE-UX-03 learning-experience redesign — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Current source commit:** `7ced1acb140a9491d20405280cbebad7043774f0`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47341654669
+
+## FE-UX-03 source work
+
+- Today: sample next-step card, saved daily-goal preference, fixed Path entry and quick-practice shortcuts; removed the previous 0% sample-path progress bar.
+- Path: week groupings, connected sequence nodes, rationale and explicit preview-available/content-not-in-preview states from the existing data.
+- Plan: fixed four-week outline and readable weekly summaries; no generated personalization or adaptive plan.
+- Lesson detail: authored objective, skill focus, sample duration, six activity patterns and preview boundaries.
+- Lesson Player: focused activity prompt/response surface with step context and clear continuation; Repeat/Read Aloud remain text-only and text answers stay temporary.
+- Lesson Summary: lists the sample activities explored and states that no learner result was saved or scored.
+
+## Verification
+
+Run 47341654669 passed Expo configuration, TypeScript, ESLint, the new learner-experience UI contract, all existing root regression suites (onboarding, navigation, demo learning/practice/grammar/vocabulary/progress, profile, pack availability, accessibility, layout, application boundaries, typed results, route registry, theme contrast and design-system contracts), plus Android/web JavaScript exports.
+
+Android SDK platform/toolchain installation was still running at handoff time. Do not claim Prebuild, autolinking or APK assembly/artifact upload passed until the workflow concludes. Physical Android dark/light visual QA, TalkBack, 200% font scale, keyboard/focus, safe-area and touch-target checks remain blocked pending device availability.
+
+## Next exact task
+
+1. Confirm the final conclusion of run 47341654669 and record native build/artifact results.
+2. Keep FE-UX-03 marked IMPLEMENTED — NOT VERIFIED until device visual/accessibility acceptance is actually performed.
+3. Continue FE-UX-04: Practice, conversation-preview polish and Buddy identity. Preserve scripted conversation labels; do not add an actual microphone/LLM/STT/TTS path or unapproved Buddy artwork/assets.

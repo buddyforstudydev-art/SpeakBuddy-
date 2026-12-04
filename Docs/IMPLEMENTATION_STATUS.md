@@ -364,3 +364,19 @@ The app's routes, five-tab order, data boundaries, SQLite persistence and local-
 - [NOT STARTED] Path/Plan visual hierarchy, focused lesson workspace and truthful sample summary, plus focused regression coverage and documentation synchronization.
 
 No learning-engine behaviour, backend, AI inference, scoring, progress persistence or new routes are introduced by this visual workstream.
+
+
+## FE-UX-03 — Today, Path, Plan and Lesson experience — 4 December 2026
+
+**Source commit:** `7ced1acb140a9491d20405280cbebad7043774f0`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47341654669
+
+- [IMPLEMENTED — NOT VERIFIED] Today foregrounds the sample next action, saved daily-practice preference, four-week Path preview and practice shortcuts. The old 0% sample-path progress bar was removed.
+- [IMPLEMENTED — NOT VERIFIED] Path uses a four-week connected sequence with source-backed availability labels and recommendation reasons.
+- [IMPLEMENTED — NOT VERIFIED] Plan overview is a clear fixed sample outline with weekly summaries and no adaptive/personalized claim.
+- [IMPLEMENTED — NOT VERIFIED] Lesson detail presents authored objective/skill/duration and the six activity patterns; Lesson Player is a focused sample activity workspace; Summary lists previewed patterns without learner result/score claims.
+- [TESTED] TypeScript, ESLint, the new learner-experience UI contract, all root regression tests, accessibility/layout, application-boundary, route registry, theme contrast, design-system tests and Android/web JS exports passed in run 47341654669.
+- [IN PROGRESS] Android SDK platform/native toolchain installation is underway; Expo Prebuild, native speech autolinking and APK assembly remain to be confirmed for this head.
+- [BLOCKED] Physical Android visual review, TalkBack, 200% font scale, keyboard/safe-area, focus and touch-target checks remain deferred pending device availability.
+
+FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall; source and automated checks are not device acceptance.

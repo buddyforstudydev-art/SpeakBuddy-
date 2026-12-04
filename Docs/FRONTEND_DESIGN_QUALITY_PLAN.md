@@ -92,3 +92,11 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [IN PROGRESS] FE-UX-02 Gradle APK assembly is the remaining CI step; physical visual/accessibility acceptance remains blocked by the current device-test deferral.
 - [TESTED] FE-UX-03 audited the Today/Path/Plan/Lesson route and preview-data boundaries against the approved UI specifications.
 - [IN PROGRESS] FE-UX-03 visual redesign will use deterministic local preview content only; no real learner progress, score, personalized plan, speech inference or persistent attempt may be implied.
+
+
+## FE-UX-03 source and automated verification — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Redesigned Today, Path, Plan, Lesson detail, Lesson Player and Lesson Summary using the existing application preview facade and shared component system.
+- [TESTED] Workflow 47341654669 passed TypeScript, ESLint, the new learner-experience contract, all existing regression suites, route/accessibility/layout/contrast and design-system contracts, plus Android/web JS exports.
+- [IN PROGRESS] Android SDK platform/toolchain installation; native Prebuild, autolinking and APK packaging still need final confirmation.
+- [BLOCKED] Physical Android visual/accessibility validation remains deferred.

@@ -1,7 +1,7 @@
 # SpeakBuddy — Application UI/UX and Wireframe Specification
 
 **Document:** 6 — Application UI/UX and Wireframes  
-**Version:** 0.3  
+**Version:** 0.4  
 **Status:** Draft for product and design review  
 **Scope:** MVP learner experience, proposed web experience, and separately scoped admin experience  
 **Authority:** Speak Buddy — Product & Engineering Documentation Pack, Draft v0.1, 24 November 2026
@@ -1408,3 +1408,20 @@ The workflow's route-registry and theme-contrast tests are source-level checks. 
 | Version | Date | Change |
 |---|---|---|
 | 0.3 | 4 December 2026 | Added source implementation notes for FE-UX-02 shared tab-root headers and navigation-shell refinement. |
+
+
+## FE-UX-03 implementation notes — Today, Path, Plan and Lesson — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Today emphasizes one sample next action, the saved daily-practice preference, a fixed Path preview and practice shortcuts. The zero-percent sample-path progress indicator was removed because it could be mistaken for learner progress.
+- [IMPLEMENTED — NOT VERIFIED] The Path screen presents the authored four-week outline with grouped weeks, connected lesson sequence markers, recommendation rationales and actual `preview-available` / `content-not-in-preview` states.
+- [IMPLEMENTED — NOT VERIFIED] Plan overview presents a fixed sample outline and week summaries. It does not imply diagnostic personalization, adaptive generation or completion.
+- [IMPLEMENTED — NOT VERIFIED] Lesson detail presents authored objective, skill, duration and the six supported activity patterns. Lesson Player presents the active activity as a focused prompt/response workspace; Repeat and Read Aloud remain text-only previews.
+- [IMPLEMENTED — NOT VERIFIED] Lesson Summary identifies the sample activities explored and explicitly states no learner result was recorded. Text responses remain temporary and are not uploaded or persisted.
+- [TESTED] Run 47341654669 passed TypeScript, ESLint, learner-experience contract, all root regression suites, route/accessibility/layout/contrast, application-boundary/design-system tests and Android/web JavaScript exports.
+- [OPEN] Android native packaging and physical visual/accessibility checks remain pending; do not infer device acceptance from CI.
+
+### Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.4 | 4 December 2026 | Recorded FE-UX-03 screen-composition improvements and their demo-data boundaries. |
