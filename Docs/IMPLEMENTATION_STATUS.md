@@ -426,3 +426,28 @@ FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall; source and automated chec
 - [IN PROGRESS] Preparing a focused visual pass across these six areas while preserving sample vocabulary, evidence-first progress, read-only local profile and informational Settings boundaries.
 - [NOT STARTED] Source implementation, focused UI contract tests and full CI validation.
 - No mastery, due review, streak, skill score, CEFR result, profile mutation, fake Settings toggle, export/delete action or new network/data capability is to be introduced.
+
+
+## FE-UX-05 — Vocabulary, Progress, Profile and Settings — 4 December 2026
+
+**Source commits:** `abd2353b97dcc0f30f6abb9ce7dff437624e3458`, `c7b9bddc72f3801ec93200b43e0da72751ead9e0`, test commit `1ece5a0e00206598a073ecdb8d08376d6b138931`, follow-up fixes `5b751432cc7b0a6f4d868216dc84586d2663288f` and `999ce5a3085cf6abfcc63e4a1957d6ffead07640`.
+
+- [IMPLEMENTED — NOT VERIFIED] Words/search/detail/review have clearer sample-catalogue, meaning/example and temporary review hierarchy.
+- [IMPLEMENTED — NOT VERIFIED] Progress and skill detail present evidence-first “NOT YET MEASURED” states without synthetic scores or proficiency estimates.
+- [IMPLEMENTED — NOT VERIFIED] Me/Profile retain device-local read-only onboarding values with clearer profile hierarchy.
+- [IMPLEMENTED — NOT VERIFIED] Settings home and all six information sections use shared headers/compact surfaces while retaining actual Android text-scale/reduced-motion values and capability boundaries.
+- [IMPLEMENTED — NOT VERIFIED] Added `test:learner-evidence-settings-contract` to Android foundation CI.
+- [TESTED] Combined CI run 47345313357 passed TypeScript, ESLint, all FE-UX-01–05 contract tests and root regression suites, route/accessibility/layout/contrast, Android/web JS exports, Expo Prebuild and native module autolinking.
+- [IN PROGRESS] Gradle debug APK assembly remains active; artifact availability is not yet confirmed.
+- [BLOCKED] Physical Android visual/accessibility checks remain open.
+
+FE-UX-05 remains IMPLEMENTED — NOT VERIFIED overall until the APK workflow and manual device acceptance gates are complete.
+
+
+## Combined FE-UX-01 through FE-UX-05 verification — 4 December 2026
+
+- [TESTED] Run 47345313357 on branch commit `999ce5a3085cf6abfcc63e4a1957d6ffead07640` passed TypeScript, ESLint, design-system, navigation/header, learner-experience, practice-experience and learner evidence/profile/settings contract tests plus every existing root regression group.
+- [TESTED] Route registry, accessibility/layout, application-boundary, typed result, theme contrast and design-system tests passed.
+- [TESTED] Android and web JavaScript exports, Android SDK/toolchain, Expo Prebuild and SpeakBuddyAudio autolinking passed.
+- [IN PROGRESS] Gradle debug APK assembly is the final active CI step. No APK artifact has been confirmed as uploaded.
+- [BLOCKED] Manual Android dark/light visual review, TalkBack, 200% text scale, keyboard/focus, safe-area and physical touch-target acceptance remain open.

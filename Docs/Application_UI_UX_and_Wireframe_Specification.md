@@ -1425,3 +1425,16 @@ The workflow's route-registry and theme-contrast tests are source-level checks. 
 | Version | Date | Change |
 |---|---|---|
 | 0.4 | 4 December 2026 | Recorded FE-UX-03 screen-composition improvements and their demo-data boundaries. |
+
+
+## FE-UX-05 UI implementation status — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Vocabulary list/detail/review, Progress/skill detail, Me/Profile and Settings home/sections have been given a consistent presentation hierarchy using shared components.
+- [TESTED] Combined CI run 47345313357 passed TypeScript, ESLint, dedicated FE-UX-05 contract, all existing regression groups, route/accessibility/layout/contrast and Android/web exports. Expo Prebuild and native audio-module autolinking passed.
+- [OPEN] APK assembly/artifact upload and physical Android visual/accessibility review remain separate gates. This UI work does not implement Core-3000, spaced-repetition scheduling, progress scoring, profile editing, real settings mutations, microphone/audio or cloud services.
+
+### Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.5 | 4 December 2026 | Recorded FE-UX-05 vocabulary, evidence-progress, local profile and Settings presentation updates and their non-production boundaries. |

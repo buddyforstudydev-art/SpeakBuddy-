@@ -904,3 +904,33 @@ The full FE-UX-05 checklist and acceptance criteria are now in `Docs/tasks/feat-
 ## Next exact step
 
 First confirm the final conclusion/artifact state of run 47343516014. Then implement the FE-UX-05 visual slices and new contract tests in the same frontend branch. Do not mark device visual/accessibility gates complete without actually reviewing on an Android emulator/device.
+
+
+---
+
+# FE-UX-05 implementation and combined verification handoff — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest code head:** `999ce5a3085cf6abfcc63e4a1957d6ffead07640`  
+**Combined CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357
+
+## FE-UX-05 source work
+
+- Words list, word detail and sample review have been visually refined. Search, clear-search, sample status, word meaning/example/hint and one-word-at-a-time reveal remain local.
+- Progress overview and skill detail retain source-backed skill descriptions and “NOT YET MEASURED”. No invented scores, percentages, CEFR estimates, streaks or charts were introduced.
+- Me/Profile remain backed by the device-local onboarding profile and read-only. They use shared headers and compact local-storage messaging.
+- Settings home and six section routes use shared headers/compact surfaces. Android text scale and reduced-motion are still read from platform APIs; unavailable features remain informational.
+- Added `test:learner-evidence-settings-contract` and CI step for sample vocabulary, no-master/no-due review, evidence-first progress, read-only local profile and informational Settings boundaries.
+
+## Combined verification state
+
+Run 47345313357 passed Expo config, TypeScript, ESLint, all FE-UX-01 through FE-UX-05 UI contract tests and existing regressions, route/accessibility/layout, application-boundary, typed result, theme contrast, design-system tests, Android/web JS exports, Android SDK/native toolchain, Expo Prebuild and SpeakBuddyAudio autolinking.
+
+Gradle debug APK assembly is still in progress. Do not claim artifact upload or successful APK assembly until GitHub confirms the final job and artifact. Physical Android light/dark visual QA, TalkBack, 200% font scale, keyboard/focus, safe-area and touch-target checks remain unperformed and must stay open.
+
+## Remaining work
+
+1. Confirm the final conclusion and artifact list for run 47345313357.
+2. Perform manual Android device/emulator visual and accessibility review when the test environment is available; do not infer it from CI.
+3. Keep current UX guardrails: no fake vocabulary mastery/review dates, no fabricated progress metrics, no profile edit controls, no fake Settings switches, and no microphone/AI/network functionality.
+4. Continue any further visual issues discovered by the device review as a new ordered branch task with acceptance criteria and focused tests.

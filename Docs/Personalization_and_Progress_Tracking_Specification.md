@@ -1328,3 +1328,10 @@ The planned UI refinement of Vocabulary, Progress, Profile and Settings must not
 - Reminder scheduling, streak repair, export/deletion, cloud sync and other deferred capabilities must not be added as decorative or inactive controls.
 
 This note authorizes visual hierarchy improvements only; it does not approve new product or persistence behaviour.
+
+
+## FE-UX-05 frontend implementation note — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Refined Vocabulary, Progress, Me/Profile and Settings presentation without implementing production personalization, spaced repetition, learner evidence scoring, preference mutation or data deletion.
+- [TESTED] Run 47345313357 passed the dedicated FE-UX-05 UI contract and all combined regression/source checks through Android/web JS exports, Expo Prebuild and native module autolinking.
+- [IN PROGRESS] Native Gradle APK assembly is the remaining CI gate; manual Android visual/accessibility review remains open.

@@ -169,3 +169,11 @@ All notable project changes are documented here.
 - FE-UX-04 source/UI work is committed; the practice contract assertion wording was corrected in test commit `62e5dfdcb3b7bbe71ee1c027016ced2857bed0e7`.
 - Run 47343516014 passed TypeScript, ESLint, practice contract, root regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly remains active.
 - Audited Words, review, Progress, Profile and Settings for FE-UX-05. The next visual work will preserve sample vocabulary, no-mastery/no-due-review, evidence-first progress, read-only local profile and informational Settings boundaries.
+
+
+## FE-UX-05 vocabulary, progress, profile and Settings visual refinement — 2026-12-04
+
+- Refined Words list, word detail and sample review using shared ScreenHeader and compact sample-catalogue status. Sample responses remain temporary; no mastery or due schedule is generated.
+- Refined Progress and skill detail around evidence availability and “NOT YET MEASURED”, without invented scores or CEFR estimates.
+- Refined Me/Profile and Settings home/sections with clear device-local/read-only messaging and actual system-derived accessibility values.
+- Added `test:learner-evidence-settings-contract` to CI. Combined run 47345313357 passed TypeScript, ESLint, the new contract, all root regression/route/accessibility/layout/contrast suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly remains active; no APK artifact is claimed yet.

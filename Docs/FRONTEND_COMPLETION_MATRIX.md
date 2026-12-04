@@ -131,3 +131,13 @@ A route is production-integrated only when approved behaviour and typed data con
 - FE-UX-04 practice screens have a source-level visual refinement and a new route/content/privacy contract test. Workflow 47343516014 passed TypeScript, ESLint, that test, all existing regression suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking; APK assembly remains in progress.
 - FE-UX-05 is now in audit-complete/planning state for Words, Review, Progress, skill detail, Me, Profile and Settings. Source work has not started yet.
 - FE-UX-05 must retain the existing sample vocabulary and review semantics, evidence-first “not yet measured” status, read-only device-local profile, Android system-derived accessibility values and informational-only unavailable settings.
+
+
+## FE-UX-05 — Vocabulary, Progress, Profile and Settings visual refinement — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Words screen retains the sample bank (not Core-3000) and uses clearer search/list/review hierarchy. Word detail exposes authored meaning, example and hint; unavailable pronunciation/review features remain informational.
+- [IMPLEMENTED — NOT VERIFIED] Five-word review remains transient screen state and records no mastery, retention, review date or due queue.
+- [IMPLEMENTED — NOT VERIFIED] Progress/skill screens continue to show “NOT YET MEASURED” until valid evidence and deterministic evaluation are available.
+- [IMPLEMENTED — NOT VERIFIED] Me/Profile use local onboarding values and remain read-only. Settings sections retain actual Android font-scale/reduced-motion values; unavailable controls remain informational.
+- [TESTED] Combined CI run 47345313357 passed the new learner evidence/profile/settings contract, all previous FE-UX contract tests and full regression/route/accessibility/layout/contrast test groups, plus Android/web JS exports and native Prebuild/autolinking.
+- [IN PROGRESS] APK assembly remains the final CI step. [BLOCKED] Device visual/accessibility and lifecycle validation remain open.

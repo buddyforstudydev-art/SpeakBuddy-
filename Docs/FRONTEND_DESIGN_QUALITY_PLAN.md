@@ -124,3 +124,11 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [TESTED] FE-UX-04 workflow 47343516014 passed TypeScript, ESLint, practice UI contract, all root regression suites, route/accessibility/layout/contrast, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly is still active.
 - [TESTED] FE-UX-05 audited Words/search/review, word detail, Progress/skill detail, Me/Profile and Settings home/sections against the Personalization & Progress Tracking specification and existing application facades.
 - [IN PROGRESS] FE-UX-05 scope covers visual hierarchy only; sample vocabulary, evidence-first “not yet measured” states, read-only local profile and informative platform Settings remain unchanged.
+
+
+## FE-UX-05 implementation and combined automation — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Vocabulary list/detail/review, Progress/skill detail, Me/Profile and Settings home/section layouts have been refined using the existing application facades and shared components.
+- [TESTED] Combined CI run 47345313357 passed TypeScript, ESLint, the FE-UX-05 evidence/profile/settings contract and all FE-UX-01–05 plus existing root regression/route/accessibility/layout/contrast tests.
+- [TESTED] Android/web JS exports, Expo Prebuild and native speech-module autolinking passed.
+- [IN PROGRESS] Gradle APK assembly remains active. [BLOCKED] Physical-device visual/accessibility checks remain open.
