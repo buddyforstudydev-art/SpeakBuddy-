@@ -935,3 +935,11 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 - [IN PROGRESS] Workflow triggered by FE-16 source changes; confirm TypeScript, lint, focused test and full pipeline before marking tested.
 - [DEFERRED] Native lifecycle, permission, storage, migration, offline and process-kill failure injection remains in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+### FE-16 validation correction — 4 December 2026
+
+- [BLOCKED] First workflow attempt `47398214209` found a TypeScript narrowing error in the optional `feature` context field.
+- [IMPLEMENTED — NOT VERIFIED] Corrected the runtime guard's narrowing to the non-nullable feature union in commit `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`.
+- [IN PROGRESS] Re-run workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47398390133.
+- Keep FE-16 overall IMPLEMENTED — NOT VERIFIED until the corrected run passes.
