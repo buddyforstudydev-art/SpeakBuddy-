@@ -31,7 +31,7 @@
 | FE-07 | Profile and Settings | IMPLEMENTED — NOT VERIFIED | Learning, audio, accessibility, privacy/data, storage and about |
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
-| FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | NOT STARTED | TalkBack, large fonts, touch targets, focus, reduced motion |
+| FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IN PROGRESS | TalkBack, large fonts, touch targets, focus, reduced motion |
 | FE-11 | Frontend regression, integration tests and Android release-readiness handoff | NOT STARTED | CI + device tests reported separately |
 
 ## Active task — FE-01 shared UI system and navigation shell
@@ -370,3 +370,30 @@
 - [IMPLEMENTED] Added a 44dp back-action hit target and language-search no-result guidance.
 - [IMPLEMENTED] Corrected the footer copy to avoid promising profile editing.
 - [IMPLEMENTED] The approved five onboarding answers and SQLite persistence contract are unchanged.
+
+
+## Active task — FE-10 Cross-cutting accessibility and resilience
+
+**Status:** IN PROGRESS
+
+### Ordered subtasks
+
+1. [TESTED] Audit shared text, button, choice, progress, screen and state components plus learner route controls.
+2. [IN PROGRESS] Add semantic heading roles to shared typography and announce busy/error state consistently in StatePanel.
+3. [NOT STARTED] Audit remaining icon-only/pressable controls for accessible labels and practical touch targets.
+4. [NOT STARTED] Ensure choice collections announce a radio group, including sample listen-and-pick activities.
+5. [NOT STARTED] Review theme foreground/background tokens for readable hierarchy; avoid communicating status by colour alone.
+6. [NOT STARTED] Add focused component accessibility contract tests where testable without a native runtime.
+7. [NOT STARTED] Run full root TypeScript, ESLint, onboarding, navigation, demo data, pack and profile regression suites plus Android/web exports.
+8. [NOT STARTED] Record TalkBack, large-font, contrast and reduced-motion device checks as pending until executed on Android.
+
+### Acceptance criteria
+
+- H1/H2/H3/display content is exposed as heading semantics by default while explicit roles can override it.
+- Loading panels announce busy state politely; errors announce assertively; no repeated noisy announcements are introduced.
+- Every icon-only control has a clear accessibility label and at least a practical 44dp touch target or equivalent hitSlop.
+- Selection groups use radioGroup semantics and each option exposes selected/disabled state.
+- Progress controls expose min/max/current values.
+- System text scaling up to 200%, reduced motion preference, safe-area and keyboard behaviour remain intact.
+- Selected/error/success states are not conveyed only by colour.
+- Do not claim TalkBack or physical-device validation from CI or source inspection alone.
