@@ -56,8 +56,10 @@ function validateReferenceList(
 function validateCefrRange(value: unknown): boolean {
   if (typeof value !== 'string') return false;
   const normalized = value.trim().replace(/[–—]/g, '-').replace(/\s+to\s+/i, '-');
-  const parts = normalized.split('-').map((part) => part.trim());
-  return parts.length >= 1 && parts.length <= 2 && parts.every((part) => CEFR_LEVELS.includes(part));
+  if (CEFR_LEVELS.includes(normalized)) return true;
+  return CEFR_LEVELS.some((start) =>
+    CEFR_LEVELS.some((end) => normalized === start + '-' + end),
+  );
 }
 
 function validateAssessment(

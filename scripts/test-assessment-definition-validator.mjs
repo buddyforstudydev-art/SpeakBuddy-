@@ -48,6 +48,8 @@ test('accepts a structurally complete draft assessment definition', () => {
 
 test('accepts single-level CEFR and level ranges using supported levels', () => {
   assert.equal(validate([{ ...validAssessment, cefr_level_or_range: 'Pre-A1' }]).structurallyValid, true);
+  assert.equal(validate([{ ...validAssessment, cefr_level_or_range: 'Pre-A1-A1' }]).structurallyValid, true);
+  assert.equal(validate([{ ...validAssessment, cefr_level_or_range: 'Pre-A1 to A1' }]).structurallyValid, true);
   assert.equal(validate([{ ...validAssessment, cefr_level_or_range: 'A1 to A2' }]).structurallyValid, true);
   assert.equal(validate([{ ...validAssessment, cefr_level_or_range: 'B2–C1' }]).structurallyValid, true);
 });
