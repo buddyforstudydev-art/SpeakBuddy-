@@ -49,7 +49,8 @@ export default function LessonPlayerScreen() {
     );
   }
 
-  const activity = lesson.activities[activityIndex];
+  const activeLesson = lesson;
+  const activity = activeLesson.activities[activityIndex];
   const canCheck = activity.type === 'listen-and-pick'
     ? Boolean(choiceId)
     : answer.trim().length > 0;
@@ -86,8 +87,8 @@ export default function LessonPlayerScreen() {
   }
 
   function advance() {
-    if (activityIndex >= lesson.activities.length - 1) {
-      router.replace(`/lesson/summary/${lesson.id}`);
+    if (activityIndex >= activeLesson.activities.length - 1) {
+      router.replace(`/lesson/summary/${activeLesson.id}`);
       return;
     }
     setActivityIndex((index) => index + 1);
@@ -108,12 +109,12 @@ export default function LessonPlayerScreen() {
   return (
     <Screen>
       <View style={styles.header}>
-        <PrimaryButton label="Exit preview" variant="ghost" onPress={() => router.replace(`/lesson/${lesson.id}`)} />
+        <PrimaryButton label="Exit preview" variant="ghost" onPress={() => router.replace(`/lesson/${activeLesson.id}`)} />
         <AppText variant="caption" muted>LESSON PLAYER · DEMO ONLY</AppText>
-        <AppText variant="h1">{lesson.title}</AppText>
+        <AppText variant="h1">{activeLesson.title}</AppText>
         <ProgressBar
-          value={((activityIndex + 1) / lesson.activities.length) * 100}
-          label={`Preview step ${activityIndex + 1} of ${lesson.activities.length}`}
+          value={((activityIndex + 1) / activeLesson.activities.length) * 100}
+          label={`Preview step ${activityIndex + 1} of ${activeLesson.activities.length}`}
         />
       </View>
 
