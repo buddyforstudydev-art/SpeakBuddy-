@@ -18,3 +18,12 @@ All dates use the project team's local working date. This file records material 
 - Added a documentation index and this change history because neither file existed on the audited feature branch.
 - Updated implementation status, the active branch checklist, roadmap backlog and AI handoff to include CONTENT-01 and its verification boundary.
 - Kept Android Studio, emulator, physical-device, TalkBack, SQLite restart and Tier L/Tier M capture work in the deferred-work log.
+
+
+### FE-15 read-only progress projection — 4 December 2026
+
+- Added a pure application projection composing required lesson activity completion, caller-policy-driven evidence quality and competency evidence summaries.
+- Added focused tests for valid composition, completion/evidence separation, duplicate evidence IDs, timestamp validation, invalid attempt references and explicit empty state.
+- Registered the new test in the root Android foundation CI.
+- No persistence schema, learner UI, scoring, mastery, CEFR, streak or recommendation behavior was introduced.
+- CI workflow 47396233850 was running against the final CI-registration commit at the time of this entry; test and APK outcomes were not yet confirmed.
