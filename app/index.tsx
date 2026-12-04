@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { Redirect } from 'expo-router';
 
@@ -9,25 +8,15 @@ import { resolveInitialDestination, type InitialDestination } from '@/navigation
 
 export default function IndexRoute() {
   const { colors } = useSpeakBuddyTheme();
-  const [destination, setDestination] = useState<InitialDestination | null>(null);
-  const [error, setError] = useState(false);
-  const [attempt, setAttempt] = useState(0);
+  const loadProfile = useCallback(() => getLearnerProfile(), []);
+  const { state, retry } = useAsyncResource(loadProfile);
 
-  useEffect(() => {
-    let active = true;
-    getLearnerProfile()
-      .then((profile) => {
-        if (active) setDestination(resolveInitialDestination(profile));
-      })
-      .catch(() => {
-        if (active) setError(true);
-      });
-    return () => { active = false; };
-  }, [attempt]);
+  if (state.status === 'success') {
+    const destination: InitialDestination = resolveInitialDestination(state.value);
+    return <Redirect href={destination} />;
+  }
 
-  if (destination) return <Redirect href={destination} />;
-
-  if (error) {
+  if (state.status === 'error') {
     return (
       <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
         <StatePanel
@@ -35,11 +24,7 @@ export default function IndexRoute() {
           title="Your learning data could not be opened"
           description="SpeakBuddy stopped before changing anything. Retry to reopen your local learner profile."
           actionLabel="Try again"
-          onAction={() => {
-            setError(false);
-            setDestination(null);
-            setAttempt((value) => value + 1);
-          }}
+          onAction={retry}
         />
       </View>
     );

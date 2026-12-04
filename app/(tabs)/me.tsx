@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { router } from 'expo-router';
 import { View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,29 +10,13 @@ import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
+import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { spacing } from '@/design-system/tokens';
 
 export default function MeScreen() {
-  const [summary, setSummary] = useState<Awaited<ReturnType<typeof getLearnerProfilePresentation>>>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  const refreshProfile = useCallback(async () => {
-    setLoading(true);
-    setError(false);
-    try {
-      const profileSummary = await getLearnerProfilePresentation();
-      setSummary(profileSummary);
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void refreshProfile();
-  }, [refreshProfile]);
+  const loadProfile = useCallback(() => getLearnerProfilePresentation(), []);
+  const { state, retry } = useAsyncResource(loadProfile);
+  const summary = state.status === 'success' ? state.value : null;
 
   return (
     <Screen>
@@ -41,15 +25,15 @@ export default function MeScreen() {
         <AppText muted>Your learner profile and app preferences stay on this device.</AppText>
       </View>
 
-      {loading ? (
+      {state.status === 'loading' ? (
         <StatePanel state="loading" title="Opening your profile" description="Reading your saved onboarding preferences from this device." />
-      ) : error ? (
+      ) : state.status === 'error' ? (
         <StatePanel
           state="error"
           title="Profile could not be opened"
           description="Your saved answers were not changed. Try again."
           actionLabel="Try again"
-          onAction={() => { void refreshProfile(); }}
+          onAction={retry}
         />
       ) : summary ? (
         <GlassCard>

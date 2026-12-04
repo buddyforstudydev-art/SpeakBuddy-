@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,33 +11,19 @@ import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getDailyPracticeMinutes } from '@/application/learnerProfile';
+import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { getTodayLearningPreview } from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 export default function LearnScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const [dailyMinutes, setDailyMinutes] = useState(10);
-  const [profileReady, setProfileReady] = useState(false);
-  const [profileError, setProfileError] = useState(false);
+  const loadDailyMinutes = useCallback(() => getDailyPracticeMinutes(10), []);
+  const { state, retry } = useAsyncResource(loadDailyMinutes);
+  const dailyMinutes = state.status === 'success' ? state.value : 10;
   const snapshot = getTodayLearningPreview(dailyMinutes);
 
-  const loadProfile = useCallback(async () => {
-    setProfileError(false);
-    try {
-      const minutes = await getDailyPracticeMinutes(10);
-      setDailyMinutes(minutes);
-      setProfileReady(true);
-    } catch {
-      setProfileError(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadProfile();
-  }, [loadProfile]);
-
-  if (profileError) {
+  if (state.status === 'error') {
     return (
       <Screen>
         <StatePanel
@@ -45,13 +31,13 @@ export default function LearnScreen() {
           title="Your learning space could not load"
           description="Your saved onboarding answers were not changed. Try opening your local learner profile again."
           actionLabel="Try again"
-          onAction={() => { void loadProfile(); }}
+          onAction={retry}
         />
       </Screen>
     );
   }
 
-  if (!profileReady) {
+  if (state.status === 'loading') {
     return (
       <Screen>
         <StatePanel

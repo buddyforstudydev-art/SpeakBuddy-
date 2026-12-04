@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback } from 'react';
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
@@ -9,28 +9,13 @@ import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
+import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { spacing } from '@/design-system/tokens';
 
 export default function ProfileScreen() {
-  const [summary, setSummary] = useState<Awaited<ReturnType<typeof getLearnerProfilePresentation>>>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-
-  const refreshProfile = useCallback(async () => {
-    setLoading(true);
-    setError(false);
-    try {
-      setSummary(await getLearnerProfilePresentation());
-    } catch {
-      setError(true);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void refreshProfile();
-  }, [refreshProfile]);
+  const loadProfile = useCallback(() => getLearnerProfilePresentation(), []);
+  const { state, retry } = useAsyncResource(loadProfile);
+  const summary = state.status === 'success' ? state.value : null;
 
   return (
     <Screen>
@@ -41,15 +26,15 @@ export default function ProfileScreen() {
         <AppText muted>These are the answers saved during first-launch setup.</AppText>
       </View>
 
-      {loading ? (
+      {state.status === 'loading' ? (
         <StatePanel state="loading" title="Loading profile" description="Reading your local learner profile." />
-      ) : error ? (
+      ) : state.status === 'error' ? (
         <StatePanel
           state="error"
           title="Profile could not be opened"
           description="The local database did not return your profile. Your data has not been intentionally changed."
           actionLabel="Try again"
-          onAction={() => { void refreshProfile(); }}
+          onAction={retry}
         />
       ) : summary ? (
         <>
