@@ -104,8 +104,8 @@ test('composes required-activity completion, evidence quality and competency evi
   assert.equal(result.lessonActivityCompletion.assignedRequiredActivityCount, 1);
   assert.equal(result.lessonActivityCompletion.completedRequiredActivityCount, 1);
   assert.equal(result.evidenceQuality.eligibleCount, 2);
-  assert.equal(result.competencyEvidence.length, 1);
-  assert.equal(result.competencyEvidence[0].status, 'evidence_available');
+  assert.equal(result.competencyEvidence.summaries.length, 1);
+  assert.equal(result.competencyEvidence.summaries[0].status, 'evidence_available');
   assert.equal(Object.hasOwn(result, 'cefrLevel'), false);
   assert.equal(Object.hasOwn(result, 'mastery'), false);
   assert.equal(Object.hasOwn(result, 'score'), false);
@@ -147,6 +147,7 @@ test('rejects invalid assignment references through the existing completion cont
       { assignmentId: 'assign-01', lessonId: 'other-lesson', lessonVersion: '1.0', activityId: 'activity-01', attemptId: 'attempt-01', required: true },
     ],
     evidenceCandidates: [],
+    competencyIds: ['speaking-production'],
     evidencePolicy: policy,
     observedAt: '2026-12-04T12:00:00Z',
   }), /identity does not match/);
@@ -154,7 +155,7 @@ test('rejects invalid assignment references through the existing completion cont
 
 test('empty input produces an explicit no-evidence projection, not zeroed skill estimates', () => {
   const result = buildProgressProjection({
-    attempts: [], assignments: [], evidenceCandidates: [], evidencePolicy: policy,
+    attempts: [], assignments: [], evidenceCandidates: [], competencyIds: ['speaking-production'], evidencePolicy: policy,
     observedAt: '2026-12-04T12:00:00Z',
   });
   assert.equal(result.lessonActivityCompletion.status, 'no_required_activities');
