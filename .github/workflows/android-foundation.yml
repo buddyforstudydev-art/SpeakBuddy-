@@ -111,6 +111,9 @@ jobs:
       - name: Vocabulary content structure validation tests
         run: npm run test:vocabulary-content-validator
 
+      - name: Grammar content structure validation tests
+        run: npm run test:grammar-content-validator
+
       - name: Deterministic demo progress regression tests
         run: npm run test:demo-progress
 

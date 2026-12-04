@@ -32,7 +32,8 @@
     "test:lesson-attempt-lifecycle": "node scripts/test-lesson-attempt-lifecycle.mjs",
     "test:vocabulary-content-validator": "node scripts/test-vocabulary-content-validator.mjs",
     "test:lesson-activity-completion": "node scripts/test-lesson-activity-completion.mjs",
-    "test:learning-evidence-quality": "node scripts/test-learning-evidence-quality.mjs"
+    "test:learning-evidence-quality": "node scripts/test-learning-evidence-quality.mjs",
+    "test:grammar-content-validator": "node scripts/test-grammar-content-validator.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
