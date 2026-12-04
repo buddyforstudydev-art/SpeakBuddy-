@@ -66,14 +66,12 @@ export function summarizeLessonActivityCompletion(
     if (assignmentIds.has(assignment.assignmentId)) throw new Error('Lesson activity assignment IDs must be unique.');
     assignmentIds.add(assignment.assignmentId);
 
-    if (!assignment.required) continue;
-    assignedRequiredActivityCount += 1;
-
+    if (assignment.required) assignedRequiredActivityCount += 1;
     if (assignment.attemptId === null) continue;
     assertStableId(assignment.attemptId, 'Attempt ID');
     const referenceKey = assignment.attemptId + ':' + assignment.activityId;
     if (requiredActivityRefs.has(referenceKey)) {
-      throw new Error('A required activity cannot be assigned more than once to the same attempt.');
+      throw new Error('A lesson activity cannot be assigned more than once to the same attempt.');
     }
     requiredActivityRefs.add(referenceKey);
 
@@ -84,8 +82,10 @@ export function summarizeLessonActivityCompletion(
     }
     const activity = attempt.activities.find((item) => item.activityId === assignment.activityId);
     if (!activity) throw new Error('Assignment references an activity missing from its lesson attempt.');
-    if (!activity.required) throw new Error('Assignment required flag does not match the lesson activity definition.');
-    if (activity.status === 'completed') completedRequiredActivityCount += 1;
+    if (assignment.required !== activity.required) {
+      throw new Error('Assignment required flag does not match the lesson activity definition.');
+    }
+    if (assignment.required && activity.status === 'completed') completedRequiredActivityCount += 1;
   }
 
   if (assignedRequiredActivityCount === 0) {
