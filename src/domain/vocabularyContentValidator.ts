@@ -144,8 +144,10 @@ function validateVocabularyEntry(
     } else if (context.supportedPronunciationLocales && !context.supportedPronunciationLocales.includes(locale)) {
       addIssue(errors, 'UNSUPPORTED_PRONUNCIATION_LOCALE', path + '.pronunciation.locale');
     }
-    if (value.pronunciation.primary_stress_syllable !== undefined &&
-      (!Number.isSafeInteger(value.pronunciation.primary_stress_syllable) || value.pronunciation.primary_stress_syllable < 1)) {
+    const primaryStressSyllable = value.pronunciation.primary_stress_syllable;
+    if (primaryStressSyllable !== undefined &&
+      (typeof primaryStressSyllable !== 'number' ||
+        !Number.isSafeInteger(primaryStressSyllable) || primaryStressSyllable < 1)) {
       addIssue(errors, 'INVALID_STRESS_SYLLABLE', path + '.pronunciation.primary_stress_syllable');
     }
   }
