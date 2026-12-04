@@ -126,6 +126,9 @@ jobs:
       - name: Phrase content structure validation tests
         run: npm run test:phrase-content-validator
 
+      - name: Assessment definition validation tests
+        run: npm run test:assessment-definition-validator
+
       - name: Deterministic demo progress regression tests
         run: npm run test:demo-progress
 

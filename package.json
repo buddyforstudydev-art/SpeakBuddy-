@@ -37,7 +37,8 @@
     "test:lesson-content-validator": "node scripts/test-lesson-content-validator.mjs",
     "test:competency-evidence-summary": "node scripts/test-competency-evidence-summary.mjs",
     "test:speaking-task-validator": "node scripts/test-speaking-task-validator.mjs",
-    "test:phrase-content-validator": "node scripts/test-phrase-content-validator.mjs"
+    "test:phrase-content-validator": "node scripts/test-phrase-content-validator.mjs",
+    "test:assessment-definition-validator": "node scripts/test-assessment-definition-validator.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

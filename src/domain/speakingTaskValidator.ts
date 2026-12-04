@@ -37,14 +37,14 @@ function addIssue(errors: SpeakingTaskIssue[], code: string, path: string): void
 
 function validateReferences(
   value: unknown, path: string, errors: SpeakingTaskIssue[],
-  available: readonly string[], required: boolean,
+  available: readonly string[], required: boolean, allowEmpty = false,
 ): string[] {
   if ((value === undefined || value === null) && !required) return [];
   if (!Array.isArray(value)) {
     addIssue(errors, 'EXPECTED_REFERENCE_ARRAY', path);
     return [];
   }
-  if (required && value.length === 0) addIssue(errors, 'ARRAY_MUST_NOT_BE_EMPTY', path);
+  if (required && !allowEmpty && value.length === 0) addIssue(errors, 'ARRAY_MUST_NOT_BE_EMPTY', path);
   const seen = new Set<string>();
   const result: string[] = [];
   value.forEach((item, index) => {
@@ -91,9 +91,9 @@ function validateTask(
     addIssue(errors, 'INVALID_ACCEPTED_RESPONSE_PATTERNS', path + '.accepted_response_patterns');
   }
 
-  validateReferences(value.target_vocabulary_ids, path + '.target_vocabulary_ids', errors, context.availableVocabularyIds, true);
-  validateReferences(value.target_phrase_ids, path + '.target_phrase_ids', errors, context.availablePhraseIds, true);
-  validateReferences(value.target_grammar_ids, path + '.target_grammar_ids', errors, context.availableGrammarIds, true);
+  validateReferences(value.target_vocabulary_ids, path + '.target_vocabulary_ids', errors, context.availableVocabularyIds, true, true);
+  validateReferences(value.target_phrase_ids, path + '.target_phrase_ids', errors, context.availablePhraseIds, true, true);
+  validateReferences(value.target_grammar_ids, path + '.target_grammar_ids', errors, context.availableGrammarIds, true, true);
   validateReferences(value.competency_ids, path + '.competency_ids', errors, context.availableCompetencyIds, true);
 
   if (value.prompt_audio_asset_id !== undefined && value.prompt_audio_asset_id !== null) {

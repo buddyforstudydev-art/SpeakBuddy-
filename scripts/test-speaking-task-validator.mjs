@@ -84,6 +84,14 @@ test('validates optional audio/time-limit fields and required retry/accessibilit
   assert.equal(hasIssue(badTimer, 'INVALID_TIME_LIMIT'), true);
 });
 
+test('allows required but empty vocabulary, phrase and grammar target arrays for tasks that need none', () => {
+  const task = { ...validTask, target_vocabulary_ids: [], target_phrase_ids: [], target_grammar_ids: [] };
+  assert.equal(validate([task]).structurallyValid, true);
+  const missing = { ...validTask };
+  delete missing.target_grammar_ids;
+  assert.equal(hasIssue(validate([missing]), 'EXPECTED_REFERENCE_ARRAY'), true);
+});
+
 test('rejects duplicate task IDs and duplicate target references', () => {
   const duplicate = {
     ...validTask, target_vocabulary_ids: ['vocab-name', 'vocab-name'],
