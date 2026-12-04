@@ -22,10 +22,21 @@ const optionSource = readFileSync(new URL('../src/components/OptionCard.tsx', im
 const sectionSource = readFileSync(new URL('../src/components/SectionHeader.tsx', import.meta.url), 'utf8');
 
 test('screen padding preserves top and bottom system safe areas', () => {
-  assert.deepEqual(resolveScreenPadding(0, 0, 12, 32), { paddingTop: 12, paddingBottom: 32 });
-  assert.deepEqual(resolveScreenPadding(36, 0, 12, 32), { paddingTop: 36, paddingBottom: 32 });
-  assert.deepEqual(resolveScreenPadding(0, 48, 12, 32), { paddingTop: 12, paddingBottom: 48 });
-  assert.deepEqual(resolveScreenPadding(Number.NaN, -5, 12, 32), { paddingTop: 12, paddingBottom: 32 });
+  const defaultInsets = resolveScreenPadding(0, 0, 12, 32);
+  assert.equal(defaultInsets.paddingTop, 12);
+  assert.equal(defaultInsets.paddingBottom, 32);
+
+  const largeTopInset = resolveScreenPadding(36, 0, 12, 32);
+  assert.equal(largeTopInset.paddingTop, 36);
+  assert.equal(largeTopInset.paddingBottom, 32);
+
+  const largeBottomInset = resolveScreenPadding(0, 48, 12, 32);
+  assert.equal(largeBottomInset.paddingTop, 12);
+  assert.equal(largeBottomInset.paddingBottom, 48);
+
+  const invalidInsets = resolveScreenPadding(Number.NaN, -5, 12, 32);
+  assert.equal(invalidInsets.paddingTop, 12);
+  assert.equal(invalidInsets.paddingBottom, 32);
 });
 
 test('shared screen supports safe-area, keyboard and persistent tap behaviour', () => {
