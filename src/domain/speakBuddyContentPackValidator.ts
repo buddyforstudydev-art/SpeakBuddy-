@@ -200,7 +200,7 @@ export function validateSpeakBuddyContentPack(
 
   const sources = input.sources;
   const sourceIds = recordIds(sources);
-  const assetIds = unionIds(recordIds(input.assets as unknown as readonly unknown[]), input.catalogues.audioAssetIds);
+  const assetIds = unionIds(input.assets.map((asset) => asset.assetId), input.catalogues.audioAssetIds);
   const vocabularyIds = unionIds(input.catalogues.vocabularyIds, recordIds(input.content.vocabularyEntries));
   const phraseIds = unionIds(input.catalogues.phraseIds, recordIds(input.content.phrases));
   const grammarIds = unionIds(input.catalogues.grammarTopicIds, recordIds(input.content.grammarTopics));
@@ -349,7 +349,9 @@ export function validateSpeakBuddyContentPack(
 
   const manifestValidation = validateContentPackManifests({ manifests: [input.manifest] });
   const sourceRegistryValidation = validateContentSourceRegistry({ sources });
-  const requiredContentRecords = requestedTypes.flatMap((type) => contentArrayForType(input.content, type));
+  const requiredContentRecords: unknown[] = [...requestedTypes].flatMap((type: SpeakBuddyContentType) =>
+    [...contentArrayForType(input.content, type)],
+  );
   const requiredContentIds = recordIds(requiredContentRecords);
   const reviewCompletionById = new Map<string, boolean>();
   input.mandatoryReviewResults.forEach((result, index) => {
@@ -358,10 +360,13 @@ export function validateSpeakBuddyContentPack(
     } else if (reviewCompletionById.has(result.contentId)) {
       errors.push({ code: 'DUPLICATE_MANDATORY_REVIEW_RESULT', path: 'mandatoryReviewResults[' + index + ']' });
     } else {
+      if (typeof result.complete !== 'boolean') {
+        errors.push({ code: 'MANDATORY_REVIEW_COMPLETION_FLAG_INVALID', path: 'mandatoryReviewResults[' + index + '].complete' });
+      }
       reviewCompletionById.set(result.contentId, result.complete === true);
     }
   });
-  const contentReviews: ContentReviewRecord[] = requiredContentRecords.map((record, index) => {
+  const contentReviews: ContentReviewRecord[] = requiredContentRecords.map((record: unknown, index: number) => {
     const contentId = isRecord(record) && typeof record.id === 'string' ? record.id : 'invalid-content-' + index;
     const type = input.requiredContentTypes.find((candidate) =>
       contentArrayForType(input.content, candidate).includes(record),
