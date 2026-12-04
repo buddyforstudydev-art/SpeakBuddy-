@@ -451,3 +451,13 @@ FE-UX-05 remains IMPLEMENTED — NOT VERIFIED overall until the APK workflow and
 - [TESTED] Android and web JavaScript exports, Android SDK/toolchain, Expo Prebuild and SpeakBuddyAudio autolinking passed.
 - [IN PROGRESS] Gradle debug APK assembly is the final active CI step. No APK artifact has been confirmed as uploaded.
 - [BLOCKED] Manual Android dark/light visual review, TalkBack, 200% text scale, keyboard/focus, safe-area and physical touch-target acceptance remain open.
+
+## Current branch verification and active source development — 4 December 2026
+
+- [x] Workflow 47345313357 completed successfully against code commit 999ce5a3085cf6abfcc63e4a1957d6ffead07640.
+- [x] TypeScript, ESLint, FE-UX-01–05 contracts, root regression suites, accessibility/layout, application boundary, route registry, theme contrast and design-system tests passed.
+- [x] Android/web JavaScript exports, Expo Prebuild and SpeakBuddyAudio autolinking passed.
+- [x] Gradle debug APK assembled and uploaded as speakbuddy-android-debug (58,903,665 bytes).
+- [ ] Device installation, TalkBack, 200% font scale, visual, keyboard/safe-area, SQLite restart, Tier L/Tier M PCM and privacy network checks are DEFERRED in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
+- FE-12 adds a policy-injected vocabulary review scheduling core; its tests are now wired into the root CI. Production intervals, persistence and UI connection remain open.
+- Continue source implementation without waiting for device checks. Keep curriculum, assessment, mastery, review-interval, schema and retention decisions open until approved.

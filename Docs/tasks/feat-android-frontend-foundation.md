@@ -32,7 +32,7 @@
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
-| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |
+| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IMPLEMENTED — NOT VERIFIED | CI and APK pass; device acceptance is deferred in Docs/ANDROID_STUDIO_DEFERRED_WORK.md |
 | FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |
 | FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |
 | FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |
@@ -326,8 +326,8 @@
 3. [IMPLEMENTED — NOT VERIFIED] Added the Pack Manager route and linked it from Settings → Downloads & Storage.
 4. [IMPLEMENTED — NOT VERIFIED] Added explicit bundled-preview, not-integrated and blocked states; no invented download/install progress or actions.
 5. [IMPLEMENTED — NOT VERIFIED] Added regression tests to ensure the learner-facing pack inventory cannot expose install/remove actions before production integration and exact model/licence gates.
-6. [NOT STARTED] Run root TypeScript, ESLint, regression tests and Android/web bundle exports.
-7. [NOT STARTED] Update feature/architecture docs, implementation status, changelog and AI handoff.
+6. [TESTED] Root TypeScript, ESLint, pack-availability contract, regression tests, Android/web exports and native Prebuild/autolinking passed in workflow 47345313357; APK assembly and artifact upload also passed.
+7. [IMPLEMENTED — NOT VERIFIED] Updated feature/architecture docs, implementation status, changelog and AI handoff. Native Runtime Lab checks remain deferred.
 
 ### Acceptance criteria
 
@@ -348,10 +348,10 @@
 1. [TESTED] Audit existing Welcome, Privacy, five-question onboarding, route guards and Diagnostic screen against the approved source and implementation status.
 2. [IMPLEMENTED — NOT VERIFIED] Added an explicit loading state, retryable local profile read failure and screen-reader announcement for save errors without changing the five-question schema.
 3. [IMPLEMENTED — NOT VERIFIED] Added five radio groups with selected semantics, progressbar value announcement, larger back target and empty language-search guidance.
-4. [NOT STARTED] Correct copy that implies profile editing is available when the current Profile screen is read-only.
+4. [IMPLEMENTED — NOT VERIFIED] Corrected footer copy so it does not promise profile editing.
 5. [TESTED] Existing Diagnostic screen remains a transparent briefing/deferral; no microphone, speech scoring or CEFR result is added by this task.
-6. [NOT STARTED] Add/update tests for any pure helpers changed; run TypeScript, ESLint and all root regression suites.
-7. [NOT STARTED] Update relevant UI/flow specification, implementation status, changelog and AI handoff.
+6. [TESTED] TypeScript, ESLint, onboarding/route guards, learner UX contracts, all root regression tests and Android/web exports passed in workflow 47345313357.
+7. [IMPLEMENTED — NOT VERIFIED] Synchronized onboarding, implementation status and handoff records.
 
 ### Acceptance criteria
 
@@ -389,8 +389,8 @@
 4. [IMPLEMENTED — NOT VERIFIED] Added radio-group semantics to onboarding choices and the listen-and-pick lesson sample.
 5. [IMPLEMENTED — NOT VERIFIED] Added light/dark semantic contrast targets across base, raised and composited glass surfaces; primary button surface colour is separate from text/icon accent colours.
 6. [IMPLEMENTED — NOT VERIFIED] Added pure regression tests for heading role defaults/overrides and loading/error announcement semantics.
-7. [IN PROGRESS] Added route-registry and theme-contrast regression suites; run the complete root workflow on the latest source commit.
-8. [NOT STARTED] Record TalkBack, large-font, contrast and reduced-motion device checks as pending until executed on Android.
+7. [TESTED] Workflow 47345313357 passed route-registry, theme-contrast, accessibility/layout/design-system contracts, TypeScript, ESLint, root regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+8. [DEFERRED] TalkBack, large-font, real-device contrast, focus and reduced-motion checks are recorded in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
 
 ### Acceptance criteria
 
@@ -416,10 +416,10 @@
 4. [IMPLEMENTED — NOT VERIFIED] Add saving, duplicate-submit protection and recoverable error state to diagnostic deferral.
 5. [IMPLEMENTED — NOT VERIFIED] Correct light-theme semantic text contrast and split gold text/icon accent from primary-button gold surface.
 6. [IMPLEMENTED — NOT VERIFIED] Add automated WCAG AA contrast tests for light/dark semantic text colours and primary button label contrast.
-7. [IN PROGRESS] Combined CI run 47345313357 passed all source, regression, Android/web export, Prebuild and native autolinking steps; Gradle APK assembly and artifact upload remain pending.
-8. [NOT STARTED] Execute the route/theme/keyboard/font-scale visual QA with `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
-9. [BLOCKED] Physical Android device testing, TalkBack, 200% system font scale, SQLite process-restart and Tier L/Tier M capture validation require real Android hardware/emulator and must not be inferred from CI.
-10. [IMPLEMENTED — NOT VERIFIED] Synchronize implementation status, README, changelog, UI/navigation documentation, Android acceptance runbook and AI handoff with current CI evidence.
+7. [TESTED] Workflow 47345313357 completed successfully, including source/regression checks, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and upload of speakbuddy-android-debug (58,903,665 bytes).
+8. [DEFERRED] Route/theme/keyboard/font-scale visual QA is tracked in Docs/ANDROID_STUDIO_DEFERRED_WORK.md and the execution procedure is Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md.
+9. [DEFERRED] Physical Android, TalkBack, 200% font scale, SQLite process restart and Tier L/Tier M capture checks are separate device acceptance gates; do not infer them from CI.
+10. [IMPLEMENTED — NOT VERIFIED] Synchronize implementation status, README, changelog, UI/navigation documentation, Android acceptance runbook, deferred-work log and AI handoff with current CI evidence.
 
 ### FE-11 acceptance criteria
 
@@ -801,3 +801,27 @@ Manual device visual/accessibility gates remain separate from CI.
 - [BLOCKED] Physical Android visual review in dark/light themes, TalkBack, 200% font scaling, keyboard/focus, safe-area and device touch-target validation remain open.
 
 FE-UX-05 is implemented and automated-source-tested, but remains IMPLEMENTED — NOT VERIFIED overall until native build and manual device visual/accessibility acceptance are confirmed.
+
+## FE-12 — Policy-driven vocabulary review scheduling core — 4 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED  
+**Scope:** Pure deterministic scheduling transition that consumes a caller-supplied, versioned policy. It deliberately does not select production interval values or connect the sample review UI to learner persistence.
+
+### Ordered subtasks
+
+1. [TESTED] Review the personalization specification: review outcomes are described, but production interval values, scoring and state-transition policy remain open.
+2. [IMPLEMENTED — NOT VERIFIED] Added src/domain/vocabularyReviewScheduler.ts with UTC date arithmetic, explicit time-zone validation, policy version/reason code and caller-injected transition values.
+3. [IMPLEMENTED — NOT VERIFIED] Excluded retained and needs_relearning as single-review target states; not_assessable preserves the current snapshot without changing the due date.
+4. [IMPLEMENTED — NOT VERIFIED] Added focused Node/TypeScript regression coverage for determinism, policy injection, not-assessable behavior, invalid policy/timestamp values and absence of mastery/CEFR/score outputs.
+5. [IN PROGRESS] Run the full Android foundation workflow including TypeScript, ESLint and the new scheduler suite.
+6. [NOT STARTED] Keep the engine unconnected until the product owner approves interval policy, event schema, retention and persistence contracts.
+
+### Acceptance criteria
+
+- No production review interval is hard-coded in the domain module.
+- A policy is explicitly versioned and supplies one transition for each assessable outcome.
+- All timestamps include a time zone and are normalized to UTC.
+- Not-assessable outcomes do not update review state or dates.
+- A single review cannot set retained or needs_relearning.
+- The engine never emits mastery, proficiency, score or CEFR values.
+- The existing sample review UI remains temporary and non-persistent.

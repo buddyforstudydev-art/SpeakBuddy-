@@ -142,3 +142,11 @@ A route is production-integrated only when approved behaviour and typed data con
 - [IMPLEMENTED — NOT VERIFIED] Me/Profile use local onboarding values and remain read-only. Settings sections retain actual Android font-scale/reduced-motion values; unavailable controls remain informational.
 - [TESTED] Combined CI run 47345313357 passed the new learner evidence/profile/settings contract, all previous FE-UX contract tests and full regression/route/accessibility/layout/contrast test groups, plus Android/web JS exports and native Prebuild/autolinking.
 - [IN PROGRESS] APK assembly remains the final CI step. [BLOCKED] Device visual/accessibility and lifecycle validation remain open.
+
+## Current automated verification and source queue — 4 December 2026
+
+- Workflow 47345313357 completed successfully on code commit 999ce5a3085cf6abfcc63e4a1957d6ffead07640.
+- TypeScript, ESLint, FE-UX-01–05 contracts, root regressions, accessibility/layout, application boundary, route registry, contrast, Android/web exports, Expo Prebuild, native autolinking and Gradle APK assembly passed.
+- Artifact speakbuddy-android-debug (58,903,665 bytes) was uploaded.
+- Device installation, TalkBack, large fonts, visual checks, SQLite restart, PCM hardware and privacy network checks are deferred in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
+- FE-12 is a policy-injected domain scheduler with no production interval values. It is not connected to the current sample UI or SQLite.

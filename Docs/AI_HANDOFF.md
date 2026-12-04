@@ -956,3 +956,35 @@ FE-UX-01 through FE-UX-05 are source-implemented and their automated contracts p
 5. Update FE-11 only with observed test evidence. Manual device and accessibility gates cannot be closed from GitHub CI alone.
 
 No merge to `main`, production deployment, audio upload, cloud account or new runtime integration is authorized by this handoff.
+
+---
+
+# Current continuation — source work and deferred device queue — 4 December 2026
+
+Active branch: feat/android-frontend-foundation
+Latest code commit before the FE-12 documentation update: f8826255bccf757720beace8f3469b9a4e9d0e9c
+Successful Android foundation CI: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357
+
+## Verified native packaging
+
+Workflow 47345313357 completed successfully. Source checks, regression suites, TypeScript, lint, Android/web JS exports, Expo Prebuild, native audio-module autolinking, Gradle debug APK assembly and artifact upload passed. Artifact speakbuddy-android-debug: 58,903,665 bytes. This does not establish physical-device behavior.
+
+## Work separation
+
+All Android Studio, SDK/emulator, TalkBack, physical-device, SQLite restart, capture-format, Runtime Lab native integrity/downloader and network-inspection tasks are listed in Docs/ANDROID_STUDIO_DEFERRED_WORK.md. Use Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md when executing them. Do not make device QA the active source-development task.
+
+## FE-12 — vocabulary review scheduling core
+
+Added src/domain/vocabularyReviewScheduler.ts. It is a pure TypeScript transition engine that requires a caller-supplied, versioned policy. No production interval constants are embedded. It validates timezone-qualified timestamps, calculates UTC due dates, preserves state for not-assessable outcomes and prevents one review from assigning retained or needs_relearning. Tests are wired into the Android foundation workflow.
+
+The engine is not connected to the current sample vocabulary review UI, SQLite, due queues or progress. Exact interval policy, aggregation, event schema, persistence and retention remain open in the source specifications.
+
+## Next exact steps
+
+1. Verify the latest workflow for FE-12; fix concrete TypeScript, lint or test failures.
+2. Keep the engine policy-injected and disconnected from the demo review UI until policy and storage contracts are approved.
+3. Continue source-side domain foundations only where the source specification contains a sufficiently defined rule.
+4. Keep open schema, mastery thresholds, CEFR, recommendation weights, retention and deletion decisions explicit rather than inventing values.
+5. Leave device-only work in Docs/ANDROID_STUDIO_DEFERRED_WORK.md until Android Studio or test hardware is available.
+
+No merge to main, production deployment, audio upload, cloud account or model inference is authorized by this continuation.

@@ -177,3 +177,17 @@ All notable project changes are documented here.
 - Refined Progress and skill detail around evidence availability and “NOT YET MEASURED”, without invented scores or CEFR estimates.
 - Refined Me/Profile and Settings home/sections with clear device-local/read-only messaging and actual system-derived accessibility values.
 - Added `test:learner-evidence-settings-contract` to CI. Combined run 47345313357 passed TypeScript, ESLint, the new contract, all root regression/route/accessibility/layout/contrast suites, Android/web JS exports, Expo Prebuild and native speech-module autolinking. Gradle APK assembly remains active; no APK artifact is claimed yet.
+
+## FE-12 — Policy-driven vocabulary review scheduling core — 2026-12-04
+
+### Added
+- Pure TypeScript vocabulary review scheduler requiring a caller-supplied versioned policy; no production interval values are hard-coded.
+- UTC next-review calculation with timezone validation, stable policy reason codes and immutable snapshots.
+- A not-assessable outcome that preserves the current state and dates.
+- Guard preventing a single review from assigning retained or needs_relearning.
+- Node regression suite for deterministic transitions, invalid policy metadata and the no-mastery boundary.
+
+### Boundaries
+- The engine is not connected to the sample vocabulary review screen or production SQLite.
+- Exact intervals, aggregation requirements, mastery semantics, event schema and retention remain open in the product specifications.
+- Android Studio, emulator and physical-device checks remain separate in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.

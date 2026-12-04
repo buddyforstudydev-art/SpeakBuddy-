@@ -189,7 +189,8 @@ Do not report these as achieved until a reproducible evaluation run produces res
 
 **Branch:** `feat/android-frontend-foundation`  
 **Code commit:** `999ce5a3085cf6abfcc63e4a1957d6ffead07640`  
-**Documentation head:** `d3c333a137352c6e5032ea7a61b02e19022d991d`  
+**Workflow conclusion:** SUCCESS; debug APK artifact uploaded  
+**Artifact:** speakbuddy-android-debug — 58,903,665 bytes  
 **Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357
 
 The current workflow has passed:
@@ -205,7 +206,7 @@ The current workflow has passed:
 - Android and web JavaScript bundle exports.
 - Android SDK/toolchain setup, Expo Prebuild and SpeakBuddyAudio autolinking.
 
-**Still running at last check:** Android Gradle debug APK assembly. Artifact upload is pending. Do not mark native packaging as passed until the workflow completes and the `speakbuddy-android-debug` artifact is visible.
+**Completed:** Android Gradle debug APK assembly and artifact upload both succeeded. This is CI packaging evidence, not physical-device installation evidence.
 
 ### Manual/system gates — still open
 
@@ -220,7 +221,7 @@ The current workflow has passed:
 - [ ] Native audio capture on representative Tier L and Tier M hardware (separate feasibility gate).
 - [ ] Privacy/network inspection confirms no audio/transcript leakage.
 
-Follow `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md` and record real device/version evidence. Automated source checks are not a substitute for TalkBack or physical-device acceptance.
+Follow Docs/ANDROID_STUDIO_DEFERRED_WORK.md when Android hardware is available, using Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md for execution. Automated source checks and APK compilation do not replace TalkBack or physical-device acceptance.
 
 
 ## 10. Application boundary and async resource verification — 4 December 2026
