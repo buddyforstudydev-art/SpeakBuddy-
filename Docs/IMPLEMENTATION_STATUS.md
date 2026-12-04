@@ -534,3 +534,10 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Implementation commit: `989abdae23084e83a7e4854ef80515f8779dfb10`.
 - Test commit: `c3a60c3c11e0e5cb0d52fec564e614b8e0d72cc9`.
 - Automated verification is pending the workflow triggered by these source changes. No native recovery behaviour or product retry policy is claimed.
+
+
+### FE-16 verification correction
+
+- Workflow `47398214209` exposed one TypeScript narrowing error for the optional feature field; it was not a runtime test failure.
+- Corrected in `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`.
+- Corrected verification is running in workflow `47398390133`; FE-16 remains IMPLEMENTED — NOT VERIFIED.
