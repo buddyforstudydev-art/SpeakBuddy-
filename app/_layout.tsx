@@ -17,6 +17,11 @@ function RootNavigator() {
         <Stack.Screen name="onboarding" />
         <Stack.Screen name="diagnostic" />
         <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="path" />
+        <Stack.Screen name="plan" />
+        <Stack.Screen name="lesson/[lessonId]" />
+        <Stack.Screen name="lesson/player/[lessonId]" />
+        <Stack.Screen name="lesson/summary/[lessonId]" />
         <Stack.Screen name="dev/native-storage-check" />
         <Stack.Screen name="dev/speech-capture-check" />
       </Stack>
