@@ -152,3 +152,13 @@ All notable project changes are documented here.
 - Opened FE-UX-04 for Practice hub, Free Talk, Role-play, text-only Session and Summary visual refinement.
 - Confirmed the existing scenario repository and deterministic scripts remain authoritative. The visual task adds no voice/microphone/audio/AI/network functionality.
 - Buddy artwork/pose assets are [PROPOSED] and require explicit product-owner approval; the current workstream uses existing UI tokens and icons only.
+
+
+## FE-UX-04 Practice experience visual refinement — 2026-12-04
+
+- Practice hub now separates Speaking and language-skill activities and retains all existing destinations, while the global capability notice has been reduced to a compact privacy note.
+- Free Talk and Role-play use the shared ScreenHeader and clearer purpose framing. Role-play cards present each scenario's setting, learner goal and text-preview action.
+- The scripted Session distinguishes Buddy's authored prompt, temporary learner input and the fixed sample dialogue. The example does not react to the typed response.
+- Summary reports only the preview explored and does not claim a saved or assessed result.
+- Added `test:practice-experience-contract` to the Android foundation workflow. CI run 47343119321 is pending; no test/build result is claimed yet.
+- Buddy uses existing iconography only; no new character art or live speech/AI capability was introduced.

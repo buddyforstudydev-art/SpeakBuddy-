@@ -837,3 +837,19 @@ When implementing this document:
 14. Add unit, integration, device, offline, privacy, and regression tests for each implemented capability.
 
 **End of Document 5 — Speaking and Pronunciation Experience Specification**
+
+
+---
+
+## FE-UX-04 frontend preview presentation note — 4 December 2026
+
+**Status:** [IMPLEMENTED — NOT VERIFIED] visual refinement only. This note does not approve or implement the production AI Talk speech pipeline described elsewhere in this specification.
+
+- The Practice hub distinguishes Free Talk, Role-play, Grammar, Listening and Pronunciation by their actual current availability. Listening audio and validated word-level speech recognition remain not connected.
+- Free Talk and Role-play retain the repository-authored, deterministic scenario identifiers and sample copy. They remain separate modes with distinct learner purposes.
+- The shared preview Session labels the opening prompt as a fixed Buddy sample, learner input as temporary, and any revealed Buddy line as an authored scripted example. The sample line does not depend on the learner's response.
+- The preview Summary states that no session result was recorded. It does not infer fluency, pronunciation, CEFR placement or longitudinal progress.
+- No microphone permission, recording, audio playback, STT, TTS, LLM, cloud service or network operation is introduced by the UI refinement.
+- The current companion mark uses existing UI iconography and theme tokens. Bespoke Buddy character artwork and poses remain [PROPOSED] until explicitly approved.
+
+Automated route/content/privacy contract and Android foundation CI are tracked in `Docs/tasks/feat-android-frontend-foundation.md`; device visual/accessibility tests remain separate.

@@ -835,3 +835,33 @@ The ordered checklist and acceptance criteria are recorded under FE-UX-04 in `Do
 ## Next exact source step
 
 Refine the Practice hub's visual hierarchy and availability messaging first. Then migrate Free Talk and Role-play to the shared ScreenHeader, improve their scenario/goal presentation, and redesign the existing scripted Session and Summary. Add route/demo/script/temporary-state regression contracts, then run the full Android foundation CI. Do not start implementation until the in-flight APK workflow is confirmed to avoid cancelling it.
+
+
+---
+
+# FE-UX-04 implementation continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**UI source commit:** `47bd97d7ff2d422405701475ec1a20c9771913b9`  
+**Test commit:** `8ef8a4ae1da8657bb10d4517ae8dc5a94d75354c`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47343119321
+
+## FE-UX-04 source changes
+
+- Practice hub hierarchy separates Speaking from language-skill practice. The five existing destinations remain unchanged; concise availability/privacy language replaces the large global warning panel.
+- Free Talk and Role-play use shared ScreenHeader and differentiated purpose copy.
+- Role-play scenarios expose setting, learner objective, scenario number, text-preview label and the existing stable scenario link.
+- Session uses separate authored Buddy prompt, temporary learner response and fixed example dialogue surfaces. The sample Buddy line is explicitly scripted and does not react to typed input.
+- Summary describes only the example preview, with no session result/score claim.
+- Buddy is represented by existing chat iconography and theme tokens only; no character image or asset has been approved or added.
+- Added `test:practice-experience-contract` to package scripts and Android foundation CI. It checks navigation, stable scenario IDs, fixed/scripted content, temporary response and absence of microphone/audio/network calls.
+
+## Verification status
+
+CI workflow 47343119321 is validating the current source and contract-test commits. Treat the status as pending until the run completes. Manual dark/light Android visual QA, TalkBack, large-font, keyboard/focus, safe-area and physical touch-target review remain blocked until the Android test environment is available.
+
+## Next exact step
+
+1. Confirm the final result of workflow 47343119321 and fix only concrete failures introduced by FE-UX-04.
+2. After automated tests/bundles/native gates pass, keep FE-UX-04 marked IMPLEMENTED — NOT VERIFIED until device visual/accessibility acceptance is performed.
+3. Continue FE-UX-05: Vocabulary, Progress, Profile and Settings visual refinement with evidence-backed progress and explicit local privacy boundaries.

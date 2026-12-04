@@ -32,7 +32,8 @@
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
-| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |\n| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | IN PROGRESS | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
+| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |
+| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | IN PROGRESS | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -666,15 +667,15 @@ FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall until native build and man
 ### Ordered subtasks
 
 1. [TESTED] Audit Practice hub, Free Talk, Role-play, Session and Summary routes, deterministic scenario repository, existing shared cards/headers and speaking/privacy specifications.
-2. [IN PROGRESS] Refine Practice hub hierarchy so the user can distinguish scripted conversation previews, grammar sample practice and unavailable listening/pronunciation capabilities without one oversized global availability notice dominating the screen.
-3. [NOT STARTED] Standardize Free Talk and Role-play headers and introductory content using the shared ScreenHeader; make their different learning purposes visually obvious.
-4. [NOT STARTED] Redesign Role-play scenario cards around setting, learner goal, role/context and a clear text-preview action. Preserve repository scenario IDs and authored copy.
-5. [NOT STARTED] Redesign the shared Session preview as a readable, turn-based dialogue layout with visually distinct authored Buddy prompt, temporary learner text and fixed sample Buddy reply. Keep explicit labels that distinguish demonstration lines from actual generated output.
-6. [NOT STARTED] Redesign the Summary as a truthful preview-end state with next navigation actions; do not imply that typed text was assessed, stored, or responded to by a live model.
-7. [NOT STARTED] Establish a restrained Buddy visual language using existing token/typography/icon primitives (name, speaker label, neutral companion mark and scripted-state label). Any bespoke character illustration, pose library or production brand asset remains [PROPOSED] and requires owner approval before creation/use.
-8. [NOT STARTED] Add focused regression contracts for the five routes, stable scenario links, explicit scripted/demo markers, temporary response handling, and absence of microphone/audio/network/AI inference actions.
-9. [NOT STARTED] Run TypeScript, ESLint, all root regressions, route/accessibility/contrast checks and Android/web exports in CI.
-10. [NOT STARTED] Update speaking UX specification, implementation status, design-quality plan, backlog, changelog and AI handoff.
+2. [IMPLEMENTED — NOT VERIFIED] Refined Practice hub hierarchy so the user can distinguish scripted conversation previews, grammar sample practice and unavailable listening/pronunciation capabilities without one oversized global availability notice dominating the screen.
+3. [IMPLEMENTED — NOT VERIFIED] Standardized Free Talk and Role-play headers and introductory content using the shared ScreenHeader; make their different learning purposes visually obvious.
+4. [IMPLEMENTED — NOT VERIFIED] Redesigned Role-play scenario cards around setting, learner goal, role/context and a clear text-preview action. Preserve repository scenario IDs and authored copy.
+5. [IMPLEMENTED — NOT VERIFIED] Redesigned the shared Session preview as a readable, turn-based dialogue layout with visually distinct authored Buddy prompt, temporary learner text and fixed sample Buddy reply. Keep explicit labels that distinguish demonstration lines from actual generated output.
+6. [IMPLEMENTED — NOT VERIFIED] Redesigned the Summary as a truthful preview-end state with next navigation actions; do not imply that typed text was assessed, stored, or responded to by a live model.
+7. [IMPLEMENTED — NOT VERIFIED] Established a restrained Buddy visual language using only existing icon and token primitives; bespoke artwork remains [PROPOSED] and unapproved using existing token/typography/icon primitives (name, speaker label, neutral companion mark and scripted-state label). Any bespoke character illustration, pose library or production brand asset remains [PROPOSED] and requires owner approval before creation/use.
+8. [IMPLEMENTED — NOT VERIFIED] Added focused regression contracts for the five routes, stable scenario links, scripted/demo markers, temporary response handling and the absence of microphone/audio/network/AI actions for the five routes, stable scenario links, explicit scripted/demo markers, temporary response handling, and absence of microphone/audio/network/AI inference actions.
+9. [IN PROGRESS] CI run 47343119321 is validating source commit 47bd97d7ff2d422405701475ec1a20c9771913b9 plus test commit 8ef8a4ae1da8657bb10d4517ae8dc5a94d75354c.
+10. [IMPLEMENTED — NOT VERIFIED] Synchronized the speaking UX specification, implementation status, design-quality plan, changelog and AI handoff.
 
 ### Acceptance criteria
 
@@ -691,10 +692,29 @@ FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall until native build and man
 
 ### Validation gates
 
-- [ ] TypeScript and ESLint pass on the FE-UX-04 source commit.
-- [ ] Existing and new practice UX contract tests pass.
-- [ ] Route registry, accessibility/layout/contrast and Android/web exports pass.
+- [ ] TypeScript and ESLint pass on the FE-UX-04 source commit (CI pending).
+- [ ] Existing and new practice UX contract tests pass (CI pending).
+- [ ] Route registry, accessibility/layout/contrast and Android/web exports pass (CI pending).
 - [ ] Android dark/light visual review of Practice, Free Talk, Role-play, Session and Summary.
 - [ ] TalkBack, large fonts, keyboard, safe-area, focus and touch-target review.
 
 Manual device visual/accessibility gates remain separate from CI.
+
+
+### FE-UX-04 source implementation record — 4 December 2026
+
+**UI source commit:** `47bd97d7ff2d422405701475ec1a20c9771913b9`  
+**Contract-test commit:** `8ef8a4ae1da8657bb10d4517ae8dc5a94d75354c`  
+**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47343119321
+
+- [IMPLEMENTED — NOT VERIFIED] Practice hub now groups Speaking and Language Skills clearly, retains all five existing destinations and uses a concise privacy/capability note instead of a large global unavailable-state panel.
+- [IMPLEMENTED — NOT VERIFIED] Free Talk and Role-play use the shared ScreenHeader with distinct purpose copy; Free Talk emphasizes one everyday topic and goal.
+- [IMPLEMENTED — NOT VERIFIED] Role-play cards highlight the numbered scenario, setting, objective, preview state and stable route action, using existing authored scenario records.
+- [IMPLEMENTED — NOT VERIFIED] Session visually separates Buddy's fixed prompt, temporary learner text and the revealed authored sample response. Labels explicitly state that the reply is scripted and does not react to entered text.
+- [IMPLEMENTED — NOT VERIFIED] Summary presents a preview-end state, lists what the sample included, and states that no session result was recorded.
+- [IMPLEMENTED — NOT VERIFIED] A restrained Buddy mark uses the existing chat icon, violet token and speaker label. No character artwork, external asset, personality lore or new runtime capability was added.
+- [IMPLEMENTED — NOT VERIFIED] Added `test:practice-experience-contract` to Android foundation CI. It checks five destinations, stable scenario IDs, authored dialogue, temporary text boundaries and absence of microphone/audio/network actions.
+- [IN PROGRESS] CI run 47343119321 is validating the code and test commits. No automated pass is claimed until this run completes.
+- [BLOCKED] Physical Android dark/light visual QA, TalkBack, large-font, keyboard, focus, safe-area and touch-target checks remain deferred pending device availability.
+
+FE-UX-04 remains IMPLEMENTED — NOT VERIFIED overall until CI and manual device acceptance gates are separately confirmed.

@@ -392,3 +392,19 @@ FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall; source and automated chec
 - [NOT STARTED] Shared conversation presentation, scenario-card refinement, truthful preview Summary, Buddy visual language and focused contract tests.
 - [PROPOSED] Bespoke Buddy illustration/pose assets remain subject to product-owner approval; current work uses existing design tokens and iconography only.
 - [OPEN] No speech, audio, microphone, live inference or cloud capability is added by this workstream.
+
+
+## FE-UX-04 — Practice and scripted conversation visual refinement — 4 December 2026
+
+**UI source commit:** `47bd97d7ff2d422405701475ec1a20c9771913b9`  
+**Contract-test commit:** `8ef8a4ae1da8657bb10d4517ae8dc5a94d75354c`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47343119321
+
+- [IMPLEMENTED — NOT VERIFIED] Practice hub hierarchy now separates speaking previews from language-skill activities and keeps all five routes. A concise privacy note replaces the oversized global unavailable-state notice.
+- [IMPLEMENTED — NOT VERIFIED] Free Talk and Role-play use shared headers and distinct purpose framing. Role-play cards expose scenario setting, objective, stable scenario identity and text-preview action.
+- [IMPLEMENTED — NOT VERIFIED] Session separates the scripted Buddy prompt, temporary learner response and authored fixed example dialogue. No sample Buddy line reacts to user-entered text.
+- [IMPLEMENTED — NOT VERIFIED] Summary describes only the preview that was explored and states that no learner result was recorded.
+- [IMPLEMENTED — NOT VERIFIED] Existing iconography/token primitives provide a restrained Buddy mark. No new artwork, microphone, audio playback, STT/TTS, LLM or network capability was introduced.
+- [IMPLEMENTED — NOT VERIFIED] Added `test:practice-experience-contract` to Android foundation CI.
+- [IN PROGRESS] Run 47343119321 is queued/running against the current FE-UX-04 source and test commits; typecheck, lint, regression and bundle/native outcomes remain pending.
+- [BLOCKED] Physical Android visual/accessibility QA remains deferred pending device availability.

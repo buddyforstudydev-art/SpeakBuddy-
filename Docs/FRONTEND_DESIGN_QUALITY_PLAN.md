@@ -108,3 +108,12 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [IN PROGRESS] FE-UX-04 will refine the Practice hub and authored text-only conversation experiences, retaining stable scenario IDs and temporary user input.
 - [PROPOSED] Buddy artwork/character poses require explicit product-owner approval. Initial UI polish uses existing theme tokens, typography and icons only.
 - [APPROVED GUARDRAIL] No microphone, recording, audio playback, STT, TTS, LLM or cloud/network integration is part of this visual workstream.
+
+
+## FE-UX-04 source implementation — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Refined Practice hub, Free Talk, Role-play, scripted Session and Summary using the shared ScreenHeader, theme tokens and existing PracticeCategoryCard.
+- [IMPLEMENTED — NOT VERIFIED] Preserved stable authored scenario IDs and temporary learner input. Buddy responses remain fixed examples and are clearly labelled as scripted.
+- [IMPLEMENTED — NOT VERIFIED] Added a dedicated practice-experience UI contract and CI step. Workflow 47343119321 is validating the source/test commits; do not mark it passing until complete.
+- [PROPOSED] Any new Buddy character artwork, pose library or branded mascot is still awaiting product-owner approval; the implemented companion mark uses only existing iconography.
+- [BLOCKED] Manual Android visual and accessibility acceptance remains deferred pending device availability.
