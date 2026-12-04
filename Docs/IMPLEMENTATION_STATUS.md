@@ -524,3 +524,13 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - [TESTED] Android and web JavaScript exports, Expo Prebuild and SpeakBuddyAudio autolinking passed.
 - [IN PROGRESS] Gradle debug APK assembly is still running; artifact upload and final workflow conclusion remain pending.
 - [OPEN] SQLite/event/assignment persistence and learner-facing evidence presentation remain blocked on approval of the proposed schemas and assessment policy.
+
+
+## FE-16 — Application error envelope validation
+
+- Status: IMPLEMENTED — NOT VERIFIED.
+- Added strict runtime validation to the existing application error contract and restricted context to the currently declared allowlist.
+- Added regression cases for malformed envelopes and unexpected/sensitive context fields.
+- Implementation commit: `989abdae23084e83a7e4854ef80515f8779dfb10`.
+- Test commit: `c3a60c3c11e0e5cb0d52fec564e614b8e0d72cc9`.
+- Automated verification is pending the workflow triggered by these source changes. No native recovery behaviour or product retry policy is claimed.
