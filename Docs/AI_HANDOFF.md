@@ -988,3 +988,43 @@ The engine is not connected to the current sample vocabulary review UI, SQLite, 
 5. Leave device-only work in Docs/ANDROID_STUDIO_DEFERRED_WORK.md until Android Studio or test hardware is available.
 
 No merge to main, production deployment, audio upload, cloud account or model inference is authorized by this continuation.
+
+---
+
+# New-chat handoff — content validation continuation — 4 December 2026
+
+**Repository:** `buddyforstudydev-art/SpeakBuddy-`  
+**Active branch:** `feat/android-frontend-foundation`  
+**Current branch head:** `67fc44093369814bfedadd152a0598aec3174d95`  
+**Latest workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47393256932
+
+## Verified current state
+
+- The branch is ahead of the previously documented `999ce5a...` / FE-UX-05 snapshot. Do not reset to that baseline.
+- FE-UX-01 through FE-UX-05 are implemented and their automated source contracts passed in the earlier combined run `47345313357`; physical Android appearance/accessibility still remains deferred.
+- FE-12 added a pure, policy-injected vocabulary review scheduler. Its focused test passed in the current workflow. Keep it disconnected from sample review UI, SQLite and production queues until interval/event/persistence/retention policy is approved.
+- CONTENT-01 adds validation-only domain infrastructure: vocabulary, grammar, lesson, exercise, phrase, speaking-task, assessment, conversation-scenario and dialogue validators; source rights; content-pack manifest; preflight; and an end-to-end content-pack validation orchestrator.
+- The latest head commit fixes Set iteration/type inference and measured asset-ID extraction in `src/domain/speakBuddyContentPackValidator.ts`.
+- Workflow `47393256932` has passed Expo Doctor, TypeScript, ESLint, configured root regression and content suites, Android/web JS exports, Android SDK/toolchain setup, Prebuild and SpeakBuddyAudio autolinking. At the latest check Gradle APK assembly was still active; no final conclusion or artifact was available.
+
+## Current task
+
+`CONTENT-01 — Typed educational-content validation and pack preflight` is source-implemented and automated-test validated, but is not fully verified until the active CI workflow completes. Read `Docs/tasks/feat-android-frontend-foundation.md` at its CONTENT-01 section first.
+
+## Next exact steps
+
+1. Confirm the final state and artifact list for workflow `47393256932`.
+2. If Gradle and upload succeed, update CONTENT-01 status and handoff with the verified artifact details. If they fail, inspect the failing job/step and make a narrow fix on this branch.
+3. Review CONTENT-01 validator edge cases against `Docs/Educational_Content_Library_Specification (1).md`. This specification is still Version 0.1 Proposed for review and approval; retain [PROPOSED]/[OPEN] boundaries.
+4. Do not introduce pack publication/download/installation, production content or new runtime integration without approved specifications and explicit implementation scope.
+5. Keep Android Studio/emulator/physical-device work in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`; it must not block source-side development.
+
+## Known documentation synchronization gaps
+
+- `Docs/README.md` and `Docs/CHANGELOG.md` did not exist on this branch at the audit point. Create them and index the current source/spec/task documents.
+- `Docs/IMPLEMENTATION_STATUS.md` and this handoff previously reflected older FE-UX/FE-12 snapshots; append the new CONTENT-01 state and keep CI packaging status distinct.
+- The branch task checklist was 827 lines and ended at FE-12; CONTENT-01 must be recorded as a separate workstream.
+
+## Boundaries
+
+No main merge, deployment, branch deletion, cloud backend, remote account, audio upload, production AI inference or learner diagnostic is authorized by this handoff.
