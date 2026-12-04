@@ -75,6 +75,9 @@ jobs:
       - name: Navigation guard regression tests
         run: npm run test:route-guards
 
+      - name: Deterministic demo learning regression tests
+        run: npm run test:demo-learning
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 
