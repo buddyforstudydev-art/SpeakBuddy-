@@ -44,7 +44,8 @@
     "test:content-source-rights-validator": "node scripts/test-content-source-rights-validator.mjs",
     "test:content-pack-manifest-validator": "node scripts/test-content-pack-manifest-validator.mjs",
     "test:content-pack-preflight": "node scripts/test-content-pack-preflight.mjs",
-    "test:exercise-content-validator": "node scripts/test-exercise-content-validator.mjs"
+    "test:exercise-content-validator": "node scripts/test-exercise-content-validator.mjs",
+    "test:speakbuddy-content-pack-validator": "node scripts/test-speakbuddy-content-pack-validator.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

@@ -147,6 +147,9 @@ jobs:
       - name: Content pack preflight release-readiness tests
         run: npm run test:content-pack-preflight
 
+      - name: End-to-end content pack validation pipeline tests
+        run: npm run test:speakbuddy-content-pack-validator
+
       - name: Deterministic demo progress regression tests
         run: npm run test:demo-progress
 
