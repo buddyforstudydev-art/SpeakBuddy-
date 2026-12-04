@@ -91,6 +91,13 @@ export function getDemoVocabulary(): DemoVocabularyEntry[] {
   return sampleWords.map(cloneVocabularyEntry);
 }
 
+export function getDemoVocabularyReviewSet(limit = 5): DemoVocabularyEntry[] {
+  const safeLimit = Number.isFinite(limit)
+    ? Math.min(sampleWords.length, Math.max(0, Math.floor(limit)))
+    : 5;
+  return sampleWords.slice(0, safeLimit).map(cloneVocabularyEntry);
+}
+
 export function getDemoVocabularyWord(wordId: string): DemoVocabularyEntry | null {
   const entry = sampleWords.find((item) => item.id === wordId);
   return entry ? cloneVocabularyEntry(entry) : null;

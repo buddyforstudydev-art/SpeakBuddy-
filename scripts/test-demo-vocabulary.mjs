@@ -63,3 +63,16 @@ test('catalogue, detail and search return defensive copies', () => {
   assert.notEqual(getDemoVocabularyWord('introduce').meaning, 'mutated meaning');
   assert.equal(searchDemoVocabulary('confident')[0].word, 'confident');
 });
+
+
+test('review sample is bounded, deterministic and isolated from the catalogue', () => {
+  const { getDemoVocabularyReviewSet } = moduleContext.exports;
+  const first = getDemoVocabularyReviewSet(5);
+  assert.equal(first.length, 5);
+  assert.equal(getDemoVocabularyReviewSet(0).length, 0);
+  assert.equal(getDemoVocabularyReviewSet(500).length, getDemoVocabulary().length);
+  assert.equal(getDemoVocabularyReviewSet(Number.NaN).length, 5);
+
+  first[0].word = 'mutated';
+  assert.equal(getDemoVocabularyReviewSet(5)[0].word, 'introduce');
+});
