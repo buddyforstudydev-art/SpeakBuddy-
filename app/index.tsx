@@ -4,7 +4,6 @@ import { Redirect } from 'expo-router';
 
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { useCallback } from 'react';
 import { getLearnerProfile } from '@/application/learnerProfile';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { resolveInitialDestination, type InitialDestination } from '@/navigation/guards';
