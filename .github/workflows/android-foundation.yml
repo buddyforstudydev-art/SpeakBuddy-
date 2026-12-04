@@ -75,6 +75,9 @@ jobs:
       - name: Navigation guard regression tests
         run: npm run test:route-guards
 
+      - name: Learning experience UI contract regression tests
+        run: npm run test:learning-experience-contract
+
       - name: Deterministic demo learning regression tests
         run: npm run test:demo-learning
 

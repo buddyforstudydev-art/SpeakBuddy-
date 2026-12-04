@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+function read(path) {
+  return readFileSync(new URL(path, import.meta.url), 'utf8');
+}
+
+const today = read('../app/(tabs)/learn.tsx');
+const pathScreen = read('../app/path.tsx');
+const plan = read('../app/plan.tsx');
+const detail = read('../app/lesson/[lessonId].tsx');
+const player = read('../app/lesson/player/[lessonId].tsx');
+const summary = read('../app/lesson/summary/[lessonId].tsx');
+const previewRepository = read('../src/data/demoLearningRepository.ts');
+
+test('Today uses local goal data and a preview recommendation without fabricated learner metrics', () => {
+  assert.match(today, /getDailyPracticeMinutes/);
+  assert.match(today, /getTodayLearningPreview/);
+  assert.match(today, /snapshot\.suggestedLesson/);
+  assert.match(today, /snapshot\.note/);
+  assert.match(today, /dailyMinutes/);
+  assert.doesNotMatch(today, /ProgressBar/);
+  assert.doesNotMatch(today, /streak|weekly minutes|words reviewed/i);
+});
+
+test('Path derives lesson availability and rationale from the preview application facade', () => {
+  assert.match(pathScreen, /getLearningPathPreview/);
+  assert.match(pathScreen, /lesson\.availability === 'preview-available'/);
+  assert.match(pathScreen, /lesson\.recommendationReason/);
+  assert.match(pathScreen, /CONTENT NOT INCLUDED IN PREVIEW/);
+  assert.doesNotMatch(pathScreen, /completed lessons|mastery|CEFR level/i);
+});
+
+test('Plan remains a fixed demonstration outline and displays its boundary note', () => {
+  assert.match(plan, /getLearningPlanPreview/);
+  assert.match(plan, /plan\.note/);
+  assert.match(plan, /FIXED SAMPLE OUTLINE/);
+  assert.match(plan, /Explore all weeks/);
+});
+
+test('Lesson detail is driven by authored objective, skill and activity metadata', () => {
+  assert.match(detail, /getLessonPreview/);
+  assert.match(detail, /lesson\.objective/);
+  assert.match(detail, /lesson\.skill/);
+  assert.match(detail, /lesson\.activities\.map/);
+  assert.match(detail, /No microphone, audio playback, speech scoring or AI responses/);
+});
+
+test('Lesson player retains temporary deterministic interactions and no real speech controls', () => {
+  assert.match(player, /checkSampleSentenceAnswer/);
+  assert.match(player, /activityActionLabel/);
+  assert.match(player, /Preview step/);
+  assert.match(player, /temporary and are not saved, uploaded/);
+  assert.match(player, /Text-only activity/);
+  assert.doesNotMatch(player, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
+});
+
+test('Lesson summary reports preview exploration, not learner performance or saved progress', () => {
+  assert.match(summary, /Sample activities explored/);
+  assert.match(summary, /No learner result was recorded/);
+  assert.match(summary, /lesson\.activities\.map/);
+  assert.doesNotMatch(summary, /CEFR|mastery|score\s*[:=]|\b\d+%/i);
+});
+
+test('demo learning data declares all six activity patterns and both availability states', () => {
+  for (const kind of ['repeat', 'read-aloud', 'sentence-completion', 'quick-fire-qa', 'listen-and-pick', 'guided-dialogue']) {
+    assert.ok(previewRepository.includes(`'${kind}'`), `missing activity type ${kind}`);
+  }
+  assert.match(previewRepository, /availability: 'preview-available'/);
+  assert.match(previewRepository, /availability: 'content-not-in-preview'/);
+  assert.match(previewRepository, /fixed demonstration outline/);
+});
