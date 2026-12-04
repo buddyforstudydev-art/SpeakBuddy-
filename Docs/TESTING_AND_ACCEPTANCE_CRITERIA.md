@@ -188,7 +188,7 @@ Do not report these as achieved until a reproducible evaluation run produces res
 ## 9. Current feature-branch verification record — 4 December 2026
 
 **Branch:** feat/android-frontend-foundation  
-**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47312984933
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47314329748
 
 At the time this record was written, the workflow had passed:
 
@@ -202,7 +202,7 @@ At the time this record was written, the workflow had passed:
 - Design-token light/dark contrast suite.
 - Android and web JavaScript bundle exports.
 
-Android SDK installation and native build steps were still running. Check the linked workflow for final Prebuild, autolinking and APK assembly results; do not infer native packaging success from JavaScript exports.
+Android SDK installation, Prebuild and SpeakBuddyAudio autolinking have passed; Gradle APK assembly and artifact upload were still running. Check the linked workflow for final Prebuild, autolinking and APK assembly results; do not infer native packaging success from JavaScript exports.
 
 ### Manual/system gates — still open
 
