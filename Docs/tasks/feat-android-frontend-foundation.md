@@ -22,8 +22,8 @@
 | ID | Workstream | Status | Notes |
 |---|---|---|---|
 | FE-00 | Reconstruct branch baseline and reconcile docs | TESTED | Source tree and latest CI audited; see project handoff |
-| FE-01 | Complete shared UI system and learner navigation shell | IN PROGRESS | Existing primitives are minimal; inspect and complete accessibility, screen states and tab behaviour |
-| FE-02 | Complete Today dashboard, learning path and plan overview | NOT STARTED | Deterministic local demo data only until real curriculum/plan engine exists |
+| FE-01 | Complete shared UI system and learner navigation shell | IMPLEMENTED — NOT VERIFIED | Existing primitives are minimal; inspect and complete accessibility, screen states and tab behaviour |
+| FE-02 | Complete Today dashboard, learning path and plan overview | IN PROGRESS | Deterministic local demo data only until real curriculum/plan engine exists |
 | FE-03 | Lesson detail, player, six activity types and summary | NOT STARTED | Repeat, read aloud, sentence completion, quick-fire Q&A, listen-and-pick, guided dialogue |
 | FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | NOT STARTED | Simulated conversation only; no fake speech inference; microphone path stays gated |
 | FE-05 | Vocabulary home, word detail and spaced-review UI | NOT STARTED | Demo vocabulary and clearly labelled demo scheduling |
@@ -41,11 +41,11 @@
 ### Ordered subtasks
 
 1. [TESTED] Inspect current branch structure, app routes, UI primitives, token/theme layer and approved UI/navigation specifications.
-2. [IN PROGRESS] Review and improve shared layout, button, card, input/choice, progress, empty/error/loading and section components without changing the selected stack.
-3. [NOT STARTED] Ensure accessible labels/roles, scalable typography, touch target sizing, focus behaviour and consistent dark/light theme semantics.
-4. [NOT STARTED] Align five learner tab labels/icons/states with the approved navigation decision; preserve existing onboarding guards.
-5. [NOT STARTED] Add focused component/navigation tests and run root app TypeScript, lint, onboarding and route-guard suites.
-6. [NOT STARTED] Update UI specification, implementation status, root changelog, documentation index and AI handoff with verified evidence.
+2. [IMPLEMENTED — NOT VERIFIED] Added SectionHeader, OptionCard, ProgressBar and StatePanel; enhanced PrimaryButton variants/loading/accessibility; updated AppText scaling; refined Screen keyboard/safe-area behaviour.
+3. [IMPLEMENTED — NOT VERIFIED] Applied 200% text scaling support, labelled roles/states, 48dp minimum primary controls and tab accessibility labels; device/TalkBack checks remain open.
+4. [IMPLEMENTED — NOT VERIFIED] Preserved five approved tabs, added icon pill active state, explicit labels and keyboard hide behaviour; onboarding guards retained.
+5. [IN PROGRESS] Root Android foundation CI run 47303751731 is running; local validation unavailable because repository network access is unavailable in this runtime.
+6. [NOT STARTED] Documentation synchronization is in progress; record CI result when it completes.
 
 ### Acceptance criteria
 
@@ -134,3 +134,28 @@
 ## Change log
 
 - 2026-12-04 — Created this branch-specific checklist after repository audit; frontend completion work begins with FE-01.
+
+
+## Active task — FE-02 Today, learning path and plan preview
+
+**Status:** IN PROGRESS
+
+### Ordered subtasks
+
+1. [TESTED] Inspect learner journey, route specification, learning-system and curriculum specifications, and current onboarding/profile repository contracts.
+2. [IN PROGRESS] Create a typed deterministic demo learning repository, isolated from the production SQLite interfaces.
+3. [NOT STARTED] Turn the Learn tab into a useful Today dashboard with a clearly labelled preview next step and working navigation.
+4. [NOT STARTED] Implement the Path and four-week plan overview screens with rationale, week grouping and empty/unavailable states.
+5. [NOT STARTED] Implement lesson detail and the six activity-type preview player plus summary; clearly separate text/demo interactions from actual speech inference.
+6. [NOT STARTED] Add focused tests for pure demo repository and progress/route rules; run root TypeScript, lint, onboarding and route-guard CI.
+7. [NOT STARTED] Update feature specs, implementation status, changelog, documentation index and AI handoff.
+
+### Acceptance criteria
+
+- Demo learning content is deterministic, typed and injected through a demo repository, not mixed with the production learner profile repository.
+- Every demo item and simulated outcome is visibly labelled as a preview; no progress or proficiency is represented as validated learner evidence.
+- Today, Path, Plan, Lesson detail, Lesson player and Summary have working navigation and safe back behaviour.
+- Every lesson card explains why it is suggested; no fabricated adaptive/AI recommendation is presented as live.
+- The player demonstrates all six activity patterns; microphone capture is not invoked by demo controls.
+- No cloud/API/auth/backend dependency is introduced.
+- Existing onboarding and tab guards are preserved.
