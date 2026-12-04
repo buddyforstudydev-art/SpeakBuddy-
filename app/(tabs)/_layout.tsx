@@ -80,8 +80,8 @@ export default function TabLayout() {
           tabBarInactiveTintColor: colors.tertiary,
           tabBarHideOnKeyboard: true,
           tabBarStyle: {
-            height: 64 + insets.bottom,
-            paddingTop: 5,
+            height: 68 + insets.bottom,
+            paddingTop: 6,
             paddingBottom: Math.max(insets.bottom, 8),
             paddingHorizontal: 4,
             backgroundColor: colors.raised,
@@ -90,20 +90,24 @@ export default function TabLayout() {
             elevation: 0,
           },
           tabBarItemStyle: {
-            minHeight: 52,
-            paddingTop: 1,
+            minHeight: 56,
+            paddingTop: 2,
           },
           tabBarLabelStyle: {
             fontSize: 11,
             lineHeight: 14,
             fontWeight: '600',
-            marginTop: 1,
+            marginTop: 2,
           },
           tabBarIcon: ({ focused, color, size }) => (
             <View
               style={[
                 styles.iconPill,
-                { backgroundColor: focused ? colors.glassStrong : 'transparent' },
+                {
+                  backgroundColor: focused ? colors.glassStrong : 'transparent',
+                  borderColor: focused ? colors.border : 'transparent',
+                  borderWidth: focused ? StyleSheet.hairlineWidth : 0,
+                },
               ]}
             >
               <Ionicons name={pair[focused ? 0 : 1] as never} size={size} color={color} />
@@ -135,8 +139,8 @@ const styles = StyleSheet.create({
   },
   iconPill: {
     width: 48,
-    height: 32,
-    borderRadius: 16,
+    height: 34,
+    borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
   },

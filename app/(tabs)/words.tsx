@@ -7,6 +7,7 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { searchVocabularyPreview } from '@/application/vocabularyPreview';
@@ -20,11 +21,11 @@ export default function WordsScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <AppText variant="caption" muted>YOUR WORD SPACE</AppText>
-        <AppText variant="h1">Words for everyday conversations.</AppText>
-        <AppText muted>Explore a small set of useful English words and examples.</AppText>
-      </View>
+      <ScreenHeader
+        eyebrow="YOUR WORD SPACE"
+        title="Words for everyday conversations."
+        description="Explore a small set of useful English words and examples."
+      />
 
       <StatePanel
         state="notice"
@@ -107,7 +108,6 @@ export default function WordsScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
   searchWrap: {
     minHeight: 52,
     borderWidth: 1,

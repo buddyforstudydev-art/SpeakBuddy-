@@ -21,6 +21,7 @@ const buttonSource = readFileSync(new URL('../src/components/PrimaryButton.tsx',
 const { buttonSizes } = loadTypeScriptModule('../src/design-system/tokens.ts');
 const optionSource = readFileSync(new URL('../src/components/OptionCard.tsx', import.meta.url), 'utf8');
 const sectionSource = readFileSync(new URL('../src/components/SectionHeader.tsx', import.meta.url), 'utf8');
+const screenHeaderSource = readFileSync(new URL('../src/components/ScreenHeader.tsx', import.meta.url), 'utf8');
 
 test('screen padding preserves top and bottom system safe areas', () => {
   const defaultInsets = resolveScreenPadding(0, 0, 12, 32);
@@ -63,4 +64,41 @@ test('shared primary and choice controls expose accessible semantics and practic
   assert.match(optionSource, /minHeight: 64/);
   assert.match(sectionSource, /minHeight: 44/);
   assert.match(sectionSource, /minWidth: 44/);
+});
+
+
+test('shared tab-root header exposes an accessible heading and optional content slots', () => {
+  assert.match(screenHeaderSource, /<AppText variant="h1">\{title\}<\/AppText>/);
+  assert.match(screenHeaderSource, /eyebrow\?/);
+  assert.match(screenHeaderSource, /description\?/);
+  assert.match(screenHeaderSource, /trailing\?/);
+  assert.match(screenHeaderSource, /styles\.trailing/);
+});
+
+test('all five learner tabs share the same screen-header component', () => {
+  const tabFiles = [
+    '../app/(tabs)/learn.tsx',
+    '../app/(tabs)/practice.tsx',
+    '../app/(tabs)/words.tsx',
+    '../app/(tabs)/progress.tsx',
+    '../app/(tabs)/me.tsx',
+  ];
+  for (const path of tabFiles) {
+    const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+    assert.match(source, /import \{ ScreenHeader \} from '@\/components\/ScreenHeader';/);
+    assert.match(source, /<ScreenHeader\b/);
+  }
+});
+
+test('tab navigation order, labels, keyboard hiding and safe-area handling are preserved', () => {
+  const tabsLayout = readFileSync(new URL('../app/(tabs)/_layout.tsx', import.meta.url), 'utf8');
+  const routeNames = [...tabsLayout.matchAll(/<Tabs\.Screen name="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(routeNames, ['learn', 'practice', 'words', 'progress', 'me']);
+  for (const label of ['Learn home', 'Practice and speaking', 'Vocabulary and review', 'Learning progress', 'Profile and settings']) {
+    assert.ok(tabsLayout.includes(label));
+  }
+  assert.match(tabsLayout, /tabBarHideOnKeyboard: true/);
+  assert.match(tabsLayout, /insets\.bottom/);
+  assert.match(tabsLayout, /tabBarActiveTintColor: colors\.gold/);
+  assert.match(tabsLayout, /minHeight: 56/);
 });

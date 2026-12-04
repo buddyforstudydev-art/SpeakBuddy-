@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
@@ -18,11 +19,11 @@ export default function ProgressScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <AppText variant="caption" muted>YOUR LEARNING JOURNEY</AppText>
-        <AppText variant="h1">Progress that means something.</AppText>
-        <AppText muted>See what you have practised and what you are ready to work on next.</AppText>
-      </View>
+      <ScreenHeader
+        eyebrow="YOUR LEARNING JOURNEY"
+        title="Progress that means something."
+        description="See what you have practised and what you are ready to work on next."
+      />
 
       <StatePanel
         state="notice"
@@ -76,7 +77,6 @@ export default function ProgressScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
   section: { gap: spacing.md },
   skillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   skillCopy: { flex: 1, gap: spacing.xs },

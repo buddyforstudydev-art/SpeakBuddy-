@@ -8,6 +8,7 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getDailyPracticeMinutes } from '@/application/learnerProfile';
@@ -51,17 +52,17 @@ export default function LearnScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <View style={styles.headingCopy}>
-          <AppText variant="caption" muted>YOUR DAILY PRACTICE</AppText>
-          <AppText variant="h1">A little English, every day.</AppText>
-          <AppText muted>Build confidence one useful conversation at a time.</AppText>
-        </View>
-        <View style={[styles.goalPill, { backgroundColor: colors.glass, borderColor: colors.border }]}>
-          <Ionicons name="time-outline" size={16} color={colors.gold} />
-          <AppText variant="bodySmall">{dailyMinutes} min goal</AppText>
-        </View>
-      </View>
+      <ScreenHeader
+        eyebrow="YOUR DAILY PRACTICE"
+        title="A little English, every day."
+        description="Build confidence one useful conversation at a time."
+        trailing={
+          <View style={[styles.goalPill, { backgroundColor: colors.glass, borderColor: colors.border }]}>
+            <Ionicons name="time-outline" size={16} color={colors.gold} />
+            <AppText variant="bodySmall">{dailyMinutes} min goal</AppText>
+          </View>
+        }
+      />
 
       <GlassCard style={styles.heroCard}>
         <View style={styles.previewRow}>
@@ -203,8 +204,6 @@ export default function LearnScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.md },
-  headingCopy: { gap: spacing.xs },
   goalPill: {
     minHeight: 40,
     alignSelf: 'flex-start',

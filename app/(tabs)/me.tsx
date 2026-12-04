@@ -8,6 +8,7 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
@@ -20,10 +21,10 @@ export default function MeScreen() {
 
   return (
     <Screen>
-      <View style={{ gap: spacing.sm }}>
-        <AppText variant="h1">Me</AppText>
-        <AppText muted>Your learner profile and app preferences stay on this device.</AppText>
-      </View>
+      <ScreenHeader
+        title="Me"
+        description="Your learner profile and app preferences stay on this device."
+      />
 
       {state.status === 'loading' ? (
         <StatePanel state="loading" title="Opening your profile" description="Reading your saved onboarding preferences from this device." />

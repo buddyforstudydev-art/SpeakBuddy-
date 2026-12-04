@@ -7,6 +7,7 @@ import { GlassCard } from '@/components/GlassCard';
 import { PracticeCategoryCard } from '@/components/PracticeCategoryCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { spacing } from '@/design-system/tokens';
@@ -17,11 +18,11 @@ export default function PracticeScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <AppText variant="caption" muted>YOUR PRACTICE SPACE</AppText>
-        <AppText variant="h1">Practice with purpose.</AppText>
-        <AppText muted>Build everyday English through words, grammar, listening and speaking.</AppText>
-      </View>
+      <ScreenHeader
+        eyebrow="YOUR PRACTICE SPACE"
+        title="Practice with purpose."
+        description="Build everyday English through words, grammar, listening and speaking."
+      />
 
       <StatePanel
         state="notice"
@@ -102,7 +103,6 @@ export default function PracticeScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
   section: { gap: spacing.md },
   tipCard: { gap: spacing.sm },
   tipHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
