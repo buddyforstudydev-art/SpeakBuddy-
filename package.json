@@ -17,7 +17,9 @@
     "test:demo-progress": "node scripts/test-demo-progress.mjs",
     "test:profile-presentation": "node scripts/test-profile-presentation.mjs",
     "test:learner-pack-availability": "node scripts/test-learner-pack-availability.mjs",
-    "test:accessibility-contract": "node scripts/test-accessibility-contract.mjs"
+    "test:accessibility-contract": "node scripts/test-accessibility-contract.mjs",
+    "test:route-registry": "node scripts/test-route-registry.mjs",
+    "test:theme-contrast": "node scripts/test-theme-contrast.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

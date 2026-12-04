@@ -96,6 +96,12 @@ jobs:
       - name: Shared accessibility contract regression tests
         run: npm run test:accessibility-contract
 
+      - name: Expo Router route registry regression tests
+        run: npm run test:route-registry
+
+      - name: Design token contrast regression tests
+        run: npm run test:theme-contrast
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 

@@ -27,7 +27,7 @@ export function PrimaryButton({
 
   const variantStyle = {
     primary: {
-      backgroundColor: unavailable ? colors.tertiary : colors.gold,
+      backgroundColor: unavailable ? colors.tertiary : colors.goldSurface,
       borderColor: 'transparent',
       textColor: '#0A0C12',
     },
@@ -72,7 +72,7 @@ export function PrimaryButton({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={variantStyle.textColor} />
+        <ActivityIndicator color={variantStyle.textColor} accessibilityLabel="Loading" />
       ) : (
         <AppText style={[styles.label, { color: variantStyle.textColor }]}>
           {label}

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
@@ -5,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { deferDiagnostic } from '@/data/learnerProfileRepository';
 
@@ -18,10 +20,21 @@ const tasks = [
 
 export default function DiagnosticScreen() {
   const { colors } = useSpeakBuddyTheme();
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState(false);
 
   async function continueWithoutAssessment() {
-    await deferDiagnostic();
-    router.replace('/(tabs)/learn');
+    if (saving) return;
+    setSaving(true);
+    setSaveError(false);
+    try {
+      await deferDiagnostic();
+      router.replace('/(tabs)/learn');
+    } catch {
+      setSaveError(true);
+    } finally {
+      setSaving(false);
+    }
   }
 
   return (
@@ -57,8 +70,22 @@ export default function DiagnosticScreen() {
           The on-device speech engine and scoring pipeline are not connected yet. We will not request microphone access, record audio or assign a level until the assessment can run locally and report evidence reliably.
         </AppText>
       </View>
+      {saveError ? (
+        <StatePanel
+          state="error"
+          title="Your diagnostic choice could not be saved"
+          description="Your onboarding answers remain saved. Retry to continue without the assessment."
+          actionLabel="Try again"
+          onAction={() => { void continueWithoutAssessment(); }}
+        />
+      ) : null}
       <View style={styles.footer}>
-        <PrimaryButton label="Continue to Learn" onPress={continueWithoutAssessment} />
+        <PrimaryButton
+          label="Continue to Learn"
+          loading={saving}
+          disabled={saving}
+          onPress={continueWithoutAssessment}
+        />
         <AppText variant="caption" muted style={styles.caption}>
           Your onboarding answers are saved. You can complete the speaking check when it becomes available.
         </AppText>

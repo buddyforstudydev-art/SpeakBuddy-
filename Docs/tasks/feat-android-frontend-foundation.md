@@ -32,7 +32,7 @@
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
-| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | NOT STARTED | CI + device tests reported separately |
+| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -382,9 +382,9 @@
 2. [IMPLEMENTED — NOT VERIFIED] Added default heading semantics to display/H1/H2/H3 typography and centralized busy/live-region accessibility metadata for StatePanel.
 3. [IMPLEMENTED — NOT VERIFIED] Expanded the vocabulary search-clear target and retained explicit accessible labels for icon-only actions in touched flows.
 4. [IMPLEMENTED — NOT VERIFIED] Added radio-group semantics to onboarding choices and the listen-and-pick lesson sample.
-5. [NOT STARTED] Review theme foreground/background tokens for readable hierarchy; avoid communicating status by colour alone.
+5. [IMPLEMENTED — NOT VERIFIED] Added explicit light-theme text/accent contrast targets and separated the primary button surface colour from text/icon accent colours.
 6. [IMPLEMENTED — NOT VERIFIED] Added pure regression tests for heading role defaults/overrides and loading/error announcement semantics.
-7. [NOT STARTED] Run full root TypeScript, ESLint, onboarding, navigation, demo data, pack and profile regression suites plus Android/web exports.
+7. [IN PROGRESS] Added route-registry and theme-contrast regression suites; run the complete root workflow on the latest source commit.
 8. [NOT STARTED] Record TalkBack, large-font, contrast and reduced-motion device checks as pending until executed on Android.
 
 ### Acceptance criteria
@@ -397,3 +397,32 @@
 - System text scaling up to 200%, reduced motion preference, safe-area and keyboard behaviour remain intact.
 - Selected/error/success states are not conveyed only by colour.
 - Do not claim TalkBack or physical-device validation from CI or source inspection alone.
+
+
+## FE-11 — Frontend integration, route audit and release readiness
+
+**Status:** IN PROGRESS
+
+### Ordered subtasks
+
+1. [TESTED] Enumerate the current app route tree and audit route destinations from all five learner tabs and shared navigation controls.
+2. [IMPLEMENTED — NOT VERIFIED] Add automated route-file and root-stack registration checks for onboarding, all learner tabs, lesson/practice/vocabulary/progress/profile/settings/pack and developer QA routes.
+3. [IMPLEMENTED — NOT VERIFIED] Fix learner-tab local-profile access failure so a SQLite read error displays retry instead of redirecting to Welcome.
+4. [IMPLEMENTED — NOT VERIFIED] Add saving, duplicate-submit protection and recoverable error state to diagnostic deferral.
+5. [IMPLEMENTED — NOT VERIFIED] Correct light-theme semantic text contrast and split gold text/icon accent from primary-button gold surface.
+6. [IMPLEMENTED — NOT VERIFIED] Add automated WCAG AA contrast tests for light/dark semantic text colours and primary button label contrast.
+7. [IN PROGRESS] Run latest full CI including route registry and theme contrast, TypeScript, lint, all domain regressions, Android/web export, Prebuild, autolinking and APK assembly.
+8. [NOT STARTED] Run visual QA across screens for light/dark theme, safe areas, keyboard overlap, long copy, font scaling, touch targets and focus order.
+9. [BLOCKED] Physical Android device testing, TalkBack, 200% system font scale, SQLite process-restart and Tier L/Tier M capture validation; these need a real Android device/emulator and are not inferred from CI.
+10. [NOT STARTED] Synchronize implementation status, README, changelog, UI/navigation documentation and AI handoff with final CI evidence.
+
+### FE-11 acceptance criteria
+
+- Every navigation destination resolves to a real route or a truthful unavailable state.
+- A profile database read error must never be interpreted as a missing profile or send a learner through onboarding.
+- Diagnostic deferral has visible busy and recoverable error states and cannot be submitted twice.
+- Light/dark semantic text colours used for small text meet WCAG AA 4.5:1 against the screen background.
+- Primary button label contrast meets 4.5:1 in both themes.
+- Every learner route remains accessible from the approved five-tab navigation or a clear return action.
+- No route introduces remote auth, cloud AI, audio upload or a new backend.
+- CI success does not imply Android device or TalkBack validation.

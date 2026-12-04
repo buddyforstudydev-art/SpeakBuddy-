@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Tabs, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { hasCompletedOnboarding } from '@/data/learnerProfileRepository';
 import { canEnterLearnerTabs } from '@/navigation/guards';
@@ -20,32 +21,46 @@ export default function TabLayout() {
   const { colors } = useSpeakBuddyTheme();
   const insets = useSafeAreaInsets();
   const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryKey, setRetryKey] = useState(0);
+
+  const checkLearnerAccess = useCallback(async () => {
+    setLoadError(false);
+    setReady(false);
+    try {
+      const complete = await hasCompletedOnboarding();
+      if (!canEnterLearnerTabs(complete)) {
+        router.replace('/welcome');
+        return;
+      }
+      setReady(true);
+    } catch {
+      setLoadError(true);
+    }
+  }, []);
 
   useEffect(() => {
-    let active = true;
+    void checkLearnerAccess();
+  }, [checkLearnerAccess, retryKey]);
 
-    hasCompletedOnboarding()
-      .then((complete) => {
-        if (!active) return;
-        if (!canEnterLearnerTabs(complete)) {
-          router.replace('/welcome');
-          return;
-        }
-        setReady(true);
-      })
-      .catch(() => {
-        if (active) router.replace('/welcome');
-      });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  if (loadError) {
+    return (
+      <View style={[styles.errorScreen, { backgroundColor: colors.background }]}>
+        <StatePanel
+          state="error"
+          title="Your learner profile could not be checked"
+          description="Your saved answers have not been changed. Retry to check local access again; this screen will not send you through onboarding because of a storage read failure."
+          actionLabel="Try again"
+          onAction={() => setRetryKey((value) => value + 1)}
+        />
+      </View>
+    );
+  }
 
   if (!ready) {
     return (
       <View style={[styles.loading, { backgroundColor: colors.background }]}>
-        <ActivityIndicator color={colors.gold} />
+        <ActivityIndicator color={colors.gold} accessibilityLabel="Checking learner profile" />
       </View>
     );
   }
@@ -107,6 +122,11 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  errorScreen: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 24,
   },
   iconPill: {
     width: 48,
