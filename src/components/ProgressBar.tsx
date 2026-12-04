@@ -29,7 +29,7 @@ export function ProgressBar({
       <View style={styles.labelRow}>
         <AppText variant="bodySmall" muted>{label}</AppText>
         {showValue ? (
-          <AppText variant="bodySmall" tabularNums>{percentage}%</AppText>
+          <AppText variant="bodySmall" style={styles.value}>{percentage}%</AppText>
         ) : null}
       </View>
       <View
@@ -62,6 +62,9 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     gap: spacing.sm,
+  },
+  value: {
+    fontVariant: ['tabular-nums'],
   },
   track: {
     width: '100%',
