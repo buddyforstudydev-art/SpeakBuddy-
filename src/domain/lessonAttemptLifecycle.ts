@@ -193,6 +193,9 @@ export function applyLessonAttemptEvent(
   event: LessonAttemptEvent,
 ): LessonAttemptEventResult {
   if (!VALID_ATTEMPT_STATUSES.includes(attempt.status)) throw new Error('Unknown lesson attempt status.');
+  if (!Array.isArray(attempt.activities) || attempt.activities.some((activity) => !VALID_ACTIVITY_STATUSES.includes(activity.status))) {
+    throw new Error('Lesson attempt contains an unsupported activity state.');
+  }
   assertIdentifier(event.eventId, 'Event ID');
   const occurredAt = normaliseTimestamp(event.occurredAt, 'Event time');
   const fingerprint = eventFingerprint(event);
@@ -214,7 +217,7 @@ export function applyLessonAttemptEvent(
   const requiredAssessmentIds = [...attempt.requiredAssessmentIds];
   const satisfiedAssessmentIds = [...attempt.satisfiedAssessmentIds];
   const eventReceipts = attempt.eventReceipts.map((receipt) => ({ ...receipt }));
-  let status = attempt.status;
+  let status: LessonAttemptStatus = attempt.status;
   let currentActivityId = attempt.currentActivityId;
   let completedAt = attempt.completedAt;
   let abandonedAt = attempt.abandonedAt;
