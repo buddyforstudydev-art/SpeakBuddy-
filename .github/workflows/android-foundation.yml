@@ -92,6 +92,8 @@ jobs:
 
       - name: Competency evidence summary regression tests
         run: npm run test:competency-evidence-summary
+      - name: Read-only progress projection regression tests
+        run: npm run test:progress-projection
 
       - name: Practice experience UI contract regression tests
         run: npm run test:practice-experience-contract
