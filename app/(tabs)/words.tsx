@@ -48,6 +48,7 @@ export default function WordsScreen() {
             accessibilityRole="button"
             accessibilityLabel="Clear vocabulary search"
             hitSlop={8}
+            style={styles.clearSearchButton}
             onPress={() => setQuery('')}
           >
             <Ionicons name="close-circle" size={19} color={colors.secondary} />
@@ -117,6 +118,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.md,
   },
   searchInput: { flex: 1, minHeight: 48, fontSize: 16 },
+  clearSearchButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   listHeader: { gap: spacing.xs },
   wordTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   wordCopy: { flex: 1, gap: 2 },

@@ -1,9 +1,10 @@
 import type { PropsWithChildren } from 'react';
 import { Text, type TextProps } from 'react-native';
 
+import { resolveTextAccessibilityRole, type AppTextVariant } from '@/design-system/accessibility';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 
-type Variant = 'display' | 'h1' | 'h2' | 'h3' | 'body' | 'bodyLarge' | 'bodySmall' | 'caption';
+type Variant = AppTextVariant;
 type Props = PropsWithChildren<TextProps & { variant?: Variant; muted?: boolean }>;
 
 const sizes = {
@@ -22,14 +23,17 @@ export function AppText({
   variant = 'body',
   muted = false,
   style,
+  accessibilityRole,
   ...props
 }: Props) {
   const { colors } = useSpeakBuddyTheme();
+  const resolvedRole = resolveTextAccessibilityRole(variant, accessibilityRole);
 
   return (
     <Text
       maxFontSizeMultiplier={2}
       {...props}
+      accessibilityRole={resolvedRole}
       style={[
         sizes[variant],
         { color: muted ? colors.secondary : colors.text },

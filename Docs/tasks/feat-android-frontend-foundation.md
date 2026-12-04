@@ -31,7 +31,7 @@
 | FE-07 | Profile and Settings | IMPLEMENTED — NOT VERIFIED | Learning, audio, accessibility, privacy/data, storage and about |
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
-| FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IN PROGRESS | TalkBack, large fonts, touch targets, focus, reduced motion |
+| FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
 | FE-11 | Frontend regression, integration tests and Android release-readiness handoff | NOT STARTED | CI + device tests reported separately |
 
 ## Active task — FE-01 shared UI system and navigation shell
@@ -379,11 +379,11 @@
 ### Ordered subtasks
 
 1. [TESTED] Audit shared text, button, choice, progress, screen and state components plus learner route controls.
-2. [IN PROGRESS] Add semantic heading roles to shared typography and announce busy/error state consistently in StatePanel.
-3. [NOT STARTED] Audit remaining icon-only/pressable controls for accessible labels and practical touch targets.
-4. [NOT STARTED] Ensure choice collections announce a radio group, including sample listen-and-pick activities.
+2. [IMPLEMENTED — NOT VERIFIED] Added default heading semantics to display/H1/H2/H3 typography and centralized busy/live-region accessibility metadata for StatePanel.
+3. [IMPLEMENTED — NOT VERIFIED] Expanded the vocabulary search-clear target and retained explicit accessible labels for icon-only actions in touched flows.
+4. [IMPLEMENTED — NOT VERIFIED] Added radio-group semantics to onboarding choices and the listen-and-pick lesson sample.
 5. [NOT STARTED] Review theme foreground/background tokens for readable hierarchy; avoid communicating status by colour alone.
-6. [NOT STARTED] Add focused component accessibility contract tests where testable without a native runtime.
+6. [IMPLEMENTED — NOT VERIFIED] Added pure regression tests for heading role defaults/overrides and loading/error announcement semantics.
 7. [NOT STARTED] Run full root TypeScript, ESLint, onboarding, navigation, demo data, pack and profile regression suites plus Android/web exports.
 8. [NOT STARTED] Record TalkBack, large-font, contrast and reduced-motion device checks as pending until executed on Android.
 

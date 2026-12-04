@@ -93,6 +93,9 @@ jobs:
       - name: Learner pack availability regression tests
         run: npm run test:learner-pack-availability
 
+      - name: Shared accessibility contract regression tests
+        run: npm run test:accessibility-contract
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 

@@ -163,7 +163,7 @@ export default function LessonPlayerScreen() {
         ) : null}
 
         {activity.type === 'listen-and-pick' ? (
-          <View style={styles.choices}>
+          <View style={styles.choices} accessibilityRole="radiogroup">
             {activity.choices?.map((choice) => (
               <OptionCard
                 key={choice.id}
