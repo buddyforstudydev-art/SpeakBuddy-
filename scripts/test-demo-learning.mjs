@@ -91,7 +91,8 @@ test('repository reads return defensive copies of path, plan and nested lesson d
 
   const nextLesson = getDemoLesson('intro-basics');
   assert.notEqual(nextLesson.activities[0].title, 'Mutated activity');
-  assert.deepEqual(nextLesson.activities[2].acceptedAnswers, ['is']);
+  assert.equal(nextLesson.activities[2].acceptedAnswers.length, 1);
+  assert.equal(nextLesson.activities[2].acceptedAnswers[0], 'is');
   assert.notEqual(nextLesson.activities[4].choices[0].label, 'Mutated choice');
 
   const plan = getDemoPlanOverview();
