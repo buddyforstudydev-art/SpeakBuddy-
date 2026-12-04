@@ -33,8 +33,8 @@ Bring the learner frontend to a cohesive, production-quality visual and interact
 |---|---|---|---|
 | FE-UX-01 | IMPLEMENTED — NOT VERIFIED | Shared design tokens, typography consistency, semantic card surfaces, button sizing and contract tests. | Shared components use centralized tokens; defaults remain compatible; automated contracts pass. |
 | FE-UX-02 | IMPLEMENTED — NOT VERIFIED | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
-| FE-UX-03 | IN PROGRESS | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
-| FE-UX-04 | NOT STARTED | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
+| FE-UX-03 | IMPLEMENTED — NOT VERIFIED | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
+| FE-UX-04 | IN PROGRESS | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
 | FE-UX-05 | NOT STARTED | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
 
 ## 5. Cross-cutting visual acceptance
@@ -100,3 +100,11 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [TESTED] Workflow 47341654669 passed TypeScript, ESLint, the new learner-experience contract, all existing regression suites, route/accessibility/layout/contrast and design-system contracts, plus Android/web JS exports.
 - [IN PROGRESS] Android SDK platform/toolchain installation; native Prebuild, autolinking and APK packaging still need final confirmation.
 - [BLOCKED] Physical Android visual/accessibility validation remains deferred.
+
+
+## FE-UX-04 task definition — 4 December 2026
+
+- [TESTED] Audited Practice, Free Talk, Role-play, Session, Summary, deterministic scenario data and speaking/privacy specifications.
+- [IN PROGRESS] FE-UX-04 will refine the Practice hub and authored text-only conversation experiences, retaining stable scenario IDs and temporary user input.
+- [PROPOSED] Buddy artwork/character poses require explicit product-owner approval. Initial UI polish uses existing theme tokens, typography and icons only.
+- [APPROVED GUARDRAIL] No microphone, recording, audio playback, STT, TTS, LLM or cloud/network integration is part of this visual workstream.

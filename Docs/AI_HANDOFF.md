@@ -801,3 +801,37 @@ Android SDK platform/toolchain installation was still running at handoff time. D
 1. Confirm the final conclusion of run 47341654669 and record native build/artifact results.
 2. Keep FE-UX-03 marked IMPLEMENTED — NOT VERIFIED until device visual/accessibility acceptance is actually performed.
 3. Continue FE-UX-04: Practice, conversation-preview polish and Buddy identity. Preserve scripted conversation labels; do not add an actual microphone/LLM/STT/TTS path or unapproved Buddy artwork/assets.
+
+
+---
+
+# FE-UX-04 Practice and Buddy identity continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Current branch HEAD at planning:** `50b2476510859dadb4e8cc96a1a936604b13d7cd`  
+**Open native workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47341654669
+
+## FE-UX-03 result at source/test level
+
+- Today, Path, Plan, Lesson detail, Lesson Player and Summary visual refinements are implemented in source commit `7ced1acb140a9491d20405280cbebad7043774f0`.
+- TypeScript, ESLint, the new learner-experience contract, all root regression/route/accessibility/layout/contrast/design-system tests, and Android/web JS exports passed in workflow 47341654669.
+- The workflow passed Expo Prebuild and SpeakBuddyAudio autolinking; Gradle debug APK assembly remains the active step and artifact upload is pending. Confirm the final run before claiming APK success.
+- Physical Android dark/light visual review, TalkBack, 200% font scale, safe-area, keyboard/focus and touch-target checks remain deferred until the product owner makes an Android test environment available.
+
+## Current task — FE-UX-04
+
+The next visual task covers Practice hub, Free Talk, Role-play, shared Session and Summary routes. These already use deterministic sample scenarios through `@/application/practicePreview` and have regression coverage.
+
+Design/engineering boundaries:
+- Free Talk and Role-play remain distinct learning modes and retain their current scenario IDs and authored content.
+- The shared Session UI may be visually improved but must keep Buddy prompts and sample replies fixed/scripted; typed learner text is temporary and must never trigger a generated response.
+- Do not display fake live listening/thinking/speaking statuses or activate a mic/audio affordance.
+- Listening/Pronunciation stay unavailable until reviewed offline content and validated runtime adapters exist.
+- Buddy asset direction is not yet approved. Use existing icons/tokens for a restrained companion mark; do not create or add new character artwork/pose assets without explicit approval.
+- No microphone, recording, playback, STT, TTS, LLM or network integration.
+
+The ordered checklist and acceptance criteria are recorded under FE-UX-04 in `Docs/tasks/feat-android-frontend-foundation.md`.
+
+## Next exact source step
+
+Refine the Practice hub's visual hierarchy and availability messaging first. Then migrate Free Talk and Role-play to the shared ScreenHeader, improve their scenario/goal presentation, and redesign the existing scripted Session and Summary. Add route/demo/script/temporary-state regression contracts, then run the full Android foundation CI. Do not start implementation until the in-flight APK workflow is confirmed to avoid cancelling it.

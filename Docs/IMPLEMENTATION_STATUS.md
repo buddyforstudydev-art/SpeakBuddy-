@@ -380,3 +380,15 @@ No learning-engine behaviour, backend, AI inference, scoring, progress persisten
 - [BLOCKED] Physical Android visual review, TalkBack, 200% font scale, keyboard/safe-area, focus and touch-target checks remain deferred pending device availability.
 
 FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall; source and automated checks are not device acceptance.
+
+
+## FE-UX-04 — Practice, conversation previews and Buddy identity — 4 December 2026
+
+**Status:** IN PROGRESS  
+**Scope:** Visual refinement of Practice, Free Talk, Role-play, the shared text-only Session and Summary routes. Existing scenario repository and temporary response behaviour remain authoritative.
+
+- [TESTED] Audited the Practice hub, Free Talk, Role-play, Session and Summary source, demo scenario repository and speaking/privacy specifications.
+- [IN PROGRESS] Refining Practice hierarchy and beginning a clearer visual distinction between Free Talk and Role-play.
+- [NOT STARTED] Shared conversation presentation, scenario-card refinement, truthful preview Summary, Buddy visual language and focused contract tests.
+- [PROPOSED] Bespoke Buddy illustration/pose assets remain subject to product-owner approval; current work uses existing design tokens and iconography only.
+- [OPEN] No speech, audio, microphone, live inference or cloud capability is added by this workstream.

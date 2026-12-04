@@ -145,3 +145,10 @@ All notable project changes are documented here.
 - Plan overview is a fixed sample outline with weekly summaries.
 - Lesson detail/player/summary now use clearer hierarchy and focused activity presentation while preserving six deterministic demo activity types, temporary answers and no learner score/progress claims.
 - Added `test:learning-experience-contract` to Android foundation CI. Run 47341654669 passed TypeScript, ESLint, the new contract and all root regression/route/accessibility/contrast suites, plus Android/web JS exports. Android SDK/native build steps remain in progress.
+
+
+## FE-UX-04 planning — 2026-12-04
+
+- Opened FE-UX-04 for Practice hub, Free Talk, Role-play, text-only Session and Summary visual refinement.
+- Confirmed the existing scenario repository and deterministic scripts remain authoritative. The visual task adds no voice/microphone/audio/AI/network functionality.
+- Buddy artwork/pose assets are [PROPOSED] and require explicit product-owner approval; the current workstream uses existing UI tokens and icons only.
