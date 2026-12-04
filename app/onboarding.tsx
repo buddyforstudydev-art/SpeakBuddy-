@@ -249,13 +249,19 @@ export default function OnboardingScreen() {
                 accessibilityLabel="Search native language"
                 style={[styles.input, { color: colors.text, borderColor: colors.border }]}
               />
-              {filteredLanguages.map((language) =>
-                renderChoice(
-                  draft.nativeLanguage?.code === language.code,
-                  language.name,
-                  () => updateDraft({ nativeLanguage: language }),
-                  language.name,
-                ),
+              {filteredLanguages.length ? (
+                filteredLanguages.map((language) =>
+                  renderChoice(
+                    draft.nativeLanguage?.code === language.code,
+                    language.name,
+                    () => updateDraft({ nativeLanguage: language }),
+                    language.name,
+                  ),
+                )
+              ) : (
+                <AppText variant="bodySmall" muted>
+                  No matching language was found. You can still enter it under Other language.
+                </AppText>
               )}
               {renderChoice(false, 'Other language', () => updateDraft({ nativeLanguage: { code: 'other', name: '' } }), 'Other language')}
             </>

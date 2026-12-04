@@ -382,7 +382,7 @@
 2. [IMPLEMENTED — NOT VERIFIED] Added default heading semantics to display/H1/H2/H3 typography and centralized busy/live-region accessibility metadata for StatePanel.
 3. [IMPLEMENTED — NOT VERIFIED] Expanded the vocabulary search-clear target and retained explicit accessible labels for icon-only actions in touched flows.
 4. [IMPLEMENTED — NOT VERIFIED] Added radio-group semantics to onboarding choices and the listen-and-pick lesson sample.
-5. [IMPLEMENTED — NOT VERIFIED] Added explicit light-theme text/accent contrast targets and separated the primary button surface colour from text/icon accent colours.
+5. [IMPLEMENTED — NOT VERIFIED] Added light/dark semantic contrast targets across base, raised and composited glass surfaces; primary button surface colour is separate from text/icon accent colours.
 6. [IMPLEMENTED — NOT VERIFIED] Added pure regression tests for heading role defaults/overrides and loading/error announcement semantics.
 7. [IN PROGRESS] Added route-registry and theme-contrast regression suites; run the complete root workflow on the latest source commit.
 8. [NOT STARTED] Record TalkBack, large-font, contrast and reduced-motion device checks as pending until executed on Android.
@@ -426,3 +426,10 @@
 - Every learner route remains accessible from the approved five-tab navigation or a clear return action.
 - No route introduces remote auth, cloud AI, audio upload or a new backend.
 - CI success does not imply Android device or TalkBack validation.
+
+
+### FE-11 final source polish — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Root index loading/error states now use the shared accessible StatePanel, including a retry action that does not reset learner data.
+- [IMPLEMENTED — NOT VERIFIED] Empty native-language search now explains that no matching option was found and keeps Other language available.
+- [IMPLEMENTED — NOT VERIFIED] Theme contrast regression checks now cover background, raised, glass and glass-strong composited surfaces in both themes.

@@ -23,33 +23,63 @@ function loadTypeScriptModule(path) {
 const { colors } = loadTypeScriptModule('../src/design-system/tokens.ts');
 const { contrastRatio, meetsWcagAaTextContrast } = loadTypeScriptModule('../src/design-system/contrast.ts');
 
-test('light theme semantic text colours meet WCAG AA against the app background', () => {
-  const background = colors.light.background;
-  for (const key of ['text', 'secondary', 'tertiary', 'gold', 'violet', 'success', 'warning', 'error', 'info']) {
-    const ratio = contrastRatio(colors.light[key], background);
-    assert.ok(
-      meetsWcagAaTextContrast(colors.light[key], background),
-      `light.${key} contrast is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
-    );
+const semanticTextColours = [
+  'text',
+  'secondary',
+  'tertiary',
+  'gold',
+  'violet',
+  'success',
+  'warning',
+  'error',
+  'info',
+];
+
+const surfaces = {
+  dark: {
+    background: colors.dark.background,
+    raised: colors.dark.raised,
+    glass: '#1A1C21',
+    glassStrong: '#23252B',
+  },
+  light: {
+    background: colors.light.background,
+    raised: colors.light.raised,
+    glass: '#F0EDEA',
+    glassStrong: '#E9E6E0',
+  },
+};
+
+test('light theme semantic text colours meet WCAG AA on base and composited card surfaces', () => {
+  for (const [surfaceName, background] of Object.entries(surfaces.light)) {
+    for (const key of semanticTextColours) {
+      const ratio = contrastRatio(colors.light[key], background);
+      assert.ok(
+        meetsWcagAaTextContrast(colors.light[key], background),
+        `light.${key} on ${surfaceName} is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
+      );
+    }
   }
 });
 
-test('dark theme semantic text colours meet WCAG AA against the app background', () => {
-  const background = colors.dark.background;
-  for (const key of ['text', 'secondary', 'tertiary', 'gold', 'violet', 'success', 'warning', 'error', 'info']) {
-    const ratio = contrastRatio(colors.dark[key], background);
-    assert.ok(
-      meetsWcagAaTextContrast(colors.dark[key], background),
-      `dark.${key} contrast is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
-    );
+test('dark theme semantic text colours meet WCAG AA on base and composited card surfaces', () => {
+  for (const [surfaceName, background] of Object.entries(surfaces.dark)) {
+    for (const key of semanticTextColours) {
+      const ratio = contrastRatio(colors.dark[key], background);
+      assert.ok(
+        meetsWcagAaTextContrast(colors.dark[key], background),
+        `dark.${key} on ${surfaceName} is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
+      );
+    }
   }
 });
 
-test('primary button surface preserves readable dark foreground text in both themes', () => {
-  for (const theme of [colors.light, colors.dark]) {
+test('primary button label contrast meets WCAG AA in both themes', () => {
+  for (const [themeName, theme] of Object.entries(colors)) {
+    const ratio = contrastRatio('#0A0C12', theme.goldSurface);
     assert.ok(
       meetsWcagAaTextContrast('#0A0C12', theme.goldSurface),
-      `primary button label contrast is ${contrastRatio('#0A0C12', theme.goldSurface).toFixed(2)}:1`,
+      `${themeName} primary button label is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
     );
   }
 });
