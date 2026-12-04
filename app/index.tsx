@@ -4,7 +4,7 @@ import { Redirect } from 'expo-router';
 
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { loadLearnerProfile } from '@/data/learnerProfileRepository';
+import { getLearnerProfile } from '@/application/learnerProfile';
 import { resolveInitialDestination, type InitialDestination } from '@/navigation/guards';
 
 export default function IndexRoute() {
@@ -15,7 +15,7 @@ export default function IndexRoute() {
 
   useEffect(() => {
     let active = true;
-    loadLearnerProfile()
+    getLearnerProfile()
       .then((profile) => {
         if (active) setDestination(resolveInitialDestination(profile));
       })

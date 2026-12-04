@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { hasCompletedOnboarding } from '@/data/learnerProfileRepository';
+import { hasCompletedOnboarding } from '@/application/learnerProfile';
 import { canEnterLearnerTabs } from '@/navigation/guards';
 
 const tabIcons = {

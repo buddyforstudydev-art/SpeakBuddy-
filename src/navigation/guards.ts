@@ -1,4 +1,4 @@
-import type { LearnerProfileState } from '@/data/learnerProfileRepository';
+import type { LearnerProfileState } from '@/application/learnerProfile';
 
 export type InitialDestination = '/welcome' | '/onboarding' | '/diagnostic' | '/(tabs)/learn';
 

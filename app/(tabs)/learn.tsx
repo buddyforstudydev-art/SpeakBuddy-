@@ -10,8 +10,8 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
-import { loadLearnerProfile } from '@/data/learnerProfileRepository';
-import { getDemoTodaySnapshot } from '@/data/demoLearningRepository';
+import { getDailyPracticeMinutes } from '@/application/learnerProfile';
+import { getTodayLearningPreview } from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
@@ -20,13 +20,13 @@ export default function LearnScreen() {
   const [dailyMinutes, setDailyMinutes] = useState(10);
   const [profileReady, setProfileReady] = useState(false);
   const [profileError, setProfileError] = useState(false);
-  const snapshot = getDemoTodaySnapshot(dailyMinutes);
+  const snapshot = getTodayLearningPreview(dailyMinutes);
 
   const loadProfile = useCallback(async () => {
     setProfileError(false);
     try {
-      const profile = await loadLearnerProfile();
-      setDailyMinutes(profile?.draft.dailyMinutes ?? 10);
+      const minutes = await getDailyPracticeMinutes(10);
+      setDailyMinutes(minutes);
       setProfileReady(true);
     } catch {
       setProfileError(true);

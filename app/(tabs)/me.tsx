@@ -9,12 +9,11 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { loadLearnerProfile } from '@/data/learnerProfileRepository';
-import { presentLearnerProfile } from '@/data/profilePresentation';
+import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { spacing } from '@/design-system/tokens';
 
 export default function MeScreen() {
-  const [summary, setSummary] = useState<ReturnType<typeof presentLearnerProfile>>(null);
+  const [summary, setSummary] = useState<Awaited<ReturnType<typeof getLearnerProfilePresentation>>>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
@@ -22,8 +21,8 @@ export default function MeScreen() {
     setLoading(true);
     setError(false);
     try {
-      const profile = await loadLearnerProfile();
-      setSummary(presentLearnerProfile(profile));
+      const profileSummary = await getLearnerProfilePresentation();
+      setSummary(profileSummary);
     } catch {
       setError(true);
     } finally {

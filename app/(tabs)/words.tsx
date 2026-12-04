@@ -9,14 +9,14 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
-import { searchDemoVocabulary } from '@/data/demoVocabularyRepository';
+import { searchVocabularyPreview } from '@/application/vocabularyPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 export default function WordsScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [query, setQuery] = useState('');
-  const words = useMemo(() => searchDemoVocabulary(query), [query]);
+  const words = useMemo(() => searchVocabularyPreview(query), [query]);
 
   return (
     <Screen>

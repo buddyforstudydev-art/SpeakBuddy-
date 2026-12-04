@@ -8,13 +8,13 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoProgressOverview } from '@/data/demoProgressRepository';
+import { getProgressOverviewPreview } from '@/application/progressPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function ProgressScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const overview = getDemoProgressOverview();
+  const overview = getProgressOverviewPreview();
 
   return (
     <Screen>
