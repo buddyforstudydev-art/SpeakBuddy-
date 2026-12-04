@@ -21,9 +21,9 @@ const { getLearnerPackAvailability } = moduleContext.exports;
 
 test('learner pack inventory distinguishes embedded preview from production packs', () => {
   const packs = getLearnerPackAvailability();
-  assert.deepEqual(
-    packs.map((pack) => pack.id),
-    ['preview-content', 'production-lessons', 'speech-models'],
+  assert.equal(
+    JSON.stringify(packs.map((pack) => pack.id)),
+    JSON.stringify(['preview-content', 'production-lessons', 'speech-models']),
   );
   assert.equal(packs[0].state, 'bundled-preview');
   assert.equal(packs[1].state, 'not-integrated');

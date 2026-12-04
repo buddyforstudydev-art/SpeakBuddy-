@@ -30,7 +30,7 @@
 | FE-06 | Progress overview and skill detail | IMPLEMENTED — NOT VERIFIED | Metrics must be evidence-backed or explicitly sample/demo data |
 | FE-07 | Profile and Settings | IMPLEMENTED — NOT VERIFIED | Learning, audio, accessibility, privacy/data, storage and about |
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
-| FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IN PROGRESS | Existing onboarding preserved; placement cannot be fabricated |
+| FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | NOT STARTED | TalkBack, large fonts, touch targets, focus, reduced motion |
 | FE-11 | Frontend regression, integration tests and Android release-readiness handoff | NOT STARTED | CI + device tests reported separately |
 
@@ -341,10 +341,10 @@
 ### Ordered subtasks
 
 1. [TESTED] Audit existing Welcome, Privacy, five-question onboarding, route guards and Diagnostic screen against the approved source and implementation status.
-2. [IN PROGRESS] Improve onboarding loading, retry, save failure and screen-reader state feedback without changing its approved five questions or persistence schema.
-3. [NOT STARTED] Improve option selection semantics, progress announcements, touch targets and validation messaging.
+2. [IMPLEMENTED — NOT VERIFIED] Added an explicit loading state, retryable local profile read failure and screen-reader announcement for save errors without changing the five-question schema.
+3. [IMPLEMENTED — NOT VERIFIED] Added five radio groups with selected semantics, progressbar value announcement, larger back target and empty language-search guidance.
 4. [NOT STARTED] Correct copy that implies profile editing is available when the current Profile screen is read-only.
-5. [NOT STARTED] Verify diagnostic handoff continues to disclose that no speech engine/scoring or CEFR placement is active.
+5. [TESTED] Existing Diagnostic screen remains a transparent briefing/deferral; no microphone, speech scoring or CEFR result is added by this task.
 6. [NOT STARTED] Add/update tests for any pure helpers changed; run TypeScript, ESLint and all root regression suites.
 7. [NOT STARTED] Update relevant UI/flow specification, implementation status, changelog and AI handoff.
 
@@ -358,3 +358,15 @@
 - Save failure explains that previously stored answers are unchanged and provides a retry action.
 - No microphone request, speech recording, inference, diagnostic score or CEFR level is added.
 - Copy must not promise profile editing or other features absent from the current build.
+
+
+## FE-09 implementation record — 2026-12-04
+
+- [IMPLEMENTED] Profile-read loading now uses a shared loading state panel.
+- [IMPLEMENTED] Local learner-profile read failure offers retry and back-to-Welcome actions without treating a storage read failure as a blank profile.
+- [IMPLEMENTED] Save button uses the shared busy/disabled state to prevent duplicate submissions.
+- [IMPLEMENTED] Save errors use an assertive accessibility announcement and continue to state that earlier saved answers remain unchanged.
+- [IMPLEMENTED] Every question's choices are grouped as radio options with selected state; the progress control announces current step out of five.
+- [IMPLEMENTED] Added a 44dp back-action hit target and language-search no-result guidance.
+- [IMPLEMENTED] Corrected the footer copy to avoid promising profile editing.
+- [IMPLEMENTED] The approved five onboarding answers and SQLite persistence contract are unchanged.

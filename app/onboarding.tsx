@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { StatePanel } from '@/components/StatePanel';
 import { Screen } from '@/components/Screen';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import {
@@ -44,26 +45,28 @@ export default function OnboardingScreen() {
   const [step, setStep] = useState(0);
   const [languageQuery, setLanguageQuery] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  useEffect(() => {
-    let active = true;
-    loadLearnerProfile()
-      .then((profile) => {
-        if (!active) return;
-        const nextDraft = profile?.draft ?? emptyOnboardingDraft;
-        setDraft(nextDraft);
-        setStep(firstIncompleteStep(nextDraft));
-      })
-      .catch(() => {
-        if (active) setError('Your saved answers could not be loaded. Please retry.');
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-    return () => { active = false; };
+  const loadDraft = useCallback(async () => {
+    setLoading(true);
+    setLoadFailed(false);
+    try {
+      const profile = await loadLearnerProfile();
+      const nextDraft = profile?.draft ?? emptyOnboardingDraft;
+      setDraft(nextDraft);
+      setStep(firstIncompleteStep(nextDraft));
+    } catch {
+      setLoadFailed(true);
+    } finally {
+      setLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    void loadDraft();
+  }, [loadDraft]);
 
   const filteredLanguages = useMemo(
     () => nativeLanguages.filter((language) =>
@@ -121,6 +124,7 @@ export default function OnboardingScreen() {
         accessibilityRole="radio"
         accessibilityState={{ selected }}
         accessibilityLabel={accessibilityLabel}
+        hitSlop={4}
         onPress={onPress}
         style={[
           styles.option,
@@ -139,15 +143,29 @@ export default function OnboardingScreen() {
   }
 
   if (loading) {
-    return <Screen><AppText muted>Restoring your saved answers…</AppText></Screen>;
-  }
-
-  if (error && !draft.goal && !draft.deadline && !draft.dailyMinutes && !draft.nativeLanguage && !draft.speakingComfort) {
     return (
       <Screen>
-        <AppText variant="h2">We could not load your onboarding</AppText>
-        <AppText muted>{error}</AppText>
-        <PrimaryButton label="Back to welcome" onPress={() => router.replace('/welcome')} />
+        <StatePanel
+          state="loading"
+          title="Restoring your saved answers"
+          description="Opening your locally saved onboarding progress."
+        />
+      </Screen>
+    );
+  }
+
+  if (loadFailed) {
+    return (
+      <Screen>
+        <StatePanel
+          state="error"
+          title="Your saved answers could not be loaded"
+          description="Your existing profile was not changed. Check your device storage and retry."
+          actionLabel="Try again"
+          onAction={() => { void loadDraft(); }}
+          secondaryLabel="Back to welcome"
+          onSecondaryAction={() => router.replace('/welcome')}
+        />
       </Screen>
     );
   }
@@ -158,22 +176,34 @@ export default function OnboardingScreen() {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel="Go back"
+          hitSlop={8}
+          style={styles.backButton}
           onPress={() => step > 0 ? setStep((current) => current - 1) : router.back()}
         >
           <AppText style={{ color: colors.gold }}>Back</AppText>
         </Pressable>
         <AppText variant="caption" muted>STEP {step + 1} OF 5</AppText>
       </View>
-      <View style={[styles.progressTrack, { backgroundColor: colors.border }]}>
-        <View style={[styles.progressFill, { backgroundColor: colors.gold, width: `${(step + 1) * 20}%` as `${number}%` }]} />
+      <View
+        accessible
+        accessibilityRole="progressbar"
+        accessibilityLabel="Onboarding progress"
+        accessibilityValue={{ min: 0, max: 5, now: step + 1 }}
+        style={[styles.progressTrack, { backgroundColor: colors.border }]}
+      >
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={[styles.progressFill, { backgroundColor: colors.gold, width: `${(step + 1) * 20}%` as `${number}%` }]}
+        />
       </View>
       <View style={styles.heading}>
-        <AppText variant="display">{questionTitles[step]}</AppText>
+        <AppText variant="display" accessibilityRole="header">{questionTitles[step]}</AppText>
         <AppText muted>{questionHints[step]}</AppText>
       </View>
 
       {step === 0 ? (
-        <View style={styles.options}>
+        <View style={styles.options} accessibilityRole="radiogroup">
           {learningGoals.map((item) =>
             renderChoice(draft.goal === item.value, item.label, () => updateDraft({ goal: item.value }), item.label),
           )}
@@ -192,7 +222,7 @@ export default function OnboardingScreen() {
       ) : null}
 
       {step === 1 ? (
-        <View style={styles.options}>
+        <View style={styles.options} accessibilityRole="radiogroup">
           {deadlines.map((item) =>
             renderChoice(draft.deadline === item.value, item.label, () => updateDraft({ deadline: item.value }), item.label),
           )}
@@ -200,7 +230,7 @@ export default function OnboardingScreen() {
       ) : null}
 
       {step === 2 ? (
-        <View style={styles.options}>
+        <View style={styles.options} accessibilityRole="radiogroup">
           {dailyMinutesOptions.map((minutes) =>
             renderChoice(draft.dailyMinutes === minutes, minutes + ' minutes', () => updateDraft({ dailyMinutes: minutes }), minutes + ' minutes a day'),
           )}
@@ -208,7 +238,7 @@ export default function OnboardingScreen() {
       ) : null}
 
       {step === 3 ? (
-        <View style={styles.options}>
+        <View style={styles.options} accessibilityRole="radiogroup">
           {!draft.nativeLanguage || draft.nativeLanguage.code !== 'other' ? (
             <>
               <TextInput
@@ -250,7 +280,7 @@ export default function OnboardingScreen() {
       ) : null}
 
       {step === 4 ? (
-        <View style={styles.options}>
+        <View style={styles.options} accessibilityRole="radiogroup">
           {comfortOptions.map((item) =>
             renderChoice(
               draft.speakingComfort === item.value,
@@ -262,16 +292,21 @@ export default function OnboardingScreen() {
         </View>
       ) : null}
 
-      {error ? <AppText style={{ color: colors.error }}>{error}</AppText> : null}
+      {error ? (
+        <View accessible accessibilityRole="alert" accessibilityLiveRegion="assertive">
+          <AppText style={{ color: colors.error }}>{error}</AppText>
+        </View>
+      ) : null}
 
       <View style={styles.footer}>
         <PrimaryButton
-          label={saving ? 'Saving…' : step === 4 ? 'Save my answers' : 'Continue'}
+          label={step === 4 ? 'Save my answers' : 'Continue'}
+          loading={saving}
           disabled={!valid || saving || loading}
           onPress={continueStep}
         />
         <AppText variant="caption" muted style={styles.caption}>
-          Your answers are saved on this device and can be edited later.
+          Your answers are saved on this device. You can review them from Me; editing is not available in this build.
         </AppText>
       </View>
     </Screen>
@@ -280,6 +315,7 @@ export default function OnboardingScreen() {
 
 const styles = StyleSheet.create({
   progressHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 8 },
+  backButton: { minHeight: 44, minWidth: 48, justifyContent: 'center' },
   progressTrack: { height: 5, borderRadius: 99, overflow: 'hidden' },
   progressFill: { height: '100%', borderRadius: 99 },
   heading: { gap: 10 },
