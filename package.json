@@ -11,7 +11,8 @@
     "test:onboarding": "node scripts/test-onboarding.mjs",
     "test:route-guards": "node scripts/test-route-guards.mjs",
     "ios": "expo run:ios",
-    "test:demo-learning": "node scripts/test-demo-learning.mjs"
+    "test:demo-learning": "node scripts/test-demo-learning.mjs",
+    "test:demo-practice": "node scripts/test-demo-practice.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

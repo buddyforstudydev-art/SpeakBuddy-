@@ -22,6 +22,10 @@ function RootNavigator() {
         <Stack.Screen name="lesson/[lessonId]" />
         <Stack.Screen name="lesson/player/[lessonId]" />
         <Stack.Screen name="lesson/summary/[lessonId]" />
+        <Stack.Screen name="practice/free-talk" />
+        <Stack.Screen name="practice/role-play" />
+        <Stack.Screen name="practice/session" />
+        <Stack.Screen name="practice/summary" />
         <Stack.Screen name="dev/native-storage-check" />
         <Stack.Screen name="dev/speech-capture-check" />
       </Stack>

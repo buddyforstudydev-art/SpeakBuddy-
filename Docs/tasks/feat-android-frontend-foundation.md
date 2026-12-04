@@ -25,7 +25,7 @@
 | FE-01 | Complete shared UI system and learner navigation shell | IMPLEMENTED — NOT VERIFIED | Existing primitives are minimal; inspect and complete accessibility, screen states and tab behaviour |
 | FE-02 | Complete Today dashboard, learning path and plan overview | IMPLEMENTED — NOT VERIFIED | Deterministic local demo data only until real curriculum/plan engine exists |
 | FE-03 | Lesson detail, player, six activity types and summary | IMPLEMENTED — NOT VERIFIED | Repeat, read aloud, sentence completion, quick-fire Q&A, listen-and-pick, guided dialogue |
-| FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | IN PROGRESS | Simulated conversation only; no fake speech inference; microphone path stays gated |
+| FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | IMPLEMENTED — NOT VERIFIED | Simulated conversation only; no fake speech inference; microphone path stays gated |
 | FE-05 | Vocabulary home, word detail and spaced-review UI | NOT STARTED | Demo vocabulary and clearly labelled demo scheduling |
 | FE-06 | Progress overview and skill detail | NOT STARTED | Metrics must be evidence-backed or explicitly sample/demo data |
 | FE-07 | Profile and Settings | NOT STARTED | Learning, audio, accessibility, privacy/data, storage and about |
@@ -187,11 +187,11 @@
 ### Ordered subtasks
 
 1. [TESTED] Inspect current Practice route, conversation UX specification, speech pipeline and privacy constraints.
-2. [IN PROGRESS] Add a deterministic scripted-preview repository containing approved sample scenarios; keep it separate from speech/runtime and learner-progress repositories.
-3. [NOT STARTED] Build Practice hub with clear Free Talk and Role-play choices, availability messaging and accessible entry cards.
-4. [NOT STARTED] Build Free Talk and Role-play scenario selection and a shared text-only session screen.
-5. [NOT STARTED] Add transparent session summary; no microphone access, no LLM output, no saved transcript or learner score.
-6. [NOT STARTED] Add demo repository tests, package script and Android foundation CI step.
+2. [IMPLEMENTED — NOT VERIFIED] Added a deterministic scripted-preview repository with stable scenario IDs; it is separate from speech/runtime and learner-progress repositories.
+3. [IMPLEMENTED — NOT VERIFIED] Practice hub now provides distinct accessible Free Talk and Role-play entry cards and explicit runtime availability messaging.
+4. [IMPLEMENTED — NOT VERIFIED] Added Free Talk prompt, Role-play scenario list and a shared text-only session screen.
+5. [IMPLEMENTED — NOT VERIFIED] Added a transparent non-persistent summary; session has no microphone access, LLM output, saved transcript or learner score.
+6. [IMPLEMENTED — NOT VERIFIED] Added deterministic scenario tests, package script and Android foundation CI step.
 7. [NOT STARTED] Update implementation status, feature/UI flow documentation, root changelog and AI handoff.
 
 ### Acceptance criteria
