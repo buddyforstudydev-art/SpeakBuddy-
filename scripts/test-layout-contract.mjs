@@ -18,6 +18,7 @@ const { resolveScreenPadding } = loadTypeScriptModule('../src/design-system/layo
 const screenSource = readFileSync(new URL('../src/components/Screen.tsx', import.meta.url), 'utf8');
 const textSource = readFileSync(new URL('../src/components/AppText.tsx', import.meta.url), 'utf8');
 const buttonSource = readFileSync(new URL('../src/components/PrimaryButton.tsx', import.meta.url), 'utf8');
+const { buttonSizes } = loadTypeScriptModule('../src/design-system/tokens.ts');
 const optionSource = readFileSync(new URL('../src/components/OptionCard.tsx', import.meta.url), 'utf8');
 const sectionSource = readFileSync(new URL('../src/components/SectionHeader.tsx', import.meta.url), 'utf8');
 
@@ -53,7 +54,10 @@ test('shared text component respects larger system text scaling', () => {
 test('shared primary and choice controls expose accessible semantics and practical targets', () => {
   assert.match(buttonSource, /accessibilityRole="button"/);
   assert.match(buttonSource, /busy: loading/);
-  assert.match(buttonSource, /minHeight: 52/);
+  assert.match(buttonSource, /minHeight: metrics\.minHeight/);
+  assert.equal(buttonSizes.medium.minHeight, 52);
+  assert.ok(buttonSizes.large.minHeight >= 48);
+  assert.ok(buttonSizes.compact.minHeight >= 48);
   assert.match(optionSource, /accessibilityRole="radio"/);
   assert.match(optionSource, /accessibilityState=\{\{ selected, disabled \}\}/);
   assert.match(optionSource, /minHeight: 64/);
