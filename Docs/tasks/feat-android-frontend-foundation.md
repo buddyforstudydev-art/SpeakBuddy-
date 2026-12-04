@@ -1,0 +1,136 @@
+# SpeakBuddy — Android frontend completion checklist
+
+**Branch:** `feat/android-frontend-foundation`  
+**Baseline:** `a53ddc8e83622789e0883c609ac86be26e1cb76a`  
+**Scope:** Complete the Android-first learner UI/UX and frontend, preserving the approved local-first architecture.  
+**Owner:** Product owner + development assistant  
+**Updated:** 2026-12-04
+
+## Scope and guardrails
+
+- [SOURCE] The parent product/engineering pack and current approved ADRs remain authoritative.
+- [APPROVED] React Native + Expo SDK 54 + TypeScript + Expo Router; Android-first.
+- [APPROVED] Five learner tabs remain Learn, Practice, Words, Progress and Me.
+- [APPROVED] SQLite is the local source of truth; no mandatory account, cloud sync, cloud AI, speech upload or backend is introduced.
+- [APPROVED] Existing Android native capture and AI Runtime Lab work remains separate from production learner inference.
+- [SOURCE] Keep deterministic demo repositories separate from production interfaces; label simulated outputs and avoid claims of validated AI or assessment.
+- [OPEN] Exact placement scoring, inference, model artifact/licence selection and under-18 policy remain gated by their source specifications and approval.
+- No main-branch merge, deployment or branch deletion without approval.
+
+## Overall frontend work plan
+
+| ID | Workstream | Status | Notes |
+|---|---|---|---|
+| FE-00 | Reconstruct branch baseline and reconcile docs | TESTED | Source tree and latest CI audited; see project handoff |
+| FE-01 | Complete shared UI system and learner navigation shell | IN PROGRESS | Existing primitives are minimal; inspect and complete accessibility, screen states and tab behaviour |
+| FE-02 | Complete Today dashboard, learning path and plan overview | NOT STARTED | Deterministic local demo data only until real curriculum/plan engine exists |
+| FE-03 | Lesson detail, player, six activity types and summary | NOT STARTED | Repeat, read aloud, sentence completion, quick-fire Q&A, listen-and-pick, guided dialogue |
+| FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | NOT STARTED | Simulated conversation only; no fake speech inference; microphone path stays gated |
+| FE-05 | Vocabulary home, word detail and spaced-review UI | NOT STARTED | Demo vocabulary and clearly labelled demo scheduling |
+| FE-06 | Progress overview and skill detail | NOT STARTED | Metrics must be evidence-backed or explicitly sample/demo data |
+| FE-07 | Profile and Settings | NOT STARTED | Learning, audio, accessibility, privacy/data, storage and about |
+| FE-08 | Pack manager and local storage experience | NOT STARTED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
+| FE-09 | First-launch, diagnostic, placement and onboarding UX completion | NOT STARTED | Existing onboarding preserved; placement cannot be fabricated |
+| FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | NOT STARTED | TalkBack, large fonts, touch targets, focus, reduced motion |
+| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | NOT STARTED | CI + device tests reported separately |
+
+## Active task — FE-01 shared UI system and navigation shell
+
+**Status:** IN PROGRESS
+
+### Ordered subtasks
+
+1. [TESTED] Inspect current branch structure, app routes, UI primitives, token/theme layer and approved UI/navigation specifications.
+2. [IN PROGRESS] Review and improve shared layout, button, card, input/choice, progress, empty/error/loading and section components without changing the selected stack.
+3. [NOT STARTED] Ensure accessible labels/roles, scalable typography, touch target sizing, focus behaviour and consistent dark/light theme semantics.
+4. [NOT STARTED] Align five learner tab labels/icons/states with the approved navigation decision; preserve existing onboarding guards.
+5. [NOT STARTED] Add focused component/navigation tests and run root app TypeScript, lint, onboarding and route-guard suites.
+6. [NOT STARTED] Update UI specification, implementation status, root changelog, documentation index and AI handoff with verified evidence.
+
+### Acceptance criteria
+
+- No feature placeholder is presented as a finished experience.
+- Shared components use existing tokens and theme; no ad hoc design-system fork.
+- Primary controls expose accessible role/name/state and have practical touch targets.
+- Long content scrolls safely with system font scaling and safe-area insets.
+- Loading, empty and recoverable error patterns have consistent layouts and recovery actions.
+- Existing first-launch/onboarding guards and tab order remain intact.
+- Dark and light theme colours retain readable contrast; status is never conveyed by colour alone.
+- No new remote dependency or account gate is introduced.
+
+### Required tests
+
+- Existing onboarding domain tests.
+- Existing route-guard tests.
+- Root typecheck and ESLint.
+- Focused tests for any new pure presentation/domain helper introduced.
+- Android visual/TalkBack/large-font validation remains a separate device gate.
+
+## Workstream acceptance details
+
+### FE-02 Today, path and plan
+- Today has a useful next action, plan progress, review reminder and a Buddy practice entry.
+- Path is ordered and explains why each lesson is suggested.
+- Plan overview groups the four-week plan and supports safe navigation.
+- Empty and unavailable-content states point to the next valid action.
+- Demo records are injected through a repository interface and carry an explicit demo data marker.
+
+### FE-03 Lesson journey
+- Lesson detail explains objective, time estimate where supplied, prerequisites/content availability and start/resume action.
+- Player supports six activity interaction patterns with validation and clear feedback.
+- Activity completion is local and idempotent in demo mode; incomplete activities are never counted as completed.
+- Summary distinguishes demonstration feedback from validated assessment.
+- Exit/re-entry preserves demo checkpoints without claiming production learner progress.
+
+### FE-04 Practice / Talk
+- Free Talk and Role-play are separate, understandable entry choices.
+- Scenario availability and local runtime availability are explicit.
+- Simulated scripted conversation is visually labelled as a preview/demo.
+- No microphone opens without explicit user action and native permission.
+- No UI implies an LLM/STT/TTS pipeline is connected when it is not.
+
+### FE-05 Vocabulary
+- Vocabulary coverage and due count are marked demo until backed by approved local learning data.
+- Word detail includes meaning, example and optional audio only when installed content exists.
+- Review controls give deterministic demo outcomes and do not claim validated spaced-repetition behaviour.
+
+### FE-06 Progress
+- Overview differentiates actual records from sample/demo metrics.
+- Skill detail explains available evidence and sample limitations.
+- No pseudo-precise proficiency or CEFR scoring is fabricated.
+
+### FE-07 Profile/settings
+- Local learner preferences are correctly described as device-local, not an account.
+- Audio settings do not advertise unavailable voices.
+- Accessibility controls either affect app behaviour or are clearly deferred; no inert toggles.
+- Privacy choices are separate and truthful.
+- Destructive data deletion has impact explanation and confirmation.
+- About/licenses reports the implemented artifact state accurately.
+
+### FE-08 Pack manager
+- Uses approved local interfaces or an explicitly read-only demonstration when a production catalogue is unavailable.
+- Installation controls only appear when exact artifact metadata, licensing and native runtime gates pass.
+- Progress, pause/resume, retry and delete states are only shown when supported by actual implementation.
+- Pack deletion explains that learner progress is separate.
+
+### FE-09 Onboarding/diagnostic
+- Preserve current five-question onboarding answers, SQLite draft persistence and route guards.
+- Diagnostic briefing explains limitations; no assessment score/CEFR is shown without validated evidence.
+- Insufficient evidence has a neutral retry/continue fallback consistent with the approved diagnostic specification.
+
+### FE-10 Accessibility and resilience
+- All screens handle applicable loading, empty, error, offline, permission-denied and low-resource states.
+- TalkBack labels/state announcements, 200% text scaling, contrast, reduced motion and target sizes are checked.
+- Audio lifecycle cleanup is verified before any production speech feature is exposed.
+
+## Future work / external gates
+
+- [BLOCKED] Android Tier L and Tier M physical-device capture and storage validation; product owner deferred Android Studio/device execution.
+- [BLOCKED] Exact VAD/STT/LLM/TTS distributable artifact versions, file hashes, hosting URLs and redistribution approval.
+- [BLOCKED] Production diagnostic scoring/evidence model and speech inference integration.
+- [OPEN] Final supported Android device/version matrix and age/privacy policy.
+- [DEFERRED] Admin console, remote accounts, cloud sync, real-person rooms, iOS parity and Phase 2/3 features.
+
+## Change log
+
+- 2026-12-04 — Created this branch-specific checklist after repository audit; frontend completion work begins with FE-01.
