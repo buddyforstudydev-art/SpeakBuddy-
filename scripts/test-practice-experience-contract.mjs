@@ -35,7 +35,7 @@ test('Free Talk clearly presents a topic and keeps its existing stable scenario 
   assert.match(freeTalk, /scenario\.openingLine/);
   assert.match(freeTalk, /scenario\.objective/);
   assert.match(freeTalk, /daily-reflection/);
-  assert.match(freeTalk, /scripted preview/i);
+  assert.match(freeTalk, /A scripted example/i);
 });
 
 test('Role-play scenarios preserve application data, stable IDs and contextual details', () => {
@@ -44,7 +44,7 @@ test('Role-play scenarios preserve application data, stable IDs and contextual d
   assert.match(rolePlay, /scenario\.id/);
   assert.match(rolePlay, /scenario\.setting/);
   assert.match(rolePlay, /scenario\.objective/);
-  assert.match(rolePlay, /fixed example conversation/);
+  assert.match(rolePlay, /fixed example exchange/);
 });
 
 test('Session keeps Buddy turns scripted and learner text temporary', () => {
