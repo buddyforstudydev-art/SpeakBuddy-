@@ -98,9 +98,9 @@ export default function WordsScreen() {
         <View style={styles.reviewIcon}>
           <Ionicons name="time-outline" size={22} color={colors.gold} />
         </View>
-        <AppText variant="h3">Review schedule</AppText>
-        <AppText muted>Spaced repetition is not active yet. No review dates or due-word counts are being calculated.</AppText>
-        <PrimaryButton label="View review availability" variant="secondary" onPress={() => router.push('/words/review')} />
+        <AppText variant="h3">Sample word review</AppText>
+        <AppText muted>Explore five sample words. The Core-3000 catalogue and spaced-review schedule are not connected, so no due dates or mastery are calculated.</AppText>
+        <PrimaryButton label="Try sample word review" variant="secondary" onPress={() => router.push('/words/review')} />
       </GlassCard>
     </Screen>
   );

@@ -10,8 +10,11 @@ import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { spacing } from '@/design-system/tokens';
+import { useSpeakBuddyTheme } from '@/design-system/theme';
 
 export default function PracticeScreen() {
+  const { colors } = useSpeakBuddyTheme();
+
   return (
     <Screen>
       <View style={styles.header}>
@@ -87,7 +90,7 @@ export default function PracticeScreen() {
 
       <GlassCard style={styles.tipCard}>
         <View style={styles.tipHeader}>
-          <Ionicons name="bulb-outline" size={20} color="#E6C77A" />
+          <Ionicons name="bulb-outline" size={20} color={colors.gold} />
           <AppText variant="h3">A small practice tip</AppText>
         </View>
         <AppText muted>Start with one clear sentence. Add more detail as you become comfortable.</AppText>
