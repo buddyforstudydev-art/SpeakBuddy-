@@ -47,7 +47,7 @@ test('summarizes eligible evidence counts, distinct tasks and most recent valid 
   assert.equal(summary.eligibleEvidenceCount, 2);
   assert.equal(summary.distinctValidTaskCount, 2);
   assert.equal(summary.lastValidEvidenceAt, '2026-12-04T04:30:00.000Z');
-  assert.deepEqual(summary.assessmentVersions, ['rubric-v1']);
+  assert.deepEqual(JSON.parse(JSON.stringify(summary.assessmentVersions)), ['rubric-v1']);
   assert.equal(Object.hasOwn(summary, 'estimate'), false);
   assert.equal(Object.hasOwn(summary, 'mastery'), false);
   assert.equal(Object.hasOwn(summary, 'cefrLevel'), false);
@@ -67,8 +67,8 @@ test('keeps excluded and inconclusive observations out of valid evidence count',
   assert.equal(summary.eligibleEvidenceCount, 1);
   assert.equal(summary.excludedObservationCount, 1);
   assert.equal(summary.inconclusiveObservationCount, 1);
-  assert.deepEqual(summary.excludedReasonCounts, { TASK_SKIPPED: 1 });
-  assert.deepEqual(summary.inconclusiveReasonCounts, { SPEECH_CONFIDENCE_BELOW_THRESHOLD: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(summary.excludedReasonCounts)), { TASK_SKIPPED: 1 });
+  assert.deepEqual(JSON.parse(JSON.stringify(summary.inconclusiveReasonCounts)), { SPEECH_CONFIDENCE_BELOW_THRESHOLD: 1 });
 });
 
 test('reports no valid evidence without manufacturing zero scores or estimates', () => {
@@ -95,7 +95,7 @@ test('preserves assessment versions rather than comparing incompatible scoring v
       observation({ eventId: 'version-2', assessmentVersion: 'rubric-v2' }),
     ],
   });
-  assert.deepEqual(result.summaries[0].assessmentVersions, ['rubric-v1', 'rubric-v2']);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.summaries[0].assessmentVersions)), ['rubric-v1', 'rubric-v2']);
 });
 
 test('rejects duplicate event delivery, mismatched decisions and unknown competency IDs', () => {
