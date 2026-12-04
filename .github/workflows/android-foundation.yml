@@ -141,6 +141,9 @@ jobs:
       - name: Content pack manifest validation tests
         run: npm run test:content-pack-manifest-validator
 
+      - name: Content pack preflight release-readiness tests
+        run: npm run test:content-pack-preflight
+
       - name: Deterministic demo progress regression tests
         run: npm run test:demo-progress
 

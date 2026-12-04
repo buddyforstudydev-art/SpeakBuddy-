@@ -42,7 +42,8 @@
     "test:conversation-scenario-validator": "node scripts/test-conversation-scenario-validator.mjs",
     "test:dialogue-content-validator": "node scripts/test-dialogue-content-validator.mjs",
     "test:content-source-rights-validator": "node scripts/test-content-source-rights-validator.mjs",
-    "test:content-pack-manifest-validator": "node scripts/test-content-pack-manifest-validator.mjs"
+    "test:content-pack-manifest-validator": "node scripts/test-content-pack-manifest-validator.mjs",
+    "test:content-pack-preflight": "node scripts/test-content-pack-preflight.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
