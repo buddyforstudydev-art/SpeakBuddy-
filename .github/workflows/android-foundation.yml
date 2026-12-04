@@ -90,6 +90,9 @@ jobs:
       - name: Learning evidence quality regression tests
         run: npm run test:learning-evidence-quality
 
+      - name: Competency evidence summary regression tests
+        run: npm run test:competency-evidence-summary
+
       - name: Practice experience UI contract regression tests
         run: npm run test:practice-experience-contract
 
