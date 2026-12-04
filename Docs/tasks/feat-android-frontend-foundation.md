@@ -867,3 +867,37 @@ FE-UX-05 is implemented and automated-source-tested, but remains IMPLEMENTED —
 ### Next exact task
 
 Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 validator edge cases against the proposed content specification and update only discrepancies supported by the source contract. Do not connect validators to production download, publishing or learner flows until the content specification and pack-release policy are approved.
+
+
+---
+
+## FE-15 — Read-only local progress projection contract — 4 December 2026
+
+**Status:** IN PROGRESS  
+**Scope:** Compose existing deterministic lesson completion, evidence eligibility and competency evidence summaries behind one typed application API. No SQLite writes, assessment scoring, CEFR, mastery or learner-facing integration.
+
+### Ordered subtasks
+
+1. [TESTED] Audit existing lifecycle, completion, evidence-quality and competency-summary modules and their regression tests.
+2. [IMPLEMENTED — NOT VERIFIED] Add `src/application/progressProjection.ts` as a read-only composition boundary.
+3. [IMPLEMENTED — NOT VERIFIED] Derive required activity completion from the existing assignment/attempt contract.
+4. [IMPLEMENTED — NOT VERIFIED] Evaluate evidence using an explicitly caller-supplied versioned quality policy; keep observation time timezone-qualified and normalized.
+5. [IMPLEMENTED — NOT VERIFIED] Produce per-competency evidence summaries from eligible/inconclusive/excluded observations without computing a score or proficiency band.
+6. [NOT STARTED] Add and execute focused integration regression tests for composition, invalid references, empty evidence, duplicates and separation of completion from evidence quality.
+7. [NOT STARTED] Wire the application projection to a local repository only after the logical event/attempt/assignment schema is approved in the technical architecture documents.
+8. [NOT STARTED] Expose progress projection in learner screens only after evidence and presentation semantics are approved; keep current demo facades distinct meanwhile.
+
+### Acceptance criteria
+
+- The projection is pure/read-only and deterministic for the same inputs.
+- Required activity completion remains distinct from learning evidence and competency evidence.
+- Evidence quality uses a caller-provided versioned policy; no production threshold is selected here.
+- Invalid duplicate evidence IDs, invalid timestamps and bad assignment/attempt references are rejected.
+- Empty or inconclusive evidence is represented explicitly, not as a zero competency score.
+- No score, mastery, CEFR, streak, level promotion or recommendation is derived.
+- No SQLite schema, persistence mutation, UI route or dependency is introduced.
+
+### Validation
+
+- [IN PROGRESS] TypeScript, ESLint, application-boundary and focused regression checks pending.
+- [DEFERRED] Android device QA remains tracked separately.
