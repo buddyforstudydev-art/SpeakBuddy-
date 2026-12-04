@@ -68,7 +68,7 @@ export default function LearnScreen() {
           <View style={[styles.sampleBadge, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="sparkles-outline" size={15} color={colors.violet} />
             <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>
-              TODAY'S SAMPLE STEP
+              TODAY&apos;S SAMPLE STEP
             </AppText>
           </View>
           <AppText variant="caption" muted>6 ACTIVITY PREVIEWS</AppText>

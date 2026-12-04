@@ -7,7 +7,6 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
-import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearningPathPreview } from '@/application/learningPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
