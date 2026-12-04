@@ -1,0 +1,100 @@
+# SpeakBuddy — Frontend Completion Matrix and Integration Handoff
+
+**Updated:** 4 December 2026  
+**Branch:** `feat/android-frontend-foundation`  
+**Scope:** Android-first learner MVP only  
+**Authority:** Parent Product & Engineering Documentation Pack, accepted ADRs and companion specifications.
+
+> A route or preview screen is not evidence that its production learning engine, content, persistence, model or device behaviour is complete. This matrix separates built UI, demonstration interactions, unavailable dependencies and release gates.
+
+## 1. Architecture boundary
+
+The approved MVP is Android-first and offline-first. Learner state is stored locally in SQLite; inference is intended to run on-device; content/model artifacts are delivered through static manifests and packs. The parent architecture does **not** define a conventional learner REST backend.
+
+Do not silently add mandatory sign-up/login, cloud sync, cloud AI, audio/transcript upload, learner web parity, payments, an admin CMS or real-person voice rooms. The historical `UI-UX-Instructions.md` contains wider assumptions and proposals; where these conflict with the parent pack or accepted ADRs, the parent pack and ADRs take precedence.
+
+## 2. Learner screen inventory
+
+| Journey | Current routes | Current implementation | Production dependency / remaining work |
+|---|---|---|---|
+| First launch | `/welcome`, `/privacy`, `/onboarding` | Local welcome and privacy notice; approved five-question onboarding; draft answers persist and resume in SQLite. | Final reviewed privacy/legal wording, retention and consent decisions. |
+| Diagnostic | `/diagnostic` | Assessment briefing and explicit deferral. No microphone prompt, placement result or CEFR score is fabricated. | Approved rubric, on-device capture/STT, confidence/evidence rules, interrupted-attempt recovery, evaluation set and device benchmarks. |
+| Today | `/(tabs)/learn` | Reads saved daily-minute preference; deterministic sample next step and navigation to path/practice/words. | Real next-action and plan use case using validated local learning evidence and actual content availability. |
+| Learning path / plan | `/path`, `/plan` | Fixed four-week sample outline with rationale and unavailable-content states. Not personalized. | Approved curriculum registry, assessment evidence, deterministic plan generation/adaptation and versioned content IDs. |
+| Lessons | `/lesson/[lessonId]`, `/lesson/player/[lessonId]`, `/lesson/summary/[lessonId]` | Lesson detail and six activity previews: repeat, read-aloud, sentence completion, quick-fire Q&A, listen-and-pick and guided dialogue. Text is temporary; summary saves no result. | Reviewed content packs, typed activity adapters, attempt/checkpoint storage, scoring/feedback rules, idempotent completion and offline recovery. |
+| Speaking | `/practice/free-talk`, `/practice/role-play`, `/practice/session`, `/practice/summary` | Authored scripted previews. No microphone, generated tutor response, saved transcript or proficiency score. | Local VAD/STT/LLM/TTS adapters, tutor orchestration and safety, turn state machine, fallbacks, local session evidence and device tests. |
+| Grammar | `/practice/grammar` | Three authored sample questions, answer explanation and temporary state. | Reviewed curriculum question bank, content schema, accepted answers, localization and durable attempt semantics. |
+| Listening | `/practice/listening` | Truthful unavailable state; no play control because no reviewed offline audio is bundled. | Licensed/reviewed audio and transcript/caption packs, offline playback, replay/slow-speech and accessibility validation. |
+| Pronunciation | `/practice/pronunciation` | Readiness state for word-level checking; no mic request, capture or score. | Approved STT runtime, word timestamps/confidence, accepted Indian English variants, calibration and Tier L/Tier M device tests. Phoneme scoring is Phase 2. |
+| Vocabulary | `/(tabs)/words`, `/word/[wordId]` | Searchable eight-word sample catalogue and detail/meaning/example/hint. | Core-3000 catalogue, word senses/forms, level tags, reviewed Hindi explanations, provenance/licensing and local index. |
+| Vocabulary review | `/words/review` | Five-word sample journey: reveal meaning/example/hint and advance. No mastery or due dates are written. | Approved spaced-repetition algorithm, local review queue, outcomes, scheduling, interruption and deletion rules. |
+| Progress | `/(tabs)/progress`, `/progress/skill/[skillId]` | Six skill areas are **NOT YET MEASURED**. No percentage, streak or CEFR result is fabricated. | Local learning event history, evidence model, deterministic competency evaluator, confidence/retention and validated reporting semantics. |
+| Profile | `/(tabs)/me`, `/profile` | Read-only device-local onboarding profile; not a cloud account. | Approved preference-edit semantics and plan recomputation contract before edit controls are offered. |
+| Settings | `/settings`, `/settings/[section]` | Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, About & Licenses. System text scale and reduced-motion are read; unavailable capabilities are informational. | Real local audio/caption/rate preferences when engines exist, approved privacy controls/legal copy/licences, and safe export/deletion workflows. |
+| Packs | `/packs` | Availability-only inventory; no install/delete controls. Runtime Lab remains separate. | Versioned signed manifest, exact hash/size/compatibility/licence metadata, allowlisted delivery, download/integrity verification and atomic install. |
+| Developer QA | `/dev/native-storage-check`, `/dev/speech-capture-check` | Development-only synthetic SQLite and short PCM feasibility screens. | Real-device restart, permission, interruption, backgrounding, Tier L/Tier M audio and privacy checks. Keep these out of normal learner journeys. |
+
+## 3. Shared design and interaction foundation
+
+- Five approved tabs: Learn, Practice, Words, Progress and Me.
+- Shared components: AppText, Screen, SectionHeader, OptionCard, PrimaryButton, ProgressBar, StatePanel, GlassCard and ProfileValueRow.
+- Shared Screen reads top and bottom system insets, supports keyboard inset adjustment and persistent keyboard taps.
+- AppText exposes heading semantics and system text scaling up to 200%.
+- Buttons, options and section actions expose accessible roles/states and practical minimum touch dimensions.
+- StatePanel supports loading, empty, error, offline and notice states with live/busy announcements.
+- System-aware light/dark tokens and automated contrast tests cover base, raised, glass and glass-strong composites.
+- Demo learning, practice, vocabulary and progress repositories are isolated from profile persistence; demo reads return defensive copies.
+
+Automated contracts do not replace device visual QA, TalkBack, large-font or keyboard checks.
+
+## 4. Current CI validation record
+
+**Source commit under validation:** `66000a622f98b05ff8e6b8bdbbbd4c9b9d7dfc16`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47328382388
+
+The latest run has passed Expo Doctor, TypeScript, ESLint, onboarding, navigation guards, learning/practice/grammar/vocabulary/progress/profile/pack tests, accessibility, layout/interaction contracts, route registry, theme contrast, Android/web JS exports, Android SDK setup, Expo Prebuild and SpeakBuddyAudio autolinking. Gradle APK assembly was still running when this matrix was prepared; artifact upload was pending. Check the linked workflow for its final result.
+
+## 5. Manual Android release gates
+
+These gates remain open until actually run:
+
+- [ ] Install and cold launch on representative Android hardware.
+- [ ] Navigate every learner route; validate Android back behaviour and unavailable/deep-link states.
+- [ ] TalkBack order, labels, selected states, headings, progress and loading/error announcements.
+- [ ] 200% system font scale and display size; verify no clipping or hidden primary actions.
+- [ ] Light/dark contrast on actual device surfaces.
+- [ ] Reduced-motion, keyboard overlap, safe areas and input focus.
+- [ ] SQLite force-stop/relaunch persistence, migrations and corrupt-database recovery.
+- [ ] Offline, low-storage, permission-denied and background interruption flows.
+- [ ] Native capture on real Tier L and Tier M devices: 16 kHz PCM, frame shape, stop/cleanup, denial and interruption.
+- [ ] Network/privacy inspection proving no audio or transcript leakage.
+- [ ] Content/model licences and legal/privacy release review.
+
+## 6. Next integration layer
+
+Screens must call typed application/domain use cases, not SQLite/native modules/network directly. Candidate services to implement from the specifications (not claims they already exist):
+
+1. Profile/preferences repository and schema versioning.
+2. Versioned curriculum/content repository and static manifest parser.
+3. Diagnostic task repository, evidence model and validated on-device assessment adapter.
+4. Deterministic plan generation/adaptation from approved curriculum and valid evidence.
+5. Lesson attempt/checkpoint repository, activity adapters and idempotent completion.
+6. Core-3000 vocabulary repository and deterministic spaced-review scheduler.
+7. Speech capture controller, VAD/STT/LLM/TTS adapters, tutor turn state machine and scripted fallback.
+8. Local learning event history, evidence evaluator and explainable progress summaries.
+9. Signed static pack manifest, downloader/integrity/atomic install and local notification scheduler when the required platform decisions are approved.
+
+The MVP does not require a conventional remote learner REST API. The next engineering layer is local application/domain services, SQLite, static pack delivery and approved on-device inference. Change that architecture only through an explicit product decision.
+
+## 7. Blocked and deferred work
+
+- Production diagnostic, AI Talk and word-level pronunciation: blocked by runtime/model selection, licensing, evaluation and hardware gates.
+- Core-3000 content, lesson library, listening audio and reviewed Hindi explanations: content-gated / not started.
+- Durable lesson attempts, review scheduling, evidence-backed progress and adaptive plans: contracts/schema and implementation not started.
+- Reminders/streak repair and learner export/deletion: product/native decisions and implementation not started.
+- Remote auth, cloud sync, admin console, payments, learner web parity and human rooms: outside approved MVP.
+- Tablet/foldable and iOS parity: deferred until Android phone MVP is validated.
+
+## 8. Definition of production-integrated
+
+A route is production-integrated only when approved behaviour and typed data contracts, real repository/use-case integration, required loading/empty/error/offline/permission states, persistence/migration/restart tests, accessibility and manual device gates, privacy/security and content/licence gates are complete. A preview, successful JS export or debug APK alone does not satisfy this definition.
