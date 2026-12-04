@@ -8,6 +8,7 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getSampleVocabularyReviewSet } from '@/application/vocabularyPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
@@ -54,19 +55,22 @@ export default function VocabularyReviewScreen() {
   if (finished) {
     return (
       <Screen>
-        <View style={styles.header}>
-          <View style={[styles.completionIcon, { backgroundColor: colors.glassStrong }]}>
-            <Ionicons name="checkmark" size={28} color={colors.gold} />
-          </View>
-          <AppText variant="caption" muted>SAMPLE REVIEW FINISHED</AppText>
-          <AppText variant="h1">You explored {reviewWords.length} words.</AppText>
-          <AppText muted>That completes this short vocabulary preview.</AppText>
-        </View>
-        <StatePanel
-          state="notice"
-          title="No learning record was saved"
-          description="These are demonstration words. Your choices and this preview do not update mastery, coverage, review dates or a spaced-repetition schedule."
+        <ScreenHeader
+          eyebrow="SAMPLE REVIEW FINISHED"
+          title={`You explored ${reviewWords.length} words.`}
+          description="That completes this short vocabulary preview."
+          trailing={
+            <View style={[styles.completionIcon, { backgroundColor: colors.glassStrong }]}>
+              <Ionicons name="checkmark" size={26} color={colors.gold} />
+            </View>
+          }
         />
+        <GlassCard variant="soft" style={styles.finishNote}>
+          <AppText variant="h3">No learning record was saved</AppText>
+          <AppText variant="bodySmall" muted>
+            These are demonstration words. Your choices do not update mastery, coverage, review dates or a spaced-repetition schedule.
+          </AppText>
+        </GlassCard>
         <PrimaryButton label="Try the sample again" onPress={restartPreview} />
         <PrimaryButton label="Return to Words" variant="secondary" onPress={() => router.replace('/(tabs)/words')} />
       </Screen>
@@ -75,23 +79,24 @@ export default function VocabularyReviewScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <PrimaryButton
-          label="Back to Words"
-          variant="ghost"
-          onPress={() => router.back()}
-          accessibilityLabel="Go back to Words"
-        />
-        <AppText variant="caption" muted>VOCABULARY · SAMPLE REVIEW</AppText>
-        <AppText variant="h1">Build your everyday word bank.</AppText>
-        <AppText muted>Look at each word, reveal its meaning and read the example in context.</AppText>
-      </View>
-
-      <StatePanel
-        state="notice"
-        title="Preview only"
-        description="This is a short demonstration using sample words, not the approved Core-3000 catalogue. Nothing is saved or scheduled for later."
+      <PrimaryButton
+        size="compact"
+        label="Back to Words"
+        variant="ghost"
+        onPress={() => router.back()}
+        accessibilityLabel="Go back to Words"
       />
+      <ScreenHeader
+        eyebrow="VOCABULARY · SAMPLE REVIEW"
+        title="Build your everyday word bank."
+        description="Look at each word, reveal its meaning and read the example in context."
+      />
+      <GlassCard variant="soft" style={styles.finishNote}>
+        <AppText variant="caption" muted>PREVIEW ONLY</AppText>
+        <AppText variant="bodySmall" muted>
+          Five demonstration words, not the Core-3000 catalogue. Nothing is saved or scheduled for later.
+        </AppText>
+      </GlassCard>
 
       <ProgressBar
         value={((index + 1) / reviewWords.length) * 100}
@@ -146,7 +151,7 @@ export default function VocabularyReviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
+  finishNote: { gap: spacing.xs },
   completionIcon: { width: 56, height: 56, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   wordCard: { gap: spacing.md },
   wordTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

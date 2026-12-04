@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getVocabularyWordPreview } from '@/application/vocabularyPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
@@ -32,12 +33,12 @@ export default function WordDetailScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <PrimaryButton label="Back to Words" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to vocabulary" />
-        <AppText variant="caption" muted>WORD DETAIL · SAMPLE</AppText>
-        <AppText variant="display">{entry.word}</AppText>
-        <AppText variant="bodySmall" muted>{entry.partOfSpeech}</AppText>
-      </View>
+      <PrimaryButton label="Back to Words" size="compact" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to vocabulary" />
+      <ScreenHeader
+        eyebrow={`WORD DETAIL · SAMPLE · ${entry.partOfSpeech.toUpperCase()}`}
+        title={entry.word}
+        description="Meaning, example and a short learning hint."
+      />
 
       <GlassCard>
         <AppText variant="caption" muted>MEANING</AppText>
@@ -53,11 +54,12 @@ export default function WordDetailScreen() {
         </View>
       </GlassCard>
 
-      <StatePanel
-        state="notice"
-        title="Audio and review are unavailable"
-        description="This sample word has no installed pronunciation audio or spaced-review schedule. No completion state is saved."
-      />
+      <GlassCard variant="soft" style={styles.availabilityNote}>
+        <AppText variant="caption" muted>NOT CONNECTED</AppText>
+        <AppText variant="bodySmall" muted>
+          Pronunciation audio and spaced-review scheduling are not available for this sample word. No completion state is saved.
+        </AppText>
+      </GlassCard>
       <PrimaryButton label="Explore more words" onPress={() => router.replace('/(tabs)/words')} />
       <PrimaryButton label="View review availability" variant="secondary" onPress={() => router.push('/words/review')} />
     </Screen>
@@ -65,7 +67,7 @@ export default function WordDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
+  availabilityNote: { gap: spacing.xs },
   divider: { height: StyleSheet.hairlineWidth, width: '100%' },
   hint: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, padding: spacing.md, borderRadius: 12 },
   hintCopy: { flex: 1 },

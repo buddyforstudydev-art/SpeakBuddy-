@@ -27,11 +27,15 @@ export default function WordsScreen() {
         description="Explore a small set of useful English words and examples."
       />
 
-      <StatePanel
-        state="notice"
-        title="Sample word bank"
-        description="These examples are not the approved Core-3000 vocabulary catalogue. Coverage and spaced-review scheduling are not connected in this build."
-      />
+      <GlassCard variant="soft" style={styles.noticeCard}>
+        <View style={styles.noticeHeading}>
+          <Ionicons name="book-outline" size={17} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SAMPLE WORD BANK</AppText>
+        </View>
+        <AppText variant="bodySmall" muted>
+          A small demonstration set, not the Core-3000 catalogue. Coverage and spaced-review scheduling are not connected.
+        </AppText>
+      </GlassCard>
 
       <View style={[styles.searchWrap, { backgroundColor: colors.raised, borderColor: colors.border }]}>
         <Ionicons name="search-outline" size={20} color={colors.secondary} />
@@ -119,6 +123,8 @@ const styles = StyleSheet.create({
   },
   searchInput: { flex: 1, minHeight: 48, fontSize: 16 },
   clearSearchButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  noticeCard: { gap: spacing.sm },
+  noticeHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   listHeader: { gap: spacing.xs },
   wordTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   wordCopy: { flex: 1, gap: 2 },

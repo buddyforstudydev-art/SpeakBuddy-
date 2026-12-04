@@ -8,7 +8,6 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
-import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
@@ -25,11 +24,13 @@ export default function ProgressScreen() {
         description="See what you have practised and what you are ready to work on next."
       />
 
-      <StatePanel
-        state="notice"
-        title="Your progress is not measured yet"
-        description={overview.note}
-      />
+      <GlassCard variant="soft" style={styles.evidenceNote}>
+        <View style={styles.noteHeader}>
+          <Ionicons name="shield-checkmark-outline" size={19} color={colors.info} />
+          <AppText variant="h3">Evidence before scores</AppText>
+        </View>
+        <AppText variant="bodySmall" muted>{overview.note}</AppText>
+      </GlassCard>
 
       <View style={styles.section}>
         <SectionHeader
@@ -60,15 +61,9 @@ export default function ProgressScreen() {
         ))}
       </View>
 
-      <GlassCard style={styles.noteCard}>
-        <View style={styles.noteHeader}>
-          <Ionicons name="shield-checkmark-outline" size={20} color={colors.gold} />
-          <AppText variant="h3">Evidence before scores</AppText>
-        </View>
-        <AppText muted>
-          App opens and streaks are not proof of English ability. SpeakBuddy will show skill insights only after the relevant learning evidence is available.
-        </AppText>
-      </GlassCard>
+      <AppText variant="caption" muted style={styles.footerNote}>
+        App opens and streaks are not proof of English ability. Skill insights appear only after relevant learning evidence is available.
+      </AppText>
 
       <PrimaryButton label="Explore a sample lesson" onPress={() => router.push('/lesson/intro-basics')} />
       <PrimaryButton label="Open Practice" variant="secondary" onPress={() => router.navigate('/(tabs)/practice')} />
@@ -80,6 +75,7 @@ const styles = StyleSheet.create({
   section: { gap: spacing.md },
   skillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   skillCopy: { flex: 1, gap: spacing.xs },
-  noteCard: { gap: spacing.sm },
+  evidenceNote: { gap: spacing.sm },
   noteHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  footerNote: { textAlign: 'center' },
 });

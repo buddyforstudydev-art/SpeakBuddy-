@@ -6,6 +6,7 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getSkillEvidenceStatusPreview } from '@/application/progressPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
@@ -32,12 +33,12 @@ export default function SkillDetailScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <PrimaryButton label="Back to Progress" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Progress" />
-        <AppText variant="caption" muted>SKILL DETAIL</AppText>
-        <AppText variant="h1">{skill.name}</AppText>
-        <AppText muted>{skill.description}</AppText>
-      </View>
+      <PrimaryButton label="Back to Progress" size="compact" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Progress" />
+      <ScreenHeader
+        eyebrow="SKILL DETAIL · EVIDENCE STATUS"
+        title={skill.name}
+        description={skill.description}
+      />
 
       <GlassCard>
         <View style={[styles.statusIcon, { backgroundColor: colors.glassStrong }]}>
@@ -62,6 +63,6 @@ export default function SkillDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
+
   statusIcon: { width: 52, height: 52, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
 });
