@@ -739,3 +739,35 @@ CI run 47339640464 is validating the commit. At handoff time dependency installa
 2. Fix only FE-UX-02 regressions revealed by that run.
 3. After source-level checks pass, close FE-UX-02 as IMPLEMENTED — NOT VERIFIED if physical-device review is still unavailable.
 4. Continue FE-UX-03: redesign Today, Path and Lesson screen compositions using the approved design system and existing deterministic local previews. Do not fabricate learner progress or production curriculum.
+
+
+---
+
+# FE-UX-03 learning-experience continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Current code commit:** `b714320dc6adf41315b6aa24779d31fd148876a1`  
+**Latest CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47339640464
+
+## FE-UX-02 status
+
+- Shared ScreenHeader is implemented and used by all five tab roots. Tab-shell spacing and selected icon treatment are refined without changing route order, labels or destinations.
+- TypeScript, ESLint, all regression suites (including layout/header/navigation contract), route registry, theme contrast, Android/web exports, Prebuild and native speech autolinking passed in CI run 47339640464.
+- Gradle APK assembly/artifact upload remain the final automated native-build gate. Physical Android visual/TalkBack/large-font QA remains blocked until the device environment is available.
+
+## Current task — FE-UX-03 Today, Path, Plan and Lesson experience
+
+The next approved visual slice covers Today, learning Path, Plan overview, Lesson detail, Lesson Player and Lesson Summary. Current source uses `@/application/learningPreview` for fixed demonstration content and the local saved daily-practice preference. Do not expand this into a production learning engine.
+
+Required guardrails:
+- Never show fabricated weekly minutes, streaks, due reviews, lesson completion or skill scores.
+- Path/Plan remain fixed previews, not generated personalized plans.
+- Lesson detail/player/summary keep the six activity types, but Repeat and Read Aloud remain text-only and there is no microphone, audio playback or speech inference.
+- Typed answers remain temporary, not uploaded or saved; summaries report only the sample activities explored.
+- Preserve route IDs, existing application facades, SQLite data contracts and five-tab navigation.
+
+The ordered FE-UX-03 task checklist and acceptance criteria are recorded in `Docs/tasks/feat-android-frontend-foundation.md`.
+
+## Next exact implementation step
+
+Redesign the Today dashboard composition first around one sample next action, the saved daily-goal preference, a Path preview and quick-practice shortcuts. Then implement the four-week Path and fixed Plan presentation, followed by Lesson detail/player/summary. Add focused regression contracts before running the full Android foundation CI.

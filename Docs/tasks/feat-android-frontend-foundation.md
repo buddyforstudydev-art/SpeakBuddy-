@@ -32,7 +32,7 @@
 | FE-08 | Pack manager and local storage experience | IMPLEMENTED — NOT VERIFIED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | IMPLEMENTED — NOT VERIFIED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | IMPLEMENTED — NOT VERIFIED | TalkBack, large fonts, touch targets, focus, reduced motion |
-| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |\n| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IN PROGRESS | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | NOT STARTED | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | NOT STARTED | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
+| FE-11 | Frontend regression, integration tests and Android release-readiness handoff | IN PROGRESS | CI + device tests reported separately |\n| FE-UX-01 | Design-system maturity and reusable visual primitives | IMPLEMENTED — NOT VERIFIED | Automated design-system contracts pass; Android visual/TalkBack gates remain blocked pending device availability |\n| FE-UX-02 | Navigation shell and shared screen-layout refinement | IMPLEMENTED — NOT VERIFIED | Standardize tab-root headers and refine the existing five-tab shell without route changes |\n| FE-UX-03 | Today, Path and Lesson visual experience | IN PROGRESS | Depends on shared design-system and shell foundations |\n| FE-UX-04 | Practice, conversation previews and Buddy identity | NOT STARTED | Keep scripted flows distinct from production speech functionality |\n| FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | NOT STARTED | Preserve sample/evidence boundaries |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -583,3 +583,58 @@ Device visual/accessibility gates remain separate from automated source checks.
 - [IMPLEMENTED — NOT VERIFIED] Refined tab bar height/spacing and selected-icon border treatment while preserving five tab route names, order, labels, gold selected tint, keyboard hiding and safe-area insets.
 - [IN PROGRESS] Extended the shared layout contract to validate ScreenHeader and tab-shell invariants. CI run 47339640464 is currently validating the source commit.
 - [BLOCKED] Dark/light Android visual comparison, TalkBack, 200% font scale, focus order and physical touch-target checks remain pending until the device environment is made available.
+
+
+## FE-UX-02 automated acceptance record — 4 December 2026
+
+**Source commit:** `b714320dc6adf41315b6aa24779d31fd148876a1`  
+**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47339640464
+
+- [TESTED] TypeScript, ESLint, all root regression suites including the extended layout/header/tab-shell contract, route registry, theme contrast, Android/web exports, Android SDK/toolchain, Expo Prebuild and native speech-module autolinking passed.
+- [IN PROGRESS] Gradle debug APK assembly and artifact upload remain the final automated native-build gate.
+- [BLOCKED] Physical dark/light visual review, TalkBack, 200% font scale, focus order and device touch-target acceptance remain blocked pending Android test-device availability.
+- FE-UX-02 is therefore IMPLEMENTED — NOT VERIFIED overall until its manual visual/accessibility gates are executed.
+
+---
+
+## Active task — FE-UX-03 Today, Learning Path, Plan and Lesson experience — 4 December 2026
+
+**Status:** IN PROGRESS  
+**Priority:** P0  
+**Scope:** Improve visual hierarchy and task focus across Today, Path, Plan, Lesson detail, Lesson Player and Lesson Summary. Use existing application preview facades and deterministic demo content. Do not introduce new learning-engine behaviour.
+
+### Ordered subtasks
+
+1. [TESTED] Audit current Today/Path/Plan/lesson routes, preview application contracts, shared UI components and approved Today/Path/Lesson UI specifications.
+2. [IN PROGRESS] Redesign Today composition around one clear sample next step, the existing daily-goal preference, Path preview and quick-practice shortcuts. Keep the recommendation and any displayed sample content explicitly identified as preview data.
+3. [NOT STARTED] Redesign Path as a readable four-week journey with clear week grouping, visual sequence and content-availability states. Do not invent lesson completion, mastery, proficiency or plan progress.
+4. [NOT STARTED] Refine Plan overview into a clear fixed-outline summary and weekly breakdown. Retain the explicit non-personalized preview boundary.
+5. [NOT STARTED] Redesign Lesson detail with a strong objective/skill/duration hierarchy, six-step activity preview and a clear start action.
+6. [NOT STARTED] Redesign Lesson Player as a focused activity workspace with visible step context, readable prompt, activity-appropriate response control and clear continuation. Keep Repeat/Read Aloud text-only; no fake audio, microphone or speech feedback controls.
+7. [NOT STARTED] Redesign Lesson Summary as a sample-exploration completion state, listing the activities previewed without learner score, stored progress or inferred proficiency.
+8. [NOT STARTED] Add/extend layout and interaction contract tests for journey grouping, availability labels, lesson step navigation and honest preview/result semantics.
+9. [NOT STARTED] Run TypeScript, ESLint, all root regressions, route/accessibility/contrast checks and Android/web exports in CI.
+10. [NOT STARTED] Update the relevant UX specifications, implementation status, changelog and AI handoff.
+
+### Acceptance criteria
+
+- Today, Path, Plan and lesson routes continue to use the existing `@/application/learningPreview` facade; presentation code does not import repositories directly.
+- The daily-goal value comes from the saved local onboarding preference. No fake weekly minutes, completed lessons, due reviews or streaks are shown.
+- The four-week path remains fixed demonstration content. Available/unavailable lessons use the preview repository's actual availability fields.
+- The Plan remains explicitly a fixed preview, not a personalized or adaptive plan.
+- Lesson detail shows only authored preview metadata and the six supported activity patterns.
+- Lesson Player retains the six activity-specific response patterns and existing deterministic checks; user-entered text remains temporary and is not uploaded or persisted.
+- Repeat and Read Aloud remain text-only previews; no microphone, playback or voice-scoring action is implied.
+- Summary reports only which sample activities were explored; no proficiency, completion history or persistent result is fabricated.
+- Existing route paths, navigation destinations, SQLite schema, application facades and five-tab order remain unchanged.
+- Accessibility, text scaling, safe areas, keyboard handling, loading/error/empty states and 48dp interaction minimums are preserved.
+
+### Validation gates
+
+- [ ] TypeScript and ESLint pass on the FE-UX-03 source commit.
+- [ ] Existing and new root regression suites pass.
+- [ ] Route registry, contrast and Android/web exports pass.
+- [ ] Android dark/light visual review of all six surfaces.
+- [ ] TalkBack, large font, keyboard, safe-area, focus order and touch-target review.
+
+Device visual/accessibility gates remain separate from automated source checks.

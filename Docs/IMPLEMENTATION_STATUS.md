@@ -343,3 +343,24 @@ The app's routes, five-tab order, data boundaries, SQLite persistence and local-
 - [IMPLEMENTED — NOT VERIFIED] Refined bottom-tab spacing and active icon treatment without changing the five routes, labels, order, keyboard handling or safe-area use.
 - [IN PROGRESS] Added contract assertions for header composition, tab-root adoption and navigation invariants. CI run 47339640464 is in progress; verification is not claimed yet.
 - [BLOCKED] Android visual review in dark/light themes, TalkBack, 200% font scale, focus order and physical hit-target checks remain deferred pending device availability.
+
+
+## FE-UX-02 automated verification and FE-UX-03 start — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest code commit:** `b714320dc6adf41315b6aa24779d31fd148876a1`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47339640464
+
+### FE-UX-02 — IMPLEMENTED — NOT VERIFIED
+
+- [TESTED] Shared ScreenHeader implementation and five-tab migration passed TypeScript, ESLint, all regression suites including layout/header/navigation contracts, route registry, contrast, Android/web exports, Expo Prebuild and native speech-module autolinking.
+- [IN PROGRESS] Gradle debug APK assembly/artifact upload are the outstanding native CI steps.
+- [BLOCKED] Android visual, TalkBack, large-font, focus and touch-target validation remains deferred pending device availability.
+
+### FE-UX-03 — IN PROGRESS
+
+- [TESTED] Audited Today, Path, Plan, Lesson detail/player/summary source, preview facade contracts and relevant UI specifications.
+- [IN PROGRESS] Redesigning these six learner experiences using only the existing deterministic preview content and local daily-goal preference.
+- [NOT STARTED] Path/Plan visual hierarchy, focused lesson workspace and truthful sample summary, plus focused regression coverage and documentation synchronization.
+
+No learning-engine behaviour, backend, AI inference, scoring, progress persistence or new routes are introduced by this visual workstream.

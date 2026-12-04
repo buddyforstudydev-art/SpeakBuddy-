@@ -32,8 +32,8 @@ Bring the learner frontend to a cohesive, production-quality visual and interact
 | ID | Status | Scope | Exit criteria |
 |---|---|---|---|
 | FE-UX-01 | IMPLEMENTED — NOT VERIFIED | Shared design tokens, typography consistency, semantic card surfaces, button sizing and contract tests. | Shared components use centralized tokens; defaults remain compatible; automated contracts pass. |
-| FE-UX-02 | IN PROGRESS | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
-| FE-UX-03 | NOT STARTED | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
+| FE-UX-02 | IMPLEMENTED — NOT VERIFIED | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
+| FE-UX-03 | IN PROGRESS | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
 | FE-UX-04 | NOT STARTED | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
 | FE-UX-05 | NOT STARTED | Vocabulary, review, Progress, skill detail, Me, Profile and Settings. | Reusable visual language, useful empty states, evidence-backed progress and clear local privacy/settings presentation. |
 
@@ -84,3 +84,11 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [IMPLEMENTED — NOT VERIFIED] Refined selected tab treatment and spacing without changing the five accepted routes/order/labels or safe-area and keyboard behaviour.
 - [IN PROGRESS] Header/tab-shell contract coverage and full CI validation are running in workflow 47339640464.
 - [BLOCKED] Physical Android visual/accessibility gates remain open pending the test environment.
+
+
+## FE-UX-02 and FE-UX-03 continuation — 4 December 2026
+
+- [TESTED] FE-UX-02 source passed TypeScript, ESLint, all root regression suites including header/tab contracts, route registry, theme contrast, Android/web exports, Expo Prebuild and native audio-module autolinking in workflow 47339640464.
+- [IN PROGRESS] FE-UX-02 Gradle APK assembly is the remaining CI step; physical visual/accessibility acceptance remains blocked by the current device-test deferral.
+- [TESTED] FE-UX-03 audited the Today/Path/Plan/Lesson route and preview-data boundaries against the approved UI specifications.
+- [IN PROGRESS] FE-UX-03 visual redesign will use deterministic local preview content only; no real learner progress, score, personalized plan, speech inference or persistent attempt may be implied.

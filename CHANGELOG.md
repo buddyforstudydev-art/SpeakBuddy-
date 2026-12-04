@@ -129,3 +129,10 @@ All notable project changes are documented here.
 - Added reusable `ScreenHeader` with optional eyebrow, description and trailing accessory slots; migrated Learn, Practice, Words, Progress and Me tab roots without changing their existing copy or actions.
 - Refined bottom navigation spacing and selected-icon treatment while retaining the five accepted routes/order/labels, safe-area handling and keyboard behaviour.
 - Extended shared layout-contract coverage for header composition, tab-root adoption and navigation invariants. CI run 47339640464 is validating source commit b714320dc6adf41315b6aa24779d31fd148876a1; results remain pending.
+
+
+## FE-UX-02 and learning-experience continuation — 2026-12-04
+
+- FE-UX-02 introduced a reusable ScreenHeader and migrated all five learner tab roots. Tab spacing and selected-icon treatment were refined without changing route names, labels or order.
+- CI run 47339640464 passed source-level checks, regression suites (including header/tab contracts), Android/web exports, Expo Prebuild and native module autolinking; debug APK assembly remains pending.
+- Started FE-UX-03 to improve Today, Path, Plan and Lesson UI while preserving deterministic preview-data semantics and the no-fake-progress/no-fake-speech constraints.
