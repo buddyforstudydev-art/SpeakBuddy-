@@ -12,7 +12,9 @@
     "test:route-guards": "node scripts/test-route-guards.mjs",
     "ios": "expo run:ios",
     "test:demo-learning": "node scripts/test-demo-learning.mjs",
-    "test:demo-practice": "node scripts/test-demo-practice.mjs"
+    "test:demo-practice": "node scripts/test-demo-practice.mjs",
+    "test:demo-vocabulary": "node scripts/test-demo-vocabulary.mjs",
+    "test:demo-progress": "node scripts/test-demo-progress.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

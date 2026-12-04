@@ -26,6 +26,9 @@ function RootNavigator() {
         <Stack.Screen name="practice/role-play" />
         <Stack.Screen name="practice/session" />
         <Stack.Screen name="practice/summary" />
+        <Stack.Screen name="word/[wordId]" />
+        <Stack.Screen name="words/review" />
+        <Stack.Screen name="progress/skill/[skillId]" />
         <Stack.Screen name="dev/native-storage-check" />
         <Stack.Screen name="dev/speech-capture-check" />
       </Stack>

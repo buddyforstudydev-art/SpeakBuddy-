@@ -81,6 +81,12 @@ jobs:
       - name: Deterministic demo practice regression tests
         run: npm run test:demo-practice
 
+      - name: Deterministic demo vocabulary regression tests
+        run: npm run test:demo-vocabulary
+
+      - name: Deterministic demo progress regression tests
+        run: npm run test:demo-progress
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 

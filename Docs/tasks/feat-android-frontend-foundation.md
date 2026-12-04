@@ -26,8 +26,8 @@
 | FE-02 | Complete Today dashboard, learning path and plan overview | IMPLEMENTED — NOT VERIFIED | Deterministic local demo data only until real curriculum/plan engine exists |
 | FE-03 | Lesson detail, player, six activity types and summary | IMPLEMENTED — NOT VERIFIED | Repeat, read aloud, sentence completion, quick-fire Q&A, listen-and-pick, guided dialogue |
 | FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | IMPLEMENTED — NOT VERIFIED | Simulated conversation only; no fake speech inference; microphone path stays gated |
-| FE-05 | Vocabulary home, word detail and spaced-review UI | NOT STARTED | Demo vocabulary and clearly labelled demo scheduling |
-| FE-06 | Progress overview and skill detail | NOT STARTED | Metrics must be evidence-backed or explicitly sample/demo data |
+| FE-05 | Vocabulary home, word detail and spaced-review UI | IMPLEMENTED — NOT VERIFIED | Demo vocabulary and clearly labelled demo scheduling |
+| FE-06 | Progress overview and skill detail | IMPLEMENTED — NOT VERIFIED | Metrics must be evidence-backed or explicitly sample/demo data |
 | FE-07 | Profile and Settings | NOT STARTED | Learning, audio, accessibility, privacy/data, storage and about |
 | FE-08 | Pack manager and local storage experience | NOT STARTED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | NOT STARTED | Existing onboarding preserved; placement cannot be fabricated |
@@ -211,3 +211,63 @@
 - Every scripted scenario has a non-empty prompt, fixed response and explicit demo marker.
 - Unknown scenario IDs return an unavailable result rather than fabricated content.
 - Root TypeScript, ESLint, onboarding, navigation, demo-learning and demo-practice tests remain green.
+
+
+## FE-05 implementation record — Vocabulary and review UI
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+
+- [TESTED] Read the vocabulary and learning-system specifications. The catalogue is defined as 3,000 words, but this repository slice is only a small visual sample; the source does not authorize arbitrary review intervals.
+- [IMPLEMENTED — NOT VERIFIED] Added a separate deterministic sample vocabulary repository with stable IDs, meanings, examples and learning hints.
+- [IMPLEMENTED — NOT VERIFIED] Added searchable Words home, word detail route and a truthful review-unavailable state.
+- [IMPLEMENTED — NOT VERIFIED] All content is labelled sample; no 3,000-word coverage figure, mastery state, audio playback or due-review count is presented.
+- [NOT STARTED] Add vocabulary repository regression tests and CI run.
+- [NOT STARTED] Complete visual, accessibility and Android device validation.
+
+### FE-05 acceptance criteria
+
+- Search filters only the sample catalogue and empty results have a clear recovery.
+- Unknown word IDs show an unavailable state, not fabricated content.
+- Definitions and examples are authored deterministic strings.
+- Review screen does not invent due dates, intervals or completion states.
+- No learner progress is persisted by the demo catalogue.
+
+## FE-06 implementation record — Progress and skill details
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+
+- [IMPLEMENTED — NOT VERIFIED] Added a deterministic skill registry with six skill areas and a no-evidence state.
+- [IMPLEMENTED — NOT VERIFIED] Progress overview shows that evidence is not yet measured and explains the evidence requirement.
+- [IMPLEMENTED — NOT VERIFIED] Skill detail uses an evidence-empty state and does not display invented scores, percentages, streaks or CEFR levels.
+- [NOT STARTED] Add progress repository regression tests and CI run.
+- [NOT STARTED] Complete visual, accessibility and Android device validation.
+
+### FE-06 acceptance criteria
+
+- No completed learner attempts means no progress metrics or skill mastery values.
+- Unknown skill IDs show a recoverable unavailable state.
+- Skill descriptions are explanatory only; they are not claims of measured learner performance.
+- No demo preview interaction is counted as a completed lesson.
+
+## Next exact task — FE-07 Profile and Settings
+
+**Status:** NOT STARTED
+
+### Ordered subtasks
+
+1. Inspect the existing learner-profile repository and onboarding label registries.
+2. Build the Me screen from actual locally persisted onboarding preferences and diagnostic-deferral status.
+3. Add Profile detail without adding a remote identity/account or unsupported editing semantics.
+4. Add Settings home with grouped routes for Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage and About.
+5. Implement only controls backed by actual system/app behaviour; make unavailable voice, reminder, telemetry or download features read-only and explicit.
+6. Add tests for pure profile label/status mapping, then run root TypeScript, ESLint and all regression suites.
+7. Update implementation status, specifications, changelog and AI handoff.
+
+### FE-07 acceptance criteria
+
+- Local profile data is read through the existing SQLite repository; do not duplicate or mutate persistence contracts without approval.
+- Profile is described as device-local, not a cloud account.
+- Settings do not contain inert toggles or claim unavailable audio/pack/notification features.
+- Accessibility page reflects system settings where the API provides a value; no fake in-app toggle.
+- Privacy text reflects current build behaviour, including development-only microphone feasibility tools.
+- Destructive deletion is not added without an approved data inventory and safe deletion contract.
