@@ -1028,3 +1028,33 @@ No merge to main, production deployment, audio upload, cloud account or model in
 ## Boundaries
 
 No main merge, deployment, branch deletion, cloud backend, remote account, audio upload, production AI inference or learner diagnostic is authorized by this handoff.
+
+
+---
+
+# FE-15 progress projection continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest source commit:** `81333aa000027ccc6d94f230787b8372777931f6`  
+**Latest branch commit at CI registration:** `07d5bcb2c157fb6546c373ed134c90b60a3a0684`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47396233850
+
+## New source work
+
+- Added `src/application/progressProjection.ts`, a read-only application-level composition of the existing lesson activity completion, evidence-quality and competency-evidence domain modules.
+- Added `scripts/test-progress-projection.mjs` and registered it as `test:progress-projection` in the root package and Android foundation CI.
+- The projection accepts existing attempt snapshots/assignment records, candidate evidence, a caller-injected versioned quality policy and an explicit timezone-qualified observation time.
+- It deliberately keeps activity completion separate from competency evidence, and returns explicit empty/no-evidence states. No learner score, CEFR, mastery, recommendation, database mutation or UI route is created.
+
+## Current verification
+
+Run `47396233850` is the first non-cancelled workflow for the final progress-projection CI registration commit. At handoff update, it was still in runner setup. Do not mark FE-15 tested until TypeScript, lint, focused tests, the root regression set and the expected build steps are confirmed.
+
+Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelled by workflow concurrency when subsequent commits arrived; they are not test failures and must not be counted as passing.
+
+## Next exact steps
+
+1. Inspect and complete workflow `47396233850`; diagnose any failing step narrowly.
+2. Mark FE-15 automated tests separately from source implementation and APK packaging.
+3. Do not connect the projection to SQLite or learner progress screens yet: the full learning-event/attempt/assignment schema and evidence presentation policy remain proposed/open.
+4. Continue only source-defined, testable work; keep Android Studio and physical-device checks in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
