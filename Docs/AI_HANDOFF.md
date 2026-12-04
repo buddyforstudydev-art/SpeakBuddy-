@@ -537,19 +537,18 @@ Runtime Lab remains a separate developer application. Do not import its database
 - Tab guard now displays a retryable state on local profile read errors instead of redirecting to Welcome.
 - Diagnostic deferral now communicates saving state, prevents duplicate submits and provides a retryable error.
 - Light theme text palette adjusted to improve contrast; goldSurface is separate from gold text/icon accent.
-- Added contrast calculation utility and tests for semantic text colours and primary button labels in light and dark themes.
+- Added contrast calculation utility and tests for semantic text colours and primary button labels in light and dark themes, including base, raised and blended glass surfaces.
+- Root index loading and error recovery use shared accessible state panels.
+- Empty native-language search shows guidance and keeps the Other language path available.
+- Today path action and lesson/path back labels now match their navigation destinations.
 
 ## Latest CI evidence
 
-Run 47312984933 passed TypeScript, ESLint, onboarding, navigation guards, demo learning/practice/vocabulary/progress, profile presentation, pack availability, accessibility contracts, route registry, theme contrast and Android/web JavaScript exports. SDK installation/native build stage had not finished at the time of this handoff update. Do not claim APK assembly passed until the workflow concludes successfully.
-
-## Small staged correction
-
-A second onboarding pass found that an empty native-language search needed a no-results message. The source blob is prepared but not yet committed; include it in the next source validation commit. Continue to preserve the Other language option.
+Run 47314329748 passed TypeScript, ESLint, onboarding, navigation guards, demo learning/practice/vocabulary/progress, profile presentation, pack availability, accessibility contracts, route registry, theme contrast and Android/web JavaScript exports. Android SDK installation, Expo Prebuild and SpeakBuddyAudio autolinking passed. Gradle APK assembly was still running at the time of this handoff update. Do not claim APK assembly passed until the workflow concludes successfully.
 
 ## Next exact tasks
 
-1. Commit the onboarding no-results message and rerun source CI.
-2. Verify final workflow result including Prebuild, SpeakBuddyAudio autolinking and Gradle APK artifact.
+1. Verify final workflow result including Gradle APK assembly and artifact upload.
+2. Complete the last documentation sync after the exact-head CI result.
 3. Perform visual QA and device-accessibility tests only when an Android device/emulator is available.
 4. Keep unverified/device gates open; do not merge or deploy.

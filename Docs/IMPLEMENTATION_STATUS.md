@@ -184,7 +184,7 @@ A successful result requires 16,000 Hz, mono 16-bit PCM, complete 30 ms frames, 
 
 ### CI verification evidence
 
-Latest root Android foundation workflow run: [47310123476](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47310123476)
+Latest root Android foundation workflow run: [47314329748](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47314329748)
 
 - [TESTED] Expo Doctor, TypeScript and ESLint.
 - [TESTED] Onboarding and navigation-guard regression suites.
