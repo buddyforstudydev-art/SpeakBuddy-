@@ -99,6 +99,9 @@ jobs:
       - name: Shared accessibility contract regression tests
         run: npm run test:accessibility-contract
 
+      - name: Shared layout and interaction contract regression tests
+        run: npm run test:layout-contract
+
       - name: Expo Router route registry regression tests
         run: npm run test:route-registry
 

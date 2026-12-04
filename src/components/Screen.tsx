@@ -9,6 +9,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { spacing } from '@/design-system/tokens';
+import { resolveScreenPadding } from '@/design-system/layout';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 
 type Props = PropsWithChildren<{
@@ -29,6 +30,7 @@ export function Screen({
 }: Props) {
   const insets = useSafeAreaInsets();
   const { colors } = useSpeakBuddyTheme();
+  const screenPadding = resolveScreenPadding(insets.top, insets.bottom, spacing.md, spacing.xl);
 
   const content = (
     <View
@@ -36,8 +38,8 @@ export function Screen({
       style={[
         styles.content,
         {
-          paddingTop: Math.max(insets.top, spacing.md),
-          paddingBottom: spacing.xl,
+          paddingTop: screenPadding.paddingTop,
+          paddingBottom: screenPadding.paddingBottom,
         },
         contentStyle,
       ]}
