@@ -129,6 +129,15 @@ jobs:
       - name: Assessment definition validation tests
         run: npm run test:assessment-definition-validator
 
+      - name: Conversation scenario validation tests
+        run: npm run test:conversation-scenario-validator
+
+      - name: Dialogue content validation tests
+        run: npm run test:dialogue-content-validator
+
+      - name: Content source and licensing gate tests
+        run: npm run test:content-source-rights-validator
+
       - name: Deterministic demo progress regression tests
         run: npm run test:demo-progress
 
