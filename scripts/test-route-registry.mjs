@@ -66,3 +66,10 @@ test('all five learner tabs are registered with visible titles and accessibility
     assert.ok(tabsLayout.includes(labels[index]), `missing accessible tab label for ${tabs[index]}`);
   }
 });
+
+test('learner-tab access uses the shared accessible panel while checking local profile state', () => {
+  assert.match(tabsLayout, /state="loading"/);
+  assert.match(tabsLayout, /state="error"/);
+  assert.match(tabsLayout, /actionLabel="Try again"/);
+  assert.doesNotMatch(tabsLayout, /ActivityIndicator/);
+});

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Tabs, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -60,7 +60,11 @@ export default function TabLayout() {
   if (!ready) {
     return (
       <View style={[styles.loading, { backgroundColor: colors.background }]}>
-        <ActivityIndicator color={colors.gold} accessibilityLabel="Checking learner profile" />
+        <StatePanel
+          state="loading"
+          title="Checking your learner profile"
+          description="Confirming access to your saved preferences on this device."
+        />
       </View>
     );
   }
@@ -122,6 +126,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
+    paddingHorizontal: 24,
   },
   errorScreen: {
     flex: 1,
