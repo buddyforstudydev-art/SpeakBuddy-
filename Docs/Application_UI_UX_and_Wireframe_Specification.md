@@ -1366,3 +1366,14 @@ The current Android learner navigation is five tabs: Learn, Practice, Words, Pro
 ### QA rule
 
 The workflow's route-registry and theme-contrast tests are source-level checks. TalkBack, font scaling, composited colour surfaces, focus order, keyboard behaviour, offline state and process-restart behaviour must still be tested on Android hardware before release.
+
+
+## FE-UX-01 shared design-system implementation — 4 December 2026
+
+**Source state:** [IMPLEMENTED — NOT VERIFIED]  
+**Active implementation:** `feat/android-frontend-foundation`, commit `362485ef7370810925d8c0d8e77fd8cd22b885c0`.
+
+- AppText font weights now come from the same shared token module as the typography sizes and line heights; existing visual scale is unchanged.
+- GlassCard now supports semantic `default`, `soft` and `raised` surfaces backed by existing dark/light palettes. Existing call sites preserve the default glass treatment.
+- PrimaryButton now supports `large`, `medium` and `compact` sizes. The existing medium default remains 52dp; all sizes preserve a 48dp minimum height and existing accessibility states.
+- The FE-UX-01 task checklist defines the required type, lint, regression, CI and manual visual/accessibility acceptance. Source implementation is not equivalent to verified visual quality.

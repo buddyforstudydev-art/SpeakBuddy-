@@ -653,3 +653,29 @@ Physical Android install, TalkBack, 200% font scale, SQLite process restart, off
 - Added `useAsyncResource` for safe async read loading, error and retry states. Root startup, Today, Me and Profile use it.
 - Latest workflow passed typecheck, lint, all domain/UI/architecture regression suites, Android/web JS exports, Prebuild and speech-module autolinking. APK assembly is still running; do not claim artifact availability yet.
 - Next: extend the shared async-state pattern to Learning settings, then continue local content/lesson-attempt and evidence-backed progress use cases. Preserve the local-first architecture and keep backend-dependent states honest.
+
+
+---
+
+# Frontend design-system continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Source commit:** `362485ef7370810925d8c0d8e77fd8cd22b885c0`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47338051070
+
+## FE-UX-01 source work
+
+- Centralized AppText font weights through `src/design-system/tokens.ts`; current typography sizes/line heights are preserved.
+- Added theme-aware `GlassCard` variants: `default`, `soft`, `raised`; unchanged call sites retain the default appearance.
+- Added `PrimaryButton` sizes: `large`, `medium`, `compact`; the existing 52dp medium size remains default and all variants stay at or above 48dp.
+- Added `scripts/test-design-system-contract.mjs`, npm script and Android foundation workflow step.
+
+## Verification
+
+Workflow 47338051070 was queued when this handoff was written. TypeScript, ESLint, tests, Android/web exports, Prebuild, autolinking, APK assembly and artifact upload are not reported as passing until the workflow completes. Physical Android visual QA, TalkBack and large-font validation remain open.
+
+## Next exact task
+
+1. Check workflow 47338051070 and record its exact conclusion and failed step, if any.
+2. Fix only issues introduced by FE-UX-01, retaining source/test/documentation synchronization.
+3. After automated checks are green, continue FE-UX-02: navigation shell and shared screen-layout refinement, using the branch checklist and FE-UX design plan.

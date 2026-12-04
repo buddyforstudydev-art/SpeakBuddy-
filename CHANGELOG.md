@@ -12,6 +12,8 @@ All notable project changes are documented here.
 - Separate demo learning repository and regression suite.
 
 ### Improved
+- Centralized shared typography weights and added semantic default/soft/raised card surfaces plus large/medium/compact accessible button sizes without changing existing defaults.
+- Added the design-system contract regression suite to the Android foundation CI workflow.
 - Shared button variants, loading/accessibility state and minimum touch dimensions.
 - Text scaling up to 200%, keyboard-aware screen scrolling, safe-area spacing and five-tab accessibility labels.
 - Route guard recovery for local profile read failures and saving/error states for diagnostic deferral.
@@ -106,3 +108,9 @@ All notable project changes are documented here.
 - Added typed application Result/error/recoverability contracts with privacy-safe context and regression tests.
 - Added an unmount-safe shared async resource hook and adopted it in root startup, Today, Me and Profile.
 - Latest CI run 47333659567 passed typecheck, lint, all regression/architecture/accessibility suites, Android/web exports, Prebuild and speech-module autolinking; Gradle APK assembly was still running at the time of this update.
+
+
+## Frontend design-system maturity — 2026-12-04
+
+- FE-UX-01 shared visual primitives are implemented in source commit `362485ef7370810925d8c0d8e77fd8cd22b885c0`: AppText consumes centralized font-weight tokens; GlassCard exposes semantic default/soft/raised surfaces; PrimaryButton exposes large/medium/compact sizing with a 48dp minimum.
+- Added `npm run test:design-system-contract` and its Android foundation CI step. Run 47338051070 was queued at documentation time; validation is pending.

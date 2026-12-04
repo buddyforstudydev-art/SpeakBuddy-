@@ -534,3 +534,16 @@
 - [ ] TalkBack, 200% font scale, contrast, focus and minimum touch-target review.
 
 Visual/device gates remain open until performed on an actual Android device or emulator.
+
+
+### FE-UX-01 implementation record — 4 December 2026
+
+**Source commit:** `362485ef7370810925d8c0d8e77fd8cd22b885c0`  
+**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47338051070
+
+- [IMPLEMENTED — NOT VERIFIED] Centralized AppText font weights through the shared typography tokens; the existing font sizes and line heights are unchanged.
+- [IMPLEMENTED — NOT VERIFIED] Added default, soft and raised GlassCard surfaces backed by existing dark/light theme semantic tokens. The default remains the existing glass surface.
+- [IMPLEMENTED — NOT VERIFIED] Added large, medium and compact PrimaryButton sizing tokens. The default remains 52dp and every size retains at least 48dp height.
+- [IMPLEMENTED — NOT VERIFIED] Added a design-system contract suite and wired it into Android foundation CI.
+- [IN PROGRESS] Run 47338051070 is queued. Do not mark test subtask complete until typecheck, lint, the full regression set and bundle/native checks complete on this source commit.
+- [NOT STARTED] Android visual comparison, TalkBack, 200% font scale, focus and real-device touch-target review remain separate manual gates.

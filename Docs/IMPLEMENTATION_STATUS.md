@@ -294,3 +294,16 @@ See `Docs/FRONTEND_COMPLETION_MATRIX.md` for the complete route inventory and in
 - [IN PROGRESS] Establishing token-driven typography, semantic card surfaces and button sizing while preserving current defaults and accessibility contracts.
 - [NOT STARTED] Navigation/layout polish, core learning-screen redesign, Buddy/practice identity and supporting learner-screen redesign remain separate tasks in the approved sequence.
 - Existing CI and device verification results remain unchanged; this planning entry does not upgrade prior implementation statuses or claim visual validation.
+
+
+## FE-UX-01 — Shared design-system maturity — 4 December 2026
+
+**Source commit:** `362485ef7370810925d8c0d8e77fd8cd22b885c0`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47338051070
+
+- [IMPLEMENTED — NOT VERIFIED] Centralized font weights in the shared design tokens and consumed them from AppText without changing the current size/line-height scale.
+- [IMPLEMENTED — NOT VERIFIED] Added theme-aware GlassCard variants: default, soft and raised. Existing default call sites preserve the default glass treatment.
+- [IMPLEMENTED — NOT VERIFIED] Added large, medium and compact PrimaryButton sizes; current call sites keep the existing 52dp medium default and all sizes have a minimum 48dp height.
+- [IMPLEMENTED — NOT VERIFIED] Added `test:design-system-contract` and a CI step to validate typography, button sizing and semantic surfaces.
+- [IN PROGRESS] CI run 47338051070 is queued; no test/build outcome is claimed yet.
+- [OPEN] Visual QA in both themes, TalkBack and 200% font scaling remain device acceptance gates.

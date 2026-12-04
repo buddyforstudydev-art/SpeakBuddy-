@@ -31,7 +31,7 @@ Bring the learner frontend to a cohesive, production-quality visual and interact
 
 | ID | Status | Scope | Exit criteria |
 |---|---|---|---|
-| FE-UX-01 | IN PROGRESS | Shared design tokens, typography consistency, semantic card surfaces, button sizing and contract tests. | Shared components use centralized tokens; defaults remain compatible; automated contracts pass. |
+| FE-UX-01 | IMPLEMENTED — NOT VERIFIED | Shared design tokens, typography consistency, semantic card surfaces, button sizing and contract tests. | Shared components use centralized tokens; defaults remain compatible; automated contracts pass. |
 | FE-UX-02 | NOT STARTED | Navigation shell, screen headers, responsive spacing, tab presentation, pushed-screen hierarchy and shared layout. | Navigation remains correct; screens have coherent headers, safe areas, content widths and back behaviour. |
 | FE-UX-03 | NOT STARTED | Today, Learning Path, Plan and Lesson detail/player/summary. | Distinct screen compositions, one obvious next action, clear learning hierarchy, honest preview states. |
 | FE-UX-04 | NOT STARTED | Practice hub, Free Talk, Role-play and Buddy visual identity/state language. | Practice choices are understandable; scripted flows remain labelled; Buddy asset direction is approved before production use. |
@@ -52,8 +52,14 @@ Bring the learner frontend to a cohesive, production-quality visual and interact
 
 Each workstream must have a branch checklist entry before implementation, focused unit/contract tests for pure logic, the existing root regression/type/lint suite, route and accessibility checks where relevant, Android/web exports and CI evidence. Manual Android visual QA, TalkBack and large-font checks remain separate gates.
 
+### FE-UX-01 source implementation — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Centralized typography weights; added semantic card surface variants and accessible button size tokens while preserving current defaults.
+- [IMPLEMENTED — NOT VERIFIED] Added design-system contract regression coverage and wired it into Android foundation CI.
+- [OPEN] Workflow and real-device visual/accessibility acceptance remain pending.
+
 ## 7. Revision history
 
 | Revision | Date | Change |
 |---|---|---|
-| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |
+| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |
