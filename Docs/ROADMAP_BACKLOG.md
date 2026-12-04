@@ -1,0 +1,67 @@
+# SpeakBuddy — Roadmap Backlog
+
+**Updated:** 2026-12-04  
+**Branch context:** `feat/android-frontend-foundation`  
+**Purpose:** Capture future engineering work and external gates without expanding an active UI task silently.
+
+## Priority and status legend
+
+Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`, `BLOCKED`, `DEFERRED`.
+
+## Product and device gates
+
+| ID | Work item | Status | Dependency / notes |
+|---|---|---|---|
+| BL-01 | Run Android storage persistence and force-stop/relaunch QA | BLOCKED | Requires product owner to make Android Studio / Android SDK and a test device available |
+| BL-02 | Validate 16 kHz mono PCM capture on Tier L and Tier M devices | BLOCKED | Requires physical Android devices; no sample-rate guarantee before measurement |
+| BL-03 | Approve Android device/API and minimum RAM support matrix | NOT STARTED | Product owner decision + measured low-end hardware data |
+| BL-04 | Finalize age eligibility, child privacy and consent policy | BLOCKED | Product/legal approval; not inferred by frontend implementation |
+
+## Speech and AI runtime
+
+| ID | Work item | Status | Dependency / notes |
+|---|---|---|---|
+| BL-05 | Evaluate and integrate on-device VAD | NOT STARTED | Runtime Lab inference adapter; approved artifact and device benchmark |
+| BL-06 | Evaluate Whisper.cpp / approved offline STT adapter | NOT STARTED | PCM gate, licensed pinned model, accuracy and latency evaluation |
+| BL-07 | Integrate offline tutor LLM | NOT STARTED | Approved model/voice artifact, prompt/safety tests and Tier L memory budget |
+| BL-08 | Integrate on-device TTS | NOT STARTED | Approved voice artifact and playback/device tests |
+| BL-09 | Implement pronunciation feedback from reliable word timestamps/confidence | BLOCKED | Requires validated STT and evaluation dataset; avoid false corrections |
+| BL-10 | Implement evidence-based diagnostic and conservative placement | BLOCKED | Requires speech pipeline, assessment rubric, confidence thresholds and validation |
+| BL-11 | Implement production adaptive plan generation | NOT STARTED | Requires curriculum schema, diagnostic evidence and approved adaptation rules |
+
+## Content and model packs
+
+| ID | Work item | Status | Dependency / notes |
+|---|---|---|---|
+| BL-12 | Pin exact model artifacts, version, filename, byte size, SHA-256 and HTTPS source | BLOCKED | Artifact selection must precede downloads |
+| BL-13 | Complete artifact/voice license and redistribution review | BLOCKED | Per-artifact legal approval required; Runtime Lab install gate must remain closed until approved |
+| BL-14 | Validate resumable foreground downloader on Android and real host | BLOCKED | Native HTTP Range, redirects, process restart and checksum validation |
+| BL-15 | Decide background WorkManager transfer, pause/cancel and network preferences | NOT STARTED | Separate technical/product decision; not currently implemented |
+| BL-16 | Build reviewed curriculum/content pack and Hindi help content | NOT STARTED | Content IDs, editorial review and license/attribution |
+
+## Platform expansion and non-MVP proposals
+
+| ID | Work item | Status | Notes |
+|---|---|---|---|
+| BL-17 | Admin web console / content publishing system | DEFERRED | Not part of approved learner MVP; separate product/security approval |
+| BL-18 | Remote accounts, authentication, cloud backup and sync | DEFERRED | Excluded from the current local-first MVP |
+| BL-19 | Real-person rooms, matching, moderation and trust/safety | DEFERRED | Phase 3 |
+| BL-20 | AI debate, group discussion, streaming captions and phoneme scoring | DEFERRED | Phase 2 |
+| BL-21 | iOS parity | DEFERRED | After Android MVP stabilizes |
+
+## Frontend follow-on work
+
+| ID | Work item | Status | Notes |
+|---|---|---|---|
+| BL-22 | Add analytics/telemetry UI and event pipeline | DEFERRED | Only after opt-in, privacy and event-minimization decisions; no transcript/audio |
+| BL-23 | Add production local reminders and streak repair | NOT STARTED | Must use native notification APIs and approved rules |
+| BL-24 | Add learner export and deletion workflows | NOT STARTED | Confirm data inventory, consequences and recovery before exposing destructive controls |
+| BL-25 | Tablet/foldable responsive navigation rail and master-detail layouts | NOT STARTED | Android-first mobile is first release target; tablet work follows core phone UX |
+| BL-26 | Visual regression and automated UI test harness | NOT STARTED | Select minimal test tooling only after route/screen foundation is stable |
+
+## Backlog policy
+
+- Do not silently pull backlog work into the active branch checklist.
+- Promote a backlog item to a branch task only when the current dependency and acceptance criteria are clear.
+- Product/legal approvals remain explicit; code presence does not imply approval.
+- Never claim runtime/device/accuracy verification based only on source code or CI compilation.
