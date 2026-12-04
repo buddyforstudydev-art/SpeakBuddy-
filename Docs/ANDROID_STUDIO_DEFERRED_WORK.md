@@ -26,7 +26,7 @@
 | AND-06 | Run isolated SQLite persistence QA and force-stop/relaunch | Android development build + ADB | DEFERRED | Synthetic QA checkpoint before/after restart; never use learner DB |
 | AND-07 | Test migration recovery, corrupt DB, low storage, airplane mode and lifecycle interruption | Android emulator/device | DEFERRED | Reproduction, recovery result and redacted logs |
 | AND-08 | Test microphone permission denial, background stop and cleanup in dev-only capture spike | Android development build | DEFERRED | Permission/lifecycle outcome and numeric metadata only |
-| AND-09 | Measure 16 kHz mono PCM on Tier L and Tier M devices | Two physical Android devices | DEFERRED | Model/API/RAM, sample rate, channels, encoding, frame count, duration and stop reason |
+| AND-09 | Measure 16 kHz mono PCM on Tier L and Tier M devices; capture evidence for the supported-device matrix | Two physical Android devices | DEFERRED | Model/API/RAM, sample rate, channels, encoding, frame count, duration and stop reason |
 | AND-10 | Compare Runtime Lab device diagnostics with Android Settings/ADB | Runtime Lab Android build + physical device | DEFERRED | Model/API/RAM/storage comparison without personal identifiers |
 | AND-11 | Run Runtime Lab SHA-256 self-test and persistent registry restart check | Runtime Lab Android build | DEFERRED | Expected/measured digest, byte count and registry after restart |
 | AND-12 | Test downloader Range resume, redirects, 200 reset, 206 Content-Range, 416 recovery and interruption | Runtime Lab Android build + controlled HTTPS host | DEFERRED | Headers, offsets, byte sizes and final hash |

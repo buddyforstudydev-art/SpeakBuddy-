@@ -14,7 +14,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 |---|---|---|---|
 | BL-01 | Run Android storage persistence and force-stop/relaunch QA | DEFERRED | Tracked in Docs/ANDROID_STUDIO_DEFERRED_WORK.md; resume when Android SDK/emulator or physical test device is available |
 | BL-02 | Validate 16 kHz mono PCM capture on Tier L and Tier M devices | DEFERRED | Tracked in Docs/ANDROID_STUDIO_DEFERRED_WORK.md; requires two physical Android devices and measured capture metadata |
-| BL-03 | Approve Android device/API and minimum RAM support matrix | NOT STARTED | Product owner decision + measured low-end hardware data |
+| BL-03 | Approve Android device/API and minimum RAM support matrix | DEFERRED | Requires measured Tier L/Tier M hardware results; record evidence under AND-09 in Docs/ANDROID_STUDIO_DEFERRED_WORK.md before product approval |
 | BL-04 | Finalize age eligibility, child privacy and consent policy | BLOCKED | Product/legal approval; not inferred by frontend implementation |
 
 ## Speech and AI runtime
@@ -35,7 +35,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 |---|---|---|---|
 | BL-12 | Pin exact model artifacts, version, filename, byte size, SHA-256 and HTTPS source | BLOCKED | Artifact selection must precede downloads |
 | BL-13 | Complete artifact/voice license and redistribution review | BLOCKED | Per-artifact legal approval required; Runtime Lab install gate must remain closed until approved |
-| BL-14 | Validate resumable foreground downloader on Android and real host | BLOCKED | Native HTTP Range, redirects, process restart and checksum validation |
+| BL-14 | Validate resumable foreground downloader on Android and real host | DEFERRED | Native HTTP Range, redirect, process-restart and checksum checks are listed under AND-12 in Docs/ANDROID_STUDIO_DEFERRED_WORK.md |
 | BL-15 | Decide background WorkManager transfer, pause/cancel and network preferences | NOT STARTED | Separate technical/product decision; not currently implemented |
 | BL-16 | Build reviewed curriculum/content pack and Hindi help content | NOT STARTED | Content IDs, editorial review and license/attribution |
 
