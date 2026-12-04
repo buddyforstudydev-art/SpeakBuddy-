@@ -6,13 +6,13 @@ import {
 } from '../domain/lessonActivityCompletion';
 import {
   evaluateLearningEvidenceQuality,
+  type EvidenceQualityDecision,
   type EvidenceQualityPolicy,
   type LearningEvidenceCandidate,
-  type LearningEvidenceQualitySummary,
 } from '../domain/learningEvidenceQuality';
 import {
   summarizeCompetencyEvidence,
-  type CompetencyEvidenceSummary,
+  type CompetencyEvidenceSummaryResult,
   type LearningEvidenceObservation,
 } from '../domain/competencyEvidenceSummary';
 
@@ -20,6 +20,7 @@ export type ProgressProjectionInput = Readonly<{
   attempts: readonly LessonAttemptSnapshot[];
   assignments: readonly LessonActivityAssignment[];
   evidenceCandidates: readonly LearningEvidenceCandidate[];
+  competencyIds: readonly string[];
   evidencePolicy: EvidenceQualityPolicy;
   observedAt: string;
 }>;
@@ -28,8 +29,14 @@ export type ProgressProjection = Readonly<{
   projectionVersion: '1.0';
   observedAt: string;
   lessonActivityCompletion: LessonActivityCompletionSummary;
-  evidenceQuality: LearningEvidenceQualitySummary;
-  competencyEvidence: readonly CompetencyEvidenceSummary[];
+  evidenceQuality: Readonly<{
+    evaluatedCount: number;
+    eligibleCount: number;
+    excludedCount: number;
+    inconclusiveCount: number;
+    policyVersion: string;
+  }>;
+  competencyEvidence: CompetencyEvidenceSummaryResult;
 }>;
 
 function assertTimestamp(value: string): void {
@@ -60,30 +67,38 @@ export function buildProgressProjection(input: ProgressProjectionInput): Progres
   if (!Array.isArray(input.attempts)) throw new Error('Lesson attempts must be an array.');
   if (!Array.isArray(input.assignments)) throw new Error('Lesson assignments must be an array.');
   if (!Array.isArray(input.evidenceCandidates)) throw new Error('Evidence candidates must be an array.');
+  if (!Array.isArray(input.competencyIds)) throw new Error('Competency IDs must be an array.');
   assertTimestamp(input.observedAt);
-  assertUniqueEvidenceIds(input.evidenceCandidates);
 
   const observedAt = new Date(Date.parse(input.observedAt)).toISOString();
+  assertUniqueEvidenceIds(input.evidenceCandidates);
   const lessonActivityCompletion = summarizeLessonActivityCompletion({
     attempts: input.attempts,
     assignments: input.assignments,
   });
 
-  const observations: LearningEvidenceObservation[] = input.evidenceCandidates.map((candidate) => ({
+  const decisions: readonly EvidenceQualityDecision[] = input.evidenceCandidates.map((candidate) =>
+    evaluateLearningEvidenceQuality(candidate, input.evidencePolicy),
+  );
+
+  const observations: LearningEvidenceObservation[] = input.evidenceCandidates.map((candidate, index) => ({
     candidate,
-    decision: evaluateLearningEvidenceQuality({ candidate, policy: input.evidencePolicy }),
+    decision: decisions[index],
     observedAt,
   }));
 
-  const evidenceQuality: LearningEvidenceQualitySummary = {
-    evaluatedCount: observations.length,
-    eligibleCount: observations.filter((item) => item.decision.eligibility === 'eligible').length,
-    excludedCount: observations.filter((item) => item.decision.eligibility === 'excluded').length,
-    inconclusiveCount: observations.filter((item) => item.decision.eligibility === 'inconclusive').length,
+  const evidenceQuality = {
+    evaluatedCount: decisions.length,
+    eligibleCount: decisions.filter((item) => item.status === 'eligible').length,
+    excludedCount: decisions.filter((item) => item.status === 'excluded').length,
+    inconclusiveCount: decisions.filter((item) => item.status === 'inconclusive').length,
     policyVersion: input.evidencePolicy.version,
   };
 
-  const competencyEvidence = summarizeCompetencyEvidence(observations);
+  const competencyEvidence = summarizeCompetencyEvidence({
+    competencyIds: input.competencyIds,
+    observations,
+  });
 
   return {
     projectionVersion: '1.0',
