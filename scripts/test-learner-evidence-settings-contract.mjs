@@ -1,0 +1,89 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+function read(path) {
+  return readFileSync(new URL(path, import.meta.url), 'utf8');
+}
+
+const words = read('../app/(tabs)/words.tsx');
+const wordDetail = read('../app/word/[wordId].tsx');
+const review = read('../app/words/review.tsx');
+const progress = read('../app/(tabs)/progress.tsx');
+const skillDetail = read('../app/progress/skill/[skillId].tsx');
+const me = read('../app/(tabs)/me.tsx');
+const profile = read('../app/profile.tsx');
+const settingsHome = read('../app/settings/index.tsx');
+const settingsSection = read('../app/settings/[section].tsx');
+
+test('Words screen uses the sample vocabulary facade and labels the catalogue boundary', () => {
+  assert.match(words, /searchVocabularyPreview/);
+  assert.match(words, /SAMPLE WORD BANK/);
+  assert.match(words, /not the Core-3000 catalogue/);
+  assert.match(words, /Search sample words or meanings/);
+  assert.match(words, /Clear vocabulary search/);
+  assert.match(words, /SAMPLE WORD/);
+  assert.doesNotMatch(words, /coverage percentage|words mastered|due today/i);
+});
+
+test('Word detail uses the application facade and does not imply unavailable audio or review', () => {
+  assert.match(wordDetail, /getVocabularyWordPreview/);
+  assert.match(wordDetail, /ScreenHeader/);
+  assert.match(wordDetail, /MEANING/);
+  assert.match(wordDetail, /EXAMPLE/);
+  assert.match(wordDetail, /learningHint/);
+  assert.match(wordDetail, /spaced-review scheduling/);
+  assert.doesNotMatch(wordDetail, /playAudio|startRecording|pronunciationScore/i);
+});
+
+test('Sample vocabulary review remains temporary and does not write mastery or due dates', () => {
+  assert.match(review, /getSampleVocabularyReviewSet/);
+  assert.match(review, /ScreenHeader/);
+  assert.match(review, /setRevealed/);
+  assert.match(review, /setFinished/);
+  assert.match(review, /No learning record was saved/);
+  assert.match(review, /do not update mastery, coverage, review dates or a spaced-repetition schedule/);
+  assert.doesNotMatch(review, /saveReview|updateMastery|nextReviewAt|persistReview/i);
+});
+
+test('Progress overview shows source-backed skill areas as not yet measured without synthetic metrics', () => {
+  assert.match(progress, /getProgressOverviewPreview/);
+  assert.match(progress, /overview\.note/);
+  assert.match(progress, /NOT YET MEASURED/);
+  assert.match(progress, /Evidence before scores/);
+  assert.doesNotMatch(progress, /ProgressBar|\b\d+%|streakCount|cefrLevel/i);
+});
+
+test('Skill detail keeps the insufficient-evidence state and avoids estimated scores', () => {
+  assert.match(skillDetail, /getSkillEvidenceStatusPreview/);
+  assert.match(skillDetail, /ScreenHeader/);
+  assert.match(skillDetail, /NOT YET MEASURED/);
+  assert.match(skillDetail, /There is not enough evidence yet/);
+  assert.match(skillDetail, /No percentage or proficiency level is estimated/);
+});
+
+test('Me and Profile read the local learner profile and remain read-only', () => {
+  for (const [name, source] of [['Me', me], ['Profile', profile]]) {
+    assert.match(source, /getLearnerProfilePresentation/, `${name} uses the learner-profile application facade`);
+    assert.match(source, /DEVICE-LOCAL|device|local/i, `${name} explains local storage`);
+    assert.doesNotMatch(source, /TextInput|saveLearnerProfile|updateLearnerProfile|deleteLearnerProfile|cloudSync/i);
+  }
+  assert.match(me, /View full profile/);
+  assert.match(profile, /Open Settings/);
+  assert.match(profile, /Editing and plan recalculation are not available/);
+});
+
+test('Settings sections preserve real Android accessibility preferences and informational-only unavailable features', () => {
+  assert.match(settingsHome, /ScreenHeader/);
+  for (const id of ['learning', 'audio', 'accessibility', 'privacy', 'storage', 'about']) {
+    assert.ok(settingsHome.includes(`id: '${id}'`), `missing settings section ${id}`);
+  }
+  assert.match(settingsSection, /ScreenHeader/);
+  assert.match(settingsSection, /useWindowDimensions/);
+  assert.match(settingsSection, /fontScale/);
+  assert.match(settingsSection, /AccessibilityInfo\.isReduceMotionEnabled/);
+  assert.match(settingsSection, /reduceMotionChanged/);
+  assert.match(settingsSection, /not connected|not implemented|unavailable/i);
+  assert.doesNotMatch(settingsSection, /<Switch\b|Switch\s*\(/);
+  assert.doesNotMatch(settingsSection, /fetch\(|axios\.|https?:\/\//);
+});

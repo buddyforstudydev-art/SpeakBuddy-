@@ -90,6 +90,9 @@ jobs:
       - name: Deterministic grammar practice library regression tests
         run: npm run test:demo-practice-library
 
+      - name: Learner evidence, profile and settings UI contract tests
+        run: npm run test:learner-evidence-settings-contract
+
       - name: Deterministic demo vocabulary regression tests
         run: npm run test:demo-vocabulary
 

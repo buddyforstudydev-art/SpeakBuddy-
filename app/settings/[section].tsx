@@ -11,7 +11,6 @@ import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
-import { spacing } from '@/design-system/tokens';
 
 type Section = 'learning' | 'audio' | 'accessibility' | 'privacy' | 'storage' | 'about';
 

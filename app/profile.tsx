@@ -1,7 +1,6 @@
 import { useCallback } from 'react';
 import { router } from 'expo-router';
 
-import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
@@ -10,7 +9,6 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
-import { spacing } from '@/design-system/tokens';
 
 export default function ProfileScreen() {
   const loadProfile = useCallback(() => getLearnerProfilePresentation(), []);
