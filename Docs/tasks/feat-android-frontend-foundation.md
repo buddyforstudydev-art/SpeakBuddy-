@@ -28,7 +28,7 @@
 | FE-04 | Practice hub, Free Talk and Role-play entry/session/summary UI | IMPLEMENTED — NOT VERIFIED | Simulated conversation only; no fake speech inference; microphone path stays gated |
 | FE-05 | Vocabulary home, word detail and spaced-review UI | IMPLEMENTED — NOT VERIFIED | Demo vocabulary and clearly labelled demo scheduling |
 | FE-06 | Progress overview and skill detail | IMPLEMENTED — NOT VERIFIED | Metrics must be evidence-backed or explicitly sample/demo data |
-| FE-07 | Profile and Settings | NOT STARTED | Learning, audio, accessibility, privacy/data, storage and about |
+| FE-07 | Profile and Settings | IN PROGRESS | Learning, audio, accessibility, privacy/data, storage and about |
 | FE-08 | Pack manager and local storage experience | NOT STARTED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | NOT STARTED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | NOT STARTED | TalkBack, large fonts, touch targets, focus, reduced motion |
@@ -271,3 +271,31 @@
 - Accessibility page reflects system settings where the API provides a value; no fake in-app toggle.
 - Privacy text reflects current build behaviour, including development-only microphone feasibility tools.
 - Destructive deletion is not added without an approved data inventory and safe deletion contract.
+
+
+## Active task — FE-07 Profile and Settings
+
+**Status:** IN PROGRESS
+
+### Ordered subtasks
+
+1. [TESTED] Inspect learner-profile SQLite repository, onboarding value registries and approved privacy/accessibility requirements.
+2. [IN PROGRESS] Build a read-only profile presentation from the actual locally stored five onboarding answers and diagnostic status.
+3. [NOT STARTED] Replace the Me placeholder with the persisted local profile summary, Profile details route and Settings entry point while preserving developer-only QA tools.
+4. [NOT STARTED] Build Settings home with grouped Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage and About sections.
+5. [NOT STARTED] Implement truthful read-only detail pages; show real system font scale/reduced-motion preference where APIs permit, and clearly identify unavailable audio, reminders and production pack management.
+6. [NOT STARTED] Add tests for profile value mapping and route-safe empty/error handling; run all root regression, type, lint, Android/web export checks.
+7. [NOT STARTED] Update implementation status, profile/settings specifications, root changelog and AI handoff.
+
+### Acceptance criteria
+
+- Profile values come from the existing local SQLite learner-profile repository.
+- Goal, deadline, daily minutes, native language and speaking comfort are display-only; no unsupported editing/replanning side effects are introduced.
+- Diagnostic status is shown from the stored state; it is not converted into a placement score.
+- Profile is explicitly described as device-local, not a cloud account.
+- Settings groups cover Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage and About.
+- Accessibility readouts reflect Android/system settings where the supported API provides them; no inert toggle is presented.
+- Unavailable voice, reminder, telemetry, pack download and model settings are described as unavailable, not simulated.
+- Current privacy wording distinguishes normal learner flows from development-only microphone feasibility tools.
+- No remote identity, sync, API, storage permission or new dependency is introduced.
+- Existing developer-only native storage and speech capture entries remain accessible in development builds.
