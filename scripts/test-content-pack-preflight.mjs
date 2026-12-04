@@ -4,11 +4,28 @@ import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 import ts from 'typescript';
 
-const source = readFileSync(new URL('../src/domain/contentPackPreflight.ts', import.meta.url), 'utf8');
-const compiled = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } });
-const moduleContext = { exports: {} };
-runInNewContext(compiled.outputText, { exports: moduleContext.exports, module: moduleContext });
-const { evaluateContentPackPreflight } = moduleContext.exports;
+function loadCompiledModule(path, localRequire = () => { throw new Error('Unexpected test dependency.'); }) {
+  const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const moduleContext = { exports: {} };
+  runInNewContext(compiled.outputText, {
+    exports: moduleContext.exports,
+    module: moduleContext,
+    require: localRequire,
+  });
+  return moduleContext.exports;
+}
+const rightsModule = loadCompiledModule('../src/domain/contentSourceRightsValidator.ts');
+const preflightModule = loadCompiledModule(
+  '../src/domain/contentPackPreflight.ts',
+  (specifier) => {
+    if (specifier === './contentSourceRightsValidator') return rightsModule;
+    throw new Error('Unexpected module import: ' + specifier);
+  },
+);
+const { evaluateContentPackPreflight } = preflightModule;
 
 const validSource = {
   id: 'source-owned-content-01', source_provider: 'SpeakBuddy editorial', resource_id: 'owned-content-pack',
