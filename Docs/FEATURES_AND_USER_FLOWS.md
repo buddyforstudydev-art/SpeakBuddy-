@@ -175,3 +175,12 @@ The flows in Sections 2–9 describe intended MVP product behaviour. The table b
 - Do not show due-word counts or review dates until a spaced-review engine exists.
 - Do not display skill percentages, CEFR level, streaks or mastery before verified local evidence exists.
 - Do not expose model install/download controls until exact artifact metadata, integrity verification and redistribution approval pass.
+
+
+## 13. Frontend pathway coverage update — 4 December 2026
+
+- Practice is organized into Speaking (Free Talk and Role-play) and Language Skills (Grammar in Use, Listening, Pronunciation).
+- Grammar currently has a deterministic three-question sample flow with explanation. The sample does not write learning progress.
+- Listening and Pronunciation routes have truthful unavailable/readiness states until reviewed offline audio and the approved word-level speech runtime are integrated.
+- Vocabulary review now has a five-word sample flow with reveal, next and finish states. It is not a due-review queue and does not write mastery or dates.
+- These are UI/interaction previews where the real content/runtime service is absent. Production integrations and release gates are listed in `FRONTEND_COMPLETION_MATRIX.md`.

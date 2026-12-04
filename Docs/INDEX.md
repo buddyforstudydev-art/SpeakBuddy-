@@ -10,6 +10,8 @@
 - SPEECH_RUNTIME_FEASIBILITY_SPIKE.md — Android native PCM input proof of concept, candidate speech runtimes and device validation plan.
 - ERROR_HANDLING_AND_RECOVERY.md — failure and recovery behaviour.
 
+- FRONTEND_COMPLETION_MATRIX.md — screen-by-screen MVP implementation status, integration boundaries, test evidence and remaining production/device gates.
+
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
 - AI_HANDOFF.md — instructions and verified next task for the next development session.

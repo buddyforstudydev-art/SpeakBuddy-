@@ -14,7 +14,7 @@ The active implementation branch is feat/android-frontend-foundation. The reposi
 
 The first-run welcome, privacy notice and five-answer onboarding are implemented with local SQLite draft persistence. A diagnostic briefing is present, but the offline speech engine and scoring pipeline are not connected; the app does not yet run the spoken assessment or assign a placement level.
 
-The learner tabs now contain deterministic frontend preview experiences for Today, Path, Plan, lesson detail and six activity types, Free Talk and Role-play, sample vocabulary, evidence-aware Progress, local Profile and Settings, plus an availability-only Pack Manager. These screens are not equivalent to production learning engines: lesson attempts are not persisted, sample responses are not scored, vocabulary review is not scheduled, and no diagnostic placement or AI speech inference is connected.
+The learner tabs now contain deterministic frontend preview experiences for Today, Path, Plan, lesson detail and six activity types, Free Talk and Role-play, Grammar in Use, truthful Listening and Pronunciation readiness screens, a sample vocabulary review journey, sample vocabulary search/detail, evidence-aware Progress, local Profile and Settings, plus an availability-only Pack Manager. These screens are not equivalent to production learning engines: lesson attempts are not persisted, sample responses are not scored, vocabulary review is not scheduled, and no diagnostic placement or AI speech inference is connected.
 
 ## Requirements
 
@@ -94,3 +94,8 @@ See:
 - Docs/ROUTES_AND_NAVIGATION.md
 - Docs/FEATURES_AND_USER_FLOWS.md
 - Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md
+
+
+## Frontend completion and integration handoff
+
+See [Docs/FRONTEND_COMPLETION_MATRIX.md](Docs/FRONTEND_COMPLETION_MATRIX.md) for the screen inventory, implementation status, local application integration boundaries, automated test coverage and remaining device/content/runtime gates. The approved MVP is local-first; the architecture does not require a conventional remote learner REST backend.

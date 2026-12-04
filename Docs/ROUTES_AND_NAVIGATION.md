@@ -181,3 +181,15 @@ The learner tab bar is five items: Learn, Practice, Words, Progress and Me. This
 ### Automated route verification
 
 The Android foundation workflow runs npm run test:route-registry. It checks route-file existence, explicit root-stack registration and the five accessible tab labels. This is a static route-integrity check, not an end-to-end device navigation test.
+
+
+## 6. Active frontend route additions — 4 December 2026
+
+| Route | Purpose | Current boundary |
+|---|---|---|
+| `/practice/grammar` | Three-question grammar-in-use sample | Deterministic authored example; not persisted or scored as proficiency |
+| `/practice/listening` | Listening feature readiness | No reviewed audio is bundled; no play control is shown |
+| `/practice/pronunciation` | Word-level pronunciation feature readiness | No learner microphone/runtime/result is connected |
+| `/words/review` | Five-word sample review preview | Temporary reveal/next flow; no spaced-review schedule is calculated |
+
+All routes are registered in the root stack and route-registry regression suite. The complete screen/integration matrix is in `FRONTEND_COMPLETION_MATRIX.md`.
