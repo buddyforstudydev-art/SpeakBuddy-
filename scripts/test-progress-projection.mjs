@@ -40,8 +40,8 @@ const { buildProgressProjection } = app;
 
 const policy = {
   version: 'projection-test-policy-v1',
-  minimumConfidence: 0.8,
-  minimumIndependentTasks: 2,
+  minimumSpeechConfidence: 0.8,
+  promptRepeatInvalidatesIndependentRecall: true,
 };
 
 function attemptWithCompletedActivity() {
@@ -81,7 +81,7 @@ function evidence(eventId, overrides = {}) {
     promptRepeated: false,
     responseAssessability: 'assessable',
     deviceMode: 'normal',
-    recognitionConfidence: 0.95,
+    speechRecognitionConfidence: 0.95,
     ...overrides,
   };
 }
@@ -94,6 +94,7 @@ test('composes required-activity completion, evidence quality and competency evi
       { assignmentId: 'assign-02', lessonId: 'lesson-01', lessonVersion: '1.0', activityId: 'activity-02', attemptId: 'attempt-01', required: false },
     ],
     evidenceCandidates: [evidence('evidence-01'), evidence('evidence-02', { taskId: 'task-02' })],
+    competencyIds: ['speaking-production'],
     evidencePolicy: policy,
     observedAt: '2026-12-04T12:00:00+05:30',
   });
@@ -116,13 +117,14 @@ test('keeps completion and competency evidence separate', () => {
     assignments: [
       { assignmentId: 'assign-01', lessonId: 'lesson-01', lessonVersion: '1.0', activityId: 'activity-01', attemptId: 'attempt-01', required: true },
     ],
-    evidenceCandidates: [evidence('evidence-low', { recognitionConfidence: 0.2 })],
+    evidenceCandidates: [evidence('evidence-low', { speechRecognitionConfidence: 0.2 })],
+    competencyIds: ['speaking-production'],
     evidencePolicy: policy,
     observedAt: '2026-12-04T12:00:00Z',
   });
   assert.equal(result.lessonActivityCompletion.completionPercentage, 100);
   assert.equal(result.evidenceQuality.eligibleCount, 0);
-  assert.notEqual(result.competencyEvidence[0]?.status, 'evidence_available');
+  assert.equal(result.competencyEvidence.summaries[0]?.status, 'no_valid_evidence');
 });
 
 test('rejects duplicate evidence event IDs and invalid observation timestamps', () => {
@@ -130,6 +132,7 @@ test('rejects duplicate evidence event IDs and invalid observation timestamps', 
     attempts: [],
     assignments: [],
     evidenceCandidates: [evidence('same'), evidence('same')],
+    competencyIds: ['speaking-production'],
     evidencePolicy: policy,
     observedAt: '2026-12-04T12:00:00Z',
   };
@@ -156,5 +159,5 @@ test('empty input produces an explicit no-evidence projection, not zeroed skill 
   });
   assert.equal(result.lessonActivityCompletion.status, 'no_required_activities');
   assert.equal(result.evidenceQuality.eligibleCount, 0);
-  assert.deepEqual(JSON.parse(JSON.stringify(result.competencyEvidence)), []);
+  assert.deepEqual(JSON.parse(JSON.stringify(result.competencyEvidence.summaries)), [{ competencyId: 'speaking-production', status: 'no_valid_evidence', observationCount: 0, eligibleEvidenceCount: 0, excludedObservationCount: 0, inconclusiveObservationCount: 0, distinctValidTaskCount: 0, lastValidEvidenceAt: null, assessmentVersions: [], excludedReasonCounts: {}, inconclusiveReasonCounts: {} }]);
 });
