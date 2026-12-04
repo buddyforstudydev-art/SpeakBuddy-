@@ -114,6 +114,9 @@ jobs:
       - name: Design token contrast regression tests
         run: npm run test:theme-contrast
 
+      - name: Design-system contract regression tests
+        run: npm run test:design-system-contract
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 
