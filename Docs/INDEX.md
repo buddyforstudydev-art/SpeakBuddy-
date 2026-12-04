@@ -16,6 +16,12 @@
 - DECISIONS/ADR-001-android-app-foundation.md — accepted Android framework, navigation and scope decision.
 - DECISIONS/ADR-002-android-speech-capture-spike.md — development-only Android AudioRecord feasibility spike; production speech runtime remains open.
 
+## Project tracking
+- IMPLEMENTATION_STATUS.md — milestone status and verification evidence.
+- AI_HANDOFF.md — latest verified continuation point.
+- tasks/feat-android-frontend-foundation.md — branch-specific frontend completion checklist.
+- ROADMAP_BACKLOG.md — future work and external gates.
+
 ## Change history
 - ../CHANGELOG.md — implementation changes by version.
 
