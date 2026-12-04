@@ -543,12 +543,12 @@ FE-UX-01 is source- and automation-tested, but remains IMPLEMENTED — NOT VERIF
 ### Ordered subtasks
 
 1. [TESTED] Audit the five tab-root headers, tab-bar configuration, Screen layout/safe-area handling and relevant mobile navigation/UI specifications.
-2. [NOT STARTED] Add a reusable ScreenHeader supporting eyebrow, title, optional description and an optional trailing accessory, using existing typography/theme tokens.
-3. [NOT STARTED] Migrate Learn, Practice, Words, Progress and Me tab roots to ScreenHeader while preserving their existing copy, quick actions and navigation.
-4. [NOT STARTED] Refine five-tab visual states, spacing, active/inactive icon treatment and system safe-area handling without changing the accepted tab order or labels.
-5. [NOT STARTED] Add/extend layout and accessibility contract tests for header semantics, optional content, tap targets and tab-shell invariants.
-6. [NOT STARTED] Run TypeScript, ESLint, all root regression suites, route/accessibility/contrast tests and Android/web exports in CI.
-7. [NOT STARTED] Update the relevant navigation/UI specification, implementation status, changelog and AI handoff.
+2. [IMPLEMENTED — NOT VERIFIED] Added a reusable ScreenHeader supporting eyebrow, title, optional description and an optional trailing accessory, using existing typography/theme tokens.
+3. [IMPLEMENTED — NOT VERIFIED] Migrated Learn, Practice, Words, Progress and Me tab roots to ScreenHeader while preserving their existing copy, quick actions and navigation.
+4. [IMPLEMENTED — NOT VERIFIED] Refined five-tab visual states, spacing, active/inactive icon treatment and system safe-area handling without changing the accepted tab order or labels.
+5. [IN PROGRESS] Added layout/header and navigation-shell contract coverage; awaiting CI for header semantics, optional content, tap targets and tab-shell invariants.
+6. [IN PROGRESS] CI run 47339640464 is validating commit b714320dc6adf41315b6aa24779d31fd148876a1; do not mark tests complete until the run concludes.
+7. [IMPLEMENTED — NOT VERIFIED] Synchronized the UI/navigation specification, implementation status, changelog and AI handoff; keep verification status separate.
 
 ### Acceptance criteria
 
@@ -571,3 +571,15 @@ FE-UX-01 is source- and automation-tested, but remains IMPLEMENTED — NOT VERIF
 
 Device visual/accessibility gates remain separate from automated source checks.
 
+
+
+### FE-UX-02 source implementation record — 4 December 2026
+
+**Source commit:** `b714320dc6adf41315b6aa24779d31fd148876a1`  
+**CI workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47339640464
+
+- [IMPLEMENTED — NOT VERIFIED] Added `src/components/ScreenHeader.tsx` with optional eyebrow, required title, optional description and optional trailing accessory. It uses AppText/theme tokens and the h1 heading semantic.
+- [IMPLEMENTED — NOT VERIFIED] Migrated Learn, Practice, Words, Progress and Me to the shared header, retaining their existing copy and the Learn daily-goal accessory.
+- [IMPLEMENTED — NOT VERIFIED] Refined tab bar height/spacing and selected-icon border treatment while preserving five tab route names, order, labels, gold selected tint, keyboard hiding and safe-area insets.
+- [IN PROGRESS] Extended the shared layout contract to validate ScreenHeader and tab-shell invariants. CI run 47339640464 is currently validating the source commit.
+- [BLOCKED] Dark/light Android visual comparison, TalkBack, 200% font scale, focus order and physical touch-target checks remain pending until the device environment is made available.

@@ -122,3 +122,10 @@ All notable project changes are documented here.
 - Added a design-system contract test and Android foundation CI step. The pre-existing layout contract was updated to validate token-driven button dimensions rather than a hard-coded style literal.
 - CI run 47338440760 passed Expo Doctor, TypeScript, ESLint, all regression suites, Android/web exports, Android SDK/toolchain setup, Expo Prebuild and native speech-module autolinking. Gradle APK assembly/artifact upload were still in progress at the time of this update.
 - Opened FE-UX-02 for reusable tab-root headers and navigation-shell refinement; no routes or tab ordering are to change.
+
+
+## Frontend navigation-shell refinement — 2026-12-04
+
+- Added reusable `ScreenHeader` with optional eyebrow, description and trailing accessory slots; migrated Learn, Practice, Words, Progress and Me tab roots without changing their existing copy or actions.
+- Refined bottom navigation spacing and selected-icon treatment while retaining the five accepted routes/order/labels, safe-area handling and keyboard behaviour.
+- Extended shared layout-contract coverage for header composition, tab-root adoption and navigation invariants. CI run 47339640464 is validating source commit b714320dc6adf41315b6aa24779d31fd148876a1; results remain pending.

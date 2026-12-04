@@ -1,7 +1,7 @@
 # SpeakBuddy — Application UI/UX and Wireframe Specification
 
 **Document:** 6 — Application UI/UX and Wireframes  
-**Version:** 0.2  
+**Version:** 0.3  
 **Status:** Draft for product and design review  
 **Scope:** MVP learner experience, proposed web experience, and separately scoped admin experience  
 **Authority:** Speak Buddy — Product & Engineering Documentation Pack, Draft v0.1, 24 November 2026
@@ -1393,3 +1393,18 @@ The workflow's route-registry and theme-contrast tests are source-level checks. 
 |---|---|---|
 | 0.1 | 4 December 2026 | Existing application UI/UX and wireframe specification. |
 | 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system implementation and automated verification boundary. |
+
+
+## FE-UX-02 — Shared tab-root header and navigation refinement — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] The five existing tab-root screens use a shared ScreenHeader with a semantic h1 title and optional eyebrow, description and trailing accessory.
+- [IMPLEMENTED — NOT VERIFIED] Learn retains its locally persisted daily-practice goal in the accessory slot. Other tab roots retain their existing title/description copy and all content/actions.
+- [IMPLEMENTED — NOT VERIFIED] The bottom tab bar has slightly clearer selected-icon treatment and spacing. The accepted five tabs, route identifiers, labels, order, safe-area behaviour and keyboard hiding remain unchanged.
+- [IN PROGRESS] Contract tests and CI are validating header adoption and navigation invariants in run 47339640464.
+- [OPEN] Physical Android visual checks, TalkBack, 200% font scale, focus order and touch-target review remain pending.
+
+### Revision history
+
+| Version | Date | Change |
+|---|---|---|
+| 0.3 | 4 December 2026 | Added source implementation notes for FE-UX-02 shared tab-root headers and navigation-shell refinement. |

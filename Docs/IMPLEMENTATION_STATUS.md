@@ -331,3 +331,15 @@ See `Docs/FRONTEND_COMPLETION_MATRIX.md` for the complete route inventory and in
 - [NOT STARTED] Reusable header implementation, tab-root migration, interaction contracts and final documentation synchronization.
 
 The app's routes, five-tab order, data boundaries, SQLite persistence and local-first constraints remain unchanged.
+
+
+## FE-UX-02 — Shared tab-root headers and navigation shell — 4 December 2026
+
+**Source commit:** `b714320dc6adf41315b6aa24779d31fd148876a1`  
+**CI:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47339640464
+
+- [IMPLEMENTED — NOT VERIFIED] Added a reusable ScreenHeader with optional eyebrow/description/trailing slots and a semantic h1 title.
+- [IMPLEMENTED — NOT VERIFIED] Migrated Learn, Practice, Words, Progress and Me tab roots while preserving current copy and screen actions.
+- [IMPLEMENTED — NOT VERIFIED] Refined bottom-tab spacing and active icon treatment without changing the five routes, labels, order, keyboard handling or safe-area use.
+- [IN PROGRESS] Added contract assertions for header composition, tab-root adoption and navigation invariants. CI run 47339640464 is in progress; verification is not claimed yet.
+- [BLOCKED] Android visual review in dark/light themes, TalkBack, 200% font scale, focus order and physical hit-target checks remain deferred pending device availability.

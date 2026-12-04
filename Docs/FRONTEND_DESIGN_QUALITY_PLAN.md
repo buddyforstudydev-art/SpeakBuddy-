@@ -62,7 +62,7 @@ Each workstream must have a branch checklist entry before implementation, focuse
 
 | Revision | Date | Change |
 |---|---|---|
-| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |\n| 0.3 | 4 December 2026 | Recorded FE-UX-01 automated verification and opened FE-UX-02 navigation/header refinement. |
+| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |\n| 0.3 | 4 December 2026 | Recorded FE-UX-01 automated verification and opened FE-UX-02 navigation/header refinement. |\n| 0.4 | 4 December 2026 | Recorded FE-UX-02 shared tab-header and navigation-shell source implementation; CI pending. |
 
 
 ## FE-UX-01 verification record — 4 December 2026
@@ -76,3 +76,11 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [TESTED] Audited Learn, Practice, Words, Progress and Me headers, the five-tab shell and Screen safe-area/keyboard handling.
 - [IN PROGRESS] Build a reusable, theme-aware ScreenHeader and use it across the five tab roots; refine selected/inactive tab treatment without changing route order or destinations.
 - [PROPOSED] Keep nested-screen header changes out of this task unless the five-tab integration reveals a shared issue; avoid scope expansion.
+
+
+## FE-UX-02 source implementation — 4 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Added shared `ScreenHeader` with eyebrow, title, description and trailing accessory slots. Migrated all five learner tab roots while preserving their existing copy and actions.
+- [IMPLEMENTED — NOT VERIFIED] Refined selected tab treatment and spacing without changing the five accepted routes/order/labels or safe-area and keyboard behaviour.
+- [IN PROGRESS] Header/tab-shell contract coverage and full CI validation are running in workflow 47339640464.
+- [BLOCKED] Physical Android visual/accessibility gates remain open pending the test environment.

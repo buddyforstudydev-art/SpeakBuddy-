@@ -712,3 +712,30 @@ Before implementation, the FE-UX-02 checklist and acceptance criteria are record
 ## Next exact step
 
 Implement `src/components/ScreenHeader.tsx`, migrate the five tab roots, add header/navigation contract tests, then run TypeScript, ESLint, all root regression suites, route/contrast checks and Android/web exports. Keep physical-device visual/accessibility checks open until actually performed.
+
+
+---
+
+# FE-UX-02 implementation continuation — 4 December 2026
+
+**Active branch:** `feat/android-frontend-foundation`  
+**Source commit:** `b714320dc6adf41315b6aa24779d31fd148876a1`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47339640464
+
+## Source work recorded
+
+- Added `src/components/ScreenHeader.tsx` with optional eyebrow, required heading title, optional supporting description and optional trailing accessory. Heading semantics flow through AppText.
+- Migrated the five tab roots: Learn, Practice, Words, Progress and Me. Existing copy, content and actions are retained; Learn's daily goal remains in the trailing slot.
+- Refined tab bar height/spacing and selected icon treatment without changing tab names/order/labels, keyboard-hide behaviour, safe-area handling or first-launch guards.
+- Extended `scripts/test-layout-contract.mjs` to check header composition, five-root adoption and tab-shell invariants.
+
+## Current verification
+
+CI run 47339640464 is validating the commit. At handoff time dependency installation and Expo configuration passed, TypeScript passed and ESLint was running. Do not claim the remaining regression suites, Android/web exports, Prebuild, autolinking or APK assembly passed until the run completes. Manual dark/light visual review, TalkBack, 200% font scale, focus and Android touch-target acceptance remain blocked pending device availability.
+
+## Next exact steps
+
+1. Confirm workflow 47339640464 and record its final status and any failed step.
+2. Fix only FE-UX-02 regressions revealed by that run.
+3. After source-level checks pass, close FE-UX-02 as IMPLEMENTED — NOT VERIFIED if physical-device review is still unavailable.
+4. Continue FE-UX-03: redesign Today, Path and Lesson screen compositions using the approved design system and existing deterministic local previews. Do not fabricate learner progress or production curriculum.
