@@ -70,7 +70,7 @@ export default function PlanOverviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  summaryCard: { gap: spacing.lg, padding: spacing.xl },
+  summaryCard: { gap: spacing.section, padding: spacing.xl },
   summaryTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   summaryIcon: { width: 52, height: 52, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
   summaryCopy: { flex: 1, gap: spacing.xs },

@@ -51,7 +51,8 @@ export default function LessonPlayerScreen() {
     );
   }
 
-  const activity = lesson.activities[activityIndex];
+  const activeLesson = lesson;
+  const activity = activeLesson.activities[activityIndex];
   const activityLabel = activity.type.replaceAll('-', ' ').toUpperCase();
   const canCheck = activity.type === 'listen-and-pick'
     ? Boolean(choiceId)
@@ -89,8 +90,8 @@ export default function LessonPlayerScreen() {
   }
 
   function advance() {
-    if (activityIndex >= lesson.activities.length - 1) {
-      router.replace(`/lesson/summary/${lesson.id}`);
+    if (activityIndex >= activeLesson.activities.length - 1) {
+      router.replace(`/lesson/summary/${activeLesson.id}`);
       return;
     }
     setActivityIndex((index) => index + 1);
@@ -114,12 +115,12 @@ export default function LessonPlayerScreen() {
         size="compact"
         label="Exit preview"
         variant="ghost"
-        onPress={() => router.replace(`/lesson/${lesson.id}`)}
+        onPress={() => router.replace(`/lesson/${activeLesson.id}`)}
         accessibilityLabel="Exit sample lesson preview"
       />
 
       <ScreenHeader
-        eyebrow={`ACTIVITY ${activityIndex + 1} OF ${lesson.activities.length} · ${activityLabel}`}
+        eyebrow={`ACTIVITY ${activityIndex + 1} OF ${activeLesson.activities.length} · ${activityLabel}`}
         title={activity.title}
         description={activity.instruction}
         trailing={
@@ -131,8 +132,8 @@ export default function LessonPlayerScreen() {
       />
 
       <ProgressBar
-        value={((activityIndex + 1) / lesson.activities.length) * 100}
-        label={`Preview step ${activityIndex + 1} of ${lesson.activities.length}`}
+        value={((activityIndex + 1) / activeLesson.activities.length) * 100}
+        label={`Preview step ${activityIndex + 1} of ${activeLesson.activities.length}`}
         showValue={false}
         height={6}
       />
@@ -219,7 +220,7 @@ export default function LessonPlayerScreen() {
 
 const styles = StyleSheet.create({
   previewPill: { minHeight: 30, borderRadius: radius.pill, paddingHorizontal: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  activityCard: { gap: spacing.lg, padding: spacing.xl },
+  activityCard: { gap: spacing.section, padding: spacing.xl },
   sampleText: { gap: spacing.xs },
   inlineNotice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, borderRadius: radius.md, padding: spacing.md },
   choices: { gap: spacing.sm },

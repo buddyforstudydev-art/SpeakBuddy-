@@ -105,7 +105,7 @@ export default function LessonDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  overviewCard: { gap: spacing.lg, padding: spacing.xl },
+  overviewCard: { gap: spacing.section, padding: spacing.xl },
   metadata: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   metaPill: { minHeight: 36, borderRadius: radius.pill, backgroundColor: 'rgba(230,199,122,0.10)', paddingHorizontal: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   objectiveBlock: { gap: spacing.xs },

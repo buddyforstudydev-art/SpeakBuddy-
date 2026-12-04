@@ -120,7 +120,7 @@ const styles = StyleSheet.create({
   weekHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   weekNumber: { width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   weekCopy: { flex: 1, gap: spacing.xs },
-  weekCard: { gap: spacing.lg },
+  weekCard: { gap: spacing.section },
   lessonList: { gap: spacing.md },
   lessonRow: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.md },
   timelineRail: { width: 30, alignItems: 'center', position: 'relative' },
@@ -129,5 +129,6 @@ const styles = StyleSheet.create({
   lessonCopy: { flex: 1, gap: spacing.xs, paddingBottom: spacing.md, borderBottomWidth: StyleSheet.hairlineWidth },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   metaDot: { width: 3, height: 3, borderRadius: radius.pill },
+  availabilityDot: { width: 6, height: 6, borderRadius: radius.pill },
   availability: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
 });
