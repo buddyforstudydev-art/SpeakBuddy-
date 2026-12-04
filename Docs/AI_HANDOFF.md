@@ -1083,3 +1083,10 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-16 remains IMPLEMENTED — NOT VERIFIED until the newly triggered workflow completes.
 - Do not add retry loops, exponential backoff, telemetry, correlation-ID generation, or recovery screens based on the proposed error-handling document alone.
 - Continue to keep Android Studio/device-only acceptance in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+### FE-16 CI correction
+
+- Initial CI run `47398214209` failed at TypeScript because the optional feature union included `undefined` at the allowlist check.
+- Corrected by narrowing to `NonNullable<ApplicationErrorContext['feature']>` in commit `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`.
+- Corrected workflow `47398390133` is running. Do not mark FE-16 tested until the full run concludes successfully.
