@@ -29,7 +29,7 @@
 | FE-05 | Vocabulary home, word detail and spaced-review UI | IMPLEMENTED — NOT VERIFIED | Demo vocabulary and clearly labelled demo scheduling |
 | FE-06 | Progress overview and skill detail | IMPLEMENTED — NOT VERIFIED | Metrics must be evidence-backed or explicitly sample/demo data |
 | FE-07 | Profile and Settings | IMPLEMENTED — NOT VERIFIED | Learning, audio, accessibility, privacy/data, storage and about |
-| FE-08 | Pack manager and local storage experience | NOT STARTED | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
+| FE-08 | Pack manager and local storage experience | IN PROGRESS | Reflect the actual Runtime Lab / approved native interfaces; no fake downloads |
 | FE-09 | First-launch, diagnostic, placement and onboarding UX completion | NOT STARTED | Existing onboarding preserved; placement cannot be fabricated |
 | FE-10 | Cross-cutting accessibility, offline, empty/error/loading/permission/recovery states | NOT STARTED | TalkBack, large fonts, touch targets, focus, reduced motion |
 | FE-11 | Frontend regression, integration tests and Android release-readiness handoff | NOT STARTED | CI + device tests reported separately |
@@ -308,3 +308,27 @@
 - Accessibility page reads the current system fontScale and reduced-motion preference; it does not override Android accessibility settings.
 - Privacy wording distinguishes normal learner screens from the development-only microphone capture feasibility route.
 - No destructive profile deletion/export UI was introduced because a safe deletion contract is not yet approved.
+
+
+## Active task — FE-08 Pack Manager and local storage experience
+
+**Status:** IN PROGRESS
+
+### Ordered subtasks
+
+1. [TESTED] Inspect Runtime Lab manifest/installer boundaries and learner app storage architecture.
+2. [IN PROGRESS] Define and render a truthful learner-facing pack inventory that distinguishes embedded preview content, production lesson packs and model packs.
+3. [NOT STARTED] Add a Pack Manager route reachable from Settings → Downloads & Storage.
+4. [NOT STARTED] Add explicit empty, unavailable, blocked-by-licence and Android-runtime-required states without invented download or install progress.
+5. [NOT STARTED] Add tests for pack availability presentation rules if a pure data helper is introduced.
+6. [NOT STARTED] Run root TypeScript, ESLint, regression tests and Android/web bundle exports.
+7. [NOT STARTED] Update feature/architecture docs, implementation status, changelog and AI handoff.
+
+### Acceptance criteria
+
+- The learner app does not read or import the isolated Runtime Lab database or native installer.
+- No model artifact is shown as installed or downloadable when exact pinned metadata and redistribution approval are absent.
+- The screen distinguishes demonstration content bundled in the app from independently downloadable content packs.
+- No fake progress bars, pause/resume, delete or retry controls are displayed.
+- Pack deletion impact on learner progress is documented before destructive controls are ever exposed.
+- All offline and empty states explain the next useful action without implying network is required for embedded content.
