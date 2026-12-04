@@ -6,9 +6,10 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { spacing } from '@/design-system/tokens';
+import { radius, spacing } from '@/design-system/tokens';
 
 export default function PracticeSummaryPreviewScreen() {
   const params = useLocalSearchParams<{ mode?: string }>();
@@ -17,14 +18,24 @@ export default function PracticeSummaryPreviewScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <View style={[styles.icon, { backgroundColor: colors.glassStrong }]}>
-          <Ionicons name="chatbubbles-outline" size={28} color={colors.gold} />
+      <ScreenHeader
+        eyebrow="TEXT PREVIEW ENDED"
+        title={`You explored ${mode}.`}
+        description="A short example can be a useful first step. Continue with another practice area when you are ready."
+      />
+
+      <GlassCard variant="raised" style={styles.summaryCard}>
+        <View style={[styles.summaryIcon, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="checkmark" size={26} color={colors.gold} />
         </View>
-        <AppText variant="caption" muted>PRACTICE PREVIEW ENDED</AppText>
-        <AppText variant="h1">You explored {mode}.</AppText>
-        <AppText muted>Keep practising one short sentence at a time.</AppText>
-      </View>
+        <View style={styles.summaryCopy}>
+          <AppText variant="h2">Example explored</AppText>
+          <AppText muted>You opened a scripted conversation preview.</AppText>
+        </View>
+        <View style={[styles.demoTag, { backgroundColor: colors.glassStrong }]}>
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>DEMO ONLY</AppText>
+        </View>
+      </GlassCard>
 
       <StatePanel
         state="notice"
@@ -32,20 +43,33 @@ export default function PracticeSummaryPreviewScreen() {
         description="Your typed response was temporary. It was not saved, sent to an AI service or assessed. No proficiency or pronunciation score was created."
       />
 
-      <GlassCard>
-        <AppText variant="h3">What is available today</AppText>
-        <AppText muted>• Text-only prompts and fixed examples</AppText>
-        <AppText muted>• Free Talk and everyday role-play scenarios</AppText>
-        <AppText muted>• No microphone use or generated AI replies</AppText>
+      <GlassCard style={styles.availableCard}>
+        <AppText variant="h3">What this preview included</AppText>
+        <View style={styles.listRow}>
+          <Ionicons name="chatbubble-outline" size={17} color={colors.violet} />
+          <AppText variant="bodySmall">A fixed conversation prompt</AppText>
+        </View>
+        <View style={styles.listRow}>
+          <Ionicons name="create-outline" size={17} color={colors.violet} />
+          <AppText variant="bodySmall">A temporary text response area</AppText>
+        </View>
+        <View style={styles.listRow}>
+          <Ionicons name="book-outline" size={17} color={colors.violet} />
+          <AppText variant="bodySmall">An authored example dialogue</AppText>
+        </View>
       </GlassCard>
 
-      <PrimaryButton label="Explore another practice" onPress={() => router.replace('/(tabs)/practice')} />
+      <PrimaryButton size="large" label="Explore another practice" onPress={() => router.replace('/(tabs)/practice')} />
       <PrimaryButton label="Return to Today" variant="secondary" onPress={() => router.replace('/(tabs)/learn')} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm, alignItems: 'flex-start' },
-  icon: { width: 58, height: 58, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
+  summaryCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.xl },
+  summaryIcon: { width: 52, height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  summaryCopy: { flex: 1, gap: spacing.xs },
+  demoTag: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
+  availableCard: { gap: spacing.md },
+  listRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 });

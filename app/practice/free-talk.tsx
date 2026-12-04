@@ -1,15 +1,16 @@
 import { router } from 'expo-router';
-import { View, StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getPracticeScenarioPreview } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { spacing } from '@/design-system/tokens';
+import { radius, spacing } from '@/design-system/tokens';
 
 export default function FreeTalkPreviewScreen() {
   const { colors } = useSpeakBuddyTheme();
@@ -31,30 +32,52 @@ export default function FreeTalkPreviewScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <PrimaryButton label="Back to Practice" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Practice" />
-        <AppText variant="caption" muted>FREE TALK · TEXT PREVIEW</AppText>
-        <AppText variant="h1">Start with something familiar.</AppText>
-        <AppText muted>{scenario.objective}</AppText>
-      </View>
+      <PrimaryButton
+        size="compact"
+        label="Back to Practice"
+        variant="ghost"
+        onPress={() => router.back()}
+        accessibilityLabel="Go back to Practice"
+      />
 
-      <GlassCard>
-        <View style={styles.promptIcon}>
-          <Ionicons name="chatbubble-ellipses-outline" size={22} color={colors.violet} />
+      <ScreenHeader
+        eyebrow="FREE TALK · TEXT PREVIEW"
+        title="Start with something familiar."
+        description="Open conversation begins with one topic, one idea and room to express yourself."
+      />
+
+      <GlassCard variant="raised" style={styles.topicCard}>
+        <View style={styles.topicTop}>
+          <View style={[styles.topicIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="chatbubble-ellipses-outline" size={22} color={colors.violet} />
+          </View>
+          <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
+            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SAMPLE TOPIC</AppText>
+          </View>
         </View>
-        <AppText variant="caption" muted>SAMPLE TOPIC</AppText>
+        <AppText variant="caption" muted>YOUR TOPIC</AppText>
         <AppText variant="h2">{scenario.title}</AppText>
         <AppText variant="bodyLarge">{scenario.openingLine}</AppText>
-        <AppText variant="bodySmall" muted>{scenario.setting}</AppText>
+        <View style={styles.objective}>
+          <Ionicons name="flag-outline" size={17} color={colors.gold} />
+          <AppText variant="bodySmall" muted>{scenario.objective}</AppText>
+        </View>
+        <AppText variant="caption" muted>{scenario.setting}</AppText>
       </GlassCard>
 
-      <StatePanel
-        state="notice"
-        title="This is a scripted preview"
-        description="Buddy will not listen or generate a reply in this build. You can explore a fixed example dialogue without using the microphone."
-      />
+      <GlassCard variant="soft" style={styles.boundaryCard}>
+        <View style={styles.boundaryHeading}>
+          <Ionicons name="information-circle-outline" size={19} color={colors.info} />
+          <AppText variant="h3">A scripted example</AppText>
+        </View>
+        <AppText variant="bodySmall" muted>
+          Buddy will not listen or generate a reply in this build. You can write a temporary response and reveal a fixed example dialogue.
+        </AppText>
+      </GlassCard>
+
       <PrimaryButton
-        label="Open text-only conversation"
+        size="large"
+        label="Explore this conversation"
         onPress={() => router.push('/practice/session?mode=free-talk&scenarioId=daily-reflection')}
       />
     </Screen>
@@ -62,6 +85,11 @@ export default function FreeTalkPreviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
-  promptIcon: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  topicCard: { gap: spacing.md, padding: spacing.xl },
+  topicTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  topicIcon: { width: 48, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  previewTag: { borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
+  objective: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  boundaryCard: { gap: spacing.sm },
+  boundaryHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 });

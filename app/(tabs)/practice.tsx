@@ -9,9 +9,8 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
-import { StatePanel } from '@/components/StatePanel';
-import { spacing } from '@/design-system/tokens';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { spacing } from '@/design-system/tokens';
 
 export default function PracticeScreen() {
   const { colors } = useSpeakBuddyTheme();
@@ -21,24 +20,18 @@ export default function PracticeScreen() {
       <ScreenHeader
         eyebrow="YOUR PRACTICE SPACE"
         title="Practice with purpose."
-        description="Build everyday English through words, grammar, listening and speaking."
-      />
-
-      <StatePanel
-        state="notice"
-        title="Some practice tools are still being connected"
-        description="Grammar has a short sample exercise. Listening audio and the validated word-level speech checker are not connected yet. No microphone is opened from this screen."
+        description="Choose one small activity and build confidence through regular use."
       />
 
       <View style={styles.section}>
         <SectionHeader
-          title="Speaking"
-          description="Explore short conversation formats."
+          title="Speak with confidence"
+          description="Two ways to explore everyday conversation."
         />
         <PracticeCategoryCard
           title="Free Talk"
-          eyebrow="EVERYDAY CONVERSATION"
-          description="Explore a familiar topic and see how a short conversation can flow."
+          eyebrow="OPEN CONVERSATION"
+          description="Start with a familiar topic and explore a short example exchange."
           accessibilityLabel="Open Free Talk text preview"
           icon="chatbubble-ellipses-outline"
           availability="preview"
@@ -46,8 +39,8 @@ export default function PracticeScreen() {
         />
         <PracticeCategoryCard
           title="Role-play"
-          eyebrow="REAL-LIFE SCENARIOS"
-          description="Explore written examples for common situations such as ordering a drink or asking for directions."
+          eyebrow="REAL-LIFE SITUATIONS"
+          description="Choose a setting and explore a fixed example conversation."
           accessibilityLabel="Open role-play scenario previews"
           icon="people-outline"
           availability="preview"
@@ -58,12 +51,12 @@ export default function PracticeScreen() {
       <View style={styles.section}>
         <SectionHeader
           title="Build your language skills"
-          description="Short focused practice supports stronger conversations."
+          description="Short focused activities support clearer conversations."
         />
         <PracticeCategoryCard
           title="Grammar in Use"
           eyebrow="SENTENCE BUILDING"
-          description="Try a few sample questions and see a simple explanation for each answer."
+          description="Try sample questions with simple explanations."
           accessibilityLabel="Open Grammar in Use sample exercises"
           icon="reader-outline"
           availability="preview"
@@ -72,7 +65,7 @@ export default function PracticeScreen() {
         <PracticeCategoryCard
           title="Listening"
           eyebrow="UNDERSTAND SPOKEN ENGLISH"
-          description="Audio-based listening lessons will appear when reviewed offline audio content is available."
+          description="Reviewed offline audio lessons are not included in this build yet."
           accessibilityLabel="View listening practice availability"
           icon="headset-outline"
           availability="not-connected"
@@ -80,8 +73,8 @@ export default function PracticeScreen() {
         />
         <PracticeCategoryCard
           title="Pronunciation"
-          eyebrow="CLEAR WORD-LEVEL SPEECH"
-          description="Word-level feedback needs the approved speech-recognition runtime and evaluated confidence data."
+          eyebrow="WORD-LEVEL CLARITY"
+          description="Validated speech recognition and pronunciation feedback are not connected yet."
           accessibilityLabel="View pronunciation practice availability"
           icon="mic-outline"
           availability="not-connected"
@@ -89,12 +82,14 @@ export default function PracticeScreen() {
         />
       </View>
 
-      <GlassCard style={styles.tipCard}>
-        <View style={styles.tipHeader}>
-          <Ionicons name="bulb-outline" size={20} color={colors.gold} />
-          <AppText variant="h3">A small practice tip</AppText>
+      <GlassCard variant="soft" style={styles.noteCard}>
+        <View style={styles.noteHeading}>
+          <Ionicons name="shield-checkmark-outline" size={19} color={colors.info} />
+          <AppText variant="h3">Private sample practice</AppText>
         </View>
-        <AppText muted>Start with one clear sentence. Add more detail as you become comfortable.</AppText>
+        <AppText variant="bodySmall" muted>
+          Conversation examples are scripted. This screen does not open the microphone, play audio or connect to a live AI tutor.
+        </AppText>
       </GlassCard>
 
       <PrimaryButton label="Return to Today" variant="secondary" onPress={() => router.navigate('/(tabs)/learn')} />
@@ -104,6 +99,6 @@ export default function PracticeScreen() {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.md },
-  tipCard: { gap: spacing.sm },
-  tipHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  noteCard: { gap: spacing.sm },
+  noteHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
 });

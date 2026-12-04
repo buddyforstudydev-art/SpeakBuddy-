@@ -1,15 +1,17 @@
 import { useState } from 'react';
 import { TextInput, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getPracticeScenarioPreview, type DemoPracticeMode } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { spacing } from '@/design-system/tokens';
+import { radius, spacing } from '@/design-system/tokens';
 
 function isPracticeMode(value: string | undefined): value is DemoPracticeMode {
   return value === 'free-talk' || value === 'role-play';
@@ -40,72 +42,101 @@ export default function PracticeSessionPreviewScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <PrimaryButton label="Exit preview" variant="ghost" onPress={() => router.replace('/(tabs)/practice')} accessibilityLabel="Exit conversation preview" />
-        <AppText variant="caption" muted>{mode === 'free-talk' ? 'FREE TALK' : 'ROLE-PLAY'} · TEXT ONLY</AppText>
-        <AppText variant="h1">{scenario.title}</AppText>
-        <AppText muted>{scenario.objective}</AppText>
-      </View>
+      <PrimaryButton
+        size="compact"
+        label="Exit preview"
+        variant="ghost"
+        onPress={() => router.replace('/(tabs)/practice')}
+        accessibilityLabel="Exit conversation preview"
+      />
 
-      <GlassCard>
-        <AppText variant="caption" muted>SCENARIO · {scenario.setting.toUpperCase()}</AppText>
-        <View style={[styles.dialogueBubble, { backgroundColor: colors.glassStrong }]}>
-          <AppText variant="caption" muted> BUDDY · SAMPLE PROMPT</AppText>
-          <AppText variant="bodyLarge">{scenario.openingLine}</AppText>
-        </View>
+      <ScreenHeader
+        eyebrow={`${mode === 'free-talk' ? 'FREE TALK' : 'ROLE-PLAY'} · SCRIPTED PREVIEW`}
+        title={scenario.title}
+        description={scenario.objective}
+        trailing={
+          <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="eye-outline" size={14} color={colors.violet} />
+            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>TEXT ONLY</AppText>
+          </View>
+        }
+      />
 
-        <View style={styles.inputGroup}>
-          <AppText variant="bodySmall">Try writing your reply</AppText>
-          <TextInput
-            value={learnerText}
-            onChangeText={(value) => { setLearnerText(value); setShowExample(false); }}
-            placeholder="Write a sentence in English..."
-            placeholderTextColor={colors.tertiary}
-            accessibilityLabel="Write a sample conversation reply"
-            multiline
-            maxLength={280}
-            textAlignVertical="top"
-            style={[
-              styles.input,
-              { color: colors.text, backgroundColor: colors.raised, borderColor: colors.border },
-            ]}
-          />
-          <AppText variant="caption" muted>
-            Your text stays in this screen temporarily. It is not sent, stored or scored.
-          </AppText>
+      <GlassCard variant="raised" style={styles.promptCard}>
+        <View style={styles.speakerRow}>
+          <View style={[styles.buddyMark, { backgroundColor: colors.violet }]}>
+            <Ionicons name="chatbubble-ellipses-outline" size={20} color="#FFFFFF" />
+          </View>
+          <View style={styles.speakerCopy}>
+            <AppText variant="bodyLarge">Buddy</AppText>
+            <AppText variant="caption" muted>FIXED SAMPLE PROMPT</AppText>
+          </View>
+          <View style={[styles.scriptTag, { backgroundColor: colors.glassStrong }]}>
+            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SCRIPTED</AppText>
+          </View>
         </View>
+        <AppText variant="h3">{scenario.openingLine}</AppText>
+        <AppText variant="caption" muted>{scenario.setting}</AppText>
+      </GlassCard>
+
+      <GlassCard variant="soft" style={styles.replyCard}>
+        <View style={styles.replyHeader}>
+          <AppText variant="bodyLarge">Your reply</AppText>
+          <AppText variant="caption" muted>TEMPORARY</AppText>
+        </View>
+        <TextInput
+          value={learnerText}
+          onChangeText={(value) => { setLearnerText(value); setShowExample(false); }}
+          placeholder="Write one sentence in English..."
+          placeholderTextColor={colors.tertiary}
+          accessibilityLabel="Write a sample conversation reply"
+          multiline
+          maxLength={280}
+          textAlignVertical="top"
+          style={[
+            styles.input,
+            { color: colors.text, backgroundColor: colors.raised, borderColor: colors.border },
+          ]}
+        />
+        <AppText variant="caption" muted>
+          Your text stays on this screen temporarily. It is not sent, saved or assessed.
+        </AppText>
       </GlassCard>
 
       <PrimaryButton
-        label={showExample ? 'Hide fixed example' : 'Show fixed example dialogue'}
         variant="secondary"
+        label={showExample ? 'Hide fixed example' : 'Reveal fixed example dialogue'}
         onPress={() => setShowExample((visible) => !visible)}
       />
 
       {showExample ? (
-        <GlassCard>
-          <AppText variant="caption" muted>SCRIPTED PREVIEW · NOT AI-GENERATED</AppText>
-          <View style={styles.dialogueBubble}>
-            <AppText variant="caption" muted>YOU · EXAMPLE</AppText>
+        <GlassCard style={styles.exampleCard}>
+          <View style={styles.exampleHeader}>
+            <AppText variant="caption" muted>AUTHORED EXAMPLE · NOT A LIVE REPLY</AppText>
+          </View>
+          <View style={styles.exampleTurn}>
+            <AppText variant="caption" muted>YOU · SAMPLE RESPONSE</AppText>
             <AppText>{scenario.sampleLearnerReply}</AppText>
           </View>
-          <View style={[styles.dialogueBubble, { backgroundColor: colors.glassStrong }]}>
+          <View style={[styles.exampleTurn, { backgroundColor: colors.glassStrong }]}>
             <AppText variant="caption" muted>BUDDY · FIXED SAMPLE LINE</AppText>
             <AppText>{scenario.sampleBuddyReply}</AppText>
           </View>
           <AppText variant="caption" muted>
-            This dialogue is part of the demonstration content. It does not respond to your typed text.
+            This example does not react to the text you entered above.
           </AppText>
         </GlassCard>
       ) : null}
 
-      <StatePanel
-        state="notice"
-        title="No microphone or AI is connected"
-        description="This preview does not ask for microphone permission, listen to speech or generate a live tutor response."
-      />
+      <View style={styles.footerNote}>
+        <Ionicons name="shield-checkmark-outline" size={17} color={colors.info} />
+        <AppText variant="caption" muted>
+          No microphone, recording, audio playback or live AI is connected to this preview.
+        </AppText>
+      </View>
 
       <PrimaryButton
+        size="large"
         label="Finish preview"
         onPress={() => router.replace(`/practice/summary?mode=${mode}`)}
       />
@@ -114,15 +145,17 @@ export default function PracticeSessionPreviewScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: spacing.sm },
-  inputGroup: { gap: spacing.sm },
-  input: {
-    minHeight: 112,
-    borderWidth: 1,
-    borderRadius: 14,
-    padding: spacing.md,
-    fontSize: 16,
-    lineHeight: 24,
-  },
-  dialogueBubble: { borderRadius: 14, padding: spacing.md, gap: spacing.xs },
+  previewTag: { minHeight: 30, borderRadius: radius.pill, paddingHorizontal: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  promptCard: { gap: spacing.md, padding: spacing.xl },
+  speakerRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  buddyMark: { width: 42, height: 42, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  speakerCopy: { flex: 1, gap: 2 },
+  scriptTag: { borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
+  replyCard: { gap: spacing.md },
+  replyHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  input: { minHeight: 112, borderWidth: 1, borderRadius: radius.md, padding: spacing.md, fontSize: 16, lineHeight: 24 },
+  exampleCard: { gap: spacing.md },
+  exampleHeader: { flexDirection: 'row', alignItems: 'center' },
+  exampleTurn: { borderRadius: radius.md, padding: spacing.md, gap: spacing.xs },
+  footerNote: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingHorizontal: spacing.xs },
 });
