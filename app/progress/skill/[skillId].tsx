@@ -7,14 +7,14 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoSkillDetail } from '@/data/demoProgressRepository';
+import { getSkillEvidenceStatusPreview } from '@/application/progressPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function SkillDetailScreen() {
   const { skillId } = useLocalSearchParams<{ skillId: string }>();
   const { colors } = useSpeakBuddyTheme();
-  const skill = getDemoSkillDetail(skillId);
+  const skill = getSkillEvidenceStatusPreview(skillId);
 
   if (!skill) {
     return (

@@ -9,11 +9,11 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoVocabularyReviewSet } from '@/data/demoVocabularyRepository';
+import { getSampleVocabularyReviewSet } from '@/application/vocabularyPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
-const reviewWords = getDemoVocabularyReviewSet(5);
+const reviewWords = getSampleVocabularyReviewSet(5);
 
 export default function VocabularyReviewScreen() {
   const { colors } = useSpeakBuddyTheme();

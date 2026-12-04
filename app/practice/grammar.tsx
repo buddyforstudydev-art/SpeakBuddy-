@@ -9,20 +9,20 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoGrammarQuestions, isDemoGrammarAnswerCorrect } from '@/data/demoPracticeLibrary';
+import { getGrammarSampleQuestions, checkGrammarSampleAnswer } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function GrammarPracticeScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const questions = getDemoGrammarQuestions();
+  const questions = getGrammarSampleQuestions();
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
 
   const question = questions[questionIndex];
   const correct = checked && selectedOption
-    ? isDemoGrammarAnswerCorrect(question.id, selectedOption)
+    ? checkGrammarSampleAnswer(question.id, selectedOption)
     : false;
 
   function continuePreview() {

@@ -7,14 +7,14 @@ import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { StatePanel } from '@/components/StatePanel';
-import { getDemoVocabularyWord } from '@/data/demoVocabularyRepository';
+import { getVocabularyWordPreview } from '@/application/vocabularyPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function WordDetailScreen() {
   const { wordId } = useLocalSearchParams<{ wordId: string }>();
   const { colors } = useSpeakBuddyTheme();
-  const entry = getDemoVocabularyWord(wordId);
+  const entry = getVocabularyWordPreview(wordId);
 
   if (!entry) {
     return (
