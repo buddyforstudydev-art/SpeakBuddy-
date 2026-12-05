@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-05
+Updated: 2026-12-05 (latest verified CI: 47543376464)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -1318,3 +1318,13 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-UX-09 is IMPLEMENTED — NOT VERIFIED: root-level local-profile guard, diagnostic gate, safe return-path allowlist and deep-link continuation through the first-launch flow. `test:learner-route-access` is registered in CI.
 - The replacement combined workflow must pass all checks and APK upload before FE-UX-07/08/09 are marked TESTED.
 - Continue with frontend workflows. Android physical Back, deep-link launch, TalkBack, large-font, restart and keyboard testing remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`. No backend/cloud/auth/production AI speech work; no Phase 2 Debate/GD before approval; no merge/deploy/delete/branch switch without approval.
+
+
+## Latest verified continuation — 5 December 2026
+
+- Active branch: `feat/android-frontend-foundation`; current head verified: `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`.
+- FE-UX-07, FE-UX-08 and FE-UX-09 are **TESTED** at source/automated-CI level. Full workflow `47543376464` completed SUCCESS, including TypeScript, ESLint, configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
+- Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
+- FE-UX-07 preserves the five-question local onboarding contract and diagnostic deferral; FE-UX-08 adds tested Android Back and lesson pause/exit policy; FE-UX-09 protects learner routes using local profile state and resumes only allowlisted same-app destinations.
+- Device checks are still [DEFERRED]: first-launch and deep-link cold starts, physical Back/Alert behaviour, TalkBack, 200% font scale, keyboard/safe-area, SQLite restart and visual review. Use `Docs/ANDROID_STUDIO_DEFERRED_WORK.md` and `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
+- Continue only on this branch. Do not merge, deploy, delete or switch branches without approval. Do not add backend, cloud auth/sync, cloud AI, audio upload or unapproved speech inference. Phase 2 Debate/GD implementation remains gated by BL-31/P2-01 approval.
