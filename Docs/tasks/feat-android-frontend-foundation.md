@@ -1088,34 +1088,22 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-25 — Safe async-resource errors and corruption-aware Progress recovery
 
-**Status:** IMPLEMENTED — NOT VERIFIED  
-**Dependency:** FE-24 source and automated CI acceptance completed in workflow `47522196911`.
+**Status:** TESTED — source and automated CI acceptance; physical-device QA remains deferred.
 
-### Context
-The shared async-resource hook previously discarded all rejection details, so Progress could not distinguish a terminal `DATABASE_CORRUPT` error from a transient history read failure and always showed Retry.
+### Verified implementation
+1. [TESTED] Audited the async-resource hook, validated application-error contract, Progress, StatePanel and existing UI/test contracts.
+2. [TESTED] Added safe error normalization: only plain, validated ApplicationError envelopes are copied into a frozen allowlisted snapshot; raw Error objects, arbitrary rejection values and cross-realm Error/class instances are rejected.
+3. [TESTED] Extended the shared async-resource error state to preserve the optional safe ApplicationError without retaining raw exception data.
+4. [TESTED] Progress hides Retry for DATABASE_CORRUPT and typed non-retryable errors; unknown failures and explicitly retryable application errors retain Retry.
+5. [TESTED] Added privacy-safe corruption messaging without automatic data repair/reset promises.
+6. [TESTED] Added `scripts/test-async-resource-recovery.mjs`, registered in package scripts and Android foundation CI.
+7. [TESTED] Workflow `47524747556` passed TypeScript, ESLint, all configured regressions including FE-25, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
+8. [TESTED] Synchronized task checklist, implementation status, backlog, changelog, frontend matrix, handoff, index and recovery spec.
 
-### Ordered subtasks
-1. [TESTED] Audit `useAsyncResource`, the validated application-error contract, Progress, StatePanel and existing UI/async-resource tests.
-2. [IMPLEMENTED — NOT VERIFIED] Add a safe async-resource error policy that accepts only plain, validated ApplicationError envelopes, rejects raw Error objects and copies only allowlisted fields into an immutable snapshot.
-3. [IMPLEMENTED — NOT VERIFIED] Preserve the copied safe application error in the async-resource error state while leaving loading/success/retry behavior source-compatible.
-4. [IMPLEMENTED — NOT VERIFIED] Update Progress so DATABASE_CORRUPT is terminal and has no Retry action; unknown failures and validated retryable application errors retain Retry. Other typed non-retryable errors do not show a retry action.
-5. [IMPLEMENTED — NOT VERIFIED] Add truthful, privacy-safe corruption copy confirming that the stored record was not automatically changed and that skill areas remain available.
-6. [IMPLEMENTED — NOT VERIFIED] Add focused regression coverage for safe envelope copying, raw exception redaction, unknown/retryable/terminal retry policy, Progress recovery states and the hook/UI contracts.
-7. [IN PROGRESS] Run the focused FE-25 suite, TypeScript, ESLint, all configured regression tests, Android/web exports, Expo Prebuild, native autolinking and APK build/upload in workflow `47524747556`.
-8. [IMPLEMENTED — NOT VERIFIED] Synchronize the branch checklist, implementation status, backlog, changelog, frontend matrix, handoff and documentation index.
-
-### Acceptance criteria
-- Only validated plain ApplicationError envelopes cross the async-resource boundary; only allowlisted fields are copied.
-- Raw thrown errors, stack traces, SQL text, JSON snapshots and learner data are never retained in UI state or rendered.
-- DATABASE_CORRUPT never offers Retry, even if an inconsistent retryable flag is supplied.
-- Unknown failures and explicitly retryable application errors retain Retry; typed non-retryable errors do not.
-- Loading, success, empty and populated history behavior remain unchanged.
-- No destructive repair/reset, export, database migration, schema change, cloud behavior or additional support channel is introduced.
-- No existing screen loses the current loading/success/retry API.
-
-### Validation boundary
-- [IN PROGRESS] Workflow `47524747556` is the FE-25 verification run. Do not mark FE-25 TESTED until the complete workflow and artifact upload succeed.
-- [DEFERRED] Physical Android corruption, process restart, TalkBack, large-font and keyboard acceptance remain separate device tasks.
-
-
-- The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.
+### Verification evidence
+- Corrected source commit: `286e889666473629862808b9c65a497b2bb50c25`.
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47524747556 — SUCCESS.
+- Artifact: `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes.
+- SHA-256: `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`.
+- Expires 12 December 2026.
+- [DEFERRED] Physical Android corruption, restart, TalkBack, large-font and keyboard acceptance remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
