@@ -118,3 +118,11 @@ All dates use the project team's local working date. This file records material 
 
 - Added `Docs/PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md` with proposed neutral starter-topic candidates, topic review metadata, qualitative observable learning dimensions, scripted fallback expectations and reviewer sign-off fields.
 - All sample topics and rubric dimensions are explicitly review-only. No content corpus, numeric assessment, CEFR placement or learner progress policy has been approved or implemented.
+
+## 2026-12-05 — FE-19 lesson-attempt persistence started
+
+- Added SQLite schema version 2 for versioned lesson-attempt snapshots and append-only event records.
+- Added a local repository that writes each event and its resulting snapshot atomically, supports loading/resuming attempts, and treats exact duplicate events as idempotent.
+- Added strict persisted-field allowlists to prevent transcript, audio URI, raw answer and score fields from entering lesson-attempt storage.
+- Added repository regression tests and registered the suite in the Android foundation CI workflow.
+- Status at documentation time: source implemented; CI and native Android persistence/restart verification pending. The learner-facing lesson preview remains disconnected from this repository.
