@@ -156,3 +156,12 @@ A route is production-integrated only when approved behaviour and typed data con
 - FE-17: learner onboarding profile answers and completion marker are now written in one transaction. Corrected CI workflow 47482054920 passed and uploaded the Android debug APK. Native SQLite interruption/restart QA remains deferred.
 - FE-18 (active): lesson player interaction state machine for the six existing sample activity types. Work is limited to in-memory preview behavior, accessible feedback and deterministic retry/advance transitions.
 - FE-18 does not turn the lesson player into a production learning engine. Reviewed lesson content, microphone/audio runtime, AI tutor, durable attempts, assessment and progress remain separate dependencies.
+
+
+## 9. FE-18 lesson player preview verification — 5 December 2026
+
+- FE-18's six-activity in-memory interaction state machine and player wiring are implemented and automated-test verified.
+- Workflow `47488696511` passed TypeScript, ESLint, dedicated lesson preview state-machine tests, learning-experience UI contract tests, all configured regression suites, Android/web exports, Expo Prebuild, native audio-module autolinking, Gradle APK assembly and artifact upload.
+- Artifact: `speakbuddy-android-debug`, 58,903,658 bytes; SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; expires 12 December 2026.
+- This verifies source contracts and native packaging only. It does not verify installation, runtime behavior, device accessibility, audio capture or production learning integration.
+- Android install, TalkBack, 200% font scale, keyboard/Back, visual review, SQLite lifecycle and Tier L/Tier M capture checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
