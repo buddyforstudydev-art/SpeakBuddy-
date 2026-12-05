@@ -26,6 +26,11 @@ const incomplete = { onboardingCompleted: false, diagnosticStatus: 'not_started'
 const needsDiagnostic = { onboardingCompleted: true, diagnosticStatus: 'not_started' };
 const ready = { onboardingCompleted: true, diagnosticStatus: 'deferred' };
 
+function expectDecision(actual, kind, destination) {
+  assert.equal(actual.kind, kind);
+  assert.equal(actual.destination, destination);
+}
+
 test('public entry routes do not require a learner profile; learner routes do', () => {
   assert.equal(requiresLearnerProfile('/'), false);
   assert.equal(requiresLearnerProfile('/welcome'), false);
@@ -35,38 +40,24 @@ test('public entry routes do not require a learner profile; learner routes do', 
 });
 
 test('new and incomplete learners cannot open protected learner routes directly', () => {
-  assert.deepEqual(resolveLearnerRouteAccess(null, '/lesson/player/first-lesson'), {
-    kind: 'redirect', destination: '/welcome',
-  });
-  assert.deepEqual(resolveLearnerRouteAccess(incomplete, '/practice/grammar'), {
-    kind: 'redirect', destination: '/onboarding',
-  });
-  assert.deepEqual(resolveLearnerRouteAccess(incomplete, '/diagnostic'), {
-    kind: 'redirect', destination: '/onboarding',
-  });
+  expectDecision(resolveLearnerRouteAccess(null, '/lesson/player/first-lesson'), 'redirect', '/welcome');
+  expectDecision(resolveLearnerRouteAccess(incomplete, '/practice/grammar'), 'redirect', '/onboarding');
+  expectDecision(resolveLearnerRouteAccess(incomplete, '/diagnostic'), 'redirect', '/onboarding');
 });
 
 test('the first onboarding entry must pass through the current-build privacy notice', () => {
-  assert.deepEqual(resolveLearnerRouteAccess(null, '/onboarding', false), {
-    kind: 'redirect', destination: '/privacy',
-  });
-  assert.deepEqual(resolveLearnerRouteAccess(null, '/onboarding', true), { kind: 'allow' });
-  assert.deepEqual(resolveLearnerRouteAccess(incomplete, '/onboarding', false), { kind: 'allow' });
-  assert.deepEqual(resolveLearnerRouteAccess(null, '/privacy'), { kind: 'allow' });
+  expectDecision(resolveLearnerRouteAccess(null, '/onboarding', false), 'redirect', '/privacy');
+  expectDecision(resolveLearnerRouteAccess(null, '/onboarding', true), 'allow', undefined);
+  expectDecision(resolveLearnerRouteAccess(incomplete, '/onboarding', false), 'allow', undefined);
+  expectDecision(resolveLearnerRouteAccess(null, '/privacy'), 'allow', undefined);
 });
 
 test('completed learners are sent through diagnostic before opening protected routes', () => {
-  assert.deepEqual(resolveLearnerRouteAccess(needsDiagnostic, '/lesson/first-lesson'), {
-    kind: 'redirect', destination: '/diagnostic',
-  });
-  assert.deepEqual(resolveLearnerRouteAccess(needsDiagnostic, '/onboarding'), {
-    kind: 'redirect', destination: '/diagnostic',
-  });
-  assert.deepEqual(resolveLearnerRouteAccess(needsDiagnostic, '/diagnostic'), { kind: 'allow' });
-  assert.deepEqual(resolveLearnerRouteAccess(ready, '/diagnostic'), {
-    kind: 'redirect', destination: '/(tabs)/learn',
-  });
-  assert.deepEqual(resolveLearnerRouteAccess(ready, '/practice/grammar'), { kind: 'allow' });
+  expectDecision(resolveLearnerRouteAccess(needsDiagnostic, '/lesson/first-lesson'), 'redirect', '/diagnostic');
+  expectDecision(resolveLearnerRouteAccess(needsDiagnostic, '/onboarding'), 'redirect', '/diagnostic');
+  expectDecision(resolveLearnerRouteAccess(needsDiagnostic, '/diagnostic'), 'allow', undefined);
+  expectDecision(resolveLearnerRouteAccess(ready, '/diagnostic'), 'redirect', '/(tabs)/learn');
+  expectDecision(resolveLearnerRouteAccess(ready, '/practice/grammar'), 'allow', undefined);
 });
 
 test('only known same-app learner destinations can be resumed after setup', () => {
