@@ -201,3 +201,13 @@ The Android foundation workflow runs npm run test:route-registry. It checks rout
 | `/words/review` | Five-word sample review preview | Temporary reveal/next flow; no spaced-review schedule is calculated |
 
 All routes are registered in the root stack and route-registry regression suite. The complete screen/integration matrix is in `FRONTEND_COMPLETION_MATRIX.md`.
+
+
+## 12. Protected learner-route access and deep-link continuation — 5 December 2026
+
+- The root navigator checks the local learner profile before rendering protected learner routes.
+- Public entry routes are limited to Welcome and Privacy (plus the root index resolver). First-time learners opening Onboarding directly are routed through the Privacy notice.
+- Incomplete profiles remain in the existing five-step onboarding flow; completed profiles with diagnostic status `not_started` are routed through the Diagnostic briefing before protected routes.
+- Diagnostic deferral enables protected learner routes. A deferred learner who opens Diagnostic directly is returned to Learn.
+- A same-app return-path allowlist preserves a requested learner destination through Welcome → Privacy → Onboarding → Diagnostic. It rejects external URLs, scheme-relative URLs, traversal, encoded separators, query/hash injection, setup routes and development-only routes.
+- These are source/CI route-policy checks; cold-start deep links, Android task-stack behaviour, process restart and accessibility must still be checked on a device.

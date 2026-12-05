@@ -787,3 +787,15 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Tab-root Back behaviour returns non-Learn tabs to Learn and requires a second Back press within two seconds to exit from Learn.
 - Active lesson-player Back opens Keep learning / Save and exit / End attempt choices. Save and exit preserves the active local attempt; explicit End attempt uses the existing abandonment use case.
 - Added `test:android-back-navigation` and registered it in Android foundation CI. TypeScript, lint, regression and native APK validation for this slice are pending the combined workflow.
+
+
+## FE-UX-09 implementation checkpoint — 5 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED.
+
+- Added a pure learner-route access policy covering public entry routes, incomplete onboarding, diagnostic briefing/deferral and completed learner access.
+- Added a root-level Expo Router guard that reads the existing local learner profile before protected learner routes render. Corrupt or unreadable profile data is not reset or bypassed.
+- Added an allowlist for same-app return destinations and rejects external URLs, scheme-relative paths, traversal, encoded path separators, query/hash injection, onboarding/privacy/setup paths and development-only routes.
+- Direct learner links now carry a validated internal destination through Welcome, Privacy, Onboarding and Diagnostic so a learner returns to the intended route after completing setup and deferring the current inactive assessment.
+- Added `test:learner-route-access`, updated `test:first-launch-experience-contract`, and registered the new suite in Android foundation CI.
+- Full CI and APK artifact upload are pending. Do not mark FE-UX-09 TESTED before the combined workflow completes successfully.

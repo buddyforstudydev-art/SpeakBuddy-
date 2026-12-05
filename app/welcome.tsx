@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { normalizeLearnerReturnPath } from '@/navigation/learnerRouteAccess';
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
@@ -33,6 +34,9 @@ const steps = [
 
 export default function WelcomeScreen() {
   const { colors } = useSpeakBuddyTheme();
+  const params = useLocalSearchParams<{ next?: string | string[] }>();
+  const next = normalizeLearnerReturnPath(params.next);
+  const privacyHref = next ? `/privacy?next=${encodeURIComponent(next)}` : '/privacy';
   const [showHowItWorks, setShowHowItWorks] = useState(false);
 
   return (
@@ -102,8 +106,8 @@ export default function WelcomeScreen() {
       </View>
 
       <View style={styles.footer}>
-        <PrimaryButton label="Get started" size="large" onPress={() => router.push('/privacy')} />
-        <PrimaryButton label="Read the privacy notice" variant="ghost" onPress={() => router.push('/privacy')} />
+        <PrimaryButton label="Get started" size="large" onPress={() => router.push(privacyHref)} />
+        <PrimaryButton label="Read the privacy notice" variant="ghost" onPress={() => router.push(privacyHref)} />
         <AppText variant="caption" muted style={styles.caption}>
           Five quick answers · No account required
         </AppText>

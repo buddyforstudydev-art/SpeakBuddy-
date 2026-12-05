@@ -60,6 +60,9 @@ For each route, verify the page opens, the main heading is announced/readable, t
 | Area | Routes / actions | Expected result |
 |---|---|---|
 | First launch | Welcome, Privacy, Onboarding | Existing onboarding remains usable; saved drafts resume after navigation |
+| Direct route access | Open a lesson, practice, profile, progress or settings link before setup is complete | Welcome → Privacy → resume onboarding → Diagnostic briefing; after deferral, return to the requested safe in-app destination |
+| Diagnostic gate | Open a protected learner link after onboarding completion but before diagnostic deferral | Diagnostic briefing opens; after deferral, the original safe route is resumed |
+| Unsafe return path | Attempt external URL, scheme-relative URL, traversal or encoded-path destination as a return parameter | Destination is rejected; app never navigates outside its allowlisted learner routes |
 | Learn | Today, Path, Plan | Sample content is labelled; no fabricated completion or personalized plan |
 | Lessons | Lesson detail, Player, Summary | Text-only preview is clear; no learner score or persisted attempt is claimed |
 | Practice | Practice, Free Talk, Role-play, Session, Summary | Scripted prompts/replies are clearly labelled; typed text is temporary |

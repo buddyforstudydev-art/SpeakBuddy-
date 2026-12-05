@@ -21,7 +21,7 @@
 
 **Last verified frontend slice:** FE-UX-06 — Grammar, Listening, Pronunciation and Pack Manager visual completion. [TESTED] Workflow `47528920172` completed successfully, including the focused route contracts, TypeScript, ESLint, configured regressions, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`; expires 12 December 2026.
 
-**Current frontend continuation:** FE-UX-07 (Welcome, Privacy, five-step Onboarding and Diagnostic introduction) and FE-UX-08 (Android hardware-Back and lesson pause/exit navigation) are implemented on this branch and awaiting the combined Android foundation CI/APK gate. The previous FE-UX-07 verification attempt `47540374098` passed source checks, all configured regressions, Android/web exports, Expo Prebuild and native autolinking, but Gradle APK assembly had not completed. Do not mark FE-UX-07 or FE-UX-08 TESTED until the replacement combined run and artifact upload succeed.
+**Current frontend continuation:** FE-UX-07 (Welcome, Privacy, five-step Onboarding and Diagnostic), FE-UX-08 (Android hardware-Back and lesson pause/exit), and FE-UX-09 (protected learner routes and safe deep-link continuation) are implemented on this branch and await the combined Android foundation CI/APK gate. Workflow `47541722337` passed TypeScript, ESLint, both new FE-UX-07/08 suites, all existing regressions, Android/web exports, Expo Prebuild and native autolinking; Gradle APK assembly had not completed at the last check. FE-UX-09 adds one more focused route-access suite. Do not mark these slices TESTED until the combined run and artifact upload succeed.
 
 ### Closed task record — FE-24 local lesson-attempt persisted-state validation
 
@@ -67,6 +67,7 @@
 | FE-UX-06 | Practice skill routes and Pack Manager visual/interaction completion | TESTED | Workflow 47528920172 completed with Android APK upload; physical visual/accessibility QA remains deferred |
 | FE-UX-07 | Welcome, Privacy, five-step Onboarding and Diagnostic learner journey | IMPLEMENTED — NOT VERIFIED | Current-build privacy accuracy; exactly five existing questions; local SQLite draft resume; diagnostic remains briefing/deferral only |
 | FE-UX-08 | Android hardware-Back and lesson pause/exit navigation | IMPLEMENTED — NOT VERIFIED | Five tab roots return to Learn; Learn uses double-Back exit; active lesson presents Keep learning / Save and exit / End attempt |
+| FE-UX-09 | Protected learner routes and safe deep-link continuation | IMPLEMENTED — NOT VERIFIED | Root-level local-profile/diagnostic gate; preserve only allowlisted in-app destinations through Welcome → Privacy → Onboarding → Diagnostic |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -1250,3 +1251,33 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - Lesson response text remains temporary and is not saved by the pause flow.
 - No cloud, speech, AI or new lesson lifecycle semantics are added.
 - Physical-device Back handling, Android Alert order, TalkBack and process-restart acceptance remain in the separate device QA log.
+
+
+---
+
+## FE-UX-09 — Protected learner routes and safe deep-link continuation
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+**Task type:** Frontend navigation integrity and first-launch continuity
+**Scope:** Root Expo Router guard, the existing first-launch flow and safe internal return destinations.
+
+### Ordered checklist
+1. [TESTED] Audited the root stack, index route, tab guard, current profile repository, Expo Router path/parameter usage and all literal learner navigation destinations.
+2. [IMPLEMENTED — NOT VERIFIED] Added `src/navigation/learnerRouteAccess.ts` with pure route-access decisions for public entry, incomplete onboarding, diagnostic deferral and completed learners.
+3. [IMPLEMENTED — NOT VERIFIED] Added an app-root guard that reads the local profile before rendering protected learner routes. Terminal storage corruption remains a non-destructive error; transient read errors provide retry.
+4. [IMPLEMENTED — NOT VERIFIED] Added a strict allowlist for same-app return destinations. Reject external URLs, scheme-relative paths, path traversal, encoded separators, query/hash injection, setup routes and development-only routes.
+5. [IMPLEMENTED — NOT VERIFIED] Preserved a requested learner route across Welcome, Privacy, Onboarding and Diagnostic; after first-launch setup/deferral, return to that safe destination instead of dropping the learner at a generic home screen.
+6. [IMPLEMENTED — NOT VERIFIED] Ensured a first-time direct visit to Onboarding passes through the current-build Privacy notice; revisiting onboarding for an existing incomplete profile can resume the saved draft.
+7. [TESTED] Added `scripts/test-learner-route-access.mjs` for route eligibility, first-launch ordering, diagnostic gating, same-app destination allowlisting and unsafe path rejection.
+8. [IMPLEMENTED — NOT VERIFIED] Updated the first-launch contract to cover the preserved return route and registered the new route-access suite in package scripts and Android foundation CI.
+9. [IN PROGRESS] Complete TypeScript, ESLint, the full configured regression suite, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+10. [IMPLEMENTED — NOT VERIFIED] Updated route/navigation documentation, task tracker, backlog, frontend matrix, device runbook, changelog, index and handoff.
+
+### Acceptance criteria
+- A new learner cannot open a protected learner route without being directed through Welcome and Privacy before the five-answer onboarding.
+- An incomplete learner is returned to the first unanswered onboarding step through the existing SQLite draft logic.
+- A completed learner with diagnostic status `not_started` is directed to the Diagnostic briefing before opening protected learner routes.
+- A deferred learner may open protected routes normally.
+- A direct deep link to a protected route is retained only when it matches the explicit same-app allowlist; no open redirect or external destination is accepted.
+- A local-profile read failure never silently resets data, fabricates an empty profile or renders a protected screen.
+- No new database field, migration, account, backend, cloud sync, telemetry, microphone or AI capability is introduced.

@@ -209,3 +209,11 @@ All notable project changes are documented here.
 - IMPLEMENTED — NOT VERIFIED: Refined Welcome, Privacy, exact five-step Onboarding and Diagnostic deferral; added a focused first-launch contract. Initial full workflow `47540374098` passed all source/regression/export/native-prebuild checks but remained in Gradle APK assembly at the last check.
 - IMPLEMENTED — NOT VERIFIED: Added Android hardware-Back behaviour for tab roots and lesson-player pause/exit choices, plus the focused `test:android-back-navigation` suite.
 - The combined Android foundation workflow and artifact upload remain the verification gates. Android hardware Back, Alert interaction, TalkBack and real-device acceptance remain separate device gates.
+
+
+## 5 December 2026 — FE-UX-09 protected learner-route access
+
+- IMPLEMENTED — NOT VERIFIED: Added a root-level local-profile guard for protected learner routes and a pure access policy for Welcome, onboarding, diagnostic and deferred learner states.
+- Added strict same-app return-path allowlisting; external URLs, traversal, encoded separators, query/hash injection, setup routes and developer routes are rejected.
+- Preserved validated deep links through Welcome → Privacy → Onboarding → Diagnostic, then resume the learner’s intended destination after diagnostic deferral.
+- Added the focused route-access regression suite and updated the first-launch contract. Full Android foundation CI/APK verification remains pending.

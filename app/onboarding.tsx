@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { normalizeLearnerReturnPath } from '@/navigation/learnerRouteAccess';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
@@ -73,6 +74,8 @@ const minuteDescriptions: Record<number, string> = {
 
 export default function OnboardingScreen() {
   const { colors } = useSpeakBuddyTheme();
+  const params = useLocalSearchParams<{ next?: string | string[] }>();
+  const next = normalizeLearnerReturnPath(params.next);
   const [draft, setDraft] = useState<OnboardingDraft>(emptyOnboardingDraft);
   const [step, setStep] = useState(0);
   const [languageQuery, setLanguageQuery] = useState('');
@@ -137,7 +140,7 @@ export default function OnboardingScreen() {
         setLanguageQuery('');
       } else {
         await completeOnboarding(draft);
-        router.replace('/diagnostic');
+        router.replace(next ? `/diagnostic?next=${encodeURIComponent(next)}` : '/diagnostic');
       }
     } catch {
       setError('We could not save this answer. Your previous saved answers are unchanged. Please try again.');

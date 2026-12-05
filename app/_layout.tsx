@@ -1,12 +1,138 @@
 import '../global.css';
-import { Stack } from 'expo-router';
+import { useCallback, useEffect } from 'react';
+import { View } from 'react-native';
+import { Stack, router, useGlobalSearchParams, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { getLearnerProfile } from '@/application/learnerProfile';
+import { useAsyncResource } from '@/hooks/useAsyncResource';
+import { getSafeAsyncResourceError } from '@/domain/asyncResourceErrorPolicy';
+import {
+  normalizeLearnerReturnPath,
+  requiresLearnerProfile,
+  resolveLearnerRouteAccess,
+} from '@/navigation/learnerRouteAccess';
+
+type RouteAccessSnapshot = {
+  pathname: string;
+  profile: Awaited<ReturnType<typeof getLearnerProfile>> | null;
+  error: 'terminal' | 'retryable' | null;
+};
 
 function RootNavigator() {
   const { mode, colors } = useSpeakBuddyTheme();
+  const pathname = usePathname();
+  const params = useGlobalSearchParams<{ noticeSeen?: string | string[] }>();
+  const shouldCheckLearner = requiresLearnerProfile(pathname);
+  const noticeSeen = params.noticeSeen === '1' ||
+    (Array.isArray(params.noticeSeen) && params.noticeSeen.includes('1'));
+
+  const loadRouteAccess = useCallback(async (): Promise<RouteAccessSnapshot> => {
+    if (!shouldCheckLearner) {
+      return { pathname, profile: null, error: null };
+    }
+
+    try {
+      return { pathname, profile: await getLearnerProfile(), error: null };
+    } catch (error: unknown) {
+      const safeError = getSafeAsyncResourceError(error);
+      const terminal = safeError?.code === 'DATABASE_CORRUPT' ||
+        safeError?.recoverability === 'terminal_for_feature';
+      return { pathname, profile: null, error: terminal ? 'terminal' : 'retryable' };
+    }
+  }, [pathname, shouldCheckLearner]);
+
+  const { state, retry } = useAsyncResource(loadRouteAccess);
+  const snapshot = state.status === 'success' && state.value.pathname === pathname
+    ? state.value
+    : null;
+  const decision = snapshot?.error === null && snapshot
+    ? resolveLearnerRouteAccess(snapshot.profile, pathname, noticeSeen)
+    : null;
+  const redirectDestination = decision?.kind === 'redirect'
+    ? decision.destination
+    : null;
+  const safeReturnPath = normalizeLearnerReturnPath(pathname);
+
+  useEffect(() => {
+    if (!redirectDestination) return;
+
+    if (safeReturnPath) {
+      router.replace({ pathname: redirectDestination, params: { next: safeReturnPath } });
+      return;
+    }
+    router.replace(redirectDestination);
+  }, [redirectDestination, safeReturnPath]);
+
+  if (!shouldCheckLearner) {
+    return <RootStack colors={colors} mode={mode} />;
+  }
+
+  if (state.status === 'error') {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
+        <StatePanel
+          state="error"
+          title="Your learner profile could not be checked"
+          description="Your saved answers have not been changed. Retry to check this route again."
+          actionLabel="Try again"
+          onAction={retry}
+        />
+      </View>
+    );
+  }
+
+  if (!snapshot || redirectDestination) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
+        <StatePanel
+          state="loading"
+          title={redirectDestination ? 'Opening your learning setup' : 'Checking your learning access'}
+          description="SpeakBuddy is checking the learner profile saved on this device."
+        />
+      </View>
+    );
+  }
+
+  if (snapshot.error === 'terminal') {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
+        <StatePanel
+          state="error"
+          title="Your saved learner profile could not be read"
+          description="SpeakBuddy has not changed or reset your saved data. This route is unavailable until the local profile can be read safely."
+        />
+      </View>
+    );
+  }
+
+  if (snapshot.error === 'retryable') {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
+        <StatePanel
+          state="error"
+          title="Your learner profile could not be checked"
+          description="Your saved answers have not been changed. Retry to check this route again."
+          actionLabel="Try again"
+          onAction={retry}
+        />
+      </View>
+    );
+  }
+
+  return <RootStack colors={colors} mode={mode} />;
+}
+
+function RootStack({
+  colors,
+  mode,
+}: {
+  colors: ReturnType<typeof useSpeakBuddyTheme>['colors'];
+  mode: ReturnType<typeof useSpeakBuddyTheme>['mode'];
+}) {
   return (
     <>
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />

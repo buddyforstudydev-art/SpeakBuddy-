@@ -1,4 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { normalizeLearnerReturnPath } from '@/navigation/learnerRouteAccess';
 import { useState } from 'react';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -36,7 +37,8 @@ const noticeSections = [
 ];
 
 export default function PrivacyNoticeScreen() {
-  const params = useLocalSearchParams<{ returnTo?: string }>();
+  const params = useLocalSearchParams<{ returnTo?: string; next?: string | string[] }>();
+  const next = normalizeLearnerReturnPath(params.next);
   const { colors } = useSpeakBuddyTheme();
   const [showDetails, setShowDetails] = useState(false);
   const returningToSettings = params.returnTo === 'settings';
@@ -46,7 +48,10 @@ export default function PrivacyNoticeScreen() {
       router.replace('/settings/privacy');
       return;
     }
-    router.push('/onboarding');
+    const onboardingHref = next
+      ? `/onboarding?noticeSeen=1&next=${encodeURIComponent(next)}`
+      : '/onboarding?noticeSeen=1';
+    router.push(onboardingHref);
   }
 
   return (

@@ -1308,3 +1308,13 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-UX-08 is IMPLEMENTED — NOT VERIFIED: Android hardware Back from the five tab roots and active lesson-player pause/exit choices. Pure decision helper and focused test suite are registered in CI.
 - A combined Android foundation CI run must pass through APK artifact upload before FE-UX-07/08 are closed. Do not treat an Android/web bundle export as a completed native build.
 - Continue learner-facing frontend work. Keep Android Studio/device acceptance in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`. No backend/cloud/auth/AI speech integration, no Phase 2 Debate/GD before approval, no merge/deploy/delete/branch switch without approval.
+
+
+## Current frontend continuation — 5 December 2026 (route-access hardening)
+
+- Active branch: `feat/android-frontend-foundation`.
+- FE-UX-06 is TESTED: workflow `47528920172` SUCCESS; Android APK artifact `15937061430`, 58,903,664 bytes, SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`.
+- FE-UX-07 and FE-UX-08 are IMPLEMENTED — NOT VERIFIED. Their focused tests, TypeScript, ESLint, existing regressions, Android/web exports, Prebuild and native autolinking passed in workflow `47541722337`; Gradle APK assembly and upload remained outstanding.
+- FE-UX-09 is IMPLEMENTED — NOT VERIFIED: root-level local-profile guard, diagnostic gate, safe return-path allowlist and deep-link continuation through the first-launch flow. `test:learner-route-access` is registered in CI.
+- The replacement combined workflow must pass all checks and APK upload before FE-UX-07/08/09 are marked TESTED.
+- Continue with frontend workflows. Android physical Back, deep-link launch, TalkBack, large-font, restart and keyboard testing remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`. No backend/cloud/auth/production AI speech work; no Phase 2 Debate/GD before approval; no merge/deploy/delete/branch switch without approval.

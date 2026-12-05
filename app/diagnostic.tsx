@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
+import { normalizeLearnerReturnPath } from '@/navigation/learnerRouteAccess';
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
@@ -23,6 +24,8 @@ const tasks = [
 
 export default function DiagnosticScreen() {
   const { colors } = useSpeakBuddyTheme();
+  const params = useLocalSearchParams<{ next?: string | string[] }>();
+  const next = normalizeLearnerReturnPath(params.next);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
 
@@ -32,7 +35,7 @@ export default function DiagnosticScreen() {
     setSaveError(false);
     try {
       await deferDiagnostic();
-      router.replace('/(tabs)/learn');
+      router.replace(next ?? '/(tabs)/learn');
     } catch {
       setSaveError(true);
     } finally {

@@ -10,6 +10,7 @@
     "lint": "eslint .",
     "test:onboarding": "node scripts/test-onboarding.mjs",
     "test:route-guards": "node scripts/test-route-guards.mjs",
+    "test:learner-route-access": "node scripts/test-learner-route-access.mjs",
     "ios": "expo run:ios",
     "test:demo-learning": "node scripts/test-demo-learning.mjs",
     "test:demo-practice": "node scripts/test-demo-practice.mjs",

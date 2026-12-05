@@ -17,7 +17,8 @@ test('Welcome communicates the current product purpose and provides an accessibl
   assert.match(welcome, /How SpeakBuddy works/);
   assert.match(welcome, /accessibilityState=\{\{ expanded: showHowItWorks \}\}/);
   assert.match(welcome, /setShowHowItWorks/);
-  assert.match(welcome, /router\.push\('\/privacy'\)/);
+  assert.match(welcome, /normalizeLearnerReturnPath/);
+  assert.match(welcome, /router\.push\(privacyHref\)/);
   assert.match(welcome, /No account required/);
   assert.match(welcome, /speech assessment, live AI conversations and production lesson downloads are not active/);
   assert.doesNotMatch(welcome, /requestRecordingPermission|startRecording|sign in|password/i);
@@ -32,6 +33,8 @@ test('Privacy notice distinguishes shipped local behaviour from planned speech c
   assert.match(privacy, /not the final reviewed legal privacy policy/);
   assert.match(privacy, /Review details/);
   assert.match(privacy, /returnTo === 'settings'/);
+  assert.match(privacy, /normalizeLearnerReturnPath/);
+  assert.match(privacy, /noticeSeen=1/);
   assert.doesNotMatch(privacy, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
 });
 
@@ -52,6 +55,8 @@ test('Onboarding captures exactly the approved five answers with progress and ac
   assert.match(onboarding, /Reviewed Hindi help content is available/);
   assert.match(onboarding, /not a test result or CEFR placement/);
   assert.match(onboarding, /Your answers are saved on this device as you continue/);
+  assert.match(onboarding, /normalizeLearnerReturnPath/);
+  assert.match(onboarding, /diagnostic\?next=/);
   assert.doesNotMatch(onboarding, /requestRecordingPermission|startRecording|uploadAudio|speechToText|analytics/i);
 });
 
@@ -63,6 +68,8 @@ test('Diagnostic introduction is informative but cannot start an inactive assess
   assert.match(diagnostic, /no audio is recorded/i);
   assert.match(diagnostic, /deferDiagnostic\(\)/);
   assert.match(diagnostic, /Continue without speaking check/);
+  assert.match(diagnostic, /normalizeLearnerReturnPath/);
+  assert.match(diagnostic, /router\.replace\(next \?\? '\/\(tabs\)\/learn'\)/);
   assert.doesNotMatch(diagnostic, /requestRecordingPermission|startRecording|speechToText|placementLevel|CEFR\s*[:=]/i);
 });
 

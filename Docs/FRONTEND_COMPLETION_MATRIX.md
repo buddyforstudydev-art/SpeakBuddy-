@@ -275,3 +275,14 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [IMPLEMENTED — NOT VERIFIED] Back during an active lesson opens Keep learning / Save and exit / End attempt. Save and exit preserves the resumable attempt; explicit End attempt uses the existing abandonment use case.
 - [IMPLEMENTED — NOT VERIFIED] Focused pure decision and UI contract tests are registered in Android foundation CI.
 - [IN PROGRESS] Full TypeScript/ESLint/regression/native build and APK artifact validation are pending the combined workflow.
+
+
+## FE-UX-09 — Protected learner routes and safe deep-link continuation (source implemented; CI pending)
+
+- [IMPLEMENTED — NOT VERIFIED] Added a pure learner-route access policy for public entry, onboarding, diagnostic and protected learner paths.
+- [IMPLEMENTED — NOT VERIFIED] Root navigation reads the existing local profile and blocks protected routes until onboarding is complete and the diagnostic has been deferred.
+- [IMPLEMENTED — NOT VERIFIED] A strict same-app return allowlist accepts known learner destinations and rejects external URLs, scheme-relative URLs, path traversal, encoded separators, query/hash injection, setup/privacy routes and development-only routes.
+- [IMPLEMENTED — NOT VERIFIED] Valid deep links are retained through Welcome, Privacy, Onboarding and Diagnostic, then resumed after setup.
+- [TESTED] Added `test:learner-route-access` and expanded the first-launch contract to cover route preservation.
+- [IN PROGRESS] Full TypeScript, ESLint, regressions, bundle exports, Prebuild, native autolinking, APK assembly and artifact upload remain the verification gate.
+- [DEFERRED] Physical deep-link cold-start, process restart, TalkBack and Android Back acceptance remain device checks.
