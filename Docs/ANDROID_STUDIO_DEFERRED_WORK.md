@@ -6,16 +6,15 @@
 
 ## Current build available for later device testing
 
-- Latest completed workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47493791899
-- Result: SUCCESS (TypeScript, ESLint, regression suites, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload).
-- Artifact: `speakbuddy-android-debug` (artifact ID `15922187349`, 58,903,649 bytes).
-- Code commit: `104f9e6441f9edefd3f5bcc5dd192dc6efc9549b` (FE-21 implementation; the subsequent FE-21 UI assertion and FE-22 source are undergoing separate validation).
-- Artifact archive digest: `sha256:b9b1424125850a72d514a7ed5800eddb28b62210880dc07d2ebf510bea575383`.
-- Artifact expiry: 12 December 2026.
-- Earlier FE-17 artifact from workflow 47482054920 remains available separately until its own expiry.
-- Application ID: com.speakbuddy.app.
-- CI build and artifact upload are verified. Local installation, cold launch and real-device behavior are not.
-- Execution instructions: Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md.
+- Latest completed workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464
+- Result: SUCCESS (TypeScript, ESLint, all configured regression suites, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload).
+- Artifact: `speakbuddy-android-debug` (artifact ID `15943411074`, 58,903,660 bytes).
+- Source commit: `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38` (FE-UX-07/08/09 verified source head).
+- Artifact archive digest: `sha256:b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`.
+- Artifact expiry: 12 December 2026 at 16:53:51 UTC.
+- Application ID: `com.speakbuddy.app`.
+- CI build and artifact upload are verified. Local installation, cold launch and real-device behaviour are not.
+- Execution instructions: `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
 
 ## Deferred Android Studio / SDK / emulator / physical-device tasks
 
@@ -52,3 +51,13 @@ Track these in Docs/ROADMAP_BACKLOG.md and the authoritative product specificati
 ## Working rule
 
 The active development queue must not pause for AND-01 through AND-14. Continue source code, pure domain rules where the specification is sufficiently defined, tests, typecheck, lint, Expo exports and CI. Do not mark any deferred item tested until real device evidence is recorded. When Android Studio or hardware becomes available, execute this list using Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md.
+## Newly deferred acceptance from FE-UX-07 / FE-UX-08 / FE-UX-09
+
+| ID | Task | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-13 | Verify first-launch Welcome → Privacy → Onboarding → Diagnostic deferral and Settings privacy revisit | Emulator or physical Android | DEFERRED | Device/API, route sequence, persisted draft resume, privacy return result |
+| AND-14 | Verify protected-route gating and safe deep-link continuation on cold start/relaunch | Emulator or physical Android with app links/deep-link invocation | DEFERRED | Requested destination, onboarding/diagnostic gate, final route, unsafe-link rejection |
+| AND-15 | Verify Android hardware Back from all tab roots and Learn double-Back exit | Physical Android | DEFERRED | Tab/root path, Back timing, observed navigation/exit hint |
+| AND-16 | Verify active lesson Back alert and Keep learning / Save and exit / End attempt actions | Physical Android | DEFERRED | Dialog order, saved attempt resumption and terminal-abandonment outcome |
+| AND-17 | Validate TalkBack, focus order, 200% font scale and keyboard/safe-area layout for new first-launch and guarded routes | Emulator or physical Android + TalkBack | DEFERRED | Device/API, font scale, announcements, focus order and any clipping/overlap |
+
