@@ -569,3 +569,18 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Added a deterministic fake-database test suite covering commit, rollback, single-connection use, invalid-draft rejection and preserving the completion marker during later draft updates.
 - Source commit: `75ebc4e8a2e7ff705ad02fdb966a8f1a6a9f1aa1`; focused test follow-up: `9c3331262922b76e9964684345e3c50f69a84467`.
 - CI workflow `47481951136` is queued. FE-17 remains IMPLEMENTED — NOT VERIFIED until the full workflow passes.
+
+
+## FE-17 — Atomic onboarding completion persistence — TESTED
+
+- completeOnboarding now writes the existing profile fields and completion marker inside one SQLite transaction on the same connection.
+- Standalone draft save remains one upsert; invalid drafts are rejected before database access.
+- Focused fake-database tests cover commit, rollback, single-connection use, invalid drafts and preservation of an existing completion marker.
+- Corrected workflow 47482054920 passed TypeScript, ESLint, the focused suite, all configured regression tests, Android/web exports, Expo Prebuild, native audio autolinking, Gradle APK assembly and artifact upload.
+- CI success does not replace native SQLite force-stop/restart/rollback validation (AND-06/AND-07).
+
+## FE-18 — Lesson player interaction state machine — IN PROGRESS
+
+- Active frontend task: complete the existing six-activity sample lesson player interaction contract.
+- Scope is explicitly limited to front-end preview behavior and in-memory state. No real audio, AI, scoring, saved attempts or learner progress.
+- Acceptance criteria and ordered subtasks are in Docs/tasks/feat-android-frontend-foundation.md.
