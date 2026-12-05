@@ -259,30 +259,38 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [TESTED] Artifact `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`.
 - [DEFERRED] Visual, TalkBack, large-font and keyboard acceptance remain physical-device gates.
 
-## FE-UX-07 — Welcome, Privacy, Onboarding and Diagnostic (source implemented; CI pending)
+## FE-UX-07 — Welcome, Privacy, Onboarding and Diagnostic (verified 5 December 2026)
 
 - [IMPLEMENTED — NOT VERIFIED] Welcome has a clear product proposition and accessible expandable explainer.
 - [IMPLEMENTED — NOT VERIFIED] Privacy notice distinguishes current local SQLite behaviour from planned speech features and can be revisited from Settings.
 - [IMPLEMENTED — NOT VERIFIED] Onboarding retains exactly five approved answers, restores saved drafts, provides progress/validation and accessible answer selection.
 - [IMPLEMENTED — NOT VERIFIED] Diagnostic remains a briefing/deferral; no microphone access, recording or placement score is introduced.
 - [TESTED] Focused first-launch contract, TypeScript, ESLint and configured regression suites passed in attempt `47540374098`.
-- [IN PROGRESS] Gradle APK assembly and artifact upload remain the outstanding full-CI gates at the last recorded check.
+- [TESTED] Workflow 47543376464 completed SUCCESS through Gradle APK assembly and artifact upload; artifact 15943411074. Device acceptance remains deferred.
 
-## FE-UX-08 — Android hardware-Back and lesson pause/exit (source implemented; CI pending)
+## FE-UX-08 — Android hardware-Back and lesson pause/exit (verified 5 December 2026)
 
 - [IMPLEMENTED — NOT VERIFIED] Android Back on Practice, Words, Progress and Me tab roots returns to Learn; Learn uses a two-press exit confirmation hint.
 - [IMPLEMENTED — NOT VERIFIED] Nested/non-tab routes delegate to normal Expo Router navigation.
 - [IMPLEMENTED — NOT VERIFIED] Back during an active lesson opens Keep learning / Save and exit / End attempt. Save and exit preserves the resumable attempt; explicit End attempt uses the existing abandonment use case.
 - [IMPLEMENTED — NOT VERIFIED] Focused pure decision and UI contract tests are registered in Android foundation CI.
-- [IN PROGRESS] Full TypeScript/ESLint/regression/native build and APK artifact validation are pending the combined workflow.
+- [TESTED] Workflow 47543376464 passed the full TypeScript/ESLint/regression/native build and uploaded artifact 15943411074. Physical Back/Alert acceptance remains deferred.
 
 
-## FE-UX-09 — Protected learner routes and safe deep-link continuation (source implemented; CI pending)
+## FE-UX-09 — Protected learner routes and safe deep-link continuation (verified 5 December 2026)
 
 - [IMPLEMENTED — NOT VERIFIED] Added a pure learner-route access policy for public entry, onboarding, diagnostic and protected learner paths.
 - [IMPLEMENTED — NOT VERIFIED] Root navigation reads the existing local profile and blocks protected routes until onboarding is complete and the diagnostic has been deferred.
 - [IMPLEMENTED — NOT VERIFIED] A strict same-app return allowlist accepts known learner destinations and rejects external URLs, scheme-relative URLs, path traversal, encoded separators, query/hash injection, setup/privacy routes and development-only routes.
 - [IMPLEMENTED — NOT VERIFIED] Valid deep links are retained through Welcome, Privacy, Onboarding and Diagnostic, then resumed after setup.
 - [TESTED] Added `test:learner-route-access` and expanded the first-launch contract to cover route preservation.
-- [IN PROGRESS] Full TypeScript, ESLint, regressions, bundle exports, Prebuild, native autolinking, APK assembly and artifact upload remain the verification gate.
+- [TESTED] Workflow 47543376464 passed TypeScript, ESLint, configured regressions, Android/web exports, Prebuild, native autolinking, APK assembly and artifact upload; artifact 15943411074.
 - [DEFERRED] Physical deep-link cold-start, process restart, TalkBack and Android Back acceptance remain device checks.
+
+
+## FE-UX-07 / FE-UX-08 / FE-UX-09 combined verification — 5 December 2026
+
+- [TESTED] Source head `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`; workflow [47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464) completed SUCCESS.
+- [TESTED] TypeScript, ESLint, all configured regressions (including first-launch, Android Back and learner route-access/deep-link suites), Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle Android debug APK assembly and upload passed.
+- [TESTED] Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
+- [DEFERRED] Physical-device first-launch, deep-link cold-start, hardware-Back/Alert, TalkBack, 200% font scale, keyboard/safe-area and lifecycle/restart checks remain outstanding.
