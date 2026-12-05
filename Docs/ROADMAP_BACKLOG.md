@@ -90,3 +90,10 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 
 | BL-36 | Refresh local sample activity history whenever the learner returns to the Progress tab | TESTED | FE-23 refreshes the existing bounded SQLite history query on tab re-entry; the initial mount uses the normal async-resource load. Workflow 47501072448 passed the full configured regression suite, TypeScript, ESLint, Android/web exports, Prebuild, native autolinking, Gradle APK assembly and artifact upload. Physical-device SQLite restart remains AND-06/AND-07. |
 | BL-37 | Validate persisted local lesson-attempt snapshots before application/UI use | IMPLEMENTED — NOT VERIFIED | FE-24 adds exact-shape validation, lifecycle receipt replay, safe DATABASE_CORRUPT errors and non-destructive read tests. Focused repository tests, TypeScript, ESLint, full regression suite, Android/web exports, Expo Prebuild and native autolinking passed in workflow 47522196911; Gradle APK assembly and artifact upload are in progress. |
+
+
+## Async-resource error handling
+
+| ID | Work item | Status | Notes |
+|---|---|---|---|
+| BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | NOT STARTED | Planned as FE-25 after FE-24 workflow 47522196911 reaches a terminal result. Preserve only validated ApplicationError envelopes; Progress must not offer retry for DATABASE_CORRUPT. |
