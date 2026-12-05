@@ -83,3 +83,11 @@ All dates use the project team's local working date. This file records material 
 
 - Began the lesson player interaction-state task, scoped to the six existing sample activity types.
 - The goal is a deterministic, accessible front-end state flow with correct retry/advance behavior; sample responses remain temporary and are never assessed or persisted.
+
+
+## 2026-12-05 — FE-18 verification closeout
+
+- Confirmed workflow `47488696511` passed the complete configured Android foundation pipeline, including TypeScript, ESLint, lesson preview state-machine tests, all root regression suites, Android/web exports, Expo Prebuild, native audio-module autolinking and Gradle APK assembly.
+- Uploaded `speakbuddy-android-debug` (58,903,658 bytes), SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; artifact expires 12 December 2026.
+- FE-18 is TESTED for source and automated CI acceptance. Physical-device, keyboard, TalkBack, large-font and visual checks remain deferred.
+- The lesson player remains a non-persistent sample preview; no production speech, AI, assessment or learner-progress behavior was introduced.
