@@ -34,15 +34,21 @@ export default function LessonPlayerScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const { colors } = useSpeakBuddyTheme();
   const lesson = getLessonPreview(lessonId);
+  const lessonKey = lesson?.id ?? null;
+  const lessonActivityCount = lesson?.activities.length ?? 0;
   const [session, setSession] = useState<LessonPreviewSessionState | null>(
-    () => lesson ? createLessonPreviewSession(lesson.id, lesson.activities.length) : null,
+    () => lessonKey && lessonActivityCount > 0
+      ? createLessonPreviewSession(lessonKey, lessonActivityCount)
+      : null,
   );
   const actionLocked = useRef(false);
 
   useEffect(() => {
-    setSession(lesson ? createLessonPreviewSession(lesson.id, lesson.activities.length) : null);
+    setSession(lessonKey && lessonActivityCount > 0
+      ? createLessonPreviewSession(lessonKey, lessonActivityCount)
+      : null);
     actionLocked.current = false;
-  }, [lessonId]);
+  }, [lessonKey, lessonActivityCount]);
 
   if (!lesson) {
     return (
