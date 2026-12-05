@@ -78,7 +78,7 @@ Screens must call typed application/domain use cases, not SQLite/native modules/
 2. Versioned curriculum/content repository and static manifest parser.
 3. Diagnostic task repository, evidence model and validated on-device assessment adapter.
 4. Deterministic plan generation/adaptation from approved curriculum and valid evidence.
-5. Lesson attempt/checkpoint repository, activity adapters and idempotent completion.
+5. Lesson attempt/checkpoint repository, activity adapters and idempotent completion. A local SQLite-backed preview-attempt repository and resume entry point now exist; production activity adapters and evidence semantics remain outstanding.
 6. Core-3000 vocabulary repository and deterministic spaced-review scheduler.
 7. Speech capture controller, VAD/STT/LLM/TTS adapters, tutor turn state machine and scripted fallback.
 8. Local learning event history, evidence evaluator and explainable progress summaries.
@@ -90,7 +90,7 @@ The MVP does not require a conventional remote learner REST API. The next engine
 
 - Production diagnostic, AI Talk and word-level pronunciation: blocked by runtime/model selection, licensing, evaluation and hardware gates.
 - Core-3000 content, lesson library, listening audio and reviewed Hindi explanations: content-gated / not started.
-- Durable lesson attempts, review scheduling, evidence-backed progress and adaptive plans: contracts/schema and implementation not started.
+- Lesson attempts: local preview lifecycle persistence and a Learn-dashboard resume affordance are implemented but awaiting CI/device validation; production activity adapters, assessed evidence, review scheduling, evidence-backed progress and adaptive plans remain outstanding.
 - Reminders/streak repair and learner export/deletion: product/native decisions and implementation not started.
 - Remote auth, cloud sync, admin console, payments, learner web parity and human rooms: outside approved MVP.
 - Tablet/foldable and iOS parity: deferred until Android phone MVP is validated.
@@ -176,3 +176,13 @@ A route is production-integrated only when approved behaviour and typed data con
 - [OPEN] Focused repository/application tests and full CI workflow 47492289247 are pending final outcome.
 - [DEFERRED] Android SQLite migration, force-stop/relaunch and interruption acceptance remain AND-06/AND-07.
 - Boundary: this only persists sample preview navigation/completion. It does not create assessment evidence, competency evidence, scores, mastery or CEFR placement.
+
+## 11. FE-19/FE-20 lesson persistence and resume entry point — 5 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] FE-19 persists sample lesson attempt/activity lifecycle snapshots and events in local SQLite; the player restores its active activity.
+- [IMPLEMENTED — NOT VERIFIED] Activity transitions validate the saved sequence. Application regression tests cover stale definitions, invalid ordering and process interruption between completion/start events.
+- [IMPLEMENTED — NOT VERIFIED] FE-20 adds a read-only resumable-preview query and a Learn dashboard Continue card showing the current activity and completed count.
+- [IMPLEMENTED — NOT VERIFIED] Dashboard and application tests verify the resume card contract and ensure the summary contains labels/counts only, not learner responses.
+- Workflow 47492932859 is validating these changes; verify its final result before marking either slice tested.
+- Native SQLite migration, force-stop/relaunch, corruption and lifecycle checks remain deferred under AND-06/AND-07.
+- Product boundary: sample completion remains navigation state only, not assessment evidence, competency evidence, score, mastery or CEFR placement.
