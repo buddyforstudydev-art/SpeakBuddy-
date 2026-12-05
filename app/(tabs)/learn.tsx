@@ -25,6 +25,7 @@ export default function LearnScreen() {
   const resumable = useAsyncResource(loadResumableLesson);
   const dailyMinutes = state.status === 'success' ? state.value : 10;
   const snapshot = getTodayLearningPreview(dailyMinutes);
+  const resumableLesson = resumable.state.status === 'success' ? resumable.state.value : null;
 
   if (state.status === 'error') {
     return (
@@ -66,20 +67,20 @@ export default function LearnScreen() {
         }
       />
 
-      {resumable.state.status === 'success' && resumable.state.value ? (
+      {resumableLesson ? (
         <GlassCard variant="soft" style={styles.resumeCard}>
           <View style={styles.resumeCopy}>
             <AppText variant="caption" muted>CONTINUE WHERE YOU LEFT OFF</AppText>
-            <AppText variant="h3">{resumable.state.value.lessonTitle}</AppText>
+            <AppText variant="h3">{resumableLesson.lessonTitle}</AppText>
             <AppText variant="bodySmall" muted>
-              {resumable.state.value.currentActivityTitle} · {resumable.state.value.completedActivityCount} of {resumable.state.value.totalActivityCount} activities completed
+              {resumableLesson.currentActivityTitle} · {resumableLesson.completedActivityCount} of {resumableLesson.totalActivityCount} activities completed
             </AppText>
             <AppText variant="caption" muted>Saved on this device. Sample responses are not stored.</AppText>
           </View>
           <PrimaryButton
             size="large"
             label="Continue sample lesson"
-            onPress={() => router.push(`/lesson/player/${resumable.state.value!.lessonId}`)}
+            onPress={() => router.push(`/lesson/player/${resumableLesson.lessonId}`)}
           />
         </GlassCard>
       ) : null}
