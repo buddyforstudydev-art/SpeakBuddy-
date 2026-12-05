@@ -591,3 +591,13 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Added a typed in-memory lesson-preview interaction state machine for the six sample activity types.
 - Wired the lesson player to the state machine and added a dedicated regression suite registered in CI.
 - Workflow 47488336865 is running; do not mark FE-18 TESTED until all configured suites and Android packaging pass.
+
+
+## FE-18 lesson player interaction state machine — 5 December 2026
+
+- [IMPLEMENTED] Added the typed in-memory preview session state machine for the six sample activity types, including response/choice reset, accepted-answer retry behavior, explanation, temporary text acknowledgement and guarded advance/completion.
+- [IMPLEMENTED] Connected the lesson player UI to the state machine with duplicate-action protection and accessible choice/feedback semantics.
+- [TESTED] Workflow `47488696511` passed TypeScript, ESLint, all configured regression suites including the dedicated lesson preview state-machine tests and learning-experience UI contract, Android/web exports, Expo Prebuild and native speech-module autolinking.
+- [TESTED] Gradle assembled and uploaded `speakbuddy-android-debug` (58,903,658 bytes), SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; artifact expires 12 December 2026.
+- [DEFERRED] Physical Android installation, keyboard behavior, Back navigation, TalkBack, 200% font scale, visual QA and native lifecycle validation remain deferred. See `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Boundary: FE-18 remains a temporary sample preview. It adds no microphone/audio, AI, durable attempts, assessment, learner progress or proficiency scoring.
