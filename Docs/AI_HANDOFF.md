@@ -1267,3 +1267,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 
 
 - The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.
+
+
+## FE-25 verified closeout — 5 December 2026
+
+- Active branch: `feat/android-frontend-foundation`.
+- Corrected source commit: `286e889666473629862808b9c65a497b2bb50c25`.
+- Workflow `47524747556` completed SUCCESS: TypeScript, ESLint, all configured regressions including async-resource recovery, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
+- Artifact `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes; SHA-256 `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`; expires 12 December 2026.
+- FE-25 is TESTED at source/automated-CI level. Device acceptance remains deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Initial test failure was cross-realm prototype identity; the normalizer and assertion were corrected, and the complete corrected workflow passed.
+- Next: bounded source-side gap audit against the authoritative product pack. Do not start unapproved AI/runtime/content or Phase 2 Debate/GD work. Keep Android Studio work in the deferred log. Do not merge, deploy or delete branches without approval.
