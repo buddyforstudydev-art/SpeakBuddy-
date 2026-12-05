@@ -1,0 +1,192 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { test } from 'node:test';
+import ts from 'typescript';
+
+function compile(path, injectedRequire = () => { throw new Error('Unexpected dependency'); }) {
+  const source = readFileSync(new URL(path, import.meta.url), 'utf8');
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const moduleContext = { exports: {} };
+  runInNewContext(compiled.outputText, {
+    exports: moduleContext.exports,
+    module: moduleContext,
+    require: injectedRequire,
+  });
+  return moduleContext.exports;
+}
+
+const domain = compile('../src/domain/lessonAttemptLifecycle.ts');
+const repositoryModule = compile(
+  '../src/data/lessonAttemptRepository.ts',
+  (specifier) => {
+    if (specifier === '../domain/lessonAttemptLifecycle') return domain;
+    throw new Error('Unexpected dependency: ' + specifier);
+  },
+);
+const { createLessonAttemptRepository } = repositoryModule;
+
+class MemoryDatabase {
+  attempts = new Map();
+  events = new Map();
+
+  async getFirstAsync(sql, attemptId) {
+    if (!sql.includes('SELECT snapshot_json FROM lesson_attempts')) throw new Error('Unexpected SELECT: ' + sql);
+    const row = this.attempts.get(attemptId);
+    return row ? { snapshot_json: row.snapshot_json } : null;
+  }
+
+  async getAllAsync(sql) {
+    if (!sql.includes('FROM lesson_attempts')) throw new Error('Unexpected SELECT: ' + sql);
+    return [...this.attempts.values()]
+      .filter((row) => row.status === 'in_progress' || row.status === 'interrupted')
+      .sort((a, b) => b.last_event_at.localeCompare(a.last_event_at))
+      .map((row) => ({ snapshot_json: row.snapshot_json }));
+  }
+
+  async runAsync(sql, ...values) {
+    if (sql.startsWith('INSERT INTO lesson_attempts')) {
+      const [attemptId, lessonId, lessonVersion, status, startedAt, lastEventAt, definitionJson, snapshotJson] = values;
+      if (this.attempts.has(attemptId)) throw new Error('UNIQUE constraint failed: lesson_attempts.attempt_id');
+      this.attempts.set(attemptId, { lessonId, lessonVersion, status, started_at: startedAt, last_event_at: lastEventAt, definition_json: definitionJson, snapshot_json: snapshotJson });
+      return;
+    }
+    if (sql.startsWith('INSERT INTO lesson_attempt_events')) {
+      const [attemptId, eventId, eventType, occurredAt, payloadJson] = values;
+      const key = attemptId + ':' + eventId;
+      if (this.events.has(key)) throw new Error('UNIQUE constraint failed: lesson_attempt_events');
+      this.events.set(key, { eventType, occurredAt, payloadJson });
+      return;
+    }
+    if (sql.startsWith('UPDATE lesson_attempts')) {
+      const [status, lastEventAt, snapshotJson, attemptId] = values;
+      const row = this.attempts.get(attemptId);
+      if (!row) throw new Error('Missing attempt');
+      this.attempts.set(attemptId, { ...row, status, last_event_at: lastEventAt, snapshot_json: snapshotJson });
+      return;
+    }
+    throw new Error('Unexpected SQL: ' + sql);
+  }
+
+  async withTransactionAsync(task) {
+    const attemptsBefore = new Map([...this.attempts].map(([key, value]) => [key, { ...value }]));
+    const eventsBefore = new Map([...this.events].map(([key, value]) => [key, { ...value }]));
+    try {
+      await task();
+    } catch (error) {
+      this.attempts = attemptsBefore;
+      this.events = eventsBefore;
+      throw error;
+    }
+  }
+}
+
+function setup() {
+  const database = new MemoryDatabase();
+  const repository = createLessonAttemptRepository(async () => database);
+  return { database, repository };
+}
+
+const definition = {
+  attemptId: 'attempt-repository-01',
+  lessonId: 'lesson-greetings',
+  lessonVersion: '1.0',
+  startedAt: '2026-12-05T10:00:00Z',
+  activities: [{ id: 'intro', required: true }, { id: 'practice', required: true }],
+};
+
+test('creates and reloads a durable attempt snapshot', async () => {
+  const { repository, database } = setup();
+  const started = await repository.startAttempt(definition);
+  const loaded = await repository.loadAttempt(definition.attemptId);
+  assert.equal(loaded.status, 'in_progress');
+  assert.deepEqual(JSON.parse(JSON.stringify(loaded)), JSON.parse(JSON.stringify(started)));
+  assert.equal(database.attempts.size, 1);
+});
+
+test('appends event and snapshot atomically, then reloads updated state', async () => {
+  const { repository, database } = setup();
+  await repository.startAttempt(definition);
+  const result = await repository.appendEvent(definition.attemptId, {
+    type: 'activity_started', eventId: 'event-1',
+    occurredAt: '2026-12-05T10:01:00Z', activityId: 'intro',
+  });
+  assert.equal(result.outcome, 'applied');
+  assert.equal(result.attempt.currentActivityId, 'intro');
+  assert.equal(database.events.size, 1);
+  assert.equal((await repository.loadAttempt(definition.attemptId)).currentActivityId, 'intro');
+});
+
+test('exact duplicate event delivery is idempotent across repository calls', async () => {
+  const { repository, database } = setup();
+  await repository.startAttempt(definition);
+  const event = {
+    type: 'activity_started', eventId: 'event-duplicate',
+    occurredAt: '2026-12-05T10:01:00Z', activityId: 'intro',
+  };
+  await repository.appendEvent(definition.attemptId, event);
+  const duplicate = await repository.appendEvent(definition.attemptId, event);
+  assert.equal(duplicate.outcome, 'duplicate');
+  assert.equal(database.events.size, 1);
+});
+
+test('rejects a reused event ID with different data without mutating storage', async () => {
+  const { repository, database } = setup();
+  await repository.startAttempt(definition);
+  const event = {
+    type: 'activity_started', eventId: 'event-conflict',
+    occurredAt: '2026-12-05T10:01:00Z', activityId: 'intro',
+  };
+  await repository.appendEvent(definition.attemptId, event);
+  const before = await repository.loadAttempt(definition.attemptId);
+  await assert.rejects(repository.appendEvent(definition.attemptId, { ...event, activityId: 'practice' }), /cannot be reused/);
+  assert.deepEqual(JSON.parse(JSON.stringify(await repository.loadAttempt(definition.attemptId))), JSON.parse(JSON.stringify(before)));
+  assert.equal(database.events.size, 1);
+});
+
+test('failed domain transition rolls back both event and snapshot writes', async () => {
+  const { repository, database } = setup();
+  await repository.startAttempt(definition);
+  await repository.appendEvent(definition.attemptId, {
+    type: 'activity_started', eventId: 'event-start',
+    occurredAt: '2026-12-05T10:01:00Z', activityId: 'intro',
+  });
+  const before = await repository.loadAttempt(definition.attemptId);
+  await assert.rejects(repository.appendEvent(definition.attemptId, {
+    type: 'activity_completed', eventId: 'event-out-of-order',
+    occurredAt: '2026-12-05T10:02:00Z', activityId: 'practice',
+  }), /does not match|not been started|current activity/i);
+  assert.deepEqual(JSON.parse(JSON.stringify(await repository.loadAttempt(definition.attemptId))), JSON.parse(JSON.stringify(before)));
+  assert.equal(database.events.size, 1);
+});
+
+test('lists only resumable attempts and returns an empty result when none exist', async () => {
+  const { repository } = setup();
+  assert.deepEqual(await repository.listResumableAttempts(), []);
+  await repository.startAttempt(definition);
+  const listed = await repository.listResumableAttempts();
+  assert.equal(listed.length, 1);
+  assert.equal(listed[0].attemptId, definition.attemptId);
+});
+
+test('does not create a transcript, audio URI or score field in persisted snapshots', async () => {
+  const { repository, database } = setup();
+  await repository.startAttempt(definition);
+  const row = database.attempts.get(definition.attemptId);
+  const serialized = row.snapshot_json + row.definition_json;
+  assert.equal(serialized.includes('transcript'), false);
+  assert.equal(serialized.includes('audioUri'), false);
+  assert.equal(serialized.includes('"score"'), false);
+});
+
+test('rejects missing attempts and duplicate attempt identifiers', async () => {
+  const { repository } = setup();
+  await assert.rejects(repository.appendEvent('missing-attempt', {
+    type: 'attempt_interrupted', eventId: 'event-missing',
+    occurredAt: '2026-12-05T10:01:00Z',
+  }), /does not exist/);
+  await repository.startAttempt(definition);
+  await assert.rejects(repository.startAttempt(definition), /UNIQUE constraint/);
+});
