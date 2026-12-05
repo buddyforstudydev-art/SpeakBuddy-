@@ -62,7 +62,9 @@ test('repeat and read-aloud can advance as text-only previews', () => {
     const activity = activities[index];
     assert.equal(shouldAdvanceLessonPreviewActivity(state, activity), true);
     assert.equal(getLessonPreviewActionLabel(state, activity, activities.length), 'Continue text preview');
-    assert.equal(advanceLessonPreviewActivity(state, activity, activities.length).activityIndex, index + 1);
+    const next = advanceLessonPreviewActivity(state, activity, activities.length);
+    if (index === activities.length - 1) assert.equal(next.status, 'completed');
+    else assert.equal(next.activityIndex, index + 1);
   }
 });
 
