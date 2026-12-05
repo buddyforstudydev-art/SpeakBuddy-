@@ -541,3 +541,13 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Workflow `47398214209` exposed one TypeScript narrowing error for the optional feature field; it was not a runtime test failure.
 - Corrected in `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`.
 - Corrected verification is running in workflow `47398390133`; FE-16 remains IMPLEMENTED — NOT VERIFIED.
+
+
+## FE-15 and FE-16 — verification closeout
+
+- FE-15 read-only progress projection: TESTED. Its focused tests and the complete configured CI suite passed in workflow `47398390133`; no SQLite schema or learner UI integration was added.
+- FE-16 application error envelope validation: TESTED. Runtime allowlist guard, descriptor validation and regression cases passed in workflow `47398390133`.
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47398390133.
+- Verified Android debug artifact: `speakbuddy-android-debug`, 58,903,664 bytes; artifact digest `sha256:69336052495eec991b2294e561b0f6e13f978156299e728c01257d714df89b5e`.
+- Android installation, device behavior, TalkBack and native capture acceptance remain deferred; CI packaging does not close those gates.
+- The older CONTENT-01 and FE-15 workflow entries above are historical snapshots; the later successful full workflow also reran the registered content and progress suites.
