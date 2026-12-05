@@ -93,7 +93,7 @@ export function submitLessonPreviewActivity(
   activity: DemoActivity,
   isAcceptedSentenceAnswer: (answer: string, acceptedAnswers: string[]) => boolean,
 ): LessonPreviewSessionState {
-  if (!canSubmitLessonPreviewActivity(state, activity)) return state;
+  if (state.status !== 'active' || !canSubmitLessonPreviewActivity(state, activity)) return state;
 
   if (activity.type === 'sentence-completion') {
     const accepted = isAcceptedSentenceAnswer(state.response, activity.acceptedAnswers ?? []);
