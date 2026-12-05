@@ -559,3 +559,13 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Existing onboarding completion performs a profile upsert followed by a separate completion-marker update. The two writes will be moved into one transaction using the already-approved learner-profile schema v1.
 - No schema changes or new product rules are included.
 - Automated repository-level transaction tests are planned; native SQLite interruption/rollback remains deferred to Android device QA.
+
+
+### FE-17 implementation update — 5 December 2026
+
+- Refactored onboarding profile upsert into a helper that accepts the already-open SQLite connection.
+- `completeOnboarding` now performs the profile upsert and completion-marker update inside one `withTransactionAsync` transaction.
+- Standalone draft save remains a single upsert.
+- Added a deterministic fake-database test suite covering commit, rollback, single-connection use, invalid-draft rejection and preserving the completion marker during later draft updates.
+- Source commit: `75ebc4e8a2e7ff705ad02fdb966a8f1a6a9f1aa1`; focused test follow-up: `9c3331262922b76e9964684345e3c50f69a84467`.
+- CI workflow `47481951136` is queued. FE-17 remains IMPLEMENTED — NOT VERIFIED until the full workflow passes.
