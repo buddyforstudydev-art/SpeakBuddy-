@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-11-30
+Updated: 2026-12-05
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -1140,3 +1140,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-18 source implementation is in place: src/application/lessonPreviewSession.ts, app/lesson/player/[lessonId].tsx and scripts/test-lesson-preview-session.mjs.
 - The six sample activity types now have explicit submit/retry/advance rules. Text-only preview responses remain in-memory; no audio, AI, assessment or learner progress is added.
 - CI run 47488336865 is the active verification run. Keep FE-18 IMPLEMENTED — NOT VERIFIED until it succeeds.
+
+
+## Current development checkpoint — 5 December 2026
+
+- Active branch remains `feat/android-frontend-foundation`; do not merge to main or deploy without explicit approval.
+- FE-18 lesson-player preview interaction state machine is TESTED at source/automated-CI level. Workflow `47488696511` passed all configured checks and uploaded `speakbuddy-android-debug` (58,903,658 bytes; SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; expires 12 December 2026).
+- FE-18 does not implement real speech, AI tutor responses, persistent attempts, assessment, scoring or learner progress.
+- Device-only gates remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`: install/cold launch, route/back behavior, keyboard, TalkBack, 200% font scale, visual checks, SQLite restart and Tier L/Tier M capture/privacy checks.
+- Next product work may proceed to Phase 2 AI Debate and simulated AI Group Discussion only as a separately scoped feature set. The source feature specification's flows and evaluation criteria are proposals requiring review; preserve `[PROPOSED]`/`[OPEN]` labels and do not silently approve scoring, CEFR thresholds, age policy or content policy.
+- Use recommended planning defaults unless the product owner changes them: deliver both modes; GD uses three AI participants plus learner; voice-first with text fallback; detailed feedback after each session; start from a reviewed offline topic library. These are planning defaults, not approval of unresolved curriculum, assessment or policy details.
+- Keep Phase 3 real-person rooms out of scope. Keep all Phase 2 work on this branch, offline/on-device, and free of cloud inference or audio uploads unless the product owner explicitly approves an architecture change.
