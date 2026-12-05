@@ -53,6 +53,13 @@ export async function openLessonPreviewAttempt(
     });
   }
 
+  if (
+    attempt.activities.length !== activityIds.length ||
+    attempt.activities.some((activity, index) => activity.activityId !== activityIds[index])
+  ) {
+    throw new Error('The saved preview uses a different activity definition. Start a new preview after the lesson content version changes.');
+  }
+
   if (attempt.status === 'interrupted') {
     attempt = await applyEvent(attempt.attemptId, {
       type: 'attempt_resumed',
