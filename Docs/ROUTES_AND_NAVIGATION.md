@@ -211,3 +211,15 @@ All routes are registered in the root stack and route-registry regression suite.
 - Diagnostic deferral enables protected learner routes. A deferred learner who opens Diagnostic directly is returned to Learn.
 - A same-app return-path allowlist preserves a requested learner destination through Welcome → Privacy → Onboarding → Diagnostic. It rejects external URLs, scheme-relative URLs, traversal, encoded separators, query/hash injection, setup routes and development-only routes.
 - These are source/CI route-policy checks; cold-start deep links, Android task-stack behaviour, process restart and accessibility must still be checked on a device.
+
+
+## Repository implementation checkpoint — 5 December 2026
+
+The route specification began as a proposed logical contract. The current branch now contains the corresponding Expo Router implementation and automated access guard:
+
+- FE-UX-07 implements Welcome, current-build Privacy, the existing five-answer onboarding flow and diagnostic briefing/deferral.
+- FE-UX-08 implements Android tab-root Back policy and active lesson pause/exit choices.
+- FE-UX-09 implements local-profile protected-route decisions, safe same-app return destination validation and deep-link continuation through first launch.
+- Source and automated CI verification: workflow [47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464), SUCCESS on commit `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`; Android debug artifact ID `15943411074`.
+- [DEFERRED] Android cold-start links, physical Back/Alert, TalkBack, large font and device lifecycle acceptance are tracked separately in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
