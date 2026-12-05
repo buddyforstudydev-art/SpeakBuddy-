@@ -49,3 +49,10 @@ All dates use the project team's local working date. This file records material 
 ### FE-16 verification correction
 
 - The first CI attempt identified an optional-union narrowing issue in the feature allowlist check. Narrowing was corrected; workflow `47398390133` is the verification run.
+
+
+## 2026-12-04 — FE-15 / FE-16 verification closeout
+
+- Confirmed workflow `47398390133` passed the full configured Android foundation pipeline, including FE-15 progress projection and FE-16 application error envelope tests.
+- Confirmed Android debug APK assembly and artifact upload: `speakbuddy-android-debug`, 58,903,664 bytes.
+- Marked FE-15 and FE-16 TESTED at source/CI level. Android Studio, emulator, physical-device, TalkBack and native runtime checks remain deferred.
