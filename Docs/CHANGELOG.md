@@ -70,3 +70,16 @@ All dates use the project team's local working date. This file records material 
 - Onboarding completion now persists the learner profile and completion marker in one SQLite transaction.
 - Added repository regression coverage for successful commit, rollback on second-write failure, invalid draft rejection, single-connection use and preservation of an existing completion marker.
 - Workflow `47481951136` is queued; native SQLite rollback/device validation remains deferred.
+
+
+## 2026-12-05 — FE-17 verification closeout
+
+- TESTED: Atomic onboarding completion writes the existing profile upsert and completion marker in one SQLite transaction.
+- Added deterministic repository regression tests for commit, rollback, single connection, invalid-draft rejection and preservation of the completion marker on subsequent draft updates.
+- Corrected workflow 47482054920 passed the full configured Android foundation pipeline and uploaded a fresh debug APK (58,903,659 bytes).
+- Native SQLite interruption/restart acceptance remains deferred.
+
+## 2026-12-05 — FE-18 started
+
+- Began the lesson player interaction-state task, scoped to the six existing sample activity types.
+- The goal is a deterministic, accessible front-end state flow with correct retry/advance behavior; sample responses remain temporary and are never assessed or persisted.
