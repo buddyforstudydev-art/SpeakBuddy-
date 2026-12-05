@@ -75,6 +75,9 @@ jobs:
       - name: Navigation guard regression tests
         run: npm run test:route-guards
 
+      - name: Atomic learner-profile onboarding transaction tests
+        run: npm run test:learner-profile-transaction
+
       - name: Learning experience UI contract regression tests
         run: npm run test:learning-experience-contract
 
