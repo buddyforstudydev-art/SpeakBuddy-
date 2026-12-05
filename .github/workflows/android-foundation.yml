@@ -93,6 +93,9 @@ jobs:
       - name: Durable lesson attempt repository regression tests
         run: npm run test:lesson-attempt-repository
 
+      - name: Lesson preview attempt application integration tests
+        run: npm run test:lesson-attempt-application
+
       - name: Lesson activity completion metric tests
         run: npm run test:lesson-activity-completion
 
