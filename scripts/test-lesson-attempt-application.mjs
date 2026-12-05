@@ -1,0 +1,112 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { test } from 'node:test';
+import ts from 'typescript';
+
+const domainSource = readFileSync(new URL('../src/domain/lessonAttemptLifecycle.ts', import.meta.url), 'utf8');
+const domainCompiled = ts.transpileModule(domainSource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+});
+const domainModule = { exports: {} };
+runInNewContext(domainCompiled.outputText, { exports: domainModule.exports, module: domainModule });
+
+function setup() {
+  const attempts = new Map();
+  const domain = domainModule.exports;
+  const repository = {
+    async startLessonAttemptRecord(input) {
+      const snapshot = domain.startLessonAttempt(input);
+      if (attempts.has(snapshot.attemptId)) throw new Error('duplicate attempt');
+      attempts.set(snapshot.attemptId, snapshot);
+      return snapshot;
+    },
+    async loadLessonAttemptRecord(id) {
+      return attempts.get(id) ?? null;
+    },
+    async listResumableLessonAttempts() {
+      return [...attempts.values()].filter((item) => item.status === 'in_progress' || item.status === 'interrupted');
+    },
+    async appendLessonAttemptEvent(id, event) {
+      const current = attempts.get(id);
+      if (!current) throw new Error('missing attempt');
+      const result = domain.applyLessonAttemptEvent(current, event);
+      attempts.set(id, result.attempt);
+      return result;
+    },
+  };
+  const source = readFileSync(new URL('../src/application/lessonAttempt.ts', import.meta.url), 'utf8');
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const moduleContext = { exports: {} };
+  runInNewContext(compiled.outputText, {
+    exports: moduleContext.exports,
+    module: moduleContext,
+    require: (specifier) => {
+      if (specifier === '../data/lessonAttemptRepository') return repository;
+      if (specifier === '../domain/lessonAttemptLifecycle') return domain;
+      throw new Error('Unexpected dependency: ' + specifier);
+    },
+    Date,
+  });
+  return { service: moduleContext.exports, attempts };
+}
+
+test('opens a new preview attempt and starts its first activity', async () => {
+  const { service, attempts } = setup();
+  const snapshot = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  assert.equal(snapshot.lessonId, 'intro-basics');
+  assert.equal(snapshot.lessonVersion, 'preview-v1');
+  assert.equal(snapshot.status, 'in_progress');
+  assert.equal(snapshot.currentActivityId, 'greeting');
+  assert.equal(attempts.size, 1);
+});
+
+test('completes an activity and starts the next without persisting learner response data', async () => {
+  const { service, attempts } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  const next = await service.completeLessonPreviewActivity(started.attemptId, 'greeting', 'intro');
+  assert.equal(next.currentActivityId, 'intro');
+  assert.equal(next.activities[0].status, 'completed');
+  const serialized = JSON.stringify([...attempts.values()]);
+  assert.equal(serialized.includes('response'), false);
+  assert.equal(serialized.includes('transcript'), false);
+  assert.equal(serialized.includes('audioUri'), false);
+});
+
+test('completes the attempt only after the final activity is completed', async () => {
+  const { service } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  const second = await service.completeLessonPreviewActivity(started.attemptId, 'greeting', 'intro');
+  const completed = await service.completeLessonPreviewActivity(second.attemptId, 'intro', null);
+  assert.equal(completed.status, 'completed');
+  assert.equal(completed.activities.every((item) => item.status === 'completed'), true);
+  assert.ok(completed.completedAt);
+});
+
+test('resumes an interrupted attempt at its existing active activity', async () => {
+  const { service, attempts } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  const domain = domainModule.exports;
+  const interrupted = domain.applyLessonAttemptEvent(started, {
+    type: 'attempt_interrupted',
+    eventId: 'test-interrupt',
+    occurredAt: new Date(Date.now() + 1000).toISOString(),
+  }).attempt;
+  attempts.set(started.attemptId, interrupted);
+  const resumed = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  assert.equal(resumed.attemptId, started.attemptId);
+  assert.equal(resumed.status, 'in_progress');
+  assert.equal(resumed.currentActivityId, 'greeting');
+});
+
+test('does not accept or persist raw sample responses as part of the application contract', async () => {
+  const { service, attempts } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting']);
+  assert.equal(service.completeLessonPreviewActivity.length, 3);
+  await service.completeLessonPreviewActivity(started.attemptId, 'greeting', null);
+  const serialized = JSON.stringify([...attempts.values()]);
+  assert.equal(serialized.includes('answerText'), false);
+  assert.equal(serialized.includes('sample response'), false);
+});
