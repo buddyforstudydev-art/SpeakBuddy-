@@ -6,12 +6,13 @@
 
 ## Current build available for later device testing
 
-- Latest workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47482054920
+- Latest workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47488696511
 - Result: SUCCESS.
-- Artifact: speakbuddy-android-debug (58,903,659 bytes).
-- Code commit: 5e12149c2c945e939549f1fd7e59f4c23c01bee0.
-- Artifact digest: sha256:94e50cc1f8deb01478db62d37cd35fd728e5eb9ee71e54db8392c3f9d6aabf5f.
+- Artifact: speakbuddy-android-debug (58,903,658 bytes).
+- Code commit: 61182bf0a5b2d465ea24e243345e35aaf72056f1.
+- Artifact digest: sha256:1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980.
 - Artifact expiry: 12 December 2026.
+- Earlier FE-17 artifact from workflow 47482054920 remains available separately until its own expiry.
 - Application ID: com.speakbuddy.app.
 - CI build and artifact upload are verified. Local installation, cold launch and real-device behavior are not.
 - Execution instructions: Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md.
