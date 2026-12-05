@@ -112,3 +112,9 @@ All dates use the project team's local working date. This file records material 
 - Added `Docs/PHASE_2_DECISION_REGISTER.md` separating source requirements, selected planning defaults, open product/curriculum/assessment/privacy decisions and technical/device gates.
 - Reconciled the parent FR-13/FR-14/FR-15 and Phase 2 roadmap scope. The current Debate/Group Discussion slice excludes phoneme-level scoring, streaming captions and Phase 3 real-person rooms unless separately approved.
 - Added BL-31 to track the remaining product, curriculum, safety and assessment sign-offs. P2-01 remains IN PROGRESS; no unapproved policy or scoring decision was promoted to approved.
+
+
+## 2026-12-05 — Phase 2 curriculum review preparation
+
+- Added `Docs/PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md` with proposed neutral starter-topic candidates, topic review metadata, qualitative observable learning dimensions, scripted fallback expectations and reviewer sign-off fields.
+- All sample topics and rubric dimensions are explicitly review-only. No content corpus, numeric assessment, CEFR placement or learner progress policy has been approved or implemented.
