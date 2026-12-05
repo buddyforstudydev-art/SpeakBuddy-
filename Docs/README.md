@@ -1,7 +1,7 @@
 # SpeakBuddy Documentation Index
 
 **Branch context:** `feat/android-frontend-foundation`  
-**Last updated:** 4 December 2026
+**Last updated:** 5 December 2026
 
 This index lists the product, architecture, engineering, QA and development-continuity documents currently used by the SpeakBuddy Android-first application.
 
