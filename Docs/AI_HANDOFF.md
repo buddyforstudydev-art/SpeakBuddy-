@@ -1225,3 +1225,16 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-23 / BL-36 status: TESTED at source/automated-CI level. Android SQLite process-restart remains deferred under AND-06/AND-07.
 - Next exact task: FE-24 — strict runtime validation for persisted lesson-attempt snapshots and corruption-safe repository reads. Inspect `src/domain/lessonAttemptLifecycle.ts`, `src/data/lessonAttemptRepository.ts`, `scripts/test-lesson-attempt-repository.mjs` and `Docs/ERROR_HANDLING_AND_RECOVERY.md` first. Keep schema v2, event semantics and preview-only boundaries unchanged.
 - Do not begin Phase 2 Debate/Group Discussion implementation before BL-31/P2-01 approvals. Do not merge, deploy or delete branches.
+
+
+## FE-24 implementation checkpoint — 5 December 2026
+
+- Active branch: feat/android-frontend-foundation.
+- Latest source implementation commit: d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e (fix(storage): validate persisted lesson attempt snapshots).
+- FE-23 remains the last fully verified task at source commit 9e71b87397ca143f3046c8cf54ad5ff404e15f03, workflow 47501072448 SUCCESS.
+- FE-24 adds src/domain/lessonAttemptSnapshotValidator.ts, integrates validation into all lesson-attempt repository reads and maps invalid stored state to safe DATABASE_CORRUPT application errors.
+- The validator enforces exact snapshot fields and replays lifecycle receipt fingerprints through the established reducer. Schema-v2 and the preview-only learning boundary remain unchanged.
+- Expanded scripts/test-lesson-attempt-repository.mjs. Repository tests, TypeScript, ESLint, all configured regression suites, Android export and web export passed in workflow 47522196911. Expo Prebuild and SpeakBuddyAudio autolinking passed. Gradle APK assembly is still running; no APK artifact is available until that step and upload finish.
+- FE-24 remains IMPLEMENTED — NOT VERIFIED until workflow 47522196911 completes successfully.
+- Next: inspect terminal workflow result. Correct any genuine test/build issue. After full workflow success, update the task, implementation status, changelog, backlog, frontend matrix and this handoff with exact artifact evidence. Physical Android SQLite restart/TalkBack/font-scale/PCM device tests remain deferred.
+- Do not merge, deploy, delete branches or begin Phase 2 Debate/Group Discussion before BL-31/P2-01 approval.
