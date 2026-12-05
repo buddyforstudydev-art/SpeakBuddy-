@@ -16,6 +16,7 @@ import {
   checkSampleSentenceAnswer,
   type DemoActivity,
 } from '@/application/learningPreview';
+import { openLessonPreviewAttempt, completeLessonPreviewActivity } from '@/application/lessonAttempt';
 import {
   advanceLessonPreviewActivity,
   canSubmitLessonPreviewActivity,
@@ -36,18 +37,49 @@ export default function LessonPlayerScreen() {
   const lesson = getLessonPreview(lessonId);
   const lessonKey = lesson?.id ?? null;
   const lessonActivityCount = lesson?.activities.length ?? 0;
-  const [session, setSession] = useState<LessonPreviewSessionState | null>(
-    () => lessonKey && lessonActivityCount > 0
-      ? createLessonPreviewSession(lessonKey, lessonActivityCount)
-      : null,
-  );
+  const [session, setSession] = useState<LessonPreviewSessionState | null>(null);
+  const [attemptId, setAttemptId] = useState<string | null>(null);
+  const [loadingAttempt, setLoadingAttempt] = useState(true);
+  const [persistenceError, setPersistenceError] = useState(false);
   const actionLocked = useRef(false);
 
   useEffect(() => {
-    setSession(lessonKey && lessonActivityCount > 0
-      ? createLessonPreviewSession(lessonKey, lessonActivityCount)
-      : null);
+    let active = true;
+    setSession(null);
+    setAttemptId(null);
+    setLoadingAttempt(true);
+    setPersistenceError(false);
     actionLocked.current = false;
+
+    if (!lessonKey || lessonActivityCount === 0 || !lesson) {
+      setLoadingAttempt(false);
+      return () => { active = false; };
+    }
+
+    void openLessonPreviewAttempt(lessonKey, lesson.activities.map((activity) => activity.id))
+      .then((attempt) => {
+        if (!active) return;
+        if (attempt.status === 'completed') {
+          router.replace(`/lesson/summary/${lessonKey}`);
+          return;
+        }
+        const currentIndex = attempt.activities.findIndex(
+          (activity) => activity.activityId === attempt.currentActivityId,
+        );
+        setAttemptId(attempt.attemptId);
+        setSession({
+          ...createLessonPreviewSession(lessonKey, lessonActivityCount),
+          activityIndex: Math.max(0, currentIndex),
+        });
+      })
+      .catch(() => {
+        if (active) setPersistenceError(true);
+      })
+      .finally(() => {
+        if (active) setLoadingAttempt(false);
+      });
+
+    return () => { active = false; };
   }, [lessonKey, lessonActivityCount]);
 
   if (!lesson) {
@@ -65,6 +97,36 @@ export default function LessonPlayerScreen() {
   }
 
   const activeLesson = lesson;
+
+  if (loadingAttempt) {
+    return (
+      <Screen>
+        <StatePanel state="loading" title="Restoring your sample lesson" description="Loading the saved activity position on this device." />
+      </Screen>
+    );
+  }
+
+  if (persistenceError && !session) {
+    return (
+      <Screen>
+        <StatePanel
+          state="error"
+          title="Your lesson could not be opened"
+          description="Your local lesson progress could not be loaded. Try again; no sample response text is saved."
+          actionLabel="Try again"
+          onAction={() => {
+            setPersistenceError(false);
+            setLoadingAttempt(true);
+            setSession(null);
+            setAttemptId(null);
+            actionLocked.current = false;
+          }}
+          secondaryLabel="Back to lesson"
+          onSecondaryAction={() => router.replace(`/lesson/${activeLesson.id}`)}
+        />
+      </Screen>
+    );
+  }
 
   if (!session || session.status === 'completed') {
     return (
@@ -103,12 +165,30 @@ export default function LessonPlayerScreen() {
     actionLocked.current = true;
 
     if (shouldAdvanceLessonPreviewActivity(activeSession, activeActivity)) {
-      const next = advanceLessonPreviewActivity(activeSession, activeActivity, activeLesson.activities.length);
-      if (next.status === 'completed') {
-        router.replace(`/lesson/summary/${activeLesson.id}`);
+      if (!attemptId) {
+        actionLocked.current = false;
+        setPersistenceError(true);
         return;
       }
-      setSession(next);
+      const next = advanceLessonPreviewActivity(activeSession, activeActivity, activeLesson.activities.length);
+      const nextActivityId = next.status === 'completed'
+        ? null
+        : activeLesson.activities[next.activityIndex]?.id ?? null;
+      void completeLessonPreviewActivity(attemptId, activeActivity.id, nextActivityId)
+        .then(() => {
+          if (next.status === 'completed') {
+            router.replace(`/lesson/summary/${activeLesson.id}`);
+            return;
+          }
+          setSession(next);
+          setPersistenceError(false);
+        })
+        .catch(() => {
+          setPersistenceError(true);
+        })
+        .finally(() => {
+          actionLocked.current = false;
+        });
       return;
     }
 
@@ -116,6 +196,7 @@ export default function LessonPlayerScreen() {
       const next = submitLessonPreviewActivity(activeSession, activeActivity, checkSampleSentenceAnswer);
       if (next !== activeSession) {
         setSession(next);
+        actionLocked.current = false;
         return;
       }
     }
@@ -135,6 +216,10 @@ export default function LessonPlayerScreen() {
 
   return (
     <Screen testID="lesson-preview-player">
+      {persistenceError ? (
+        <StatePanel state="error" title="Progress was not saved" description="Your sample answer remains temporary. Try the activity action again to save the lesson position." />
+      ) : null}
+
       <PrimaryButton
         size="compact"
         label="Exit preview"
@@ -237,7 +322,7 @@ export default function LessonPlayerScreen() {
           disabled={!shouldAdvanceLessonPreviewActivity(activeSession, activeActivity) && !canSubmitLessonPreviewActivity(activeSession, activeActivity)}
         />
         <AppText variant="caption" muted style={styles.disclaimer}>
-          Sample responses are temporary and are not saved, uploaded or used to estimate English proficiency.
+          Sample responses are temporary and are not saved, uploaded or used to estimate English proficiency. Activity position is saved locally so this preview can resume.
         </AppText>
       </View>
     </Screen>
