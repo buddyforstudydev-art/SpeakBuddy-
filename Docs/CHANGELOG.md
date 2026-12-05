@@ -63,3 +63,10 @@ All dates use the project team's local working date. This file records material 
 - Identified a partial-write risk in learner onboarding completion: profile answers and the completion marker are currently persisted by separate writes without a shared transaction.
 - Started a scoped correction using the existing schema and SQLite transaction API.
 - No schema, product behavior or dependency changes are planned.
+
+
+### FE-17 implementation update
+
+- Onboarding completion now persists the learner profile and completion marker in one SQLite transaction.
+- Added repository regression coverage for successful commit, rollback on second-write failure, invalid draft rejection, single-connection use and preservation of an existing completion marker.
+- Workflow `47481951136` is queued; native SQLite rollback/device validation remains deferred.
