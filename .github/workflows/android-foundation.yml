@@ -185,6 +185,9 @@ jobs:
       - name: Typed application result and error contract tests
         run: npm run test:application-result
 
+      - name: Async-resource recovery and corruption UI regression tests
+        run: npm run test:async-resource-recovery
+
       - name: Expo Router route registry regression tests
         run: npm run test:route-registry
 

@@ -13,6 +13,7 @@ import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
 import { getLessonPreviewHistory, type LessonPreviewHistoryItem } from '@/application/lessonAttempt';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
+import { shouldOfferAsyncResourceRetry } from '@/domain/asyncResourceErrorPolicy';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
@@ -46,6 +47,9 @@ export default function ProgressScreen() {
   const loadHistory = useCallback(() => getLessonPreviewHistory(8), []);
   const history = useAsyncResource(loadHistory);
   const hasFocusedOnce = useRef(false);
+  const historyError = history.state.status === 'error' ? history.state.error : undefined;
+  const historyIsCorrupt = historyError?.code === 'DATABASE_CORRUPT';
+  const historyCanRetry = shouldOfferAsyncResourceRetry(historyError);
 
   useFocusEffect(useCallback(() => {
     if (!hasFocusedOnce.current) {
@@ -83,9 +87,14 @@ export default function ProgressScreen() {
           <StatePanel
             state="error"
             title="Sample history is unavailable"
-            description="Your skill areas are still available. Retry to read the local sample activity history."
-            actionLabel="Retry"
-            onAction={history.retry}
+            description={
+              historyIsCorrupt
+                ? 'Saved sample history could not be read. SpeakBuddy has not changed or reset the stored record. Your skill areas remain available.'
+                : historyCanRetry
+                  ? 'Your skill areas are still available. Retry to read the local sample activity history.'
+                  : 'Sample history could not be loaded. Your skill areas remain available.'
+            }
+            {...(historyCanRetry ? { actionLabel: 'Retry', onAction: history.retry } : {})}
           />
         ) : null}
         {history.state.status === 'success' && history.state.value.length === 0 ? (

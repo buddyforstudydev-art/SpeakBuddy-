@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 
+import type { ApplicationError } from '@/domain/applicationError';
+import { getSafeAsyncResourceError } from '@/domain/asyncResourceErrorPolicy';
+
 export type AsyncResourceState<T> =
   | { status: 'loading' }
-  | { status: 'error' }
+  | { status: 'error'; error?: ApplicationError }
   | { status: 'success'; value: T };
 
 export function useAsyncResource<T>(load: () => Promise<T>) {
@@ -19,8 +22,11 @@ export function useAsyncResource<T>(load: () => Promise<T>) {
         (value) => {
           if (active) setState({ status: 'success', value });
         },
-        () => {
-          if (active) setState({ status: 'error' });
+        (error: unknown) => {
+          const safeError = getSafeAsyncResourceError(error);
+          if (active) {
+            setState(safeError ? { status: 'error', error: safeError } : { status: 'error' });
+          }
         },
       );
 
