@@ -8,6 +8,7 @@ Active branch: feat/android-frontend-foundation
 1. Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_PRODUCT_BRIEF.md — Phase 2 planning defaults, learner journeys, architecture, safety gates and unresolved decisions (planning only; implementation gated).
 2. Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_UX_FLOW_INVENTORY.md — proposed screens, session states, recovery, accessibility and open UX decisions (planning only).
 3. Docs/PHASE_2_DECISION_REGISTER.md — source/proposal separation, open decisions, review sign-offs and implementation gates for P2-01.
+4. Docs/PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, qualitative learning evidence, content safety checklist and reviewer sign-off template (not approved content).
 1. Docs/Product & Engineering Documentation Pack.md — authoritative product and engineering source.
 2. Docs/UI-UX-Instructions.md — accepted visual system and five-tab navigation decision.
 3. Docs/FEATURES_AND_USER_FLOWS.md — five-answer onboarding, first-launch journey and phase boundaries.
