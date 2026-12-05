@@ -2,7 +2,17 @@
 
 All notable project changes are documented here.
 
-## [Unreleased] - 2026-12-04
+## 5 December 2026 — FE-UX-07 / FE-UX-08 / FE-UX-09 verified closeout
+
+### Verified
+- FE-UX-07: completed first-launch learner journey with accurate current-build privacy notice, exactly five onboarding answers, draft resume and diagnostic deferral.
+- FE-UX-08: implemented and automated-tested Android hardware-Back decisions and active lesson pause/exit choices.
+- FE-UX-09: implemented and automated-tested local-profile protected routes and allowlisted same-app deep-link continuation through first launch.
+- Workflow `47543376464` completed SUCCESS on commit `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`. TypeScript, ESLint, configured regression suites, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload passed.
+- Uploaded `speakbuddy-android-debug` artifact ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
+- Physical Android visual/accessibility, Back, first-launch/deep-link cold-start and persistence acceptance remain deferred; CI does not establish on-device runtime behaviour.
+
+## [Unreleased] - 2026-12-05
 
 ### Added
 - Accessible shared UI primitives for section headings, choice cards, progress indicators and recoverable screen states.
