@@ -1132,3 +1132,11 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-18 is the single active frontend task: lesson player interaction state machine and UX completion for six sample activity types. Scope and acceptance criteria are in the branch task checklist.
 - Keep sample responses in-memory only. Do not add microphone/audio, AI, scoring, progress persistence or attempt schema.
 - Continue Android Studio/device-only checks separately in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
+
+
+### FE-18 implementation checkpoint — 5 December 2026
+
+- FE-17 completed and verified in workflow 47482054920.
+- FE-18 source implementation is in place: src/application/lessonPreviewSession.ts, app/lesson/player/[lessonId].tsx and scripts/test-lesson-preview-session.mjs.
+- The six sample activity types now have explicit submit/retry/advance rules. Text-only preview responses remain in-memory; no audio, AI, assessment or learner progress is added.
+- CI run 47488336865 is the active verification run. Keep FE-18 IMPLEMENTED — NOT VERIFIED until it succeeds.
