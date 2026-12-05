@@ -630,7 +630,7 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 
 ## FE-20 — resumable lesson entry point (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47493170277 is validating the corrected source.
+**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47493791899 is validating the current source.
 
 - Added `getResumableLessonPreview`, a read-only application query returning only lesson/activity labels and completion counts for the most recently active supported sample lesson.
 - The Learn dashboard now shows a Continue sample lesson card with the saved activity, completed/total activity count and an explicit on-device persistence note.
@@ -642,7 +642,7 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 
 ## FE-21 — explicit sample-attempt abandonment (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; the previous CI run was cancelled when this follow-on source work landed. A fresh run must validate the current branch head.
+**Status:** IMPLEMENTED — NOT VERIFIED; the previous CI run was cancelled when this follow-on source work landed. Workflow `47493791899` is validating the current branch head; TypeScript, ESLint, the focused lesson-attempt tests and all configured regression suites have passed so far. Android/web exports and APK assembly remain in progress.
 
 - Added `abandonLessonPreviewAttempt` in the application layer. It only ends a supported `preview-v1` attempt that is currently active or interrupted.
 - Added a confirmation-gated **End this attempt** action in the sample player. The learner can cancel and continue, or confirm to end the attempt and return to lesson detail.
