@@ -108,7 +108,7 @@ test('resumes an interrupted attempt at its existing active activity', async () 
   const interrupted = domain.applyLessonAttemptEvent(started, {
     type: 'attempt_interrupted',
     eventId: 'test-interrupt',
-    occurredAt: new Date(Date.now() + 1000).toISOString(),
+    occurredAt: started.lastEventAt,
   }).attempt;
   attempts.set(started.attemptId, interrupted);
   const resumed = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
@@ -168,7 +168,7 @@ test('recovers when the process stops after activity completion but before next 
   const completedFirst = domain.applyLessonAttemptEvent(started, {
     type: 'activity_completed',
     eventId: 'simulated-process-stop-completion',
-    occurredAt: new Date(Date.now() + 1000).toISOString(),
+    occurredAt: started.lastEventAt,
     activityId: 'greeting',
   }).attempt;
   attempts.set(started.attemptId, completedFirst);
