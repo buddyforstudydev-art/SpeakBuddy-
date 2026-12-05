@@ -183,6 +183,6 @@ A route is production-integrated only when approved behaviour and typed data con
 - [IMPLEMENTED — NOT VERIFIED] Activity transitions validate the saved sequence. Application regression tests cover stale definitions, invalid ordering and process interruption between completion/start events.
 - [IMPLEMENTED — NOT VERIFIED] FE-20 adds a read-only resumable-preview query and a Learn dashboard Continue card showing the current activity and completed count.
 - [IMPLEMENTED — NOT VERIFIED] Dashboard and application tests verify the resume card contract and ensure the summary contains labels/counts only, not learner responses.
-- Workflow 47492932859 is validating these changes; verify its final result before marking either slice tested.
+- Workflow 47493066081 is validating the corrected test harness and these changes; verify its final result before marking either slice tested.
 - Native SQLite migration, force-stop/relaunch, corruption and lifecycle checks remain deferred under AND-06/AND-07.
 - Product boundary: sample completion remains navigation state only, not assessment evidence, competency evidence, score, mastery or CEFR placement.
