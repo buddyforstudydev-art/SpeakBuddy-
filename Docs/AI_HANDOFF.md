@@ -1164,3 +1164,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Regression suite: `npm run test:lesson-attempt-repository`, registered in `.github/workflows/android-foundation.yml`.
 - Workflow 47491353860 is validating the branch. Do not report FE-19 as tested until it completes successfully.
 - The learner lesson-player UI is not yet wired to the repository. Android migration, process-restart and interruption checks remain device-only deferred work.
+
+## Active continuation — FE-19 lesson preview persistence integration (5 December 2026)
+
+- Current branch: `feat/android-frontend-foundation`; do not merge to `main` or deploy without explicit approval.
+- Added SQLite schema v2, `src/data/lessonAttemptRepository.ts`, `src/application/lessonAttempt.ts`, and player integration in `app/lesson/player/[lessonId].tsx`.
+- The six-activity sample preview now opens/resumes a local attempt and persists activity/attempt lifecycle state. Sample text and selected choices remain in component memory only.
+- Repository and application integration tests are registered as `test:lesson-attempt-repository` and `test:lesson-attempt-application`; the learner-experience contract test now asserts the persistence boundary.
+- Workflow `47492289247` failed TypeScript because the UI spread a discriminated union from `createLessonPreviewSession`. The code was corrected by narrowing the active session in `createActiveLessonSession`; latest correction commit `6038fc95a0d0011dc203e387fd268cad6bbf0721`. Further UI copy/contract assertions were added afterward.
+- A corrected full CI result has not yet been observed. Do not mark FE-19 TESTED until CI passes.
+- Next: verify the current branch's full Android foundation workflow; fix any test/lint/build failures; then continue with persisted attempt recovery and tests. Keep physical SQLite migration, force-stop/relaunch and interruption checks in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Product boundary: preview completion is not learning evidence, a score, mastery or CEFR placement. No raw answer/transcript/audio is persisted.
