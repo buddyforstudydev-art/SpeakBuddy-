@@ -613,17 +613,17 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Added an application service and connected the six-activity sample player to open/resume attempts and persist activity/attempt lifecycle transitions.
 - Sample response text and selected choices remain temporary. Preview completion is not assessment or competency evidence.
 - Repository and application integration regression suites are registered in CI.
-- Workflow 47492289247 failed TypeScript at the preview-session union narrowing; corrected in commit `6038fc95a0d0011dc203e387fd268cad6bbf0721`. The corrected full CI result is pending.
+- Workflow 47492289247 failed TypeScript at the preview-session union narrowing; corrected in commit `6038fc95a0d0011dc203e387fd268cad6bbf0721`. The corrected full CI result is pending; no run is associated with the latest source commits.
 - Native SQLite migration, force-stop/relaunch and process-interruption behavior remain Android device gates.
 
 ## FE-19 — lesson-attempt persistence and preview integration (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47492289247 is validating the current source.
+**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47492289247 failed before the latest corrections; no CI run has yet validated the latest source commits.
 
 - Added SQLite schema migration v2 with lesson-attempt snapshots and append-only event records.
 - Added a typed local repository with transactional event/snapshot updates, duplicate-event idempotency, resumable-attempt lookup and explicit persisted-field allowlists.
-- Added an application service to open/resume the six-activity sample lesson and persist activity-start, activity-completion and attempt-completion lifecycle events.
+- Added an application service to open/resume the six-activity sample lesson and persist activity-start, activity-completion and attempt-completion lifecycle events. It rejects out-of-order transitions and validates the next activity against the saved sequence.
 - Connected the sample lesson player to the local attempt service. On reopening, the player restores its activity position; sample response text and selected choices remain transient and are never persisted.
-- Added focused repository and application integration regression suites to the Android foundation CI workflow.
+- Added focused repository and application integration regression suites to the Android foundation CI workflow. Application tests cover stale definitions, invalid ordering and recovery after a simulated process stop between activity lifecycle commits.
 - Preview completion is not assessment evidence, competency evidence, mastery, a score or CEFR placement. The summary remains a sample preview.
 - Android SQLite migration, force-stop/relaunch and lifecycle interruption checks remain device gates under AND-06/AND-07.
