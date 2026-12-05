@@ -1062,3 +1062,31 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - [TESTED] Artifact `speakbuddy-android-debug` uploaded (58,903,658 bytes), SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; expires 12 December 2026.
 - [DEFERRED] Android install/cold launch, keyboard, TalkBack, 200% font scale, visual checks and real-device Back behavior remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 - FE-18 is closed for source and automated CI acceptance only; it does not make the preview a production lesson engine.
+
+
+## FE-24 — Local lesson-attempt persisted-state validation
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+
+### Ordered subtasks
+1. [TESTED] Inspect lifecycle types, repository, schema-v2 behavior, existing tests and recovery specification.
+2. [IMPLEMENTED — NOT VERIFIED] Add strict exact-field validation for persisted attempt snapshots, timestamps, identifiers, statuses, nested activities, assessment IDs and event receipts.
+3. [IMPLEMENTED — NOT VERIFIED] Replay receipt fingerprints through the existing lifecycle reducer and require the reconstructed snapshot to match the stored state.
+4. [IMPLEMENTED — NOT VERIFIED] Route load, append, resumable-list and recent-history reads through the validator; malformed values produce safe DATABASE_CORRUPT application errors.
+5. [IMPLEMENTED — NOT VERIFIED] Add tests for valid lifecycle snapshots, invalid shape/status/timestamps/current activity, receipt tampering, malformed JSON, safe error envelopes and no writes/deletes on corrupt reads.
+6. [TESTED] Focused repository suite, TypeScript, ESLint, all configured regression suites, Android export and web export passed in workflow 47522196911.
+7. [IN PROGRESS] Gradle debug APK assembly. Expo Prebuild and native module autolinking passed; APK assembly and artifact upload are not yet verified.
+8. [NOT STARTED] After terminal CI outcome, close or correct FE-24 status and update tracking documents with exact artifact evidence.
+
+### Acceptance criteria
+- Existing valid schema-v2 snapshots created by the lifecycle reducer continue to parse.
+- Invalid stored values are rejected before application/UI use.
+- Read validation never modifies, resets, deletes or silently skips a corrupt record.
+- Returned error contains only a safe DATABASE_CORRUPT classification and allowlisted feature context.
+- Existing schema, idempotency, lifecycle semantics and preview-only product boundary remain unchanged.
+
+### Verification evidence
+- Source commit: d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e.
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911
+- [TESTED] TypeScript, ESLint, focused repository tests, full configured regression suite, Android export, web export, Expo Prebuild and native module autolinking.
+- [IN PROGRESS] Gradle debug APK assembly and artifact upload.
