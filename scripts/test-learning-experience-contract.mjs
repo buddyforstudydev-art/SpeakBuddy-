@@ -19,6 +19,10 @@ test('Today uses local goal data and a preview recommendation without fabricated
   assert.match(today, /getTodayLearningPreview/);
   assert.match(today, /snapshot\.suggestedLesson/);
   assert.match(today, /snapshot\.note/);
+  assert.match(today, /getResumableLessonPreview/);
+  assert.match(today, /CONTINUE WHERE YOU LEFT OFF/);
+  assert.match(today, /Continue sample lesson/);
+  assert.match(today, /Saved on this device/);
   assert.match(today, /dailyMinutes/);
   assert.doesNotMatch(today, /ProgressBar/);
   assert.doesNotMatch(today, /streak|weekly minutes|words reviewed/i);
