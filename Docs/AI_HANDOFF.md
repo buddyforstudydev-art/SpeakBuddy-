@@ -1238,3 +1238,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-24 remains IMPLEMENTED — NOT VERIFIED until workflow 47522196911 completes successfully.
 - Next: inspect terminal workflow result. Correct any genuine test/build issue. After full workflow success, update the task, implementation status, changelog, backlog, frontend matrix and this handoff with exact artifact evidence. Physical Android SQLite restart/TalkBack/font-scale/PCM device tests remain deferred.
 - Do not merge, deploy, delete branches or begin Phase 2 Debate/Group Discussion before BL-31/P2-01 approval.
+
+
+
+## Next queued task after FE-24 — FE-25 (5 December 2026)
+
+- FE-24 source commit: d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e.
+- FE-24 workflow 47522196911 has passed 56 steps, including TypeScript, ESLint, all configured regression tests, Android/web exports, Expo Prebuild and native speech-module autolinking. Last observed status: Gradle debug APK assembly in progress; no artifact uploaded and no failure reported.
+- Do not push source changes while this same-branch workflow remains active because the workflow concurrency group cancels the previous run on a new source push.
+- Once the run is terminal, finish FE-24 verification/documentation first.
+- Next planned task: FE-25 — safe async-resource errors and corruption-aware Progress recovery. The current `useAsyncResource` discards rejection details, so Progress cannot distinguish terminal `DATABASE_CORRUPT` from retryable read errors and always displays Retry. FE-25 will preserve only validated safe ApplicationError envelopes, remove Retry for terminal corruption, retain retry for unknown/transient errors, and add focused contracts. Branch checklist contains the ordered plan and acceptance criteria.
+- No raw exceptions, SQL/JSON contents or learner response data may enter UI state. Do not add automatic database repair, reset, export or cloud recovery.
