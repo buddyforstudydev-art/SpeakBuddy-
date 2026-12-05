@@ -1182,3 +1182,12 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - `app/(tabs)/learn.tsx` now displays a Continue sample lesson card when an unfinished preview exists, and routes to the player which restores the saved position.
 - Added application regression coverage and learner-experience contract assertions. Workflow 47492932859 failed in the repository test harness because the new default SQLite provider import was not mocked. The harness was corrected in commit `72de5d60e24dd4c55705cd8964384de14294b5d1`; a fresh CI run is pending.
 - Do not mark tested until workflow 47493170277 validates the corrected test harness and the latest source. Android SQLite force-stop/relaunch and migration validation remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+## FE-21 continuation — explicit sample-attempt abandonment (5 December 2026)
+
+- Added `abandonLessonPreviewAttempt` to `src/application/lessonAttempt.ts`. It only accepts active/interrupted `preview-v1` attempts and records the existing `attempt_abandoned` lifecycle event.
+- The lesson player now presents a confirmation dialog and **End this attempt** action. Cancel preserves the current session; confirm ends the attempt and returns to lesson detail.
+- Abandoned attempts are terminal and excluded from the resumable query. Reopening the lesson creates a new attempt ID; attempt history is retained.
+- Added application tests for active/interrupted abandonment, repeat-abandon rejection, completed-attempt protection and fresh attempt creation, plus a UI contract assertion.
+- Workflow `47493170277` passed TypeScript, ESLint, FE-19/FE-20 focused tests, all configured regression tests, Android/web exports, Expo Prebuild and speech-module autolinking, but was cancelled during Gradle APK assembly after later branch pushes. Do not count it as a completed build verification.
+- Next: obtain a fresh full Android foundation run on the current branch head, fix any failures, then continue learner progress read-model integration. Keep SQLite force-stop/relaunch and migration checks deferred under `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
