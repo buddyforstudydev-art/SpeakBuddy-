@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { TextInput, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -16,26 +16,33 @@ import {
   checkSampleSentenceAnswer,
   type DemoActivity,
 } from '@/application/learningPreview';
+import {
+  advanceLessonPreviewActivity,
+  canSubmitLessonPreviewActivity,
+  createLessonPreviewSession,
+  getLessonPreviewActionLabel,
+  selectLessonPreviewChoice,
+  shouldAdvanceLessonPreviewActivity,
+  submitLessonPreviewActivity,
+  updateLessonPreviewResponse,
+  type LessonPreviewSessionState,
+} from '@/application/lessonPreviewSession';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
-
-function activityActionLabel(activity: DemoActivity, readyForNext: boolean): string {
-  if (readyForNext) return 'Continue to next activity';
-  if (activity.type === 'repeat' || activity.type === 'read-aloud') return 'Continue text preview';
-  if (activity.type === 'sentence-completion' || activity.type === 'listen-and-pick') return 'Check sample answer';
-  if (activity.type === 'quick-fire-qa') return 'Show sample response';
-  return 'Preview my reply';
-}
 
 export default function LessonPlayerScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const { colors } = useSpeakBuddyTheme();
   const lesson = getLessonPreview(lessonId);
-  const [activityIndex, setActivityIndex] = useState(0);
-  const [answer, setAnswer] = useState('');
-  const [choiceId, setChoiceId] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState<string | null>(null);
-  const [readyForNext, setReadyForNext] = useState(false);
+  const [session, setSession] = useState<LessonPreviewSessionState | null>(
+    () => lesson ? createLessonPreviewSession(lesson.id, lesson.activities.length) : null,
+  );
+  const actionLocked = useRef(false);
+
+  useEffect(() => {
+    setSession(lesson ? createLessonPreviewSession(lesson.id, lesson.activities.length) : null);
+    actionLocked.current = false;
+  }, [lessonId]);
 
   if (!lesson) {
     return (
@@ -51,76 +58,82 @@ export default function LessonPlayerScreen() {
     );
   }
 
-  const activeLesson = lesson;
-  const activity = activeLesson.activities[activityIndex];
-  const activityLabel = activity.type.replaceAll('-', ' ').toUpperCase();
-  const canCheck = activity.type === 'listen-and-pick'
-    ? Boolean(choiceId)
-    : answer.trim().length > 0;
-
-  function checkAnswer() {
-    if (activity.type === 'sentence-completion') {
-      const correct = checkSampleSentenceAnswer(answer, activity.acceptedAnswers ?? []);
-      setFeedback(correct
-        ? 'That completes this sample sentence. This simple text check is not a proficiency score.'
-        : `Try “${activity.acceptedAnswers?.[0] ?? 'the example word'}” in the blank. This is only a sample exercise.`);
-      setReadyForNext(correct);
-      return;
-    }
-
-    if (activity.type === 'listen-and-pick') {
-      const correct = choiceId === activity.correctChoiceId;
-      setFeedback(correct
-        ? 'That matches the meaning of the sample transcript.'
-        : 'Read the sample transcript again. The speaker says they come from Jaipur.');
-      setReadyForNext(true);
-      return;
-    }
-
-    if (activity.type === 'quick-fire-qa') {
-      setFeedback('Your text is visible only in this temporary preview. It is not saved, sent or evaluated.');
-      setReadyForNext(true);
-      return;
-    }
-
-    if (activity.type === 'guided-dialogue') {
-      setFeedback('Your reply is ready for the preview. No AI model is connected to generate a response.');
-      setReadyForNext(true);
-    }
+  if (!session || session.status === 'completed') {
+    return (
+      <Screen>
+        <StatePanel
+          state="notice"
+          title="Sample preview finished"
+          description="Opening the sample summary."
+          actionLabel="View summary"
+          onAction={() => router.replace(`/lesson/summary/${lesson.id}`)}
+        />
+      </Screen>
+    );
   }
 
-  function advance() {
-    if (activityIndex >= activeLesson.activities.length - 1) {
-      router.replace(`/lesson/summary/${activeLesson.id}`);
-      return;
-    }
-    setActivityIndex((index) => index + 1);
-    setAnswer('');
-    setChoiceId(null);
-    setFeedback(null);
-    setReadyForNext(false);
+  const activity: DemoActivity | undefined = lesson.activities[session.activityIndex];
+  if (!activity) {
+    return (
+      <Screen>
+        <StatePanel
+          state="error"
+          title="This activity is unavailable"
+          description="The sample activity list changed. Return to the lesson details and start again."
+          actionLabel="Return to lesson"
+          onAction={() => router.replace(`/lesson/${lesson.id}`)}
+        />
+      </Screen>
+    );
   }
 
   function handlePrimaryAction() {
-    if (readyForNext || activity.type === 'repeat' || activity.type === 'read-aloud') {
-      advance();
-    } else {
-      checkAnswer();
+    if (actionLocked.current || session.status !== 'active') return;
+    actionLocked.current = true;
+
+    if (shouldAdvanceLessonPreviewActivity(session, activity)) {
+      const next = advanceLessonPreviewActivity(session, activity, lesson.activities.length);
+      if (next.status === 'completed') {
+        router.replace(`/lesson/summary/${lesson.id}`);
+        return;
+      }
+      setSession(next);
+      return;
     }
+
+    if (canSubmitLessonPreviewActivity(session, activity)) {
+      const next = submitLessonPreviewActivity(session, activity, checkSampleSentenceAnswer);
+      if (next !== session) {
+        setSession(next);
+        return;
+      }
+    }
+
+    actionLocked.current = false;
+  }
+
+  function updateResponse(response: string) {
+    setSession((current) => current ? updateLessonPreviewResponse(current, response) : current);
+  }
+
+  function selectChoice(choiceId: string) {
+    setSession((current) => current
+      ? selectLessonPreviewChoice(current, activity, choiceId)
+      : current);
   }
 
   return (
-    <Screen>
+    <Screen testID="lesson-preview-player">
       <PrimaryButton
         size="compact"
         label="Exit preview"
         variant="ghost"
-        onPress={() => router.replace(`/lesson/${activeLesson.id}`)}
+        onPress={() => router.replace(`/lesson/${lesson.id}`)}
         accessibilityLabel="Exit sample lesson preview"
       />
 
       <ScreenHeader
-        eyebrow={`ACTIVITY ${activityIndex + 1} OF ${activeLesson.activities.length} · ${activityLabel}`}
+        eyebrow={`ACTIVITY ${session.activityIndex + 1} OF ${lesson.activities.length} · ${activity.type.replaceAll('-', ' ').toUpperCase()}`}
         title={activity.title}
         description={activity.instruction}
         trailing={
@@ -132,8 +145,8 @@ export default function LessonPlayerScreen() {
       />
 
       <ProgressBar
-        value={((activityIndex + 1) / activeLesson.activities.length) * 100}
-        label={`Preview step ${activityIndex + 1} of ${activeLesson.activities.length}`}
+        value={((session.activityIndex + 1) / lesson.activities.length) * 100}
+        label={`Preview step ${session.activityIndex + 1} of ${lesson.activities.length}`}
         showValue={false}
         height={6}
       />
@@ -155,13 +168,17 @@ export default function LessonPlayerScreen() {
         ) : null}
 
         {activity.type === 'listen-and-pick' ? (
-          <View style={styles.choices} accessibilityRole="radiogroup">
+          <View
+            style={styles.choices}
+            accessibilityRole="radiogroup"
+            accessibilityLabel="Choose the meaning of the sample transcript"
+          >
             {activity.choices?.map((choice) => (
               <OptionCard
                 key={choice.id}
                 label={choice.label}
-                selected={choiceId === choice.id}
-                onPress={() => { setChoiceId(choice.id); setFeedback(null); setReadyForNext(false); }}
+                selected={session.selectedChoiceId === choice.id}
+                onPress={() => selectChoice(choice.id)}
               />
             ))}
           </View>
@@ -171,13 +188,14 @@ export default function LessonPlayerScreen() {
           <View style={styles.inputGroup}>
             <AppText variant="bodySmall" style={{ fontWeight: '700' }}>YOUR SAMPLE RESPONSE</AppText>
             <TextInput
-              value={answer}
-              onChangeText={(value) => { setAnswer(value); setFeedback(null); setReadyForNext(false); }}
+              value={session.response}
+              onChangeText={updateResponse}
               placeholder={activity.type === 'sentence-completion' ? 'Type the missing word' : 'Write a short response'}
               placeholderTextColor={colors.tertiary}
               accessibilityLabel="Your sample response"
               multiline={activity.type !== 'sentence-completion'}
               textAlignVertical={activity.type === 'sentence-completion' ? 'center' : 'top'}
+              returnKeyType={activity.type === 'sentence-completion' ? 'done' : 'default'}
               maxLength={280}
               style={[
                 styles.textInput,
@@ -190,10 +208,16 @@ export default function LessonPlayerScreen() {
           </View>
         ) : null}
 
-        {feedback ? (
-          <GlassCard variant="soft" style={styles.feedback}>
+        {session.feedback ? (
+          <GlassCard
+            variant="soft"
+            style={styles.feedback}
+            accessible
+            accessibilityRole="text"
+            accessibilityLiveRegion="polite"
+          >
             <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.gold} />
-            <AppText variant="bodySmall">{feedback}</AppText>
+            <AppText variant="bodySmall">{session.feedback.message}</AppText>
           </GlassCard>
         ) : null}
       </GlassCard>
@@ -201,14 +225,9 @@ export default function LessonPlayerScreen() {
       <View style={styles.footer}>
         <PrimaryButton
           size="large"
-          label={activityActionLabel(activity, readyForNext)}
+          label={getLessonPreviewActionLabel(session, activity, lesson.activities.length)}
           onPress={handlePrimaryAction}
-          disabled={
-            !readyForNext &&
-            activity.type !== 'repeat' &&
-            activity.type !== 'read-aloud' &&
-            !canCheck
-          }
+          disabled={!shouldAdvanceLessonPreviewActivity(session, activity) && !canSubmitLessonPreviewActivity(session, activity)}
         />
         <AppText variant="caption" muted style={styles.disclaimer}>
           Sample responses are temporary and are not saved, uploaded or used to estimate English proficiency.
@@ -228,5 +247,4 @@ const styles = StyleSheet.create({
   textInput: { minHeight: 56, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: 17, lineHeight: 25 },
   feedback: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   footer: { gap: spacing.sm },
-  disclaimer: { textAlign: 'center' },
 });
