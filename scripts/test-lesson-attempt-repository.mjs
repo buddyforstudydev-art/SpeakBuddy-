@@ -173,10 +173,16 @@ test('lists only resumable attempts and returns an empty result when none exist'
 
 test('does not create a transcript, audio URI or score field in persisted snapshots', async () => {
   const { repository, database } = setup();
-  await repository.startAttempt(definition);
+  await repository.startAttempt({ ...definition, transcript: 'must-not-persist', audioUri: 'file://private-audio' });
+  await repository.appendEvent(definition.attemptId, {
+    type: 'activity_started', eventId: 'privacy-event',
+    occurredAt: '2026-12-05T10:01:00Z', activityId: 'intro',
+    transcript: 'must-not-persist', audioUri: 'file://private-audio', score: 100,
+  });
   const row = database.attempts.get(definition.attemptId);
-  const serialized = row.snapshot_json + row.definition_json;
-  assert.equal(serialized.includes('transcript'), false);
+  const event = [...database.events.values()][0];
+  const serialized = row.snapshot_json + row.definition_json + event.payloadJson;
+  assert.equal(serialized.includes('must-not-persist'), false);
   assert.equal(serialized.includes('audioUri'), false);
   assert.equal(serialized.includes('"score"'), false);
 });
