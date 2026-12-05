@@ -942,3 +942,35 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - [BLOCKED] First workflow attempt `47398214209` found a TypeScript narrowing error in the optional `feature` context field.
 - [IMPLEMENTED — NOT VERIFIED] Corrected the runtime guard's narrowing to the non-nullable feature union in commit `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`.
 - [TESTED] Corrected workflow `47398390133` succeeded, including the application-result test, complete configured suite, Android packaging and artifact upload.
+
+
+---
+
+## FE-17 — Atomic onboarding completion persistence — 5 December 2026
+
+**Status:** IN PROGRESS  
+**Scope:** Make the existing, approved learner-profile onboarding completion write atomic. Preserve the current schema, onboarding answers, validation and local-only behavior. No new tables or retention policy.
+
+### Ordered subtasks
+
+1. [TESTED] Inspect the current learner-profile repository, schema version 1, onboarding validation and database transaction API.
+2. [IN PROGRESS] Refactor onboarding draft persistence into a repository-private helper that accepts the already-open database connection.
+3. [NOT STARTED] Execute the draft upsert and `onboarding_completed` state update in one SQLite transaction during `completeOnboarding`.
+4. [NOT STARTED] Keep standalone draft saves as one atomic SQL upsert and preserve their current behavior.
+5. [NOT STARTED] Add isolated repository tests for successful transaction commit, failure rollback, single-connection use and invalid-draft rejection before database access.
+6. [NOT STARTED] Register the focused suite in the Android foundation workflow and run TypeScript, ESLint, all regression tests, Expo exports, Prebuild, native autolinking and APK assembly.
+7. [NOT STARTED] Synchronize implementation status, changelog and handoff with actual CI evidence.
+
+### Acceptance criteria
+
+- Completing onboarding persists all five answers and the completion marker in one transaction on the same SQLite connection.
+- A failure during either write rejects the operation and the transaction rolls back both changes.
+- Invalid onboarding drafts are rejected before opening the database.
+- Saving a draft without completing onboarding remains a single upsert and does not set the completion marker.
+- No schema migration, new table, new dependency, remote service or learner-data field is introduced.
+- No partial success is reported when completion persistence fails.
+
+### Validation boundary
+
+- Automated repository tests use a deterministic fake database/transaction harness; they do not replace native SQLite QA.
+- Force-stop, process-kill, WAL and real SQLite rollback checks remain deferred to AND-06/AND-07 in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
