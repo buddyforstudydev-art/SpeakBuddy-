@@ -44,11 +44,13 @@ function createFakeDatabase({ failCompletionUpdate = false } = {}) {
     async runAsync(sql, ...args) {
       calls.push({ kind: 'query', sql, args, inTransaction });
       if (sql.startsWith('INSERT INTO learner_profile')) {
-        state = {
+        const updatedFields = {
           goal: args[0], goal_detail: args[1], deadline: args[2], daily_minutes: args[3],
           native_language_code: args[4], native_language_name: args[5],
-          speaking_comfort: args[6], onboarding_completed: 0,
+          speaking_comfort: args[6],
         };
+        if (state) Object.assign(state, updatedFields);
+        else state = { ...updatedFields, onboarding_completed: 0 };
         return;
       }
       if (sql.startsWith('UPDATE learner_profile SET onboarding_completed = 1')) {
@@ -127,4 +129,19 @@ test('invalid onboarding is rejected before opening the database', async () => {
     /Complete all five onboarding answers/,
   );
   assert.equal(connectionRequests, 0);
+});
+
+
+test('saving a later draft does not clear an existing completion marker', async () => {
+  const database = createFakeDatabase();
+  const createRepository = loadRepository(async () => database);
+  const repository = createRepository(async () => database);
+
+  await repository.completeOnboarding(completeDraft);
+  database.getCalls().length = 0;
+  await repository.saveOnboardingDraft({ ...completeDraft, dailyMinutes: 15 });
+
+  assert.equal(database.getState().onboarding_completed, 1);
+  assert.equal(database.getState().daily_minutes, 15);
+  assert.deepEqual(database.getCalls().map((call) => call.kind), ['query']);
 });
