@@ -126,3 +126,11 @@ All dates use the project team's local working date. This file records material 
 - Added strict persisted-field allowlists to prevent transcript, audio URI, raw answer and score fields from entering lesson-attempt storage.
 - Added repository regression tests and registered the suite in the Android foundation CI workflow.
 - Status at documentation time: source implemented; CI and native Android persistence/restart verification pending. The learner-facing lesson preview remains disconnected from this repository.
+
+## 2026-12-05 — FE-19 lesson-attempt persistence and player integration
+
+- Connected the sample lesson player to a local SQLite-backed attempt service. New attempts start at the first activity; active/interrupted attempts resume at the current activity.
+- Persisted only lesson/activity identifiers and lifecycle events. Sample response text and selected choices remain in memory and are excluded from the database field allowlists.
+- Activity completion and final preview completion are recorded locally. This is navigation/preview state only, not assessed learning evidence or learner proficiency.
+- Added repository and application integration regression suites and registered both in GitHub Actions.
+- Automated CI validation and Android force-stop/relaunch acceptance are pending; see AND-06/AND-07.
