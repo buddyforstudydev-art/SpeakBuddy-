@@ -14,6 +14,9 @@
 
 - FRONTEND_COMPLETION_MATRIX.md — screen-by-screen MVP implementation status, integration boundaries, test evidence and remaining production/device gates.
 
+## Phase 2 planning
+- PHASE_2_DEBATE_AND_GROUP_DISCUSSION_PRODUCT_BRIEF.md — planning brief for Phase 2 AI Debate and simulated AI Group Discussion; proposed flows, defaults, architecture, safety, dependencies and open decisions.
+
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
 - AI_HANDOFF.md — instructions and verified next task for the next development session.
