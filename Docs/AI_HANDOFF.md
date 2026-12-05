@@ -1278,3 +1278,12 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-25 is TESTED at source/automated-CI level. Device acceptance remains deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 - Initial test failure was cross-realm prototype identity; the normalizer and assertion were corrected, and the complete corrected workflow passed.
 - Next: bounded source-side gap audit against the authoritative product pack. Do not start unapproved AI/runtime/content or Phase 2 Debate/GD work. Keep Android Studio work in the deferred log. Do not merge, deploy or delete branches without approval.
+
+
+## Next source task — FE-26 (5 December 2026)
+
+- FE-25 is TESTED at source/automated-CI level: workflow `47524747556` SUCCESS; APK artifact `15935213691` uploaded.
+- Next task is FE-26: strict runtime validation of persisted learner-profile rows in the existing SQLite schema before application/UI use.
+- Checklist and acceptance criteria are recorded at the end of `Docs/tasks/feat-android-frontend-foundation.md`; backlog item BL-39 is NOT STARTED.
+- Scope excludes schema migration, database reset/repair, cloud sync, export/deletion, AI/runtime integrations and Phase 2 Debate/GD.
+- Keep Android Studio/device acceptance in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`. Do not merge, deploy or delete branches without approval.
