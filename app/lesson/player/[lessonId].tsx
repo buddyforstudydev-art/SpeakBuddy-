@@ -31,6 +31,18 @@ import {
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
+function createActiveLessonSession(
+  lessonId: string,
+  activityCount: number,
+  activityIndex: number,
+): Extract<LessonPreviewSessionState, { status: 'active' }> {
+  const session = createLessonPreviewSession(lessonId, activityCount);
+  if (session.status !== 'active') {
+    throw new Error('A lesson preview must begin in the active state.');
+  }
+  return { ...session, activityIndex };
+}
+
 export default function LessonPlayerScreen() {
   const { lessonId } = useLocalSearchParams<{ lessonId: string }>();
   const { colors } = useSpeakBuddyTheme();
@@ -74,10 +86,11 @@ export default function LessonPlayerScreen() {
           (activity) => activity.activityId === attempt.currentActivityId,
         );
         setAttemptId(attempt.attemptId);
-        setSession({
-          ...createLessonPreviewSession(lessonKey, lessonActivityCount),
-          activityIndex: Math.max(0, currentIndex),
-        });
+        setSession(createActiveLessonSession(
+          lessonKey,
+          lessonActivityCount,
+          Math.max(0, currentIndex),
+        ));
       })
       .catch(() => {
         if (active) setPersistenceError(true);
@@ -204,10 +217,11 @@ export default function LessonPlayerScreen() {
               (item) => item.activityId === restored.currentActivityId,
             );
             setAttemptId(restored.attemptId);
-            setSession({
-              ...createLessonPreviewSession(activeLesson.id, activeLesson.activities.length),
-              activityIndex: Math.max(0, restoredIndex),
-            });
+            setSession(createActiveLessonSession(
+              activeLesson.id,
+              activeLesson.activities.length,
+              Math.max(0, restoredIndex),
+            ));
             setPersistenceError(false);
           }).catch(() => {
             setPersistenceError(true);
