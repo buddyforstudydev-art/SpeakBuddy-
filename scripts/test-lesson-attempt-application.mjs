@@ -206,12 +206,9 @@ test('abandons an active sample attempt and removes it from resumable attempts',
   assert.ok(abandoned.abandonedAt);
   assert.equal(abandoned.currentActivityId, 'greeting');
   assert.deepEqual(await service.getResumableLessonPreview(), null);
-  await assert.rejects(
-    service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']).then((attempt) => {
-      if (attempt.attemptId === started.attemptId) throw new Error('Abandoned attempt was resumed.');
-    }),
-    /Abandoned attempt was resumed/,
-  );
+  const restarted = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  assert.notEqual(restarted.attemptId, started.attemptId);
+  assert.equal(restarted.status, 'in_progress');
 });
 
 test('abandons an interrupted sample attempt and rejects repeated abandonment', async () => {
