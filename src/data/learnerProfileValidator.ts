@@ -1,0 +1,108 @@
+import { createApplicationError } from '../domain/applicationError';
+import type {
+  DailyMinutes,
+  LearningDeadline,
+  LearningGoal,
+  OnboardingDraft,
+  SpeakingComfort,
+} from './onboarding';
+
+export type PersistedLearnerProfileRow = Readonly<{
+  goal: unknown;
+  goal_detail: unknown;
+  deadline: unknown;
+  daily_minutes: unknown;
+  native_language_code: unknown;
+  native_language_name: unknown;
+  speaking_comfort: unknown;
+  onboarding_completed: unknown;
+  diagnostic_status: unknown;
+}>;
+
+const ROW_KEYS = [
+  'goal', 'goal_detail', 'deadline', 'daily_minutes',
+  'native_language_code', 'native_language_name', 'speaking_comfort',
+  'onboarding_completed', 'diagnostic_status',
+] as const;
+
+const GOALS: readonly LearningGoal[] = ['everyday', 'education', 'interviews', 'work', 'fluency', 'other'];
+const DEADLINES: readonly LearningDeadline[] = ['asap', 'one_month', 'three_months', 'six_months', 'none'];
+const DAILY_MINUTES: readonly DailyMinutes[] = [5, 10, 15, 20, 30];
+const COMFORT: readonly SpeakingComfort[] = [
+  'not_speaking', 'words_only', 'simple_sentences', 'short_conversation', 'hesitant', 'comfortable',
+];
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isNullableEnum<T extends string>(value: unknown, values: readonly T[]): value is T | null {
+  return value === null || (typeof value === 'string' && values.includes(value as T));
+}
+
+function isNullableText(value: unknown, maxLength: number): value is string | null {
+  return value === null || (typeof value === 'string' && value.length <= maxLength);
+}
+
+function isLanguageCode(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && (value === 'other' || /^[a-z]{2,3}$/.test(value)));
+}
+
+function isLanguageName(value: unknown): value is string | null {
+  return value === null || (typeof value === 'string' && value.trim().length > 0 && value.length <= 100);
+}
+
+export function isPersistedLearnerProfileRow(value: unknown): value is PersistedLearnerProfileRow {
+  if (!isRecord(value)) return false;
+  const keys = Object.keys(value);
+  if (keys.length !== ROW_KEYS.length || keys.some((key) => !ROW_KEYS.includes(key as typeof ROW_KEYS[number]))) {
+    return false;
+  }
+  if (!isNullableEnum(value.goal, GOALS)) return false;
+  if (!isNullableText(value.goal_detail, 500)) return false;
+  if (!isNullableEnum(value.deadline, DEADLINES)) return false;
+  if (value.daily_minutes !== null && !DAILY_MINUTES.includes(value.daily_minutes as DailyMinutes)) return false;
+  if (!isLanguageCode(value.native_language_code) || !isLanguageName(value.native_language_name)) return false;
+  if ((value.native_language_code === null) !== (value.native_language_name === null)) return false;
+  if (!isNullableEnum(value.speaking_comfort, COMFORT)) return false;
+  if (value.onboarding_completed !== 0 && value.onboarding_completed !== 1) return false;
+  if (value.diagnostic_status !== 'not_started' && value.diagnostic_status !== 'deferred') return false;
+  if (
+    value.onboarding_completed === 1 &&
+    (!value.goal || !value.deadline || !value.daily_minutes || !value.native_language_code || !value.speaking_comfort)
+  ) return false;
+  return true;
+}
+
+export function parsePersistedLearnerProfileRow(value: unknown): {
+  draft: OnboardingDraft;
+  onboardingCompleted: boolean;
+  diagnosticStatus: 'not_started' | 'deferred';
+} {
+  if (!isPersistedLearnerProfileRow(value)) {
+    throw createApplicationError({
+      code: 'DATABASE_CORRUPT',
+      category: 'database',
+      recoverability: 'terminal_for_feature',
+      retryable: false,
+      correlationId: 'learner-profile-row',
+      safeMessageKey: 'storage.learnerProfileCorrupt',
+      context: { feature: 'profile' },
+    });
+  }
+
+  return {
+    draft: {
+      goal: value.goal as LearningGoal | null,
+      goalDetail: value.goal_detail ?? '',
+      deadline: value.deadline as LearningDeadline | null,
+      dailyMinutes: value.daily_minutes as DailyMinutes | null,
+      nativeLanguage: value.native_language_code && value.native_language_name
+        ? { code: value.native_language_code, name: value.native_language_name }
+        : null,
+      speakingComfort: value.speaking_comfort as SpeakingComfort | null,
+    },
+    onboardingCompleted: value.onboarding_completed === 1,
+    diagnosticStatus: value.diagnostic_status as 'not_started' | 'deferred',
+  };
+}
