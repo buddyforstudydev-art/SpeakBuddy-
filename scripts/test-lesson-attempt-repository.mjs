@@ -39,12 +39,15 @@ class MemoryDatabase {
     return row ? { snapshot_json: row.snapshot_json } : null;
   }
 
-  async getAllAsync(sql) {
+  async getAllAsync(sql, ...params) {
     if (!sql.includes('FROM lesson_attempts')) throw new Error('Unexpected SELECT: ' + sql);
-    return [...this.attempts.values()]
-      .filter((row) => row.status === 'in_progress' || row.status === 'interrupted')
-      .sort((a, b) => b.last_event_at.localeCompare(a.last_event_at))
-      .map((row) => ({ snapshot_json: row.snapshot_json }));
+    let rows = [...this.attempts.values()];
+    if (sql.includes('WHERE status IN')) {
+      rows = rows.filter((row) => row.status === 'in_progress' || row.status === 'interrupted');
+    }
+    rows.sort((a, b) => b.last_event_at.localeCompare(a.last_event_at));
+    if (sql.includes('LIMIT ?')) rows = rows.slice(0, Number(params[0]));
+    return rows.map((row) => ({ snapshot_json: row.snapshot_json }));
   }
 
   async runAsync(sql, ...values) {
@@ -196,4 +199,30 @@ test('rejects missing attempts and duplicate attempt identifiers', async () => {
   }), /does not exist/);
   await repository.startAttempt(definition);
   await assert.rejects(repository.startAttempt(definition), /UNIQUE constraint/);
+});
+
+test('lists recent history across active and terminal states with a bounded limit', async () => {
+  const { repository } = setup();
+  const singleActivity = { ...definition, activities: [{ id: 'only', required: true }] };
+  await repository.startAttempt({ ...singleActivity, attemptId: 'attempt-completed-history', startedAt: '2026-12-05T10:00:00Z' });
+  await repository.appendEvent('attempt-completed-history', {
+    type: 'activity_started', eventId: 'history-start', occurredAt: '2026-12-05T10:01:00Z', activityId: 'only',
+  });
+  await repository.appendEvent('attempt-completed-history', {
+    type: 'activity_completed', eventId: 'history-activity-complete', occurredAt: '2026-12-05T10:02:00Z', activityId: 'only',
+  });
+  await repository.appendEvent('attempt-completed-history', {
+    type: 'attempt_completed', eventId: 'history-attempt-complete', occurredAt: '2026-12-05T10:03:00Z',
+  });
+  await repository.startAttempt({ ...singleActivity, attemptId: 'attempt-abandoned-history', startedAt: '2026-12-05T10:04:00Z' });
+  await repository.appendEvent('attempt-abandoned-history', {
+    type: 'attempt_abandoned', eventId: 'history-abandon', occurredAt: '2026-12-05T10:05:00Z',
+  });
+  await repository.startAttempt({ ...singleActivity, attemptId: 'attempt-active-history', startedAt: '2026-12-05T10:06:00Z' });
+
+  const recentTwo = await repository.listRecentAttempts(2);
+  assert.deepEqual(recentTwo.map((item) => item.attemptId), ['attempt-active-history', 'attempt-abandoned-history']);
+  const allHistory = await repository.listRecentAttempts(10);
+  assert.deepEqual(allHistory.map((item) => item.status).sort(), ['abandoned', 'completed', 'in_progress'].sort());
+  await assert.rejects(repository.listRecentAttempts(0), /limit must be an integer/);
 });

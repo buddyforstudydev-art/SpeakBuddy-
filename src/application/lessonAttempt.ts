@@ -1,6 +1,7 @@
 import {
   appendLessonAttemptEvent,
   listResumableLessonAttempts,
+  listRecentLessonAttempts,
   loadLessonAttemptRecord,
   startLessonAttemptRecord,
 } from '../data/lessonAttemptRepository';
@@ -188,6 +189,55 @@ export async function getResumableLessonPreview(): Promise<ResumableLessonPrevie
   return null;
 }
 
+
+
+export type LessonPreviewHistoryItem = Readonly<{
+  attemptId: string;
+  lessonId: string;
+  lessonTitle: string;
+  status: 'in_progress' | 'interrupted' | 'completed' | 'abandoned';
+  currentActivityTitle: string | null;
+  completedActivityCount: number;
+  totalActivityCount: number;
+  lastEventAt: string;
+}>;
+
+/** Display-only local sample history; no responses, assessment data or scores escape. */
+export async function getLessonPreviewHistory(limit = 8): Promise<readonly LessonPreviewHistoryItem[]> {
+  if (!Number.isSafeInteger(limit) || limit < 1 || limit > 20) {
+    throw new Error('Sample lesson history limit must be an integer from 1 to 20.');
+  }
+  const attempts = await listRecentLessonAttempts(50);
+  const history: LessonPreviewHistoryItem[] = [];
+  for (const attempt of attempts) {
+    if (attempt.lessonVersion !== PREVIEW_LESSON_VERSION) continue;
+    const lesson = getLessonPreview(attempt.lessonId);
+    if (!lesson) continue;
+    if (
+      attempt.activities.length !== lesson.activities.length ||
+      attempt.activities.some((activity, index) => activity.activityId !== lesson.activities[index]?.id)
+    ) {
+      throw new Error('A saved sample lesson uses an older activity definition and cannot be shown in history safely.');
+    }
+    const currentActivity = attempt.activities.find(
+      (activity) => activity.activityId === attempt.currentActivityId,
+    );
+    history.push({
+      attemptId: attempt.attemptId,
+      lessonId: attempt.lessonId,
+      lessonTitle: lesson.title,
+      status: attempt.status,
+      currentActivityTitle: currentActivity
+        ? lesson.activities.find((activity) => activity.id === currentActivity.activityId)?.title ?? null
+        : null,
+      completedActivityCount: attempt.activities.filter((activity) => activity.status === 'completed').length,
+      totalActivityCount: attempt.activities.length,
+      lastEventAt: attempt.lastEventAt,
+    });
+    if (history.length >= limit) break;
+  }
+  return history;
+}
 
 /**
  * Ends a sample-preview attempt at the learner's explicit request.

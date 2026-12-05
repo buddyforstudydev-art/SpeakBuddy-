@@ -1189,5 +1189,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - The lesson player now presents a confirmation dialog and **End this attempt** action. Cancel preserves the current session; confirm ends the attempt and returns to lesson detail.
 - Abandoned attempts are terminal and excluded from the resumable query. Reopening the lesson creates a new attempt ID; attempt history is retained.
 - Added application tests for active/interrupted abandonment, repeat-abandon rejection, completed-attempt protection and fresh attempt creation, plus a UI contract assertion.
-- Workflow `47493170277` passed TypeScript, ESLint, FE-19/FE-20 focused tests, all configured regression tests, Android/web exports, Expo Prebuild and speech-module autolinking, but was cancelled during Gradle APK assembly after later branch pushes. Do not count it as a completed build verification. Current workflow `47493791899` is in progress.
+- Workflow `47493791899` completed successfully for FE-19/FE-21 source at commit `104f9e6441f9edefd3f5bcc5dd192dc6efc9549b`: TypeScript, ESLint, configured regression suites, Android/web exports, Expo Prebuild, speech-module autolinking, Gradle debug APK assembly and artifact upload all passed. The follow-up FE-21 UI assertion and FE-22 history changes are included in the current source commit and require a fresh workflow.
 - Next: obtain a workflow `47493791899` for the current branch head, fix any failures, then continue learner progress read-model integration. Keep SQLite force-stop/relaunch and migration checks deferred under `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+## FE-22 continuation — local sample activity history (5 December 2026)
+
+- Repository: `buddyforstudydev-art/SpeakBuddy-`; active branch: `feat/android-frontend-foundation`.
+- Added `listRecentLessonAttempts(limit)` to SQLite. It returns a bounded recent window across active, interrupted, completed and abandoned statuses; `listResumableLessonAttempts` remains unchanged.
+- Added `getLessonPreviewHistory(limit)` to the application layer. It filters to `preview-v1` and known current lesson definitions, exposing only lesson/activity labels, status, preview-completion counts and last-event time.
+- Progress now presents loading/error/empty/history states. Skill evidence remains NOT YET MEASURED; sample activity completion does not count as assessed English evidence.
+- New coverage: repository all-status ordering and limit, application completed/abandoned projection and stale-definition guard, Progress UI contract and FE-21 explicit end-attempt assertion.
+- Status: IMPLEMENTED — NOT VERIFIED pending workflow for this commit. Android SQLite force-stop/relaunch, TalkBack and large-font checks remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.

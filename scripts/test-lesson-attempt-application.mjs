@@ -27,6 +27,11 @@ function setup() {
     async listResumableLessonAttempts() {
       return [...attempts.values()].filter((item) => item.status === 'in_progress' || item.status === 'interrupted');
     },
+    async listRecentLessonAttempts(limit) {
+      return [...attempts.values()]
+        .sort((a, b) => Date.parse(b.lastEventAt) - Date.parse(a.lastEventAt))
+        .slice(0, limit);
+    },
     async appendLessonAttemptEvent(id, event) {
       const current = attempts.get(id);
       if (!current) throw new Error('missing attempt');
@@ -237,4 +242,45 @@ test('does not abandon completed attempts', async () => {
     service.abandonLessonPreviewAttempt(started.attemptId),
     /Only an active sample lesson attempt can be ended/,
   );
+});
+
+test('projects completed and abandoned previews into safe sample activity history', async () => {
+  const { service } = setup();
+  const activityIds = ['repeat-hello', 'read-intro', 'complete-name', 'quick-question', 'listen-pick', 'guided-dialogue'];
+  const abandonedStart = await service.openLessonPreviewAttempt('intro-basics', activityIds);
+  await service.abandonLessonPreviewAttempt(abandonedStart.attemptId);
+
+  let completedAttempt = await service.openLessonPreviewAttempt('intro-basics', activityIds);
+  for (let index = 0; index < activityIds.length; index += 1) {
+    completedAttempt = await service.completeLessonPreviewActivity(
+      completedAttempt.attemptId, activityIds[index], activityIds[index + 1] ?? null,
+    );
+  }
+
+  const history = await service.getLessonPreviewHistory(5);
+  assert.equal(history.length, 2);
+  const completed = history.find((item) => item.status === 'completed');
+  const abandoned = history.find((item) => item.status === 'abandoned');
+  assert.ok(completed);
+  assert.ok(abandoned);
+  assert.equal(completed.lessonTitle, 'Your first introduction');
+  assert.equal(completed.completedActivityCount, 6);
+  assert.equal(completed.totalActivityCount, 6);
+  assert.equal(completed.currentActivityTitle, null);
+  assert.equal(abandoned.completedActivityCount, 0);
+  assert.equal(abandoned.totalActivityCount, 6);
+  assert.equal(abandoned.currentActivityTitle, 'Repeat a useful phrase');
+
+  const serialized = JSON.stringify(history);
+  assert.equal(serialized.includes('eventReceipts'), false);
+  assert.equal(serialized.includes('satisfiedAssessmentIds'), false);
+  assert.equal(serialized.includes('answerText'), false);
+  assert.equal(serialized.includes('transcript'), false);
+  await assert.rejects(service.getLessonPreviewHistory(0), /limit must be an integer/);
+});
+
+test('refuses to present saved preview history against a changed activity definition', async () => {
+  const { service } = setup();
+  await service.openLessonPreviewAttempt('intro-basics', ['legacy-activity']);
+  await assert.rejects(service.getLessonPreviewHistory(), /older activity definition/);
 });

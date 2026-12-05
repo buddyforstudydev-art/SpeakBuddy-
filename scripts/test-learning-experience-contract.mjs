@@ -12,6 +12,7 @@ const plan = read('../app/plan.tsx');
 const detail = read('../app/lesson/[lessonId].tsx');
 const player = read('../app/lesson/player/[lessonId].tsx');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
+const progress = read('../app/(tabs)/progress.tsx');
 const previewRepository = read('../src/data/demoLearningRepository.ts');
 
 test('Today uses local goal data and a preview recommendation without fabricated learner metrics', () => {
@@ -63,6 +64,8 @@ test('Lesson player retains temporary deterministic interactions and no real spe
   assert.match(player, /Preview step/);
   assert.match(player, /temporary and are not saved, uploaded/);
   assert.match(player, /Text-only activity/);
+  assert.match(player, /End this attempt/);
+  assert.match(player, /abandonLessonPreviewAttempt/);
   assert.doesNotMatch(player, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
 });
 
@@ -81,4 +84,13 @@ test('demo learning data declares all six activity patterns and both availabilit
   assert.match(previewRepository, /availability: 'preview-available'/);
   assert.match(previewRepository, /availability: 'content-not-in-preview'/);
   assert.match(previewRepository, /fixed demonstration outline/);
+});
+
+test('Progress exposes local sample history without turning previews into proficiency evidence', () => {
+  assert.match(progress, /getLessonPreviewHistory/);
+  assert.match(progress, /Sample activity history/);
+  assert.match(progress, /Preview completion is not an English assessment/);
+  assert.match(progress, /completedActivityCount/);
+  assert.match(progress, /NOT YET MEASURED/);
+  assert.doesNotMatch(progress, /CEFR|mastery|proficiency score|assessment score/i);
 });

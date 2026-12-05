@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -8,13 +9,42 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
+import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
+import { getLessonPreviewHistory, type LessonPreviewHistoryItem } from '@/application/lessonAttempt';
+import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
+
+function formatHistoryDate(value: string): string {
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return 'Date unavailable';
+  return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+}
+
+function getAttemptStatusLabel(status: LessonPreviewHistoryItem['status']): string {
+  switch (status) {
+    case 'completed': return 'COMPLETED PREVIEW';
+    case 'abandoned': return 'ENDED EARLY';
+    case 'interrupted': return 'PAUSED';
+    case 'in_progress': return 'IN PROGRESS';
+  }
+}
+
+function getAttemptStatusIcon(status: LessonPreviewHistoryItem['status']) {
+  switch (status) {
+    case 'completed': return 'checkmark-circle-outline';
+    case 'abandoned': return 'close-circle-outline';
+    case 'interrupted': return 'pause-circle-outline';
+    case 'in_progress': return 'time-outline';
+  }
+}
 
 export default function ProgressScreen() {
   const { colors } = useSpeakBuddyTheme();
   const overview = getProgressOverviewPreview();
+  const loadHistory = useCallback(() => getLessonPreviewHistory(8), []);
+  const history = useAsyncResource(loadHistory);
 
   return (
     <Screen>
@@ -31,6 +61,59 @@ export default function ProgressScreen() {
         </View>
         <AppText variant="bodySmall" muted>{overview.note}</AppText>
       </GlassCard>
+
+      <View style={styles.section}>
+        <SectionHeader
+          title="Sample activity history"
+          description="A local record of sample lesson activity. Preview completion is not an English assessment."
+        />
+        {history.state.status === 'loading' ? (
+          <StatePanel state="loading" title="Loading sample history" description="Reading preview activity records saved on this device." />
+        ) : null}
+        {history.state.status === 'error' ? (
+          <StatePanel
+            state="error"
+            title="Sample history is unavailable"
+            description="Your skill areas are still available. Retry to read the local sample activity history."
+            actionLabel="Retry"
+            onAction={history.retry}
+          />
+        ) : null}
+        {history.state.status === 'success' && history.state.value.length === 0 ? (
+          <GlassCard variant="soft" style={styles.emptyHistory}>
+            <AppText variant="h3">Your sample history will appear here</AppText>
+            <AppText variant="bodySmall" muted>
+              Explore a sample lesson to see its activity progress recorded on this device. Your sample responses are not saved.
+            </AppText>
+            <PrimaryButton label="Explore a sample lesson" onPress={() => router.push('/lesson/intro-basics')} />
+          </GlassCard>
+        ) : null}
+        {history.state.status === 'success' ? history.state.value.map((item) => {
+          const currentActivityCopy = item.currentActivityTitle
+            ? item.status === 'abandoned'
+              ? `Ended during: ${item.currentActivityTitle}`
+              : `Last active at: ${item.currentActivityTitle}`
+            : null;
+          return (
+            <GlassCard key={item.attemptId} variant="soft" style={styles.historyCard}>
+              <View style={styles.historyTitleRow}>
+                <View style={styles.historyCopy}>
+                  <AppText variant="h3">{item.lessonTitle}</AppText>
+                  <AppText variant="caption" style={{ color: colors.tertiary, fontWeight: '700' }}>
+                    {getAttemptStatusLabel(item.status)}
+                  </AppText>
+                </View>
+                <Ionicons name={getAttemptStatusIcon(item.status)} size={22} color={colors.tertiary} />
+              </View>
+              <AppText variant="bodySmall" muted>
+                {item.completedActivityCount} of {item.totalActivityCount} sample activities completed
+              </AppText>
+              {currentActivityCopy ? <AppText variant="bodySmall" muted>{currentActivityCopy}</AppText> : null}
+              <AppText variant="caption" muted>Last activity {formatHistoryDate(item.lastEventAt)}</AppText>
+            </GlassCard>
+          );
+        }) : null}
+      </View>
 
       <View style={styles.section}>
         <SectionHeader
@@ -77,5 +160,9 @@ const styles = StyleSheet.create({
   skillCopy: { flex: 1, gap: spacing.xs },
   evidenceNote: { gap: spacing.sm },
   noteHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  historyCard: { gap: spacing.sm },
+  historyTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  historyCopy: { flex: 1, gap: spacing.xs },
+  emptyHistory: { gap: spacing.sm },
   footerNote: { textAlign: 'center' },
 });
