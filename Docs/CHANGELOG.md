@@ -134,3 +134,4 @@ All dates use the project team's local working date. This file records material 
 - Activity completion and final preview completion are recorded locally. This is navigation/preview state only, not assessed learning evidence or learner proficiency.
 - Added repository and application integration regression suites and registered both in GitHub Actions.
 - Automated CI validation and Android force-stop/relaunch acceptance are pending; see AND-06/AND-07.
+- Hardened preview activity transitions: the application service validates the next activity against the saved lesson sequence and refuses premature final completion. Added regression cases for out-of-order transitions and recovery after a simulated process stop between activity commits.
