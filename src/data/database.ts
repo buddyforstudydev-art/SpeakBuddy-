@@ -49,5 +49,20 @@ async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase>
     });
   }
 
+  if (version < 2) {
+    await database.withTransactionAsync(async () => {
+      await database.execAsync(
+        "CREATE TABLE IF NOT EXISTS lesson_attempts (attempt_id TEXT PRIMARY KEY NOT NULL, lesson_id TEXT NOT NULL, lesson_version TEXT NOT NULL, status TEXT NOT NULL CHECK (status IN ('in_progress', 'interrupted', 'completed', 'abandoned')), started_at TEXT NOT NULL, last_event_at TEXT NOT NULL, definition_json TEXT NOT NULL, snapshot_json TEXT NOT NULL);",
+      );
+      await database.execAsync(
+        "CREATE TABLE IF NOT EXISTS lesson_attempt_events (attempt_id TEXT NOT NULL, event_id TEXT NOT NULL, event_type TEXT NOT NULL, occurred_at TEXT NOT NULL, payload_json TEXT NOT NULL, PRIMARY KEY (attempt_id, event_id), FOREIGN KEY (attempt_id) REFERENCES lesson_attempts(attempt_id) ON DELETE CASCADE);",
+      );
+      await database.execAsync(
+        'CREATE INDEX IF NOT EXISTS idx_lesson_attempts_resume ON lesson_attempts(status, last_event_at DESC);',
+      );
+      await database.execAsync('PRAGMA user_version = 2;');
+    });
+  }
+
   return database;
 }
