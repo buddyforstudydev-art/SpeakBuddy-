@@ -137,9 +137,9 @@ test('final activity completes exactly once and cannot advance again', () => {
   let state = updateLessonPreviewResponse(activeState(5), 'Hello Buddy.');
   state = submitLessonPreviewActivity(state, activity, acceptSentence);
   const completed = advanceLessonPreviewActivity(state, activity, activities.length);
-  assert.deepEqual({ status: completed.status, lessonId: completed.lessonId, activityCount: completed.activityCount }, {
-    status: 'completed', lessonId: 'intro-basics', activityCount: 6,
-  });
+  assert.equal(completed.status, 'completed');
+  assert.equal(completed.lessonId, 'intro-basics');
+  assert.equal(completed.activityCount, 6);
   assert.equal(advanceLessonPreviewActivity(completed, activity, activities.length), completed);
   assert.equal(getLessonPreviewActionLabel(completed, activity, activities.length), 'Preview complete');
 });
