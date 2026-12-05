@@ -193,5 +193,5 @@ A route is production-integrated only when approved behaviour and typed data con
 - [IMPLEMENTED — NOT VERIFIED] The player asks for confirmation before ending an attempt; cancel leaves the learner in the current activity.
 - [IMPLEMENTED — NOT VERIFIED] Abandoned attempts become terminal and are excluded from resumable attempts. Reopening the lesson creates a new attempt instead of resuming the abandoned one.
 - [IMPLEMENTED — NOT VERIFIED] Regression coverage includes active/interrupted abandonment, repeat abandonment rejection, completed-attempt protection, fresh attempt creation and the UI confirmation contract.
-- Full CI for the current source is required; the previous Android build run was cancelled by subsequent branch pushes before APK assembly completed.
+- Workflow `47493791899` is validating the current source. TypeScript, ESLint, FE-19/FE-20/FE-21 application tests and all configured regression suites have passed; Android/web exports and APK assembly remain in progress.
 - Physical SQLite process-restart and migration checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
