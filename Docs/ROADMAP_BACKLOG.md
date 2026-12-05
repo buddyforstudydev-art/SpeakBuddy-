@@ -96,4 +96,4 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 
 | ID | Work item | Status | Notes |
 |---|---|---|---|
-| BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | IMPLEMENTED — NOT VERIFIED | FE-25 adds immutable safe-envelope propagation, raw-error redaction and corruption-aware Progress retry policy. Focused and full CI verification is running in workflow 47524498183. |
+| BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | IMPLEMENTED — NOT VERIFIED | FE-25 adds immutable safe-envelope propagation, raw-error redaction and corruption-aware Progress retry policy. Focused and full CI verification is running in workflow 47524747556. |

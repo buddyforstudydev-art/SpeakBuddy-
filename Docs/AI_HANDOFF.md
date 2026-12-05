@@ -1261,6 +1261,9 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-25 adds a plain-object/runtime-guarded error normalizer that copies and freezes only safe ApplicationError fields; raw Error objects and arbitrary values are not stored. The async-resource state preserves the optional safe envelope.
 - Progress has no Retry affordance for `DATABASE_CORRUPT` or other typed non-retryable errors. Unknown failures and explicitly retryable errors retain Retry. The corruption message says the stored record has not been changed/reset and that skill areas remain available.
 - Focused suite `test:async-resource-recovery` is registered in package scripts and Android foundation CI.
-- [IN PROGRESS] Workflow `47524498183` is the FE-25 verification run. Keep FE-25 IMPLEMENTED — NOT VERIFIED until the full workflow and APK artifact upload succeed.
+- [IN PROGRESS] Workflow `47524747556` is the FE-25 verification run. Keep FE-25 IMPLEMENTED — NOT VERIFIED until the full workflow and APK artifact upload succeed.
 - Next action: inspect all FE-25 CI steps; correct any actual issue before moving on. Do not begin a new source task before FE-25 is closed.
 - Do not merge, deploy, delete branches or start Phase 2 Debate/Group Discussion before BL-31/P2-01 approval. Keep native/device work separately tracked.
+
+
+- The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.

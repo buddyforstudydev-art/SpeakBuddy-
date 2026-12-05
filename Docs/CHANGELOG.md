@@ -207,4 +207,7 @@ All dates use the project team's local working date. This file records material 
 - Progress now recognizes terminal DATABASE_CORRUPT failures and does not offer Retry. Unknown/transient and explicitly retryable application errors retain Retry; typed non-retryable errors do not.
 - Added focused error-policy, hook-state and Progress UI contract tests and registered the suite in Android foundation CI.
 - Source commit: `9468895baefedfd56e48ff67af6bf776549f070c`.
-- Status: IMPLEMENTED — NOT VERIFIED; full workflow `47524498183` and debug APK artifact upload are pending.
+- Status: IMPLEMENTED — NOT VERIFIED; full workflow `47524747556` and debug APK artifact upload are pending.
+
+
+- The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.

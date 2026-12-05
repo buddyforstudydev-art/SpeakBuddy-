@@ -716,5 +716,8 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Extended `useAsyncResource` error state with an optional validated ApplicationError snapshot.
 - Progress now removes Retry for DATABASE_CORRUPT and other typed non-retryable errors; unknown and explicitly retryable application errors retain the Retry action.
 - Added `scripts/test-async-resource-recovery.mjs`, registered as `test:async-resource-recovery` in package scripts and Android foundation CI.
-- [IN PROGRESS] Workflow `47524498183` is the verification run. FE-25 must remain IMPLEMENTED — NOT VERIFIED until every CI step and APK artifact upload succeeds.
+- [IN PROGRESS] Workflow `47524747556` is the verification run. FE-25 must remain IMPLEMENTED — NOT VERIFIED until every CI step and APK artifact upload succeeds.
 - No schema, database mutation, repair/reset, cloud service, account, audio upload or learning-score behavior was added.
+
+
+- The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.

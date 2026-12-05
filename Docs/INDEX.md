@@ -48,4 +48,4 @@
 
 
 ## Current active source task
-- tasks/feat-android-frontend-foundation.md — FE-25 safe async-resource errors and corruption-aware Progress recovery; source is committed and workflow 47524498183 is in progress.
+- tasks/feat-android-frontend-foundation.md — FE-25 safe async-resource errors and corruption-aware Progress recovery; source is committed and workflow 47524747556 is in progress.

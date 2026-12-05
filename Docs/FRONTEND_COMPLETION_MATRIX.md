@@ -224,4 +224,4 @@ FE-22 status: TESTED at source/automated-CI level by workflow `47497933446`. Art
 - [IMPLEMENTED — NOT VERIFIED] Async-resource failures now preserve only immutable, copied ApplicationError envelopes accepted by the runtime guard; raw Error instances and unknown rejection values are redacted.
 - [IMPLEMENTED — NOT VERIFIED] Progress suppresses Retry for DATABASE_CORRUPT and other typed non-retryable errors; unknown and explicitly retryable errors retain Retry.
 - [IMPLEMENTED — NOT VERIFIED] Focused regression suite added and registered in Android foundation CI.
-- [IN PROGRESS] Workflow `47524498183` is the complete verification gate; do not claim TESTED until APK upload succeeds.
+- [IN PROGRESS] Workflow `47524747556` is the complete verification gate; do not claim TESTED until APK upload succeeds.

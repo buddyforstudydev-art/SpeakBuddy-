@@ -1101,7 +1101,7 @@ The shared async-resource hook previously discarded all rejection details, so Pr
 4. [IMPLEMENTED — NOT VERIFIED] Update Progress so DATABASE_CORRUPT is terminal and has no Retry action; unknown failures and validated retryable application errors retain Retry. Other typed non-retryable errors do not show a retry action.
 5. [IMPLEMENTED — NOT VERIFIED] Add truthful, privacy-safe corruption copy confirming that the stored record was not automatically changed and that skill areas remain available.
 6. [IMPLEMENTED — NOT VERIFIED] Add focused regression coverage for safe envelope copying, raw exception redaction, unknown/retryable/terminal retry policy, Progress recovery states and the hook/UI contracts.
-7. [IN PROGRESS] Run the focused FE-25 suite, TypeScript, ESLint, all configured regression tests, Android/web exports, Expo Prebuild, native autolinking and APK build/upload in workflow `47524498183`.
+7. [IN PROGRESS] Run the focused FE-25 suite, TypeScript, ESLint, all configured regression tests, Android/web exports, Expo Prebuild, native autolinking and APK build/upload in workflow `47524747556`.
 8. [IMPLEMENTED — NOT VERIFIED] Synchronize the branch checklist, implementation status, backlog, changelog, frontend matrix, handoff and documentation index.
 
 ### Acceptance criteria
@@ -1114,5 +1114,8 @@ The shared async-resource hook previously discarded all rejection details, so Pr
 - No existing screen loses the current loading/success/retry API.
 
 ### Validation boundary
-- [IN PROGRESS] Workflow `47524498183` is the FE-25 verification run. Do not mark FE-25 TESTED until the complete workflow and artifact upload succeed.
+- [IN PROGRESS] Workflow `47524747556` is the FE-25 verification run. Do not mark FE-25 TESTED until the complete workflow and artifact upload succeed.
 - [DEFERRED] Physical Android corruption, process restart, TalkBack, large-font and keyboard acceptance remain separate device tasks.
+
+
+- The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.
