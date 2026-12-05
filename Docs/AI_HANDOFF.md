@@ -1175,3 +1175,10 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Workflow `47492289247` failed TypeScript before the union-narrowing correction. No CI run is currently associated with the later source commits; run the existing `Android foundation checks` workflow manually from Actions (`workflow_dispatch`) or push the branch to obtain fresh validation. Do not mark FE-19 TESTED until the corrected full CI passes.
 - Next: verify the current branch's full Android foundation workflow; fix any test/lint/build failures; then implement a learner-facing resumable lesson entry point and safe abandoned-attempt handling. Keep physical SQLite migration, force-stop/relaunch and interruption checks in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`. Keep physical SQLite migration, force-stop/relaunch and interruption checks in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 - Product boundary: preview completion is not learning evidence, a score, mastery or CEFR placement. No raw answer/transcript/audio is persisted.
+
+## FE-20 continuation — resumable lesson dashboard entry (5 December 2026)
+
+- Added `getResumableLessonPreview` in `src/application/lessonAttempt.ts`; it returns only the most recent supported sample lesson's safe labels and counts.
+- `app/(tabs)/learn.tsx` now displays a Continue sample lesson card when an unfinished preview exists, and routes to the player which restores the saved position.
+- Added application regression coverage and learner-experience contract assertions. Workflow 47492932859 is validating the FE-19 hardening and FE-20 dashboard work.
+- Do not mark tested until workflow 47492932859 completes successfully. Android SQLite force-stop/relaunch and migration validation remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
