@@ -127,7 +127,7 @@ test('rejects an out-of-order next activity without completing the current activ
     service.completeLessonPreviewActivity(started.attemptId, 'greeting', 'closing'),
     /does not match the saved lesson sequence/,
   );
-  const unchanged = await repository.loadAttempt(started.attemptId);
+  const unchanged = await repository.loadLessonAttemptRecord(started.attemptId);
   assert.equal(unchanged.currentActivityId, 'greeting');
   assert.equal(unchanged.activities[0].status, 'in_progress');
   assert.equal(attempts.size, 1);
@@ -140,7 +140,7 @@ test('rejects a premature final completion when a later activity remains', async
     service.completeLessonPreviewActivity(started.attemptId, 'greeting', null),
     /does not match the saved lesson sequence/,
   );
-  const unchanged = await repository.loadAttempt(started.attemptId);
+  const unchanged = await repository.loadLessonAttemptRecord(started.attemptId);
   assert.equal(unchanged.currentActivityId, 'greeting');
   assert.equal(unchanged.status, 'in_progress');
 });
