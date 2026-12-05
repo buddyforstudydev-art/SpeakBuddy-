@@ -1,0 +1,112 @@
+import type { SQLiteDatabase } from 'expo-sqlite';
+
+import {
+  applyLessonAttemptEvent,
+  startLessonAttempt,
+  type LessonAttemptEvent,
+  type LessonAttemptSnapshot,
+  type StartLessonAttemptInput,
+} from '@/domain/lessonAttemptLifecycle';
+
+type AttemptRow = {
+  snapshot_json: string;
+};
+
+type ResumableAttemptRow = {
+  snapshot_json: string;
+};
+
+function parseSnapshot(value: string): LessonAttemptSnapshot {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(value);
+  } catch {
+    throw new Error('Stored lesson attempt is not valid JSON.');
+  }
+  if (!parsed || typeof parsed !== 'object' || !('attemptId' in parsed) ||
+      !('status' in parsed) || !('activities' in parsed)) {
+    throw new Error('Stored lesson attempt has an invalid shape.');
+  }
+  return parsed as LessonAttemptSnapshot;
+}
+
+/**
+ * Durable local event/snapshot storage for lesson attempts.
+ * The repository stores no learner answer text, transcript, audio URI or score.
+ * Every event and its resulting snapshot are committed in one SQLite transaction.
+ */
+export function createLessonAttemptRepository(
+  getDatabaseConnection: () => Promise<SQLiteDatabase>,
+) {
+  async function startAttempt(input: StartLessonAttemptInput): Promise<LessonAttemptSnapshot> {
+    const snapshot = startLessonAttempt(input);
+    const database = await getDatabaseConnection();
+    await database.withTransactionAsync(async () => {
+      await database.runAsync(
+        'INSERT INTO lesson_attempts (attempt_id, lesson_id, lesson_version, status, started_at, last_event_at, definition_json, snapshot_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+        snapshot.attemptId,
+        snapshot.lessonId,
+        snapshot.lessonVersion,
+        snapshot.status,
+        snapshot.startedAt,
+        snapshot.lastEventAt,
+        JSON.stringify(input),
+        JSON.stringify(snapshot),
+      );
+    });
+    return snapshot;
+  }
+
+  async function loadAttempt(attemptId: string): Promise<LessonAttemptSnapshot | null> {
+    const database = await getDatabaseConnection();
+    const row = await database.getFirstAsync<AttemptRow>(
+      'SELECT snapshot_json FROM lesson_attempts WHERE attempt_id = ?',
+      attemptId,
+    );
+    return row ? parseSnapshot(row.snapshot_json) : null;
+  }
+
+  async function appendEvent(
+    attemptId: string,
+    event: LessonAttemptEvent,
+  ): Promise<{ outcome: 'applied' | 'duplicate'; attempt: LessonAttemptSnapshot }> {
+    const database = await getDatabaseConnection();
+    return database.withTransactionAsync(async () => {
+      const row = await database.getFirstAsync<AttemptRow>(
+        'SELECT snapshot_json FROM lesson_attempts WHERE attempt_id = ?',
+        attemptId,
+      );
+      if (!row) throw new Error('Lesson attempt does not exist.');
+      const current = parseSnapshot(row.snapshot_json);
+      const result = applyLessonAttemptEvent(current, event);
+      if (result.outcome === 'duplicate') return result;
+
+      await database.runAsync(
+        'INSERT INTO lesson_attempt_events (attempt_id, event_id, event_type, occurred_at, payload_json) VALUES (?, ?, ?, ?, ?)',
+        attemptId,
+        event.eventId,
+        event.type,
+        event.occurredAt,
+        JSON.stringify(event),
+      );
+      await database.runAsync(
+        'UPDATE lesson_attempts SET status = ?, last_event_at = ?, snapshot_json = ? WHERE attempt_id = ?',
+        result.attempt.status,
+        result.attempt.lastEventAt,
+        JSON.stringify(result.attempt),
+        attemptId,
+      );
+      return result;
+    });
+  }
+
+  async function listResumableAttempts(): Promise<readonly LessonAttemptSnapshot[]> {
+    const database = await getDatabaseConnection();
+    const rows = await database.getAllAsync<ResumableAttemptRow>(
+      "SELECT snapshot_json FROM lesson_attempts WHERE status IN ('in_progress', 'interrupted') ORDER BY last_event_at DESC",
+    );
+    return rows.map((row) => parseSnapshot(row.snapshot_json));
+  }
+
+  return { startAttempt, loadAttempt, appendEvent, listResumableAttempts };
+}
