@@ -82,6 +82,11 @@ Repeat route smoke checks after a cold launch, not only through Fast Refresh.
 - [ ] Check small-screen layout and vertical scrolling at large font scale.
 - [ ] Open the keyboard in onboarding, vocabulary search and the scripted Session text field; verify the active field and primary action remain usable.
 - [ ] Dismiss the keyboard and verify the Android Back action does not unexpectedly exit the screen.
+- [ ] From Practice, Words, Progress and Me tab roots, verify hardware Back returns to Learn.
+- [ ] From Learn, verify first Back shows “Press back again to exit”; verify a second press within two seconds exits.
+- [ ] From nested lesson detail, word detail, profile and Settings routes, verify hardware Back returns to the previous screen.
+- [ ] During an active lesson, press hardware Back and verify Keep learning dismisses the alert, Save and exit preserves the active attempt/activity position, and End attempt explicitly abandons the attempt.
+- [ ] Verify Back listener cleanup after leaving the lesson and after returning to a tab root.
 - [ ] Verify top/bottom safe areas and tab bar visibility when the keyboard is shown and hidden.
 - [ ] Verify interactive controls meet the 48dp touch-target baseline where applicable.
 - [ ] Enable Android reduced motion and confirm the UI respects the system preference.

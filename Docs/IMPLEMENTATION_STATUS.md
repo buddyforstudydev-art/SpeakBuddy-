@@ -760,3 +760,30 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Focus: learner-facing Grammar, Listening, Pronunciation and Pack Manager route presentation.
 - Scope: visual hierarchy, consistent navigation, truthful readiness/blocker communication, accessible interaction contracts and focused regression tests.
 - No inactive controls or simulated capabilities will be added for speech, AI, offline audio or pack installation.
+
+
+## FE-UX-06 verification closeout — 5 December 2026
+
+**Status:** TESTED at source/automated-CI level. Physical-device visual/accessibility acceptance remains deferred.
+
+- Source commit: `74eaaaaeca2945fed88e6f7e831984cd3d899e6e`.
+- Workflow `47528920172` completed SUCCESS with TypeScript, ESLint, the focused practice-skill route contract, all configured regressions, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload.
+- Artifact `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`; expires 12 December 2026.
+
+## FE-UX-07 implementation checkpoint — 5 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED.
+
+- Refined Welcome, current-build Privacy notice, the exact five-step onboarding flow and Diagnostic briefing/deferral.
+- Privacy notice is reachable from Settings and returns to Settings; no mandatory account, cloud sync, telemetry, microphone, speech processing or fabricated placement was added.
+- Added `test:first-launch-experience-contract`. In workflow `47540374098`, TypeScript, ESLint, the new first-launch contract, all configured regression suites, Android/web exports, Expo Prebuild and native-module autolinking passed.
+- Gradle APK assembly was still in progress at the last check; artifact upload had not started. Keep FE-UX-07 open until a complete successful workflow and artifact upload are confirmed.
+
+## FE-UX-08 implementation checkpoint — 5 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED.
+
+- Added a pure Android Back decision helper for the five learner tab roots; nested/non-tab routes delegate to Expo Router.
+- Tab-root Back behaviour returns non-Learn tabs to Learn and requires a second Back press within two seconds to exit from Learn.
+- Active lesson-player Back opens Keep learning / Save and exit / End attempt choices. Save and exit preserves the active local attempt; explicit End attempt uses the existing abandonment use case.
+- Added `test:android-back-navigation` and registered it in Android foundation CI. TypeScript, lint, regression and native APK validation for this slice are pending the combined workflow.

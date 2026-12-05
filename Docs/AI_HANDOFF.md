@@ -1298,3 +1298,13 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-26 / BL-39 is TESTED at source/automated-CI level. Physical SQLite corruption/restart and Android accessibility acceptance remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 - Next task: FE-UX-06 — refine the remaining learner-facing Practice skill screens (Grammar, Listening and Pronunciation) and Pack Manager. This is frontend work, not backend work. Preserve preview/readiness boundaries and do not add unsupported controls.
 - Continue only on this branch. Do not merge, deploy, delete branches or implement unapproved Phase 2 Debate/GD, cloud accounts, cloud AI or backend services.
+
+
+## Current frontend continuation — 5 December 2026
+
+- Active branch remains `feat/android-frontend-foundation`.
+- FE-UX-06 is TESTED at source/automated-CI level. Workflow `47528920172` SUCCESS; APK artifact `15937061430`, SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`.
+- FE-UX-07 is IMPLEMENTED — NOT VERIFIED: Welcome, current-build privacy notice, exactly five onboarding questions, saved draft/resume and diagnostic deferral. Focused test and all non-APK CI gates passed in attempt `47540374098`; Gradle APK assembly did not finish before the combined continuation.
+- FE-UX-08 is IMPLEMENTED — NOT VERIFIED: Android hardware Back from the five tab roots and active lesson-player pause/exit choices. Pure decision helper and focused test suite are registered in CI.
+- A combined Android foundation CI run must pass through APK artifact upload before FE-UX-07/08 are closed. Do not treat an Android/web bundle export as a completed native build.
+- Continue learner-facing frontend work. Keep Android Studio/device acceptance in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`. No backend/cloud/auth/AI speech integration, no Phase 2 Debate/GD before approval, no merge/deploy/delete/branch switch without approval.

@@ -248,3 +248,30 @@ The next visual/interaction completion slice covers:
 - Pack Manager: a clearer distinction between bundled sample content, production packs not integrated, and blocked release prerequisites; no fictitious install/download lifecycle.
 
 Required: focused route contract tests, TypeScript, ESLint, configured regression suites and a complete Android foundation workflow. Device visual/TalkBack/font-scale acceptance remains separately deferred.
+
+
+## FE-UX-06 — Practice skill routes and Pack Manager (verified 5 December 2026)
+
+- [TESTED] Grammar now has a clear three-question sample progression, accessible choice selection, sample feedback and finish state; no learning score or mastery is written.
+- [TESTED] Listening and Pronunciation are clear readiness states with missing dependencies explained; no fake audio, microphone or score controls.
+- [TESTED] Pack Manager distinguishes bundled sample content, production lessons not integrated and blocked speech/AI packs; no fictitious install/download actions.
+- [TESTED] Workflow `47528920172` completed SUCCESS with all configured regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+- [TESTED] Artifact `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`.
+- [DEFERRED] Visual, TalkBack, large-font and keyboard acceptance remain physical-device gates.
+
+## FE-UX-07 — Welcome, Privacy, Onboarding and Diagnostic (source implemented; CI pending)
+
+- [IMPLEMENTED — NOT VERIFIED] Welcome has a clear product proposition and accessible expandable explainer.
+- [IMPLEMENTED — NOT VERIFIED] Privacy notice distinguishes current local SQLite behaviour from planned speech features and can be revisited from Settings.
+- [IMPLEMENTED — NOT VERIFIED] Onboarding retains exactly five approved answers, restores saved drafts, provides progress/validation and accessible answer selection.
+- [IMPLEMENTED — NOT VERIFIED] Diagnostic remains a briefing/deferral; no microphone access, recording or placement score is introduced.
+- [TESTED] Focused first-launch contract, TypeScript, ESLint and configured regression suites passed in attempt `47540374098`.
+- [IN PROGRESS] Gradle APK assembly and artifact upload remain the outstanding full-CI gates at the last recorded check.
+
+## FE-UX-08 — Android hardware-Back and lesson pause/exit (source implemented; CI pending)
+
+- [IMPLEMENTED — NOT VERIFIED] Android Back on Practice, Words, Progress and Me tab roots returns to Learn; Learn uses a two-press exit confirmation hint.
+- [IMPLEMENTED — NOT VERIFIED] Nested/non-tab routes delegate to normal Expo Router navigation.
+- [IMPLEMENTED — NOT VERIFIED] Back during an active lesson opens Keep learning / Save and exit / End attempt. Save and exit preserves the resumable attempt; explicit End attempt uses the existing abandonment use case.
+- [IMPLEMENTED — NOT VERIFIED] Focused pure decision and UI contract tests are registered in Android foundation CI.
+- [IN PROGRESS] Full TypeScript/ESLint/regression/native build and APK artifact validation are pending the combined workflow.

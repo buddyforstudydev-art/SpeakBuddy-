@@ -178,9 +178,17 @@ The learner tab bar is five items: Learn, Practice, Words, Progress and Me. This
 - A local database read failure in the learner-tab guard now remains on an error/retry state; it is not treated as a missing profile and does not redirect to Welcome.
 - Diagnostic deferral now shows a busy state and a recoverable save error.
 
+### Android hardware-Back behaviour
+
+- At the five learner tab roots, Back from Practice, Words, Progress or Me returns to Learn.
+- At the Learn root, the first Back press shows “Press back again to exit”; a second press within two seconds exits the app.
+- Nested routes and non-tab screens delegate to Expo Router's normal stack behaviour.
+- During an active sample lesson, Android Back opens a pause choice: Keep learning, Save and exit, or End attempt. Save and exit preserves the active local attempt/activity position. End attempt is explicit and invokes the existing terminal abandonment use case.
+- The listener is Android-only, is registered only after local learner access is ready, and is removed when the owning screen/layout is left.
+
 ### Automated route verification
 
-The Android foundation workflow runs npm run test:route-registry. It checks route-file existence, explicit root-stack registration and the five accessible tab labels. This is a static route-integrity check, not an end-to-end device navigation test.
+The Android foundation workflow runs npm run test:route-registry. It checks route-file existence, explicit root-stack registration and the five accessible tab labels. The focused `test:android-back-navigation` suite covers the pure tab-root decision policy, double-press timing, nested-route delegation and lesson pause/exit contract. These are source/CI checks, not physical-device Back or Alert validation.
 
 
 ## 6. Active frontend route additions — 4 December 2026

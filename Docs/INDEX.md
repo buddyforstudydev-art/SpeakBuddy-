@@ -23,7 +23,7 @@
 - PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, review template, qualitative evidence dimensions and curriculum/safety sign-off worksheet.
 
 ## Current continuation task
-- `tasks/feat-android-frontend-foundation.md` — FE-26 persisted learner-profile validation is TESTED (workflow 47527286422; APK artifact 15935564896). FE-UX-06 is IN PROGRESS: Practice skill routes and Pack Manager frontend completion.
+- `tasks/feat-android-frontend-foundation.md` — FE-UX-06 is TESTED (workflow 47528920172; APK artifact 15937061430). FE-UX-07 Welcome/Privacy/Onboarding/Diagnostic and FE-UX-08 Android hardware-Back navigation are IMPLEMENTED — NOT VERIFIED pending the combined Android foundation workflow and APK artifact upload.
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
@@ -48,4 +48,4 @@
 
 
 ## Current active frontend task
-- tasks/feat-android-frontend-foundation.md — FE-UX-06: refine Grammar, Listening, Pronunciation and Pack Manager learner-facing screens. Preserve truthful capability states and keep unavailable AI/audio/pack-install controls inactive.
+- tasks/feat-android-frontend-foundation.md — FE-UX-07 first-launch journey and FE-UX-08 Android Back/pause navigation are implemented on the current frontend branch; complete the combined CI/APK gate. Then continue with the remaining learner journeys and cross-route QA.

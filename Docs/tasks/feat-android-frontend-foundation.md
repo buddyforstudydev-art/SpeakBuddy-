@@ -19,9 +19,9 @@
 
 ## Current verified continuation — 5 December 2026
 
-**Last verified task:** FE-26 — persisted learner-profile runtime validation. [TESTED] Source commit `1fb3d563c7c1d2442135839f36d1776b8c180d5e`; workflow `47527286422` completed SUCCESS with TypeScript, ESLint, the focused learner-profile validation suite, all configured regressions, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`, ID `15935564896`, 58,903,661 bytes; SHA-256 `e218487c50a8be7e041c318ff1f864756cb9f497232b6e45f19992a1fa4883d5`; expires 12 December 2026.
+**Last verified frontend slice:** FE-UX-06 — Grammar, Listening, Pronunciation and Pack Manager visual completion. [TESTED] Workflow `47528920172` completed successfully, including the focused route contracts, TypeScript, ESLint, configured regressions, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`; expires 12 December 2026.
 
-**Next frontend task:** FE-UX-06 — complete the learner-facing Practice skill routes and Pack Manager presentation. Prioritize the visible Grammar, Listening, Pronunciation and Packs screens. Improve hierarchy, state communication, route continuity and accessibility while preserving honest capability gates: no synthetic audio, microphone, AI, download or installation actions. Do not divert into unrelated infrastructure or backend work.
+**Current frontend continuation:** FE-UX-07 (Welcome, Privacy, five-step Onboarding and Diagnostic introduction) and FE-UX-08 (Android hardware-Back and lesson pause/exit navigation) are implemented on this branch and awaiting the combined Android foundation CI/APK gate. The previous FE-UX-07 verification attempt `47540374098` passed source checks, all configured regressions, Android/web exports, Expo Prebuild and native autolinking, but Gradle APK assembly had not completed. Do not mark FE-UX-07 or FE-UX-08 TESTED until the replacement combined run and artifact upload succeed.
 
 ### Closed task record — FE-24 local lesson-attempt persisted-state validation
 
@@ -64,7 +64,9 @@
 | FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |
 | FE-UX-04 | Practice, conversation previews and Buddy identity | IMPLEMENTED — NOT VERIFIED | Keep scripted flows distinct from production speech functionality |
 | FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | IMPLEMENTED — NOT VERIFIED | Preserve sample/evidence boundaries |
-| FE-UX-06 | Practice skill routes and Pack Manager visual/interaction completion | IN PROGRESS | Grammar, Listening, Pronunciation and Pack Manager; preserve truthful capability boundaries |
+| FE-UX-06 | Practice skill routes and Pack Manager visual/interaction completion | TESTED | Workflow 47528920172 completed with Android APK upload; physical visual/accessibility QA remains deferred |
+| FE-UX-07 | Welcome, Privacy, five-step Onboarding and Diagnostic learner journey | IMPLEMENTED — NOT VERIFIED | Current-build privacy accuracy; exactly five existing questions; local SQLite draft resume; diagnostic remains briefing/deferral only |
+| FE-UX-08 | Android hardware-Back and lesson pause/exit navigation | IMPLEMENTED — NOT VERIFIED | Five tab roots return to Learn; Learn uses double-Back exit; active lesson presents Keep learning / Save and exit / End attempt |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -1171,3 +1173,80 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - Pack Manager describes only verified local preview availability and production integration blockers; no fictitious download progress or install action appears.
 - Every route has clear back/return navigation, meaningful empty/unavailable states, screen-reader semantics and large-text-safe content layout.
 - No backend, cloud sync, account, analytics, AI inference, audio upload or new product capability is introduced.
+
+
+---
+
+## FE-UX-06 — Practice skill routes and Pack Manager visual completion
+
+**Status:** TESTED — source and automated CI acceptance; physical-device visual/accessibility QA remains deferred.
+
+### Verified implementation
+1. [TESTED] Refined Grammar in Use with a clear three-question sample progression, accessible answer selection, feedback and finish affordance. Answers remain temporary and do not update mastery, scores or progress.
+2. [TESTED] Refined Listening readiness with clear missing-audio/caption requirements and a real Pack Manager route; no fake playback control.
+3. [TESTED] Refined Pronunciation readiness with recognition/timestamp/confidence requirements and an accent-respectful explanation; no microphone prompt or synthetic score.
+4. [TESTED] Refined Pack Manager inventory to distinguish bundled preview content, production lessons not integrated and blocked speech/AI packs; no fake install/download controls.
+5. [TESTED] Added `scripts/test-practice-skill-routes-contract.mjs` and registered it in package scripts and Android foundation CI.
+6. [TESTED] Workflow `47528920172` passed TypeScript, ESLint, all configured regressions including the new FE-UX-06 route contract, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload.
+
+### Verification evidence
+- Source commit: `74eaaaaeca2945fed88e6f7e831984cd3d899e6e`.
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47528920172 — SUCCESS.
+- Artifact: `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes.
+- SHA-256: `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`.
+- Expires 12 December 2026.
+- [DEFERRED] Android visual, TalkBack, large-font and keyboard acceptance remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+---
+
+## FE-UX-07 — Welcome, Privacy, Onboarding and Diagnostic learner journey
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+**Task type:** First-launch learner-facing frontend
+**Routes:** `/welcome`, `/privacy`, `/onboarding`, `/diagnostic`, Settings → Privacy & Data
+
+### Ordered checklist
+1. [TESTED] Audited the authoritative five-question onboarding contract, current privacy behaviour, route guards, persistence flow and shared learner components.
+2. [IMPLEMENTED — NOT VERIFIED] Refined Welcome with a clear product proposition, accessible expandable “How SpeakBuddy works” explainer and direct privacy-notice entry.
+3. [IMPLEMENTED — NOT VERIFIED] Refined the current-build Privacy notice to distinguish actual local SQLite/profile behaviour from planned on-device speech features. Added a details disclosure and a Settings return route.
+4. [IMPLEMENTED — NOT VERIFIED] Refined the five onboarding steps with progress, richer accessible selections, validation hints, searchable language selection and explicit self-reported comfort semantics. Preserved the exact five existing answers and SQLite save/resume behaviour.
+5. [IMPLEMENTED — NOT VERIFIED] Refined the Diagnostic introduction and deferral action. It does not request microphone permission, record audio or fabricate a placement result.
+6. [IMPLEMENTED — NOT VERIFIED] Added a Settings → Privacy & Data action to revisit the current-build notice and return to Settings rather than restart onboarding.
+7. [TESTED] Added `scripts/test-first-launch-experience-contract.mjs`; the corrected matcher verifies exactly five questions. The focused suite passed in workflow `47540374098`.
+8. [IMPLEMENTED — NOT VERIFIED] Registered the first-launch contract in package scripts and Android foundation CI.
+9. [IN PROGRESS] Complete the combined CI run, including Android debug APK assembly and artifact upload. Do not close FE-UX-07 from source checks alone.
+10. [IMPLEMENTED — NOT VERIFIED] Synchronized the task plan, backlog, implementation status, changelog, handoff, index and frontend matrix with the exact pending verification boundary.
+
+### Acceptance criteria
+- Onboarding retains exactly five answers: goal, deadline, daily minutes, native language and self-reported speaking comfort.
+- Existing saved answers resume from the first incomplete question; no new persisted fields or profile semantics are introduced.
+- The privacy notice describes the shipped local-first behaviour, does not claim a legal policy is finalized and does not describe future speech features as active.
+- Diagnostic remains a clear briefing/deferral flow until the approved assessment runtime, rubric and evidence thresholds are ready.
+- No auth, backend, cloud sync, analytics, microphone, audio upload, live AI or placement score is introduced.
+
+---
+
+## FE-UX-08 — Android hardware-Back and lesson pause/exit navigation
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+**Task type:** Android learner-navigation frontend
+**Scope:** Five learner tab roots and the active sample lesson player only.
+
+### Ordered checklist
+1. [TESTED] Audited the accepted navigation decision, Expo Router tab/root structure, lesson attempt lifecycle and current player exit/abandon controls.
+2. [IMPLEMENTED — NOT VERIFIED] Added a pure Android Back decision helper for root tabs: non-Learn tabs return to Learn; Learn shows an exit hint and exits only after a second press within two seconds; unknown/nested routes delegate to Expo Router.
+3. [IMPLEMENTED — NOT VERIFIED] Registered and cleaned up the tab-root hardware-Back listener only after local learner access is ready; non-Android and nested routes retain default navigation.
+4. [IMPLEMENTED — NOT VERIFIED] Added a lesson-player pause alert with Keep learning, Save and exit, and explicit End attempt actions. Save and exit preserves the active attempt/activity position; End attempt uses the existing terminal abandonment operation.
+5. [IMPLEMENTED — NOT VERIFIED] Added `scripts/test-android-back-navigation.mjs` for pure decision cases, time-window boundaries, nested-route delegation, listener registration and lesson pause/exit semantics.
+6. [IMPLEMENTED — NOT VERIFIED] Registered the regression suite in package scripts and Android foundation CI.
+7. [IN PROGRESS] Complete TypeScript, ESLint, the full regression suite, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+8. [IMPLEMENTED — NOT VERIFIED] Updated route/navigation guidance and Android device acceptance steps for the new Back interactions.
+
+### Acceptance criteria
+- Hardware Back from Practice, Words, Progress or Me tab roots returns to Learn.
+- Hardware Back on Learn displays “Press back again to exit”; a second press within two seconds exits.
+- Nested routes and non-tab screens retain normal Expo Router stack behaviour.
+- Hardware Back during an active lesson opens the pause choices. Keep learning stays in the player; Save and exit keeps the active attempt resumable; End attempt makes it terminal through the existing application operation.
+- Lesson response text remains temporary and is not saved by the pause flow.
+- No cloud, speech, AI or new lesson lifecycle semantics are added.
+- Physical-device Back handling, Android Alert order, TalkBack and process-restart acceptance remain in the separate device QA log.

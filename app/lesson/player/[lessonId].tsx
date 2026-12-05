@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, TextInput, StyleSheet, View } from 'react-native';
+import { Alert, BackHandler, Platform, TextInput, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -101,6 +101,51 @@ export default function LessonPlayerScreen() {
 
     return () => { active = false; };
   }, [lessonKey, lessonActivityCount, loadAttempt]);
+
+  useEffect(() => {
+    if (
+      Platform.OS !== 'android' ||
+      !lessonKey ||
+      !attemptId ||
+      loadingAttempt ||
+      session?.status !== 'active'
+    ) {
+      return undefined;
+    }
+
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (actionLocked.current) return true;
+
+      Alert.alert(
+        'Pause this sample lesson?',
+        'Your activity position is saved on this device. Your typed sample response is not saved.',
+        [
+          { text: 'Keep learning', style: 'cancel' },
+          {
+            text: 'Save and exit',
+            onPress: () => router.replace(`/lesson/${lessonKey}`),
+          },
+          {
+            text: 'End attempt',
+            style: 'destructive',
+            onPress: () => {
+              if (actionLocked.current) return;
+              actionLocked.current = true;
+              void abandonLessonPreviewAttempt(attemptId)
+                .then(() => router.replace(`/lesson/${lessonKey}`))
+                .catch(() => setPersistenceError(true))
+                .finally(() => {
+                  actionLocked.current = false;
+                });
+            },
+          },
+        ],
+      );
+      return true;
+    });
+
+    return () => subscription.remove();
+  }, [attemptId, lessonKey, loadingAttempt, session?.status]);
 
   if (!lesson) {
     return (

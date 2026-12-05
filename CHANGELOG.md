@@ -196,3 +196,16 @@ All notable project changes are documented here.
 
 - TESTED: Persisted learner-profile runtime validation, safe corruption errors and non-destructive reads. Workflow `47527286422` completed with all configured checks and Android APK upload (artifact `15935564896`).
 - IN PROGRESS: FE-UX-06 learner-facing refinement for Grammar, Listening, Pronunciation and Pack Manager routes. No unsupported speech, AI or pack-install actions are exposed.
+
+
+## 5 December 2026 — FE-UX-06 verified closeout
+
+- TESTED: Refined Grammar, Listening, Pronunciation and Pack Manager learner-facing screens. Grammar remains temporary sample practice; Listening and Pronunciation remain truthful readiness states; Pack Manager exposes no fake install actions.
+- Workflow `47528920172` passed TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+- APK artifact `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`.
+
+## 5 December 2026 — FE-UX-07 and FE-UX-08 frontend implementation
+
+- IMPLEMENTED — NOT VERIFIED: Refined Welcome, Privacy, exact five-step Onboarding and Diagnostic deferral; added a focused first-launch contract. Initial full workflow `47540374098` passed all source/regression/export/native-prebuild checks but remained in Gradle APK assembly at the last check.
+- IMPLEMENTED — NOT VERIFIED: Added Android hardware-Back behaviour for tab roots and lesson-player pause/exit choices, plus the focused `test:android-back-navigation` suite.
+- The combined Android foundation workflow and artifact upload remain the verification gates. Android hardware Back, Alert interaction, TalkBack and real-device acceptance remain separate device gates.

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
-import { Tabs, router } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { BackHandler, Platform, StyleSheet, ToastAndroid, View } from 'react-native';
+import { Tabs, router, useSegments } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,6 +8,7 @@ import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { hasCompletedOnboarding } from '@/application/learnerProfile';
 import { canEnterLearnerTabs } from '@/navigation/guards';
+import { resolveAndroidBackDecision } from '@/navigation/androidBackBehavior';
 
 const tabIcons = {
   learn: ['home', 'home-outline'],
@@ -23,6 +24,41 @@ export default function TabLayout() {
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
+  const segments = useSegments();
+  const lastBackPressAt = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (Platform.OS !== 'android' || !ready || loadError) return undefined;
+
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+      const now = Date.now();
+      const decision = resolveAndroidBackDecision(
+        segments,
+        now,
+        lastBackPressAt.current,
+      );
+
+      if (decision === 'delegate') return false;
+
+      if (decision === 'navigate-learn') {
+        lastBackPressAt.current = null;
+        router.navigate('/(tabs)/learn');
+        return true;
+      }
+
+      if (decision === 'show-exit-hint') {
+        lastBackPressAt.current = now;
+        ToastAndroid.show('Press back again to exit', ToastAndroid.SHORT);
+        return true;
+      }
+
+      lastBackPressAt.current = null;
+      BackHandler.exitApp();
+      return true;
+    });
+
+    return () => subscription.remove();
+  }, [loadError, ready, segments]);
 
   const checkLearnerAccess = useCallback(async () => {
     setLoadError(false);
