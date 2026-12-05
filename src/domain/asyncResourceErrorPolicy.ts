@@ -4,6 +4,13 @@ import {
   type ApplicationError,
 } from './applicationError';
 
+function isPlainObject(value: object): boolean {
+  const prototype = Object.getPrototypeOf(value);
+  // A plain object from another JS realm has a different Object.prototype,
+  // but that prototype still has a null parent. Error/class instances do not.
+  return prototype === null || Object.getPrototypeOf(prototype) === null;
+}
+
 /**
  * Copies a validated plain application-error envelope across an async boundary.
  * Raw Error instances and arbitrary rejection values are deliberately discarded.
@@ -15,7 +22,7 @@ export function getSafeAsyncResourceError(value: unknown): ApplicationError | un
       || value === null
       || Array.isArray(value)
       || value instanceof Error
-      || Object.getPrototypeOf(value) !== Object.prototype
+      || !isPlainObject(value)
       || !isApplicationError(value)
     ) {
       return undefined;
