@@ -52,12 +52,18 @@ export default function LessonPlayerScreen() {
     setPersistenceError(false);
     actionLocked.current = false;
 
-    if (!lessonKey || lessonActivityCount === 0 || !lesson) {
+    if (!lessonKey || lessonActivityCount === 0) {
       setLoadingAttempt(false);
       return () => { active = false; };
     }
 
-    void openLessonPreviewAttempt(lessonKey, lesson.activities.map((activity) => activity.id))
+    const activityIds = getLessonPreview(lessonKey)?.activities.map((activity) => activity.id) ?? [];
+    if (activityIds.length === 0) {
+      setLoadingAttempt(false);
+      return () => { active = false; };
+    }
+
+    void openLessonPreviewAttempt(lessonKey, activityIds)
       .then((attempt) => {
         if (!active) return;
         if (attempt.status === 'completed') {
