@@ -639,3 +639,14 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - No sample answer, selected choice, transcript, audio or assessment result is exposed by the resume summary.
 - Workflow 47493170277 is the current validation run. Check its final result before marking FE-20 tested.
 - Android force-stop/relaunch and native SQLite behavior remain deferred device gates.
+
+## FE-21 — explicit sample-attempt abandonment (5 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED; the previous CI run was cancelled when this follow-on source work landed. A fresh run must validate the current branch head.
+
+- Added `abandonLessonPreviewAttempt` in the application layer. It only ends a supported `preview-v1` attempt that is currently active or interrupted.
+- Added a confirmation-gated **End this attempt** action in the sample player. The learner can cancel and continue, or confirm to end the attempt and return to lesson detail.
+- Abandoned attempts are terminal lifecycle records and are excluded from the resumable query. Starting the lesson again creates a new attempt ID; existing attempt history is not silently deleted.
+- Added application regression coverage for active/interrupted abandonment, repeat-abandon rejection, completed-attempt protection and new-attempt creation. Added a UI contract for the confirmation affordance.
+- This is sample navigation lifecycle only. It does not create a score, assessment result, competency evidence, mastery or CEFR update.
+- Native SQLite behavior and force-stop/relaunch remain AND-06/AND-07 device gates.
