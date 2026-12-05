@@ -993,12 +993,12 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 ### Ordered subtasks
 
 1. [TESTED] Audit the existing lesson detail/player/summary routes, six activity definitions, shared components and current UI contract suite.
-2. [NOT STARTED] Define a typed, pure, in-memory session state machine for activity selection, response editing, choice selection, submission, retry, advance and completion.
-3. [NOT STARTED] Implement explicit per-activity submit outcomes: repeat/read-aloud text-only acknowledgement; sentence-completion normalized accepted-answer check and retry; listen-and-pick sample explanation and continuation without a listening-assessment claim; quick-fire/guided-dialogue temporary-text acknowledgement without generated reply.
-4. [NOT STARTED] Wire the lesson player UI to the state machine; prevent stale feedback after edits, duplicate submission and invalid advance.
-5. [NOT STARTED] Improve accessibility for choice selection, progress, feedback and keyboard-visible text responses while preserving system text scaling.
-6. [NOT STARTED] Add deterministic transition tests for all six activity types, correct/incorrect answers, reset, final completion and unknown lesson handling.
-7. [NOT STARTED] Run TypeScript, ESLint, all regression suites, Android/web exports, Expo Prebuild, native autolinking and Gradle APK build.
+2. [IMPLEMENTED — NOT VERIFIED] Define a typed, pure, in-memory session state machine for activity selection, response editing, choice selection, submission, retry, advance and completion.
+3. [IMPLEMENTED — NOT VERIFIED] Implement explicit per-activity submit outcomes: repeat/read-aloud text-only acknowledgement; sentence-completion normalized accepted-answer check and retry; listen-and-pick sample explanation and continuation without a listening-assessment claim; quick-fire/guided-dialogue temporary-text acknowledgement without generated reply.
+4. [IMPLEMENTED — NOT VERIFIED] Wire the lesson player UI to the state machine; prevent stale feedback after edits, duplicate submission and invalid advance.
+5. [IMPLEMENTED — NOT VERIFIED] Improve accessibility for choice selection, progress, feedback and keyboard-visible text responses while preserving system text scaling.
+6. [IMPLEMENTED — NOT VERIFIED] Add deterministic transition tests for all six activity types, correct/incorrect answers, reset, final completion and unknown lesson handling.
+7. [IN PROGRESS] Run TypeScript, ESLint, all regression suites, Android/web exports, Expo Prebuild, native autolinking and Gradle APK build in workflow 47488336865.
 8. [NOT STARTED] Update the frontend completion matrix, implementation status, changelog and handoff with exact test evidence.
 
 ### Acceptance criteria
@@ -1017,3 +1017,12 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 - The state machine is for the existing sample preview only. Durable attempts/checkpoints remain blocked on approval of the attempt/event schema.
 - Device-specific keyboard, TalkBack, large-font and Back behavior remain AND-01/AND-04/AND-05 in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
+
+
+### FE-18 implementation checkpoint — 5 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Added src/application/lessonPreviewSession.ts with typed active/completed states, response/choice reset, accepted-answer retry behavior, transcript explanation, temporary text acknowledgement, guarded advance and action labels.
+- [IMPLEMENTED — NOT VERIFIED] Rewired app/lesson/player/[lessonId].tsx to use the state machine, protect primary actions against rapid duplicate taps and expose accessible choice-group and live feedback semantics.
+- [IMPLEMENTED — NOT VERIFIED] Added scripts/test-lesson-preview-session.mjs and registered it in package scripts and Android foundation CI.
+- [IMPLEMENTED — NOT VERIFIED] Updated the existing learning-experience UI contract test to assert the state-machine boundary.
+- [IN PROGRESS] Full verification workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47488336865.
