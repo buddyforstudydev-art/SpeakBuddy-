@@ -16,6 +16,39 @@ type ResumableAttemptRow = {
   snapshot_json: string;
 };
 
+function safeDefinition(input: StartLessonAttemptInput): StartLessonAttemptInput {
+  return {
+    attemptId: input.attemptId,
+    lessonId: input.lessonId,
+    lessonVersion: input.lessonVersion,
+    startedAt: input.startedAt,
+    activities: input.activities.map((activity) => ({
+      id: activity.id,
+      required: activity.required,
+    })),
+    requiredAssessmentIds: [...(input.requiredAssessmentIds ?? [])],
+  };
+}
+
+function safeEvent(event: LessonAttemptEvent): LessonAttemptEvent {
+  const base = { eventId: event.eventId, occurredAt: event.occurredAt };
+  switch (event.type) {
+    case 'activity_started':
+    case 'activity_completed':
+    case 'activity_skipped':
+      return { ...base, type: event.type, activityId: event.activityId };
+    case 'activity_checkpointed':
+      return { ...base, type: event.type, activityId: event.activityId, checkpointSequence: event.checkpointSequence };
+    case 'assessment_requirement_satisfied':
+      return { ...base, type: event.type, requirementId: event.requirementId, evidenceRef: event.evidenceRef };
+    case 'attempt_interrupted':
+    case 'attempt_resumed':
+    case 'attempt_completed':
+    case 'attempt_abandoned':
+      return { ...base, type: event.type };
+  }
+}
+
 function parseSnapshot(value: string): LessonAttemptSnapshot {
   let parsed: unknown;
   try {
@@ -50,7 +83,7 @@ export function createLessonAttemptRepository(
         snapshot.status,
         snapshot.startedAt,
         snapshot.lastEventAt,
-        JSON.stringify(input),
+        JSON.stringify(safeDefinition(input)),
         JSON.stringify(snapshot),
       );
     });
@@ -91,7 +124,7 @@ export function createLessonAttemptRepository(
         event.eventId,
         event.type,
         event.occurredAt,
-        JSON.stringify(event),
+        JSON.stringify(safeEvent(event)),
       );
       await database.runAsync(
         'UPDATE lesson_attempts SET status = ?, last_event_at = ?, snapshot_json = ? WHERE attempt_id = ?',
