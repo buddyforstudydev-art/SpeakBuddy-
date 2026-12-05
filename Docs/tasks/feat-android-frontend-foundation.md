@@ -21,7 +21,7 @@
 
 **Last verified frontend slice:** FE-UX-06 — Grammar, Listening, Pronunciation and Pack Manager visual completion. [TESTED] Workflow `47528920172` completed successfully, including the focused route contracts, TypeScript, ESLint, configured regressions, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`; expires 12 December 2026.
 
-**Current frontend continuation:** FE-UX-07 (Welcome, Privacy, five-step Onboarding and Diagnostic), FE-UX-08 (Android hardware-Back and lesson pause/exit), and FE-UX-09 (protected learner routes and safe deep-link continuation) are implemented on this branch and await the combined Android foundation CI/APK gate. Workflow `47541722337` passed TypeScript, ESLint, both new FE-UX-07/08 suites, all existing regressions, Android/web exports, Expo Prebuild and native autolinking; Gradle APK assembly had not completed at the last check. FE-UX-09 adds one more focused route-access suite. Do not mark these slices TESTED until the combined run and artifact upload succeed.
+**Current verified frontend continuation:** FE-UX-07 (Welcome, Privacy, five-step Onboarding and Diagnostic), FE-UX-08 (Android hardware-Back and lesson pause/exit), and FE-UX-09 (protected learner routes and safe deep-link continuation) are **TESTED** at source/automated-CI level. Workflow `47543376464` completed SUCCESS on commit `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`, including TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC. Physical Android visual, TalkBack, large-font, Back and deep-link acceptance remains deferred.
 
 ### Closed task record — FE-24 local lesson-attempt persisted-state validation
 
@@ -65,9 +65,9 @@
 | FE-UX-04 | Practice, conversation previews and Buddy identity | IMPLEMENTED — NOT VERIFIED | Keep scripted flows distinct from production speech functionality |
 | FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | IMPLEMENTED — NOT VERIFIED | Preserve sample/evidence boundaries |
 | FE-UX-06 | Practice skill routes and Pack Manager visual/interaction completion | TESTED | Workflow 47528920172 completed with Android APK upload; physical visual/accessibility QA remains deferred |
-| FE-UX-07 | Welcome, Privacy, five-step Onboarding and Diagnostic learner journey | IMPLEMENTED — NOT VERIFIED | Current-build privacy accuracy; exactly five existing questions; local SQLite draft resume; diagnostic remains briefing/deferral only |
-| FE-UX-08 | Android hardware-Back and lesson pause/exit navigation | IMPLEMENTED — NOT VERIFIED | Five tab roots return to Learn; Learn uses double-Back exit; active lesson presents Keep learning / Save and exit / End attempt |
-| FE-UX-09 | Protected learner routes and safe deep-link continuation | IMPLEMENTED — NOT VERIFIED | Root-level local-profile/diagnostic gate; preserve only allowlisted in-app destinations through Welcome → Privacy → Onboarding → Diagnostic |
+| FE-UX-07 | Welcome, Privacy, five-step Onboarding and Diagnostic learner journey | TESTED | Workflow 47543376464 SUCCESS; local-first privacy, exact five-answer onboarding and diagnostic deferral retained; device acceptance deferred |
+| FE-UX-08 | Android hardware-Back and lesson pause/exit navigation | TESTED | Workflow 47543376464 SUCCESS; Back decisions and lesson pause/exit contracts passed automated CI; physical-device Back acceptance deferred |
+| FE-UX-09 | Protected learner routes and safe deep-link continuation | TESTED | Workflow 47543376464 SUCCESS; local-profile gating and allowlisted same-app deep-link continuation passed automated CI; device cold-start checks deferred |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -1202,7 +1202,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-UX-07 — Welcome, Privacy, Onboarding and Diagnostic learner journey
 
-**Status:** IMPLEMENTED — NOT VERIFIED
+**Status:** TESTED — source and automated CI acceptance; physical-device QA deferred.
 **Task type:** First-launch learner-facing frontend
 **Routes:** `/welcome`, `/privacy`, `/onboarding`, `/diagnostic`, Settings → Privacy & Data
 
@@ -1215,7 +1215,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 6. [IMPLEMENTED — NOT VERIFIED] Added a Settings → Privacy & Data action to revisit the current-build notice and return to Settings rather than restart onboarding.
 7. [TESTED] Added `scripts/test-first-launch-experience-contract.mjs`; the corrected matcher verifies exactly five questions. The focused suite passed in workflow `47540374098`.
 8. [IMPLEMENTED — NOT VERIFIED] Registered the first-launch contract in package scripts and Android foundation CI.
-9. [IN PROGRESS] Complete the combined CI run, including Android debug APK assembly and artifact upload. Do not close FE-UX-07 from source checks alone.
+9. [TESTED] Workflow 47543376464 completed SUCCESS, including Android debug APK assembly and artifact upload; see the verification record below.
 10. [IMPLEMENTED — NOT VERIFIED] Synchronized the task plan, backlog, implementation status, changelog, handoff, index and frontend matrix with the exact pending verification boundary.
 
 ### Acceptance criteria
@@ -1229,7 +1229,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-UX-08 — Android hardware-Back and lesson pause/exit navigation
 
-**Status:** IMPLEMENTED — NOT VERIFIED
+**Status:** TESTED — source and automated CI acceptance; physical-device QA deferred.
 **Task type:** Android learner-navigation frontend
 **Scope:** Five learner tab roots and the active sample lesson player only.
 
@@ -1240,7 +1240,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 4. [IMPLEMENTED — NOT VERIFIED] Added a lesson-player pause alert with Keep learning, Save and exit, and explicit End attempt actions. Save and exit preserves the active attempt/activity position; End attempt uses the existing terminal abandonment operation.
 5. [IMPLEMENTED — NOT VERIFIED] Added `scripts/test-android-back-navigation.mjs` for pure decision cases, time-window boundaries, nested-route delegation, listener registration and lesson pause/exit semantics.
 6. [IMPLEMENTED — NOT VERIFIED] Registered the regression suite in package scripts and Android foundation CI.
-7. [IN PROGRESS] Complete TypeScript, ESLint, the full regression suite, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+7. [TESTED] Workflow 47543376464 completed SUCCESS, including TypeScript, ESLint, configured regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
 8. [IMPLEMENTED — NOT VERIFIED] Updated route/navigation guidance and Android device acceptance steps for the new Back interactions.
 
 ### Acceptance criteria
@@ -1257,7 +1257,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-UX-09 — Protected learner routes and safe deep-link continuation
 
-**Status:** IMPLEMENTED — NOT VERIFIED
+**Status:** TESTED — source and automated CI acceptance; physical-device QA deferred.
 **Task type:** Frontend navigation integrity and first-launch continuity
 **Scope:** Root Expo Router guard, the existing first-launch flow and safe internal return destinations.
 
@@ -1270,7 +1270,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 6. [IMPLEMENTED — NOT VERIFIED] Ensured a first-time direct visit to Onboarding passes through the current-build Privacy notice; revisiting onboarding for an existing incomplete profile can resume the saved draft.
 7. [TESTED] Added `scripts/test-learner-route-access.mjs` for route eligibility, first-launch ordering, diagnostic gating, same-app destination allowlisting and unsafe path rejection.
 8. [IMPLEMENTED — NOT VERIFIED] Updated the first-launch contract to cover the preserved return route and registered the new route-access suite in package scripts and Android foundation CI.
-9. [IN PROGRESS] Complete TypeScript, ESLint, the full configured regression suite, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+9. [TESTED] Workflow 47543376464 completed SUCCESS, including TypeScript, ESLint, the full configured regression suite, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
 10. [IMPLEMENTED — NOT VERIFIED] Updated route/navigation documentation, task tracker, backlog, frontend matrix, device runbook, changelog, index and handoff.
 
 ### Acceptance criteria
@@ -1281,3 +1281,12 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - A direct deep link to a protected route is retained only when it matches the explicit same-app allowlist; no open redirect or external destination is accepted.
 - A local-profile read failure never silently resets data, fabricates an empty profile or renders a protected screen.
 - No new database field, migration, account, backend, cloud sync, telemetry, microphone or AI capability is introduced.
+
+
+## FE-UX-07 / FE-UX-08 / FE-UX-09 verified closeout — 5 December 2026
+
+- [TESTED] FE-UX-07, FE-UX-08 and FE-UX-09 passed the complete Android foundation workflow on source commit `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`.
+- [TESTED] Workflow `47543376464` completed SUCCESS: TypeScript, ESLint, all configured regression suites, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle Android debug APK assembly and artifact upload.
+- [TESTED] Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
+- [DEFERRED] Physical Android first-launch, privacy navigation, hardware-Back, lesson pause/exit, direct deep-link cold-start, TalkBack, 200% font scale, keyboard/safe-area and restart acceptance remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Verification boundary: this closeout confirms source contracts and native packaging. It does not claim physical-device runtime or accessibility acceptance, production speech/AI, content or assessment readiness.
