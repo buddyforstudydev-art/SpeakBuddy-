@@ -108,6 +108,15 @@ export async function completeLessonPreviewActivity(
     throw new Error('The current sample activity changed. Reopen the lesson before continuing.');
   }
 
+  const currentIndex = current.activities.findIndex((activity) => activity.activityId === activityId);
+  if (currentIndex < 0) throw new Error('The current activity is not part of this lesson attempt.');
+  const expectedNextActivity = current.activities
+    .slice(currentIndex + 1)
+    .find((activity) => activity.status !== 'completed');
+  if (nextActivityId !== (expectedNextActivity?.activityId ?? null)) {
+    throw new Error('The next activity does not match the saved lesson sequence.');
+  }
+
   let attempt = await applyEvent(attemptId, {
     type: 'activity_completed',
     eventId: createEventId(attemptId, 'completed-' + activityId),
