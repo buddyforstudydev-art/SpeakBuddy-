@@ -1112,3 +1112,10 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Tests cover commit, simulated second-write failure with rollback, single connection, invalid draft before DB access and preserving completion state when a later draft is saved.
 - Latest CI run: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47481951136 (queued at checkpoint).
 - FE-17 remains IMPLEMENTED — NOT VERIFIED until workflow completion. Fake database transaction tests do not replace native SQLite/device tests.
+
+
+### FE-17 CI correction — 5 December 2026
+
+- Initial run `47481951136` passed TypeScript, ESLint, onboarding and navigation tests but failed the new transaction suite because the test harness counted connections on the wrong injected function.
+- Corrected the test injection in commit `5e12149c2c945e939549f1fd7e59f4c23c01bee0` and expanded the fake database to model SQL upsert conflict semantics for completed profiles.
+- Corrected run `47482054920` is in progress. Do not mark FE-17 tested until it completes.
