@@ -26,6 +26,7 @@
     "test:application-result": "node scripts/test-application-result.mjs",
     "test:design-system-contract": "node scripts/test-design-system-contract.mjs",
     "test:learning-experience-contract": "node scripts/test-learning-experience-contract.mjs",
+    "test:first-launch-experience-contract": "node scripts/test-first-launch-experience-contract.mjs",
     "test:practice-experience-contract": "node scripts/test-practice-experience-contract.mjs",
     "test:practice-skill-routes-contract": "node scripts/test-practice-skill-routes-contract.mjs",
     "test:learner-evidence-settings-contract": "node scripts/test-learner-evidence-settings-contract.mjs",

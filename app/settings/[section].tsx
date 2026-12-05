@@ -163,6 +163,11 @@ export default function SettingsSectionScreen() {
           </GlassCard>
           <StatePanel state="notice" title="Development-only microphone tool" description="Development builds include a separate short microphone-capture feasibility screen. It requires an explicit tap and Android permission, keeps capture in native memory and returns numeric capture statistics only. It is not used by normal learner screens." />
           <StatePanel state="notice" title="Data deletion controls are not available here" description="An in-app deletion and export workflow has not been implemented. Do not treat this page as a deletion control." />
+          <PrimaryButton
+            label="Review current privacy notice"
+            variant="secondary"
+            onPress={() => router.push({ pathname: '/privacy', params: { returnTo: 'settings' } })}
+          />
         </>
       ) : null}
 

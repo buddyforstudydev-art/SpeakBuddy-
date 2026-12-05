@@ -1,12 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { StatePanel } from '@/components/StatePanel';
+import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { radius, spacing } from '@/design-system/tokens';
 import {
   comfortOptions,
   dailyMinutesOptions,
@@ -24,20 +28,48 @@ import {
 } from '@/application/onboarding';
 
 const questionTitles = [
-  'What is your main goal for learning spoken English?',
-  'By when would you like to make progress toward this goal?',
-  'How many minutes can you practise on most days?',
-  'What is your native or most comfortable language?',
-  'How comfortable are you speaking English today?',
+  'What do you want to speak English for?',
+  'When would you like to work towards this goal?',
+  'How much time can you practise most days?',
+  'Which language are you most comfortable using?',
+  'How comfortable do you feel speaking English today?',
 ];
 
 const questionHints = [
-  'Choose the outcome that matters most to you.',
-  'This helps shape your plan. It is not a promise of a result by that date.',
-  'Choose a target you can realistically maintain.',
-  'Hindi is the first reviewed help language in the MVP. Other languages can be saved as learner context, but reviewed explanations may not yet be available.',
-  'This is your own starting view, not a test score or CEFR placement.',
+  'Choose one outcome that matters most to you. You can start with a small, practical goal.',
+  'Your timeline helps frame your practice target. It is not a promise of fluency by that date.',
+  'Choose a daily commitment you can repeat, even on busy days.',
+  'Hindi is the first reviewed help language in this MVP. Other languages can be saved as your preference, but reviewed explanations may not yet be available.',
+  'Choose what feels closest today. This is self-reported context, not a test result or CEFR placement.',
 ];
+
+const stepLabels = ['YOUR GOAL', 'YOUR TIMELINE', 'YOUR DAILY ROUTINE', 'YOUR LANGUAGE', 'YOUR STARTING POINT'];
+
+const goalDescriptions: Record<string, string> = {
+  everyday: 'Feel more comfortable in everyday conversations.',
+  education: 'Speak more confidently in classes and college.',
+  interviews: 'Prepare for interviews and job-related conversations.',
+  work: 'Communicate more clearly in meetings and at work.',
+  fluency: 'Build smoother, more comfortable spoken English.',
+  other: 'Choose this and add a short description.',
+};
+
+const comfortDescriptions: Record<string, string> = {
+  not_speaking: 'I am just getting started.',
+  words_only: 'I recognise some words, but joining them is difficult.',
+  simple_sentences: 'I can share a few ideas in simple sentences.',
+  short_conversation: 'I can manage a short everyday exchange.',
+  hesitant: 'I can speak, though I often pause or self-correct.',
+  comfortable: 'I can hold a conversation and want to keep improving.',
+};
+
+const minuteDescriptions: Record<number, string> = {
+  5: 'A gentle start',
+  10: 'A steady daily routine',
+  15: 'A focused practice session',
+  20: 'More time to explore',
+  30: 'A longer session when it suits you',
+};
 
 export default function OnboardingScreen() {
   const { colors } = useSpeakBuddyTheme();
@@ -68,12 +100,13 @@ export default function OnboardingScreen() {
     void loadDraft();
   }, [loadDraft]);
 
-  const filteredLanguages = useMemo(
-    () => nativeLanguages.filter((language) =>
-      language.name.toLocaleLowerCase().includes(languageQuery.trim().toLocaleLowerCase()),
-    ),
-    [languageQuery],
-  );
+  const filteredLanguages = useMemo(() => {
+    const query = languageQuery.trim().toLocaleLowerCase();
+    return nativeLanguages.filter((language) => (
+      language.name.toLocaleLowerCase().includes(query) ||
+      language.code.toLocaleLowerCase().includes(query)
+    ));
+  }, [languageQuery]);
 
   const valid = useMemo(() => {
     if (step === 0) return Boolean(draft.goal);
@@ -101,6 +134,7 @@ export default function OnboardingScreen() {
       if (step < 4) {
         await saveOnboardingDraft(draft);
         setStep((current) => current + 1);
+        setLanguageQuery('');
       } else {
         await completeOnboarding(draft);
         router.replace('/diagnostic');
@@ -112,11 +146,23 @@ export default function OnboardingScreen() {
     }
   }
 
+  function goBack() {
+    if (saving) return;
+    if (step > 0) {
+      setStep((current) => current - 1);
+      setLanguageQuery('');
+      setError('');
+      return;
+    }
+    router.back();
+  }
+
   function renderChoice(
     selected: boolean,
     label: string,
     onPress: () => void,
     accessibilityLabel: string,
+    description?: string,
   ) {
     return (
       <Pressable
@@ -124,20 +170,29 @@ export default function OnboardingScreen() {
         accessibilityRole="radio"
         accessibilityState={{ selected }}
         accessibilityLabel={accessibilityLabel}
+        accessibilityHint="Selects this answer for your onboarding."
         hitSlop={4}
         onPress={onPress}
-        style={[
+        style={({ pressed }) => [
           styles.option,
           {
             borderColor: selected ? colors.gold : colors.border,
             backgroundColor: selected ? colors.glassStrong : colors.glass,
+            opacity: pressed ? 0.86 : 1,
           },
         ]}
       >
-        <View style={[styles.radio, { borderColor: selected ? colors.gold : colors.tertiary }]}>
-          {selected ? <View style={[styles.radioDot, { backgroundColor: colors.gold }]} /> : null}
+        <View style={styles.optionCopy}>
+          <AppText variant="bodyLarge" style={{ fontWeight: selected ? '700' : '500' }}>
+            {label}
+          </AppText>
+          {description ? <AppText variant="bodySmall" muted>{description}</AppText> : null}
         </View>
-        <AppText style={styles.optionText}>{label}</AppText>
+        <Ionicons
+          name={selected ? 'checkmark-circle' : 'ellipse-outline'}
+          size={22}
+          color={selected ? colors.gold : colors.tertiary}
+        />
       </Pressable>
     );
   }
@@ -145,11 +200,7 @@ export default function OnboardingScreen() {
   if (loading) {
     return (
       <Screen>
-        <StatePanel
-          state="loading"
-          title="Restoring your saved answers"
-          description="Opening your locally saved onboarding progress."
-        />
+        <StatePanel state="loading" title="Restoring your saved answers" description="Opening your locally saved onboarding progress." />
       </Screen>
     );
   }
@@ -173,67 +224,79 @@ export default function OnboardingScreen() {
   return (
     <Screen>
       <View style={styles.progressHeader}>
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-          hitSlop={8}
-          style={styles.backButton}
-          onPress={() => step > 0 ? setStep((current) => current - 1) : router.back()}
-        >
-          <AppText style={{ color: colors.gold }}>Back</AppText>
-        </Pressable>
-        <AppText variant="caption" muted>STEP {step + 1} OF 5</AppText>
-      </View>
-      <View
-        accessible
-        accessibilityRole="progressbar"
-        accessibilityLabel="Onboarding progress"
-        accessibilityValue={{ min: 0, max: 5, now: step + 1 }}
-        style={[styles.progressTrack, { backgroundColor: colors.border }]}
-      >
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={[styles.progressFill, { backgroundColor: colors.gold, width: `${(step + 1) * 20}%` as `${number}%` }]}
+        <PrimaryButton
+          size="compact"
+          label="Back"
+          variant="ghost"
+          onPress={goBack}
+          disabled={saving}
+          accessibilityLabel="Go back one onboarding step"
         />
+        <View style={styles.stepMeta}>
+          <AppText variant="caption" muted>{stepLabels[step]}</AppText>
+          <AppText variant="bodySmall" style={styles.stepCount}>Step {step + 1} of 5</AppText>
+        </View>
       </View>
-      <View style={styles.heading}>
-        <AppText variant="display" accessibilityRole="header">{questionTitles[step]}</AppText>
-        <AppText muted>{questionHints[step]}</AppText>
-      </View>
+
+      <ProgressBar
+        value={((step + 1) / 5) * 100}
+        label={`Onboarding progress, step ${step + 1} of 5`}
+        showValue={false}
+        height={6}
+      />
+
+      <ScreenHeader
+        eyebrow={`QUESTION ${step + 1} · 5`}
+        title={questionTitles[step]}
+        description={questionHints[step]}
+      />
 
       {step === 0 ? (
         <View style={styles.options} accessibilityRole="radiogroup">
-          {learningGoals.map((item) =>
-            renderChoice(draft.goal === item.value, item.label, () => updateDraft({ goal: item.value }), item.label),
-          )}
+          {learningGoals.map((item) => renderChoice(
+            draft.goal === item.value,
+            item.label,
+            () => updateDraft({ goal: item.value }),
+            item.label,
+            goalDescriptions[item.value],
+          ))}
           {draft.goal === 'other' ? (
-            <TextInput
-              value={draft.goalDetail}
-              onChangeText={(goalDetail) => updateDraft({ goalDetail })}
-              placeholder="Add a short clarification (optional)"
-              placeholderTextColor={colors.tertiary}
-              maxLength={80}
-              accessibilityLabel="Optional goal clarification"
-              style={[styles.input, { color: colors.text, borderColor: colors.border }]}
-            />
+            <View style={styles.inputGroup}>
+              <TextInput
+                value={draft.goalDetail}
+                onChangeText={(goalDetail) => updateDraft({ goalDetail })}
+                placeholder="Add a short clarification (optional)"
+                placeholderTextColor={colors.tertiary}
+                maxLength={80}
+                accessibilityLabel="Optional goal clarification"
+                style={[styles.input, { color: colors.text, borderColor: colors.border }]}
+              />
+              <AppText variant="caption" muted>{draft.goalDetail.length}/80</AppText>
+            </View>
           ) : null}
         </View>
       ) : null}
 
       {step === 1 ? (
         <View style={styles.options} accessibilityRole="radiogroup">
-          {deadlines.map((item) =>
-            renderChoice(draft.deadline === item.value, item.label, () => updateDraft({ deadline: item.value }), item.label),
-          )}
+          {deadlines.map((item) => renderChoice(
+            draft.deadline === item.value,
+            item.label,
+            () => updateDraft({ deadline: item.value }),
+            item.label,
+          ))}
         </View>
       ) : null}
 
       {step === 2 ? (
         <View style={styles.options} accessibilityRole="radiogroup">
-          {dailyMinutesOptions.map((minutes) =>
-            renderChoice(draft.dailyMinutes === minutes, minutes + ' minutes', () => updateDraft({ dailyMinutes: minutes }), minutes + ' minutes a day'),
-          )}
+          {dailyMinutesOptions.map((minutes) => renderChoice(
+            draft.dailyMinutes === minutes,
+            `${minutes} minutes a day`,
+            () => updateDraft({ dailyMinutes: minutes }),
+            `${minutes} minutes a day`,
+            minuteDescriptions[minutes],
+          ))}
         </View>
       ) : null}
 
@@ -241,29 +304,51 @@ export default function OnboardingScreen() {
         <View style={styles.options} accessibilityRole="radiogroup">
           {!draft.nativeLanguage || draft.nativeLanguage.code !== 'other' ? (
             <>
-              <TextInput
-                value={languageQuery}
-                onChangeText={setLanguageQuery}
-                placeholder="Search language"
-                placeholderTextColor={colors.tertiary}
-                accessibilityLabel="Search native language"
-                style={[styles.input, { color: colors.text, borderColor: colors.border }]}
-              />
+              <View style={styles.searchGroup}>
+                <TextInput
+                  value={languageQuery}
+                  onChangeText={setLanguageQuery}
+                  placeholder="Search language"
+                  placeholderTextColor={colors.tertiary}
+                  accessibilityLabel="Search native language"
+                  autoCapitalize="none"
+                  returnKeyType="search"
+                  style={[styles.input, styles.searchInput, { color: colors.text, borderColor: colors.border }]}
+                />
+                {languageQuery.length > 0 ? (
+                  <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel="Clear language search"
+                    hitSlop={8}
+                    onPress={() => setLanguageQuery('')}
+                    style={styles.clearSearch}
+                  >
+                    <Ionicons name="close-circle" size={19} color={colors.tertiary} />
+                  </Pressable>
+                ) : null}
+              </View>
               {filteredLanguages.length ? (
-                filteredLanguages.map((language) =>
-                  renderChoice(
-                    draft.nativeLanguage?.code === language.code,
-                    language.name,
-                    () => updateDraft({ nativeLanguage: language }),
-                    language.name,
-                  ),
-                )
+                filteredLanguages.map((language) => renderChoice(
+                  draft.nativeLanguage?.code === language.code,
+                  language.name,
+                  () => updateDraft({ nativeLanguage: language }),
+                  language.name,
+                  language.code === 'hi'
+                    ? 'Reviewed Hindi help content is available in the MVP.'
+                    : 'Saved as your language preference; reviewed help content may not be available yet.',
+                ))
               ) : (
                 <AppText variant="bodySmall" muted>
-                  No matching language was found. You can still enter it under Other language.
+                  No matching language was found. Choose Other language to enter it yourself.
                 </AppText>
               )}
-              {renderChoice(false, 'Other language', () => updateDraft({ nativeLanguage: { code: 'other', name: '' } }), 'Other language')}
+              {renderChoice(
+                false,
+                'Other language',
+                () => updateDraft({ nativeLanguage: { code: 'other', name: '' } }),
+                'Other language',
+                'Enter a language that is not listed.',
+              )}
             </>
           ) : (
             <>
@@ -277,8 +362,15 @@ export default function OnboardingScreen() {
                 accessibilityLabel="Other native language"
                 style={[styles.input, { color: colors.text, borderColor: colors.border }]}
               />
-              <Pressable accessibilityRole="button" onPress={() => updateDraft({ nativeLanguage: null })}>
-                <AppText style={{ color: colors.gold }}>Choose from the list instead</AppText>
+              <AppText variant="caption" muted>{draft.nativeLanguage.name.length}/40</AppText>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Choose a listed language instead"
+                hitSlop={8}
+                onPress={() => updateDraft({ nativeLanguage: null })}
+                style={styles.inlineAction}
+              >
+                <AppText style={{ color: colors.gold, fontWeight: '700' }}>Choose from the list</AppText>
               </Pressable>
             </>
           )}
@@ -287,32 +379,41 @@ export default function OnboardingScreen() {
 
       {step === 4 ? (
         <View style={styles.options} accessibilityRole="radiogroup">
-          {comfortOptions.map((item) =>
-            renderChoice(
-              draft.speakingComfort === item.value,
-              item.label,
-              () => updateDraft({ speakingComfort: item.value }),
-              item.label,
-            ),
-          )}
+          {comfortOptions.map((item) => renderChoice(
+            draft.speakingComfort === item.value,
+            item.label,
+            () => updateDraft({ speakingComfort: item.value }),
+            item.label,
+            comfortDescriptions[item.value],
+          ))}
         </View>
       ) : null}
 
       {error ? (
-        <View accessible accessibilityRole="alert" accessibilityLiveRegion="assertive">
-          <AppText style={{ color: colors.error }}>{error}</AppText>
+        <View accessible accessibilityRole="alert" accessibilityLiveRegion="assertive" style={styles.error}>
+          <Ionicons name="alert-circle-outline" size={19} color={colors.error} />
+          <AppText style={[styles.errorText, { color: colors.error }]}>{error}</AppText>
         </View>
+      ) : !valid ? (
+        <AppText variant="caption" muted style={styles.validationHint}>
+          {step === 3 && draft.nativeLanguage?.code === 'other'
+            ? 'Enter at least two characters to continue.'
+            : step === 3 && !draft.nativeLanguage
+              ? 'Choose a language to continue.'
+              : 'Choose one option to continue.'}
+        </AppText>
       ) : null}
 
       <View style={styles.footer}>
         <PrimaryButton
           label={step === 4 ? 'Save my answers' : 'Continue'}
+          size="large"
           loading={saving}
           disabled={!valid || saving || loading}
           onPress={continueStep}
         />
         <AppText variant="caption" muted style={styles.caption}>
-          Your answers are saved on this device. You can review them from Me; editing is not available in this build.
+          Your answers are saved on this device as you continue. Speaking comfort is self-reported and does not set a proficiency level.
         </AppText>
       </View>
     </Screen>
@@ -320,17 +421,30 @@ export default function OnboardingScreen() {
 }
 
 const styles = StyleSheet.create({
-  progressHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: 8 },
-  backButton: { minHeight: 44, minWidth: 48, justifyContent: 'center' },
-  progressTrack: { height: 5, borderRadius: 99, overflow: 'hidden' },
-  progressFill: { height: '100%', borderRadius: 99 },
-  heading: { gap: 10 },
-  options: { gap: 10 },
-  option: { minHeight: 56, borderWidth: 1, borderRadius: 14, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  optionText: { flex: 1 },
-  radio: { width: 20, height: 20, borderRadius: 10, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  radioDot: { width: 10, height: 10, borderRadius: 5 },
-  input: { minHeight: 52, borderWidth: 1, borderRadius: 12, paddingHorizontal: 14, fontSize: 16 },
-  footer: { gap: 10, paddingTop: 4 },
+  progressHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  stepMeta: { alignItems: 'flex-end', gap: 2 },
+  stepCount: { fontWeight: '700' },
+  options: { gap: spacing.sm },
+  option: {
+    minHeight: 64,
+    borderWidth: 1,
+    borderRadius: radius.lg,
+    paddingHorizontal: spacing.card,
+    paddingVertical: spacing.md,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.md,
+  },
+  optionCopy: { flex: 1, gap: spacing.xs },
+  inputGroup: { gap: spacing.xs },
+  searchGroup: { position: 'relative', justifyContent: 'center' },
+  input: { minHeight: 52, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, fontSize: 16 },
+  searchInput: { paddingRight: 48 },
+  clearSearch: { position: 'absolute', right: spacing.md, minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  inlineAction: { minHeight: 48, justifyContent: 'center', alignSelf: 'flex-start' },
+  error: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  errorText: { flex: 1 },
+  validationHint: { textAlign: 'center' },
+  footer: { gap: spacing.sm },
   caption: { textAlign: 'center' },
 });

@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { radius, spacing } from '@/design-system/tokens';
 import { deferDiagnostic } from '@/application/learnerProfile';
 
 const tasks = [
@@ -39,55 +42,74 @@ export default function DiagnosticScreen() {
 
   return (
     <Screen>
-      <View style={styles.header}>
-        <AppText variant="caption" muted>YOUR NEXT STEP</AppText>
-        <AppText variant="display">A short speaking check will help us choose your starting point.</AppText>
-        <AppText muted>
-          The planned diagnostic takes about three minutes. It is an estimate for learning placement, not an official CEFR exam.
-        </AppText>
-      </View>
-      <GlassCard>
-        <View style={styles.taskHeader}>
-          <AppText variant="h3">What it will include</AppText>
-          <AppText variant="caption" muted>ABOUT 3 MIN</AppText>
+      <ScreenHeader
+        eyebrow="YOUR NEXT STEP"
+        title="Find a comfortable starting point."
+        description="A short speaking check is planned to help shape a learning path around your current needs."
+      />
+
+      <GlassCard variant="soft" style={styles.durationCard}>
+        <View style={[styles.durationIcon, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="time-outline" size={23} color={colors.gold} />
         </View>
-        {tasks.map((task, index) => (
-          <View key={task.title} style={styles.task}>
-            <View style={[styles.number, { backgroundColor: colors.glassStrong, borderColor: colors.border }]}>
-              <AppText variant="caption">{index + 1}</AppText>
-            </View>
-            <View style={styles.taskCopy}>
-              <AppText>{task.title}</AppText>
-              <AppText variant="bodySmall" muted>{task.detail}</AppText>
-            </View>
-            <AppText variant="caption" muted>{task.time}</AppText>
-          </View>
-        ))}
+        <View style={styles.durationCopy}>
+          <AppText variant="caption" muted>PLANNED DIAGNOSTIC</AppText>
+          <AppText variant="h3">About 3 minutes</AppText>
+          <AppText variant="bodySmall" muted>
+            It is intended as a learning placement estimate, not an exam or certificate.
+          </AppText>
+        </View>
       </GlassCard>
-      <View style={[styles.notice, { borderColor: colors.warning, backgroundColor: colors.glass }]}>
-        <AppText variant="h3">Speech assessment is not active in this build</AppText>
-        <AppText muted>
-          The on-device speech engine and scoring pipeline are not connected yet. We will not request microphone access, record audio or assign a level until the assessment can run locally and report evidence reliably.
+
+      <View style={styles.section}>
+        <AppText variant="h3">What the check is designed to include</AppText>
+        <AppText variant="bodySmall" muted>
+          These are planned task types. No assessment is performed on this screen.
         </AppText>
+        <GlassCard style={styles.taskCard}>
+          {tasks.map((task, index) => (
+            <View key={task.title} style={styles.task}>
+              <View style={[styles.number, { backgroundColor: colors.glassStrong }]}>
+                <AppText variant="caption" style={{ color: colors.gold, fontWeight: '700' }}>
+                  0{index + 1}
+                </AppText>
+              </View>
+              <View style={styles.taskCopy}>
+                <AppText variant="bodyLarge">{task.title}</AppText>
+                <AppText variant="bodySmall" muted>{task.detail}</AppText>
+              </View>
+              <AppText variant="caption" muted>{task.time}</AppText>
+            </View>
+          ))}
+        </GlassCard>
       </View>
+
+      <StatePanel
+        state="notice"
+        title="The speaking assessment is not active yet"
+        description="The approved speech-recognition and assessment pipeline is not connected to the learner app. No microphone permission is requested, no audio is recorded and no level is assigned in this build."
+      />
+
       {saveError ? (
         <StatePanel
           state="error"
-          title="Your diagnostic choice could not be saved"
-          description="Your onboarding answers remain saved. Retry to continue without the assessment."
+          title="Your choice could not be saved"
+          description="Your onboarding answers remain saved. Retry to continue without the speaking check."
           actionLabel="Try again"
           onAction={() => { void continueWithoutAssessment(); }}
         />
       ) : null}
+
       <View style={styles.footer}>
         <PrimaryButton
-          label="Continue to Learn"
+          label="Continue without speaking check"
+          size="large"
           loading={saving}
           disabled={saving}
           onPress={continueWithoutAssessment}
         />
         <AppText variant="caption" muted style={styles.caption}>
-          Your onboarding answers are saved. You can complete the speaking check when it becomes available.
+          Your answers are saved on this device. You can explore the current sample learning experience without receiving a placement level.
         </AppText>
       </View>
     </Screen>
@@ -95,12 +117,14 @@ export default function DiagnosticScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { gap: 10, paddingTop: 12 },
-  taskHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  task: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  number: { width: 30, height: 30, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  taskCopy: { flex: 1, gap: 2 },
-  notice: { borderWidth: 1, borderRadius: 16, padding: 16, gap: 8 },
-  footer: { gap: 10 },
+  durationCard: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
+  durationIcon: { width: 48, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  durationCopy: { flex: 1, gap: spacing.xs },
+  section: { gap: spacing.sm },
+  taskCard: { gap: spacing.md },
+  task: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
+  number: { width: 32, height: 32, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  taskCopy: { flex: 1, gap: spacing.xs },
+  footer: { gap: spacing.sm },
   caption: { textAlign: 'center' },
 });

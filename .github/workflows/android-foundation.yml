@@ -83,6 +83,9 @@ jobs:
       - name: Learning experience UI contract regression tests
         run: npm run test:learning-experience-contract
 
+      - name: First-launch and onboarding UI contract regression tests
+        run: npm run test:first-launch-experience-contract
+
       - name: Lesson preview interaction state-machine tests
         run: npm run test:lesson-preview-session
 
