@@ -87,3 +87,5 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-34 | Allow learners to explicitly end an unfinished sample lesson attempt | TESTED | FE-21 adds a confirmation-gated abandonment action, terminal local lifecycle event and safe new-attempt behavior. Service/UI tests and the Android foundation CI passed in workflow 47497933446; device SQLite lifecycle remains AND-06/AND-07 |
 
 | BL-35 | Show a read-only history of local sample lesson activity in Progress | TESTED | FE-22 projects only lesson/activity labels, lifecycle status, completed/total preview counts and last-activity date. No response content, assessment result, mastery or CEFR value is exposed. Full CI including APK build passed in workflow 47497933446; Android SQLite restart remains a device gate. |
+
+| BL-36 | Refresh local sample activity history whenever the learner returns to the Progress tab | IMPLEMENTED — NOT VERIFIED | FE-23 refreshes the existing bounded SQLite history query on tab re-entry; the initial mount still uses the normal async-resource load. No history data is moved to cloud storage. Await full CI. |

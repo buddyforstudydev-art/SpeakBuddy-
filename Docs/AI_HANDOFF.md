@@ -1207,3 +1207,10 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - APK artifact: `speakbuddy-android-debug`, ID `15923658999`, 58,903,660 bytes, archive SHA-256 `07eb59eeac557c8467e74347f7b6053c6c758b79b78475abda4d0a0f8f3829a1`, expires 12 December 2026.
 - FE-19/20/21/22 are verified at source/automated-CI level. Physical SQLite process-restart, Android accessibility and speech-capture checks remain deferred.
 - Documentation-only status updates follow on the same branch. Continue development only on `feat/android-frontend-foundation`; do not merge or deploy without explicit approval.
+
+## FE-23 continuation — refresh Progress history on tab re-entry (5 December 2026)
+
+- The Progress screen now calls the existing async-resource retry after regaining navigation focus, except on initial focus when the first mount read is already running.
+- Uses `useFocusEffect` and a one-time ref guard; no polling, notifications, telemetry or network calls.
+- Added the focus-refresh UI contract to `scripts/test-learning-experience-contract.mjs`.
+- Status: IMPLEMENTED — NOT VERIFIED; await Android foundation workflow.

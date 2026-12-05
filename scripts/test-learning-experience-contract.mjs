@@ -94,3 +94,11 @@ test('Progress exposes local sample history without turning previews into profic
   assert.match(progress, /NOT YET MEASURED/);
   assert.doesNotMatch(progress, /CEFR|mastery|proficiency score|assessment score/i);
 });
+
+test('Progress history refreshes on tab re-entry without duplicating the first load', () => {
+  assert.match(progress, /useFocusEffect/);
+  assert.match(progress, /useRef\(false\)/);
+  assert.match(progress, /hasFocusedOnce\.current/);
+  assert.match(progress, /history\.retry\(\)/);
+  assert.match(progress, /if \(!hasFocusedOnce\.current\)/);
+});

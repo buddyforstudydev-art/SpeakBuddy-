@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { router } from 'expo-router';
+import { useCallback, useRef } from 'react';
+import { router, useFocusEffect } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -45,6 +45,15 @@ export default function ProgressScreen() {
   const overview = getProgressOverviewPreview();
   const loadHistory = useCallback(() => getLessonPreviewHistory(8), []);
   const history = useAsyncResource(loadHistory);
+  const hasFocusedOnce = useRef(false);
+
+  useFocusEffect(useCallback(() => {
+    if (!hasFocusedOnce.current) {
+      hasFocusedOnce.current = true;
+      return;
+    }
+    history.retry();
+  }, [history.retry]));
 
   return (
     <Screen>
