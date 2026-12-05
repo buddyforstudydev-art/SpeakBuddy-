@@ -584,3 +584,10 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Active frontend task: complete the existing six-activity sample lesson player interaction contract.
 - Scope is explicitly limited to front-end preview behavior and in-memory state. No real audio, AI, scoring, saved attempts or learner progress.
 - Acceptance criteria and ordered subtasks are in Docs/tasks/feat-android-frontend-foundation.md.
+
+
+### FE-18 implementation checkpoint — 5 December 2026
+
+- Added a typed in-memory lesson-preview interaction state machine for the six sample activity types.
+- Wired the lesson player to the state machine and added a dedicated regression suite registered in CI.
+- Workflow 47488336865 is running; do not mark FE-18 TESTED until all configured suites and Android packaging pass.
