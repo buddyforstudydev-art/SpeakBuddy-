@@ -1,15 +1,17 @@
 # SpeakBuddy — Android Studio and device-only deferred work log
 
-**Updated:** 4 December 2026
+**Updated:** 5 December 2026
 **Branch:** feat/android-frontend-foundation
 **Purpose:** Keep Android Studio, emulator and physical-device acceptance tasks out of the active source-development queue. Source implementation, automated tests and GitHub CI continue independently.
 
 ## Current build available for later device testing
 
-- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357
+- Latest workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47482054920
 - Result: SUCCESS.
-- Artifact: speakbuddy-android-debug (58,903,665 bytes).
-- Code commit: 999ce5a3085cf6abfcc63e4a1957d6ffead07640.
+- Artifact: speakbuddy-android-debug (58,903,659 bytes).
+- Code commit: 5e12149c2c945e939549f1fd7e59f4c23c01bee0.
+- Artifact digest: sha256:94e50cc1f8deb01478db62d37cd35fd728e5eb9ee71e54db8392c3f9d6aabf5f.
+- Artifact expiry: 12 December 2026.
 - Application ID: com.speakbuddy.app.
 - CI build and artifact upload are verified. Local installation, cold launch and real-device behavior are not.
 - Execution instructions: Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md.
