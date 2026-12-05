@@ -1,5 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
+import { getDatabase } from './database';
+
 import {
   applyLessonAttemptEvent,
   startLessonAttempt,
@@ -149,3 +151,11 @@ export function createLessonAttemptRepository(
 
   return { startAttempt, loadAttempt, appendEvent, listResumableAttempts };
 }
+
+
+const lessonAttemptRepository = createLessonAttemptRepository(getDatabase);
+
+export const startLessonAttemptRecord = lessonAttemptRepository.startAttempt;
+export const loadLessonAttemptRecord = lessonAttemptRepository.loadAttempt;
+export const appendLessonAttemptEvent = lessonAttemptRepository.appendEvent;
+export const listResumableLessonAttempts = lessonAttemptRepository.listResumableAttempts;
