@@ -36,7 +36,9 @@ test('Privacy notice distinguishes shipped local behaviour from planned speech c
 });
 
 test('Onboarding captures exactly the approved five answers with progress and accessible selection states', () => {
-  assert.equal((onboarding.match(/const questionTitles = \[/g) ?? []).length, 1);
+  const titleBlock = onboarding.match(/const questionTitles = \[([\\s\\S]*?)\];/);
+  assert.ok(titleBlock, 'onboarding must define one ordered question list');
+  assert.equal((titleBlock[1].match(/^\\s*'.*',?$/gm) ?? []).length, 5, 'the approved onboarding contains exactly five questions');
   assert.match(onboarding, /Step \{step \+ 1\} of 5/);
   assert.match(onboarding, /ProgressBar/);
   assert.match(onboarding, /QUESTION \$\{step \+ 1\} · 5/);
@@ -58,7 +60,7 @@ test('Diagnostic introduction is informative but cannot start an inactive assess
   assert.match(diagnostic, /not an exam or certificate/);
   assert.match(diagnostic, /The speaking assessment is not active yet/);
   assert.match(diagnostic, /No microphone permission is requested/);
-  assert.match(diagnostic, /No audio is recorded/);
+  assert.match(diagnostic, /no audio is recorded/i);
   assert.match(diagnostic, /deferDiagnostic\(\)/);
   assert.match(diagnostic, /Continue without speaking check/);
   assert.doesNotMatch(diagnostic, /requestRecordingPermission|startRecording|speechToText|placementLevel|CEFR\s*[:=]/i);
