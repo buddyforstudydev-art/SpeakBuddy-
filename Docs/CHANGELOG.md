@@ -211,3 +211,11 @@ All dates use the project team's local working date. This file records material 
 
 
 - The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.
+
+
+## 2026-12-05 — FE-25 verified
+
+- Workflow `47524747556` completed SUCCESS for source commit `286e889666473629862808b9c65a497b2bb50c25`.
+- TypeScript, ESLint, focused async-resource tests, all configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
+- Artifact `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes; SHA-256 `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`; expires 12 December 2026.
+- FE-25 is TESTED at source/automated-CI level; physical-device validation remains deferred.
