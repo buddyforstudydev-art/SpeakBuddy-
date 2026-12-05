@@ -144,3 +144,22 @@ test('rejects a premature final completion when a later activity remains', async
   assert.equal(unchanged.currentActivityId, 'greeting');
   assert.equal(unchanged.status, 'in_progress');
 });
+
+test('recovers when the process stops after activity completion but before next activity start', async () => {
+  const { service, attempts } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  const domain = domainModule.exports;
+  const completedFirst = domain.applyLessonAttemptEvent(started, {
+    type: 'activity_completed',
+    eventId: 'simulated-process-stop-completion',
+    occurredAt: new Date(Date.now() + 1000).toISOString(),
+    activityId: 'greeting',
+  }).attempt;
+  attempts.set(started.attemptId, completedFirst);
+
+  const resumed = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  assert.equal(resumed.attemptId, started.attemptId);
+  assert.equal(resumed.currentActivityId, 'intro');
+  assert.equal(resumed.activities[0].status, 'completed');
+  assert.equal(resumed.activities[1].status, 'in_progress');
+});
