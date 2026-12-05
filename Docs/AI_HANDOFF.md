@@ -1119,3 +1119,16 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Initial run `47481951136` passed TypeScript, ESLint, onboarding and navigation tests but failed the new transaction suite because the test harness counted connections on the wrong injected function.
 - Corrected the test injection in commit `5e12149c2c945e939549f1fd7e59f4c23c01bee0` and expanded the fake database to model SQL upsert conflict semantics for completed profiles.
 - Corrected run `47482054920` is in progress. Do not mark FE-17 tested until it completes.
+
+
+## Latest verified checkpoint — 5 December 2026
+
+- Active branch: feat/android-frontend-foundation.
+- FE-17 atomic onboarding completion: TESTED at source/CI level.
+- Successful workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47482054920.
+- Head commit tested: 5e12149c2c945e939549f1fd7e59f4c23c01bee0.
+- Pipeline passed TypeScript, ESLint, onboarding transaction tests, all configured regression suites, Android/web exports, Expo Prebuild, SpeakBuddyAudio autolinking, Gradle debug APK assembly and artifact upload.
+- Artifact: speakbuddy-android-debug, 58,903,659 bytes; digest sha256:94e50cc1f8deb01478db62d37cd35fd728e5eb9ee71e54db8392c3f9d6aabf5f; expires 12 December 2026.
+- FE-18 is the single active frontend task: lesson player interaction state machine and UX completion for six sample activity types. Scope and acceptance criteria are in the branch task checklist.
+- Keep sample responses in-memory only. Do not add microphone/audio, AI, scoring, progress persistence or attempt schema.
+- Continue Android Studio/device-only checks separately in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
