@@ -81,6 +81,9 @@ jobs:
       - name: Learning experience UI contract regression tests
         run: npm run test:learning-experience-contract
 
+      - name: Lesson preview interaction state-machine tests
+        run: npm run test:lesson-preview-session
+
       - name: Deterministic demo learning regression tests
         run: npm run test:demo-learning
 
