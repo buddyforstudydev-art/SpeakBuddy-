@@ -1155,3 +1155,12 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Next product work may proceed to Phase 2 AI Debate and simulated AI Group Discussion only as a separately scoped feature set. The source feature specification's flows and evaluation criteria are proposals requiring review; preserve `[PROPOSED]`/`[OPEN]` labels and do not silently approve scoring, CEFR thresholds, age policy or content policy.
 - Use recommended planning defaults unless the product owner changes them: deliver both modes; GD uses three AI participants plus learner; voice-first with text fallback; detailed feedback after each session; start from a reviewed offline topic library. These are planning defaults, not approval of unresolved curriculum, assessment or policy details.
 - Keep Phase 3 real-person rooms out of scope. Keep all Phase 2 work on this branch, offline/on-device, and free of cloud inference or audio uploads unless the product owner explicitly approves an architecture change.
+
+## Current engineering slice — FE-19
+
+- SQLite schema version 2 adds local lesson-attempt snapshot and event tables.
+- `src/data/lessonAttemptRepository.ts` is the durable persistence boundary for the existing pure `lessonAttemptLifecycle` domain model.
+- Event and snapshot writes are transactional; exact duplicate events are idempotent; persisted definition/event fields are allowlisted to exclude transcripts, audio URIs, raw answers and scores.
+- Regression suite: `npm run test:lesson-attempt-repository`, registered in `.github/workflows/android-foundation.yml`.
+- Workflow 47491353860 is validating the branch. Do not report FE-19 as tested until it completes successfully.
+- The learner lesson-player UI is not yet wired to the repository. Android migration, process-restart and interruption checks remain device-only deferred work.
