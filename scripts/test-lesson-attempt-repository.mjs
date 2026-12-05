@@ -19,19 +19,29 @@ function compile(path, injectedRequire = () => { throw new Error('Unexpected dep
 }
 
 const domain = compile('../src/domain/lessonAttemptLifecycle.ts');
+const validator = compile('../src/domain/lessonAttemptSnapshotValidator.ts', (specifier) => {
+  if (specifier === './lessonAttemptLifecycle') return domain;
+  throw new Error('Unexpected validator dependency: ' + specifier);
+});
+const applicationErrors = compile('../src/domain/applicationError.ts');
 const repositoryModule = compile(
   '../src/data/lessonAttemptRepository.ts',
   (specifier) => {
     if (specifier === '../domain/lessonAttemptLifecycle') return domain;
+    if (specifier === '../domain/lessonAttemptSnapshotValidator') return validator;
+    if (specifier === '../domain/applicationError') return applicationErrors;
     if (specifier === './database') return { getDatabase: async () => { throw new Error('The default database is not used by this isolated repository test.'); } };
     throw new Error('Unexpected dependency: ' + specifier);
   },
 );
 const { createLessonAttemptRepository } = repositoryModule;
+const { isLessonAttemptSnapshot } = validator;
 
 class MemoryDatabase {
   attempts = new Map();
   events = new Map();
+  writes = 0;
+  deletes = 0;
 
   async getFirstAsync(sql, attemptId) {
     if (!sql.includes('SELECT snapshot_json FROM lesson_attempts')) throw new Error('Unexpected SELECT: ' + sql);
@@ -51,6 +61,7 @@ class MemoryDatabase {
   }
 
   async runAsync(sql, ...values) {
+    this.writes += 1;
     if (sql.startsWith('INSERT INTO lesson_attempts')) {
       const [attemptId, lessonId, lessonVersion, status, startedAt, lastEventAt, definitionJson, snapshotJson] = values;
       if (this.attempts.has(attemptId)) throw new Error('UNIQUE constraint failed: lesson_attempts.attempt_id');
@@ -72,6 +83,18 @@ class MemoryDatabase {
       return;
     }
     throw new Error('Unexpected SQL: ' + sql);
+  }
+
+  seedSnapshot(attemptId, snapshotJson) {
+    this.attempts.set(attemptId, {
+      lessonId: definition.lessonId,
+      lessonVersion: definition.lessonVersion,
+      status: 'in_progress',
+      started_at: definition.startedAt,
+      last_event_at: definition.startedAt,
+      definition_json: JSON.stringify(definition),
+      snapshot_json: snapshotJson,
+    });
   }
 
   async withTransactionAsync(task) {
@@ -225,4 +248,104 @@ test('lists recent history across active and terminal states with a bounded limi
   const allHistory = await repository.listRecentAttempts(10);
   assert.deepEqual(allHistory.map((item) => item.status).sort(), ['abandoned', 'completed', 'in_progress'].sort());
   await assert.rejects(repository.listRecentAttempts(0), /limit must be an integer/);
+});
+
+
+test('runtime snapshot validator accepts snapshots produced by the lifecycle reducer', () => {
+  let snapshot = domain.startLessonAttempt(definition);
+  assert.equal(isLessonAttemptSnapshot(snapshot), true);
+  snapshot = domain.applyLessonAttemptEvent(snapshot, {
+    type: 'activity_started', eventId: 'validator-start',
+    occurredAt: '2026-12-05T10:01:00Z', activityId: 'intro',
+  }).attempt;
+  assert.equal(isLessonAttemptSnapshot(snapshot), true);
+  snapshot = domain.applyLessonAttemptEvent(snapshot, {
+    type: 'activity_checkpointed', eventId: 'validator-checkpoint',
+    occurredAt: '2026-12-05T10:02:00Z', activityId: 'intro', checkpointSequence: 1,
+  }).attempt;
+  assert.equal(isLessonAttemptSnapshot(snapshot), true);
+  snapshot = domain.applyLessonAttemptEvent(snapshot, {
+    type: 'attempt_interrupted', eventId: 'validator-interrupt',
+    occurredAt: '2026-12-05T10:03:00Z',
+  }).attempt;
+  assert.equal(isLessonAttemptSnapshot(snapshot), true);
+  snapshot = domain.applyLessonAttemptEvent(snapshot, {
+    type: 'attempt_resumed', eventId: 'validator-resume',
+    occurredAt: '2026-12-05T10:04:00Z',
+  }).attempt;
+  assert.equal(isLessonAttemptSnapshot(snapshot), true);
+  snapshot = domain.applyLessonAttemptEvent(snapshot, {
+    type: 'activity_completed', eventId: 'validator-complete-activity',
+    occurredAt: '2026-12-05T10:05:00Z', activityId: 'intro',
+  }).attempt;
+  assert.equal(isLessonAttemptSnapshot(snapshot), true);
+});
+
+test('runtime snapshot validator rejects unknown fields, invalid status and impossible current activity', () => {
+  const snapshot = domain.startLessonAttempt(definition);
+  assert.equal(isLessonAttemptSnapshot({ ...snapshot, unexpected: 'field' }), false);
+  assert.equal(isLessonAttemptSnapshot({ ...snapshot, status: 'unknown' }), false);
+  assert.equal(isLessonAttemptSnapshot({ ...snapshot, currentActivityId: 'intro' }), false);
+  assert.equal(isLessonAttemptSnapshot({
+    ...snapshot,
+    activities: [
+      { ...snapshot.activities[0], checkpointSequence: -1 },
+      snapshot.activities[1],
+    ],
+  }), false);
+  assert.equal(isLessonAttemptSnapshot({ ...snapshot, startedAt: '2026-02-31T10:00:00.000Z' }), false);
+});
+
+test('runtime snapshot validator rejects receipt tampering and inconsistent terminal state', () => {
+  let snapshot = domain.startLessonAttempt({
+    ...definition,
+    activities: [{ id: 'intro', required: true }],
+  });
+  snapshot = domain.applyLessonAttemptEvent(snapshot, {
+    type: 'attempt_abandoned', eventId: 'validator-abandon',
+    occurredAt: '2026-12-05T10:01:00Z',
+  }).attempt;
+  assert.equal(isLessonAttemptSnapshot(snapshot), true);
+  assert.equal(isLessonAttemptSnapshot({ ...snapshot, abandonedAt: null }), false);
+  assert.equal(isLessonAttemptSnapshot({
+    ...snapshot,
+    eventReceipts: [{ ...snapshot.eventReceipts[0], fingerprint: 'not-json' }],
+  }), false);
+  assert.equal(isLessonAttemptSnapshot({
+    ...snapshot,
+    eventReceipts: [...snapshot.eventReceipts, snapshot.eventReceipts[0]],
+  }), false);
+});
+
+test('repository rejects corrupt JSON with a safe DATABASE_CORRUPT error and performs no writes or deletes', async () => {
+  const { repository, database } = setup();
+  database.seedSnapshot('corrupt-json', '{not-json');
+  const beforeWrites = database.writes;
+  await assert.rejects(repository.loadAttempt('corrupt-json'), (error) => {
+    assert.equal(error.code, 'DATABASE_CORRUPT');
+    assert.equal(error.category, 'database');
+    assert.equal(error.safeMessageKey, 'storage.lessonAttemptCorrupt');
+    assert.equal(JSON.stringify(error).includes('{not-json'), false);
+    return true;
+  });
+  assert.equal(database.writes, beforeWrites);
+  assert.equal(database.deletes, 0);
+  assert.equal(database.attempts.has('corrupt-json'), true);
+});
+
+test('repository rejects malformed snapshots on append and list reads without mutating storage', async () => {
+  const { repository, database } = setup();
+  const valid = domain.startLessonAttempt(definition);
+  const invalid = { ...valid, status: 'completed' };
+  database.seedSnapshot('corrupt-shape', JSON.stringify(invalid));
+  const beforeWrites = database.writes;
+  await assert.rejects(repository.appendEvent('corrupt-shape', {
+    type: 'attempt_interrupted', eventId: 'after-corruption',
+    occurredAt: '2026-12-05T10:01:00Z',
+  }), (error) => error.code === 'DATABASE_CORRUPT');
+  await assert.rejects(repository.listResumableAttempts(), (error) => error.code === 'DATABASE_CORRUPT');
+  await assert.rejects(repository.listRecentAttempts(), (error) => error.code === 'DATABASE_CORRUPT');
+  assert.equal(database.writes, beforeWrites);
+  assert.equal(database.deletes, 0);
+  assert.equal(database.attempts.has('corrupt-shape'), true);
 });

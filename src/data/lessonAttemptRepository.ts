@@ -1,6 +1,8 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { getDatabase } from './database';
+import { createApplicationError } from '../domain/applicationError';
+import { isLessonAttemptSnapshot } from '../domain/lessonAttemptSnapshotValidator';
 
 import {
   applyLessonAttemptEvent,
@@ -56,13 +58,30 @@ function parseSnapshot(value: string): LessonAttemptSnapshot {
   try {
     parsed = JSON.parse(value);
   } catch {
-    throw new Error('Stored lesson attempt is not valid JSON.');
+    throw createApplicationError({
+      code: 'DATABASE_CORRUPT',
+      category: 'database',
+      recoverability: 'terminal_for_feature',
+      retryable: false,
+      correlationId: 'lesson-attempt-snapshot',
+      safeMessageKey: 'storage.lessonAttemptCorrupt',
+      context: { feature: 'lesson' },
+    });
   }
-  if (!parsed || typeof parsed !== 'object' || !('attemptId' in parsed) ||
-      !('status' in parsed) || !('activities' in parsed)) {
-    throw new Error('Stored lesson attempt has an invalid shape.');
+
+  if (!isLessonAttemptSnapshot(parsed)) {
+    throw createApplicationError({
+      code: 'DATABASE_CORRUPT',
+      category: 'database',
+      recoverability: 'terminal_for_feature',
+      retryable: false,
+      correlationId: 'lesson-attempt-snapshot',
+      safeMessageKey: 'storage.lessonAttemptCorrupt',
+      context: { feature: 'lesson' },
+    });
   }
-  return parsed as LessonAttemptSnapshot;
+
+  return parsed;
 }
 
 /**
