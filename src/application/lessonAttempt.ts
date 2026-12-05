@@ -17,6 +17,10 @@ function timestamp(): string {
   return new Date().toISOString();
 }
 
+function createAttemptId(lessonId: string): string {
+  return 'preview-' + lessonId + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
 async function applyEvent(
   attemptId: string,
   event: Parameters<typeof appendLessonAttemptEvent>[1],
@@ -46,7 +50,7 @@ export async function openLessonPreviewAttempt(
 
   if (!attempt) {
     attempt = await startLessonAttemptRecord({
-      attemptId: 'preview-' + lessonId + '-' + Date.now().toString(36),
+      attemptId: createAttemptId(lessonId),
       lessonId,
       lessonVersion: PREVIEW_LESSON_VERSION,
       startedAt: timestamp(),
