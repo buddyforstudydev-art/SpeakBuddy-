@@ -65,10 +65,11 @@ export function createLearnerProfileRepository(
     };
   }
 
-  async function saveOnboardingDraft(draft: OnboardingDraft): Promise<void> {
-    const database = await getDatabaseConnection();
-    const now = new Date().toISOString();
-
+  async function upsertOnboardingDraft(
+    database: SQLiteDatabase,
+    draft: OnboardingDraft,
+    now: string,
+  ): Promise<void> {
     await database.runAsync(
       "INSERT INTO learner_profile (learner_id, goal, goal_detail, deadline, daily_minutes, native_language_code, native_language_name, speaking_comfort, onboarding_completed, diagnostic_status, created_at, updated_at) VALUES (1, ?, ?, ?, ?, ?, ?, ?, 0, 'not_started', ?, ?) ON CONFLICT(learner_id) DO UPDATE SET goal = excluded.goal, goal_detail = excluded.goal_detail, deadline = excluded.deadline, daily_minutes = excluded.daily_minutes, native_language_code = excluded.native_language_code, native_language_name = excluded.native_language_name, speaking_comfort = excluded.speaking_comfort, updated_at = excluded.updated_at",
       draft.goal,
@@ -83,20 +84,27 @@ export function createLearnerProfileRepository(
     );
   }
 
+  async function saveOnboardingDraft(draft: OnboardingDraft): Promise<void> {
+    const database = await getDatabaseConnection();
+    await upsertOnboardingDraft(database, draft, new Date().toISOString());
+  }
+
   async function completeOnboarding(draft: OnboardingDraft): Promise<void> {
     if (!isOnboardingDraftComplete(draft)) {
       throw new Error('Complete all five onboarding answers before continuing.');
     }
 
-    await saveOnboardingDraft(draft);
     const database = await getDatabaseConnection();
     const now = new Date().toISOString();
 
-    await database.runAsync(
-      'UPDATE learner_profile SET onboarding_completed = 1, onboarding_completed_at = ?, updated_at = ? WHERE learner_id = 1',
-      now,
-      now,
-    );
+    await database.withTransactionAsync(async () => {
+      await upsertOnboardingDraft(database, draft, now);
+      await database.runAsync(
+        'UPDATE learner_profile SET onboarding_completed = 1, onboarding_completed_at = ?, updated_at = ? WHERE learner_id = 1',
+        now,
+        now,
+      );
+    });
   }
 
   async function deferDiagnostic(): Promise<void> {
