@@ -109,7 +109,7 @@ export default function ListeningPracticeScreen() {
 
       <GlassCard style={styles.requirementsCard}>
         <AppText variant="h3">Before this feature opens</AppText>
-        {requirements.map((requirement, index) => (
+        {requirements.map((requirement) => (
           <View key={requirement} style={styles.requirementRow}>
             <Ionicons name="checkmark-circle-outline" size={19} color={colors.tertiary} />
             <AppText variant="bodySmall" muted style={styles.flex}>{requirement}</AppText>
