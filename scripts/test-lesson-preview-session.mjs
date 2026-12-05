@@ -118,7 +118,9 @@ test('quick-fire and guided dialogue require text and remain temporary', () => {
     assert.equal(state.readyForNext, true);
     assert.equal(state.feedback.kind, 'info');
     assert.match(state.feedback.message, /not saved|No AI model/i);
-    assert.equal(advanceLessonPreviewActivity(state, activity, activities.length).activityIndex, index + 1);
+    const next = advanceLessonPreviewActivity(state, activity, activities.length);
+    if (index === activities.length - 1) assert.equal(next.status, 'completed');
+    else assert.equal(next.activityIndex, index + 1);
   }
 });
 
