@@ -1102,3 +1102,13 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-16 adds `isApplicationError(value)`, strict top-level/context allowlists and runtime validation in `createApplicationError`.
 - Do not claim Android install/device QA, TalkBack, native capture, migration recovery or real speech inference verified. Those remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 - Persistence integration remains gated on approval of the logical lesson attempt/event/assignment schema. Content publishing/install remains gated on approved curriculum, rights and pack release governance.
+
+
+## FE-17 current checkpoint — 5 December 2026
+
+- `completeOnboarding` now opens one database connection and wraps the profile upsert plus completion-marker update in one SQLite transaction.
+- The shared upsert helper is used by both standalone draft save and onboarding completion; the former remains one SQL statement.
+- New suite: `scripts/test-learner-profile-transaction.mjs`; registered as `test:learner-profile-transaction` and included in Android foundation CI.
+- Tests cover commit, simulated second-write failure with rollback, single connection, invalid draft before DB access and preserving completion state when a later draft is saved.
+- Latest CI run: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47481951136 (queued at checkpoint).
+- FE-17 remains IMPLEMENTED — NOT VERIFIED until workflow completion. Fake database transaction tests do not replace native SQLite/device tests.
