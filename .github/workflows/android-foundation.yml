@@ -112,6 +112,9 @@ jobs:
       - name: Practice experience UI contract regression tests
         run: npm run test:practice-experience-contract
 
+      - name: Practice skill routes and Pack Manager UI contract tests
+        run: npm run test:practice-skill-routes-contract
+
       - name: Deterministic demo practice regression tests
         run: npm run test:demo-practice
 

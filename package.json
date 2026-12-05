@@ -27,6 +27,7 @@
     "test:design-system-contract": "node scripts/test-design-system-contract.mjs",
     "test:learning-experience-contract": "node scripts/test-learning-experience-contract.mjs",
     "test:practice-experience-contract": "node scripts/test-practice-experience-contract.mjs",
+    "test:practice-skill-routes-contract": "node scripts/test-practice-skill-routes-contract.mjs",
     "test:learner-evidence-settings-contract": "node scripts/test-learner-evidence-settings-contract.mjs",
     "test:vocabulary-review-scheduler": "node scripts/test-vocabulary-review-scheduler.mjs",
     "test:lesson-attempt-lifecycle": "node scripts/test-lesson-attempt-lifecycle.mjs",
