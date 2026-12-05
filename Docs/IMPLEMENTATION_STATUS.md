@@ -799,3 +799,15 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Direct learner links now carry a validated internal destination through Welcome, Privacy, Onboarding and Diagnostic so a learner returns to the intended route after completing setup and deferring the current inactive assessment.
 - Added `test:learner-route-access`, updated `test:first-launch-experience-contract`, and registered the new suite in Android foundation CI.
 - Full CI and APK artifact upload are pending. Do not mark FE-UX-09 TESTED before the combined workflow completes successfully.
+
+
+## FE-UX-07 / FE-UX-08 / FE-UX-09 verified closeout — 5 December 2026
+
+**Status:** TESTED at source/automated-CI level. Physical Android acceptance remains deferred.
+
+- FE-UX-07: Welcome, current-build Privacy notice, exactly five onboarding answers, local draft resume, and diagnostic briefing/deferral. No microphone, recording, placement score, cloud sync or live AI was introduced.
+- FE-UX-08: Android hardware-Back policy for learner tab roots and active lesson Keep learning / Save and exit / End attempt flow. Nested routes retain Expo Router navigation; explicit End attempt uses the existing abandonment use case.
+- FE-UX-09: Root guard protects learner routes using the local learner profile; corrupt/unreadable profile state is not bypassed. Safe internal return destinations are allowlisted and retained through Welcome → Privacy → Onboarding → Diagnostic.
+- Workflow `47543376464` completed SUCCESS on commit `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`. TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
+- Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
+- [DEFERRED] Device first-launch/deep-link cold-start, hardware-Back and Android Alert behaviour, TalkBack, large fonts, keyboard/safe area, restart and real-device lifecycle checks remain separately tracked in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
