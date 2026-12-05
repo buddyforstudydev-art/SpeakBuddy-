@@ -721,3 +721,13 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 
 
 - The initial FE-25 CI attempt 47524498183 failed in the focused test because the validator/test harness used strict cross-realm object prototype identity; no typecheck or lint failure was reported. The safe normalizer now accepts cross-realm plain records while rejecting Error/class instances, and the assertion normalizes nested test objects across VM realms. Corrected workflow 47524747556 is the active verification run.
+
+
+## FE-25 verification closeout — 5 December 2026
+
+**Status:** TESTED at source/automated-CI level. Physical-device acceptance remains deferred.
+
+- Corrected source commit: `286e889666473629862808b9c65a497b2bb50c25`.
+- Workflow `47524747556` completed SUCCESS: TypeScript, ESLint, all configured regression tests including `test:async-resource-recovery`, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
+- Artifact `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes; SHA-256 `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`; expires 12 December 2026.
+- Physical-device corruption, restart, TalkBack, large-font and keyboard checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
