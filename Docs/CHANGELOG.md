@@ -99,3 +99,9 @@ All dates use the project team's local working date. This file records material 
 - Recorded the selected planning defaults: both modes, three AI participants plus learner for group discussion, voice-first with text fallback, detailed post-session feedback and reviewed offline topics first.
 - Kept all detailed workflows and evaluation criteria proposed; no numeric rubric, exact B1 unlock rule, age policy, content catalogue, persistent transcript policy or model choice was silently approved.
 - Phase 2 implementation remains gated on MVP stability and separate review. Real-person rooms remain Phase 3.
+
+
+## 2026-12-05 — Phase 2 UX flow inventory
+
+- Added `Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_UX_FLOW_INVENTORY.md` with shared screens, separate Debate/Group Discussion journeys, active-session layout, recovery states, feedback structure, accessibility requirements and open decisions.
+- Route names and screen behaviors remain conceptual proposals; no production routes, UI or AI orchestration were implemented. Phase 2 implementation remains gated on MVP stability and separate review.
