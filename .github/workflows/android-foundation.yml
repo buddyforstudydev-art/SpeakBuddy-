@@ -90,6 +90,9 @@ jobs:
       - name: Lesson attempt lifecycle regression tests
         run: npm run test:lesson-attempt-lifecycle
 
+      - name: Durable lesson attempt repository regression tests
+        run: npm run test:lesson-attempt-repository
+
       - name: Lesson activity completion metric tests
         run: npm run test:lesson-activity-completion
 
