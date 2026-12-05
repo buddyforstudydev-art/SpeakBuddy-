@@ -142,3 +142,10 @@ All dates use the project team's local working date. This file records material 
 - Added a Learn dashboard Continue sample lesson card that opens the existing player at its locally saved activity position.
 - Added application and UI contract tests. Responses, choices, transcripts and audio remain outside the resume summary and local attempt persistence.
 - Full CI workflow 47493170277 is in progress; Android force-stop/relaunch remains a device-only gate.
+
+## 2026-12-05 — FE-21 explicit sample-attempt abandonment
+
+- Added an application operation to end an active or interrupted sample-preview attempt through the existing lifecycle event model.
+- Added a confirmation dialog and player action. Abandoned attempts are terminal and no longer resumable; reopening the lesson creates a fresh attempt.
+- Added application regression tests and a UI contract assertion. Existing attempt history is retained; no sample responses are stored.
+- Full CI for the current branch head is still required. Android SQLite force-stop/relaunch remains deferred.
