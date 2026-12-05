@@ -56,3 +56,10 @@ All dates use the project team's local working date. This file records material 
 - Confirmed workflow `47398390133` passed the full configured Android foundation pipeline, including FE-15 progress projection and FE-16 application error envelope tests.
 - Confirmed Android debug APK assembly and artifact upload: `speakbuddy-android-debug`, 58,903,664 bytes.
 - Marked FE-15 and FE-16 TESTED at source/CI level. Android Studio, emulator, physical-device, TalkBack and native runtime checks remain deferred.
+
+
+## 2026-12-05 — FE-17 started
+
+- Identified a partial-write risk in learner onboarding completion: profile answers and the completion marker are currently persisted by separate writes without a shared transaction.
+- Started a scoped correction using the existing schema and SQLite transaction API.
+- No schema, product behavior or dependency changes are planned.
