@@ -96,12 +96,14 @@ export default function LessonPlayerScreen() {
     );
   }
 
+  const activeActivity = activity;
+
   function handlePrimaryAction() {
     if (actionLocked.current || activeSession.status !== 'active') return;
     actionLocked.current = true;
 
-    if (shouldAdvanceLessonPreviewActivity(activeSession, activity)) {
-      const next = advanceLessonPreviewActivity(activeSession, activity, activeLesson.activities.length);
+    if (shouldAdvanceLessonPreviewActivity(activeSession, activeActivity)) {
+      const next = advanceLessonPreviewActivity(activeSession, activeActivity, activeLesson.activities.length);
       if (next.status === 'completed') {
         router.replace(`/lesson/summary/${activeLesson.id}`);
         return;
@@ -110,8 +112,8 @@ export default function LessonPlayerScreen() {
       return;
     }
 
-    if (canSubmitLessonPreviewActivity(activeSession, activity)) {
-      const next = submitLessonPreviewActivity(activeSession, activity, checkSampleSentenceAnswer);
+    if (canSubmitLessonPreviewActivity(activeSession, activeActivity)) {
+      const next = submitLessonPreviewActivity(activeSession, activeActivity, checkSampleSentenceAnswer);
       if (next !== activeSession) {
         setSession(next);
         return;
@@ -142,9 +144,9 @@ export default function LessonPlayerScreen() {
       />
 
       <ScreenHeader
-        eyebrow={`ACTIVITY ${activeSession.activityIndex + 1} OF ${activeLesson.activities.length} · ${activity.type.replaceAll('-', ' ').toUpperCase()}`}
-        title={activity.title}
-        description={activity.instruction}
+        eyebrow={`ACTIVITY ${activeSession.activityIndex + 1} OF ${activeLesson.activities.length} · ${activeActivity.type.replaceAll('-', ' ').toUpperCase()}`}
+        title={activeActivity.title}
+        description={activeActivity.instruction}
         trailing={
           <View style={[styles.previewPill, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="eye-outline" size={14} color={colors.violet} />
@@ -162,27 +164,27 @@ export default function LessonPlayerScreen() {
 
       <GlassCard variant="raised" style={styles.activityCard}>
         <AppText variant="caption" muted>SAMPLE PROMPT</AppText>
-        <AppText variant="h2">{activity.prompt}</AppText>
-        {activity.sampleText && activity.sampleText !== activity.prompt ? (
+        <AppText variant="h2">{activeActivity.prompt}</AppText>
+        {activeActivity.sampleText && activeActivity.sampleText !== activeActivity.prompt ? (
           <GlassCard variant="soft" style={styles.sampleText}>
-            <AppText variant="bodyLarge">{activity.sampleText}</AppText>
+            <AppText variant="bodyLarge">{activeActivity.sampleText}</AppText>
           </GlassCard>
         ) : null}
 
-        {activity.type === 'repeat' || activity.type === 'read-aloud' ? (
+        {activeActivity.type === 'repeat' || activeActivity.type === 'read-aloud' ? (
           <View style={[styles.inlineNotice, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="volume-mute-outline" size={17} color={colors.secondary} />
             <AppText variant="bodySmall" muted>Text-only activity. Audio playback and microphone capture are not connected.</AppText>
           </View>
         ) : null}
 
-        {activity.type === 'listen-and-pick' ? (
+        {activeActivity.type === 'listen-and-pick' ? (
           <View
             style={styles.choices}
             accessibilityRole="radiogroup"
             accessibilityLabel="Choose the meaning of the sample transcript"
           >
-            {activity.choices?.map((choice) => (
+            {activeActivity.choices?.map((choice) => (
               <OptionCard
                 key={choice.id}
                 label={choice.label}
@@ -193,26 +195,26 @@ export default function LessonPlayerScreen() {
           </View>
         ) : null}
 
-        {activity.type === 'sentence-completion' || activity.type === 'quick-fire-qa' || activity.type === 'guided-dialogue' ? (
+        {activeActivity.type === 'sentence-completion' || activeActivity.type === 'quick-fire-qa' || activeActivity.type === 'guided-dialogue' ? (
           <View style={styles.inputGroup}>
             <AppText variant="bodySmall" style={{ fontWeight: '700' }}>YOUR SAMPLE RESPONSE</AppText>
             <TextInput
               value={activeSession.response}
               onChangeText={updateResponse}
-              placeholder={activity.type === 'sentence-completion' ? 'Type the missing word' : 'Write a short response'}
+              placeholder={activeActivity.type === 'sentence-completion' ? 'Type the missing word' : 'Write a short response'}
               placeholderTextColor={colors.tertiary}
               accessibilityLabel="Your sample response"
-              multiline={activity.type !== 'sentence-completion'}
-              textAlignVertical={activity.type === 'sentence-completion' ? 'center' : 'top'}
-              returnKeyType={activity.type === 'sentence-completion' ? 'done' : 'default'}
+              multiline={activeActivity.type !== 'sentence-completion'}
+              textAlignVertical={activeActivity.type === 'sentence-completion' ? 'center' : 'top'}
+              returnKeyType={activeActivity.type === 'sentence-completion' ? 'done' : 'default'}
               maxLength={280}
               style={[
                 styles.textInput,
                 { color: colors.text, backgroundColor: colors.raised, borderColor: colors.border },
               ]}
             />
-            {activity.sampleResponse ? (
-              <AppText variant="caption" muted>Example: {activity.sampleResponse}</AppText>
+            {activeActivity.sampleResponse ? (
+              <AppText variant="caption" muted>Example: {activeActivity.sampleResponse}</AppText>
             ) : null}
           </View>
         ) : null}
@@ -230,9 +232,9 @@ export default function LessonPlayerScreen() {
       <View style={styles.footer}>
         <PrimaryButton
           size="large"
-          label={getLessonPreviewActionLabel(activeSession, activity, activeLesson.activities.length)}
+          label={getLessonPreviewActionLabel(activeSession, activeActivity, activeLesson.activities.length)}
           onPress={handlePrimaryAction}
-          disabled={!shouldAdvanceLessonPreviewActivity(activeSession, activity) && !canSubmitLessonPreviewActivity(activeSession, activity)}
+          disabled={!shouldAdvanceLessonPreviewActivity(activeSession, activeActivity) && !canSubmitLessonPreviewActivity(activeSession, activeActivity)}
         />
         <AppText variant="caption" muted style={styles.disclaimer}>
           Sample responses are temporary and are not saved, uploaded or used to estimate English proficiency.
