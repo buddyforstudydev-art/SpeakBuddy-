@@ -1,6 +1,6 @@
 # SpeakBuddy — Frontend Completion Matrix and Integration Handoff
 
-**Updated:** 4 December 2026  
+**Updated:** 5 December 2026  
 **Branch:** `feat/android-frontend-foundation`  
 **Scope:** Android-first learner MVP only  
 **Authority:** Parent Product & Engineering Documentation Pack, accepted ADRs and companion specifications.
@@ -150,3 +150,9 @@ A route is production-integrated only when approved behaviour and typed data con
 - Artifact speakbuddy-android-debug (58,903,665 bytes) was uploaded.
 - Device installation, TalkBack, large fonts, visual checks, SQLite restart, PCM hardware and privacy network checks are deferred in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
 - FE-12 is a policy-injected domain scheduler with no production interval values. It is not connected to the current sample UI or SQLite.
+
+## 9. Latest FE-17 persistence and FE-18 frontend interaction status — 5 December 2026
+
+- FE-17: learner onboarding profile answers and completion marker are now written in one transaction. Corrected CI workflow 47482054920 passed and uploaded the Android debug APK. Native SQLite interruption/restart QA remains deferred.
+- FE-18 (active): lesson player interaction state machine for the six existing sample activity types. Work is limited to in-memory preview behavior, accessible feedback and deterministic retry/advance transitions.
+- FE-18 does not turn the lesson player into a production learning engine. Reviewed lesson content, microphone/audio runtime, AI tutor, durable attempts, assessment and progress remain separate dependencies.
