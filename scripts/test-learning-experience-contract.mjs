@@ -49,7 +49,10 @@ test('Lesson detail is driven by authored objective, skill and activity metadata
 
 test('Lesson player retains temporary deterministic interactions and no real speech controls', () => {
   assert.match(player, /checkSampleSentenceAnswer/);
-  assert.match(player, /activityActionLabel/);
+  assert.match(player, /getLessonPreviewActionLabel/);
+  assert.match(player, /submitLessonPreviewActivity/);
+  assert.match(player, /advanceLessonPreviewActivity/);
+  assert.match(player, /actionLocked/);
   assert.match(player, /Preview step/);
   assert.match(player, /temporary and are not saved, uploaded/);
   assert.match(player, /Text-only activity/);
