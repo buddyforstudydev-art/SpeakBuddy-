@@ -202,3 +202,12 @@ A route is production-integrated only when approved behaviour and typed data con
 The Progress tab reads an eight-item local history window and displays preview lifecycle state, lesson/activity labels, completed/total activity counts and last activity date. It deliberately does not expose answer text, transcript/audio, event receipts, assessment evidence, mastery, scores or CEFR placement. Android force-stop/relaunch remains an AND-06 device-only gate.
 
 FE-22 status: TESTED at source/automated-CI level by workflow `47497933446`. Artifact `speakbuddy-android-debug` (ID `15923658999`) is available until 12 December 2026. Physical device acceptance remains open.
+
+
+## FE-24 — persisted lesson-attempt snapshot validation (5 December 2026)
+
+- [IMPLEMENTED — NOT VERIFIED] Added strict exact-shape validation for schema-v2 attempt snapshots, including nested activities, IDs, statuses, timestamps and event receipts.
+- [IMPLEMENTED — NOT VERIFIED] Validator replays receipt fingerprints through the existing lifecycle reducer and compares the final reconstructed snapshot.
+- [IMPLEMENTED — NOT VERIFIED] All repository read paths map malformed persisted state to safe DATABASE_CORRUPT errors without deleting or resetting the row.
+- [TESTED] Workflow 47522196911 passed TypeScript, ESLint, configured regression tests (including FE-24 repository tests), Android/web JavaScript exports, Expo Prebuild and native autolinking.
+- [IN PROGRESS] Gradle APK assembly and artifact upload.
