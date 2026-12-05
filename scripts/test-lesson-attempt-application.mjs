@@ -197,3 +197,47 @@ test('exposes only safe labels and counts for the most recent resumable preview'
   assert.equal(Object.hasOwn(preview, 'attemptId'), false);
   assert.equal(Object.hasOwn(preview, 'response'), false);
 });
+
+test('abandons an active sample attempt and removes it from resumable attempts', async () => {
+  const { service } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  const abandoned = await service.abandonLessonPreviewAttempt(started.attemptId);
+  assert.equal(abandoned.status, 'abandoned');
+  assert.ok(abandoned.abandonedAt);
+  assert.equal(abandoned.currentActivityId, 'greeting');
+  assert.deepEqual(await service.getResumableLessonPreview(), null);
+  await assert.rejects(
+    service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']).then((attempt) => {
+      if (attempt.attemptId === started.attemptId) throw new Error('Abandoned attempt was resumed.');
+    }),
+    /Abandoned attempt was resumed/,
+  );
+});
+
+test('abandons an interrupted sample attempt and rejects repeated abandonment', async () => {
+  const { service, attempts } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  const domain = domainModule.exports;
+  const interrupted = domain.applyLessonAttemptEvent(started, {
+    type: 'attempt_interrupted',
+    eventId: 'interrupted-before-abandon',
+    occurredAt: started.lastEventAt,
+  }).attempt;
+  attempts.set(started.attemptId, interrupted);
+  const abandoned = await service.abandonLessonPreviewAttempt(started.attemptId);
+  assert.equal(abandoned.status, 'abandoned');
+  await assert.rejects(
+    service.abandonLessonPreviewAttempt(started.attemptId),
+    /Only an active sample lesson attempt can be ended/,
+  );
+});
+
+test('does not abandon completed attempts', async () => {
+  const { service } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting']);
+  await service.completeLessonPreviewActivity(started.attemptId, 'greeting', null);
+  await assert.rejects(
+    service.abandonLessonPreviewAttempt(started.attemptId),
+    /Only an active sample lesson attempt can be ended/,
+  );
+});
