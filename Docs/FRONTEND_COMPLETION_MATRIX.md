@@ -186,3 +186,12 @@ A route is production-integrated only when approved behaviour and typed data con
 - Workflow 47493170277 is validating the corrected test harness and these changes; verify its final result before marking either slice tested.
 - Native SQLite migration, force-stop/relaunch, corruption and lifecycle checks remain deferred under AND-06/AND-07.
 - Product boundary: sample completion remains navigation state only, not assessment evidence, competency evidence, score, mastery or CEFR placement.
+
+## 12. FE-21 explicit sample-attempt abandonment — 5 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] The application layer exposes an explicit abandonment operation for supported active/interrupted preview attempts.
+- [IMPLEMENTED — NOT VERIFIED] The player asks for confirmation before ending an attempt; cancel leaves the learner in the current activity.
+- [IMPLEMENTED — NOT VERIFIED] Abandoned attempts become terminal and are excluded from resumable attempts. Reopening the lesson creates a new attempt instead of resuming the abandoned one.
+- [IMPLEMENTED — NOT VERIFIED] Regression coverage includes active/interrupted abandonment, repeat abandonment rejection, completed-attempt protection, fresh attempt creation and the UI confirmation contract.
+- Full CI for the current source is required; the previous Android build run was cancelled by subsequent branch pushes before APK assembly completed.
+- Physical SQLite process-restart and migration checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
