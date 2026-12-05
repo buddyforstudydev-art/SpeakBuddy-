@@ -225,3 +225,13 @@ FE-22 status: TESTED at source/automated-CI level by workflow `47497933446`. Art
 - [IMPLEMENTED — NOT VERIFIED] Progress suppresses Retry for DATABASE_CORRUPT and other typed non-retryable errors; unknown and explicitly retryable errors retain Retry.
 - [IMPLEMENTED — NOT VERIFIED] Focused regression suite added and registered in Android foundation CI.
 - [IN PROGRESS] Workflow `47524747556` is the complete verification gate; do not claim TESTED until APK upload succeeds.
+
+
+## FE-25 — safe async-resource errors and corruption-aware Progress
+
+- [TESTED] Safe error normalizer copies/freezes only validated allowlisted ApplicationError fields; raw Error and arbitrary rejection values are not retained.
+- [TESTED] Progress hides Retry for DATABASE_CORRUPT and typed non-retryable failures; unknown and explicitly retryable errors retain Retry.
+- [TESTED] Focused FE-25 regression suite is registered in package scripts and Android foundation CI.
+- [TESTED] Workflow `47524747556` completed SUCCESS, including regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+- [TESTED] Artifact `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes; SHA-256 `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`.
+- [DEFERRED] Physical-device corruption/restart and accessibility acceptance remain open.
