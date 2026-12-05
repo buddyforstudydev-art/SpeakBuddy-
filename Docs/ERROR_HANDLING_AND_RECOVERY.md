@@ -133,7 +133,15 @@ Examples:
 
 ## Lesson-attempt persisted-state recovery boundary — 5 December 2026
 
-- [IMPLEMENTED — NOT VERIFIED] The lesson-attempt repository validates persisted snapshots before returning or transitioning them. Invalid JSON or structurally/lifecycle-invalid state produces DATABASE_CORRUPT with safe message key storage.lessonAttemptCorrupt and feature-only context.
+- [TESTED] The lesson-attempt repository validates persisted snapshots before returning or transitioning them. Invalid JSON or structurally/lifecycle-invalid state produces DATABASE_CORRUPT with safe message key storage.lessonAttemptCorrupt and feature-only context.
 - Corrupt rows are preserved. Reads do not delete, reset, overwrite or silently skip corrupt records. Recovery must follow a separately approved backup/export/reset policy; FE-24 does not implement one.
 - Receipt fingerprints are replayed through the existing lifecycle reducer; this validates the snapshot against current event semantics but does not replace Android SQLite integrity or process-restart checks.
 - [OPEN] Learner-facing recovery copy, export/reset workflow and physical corruption acceptance remain separate product/device decisions.
+
+
+## Async-resource and Progress corruption recovery — 5 December 2026
+
+- [TESTED] Async-resource failures retain only an immutable safe ApplicationError snapshot accepted by the runtime guard. Raw Error objects and arbitrary rejection values are not stored.
+- [TESTED] Progress does not offer Retry for DATABASE_CORRUPT or typed non-retryable errors. Unknown failures and explicitly retryable application errors retain Retry.
+- [TESTED] Workflow `47524747556` completed successfully, including the focused recovery suite and Android debug APK artifact upload.
+- [DEFERRED] Real-device SQLite corruption and process-restart acceptance remain separate from source/automated-CI validation.
