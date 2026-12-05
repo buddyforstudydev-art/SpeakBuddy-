@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { TextInput, StyleSheet, View } from 'react-native';
+import { Alert, TextInput, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -16,7 +16,7 @@ import {
   checkSampleSentenceAnswer,
   type DemoActivity,
 } from '@/application/learningPreview';
-import { openLessonPreviewAttempt, completeLessonPreviewActivity } from '@/application/lessonAttempt';
+import { openLessonPreviewAttempt, completeLessonPreviewActivity, abandonLessonPreviewAttempt } from '@/application/lessonAttempt';
 import {
   advanceLessonPreviewActivity,
   canSubmitLessonPreviewActivity,
@@ -117,6 +117,30 @@ export default function LessonPlayerScreen() {
   }
 
   const activeLesson = lesson;
+
+  function confirmEndAttempt() {
+    if (!attemptId || actionLocked.current) return;
+    Alert.alert(
+      'End this sample attempt?',
+      'You will no longer be able to resume this attempt. Your sample responses are temporary and are not saved.',
+      [
+        { text: 'Keep learning', style: 'cancel' },
+        {
+          text: 'End attempt',
+          style: 'destructive',
+          onPress: () => {
+            actionLocked.current = true;
+            void abandonLessonPreviewAttempt(attemptId)
+              .then(() => router.replace(`/lesson/${activeLesson.id}`))
+              .catch(() => setPersistenceError(true))
+              .finally(() => {
+                actionLocked.current = false;
+              });
+          },
+        },
+      ],
+    );
+  }
 
   if (loadingAttempt) {
     return (
@@ -267,6 +291,14 @@ export default function LessonPlayerScreen() {
         variant="ghost"
         onPress={() => router.replace(`/lesson/${activeLesson.id}`)}
         accessibilityLabel="Exit sample lesson preview"
+      />
+
+      <PrimaryButton
+        size="compact"
+        label="End this attempt"
+        variant="ghost"
+        onPress={confirmEndAttempt}
+        accessibilityLabel="End and abandon this sample lesson attempt"
       />
 
       <ScreenHeader
