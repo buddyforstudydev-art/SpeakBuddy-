@@ -175,3 +175,12 @@ All dates use the project team's local working date. This file records material 
 - Selected a focused hardening task for the existing local SQLite lesson-attempt repository. Stored JSON currently receives only shallow shape checking before a TypeScript cast.
 - Scope: validate the existing snapshot contract at read boundaries and cover malformed/corrupt rows through deterministic tests.
 - No schema change, deletion/reset behavior, cloud dependency, score, evidence or learner-facing functionality is included.
+
+
+## 2026-12-05 — FE-24 persisted lesson-attempt snapshot validation
+
+- Added src/domain/lessonAttemptSnapshotValidator.ts with exact snapshot-shape validation and replay of lifecycle receipt fingerprints through the existing reducer.
+- All repository snapshot read paths now reject malformed state with a safe DATABASE_CORRUPT application error.
+- Corrupt rows are preserved; FE-24 does not add destructive auto-reset or deletion behavior.
+- Expanded the repository test suite with valid lifecycle states, malformed data, receipt integrity, safe errors and non-destructive read assertions.
+- Workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911: repository suite, TypeScript, ESLint, all configured regression gates, Android/web exports, Expo Prebuild and native autolinking passed. Gradle APK assembly and artifact upload are in progress.
