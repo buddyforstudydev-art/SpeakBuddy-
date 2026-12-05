@@ -1107,3 +1107,35 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - SHA-256: `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`.
 - Expires 12 December 2026.
 - [DEFERRED] Physical Android corruption, restart, TalkBack, large-font and keyboard acceptance remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+## FE-26 — Validate persisted learner-profile records before application use
+
+**Status:** NOT STARTED
+**Task type:** Source-side local persistence integrity
+**Scope:** Existing SQLite schema v1 and current learner-profile repository only. No schema migration, data reset, encryption change, cloud sync or product-flow change.
+
+### Context
+`learnerProfileRepository.ts` currently reads SQLite columns through a TypeScript row type and maps them directly into application state. TypeScript does not validate persisted runtime values. A malformed enum, invalid boolean flag or inconsistent native-language pair could therefore cross the storage boundary and reach onboarding/profile UI without validation.
+
+### Ordered checklist
+1. [NOT STARTED] Audit the authoritative onboarding/profile requirements, `src/data/onboarding.ts`, `learnerProfileRepository.ts`, application error contract, current profile/onboarding consumers and existing repository test harnesses.
+2. [NOT STARTED] Define a strict runtime validator for the existing persisted learner-profile row shape and accepted enum/value domains. Reject unknown or missing required columns where applicable; preserve documented nullable fields.
+3. [NOT STARTED] Validate boolean storage representation, diagnostic status, daily minutes, goal/deadline/speaking-comfort values, native-language code/name consistency and string bounds before constructing application state.
+4. [NOT STARTED] Map invalid persisted rows to a safe `DATABASE_CORRUPT` application error with feature-only context; never include raw row values, SQL, profile text or native-language content in the error.
+5. [NOT STARTED] Ensure reads do not repair, reset, overwrite or delete malformed rows. Keep valid existing rows and the SQLite schema unchanged.
+6. [NOT STARTED] Add focused tests for valid rows, nullable values, invalid enum/flag/date/value types, unknown fields, language-pair inconsistencies, safe error redaction and absence of writes/deletes on failed reads.
+7. [NOT STARTED] Run focused tests, TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native autolinking and APK build/upload.
+8. [NOT STARTED] Synchronize implementation status, backlog, frontend matrix, error/recovery spec, changelog, docs index and AI handoff with exact test evidence.
+
+### Acceptance criteria
+- Persisted learner-profile values are runtime-validated before they enter application state.
+- Validation accepts all valid rows created by the current onboarding repository and preserves nullable fields.
+- Invalid rows fail with a safe typed corruption error; raw profile values never appear in error context or UI.
+- No implicit data repair, deletion, reset, migration or fallback to fabricated learner preferences occurs.
+- Existing onboarding save/complete/defer behavior and valid profile mapping remain unchanged.
+- Physical-device corruption/restart and accessibility checks remain separately tracked in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+### Verification boundary
+- FE-26 remains NOT STARTED until source implementation begins. Do not mark any item TESTED without executing its test.
+- Do not expand into database bootstrap/migration changes, learner export/deletion, cloud behavior, AI/runtime integrations or Phase 2 Debate/Group Discussion.
