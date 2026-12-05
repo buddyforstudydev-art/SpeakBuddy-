@@ -45,3 +45,7 @@
 - Labels such as PROPOSED, ASSUMED and OPEN retain their meaning; do not silently promote them to approved requirements.
 - Verify all implementation claims against the active branch code.
 - Update implementation status, changelog, relevant decision records and AI_HANDOFF.md at the end of every development session.
+
+
+## Current active source task
+- tasks/feat-android-frontend-foundation.md — FE-24 persisted lesson-attempt snapshot validation; source implementation is committed and native CI is in progress.
