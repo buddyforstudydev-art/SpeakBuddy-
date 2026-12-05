@@ -27,7 +27,7 @@ export function createLearnerProfileRepository(
 ) {
   async function loadLearnerProfile(): Promise<LearnerProfileState | null> {
     const database = await getDatabaseConnection();
-    const row = await database.getFirstAsync<LearnerProfileRow>(
+    const row = await database.getFirstAsync<unknown>(
       'SELECT goal, goal_detail, deadline, daily_minutes, native_language_code, native_language_name, speaking_comfort, onboarding_completed, diagnostic_status FROM learner_profile WHERE learner_id = 1',
     );
 
