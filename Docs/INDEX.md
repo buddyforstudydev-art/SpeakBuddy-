@@ -16,6 +16,7 @@
 
 ## Phase 2 planning
 - PHASE_2_DEBATE_AND_GROUP_DISCUSSION_PRODUCT_BRIEF.md — planning brief for Phase 2 AI Debate and simulated AI Group Discussion; proposed flows, defaults, architecture, safety, dependencies and open decisions.
+- PHASE_2_DEBATE_AND_GROUP_DISCUSSION_UX_FLOW_INVENTORY.md — proposed screen inventory, learner flows, session states, accessibility and recovery requirements for Phase 2.
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
