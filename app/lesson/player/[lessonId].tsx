@@ -192,7 +192,26 @@ export default function LessonPlayerScreen() {
           setPersistenceError(false);
         })
         .catch(() => {
-          setPersistenceError(true);
+          void openLessonPreviewAttempt(
+            activeLesson.id,
+            activeLesson.activities.map((item) => item.id),
+          ).then((restored) => {
+            if (restored.status === 'completed') {
+              router.replace(`/lesson/summary/${activeLesson.id}`);
+              return;
+            }
+            const restoredIndex = restored.activities.findIndex(
+              (item) => item.activityId === restored.currentActivityId,
+            );
+            setAttemptId(restored.attemptId);
+            setSession({
+              ...createLessonPreviewSession(activeLesson.id, activeLesson.activities.length),
+              activityIndex: Math.max(0, restoredIndex),
+            });
+            setPersistenceError(false);
+          }).catch(() => {
+            setPersistenceError(true);
+          });
         })
         .finally(() => {
           actionLocked.current = false;
