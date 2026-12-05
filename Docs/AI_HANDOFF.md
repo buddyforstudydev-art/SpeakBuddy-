@@ -1180,5 +1180,5 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 
 - Added `getResumableLessonPreview` in `src/application/lessonAttempt.ts`; it returns only the most recent supported sample lesson's safe labels and counts.
 - `app/(tabs)/learn.tsx` now displays a Continue sample lesson card when an unfinished preview exists, and routes to the player which restores the saved position.
-- Added application regression coverage and learner-experience contract assertions. Workflow 47492932859 is validating the FE-19 hardening and FE-20 dashboard work.
-- Do not mark tested until workflow 47492932859 completes successfully. Android SQLite force-stop/relaunch and migration validation remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Added application regression coverage and learner-experience contract assertions. Workflow 47492932859 failed in the repository test harness because the new default SQLite provider import was not mocked. The harness was corrected in commit `72de5d60e24dd4c55705cd8964384de14294b5d1`; a fresh CI run is pending.
+- Do not mark tested until a fresh workflow validates commit `72de5d60e24dd4c55705cd8964384de14294b5d1` and the later source commits. Android SQLite force-stop/relaunch and migration validation remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
