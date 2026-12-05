@@ -683,3 +683,16 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 **Status:** IN PROGRESS
 
 The next source task hardens the existing schema-v2 local attempt repository. Current `parseSnapshot` performs JSON parsing plus a shallow presence check and then casts to `LessonAttemptSnapshot`. FE-24 will validate the existing domain shape and lifecycle invariants on all reads, reject corrupt records with a safe storage error, and add pure/repository regression tests. It will not modify schema, persisted fields, lifecycle semantics or preview-only boundaries.
+
+
+## FE-24 — Persisted lesson-attempt snapshot validation (5 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED (source changes committed; repository tests, TypeScript/ESLint, all configured regressions, Android/web exports, Expo Prebuild and native autolinking passed in workflow 47522196911; Gradle APK assembly remains in progress).
+
+- Added a runtime validator for the exact schema-v2 LessonAttemptSnapshot object shape.
+- The validator checks IDs, enums, explicit-time-zone timestamps, nested activity state, sequence numbers, assessment ID sets, receipt uniqueness, terminal state and current-activity invariants.
+- It reconstructs the existing starting definition and replays each receipt fingerprint through the established lifecycle reducer. The reconstructed snapshot must exactly match the persisted snapshot.
+- All lesson-attempt repository reads use this validation: load, append, resumable list and bounded recent-history list.
+- Malformed JSON or impossible persisted state returns a safe DATABASE_CORRUPT application error with feature-only context. No corrupt record is deleted, reset or silently overwritten.
+- Added focused tests for valid snapshots, tampering, malformed JSON, invalid shapes, safe error envelopes and no writes/deletes on rejected reads.
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911
