@@ -20,6 +20,7 @@
 
 ## Phase 2 planning
 - PHASE_2_DECISION_REGISTER.md — source-vs-proposal decision log, unresolved product/curriculum/assessment/privacy decisions and implementation gates for Phase 2.
+- PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, review template, qualitative evidence dimensions and curriculum/safety sign-off worksheet.
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
