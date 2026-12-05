@@ -110,3 +110,12 @@ test('does not accept or persist raw sample responses as part of the application
   assert.equal(serialized.includes('answerText'), false);
   assert.equal(serialized.includes('sample response'), false);
 });
+
+test('refuses to resume an attempt against a changed activity definition', async () => {
+  const { service } = setup();
+  await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  await assert.rejects(
+    service.openLessonPreviewAttempt('intro-basics', ['greeting', 'new-activity']),
+    /different activity definition/,
+  );
+});
