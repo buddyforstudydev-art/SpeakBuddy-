@@ -1290,3 +1290,36 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - [TESTED] Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
 - [DEFERRED] Physical Android first-launch, privacy navigation, hardware-Back, lesson pause/exit, direct deep-link cold-start, TalkBack, 200% font scale, keyboard/safe-area and restart acceptance remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 - Verification boundary: this closeout confirms source contracts and native packaging. It does not claim physical-device runtime or accessibility acceptance, production speech/AI, content or assessment readiness.
+
+
+## FE-UX-10 — Local daily practice reminder settings (source implemented; full CI pending)
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+**Route:** `/reminders`, linked from Settings → Learning
+
+### Implemented scope
+- Opt-in daily reminder defaults to 7:00 PM; the learner can adjust time in 15-minute increments. Local settings persist in SQLite schema v3.
+- Expo SDK 54-compatible `expo-notifications` integration schedules a repeating local notification. Android notification channel setup happens before permission request; opening Settings does not ask for permission.
+- Enabling requests permission as a direct learner action. Permission denial keeps the reminder off and explains retry/app-settings options.
+- Time changes schedule the replacement first and cancel the previous identifier only after settings persist. Persistence failure cancels the new schedule and preserves the previous schedule.
+- Disabling cancels the recorded schedule and persists the off state. Missing OS schedule or revoked permission is not shown as active.
+- App-generated notification taps route to Learn. No push token, backend, account, telemetry or learner activity upload is used.
+- Streak tracking and missed-day repair remain out of scope and NOT STARTED under BL-23.
+
+### Ordered checklist
+1. [TESTED] Audited the parent experience specification §5.13 for local enable/disable, time selection, permission status and no-remote-push boundaries.
+2. [IMPLEMENTED — NOT VERIFIED] Added reminder domain/time rules, strict persisted-row validation and non-destructive SQLite schema v3 migration.
+3. [IMPLEMENTED — NOT VERIFIED] Added the notification scheduler adapter for repeating local notifications, Android channel setup and permission-on-enable.
+4. [IMPLEMENTED — NOT VERIFIED] Added the application service for enable/disable/time updates, replacement ordering and rollback on persistence failure.
+5. [IMPLEMENTED — NOT VERIFIED] Added protected Reminder screen, Settings link, status/error states and explicit non-implementation of streak repair.
+6. [IMPLEMENTED — NOT VERIFIED] Added notification tap routing to Learn, route registry coverage and focused repository/service/schema CI regressions.
+7. [TESTED] Corrected two TypeScript errors in commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`; workflow `47547477986` passed TypeScript and the focused local-reminder test suite at the last recorded check.
+8. [IN PROGRESS] Finish the full configured regression suite, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload before marking the task TESTED.
+9. [DEFERRED] Real Android permission, delivery timing, cancellation, reboot/Doze, tap and accessibility acceptance remains separate in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+### Acceptance boundary
+- No permission prompt occurs before the learner enables the reminder.
+- Permission denial does not leave the reminder active or create a scheduled notification.
+- Active time changes replace the previous schedule only after successful persistence.
+- The reminder does not create streaks, practice completion, assessment evidence or learner progress.
+- CI does not establish actual notification delivery or device UX; those require Android acceptance.

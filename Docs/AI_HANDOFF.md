@@ -1328,3 +1328,13 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - FE-UX-07 preserves the five-question local onboarding contract and diagnostic deferral; FE-UX-08 adds tested Android Back and lesson pause/exit policy; FE-UX-09 protects learner routes using local profile state and resumes only allowlisted same-app destinations.
 - Device checks are still [DEFERRED]: first-launch and deep-link cold starts, physical Back/Alert behaviour, TalkBack, 200% font scale, keyboard/safe-area, SQLite restart and visual review. Use `Docs/ANDROID_STUDIO_DEFERRED_WORK.md` and `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
 - Continue only on this branch. Do not merge, deploy, delete or switch branches without approval. Do not add backend, cloud auth/sync, cloud AI, audio upload or unapproved speech inference. Phase 2 Debate/GD implementation remains gated by BL-31/P2-01 approval.
+
+
+## Active source task — FE-UX-10 local daily practice reminder (5 December 2026)
+
+- Active branch: `feat/android-frontend-foundation`.
+- Implementation commit `4bb3dd943fac7ba1cb53b73a5a240c447ed684dc`; TypeScript correction commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`.
+- Route `/reminders` is protected and linked from Settings → Learning. It uses Expo SDK 54 `expo-notifications ~0.32.17`, SQLite schema v3, default-off daily reminder, 7:00 PM default, 15-minute adjustments, permission-on-enable, Android channel setup and tap-to-Learn.
+- Focused local reminder tests and TypeScript passed in workflow `47547477986`; complete regressions/native packaging/APK artifact remain pending.
+- Streak calculation/repair remains NOT STARTED (BL-23). No remote push, backend, cloud sync, account or speech upload is allowed.
+- Device permission, delivery, time accuracy, reboot/Doze, process restart, cancellation, tap routing and accessibility checks are deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.

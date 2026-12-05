@@ -61,3 +61,20 @@ The active development queue must not pause for AND-01 through AND-14. Continue 
 | AND-16 | Verify active lesson Back alert and Keep learning / Save and exit / End attempt actions | Physical Android | DEFERRED | Dialog order, saved attempt resumption and terminal-abandonment outcome |
 | AND-17 | Validate TalkBack, focus order, 200% font scale and keyboard/safe-area layout for new first-launch and guarded routes | Emulator or physical Android + TalkBack | DEFERRED | Device/API, font scale, announcements, focus order and any clipping/overlap |
 
+
+
+## AND-18 — FE-UX-10 local notification acceptance
+
+**Status:** DEFERRED — source implementation is committed; wait for the successful FE-UX-10 CI workflow and use its matching APK.
+
+| ID | Check | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-18a | Confirm Android notification channel and permission request only after enabling Daily reminder | Android 13+ emulator/physical Android | DEFERRED | Device/API, no prompt on screen open, allow/deny result |
+| AND-18b | Confirm daily delivery at selected local wall-clock time and timezone behavior | Physical Android with clock control | DEFERRED | Selected time/timezone, actual delivery time, foreground/background state |
+| AND-18c | Verify denial, don't-ask-again and return from app notification settings | Android system settings | DEFERRED | Permission state, switch value, explanatory copy, re-enable result |
+| AND-18d | Verify time change replaces old schedule and disabling cancels it | Android notifications settings/tray | DEFERRED | Before/after scheduled entries and no duplicate delivery |
+| AND-18e | Verify after process restart, force-stop, reboot and Doze/battery optimization | Physical Android | DEFERRED | Device/API, restart/reboot case and actual delivery |
+| AND-18f | Verify notification tap opens Learn on foreground, background and cold launch | Physical Android | DEFERRED | App state before tap and final route |
+| AND-18g | Verify TalkBack names/states, focus order and large-font layout | Android + TalkBack | DEFERRED | Announcements, focus order, 200% scale and clipping |
+
+Do not mark these checks TESTED from CI or successful APK packaging alone.

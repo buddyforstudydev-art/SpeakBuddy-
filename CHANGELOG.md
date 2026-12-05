@@ -12,6 +12,19 @@ All notable project changes are documented here.
 - Uploaded `speakbuddy-android-debug` artifact ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
 - Physical Android visual/accessibility, Back, first-launch/deep-link cold-start and persistence acceptance remain deferred; CI does not establish on-device runtime behaviour.
 
+## 5 December 2026 — FE-UX-10 local daily reminder (source implementation; CI pending)
+
+### Added
+- Opt-in daily local reminder route under Settings → Learning, with time adjustment and permission status.
+- SQLite schema v3 and a strict local reminder repository; no learner profile or lesson-attempt data is repurposed.
+- Expo Notifications adapter for repeating local schedules, Android channel setup, permission-on-enable, replacement-first time changes and notification-tap routing to Learn.
+- Focused repository/service/permission/scheduling/cancellation/route regression tests registered in CI.
+
+### Boundaries
+- Streak calculation/repair remains NOT STARTED. No remote push, account, backend, learner event upload or progress evidence was added.
+- Workflow 47547477986 has passed TypeScript and focused reminder tests; full regressions and Android APK packaging remain pending.
+- Physical permission UX, notification delivery, reboot/Doze, cancellation and accessibility remain device-only deferred checks.
+
 ## [Unreleased] - 2026-12-05
 
 ### Added

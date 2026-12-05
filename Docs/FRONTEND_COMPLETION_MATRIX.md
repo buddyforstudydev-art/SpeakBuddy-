@@ -31,6 +31,7 @@ Do not silently add mandatory sign-up/login, cloud sync, cloud AI, audio/transcr
 | Progress | `/(tabs)/progress`, `/progress/skill/[skillId]` | Progress shows a read-only local sample activity history (lesson, lifecycle state, completed/total preview count and last activity date). Six skill areas remain **NOT YET MEASURED**; preview completion is not assessment evidence. | Connect only validated local assessment evidence to competency reporting after approved rubrics and confidence rules; Android SQLite restart and TalkBack/large-font checks remain open. |
 | Profile | `/(tabs)/me`, `/profile` | Read-only device-local onboarding profile; not a cloud account. | Approved preference-edit semantics and plan recomputation contract before edit controls are offered. |
 | Settings | `/settings`, `/settings/[section]` | Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, About & Licenses. System text scale and reduced-motion are read; unavailable capabilities are informational. | Real local audio/caption/rate preferences when engines exist, approved privacy controls/legal copy/licences, and safe export/deletion workflows. |
+| Daily reminder | `/reminders` | Opt-in local daily notification with saved time and permission status; app-generated taps open Learn. | Android/iOS permission, delivery/time accuracy, reboot/Doze, cancellation, tap routing and TalkBack acceptance on device. |
 | Packs | `/packs` | Availability-only inventory; no install/delete controls. Runtime Lab remains separate. | Versioned signed manifest, exact hash/size/compatibility/licence metadata, allowlisted delivery, download/integrity verification and atomic install. |
 | Developer QA | `/dev/native-storage-check`, `/dev/speech-capture-check` | Development-only synthetic SQLite and short PCM feasibility screens. | Real-device restart, permission, interruption, backgrounding, Tier L/Tier M audio and privacy checks. Keep these out of normal learner journeys. |
 
@@ -92,7 +93,7 @@ The MVP does not require a conventional remote learner REST API. The next engine
 - Production diagnostic, AI Talk and word-level pronunciation: blocked by runtime/model selection, licensing, evaluation and hardware gates.
 - Core-3000 content, lesson library, listening audio and reviewed Hindi explanations: content-gated / not started.
 - Lesson attempts: local preview lifecycle persistence and a Learn-dashboard resume affordance are implemented but awaiting CI/device validation; production activity adapters, assessed evidence, review scheduling, evidence-backed progress and adaptive plans remain outstanding.
-- Reminders/streak repair and learner export/deletion: product/native decisions and implementation not started.
+- Streak tracking/repair (BL-23) and learner export/deletion: not started. Daily local reminder source work (FE-UX-10, BL-44) is implemented but awaits full CI/APK and device acceptance.
 - Remote auth, cloud sync, admin console, payments, learner web parity and human rooms: outside approved MVP.
 - Tablet/foldable and iOS parity: deferred until Android phone MVP is validated.
 
@@ -294,3 +295,15 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [TESTED] TypeScript, ESLint, all configured regressions (including first-launch, Android Back and learner route-access/deep-link suites), Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle Android debug APK assembly and upload passed.
 - [TESTED] Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
 - [DEFERRED] Physical-device first-launch, deep-link cold-start, hardware-Back/Alert, TalkBack, 200% font scale, keyboard/safe-area and lifecycle/restart checks remain outstanding.
+
+
+## FE-UX-10 — Local daily reminder source status
+
+- [IMPLEMENTED — NOT VERIFIED] Protected `/reminders` route is exposed from Settings → Learning. It defaults off at 7:00 PM and supports 15-minute time adjustment.
+- [IMPLEMENTED — NOT VERIFIED] SQLite schema v3 stores only enabled/time/notification identifier. Runtime validation rejects malformed state without mutation.
+- [IMPLEMENTED — NOT VERIFIED] Permission is requested only after the learner enables the reminder; Android channel creation happens before the request, and denied permission keeps the reminder off.
+- [IMPLEMENTED — NOT VERIFIED] Time replacement is schedule-first/save-second/cancel-old-last; failed persistence cancels the new schedule. Disable cancels the recorded notification.
+- [IMPLEMENTED — NOT VERIFIED] App-generated notification taps route to Learn. No push token, cloud service, account, analytics or learner activity upload is included.
+- [TESTED] Workflow `47547477986` has passed TypeScript and the focused reminder test suite; full CI/APK verification remains in progress.
+- [DEFERRED] Device permission/delivery, wall-clock accuracy, reboot/Doze, process restart, cancellation, tap routing and TalkBack.
+- Streak tracking and missed-day repair remain NOT STARTED under BL-23.

@@ -811,3 +811,17 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Workflow `47543376464` completed SUCCESS on commit `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`. TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
 - Artifact `speakbuddy-android-debug`, ID `15943411074`, 58,903,660 bytes; archive SHA-256 `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`; expires 12 December 2026 at 16:53:51 UTC.
 - [DEFERRED] Device first-launch/deep-link cold-start, hardware-Back and Android Alert behaviour, TalkBack, large fonts, keyboard/safe area, restart and real-device lifecycle checks remain separately tracked in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+## FE-UX-10 — Daily local reminder (source implementation)
+
+**Status:** IMPLEMENTED — NOT VERIFIED
+
+- New protected `/reminders` route is linked from Settings → Learning.
+- SQLite schema v3 stores enabled/time/notification identifier in `local_reminder_settings`; persisted values are runtime-validated and malformed rows are rejected without data repair/reset.
+- Expo Notifications schedules a repeating local notification for Android/iOS. Android channel setup precedes permission request; permission is requested only after the learner enables the reminder.
+- Denial keeps the reminder off; changing an active time schedules a replacement before cancellation of the old schedule, and cancels the replacement if persistence fails.
+- Disabling cancels the recorded schedule and persists the off state. Notification taps with the app-generated Learn payload open the Learn tab.
+- No remote push token, backend, cloud sync, analytics or learner activity upload was added. Streak tracking/repair remains NOT STARTED under BL-23.
+- Workflow `47547477986` on corrected source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` passed TypeScript and focused local-reminder regressions; all remaining workflow/APK steps are pending.
+- [DEFERRED] Real Android permission, delivery timing, reboot/Doze, app restart, cancellation, notification tap and TalkBack acceptance remains separate.

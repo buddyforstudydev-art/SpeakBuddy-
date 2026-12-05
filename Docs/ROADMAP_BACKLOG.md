@@ -60,7 +60,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | ID | Work item | Status | Notes |
 |---|---|---|---|
 | BL-22 | Add analytics/telemetry UI and event pipeline | DEFERRED | Only after opt-in, privacy and event-minimization decisions; no transcript/audio |
-| BL-23 | Add production local reminders and streak repair | NOT STARTED | Must use native notification APIs and approved rules |
+| BL-23 | Add streak tracking and missed-day repair | NOT STARTED | Local daily reminder settings are tracked separately as BL-44; streak events, repair semantics and product rules remain unimplemented. |
 | BL-24 | Add learner export and deletion workflows | NOT STARTED | Confirm data inventory, consequences and recovery before exposing destructive controls |
 | BL-25 | Tablet/foldable responsive navigation rail and master-detail layouts | NOT STARTED | Android-first mobile is first release target; tablet work follows core phone UX |
 | BL-26 | Visual regression and automated UI test harness | NOT STARTED | Select minimal test tooling only after route/screen foundation is stable |
@@ -102,3 +102,4 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-41 | Complete Welcome, Privacy, five-step Onboarding and Diagnostic learner journey | TESTED | FE-UX-07 verified by workflow 47543376464, including full regressions, native APK assembly and artifact upload; physical-device acceptance remains deferred. |
 | BL-42 | Complete Android hardware-Back and lesson pause/exit navigation | TESTED | FE-UX-08 verified by workflow 47543376464, including Back and lesson pause/exit contracts plus native APK packaging; physical-device acceptance remains deferred. |
 | BL-43 | Protect learner routes and preserve safe deep-link destinations through first launch | TESTED | FE-UX-09 verified by workflow 47543376464, including allowlist/route guard regressions and native APK packaging; physical deep-link cold-start acceptance remains deferred. |
+| BL-44 | Add the opt-in device-local daily practice reminder | IMPLEMENTED — NOT VERIFIED | FE-UX-10 adds local repeating notifications, SQLite settings, permission-on-enable and tap-to-Learn routing; full CI/APK verification and device acceptance remain open. |
