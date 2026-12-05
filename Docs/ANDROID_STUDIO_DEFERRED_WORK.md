@@ -6,11 +6,11 @@
 
 ## Current build available for later device testing
 
-- Latest workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47488696511
-- Result: SUCCESS.
-- Artifact: speakbuddy-android-debug (58,903,658 bytes).
-- Code commit: 61182bf0a5b2d465ea24e243345e35aaf72056f1.
-- Artifact digest: sha256:1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980.
+- Latest completed workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47493791899
+- Result: SUCCESS (TypeScript, ESLint, regression suites, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload).
+- Artifact: `speakbuddy-android-debug` (artifact ID `15922187349`, 58,903,649 bytes).
+- Code commit: `104f9e6441f9edefd3f5bcc5dd192dc6efc9549b` (FE-21 implementation; the subsequent FE-21 UI assertion and FE-22 source are undergoing separate validation).
+- Artifact archive digest: `sha256:b9b1424125850a72d514a7ed5800eddb28b62210880dc07d2ebf510bea575383`.
 - Artifact expiry: 12 December 2026.
 - Earlier FE-17 artifact from workflow 47482054920 remains available separately until its own expiry.
 - Application ID: com.speakbuddy.app.

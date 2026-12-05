@@ -149,3 +149,9 @@ All dates use the project team's local working date. This file records material 
 - Added a confirmation dialog and player action. Abandoned attempts are terminal and no longer resumable; reopening the lesson creates a fresh attempt.
 - Added application regression tests and a UI contract assertion. Existing attempt history is retained; no sample responses are stored.
 - Full CI for the current branch head is still required. Android SQLite force-stop/relaunch remains deferred.
+
+## 2026-12-05 — FE-22 CI validation
+
+- FE-22 source commit `5c79f22be75641ef3829e57b828499c7531180ab` is being validated by workflow `47497933446`.
+- TypeScript, ESLint, history repository/application tests, UI contract tests, remaining regression suites, Android/web exports, Expo Prebuild and native module autolinking passed.
+- Android Gradle debug APK assembly is the remaining gate at the time of this update; physical-device SQLite restart remains deferred.

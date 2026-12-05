@@ -28,7 +28,7 @@ Do not silently add mandatory sign-up/login, cloud sync, cloud AI, audio/transcr
 | Pronunciation | `/practice/pronunciation` | Readiness state for word-level checking; no mic request, capture or score. | Approved STT runtime, word timestamps/confidence, accepted Indian English variants, calibration and Tier L/Tier M device tests. Phoneme scoring is Phase 2. |
 | Vocabulary | `/(tabs)/words`, `/word/[wordId]` | Searchable eight-word sample catalogue and detail/meaning/example/hint. | Core-3000 catalogue, word senses/forms, level tags, reviewed Hindi explanations, provenance/licensing and local index. |
 | Vocabulary review | `/words/review` | Five-word sample journey: reveal meaning/example/hint and advance. No mastery or due dates are written. | Approved spaced-repetition algorithm, local review queue, outcomes, scheduling, interruption and deletion rules. |
-| Progress | `/(tabs)/progress`, `/progress/skill/[skillId]` | Six skill areas are **NOT YET MEASURED**. No percentage, streak or CEFR result is fabricated. | Local learning event history, evidence model, deterministic competency evaluator, confidence/retention and validated reporting semantics. |
+| Progress | `/(tabs)/progress`, `/progress/skill/[skillId]` | Progress shows a read-only local sample activity history (lesson, lifecycle state, completed/total preview count and last activity date). Six skill areas remain **NOT YET MEASURED**; preview completion is not assessment evidence. | Connect only validated local assessment evidence to competency reporting after approved rubrics and confidence rules; Android SQLite restart and TalkBack/large-font checks remain open. |
 | Profile | `/(tabs)/me`, `/profile` | Read-only device-local onboarding profile; not a cloud account. | Approved preference-edit semantics and plan recomputation contract before edit controls are offered. |
 | Settings | `/settings`, `/settings/[section]` | Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, About & Licenses. System text scale and reduced-motion are read; unavailable capabilities are informational. | Real local audio/caption/rate preferences when engines exist, approved privacy controls/legal copy/licences, and safe export/deletion workflows. |
 | Packs | `/packs` | Availability-only inventory; no install/delete controls. Runtime Lab remains separate. | Versioned signed manifest, exact hash/size/compatibility/licence metadata, allowlisted delivery, download/integrity verification and atomic install. |
@@ -49,10 +49,11 @@ Automated contracts do not replace device visual QA, TalkBack, large-font or key
 
 ## 4. Current CI validation record
 
-**Source commit under validation:** `66000a622f98b05ff8e6b8bdbbbd4c9b9d7dfc16`  
-**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47328382388
+**Source commit:** `5c79f22be75641ef3829e57b828499c7531180ab`  
+**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47497933446
 
-The latest run has passed Expo Doctor, TypeScript, ESLint, onboarding, navigation guards, learning/practice/grammar/vocabulary/progress/profile/pack tests, accessibility, layout/interaction contracts, route registry, theme contrast, Android/web JS exports, Android SDK setup, Expo Prebuild and SpeakBuddyAudio autolinking. Gradle APK assembly was still running when this matrix was prepared; artifact upload was pending. Check the linked workflow for its final result.
+TypeScript, ESLint, the learner-experience UI contract, lesson-attempt repository/application suites, all configured regression suites, Android/web bundle exports, Expo Prebuild and native speech-module autolinking have passed. Android debug APK assembly is the remaining active gate; artifact upload follows it. FE-22 remains IMPLEMENTED — NOT VERIFIED until this workflow completes successfully.
+
 
 ## 5. Manual Android release gates
 
@@ -195,3 +196,7 @@ A route is production-integrated only when approved behaviour and typed data con
 - [IMPLEMENTED — NOT VERIFIED] Regression coverage includes active/interrupted abandonment, repeat abandonment rejection, completed-attempt protection, fresh attempt creation and the UI confirmation contract.
 - Workflow `47493791899` is validating the current source. TypeScript, ESLint, FE-19/FE-20/FE-21 application tests and all configured regression suites have passed; Android/web exports and APK assembly remain in progress.
 - Physical SQLite process-restart and migration checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+## FE-22 — sample activity history
+
+The Progress tab reads an eight-item local history window and displays preview lifecycle state, lesson/activity labels, completed/total activity counts and last activity date. It deliberately does not expose answer text, transcript/audio, event receipts, assessment evidence, mastery, scores or CEFR placement. Android force-stop/relaunch remains an AND-06 device-only gate.

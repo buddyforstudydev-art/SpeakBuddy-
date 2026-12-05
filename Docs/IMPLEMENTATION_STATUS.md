@@ -21,7 +21,7 @@ Current scope: Milestones 0–3 and Android speech input feasibility spike.
 | 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
 | 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. Sample lesson activity position/completion is now persisted locally; no adaptive plan, production curriculum, assessed learning progress or learner scoring is implemented |
 | 4 — Vocabulary, AI Talk and pronunciation | In progress — preview UI only | Sample vocabulary and scripted Free Talk/Role-play UI exist. Spaced review and VAD/STT/tutor LLM/TTS/pronunciation inference are not integrated |
-| 5 — Progress, profile and settings | In progress — read-only UI implemented | Progress truthfully shows no evidence; Profile reads local onboarding answers; Settings uses actual system readouts and availability notices |
+| 5 — Progress, profile and settings | In progress — local sample history slice implemented | Progress shows local sample activity history while skill areas remain NOT YET MEASURED; Profile reads local onboarding answers; Settings uses actual system readouts and availability notices |
 | 6 — Quality, accessibility and Android release readiness | In progress — automated checks added | CI includes new UI/data/accessibility regression suites. Physical-device, TalkBack, contrast and 200% font validation remain open |
 
 ## Verification evidence
@@ -650,3 +650,11 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Added application regression coverage for active/interrupted abandonment, repeat-abandon rejection, completed-attempt protection and new-attempt creation. Added a UI contract for the confirmation affordance.
 - This is sample navigation lifecycle only. It does not create a score, assessment result, competency evidence, mastery or CEFR update.
 - Native SQLite behavior and force-stop/relaunch remain AND-06/AND-07 device gates.
+
+## FE-22 — local sample activity history
+
+- Added bounded local history reads across active, interrupted, completed and abandoned lesson attempts; the resumable-attempt query remains separate.
+- Added `getLessonPreviewHistory`, which projects only supported `preview-v1` lesson labels, lifecycle state, completed/total activity counts and last-event time.
+- Progress shows loading, error, empty and populated history states. Skill areas remain NOT YET MEASURED; sample completion is not assessed learning evidence.
+- Repository, application and UI contract suites passed in workflow `47497933446`. Android/web exports, Prebuild and native autolinking also passed.
+- Full CI status: Android debug APK assembly is still running; do not mark FE-22 TESTED until workflow `47497933446` completes successfully.
