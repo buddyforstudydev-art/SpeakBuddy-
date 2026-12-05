@@ -191,10 +191,10 @@ export function getLessonPreviewActionLabel(
   activityCount: number,
 ): string {
   if (state.status === 'completed') return 'Preview complete';
+  if (activity.type === 'repeat' || activity.type === 'read-aloud') return 'Continue text preview';
   if (shouldAdvanceLessonPreviewActivity(state, activity)) {
     return state.activityIndex + 1 >= activityCount ? 'Finish sample preview' : 'Continue to next activity';
   }
-  if (activity.type === 'repeat' || activity.type === 'read-aloud') return 'Continue text preview';
   if (activity.type === 'sentence-completion') return 'Check sample answer';
   if (activity.type === 'listen-and-pick') return 'Check selected answer';
   if (activity.type === 'quick-fire-qa') return 'Show sample response';
