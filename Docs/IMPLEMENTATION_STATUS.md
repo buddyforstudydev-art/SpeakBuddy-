@@ -1,6 +1,6 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
 Current scope: Milestones 0–3 and Android speech input feasibility spike.
@@ -19,7 +19,7 @@ Current scope: Milestones 0–3 and Android speech input feasibility spike.
 | 0 — Audit and architecture | Complete | Baseline audit and ADR-001 recorded |
 | 1 — App foundation and navigation | In progress — build checks passed | Expo Doctor, TypeScript, ESLint, Android/web exports and a native Android debug APK build have passed in their recorded CI runs. Emulator, physical device and accessibility validation remain open |
 | 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
-| 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. No adaptive plan, production curriculum, persistent lesson progress or learner scoring is implemented |
+| 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. Sample lesson activity position/completion is now persisted locally; no adaptive plan, production curriculum, assessed learning progress or learner scoring is implemented |
 | 4 — Vocabulary, AI Talk and pronunciation | In progress — preview UI only | Sample vocabulary and scripted Free Talk/Role-play UI exist. Spaced review and VAD/STT/tutor LLM/TTS/pronunciation inference are not integrated |
 | 5 — Progress, profile and settings | In progress — read-only UI implemented | Progress truthfully shows no evidence; Profile reads local onboarding answers; Settings uses actual system readouts and availability notices |
 | 6 — Quality, accessibility and Android release readiness | In progress — automated checks added | CI includes new UI/data/accessibility regression suites. Physical-device, TalkBack, contrast and 200% font validation remain open |
