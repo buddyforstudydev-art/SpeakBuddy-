@@ -604,14 +604,16 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 
 ## FE-19 — durable lesson-attempt persistence (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; root CI validation pending.
+**Status:** IMPLEMENTED — NOT VERIFIED; corrected CI rerun pending.
 
 - Added SQLite schema migration v2 with `lesson_attempts` and `lesson_attempt_events`, including status constraints, per-attempt event-ID uniqueness, foreign-key cleanup and a resumable-attempt index.
 - Added a typed local repository to create, load and resume active/interrupted attempts and append domain events.
 - Event append and resulting snapshot update run in one SQLite transaction. Exact duplicate delivery is idempotent; invalid transitions do not write.
 - Persisted definitions and event payloads use explicit field allowlists. Transcript, audio URI, raw answers and score fields are not persisted.
-- Added a dedicated repository regression suite and registered it in the Android foundation workflow.
-- This is a storage/domain integration layer only. The lesson player UI is not yet connected; no sample activity is promoted to assessed learning evidence.
+- Added an application service and connected the six-activity sample player to open/resume attempts and persist activity/attempt lifecycle transitions.
+- Sample response text and selected choices remain temporary. Preview completion is not assessment or competency evidence.
+- Repository and application integration regression suites are registered in CI.
+- Workflow 47492289247 failed TypeScript at the preview-session union narrowing; corrected in commit `6038fc95a0d0011dc203e387fd268cad6bbf0721`. The corrected full CI result is pending.
 - Native SQLite migration, force-stop/relaunch and process-interruption behavior remain Android device gates.
 
 ## FE-19 — lesson-attempt persistence and preview integration (5 December 2026)
