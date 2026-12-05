@@ -55,7 +55,7 @@ export default function LessonSummaryScreen() {
       <StatePanel
         state="notice"
         title="No learner result was recorded"
-        description="Your sample responses were held only while this preview was open. They were not saved, scored or used to estimate your English level."
+        description="Your sample activity position was saved on this device so you can resume the preview. Your responses were held only while the preview was open; they were not saved, scored or used to estimate your English level."
       />
 
       <View style={styles.section}>
