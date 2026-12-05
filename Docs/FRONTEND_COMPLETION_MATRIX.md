@@ -21,7 +21,7 @@ Do not silently add mandatory sign-up/login, cloud sync, cloud AI, audio/transcr
 | Diagnostic | `/diagnostic` | Assessment briefing and explicit deferral. No microphone prompt, placement result or CEFR score is fabricated. | Approved rubric, on-device capture/STT, confidence/evidence rules, interrupted-attempt recovery, evaluation set and device benchmarks. |
 | Today | `/(tabs)/learn` | Reads saved daily-minute preference; deterministic sample next step and navigation to path/practice/words. | Real next-action and plan use case using validated local learning evidence and actual content availability. |
 | Learning path / plan | `/path`, `/plan` | Fixed four-week sample outline with rationale and unavailable-content states. Not personalized. | Approved curriculum registry, assessment evidence, deterministic plan generation/adaptation and versioned content IDs. |
-| Lessons | `/lesson/[lessonId]`, `/lesson/player/[lessonId]`, `/lesson/summary/[lessonId]` | Lesson detail and six activity previews: repeat, read-aloud, sentence completion, quick-fire Q&A, listen-and-pick and guided dialogue. Text is temporary; summary saves no result. | Reviewed content packs, typed activity adapters, attempt/checkpoint storage, scoring/feedback rules, idempotent completion and offline recovery. |
+| Lessons | `/lesson/[lessonId]`, `/lesson/player/[lessonId]`, `/lesson/summary/[lessonId]` | Lesson detail and six activity previews: repeat, read-aloud, sentence completion, quick-fire Q&A, listen-and-pick and guided dialogue. Local SQLite stores preview attempt/activity position and completion events; sample text and choices remain temporary. Preview completion is not assessment evidence. | Reviewed content packs, production typed activity adapters, approved assessment/feedback rules, robust process-death recovery and Android migration/restart validation. |
 | Speaking | `/practice/free-talk`, `/practice/role-play`, `/practice/session`, `/practice/summary` | Authored scripted previews. No microphone, generated tutor response, saved transcript or proficiency score. | Local VAD/STT/LLM/TTS adapters, tutor orchestration and safety, turn state machine, fallbacks, local session evidence and device tests. |
 | Grammar | `/practice/grammar` | Three authored sample questions, answer explanation and temporary state. | Reviewed curriculum question bank, content schema, accepted answers, localization and durable attempt semantics. |
 | Listening | `/practice/listening` | Truthful unavailable state; no play control because no reviewed offline audio is bundled. | Licensed/reviewed audio and transcript/caption packs, offline playback, replay/slow-speech and accessibility validation. |
@@ -165,3 +165,14 @@ A route is production-integrated only when approved behaviour and typed data con
 - Artifact: `speakbuddy-android-debug`, 58,903,658 bytes; SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; expires 12 December 2026.
 - This verifies source contracts and native packaging only. It does not verify installation, runtime behavior, device accessibility, audio capture or production learning integration.
 - Android install, TalkBack, 200% font scale, keyboard/Back, visual review, SQLite lifecycle and Tier L/Tier M capture checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+## 10. FE-19 — local lesson-attempt integration — 5 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] SQLite schema v2 stores local lesson-attempt snapshots and append-only lifecycle events.
+- [IMPLEMENTED — NOT VERIFIED] `src/data/lessonAttemptRepository.ts` exposes a transactional repository; duplicate event delivery is idempotent and persisted fields are allowlisted.
+- [IMPLEMENTED — NOT VERIFIED] `src/application/lessonAttempt.ts` opens/resumes the six-activity sample attempt and records activity/attempt lifecycle transitions.
+- [IMPLEMENTED — NOT VERIFIED] The lesson player restores its saved activity position on re-entry. Text responses and selected choices remain transient and are not persisted.
+- [OPEN] Focused repository/application tests and full CI workflow 47492289247 are pending final outcome.
+- [DEFERRED] Android SQLite migration, force-stop/relaunch and interruption acceptance remain AND-06/AND-07.
+- Boundary: this only persists sample preview navigation/completion. It does not create assessment evidence, competency evidence, scores, mastery or CEFR placement.
