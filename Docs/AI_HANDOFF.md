@@ -5,6 +5,7 @@ Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
 ## Read first
+1. Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_PRODUCT_BRIEF.md — Phase 2 planning defaults, learner journeys, architecture, safety gates and unresolved decisions (planning only; implementation gated).
 1. Docs/Product & Engineering Documentation Pack.md — authoritative product and engineering source.
 2. Docs/UI-UX-Instructions.md — accepted visual system and five-tab navigation decision.
 3. Docs/FEATURES_AND_USER_FLOWS.md — five-answer onboarding, first-launch journey and phase boundaries.
