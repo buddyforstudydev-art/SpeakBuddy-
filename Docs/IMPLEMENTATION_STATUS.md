@@ -551,3 +551,11 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Verified Android debug artifact: `speakbuddy-android-debug`, 58,903,664 bytes; artifact digest `sha256:69336052495eec991b2294e561b0f6e13f978156299e728c01257d714df89b5e`.
 - Android installation, device behavior, TalkBack and native capture acceptance remain deferred; CI packaging does not close those gates.
 - The older CONTENT-01 and FE-15 workflow entries above are historical snapshots; the later successful full workflow also reran the registered content and progress suites.
+
+
+## FE-17 — Atomic onboarding completion persistence
+
+- Status: IN PROGRESS.
+- Existing onboarding completion performs a profile upsert followed by a separate completion-marker update. The two writes will be moved into one transaction using the already-approved learner-profile schema v1.
+- No schema changes or new product rules are included.
+- Automated repository-level transaction tests are planned; native SQLite interruption/rollback remains deferred to Android device QA.
