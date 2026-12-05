@@ -1,26 +1,11 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import {
-  type DailyMinutes,
-  type LearningDeadline,
-  type LearningGoal,
   type OnboardingDraft,
-  type SpeakingComfort,
   isOnboardingDraftComplete,
 } from './onboarding';
 import { getDatabase } from './database';
-
-type LearnerProfileRow = {
-  goal: LearningGoal | null;
-  goal_detail: string | null;
-  deadline: LearningDeadline | null;
-  daily_minutes: DailyMinutes | null;
-  native_language_code: string | null;
-  native_language_name: string | null;
-  speaking_comfort: SpeakingComfort | null;
-  onboarding_completed: number;
-  diagnostic_status: 'not_started' | 'deferred';
-};
+import { parsePersistedLearnerProfileRow } from './learnerProfileValidator';
 
 export type LearnerProfileState = {
   draft: OnboardingDraft;
@@ -48,21 +33,7 @@ export function createLearnerProfileRepository(
 
     if (!row) return null;
 
-    return {
-      draft: {
-        goal: row.goal,
-        goalDetail: row.goal_detail ?? '',
-        deadline: row.deadline,
-        dailyMinutes: row.daily_minutes,
-        nativeLanguage:
-          row.native_language_code && row.native_language_name
-            ? { code: row.native_language_code, name: row.native_language_name }
-            : null,
-        speakingComfort: row.speaking_comfort,
-      },
-      onboardingCompleted: row.onboarding_completed === 1,
-      diagnosticStatus: row.diagnostic_status,
-    };
+    return parsePersistedLearnerProfileRow(row);
   }
 
   async function upsertOnboardingDraft(
