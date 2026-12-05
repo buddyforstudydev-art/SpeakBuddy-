@@ -91,3 +91,11 @@ All dates use the project team's local working date. This file records material 
 - Uploaded `speakbuddy-android-debug` (58,903,658 bytes), SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; artifact expires 12 December 2026.
 - FE-18 is TESTED for source and automated CI acceptance. Physical-device, keyboard, TalkBack, large-font and visual checks remain deferred.
 - The lesson player remains a non-persistent sample preview; no production speech, AI, assessment or learner-progress behavior was introduced.
+
+
+## 2026-12-05 — Phase 2 Debate and Group Discussion planning
+
+- Added `Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_PRODUCT_BRIEF.md` to define the proposed AI Debate and simulated AI Group Discussion learner journeys, shared session experience, feedback boundaries, offline topic strategy, architecture, safety, dependencies and open decisions.
+- Recorded the selected planning defaults: both modes, three AI participants plus learner for group discussion, voice-first with text fallback, detailed post-session feedback and reviewed offline topics first.
+- Kept all detailed workflows and evaluation criteria proposed; no numeric rubric, exact B1 unlock rule, age policy, content catalogue, persistent transcript policy or model choice was silently approved.
+- Phase 2 implementation remains gated on MVP stability and separate review. Real-person rooms remain Phase 3.
