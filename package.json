@@ -51,7 +51,8 @@
     "test:lesson-preview-session": "node scripts/test-lesson-preview-session.mjs",
     "test:lesson-attempt-repository": "node scripts/test-lesson-attempt-repository.mjs",
     "test:lesson-attempt-application": "node scripts/test-lesson-attempt-application.mjs",
-    "test:async-resource-recovery": "node scripts/test-async-resource-recovery.mjs"
+    "test:async-resource-recovery": "node scripts/test-async-resource-recovery.mjs",
+    "test:learner-profile-validation": "node scripts/test-learner-profile-validation.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
