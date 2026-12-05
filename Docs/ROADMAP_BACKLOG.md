@@ -96,4 +96,4 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 
 | ID | Work item | Status | Notes |
 |---|---|---|---|
-| BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | IMPLEMENTED — NOT VERIFIED | FE-25 adds immutable safe-envelope propagation, raw-error redaction and corruption-aware Progress retry policy. Focused and full CI verification is running in workflow 47524747556. |
+| BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | TESTED | FE-25 safe immutable error-envelope propagation, raw-exception redaction and corruption-aware Progress retry policy passed focused/full CI. Workflow 47524747556 SUCCESS; APK artifact 15935213691 uploaded. Physical-device acceptance remains deferred. |
