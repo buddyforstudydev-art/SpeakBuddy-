@@ -23,6 +23,7 @@ const repositoryModule = compile(
   '../src/data/lessonAttemptRepository.ts',
   (specifier) => {
     if (specifier === '../domain/lessonAttemptLifecycle') return domain;
+    if (specifier === './database') return { getDatabase: async () => { throw new Error('The default database is not used by this isolated repository test.'); } };
     throw new Error('Unexpected dependency: ' + specifier);
   },
 );
