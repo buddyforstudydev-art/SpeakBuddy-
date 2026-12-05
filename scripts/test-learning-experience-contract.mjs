@@ -48,6 +48,9 @@ test('Lesson detail is driven by authored objective, skill and activity metadata
 });
 
 test('Lesson player retains temporary deterministic interactions and no real speech controls', () => {
+  assert.match(player, /openLessonPreviewAttempt/);
+  assert.match(player, /completeLessonPreviewActivity/);
+  assert.match(player, /Restoring your sample lesson/);
   assert.match(player, /checkSampleSentenceAnswer/);
   assert.match(player, /getLessonPreviewActionLabel/);
   assert.match(player, /submitLessonPreviewActivity/);
@@ -62,6 +65,7 @@ test('Lesson player retains temporary deterministic interactions and no real spe
 test('Lesson summary reports preview exploration, not learner performance or saved progress', () => {
   assert.match(summary, /Sample activities explored/);
   assert.match(summary, /No learner result was recorded/);
+  assert.match(summary, /sample activity position was saved on this device/);
   assert.match(summary, /lesson\.activities\.map/);
   assert.doesNotMatch(summary, /CEFR|mastery|score\s*[:=]|\b\d+%/i);
 });
