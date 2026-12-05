@@ -1,0 +1,126 @@
+import {
+  appendLessonAttemptEvent,
+  listResumableLessonAttempts,
+  loadLessonAttemptRecord,
+  startLessonAttemptRecord,
+} from '../data/lessonAttemptRepository';
+import type { LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
+
+const PREVIEW_LESSON_VERSION = 'preview-v1';
+
+function createEventId(attemptId: string, suffix: string): string {
+  return attemptId + ':' + suffix + ':' + Date.now().toString(36);
+}
+
+function timestamp(): string {
+  return new Date().toISOString();
+}
+
+async function applyEvent(
+  attemptId: string,
+  event: Parameters<typeof appendLessonAttemptEvent>[1],
+): Promise<LessonAttemptSnapshot> {
+  const result = await appendLessonAttemptEvent(attemptId, event);
+  return result.attempt;
+}
+
+/**
+ * Opens or resumes the local sample-preview attempt for a lesson.
+ * Only lesson/activity identifiers and lifecycle events are persisted.
+ * Learner-entered sample text and selected answers remain in component memory.
+ */
+export async function openLessonPreviewAttempt(
+  lessonId: string,
+  activityIds: readonly string[],
+): Promise<LessonAttemptSnapshot> {
+  if (!lessonId.trim() || activityIds.length === 0) {
+    throw new Error('A lesson preview needs a lesson ID and at least one activity.');
+  }
+
+  const resumable = await listResumableLessonAttempts();
+  let attempt = resumable.find(
+    (candidate) => candidate.lessonId === lessonId &&
+      candidate.lessonVersion === PREVIEW_LESSON_VERSION,
+  );
+
+  if (!attempt) {
+    attempt = await startLessonAttemptRecord({
+      attemptId: 'preview-' + lessonId + '-' + Date.now().toString(36),
+      lessonId,
+      lessonVersion: PREVIEW_LESSON_VERSION,
+      startedAt: timestamp(),
+      activities: activityIds.map((id) => ({ id, required: true })),
+    });
+  }
+
+  if (attempt.status === 'interrupted') {
+    attempt = await applyEvent(attempt.attemptId, {
+      type: 'attempt_resumed',
+      eventId: createEventId(attempt.attemptId, 'resumed'),
+      occurredAt: timestamp(),
+    });
+  }
+
+  if (attempt.status !== 'in_progress') {
+    throw new Error('The sample lesson attempt is not available to resume.');
+  }
+
+  if (attempt.currentActivityId) return attempt;
+
+  const nextActivity = attempt.activities.find((activity) => activity.status !== 'completed');
+  if (!nextActivity) {
+    attempt = await applyEvent(attempt.attemptId, {
+      type: 'attempt_completed',
+      eventId: createEventId(attempt.attemptId, 'completed'),
+      occurredAt: timestamp(),
+    });
+    return attempt;
+  }
+
+  return applyEvent(attempt.attemptId, {
+    type: 'activity_started',
+    eventId: createEventId(attempt.attemptId, 'started-' + nextActivity.activityId),
+    occurredAt: timestamp(),
+    activityId: nextActivity.activityId,
+  });
+}
+
+/**
+ * Commits a preview activity transition without storing its response or answer.
+ * The next activity is started in the same logical sequence; the repository
+ * commits each event atomically with its snapshot.
+ */
+export async function completeLessonPreviewActivity(
+  attemptId: string,
+  activityId: string,
+  nextActivityId: string | null,
+): Promise<LessonAttemptSnapshot> {
+  const current = await loadLessonAttemptRecord(attemptId);
+  if (!current) throw new Error('The sample lesson attempt could not be found.');
+  if (current.status !== 'in_progress' || current.currentActivityId !== activityId) {
+    throw new Error('The current sample activity changed. Reopen the lesson before continuing.');
+  }
+
+  let attempt = await applyEvent(attemptId, {
+    type: 'activity_completed',
+    eventId: createEventId(attemptId, 'completed-' + activityId),
+    occurredAt: timestamp(),
+    activityId,
+  });
+
+  if (nextActivityId) {
+    return applyEvent(attemptId, {
+      type: 'activity_started',
+      eventId: createEventId(attemptId, 'started-' + nextActivityId),
+      occurredAt: timestamp(),
+      activityId: nextActivityId,
+    });
+  }
+
+  attempt = await applyEvent(attemptId, {
+    type: 'attempt_completed',
+    eventId: createEventId(attemptId, 'completed'),
+    occurredAt: timestamp(),
+  });
+  return attempt;
+}
