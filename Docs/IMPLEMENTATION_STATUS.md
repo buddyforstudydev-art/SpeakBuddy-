@@ -731,3 +731,13 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Workflow `47524747556` completed SUCCESS: TypeScript, ESLint, all configured regression tests including `test:async-resource-recovery`, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
 - Artifact `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes; SHA-256 `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`; expires 12 December 2026.
 - Physical-device corruption, restart, TalkBack, large-font and keyboard checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+## FE-26 implementation checkpoint — 5 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED.
+
+- Added `src/data/learnerProfileValidator.ts` to validate exact persisted learner-profile fields and allowed enum/value domains before application mapping.
+- Updated `learnerProfileRepository.ts` to treat SQLite row data as unknown and validate it before returning state. Invalid data produces a safe `DATABASE_CORRUPT` error with feature-only profile context; reads remain non-destructive.
+- Added `scripts/test-learner-profile-validation.mjs` and registered `test:learner-profile-validation` in package scripts and Android foundation CI.
+- Workflow `47527201836` is the verification run. Do not mark FE-26 TESTED until the full workflow and APK artifact upload succeed.
