@@ -41,6 +41,7 @@ export default function LessonPlayerScreen() {
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [loadingAttempt, setLoadingAttempt] = useState(true);
   const [persistenceError, setPersistenceError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const actionLocked = useRef(false);
 
   useEffect(() => {
@@ -80,7 +81,7 @@ export default function LessonPlayerScreen() {
       });
 
     return () => { active = false; };
-  }, [lessonKey, lessonActivityCount]);
+  }, [lessonKey, lessonActivityCount, loadAttempt]);
 
   if (!lesson) {
     return (
@@ -116,6 +117,7 @@ export default function LessonPlayerScreen() {
           actionLabel="Try again"
           onAction={() => {
             setPersistenceError(false);
+            setLoadAttempt((current) => current + 1);
             setLoadingAttempt(true);
             setSession(null);
             setAttemptId(null);
