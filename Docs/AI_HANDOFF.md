@@ -1214,3 +1214,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Uses `useFocusEffect` and a one-time ref guard; no polling, notifications, telemetry or network calls.
 - Added the focus-refresh UI contract to `scripts/test-learning-experience-contract.mjs`.
 - Status: IMPLEMENTED — NOT VERIFIED; await Android foundation workflow.
+
+
+## FE-23 verification closeout and FE-24 continuation — 5 December 2026
+
+- Active branch: `feat/android-frontend-foundation`.
+- Verified head: `9e71b87397ca143f3046c8cf54ad5ff404e15f03` (`feat(progress): refresh local history on tab focus`).
+- Latest workflow `47501072448` completed SUCCESS. All 58 steps passed: dependency install, Expo checks, TypeScript, ESLint, all configured regression tests including Progress focus-refresh contract, Android/web exports, Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
+- Artifact: `speakbuddy-android-debug`, ID `15925176412`, 58,903,670 bytes; SHA-256 `d7bd6a72a3f3df92742439e3cc8c47b6bb80fe09d234878c4db2f6e9fd315`; expires 12 December 2026.
+- FE-23 / BL-36 status: TESTED at source/automated-CI level. Android SQLite process-restart remains deferred under AND-06/AND-07.
+- Next exact task: FE-24 — strict runtime validation for persisted lesson-attempt snapshots and corruption-safe repository reads. Inspect `src/domain/lessonAttemptLifecycle.ts`, `src/data/lessonAttemptRepository.ts`, `scripts/test-lesson-attempt-repository.mjs` and `Docs/ERROR_HANDLING_AND_RECOVERY.md` first. Keep schema v2, event semantics and preview-only boundaries unchanged.
+- Do not begin Phase 2 Debate/Group Discussion implementation before BL-31/P2-01 approvals. Do not merge, deploy or delete branches.
