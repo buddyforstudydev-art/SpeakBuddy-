@@ -613,3 +613,15 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Added a dedicated repository regression suite and registered it in the Android foundation workflow.
 - This is a storage/domain integration layer only. The lesson player UI is not yet connected; no sample activity is promoted to assessed learning evidence.
 - Native SQLite migration, force-stop/relaunch and process-interruption behavior remain Android device gates.
+
+## FE-19 — lesson-attempt persistence and preview integration (5 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47492289247 is validating the current source.
+
+- Added SQLite schema migration v2 with lesson-attempt snapshots and append-only event records.
+- Added a typed local repository with transactional event/snapshot updates, duplicate-event idempotency, resumable-attempt lookup and explicit persisted-field allowlists.
+- Added an application service to open/resume the six-activity sample lesson and persist activity-start, activity-completion and attempt-completion lifecycle events.
+- Connected the sample lesson player to the local attempt service. On reopening, the player restores its activity position; sample response text and selected choices remain transient and are never persisted.
+- Added focused repository and application integration regression suites to the Android foundation CI workflow.
+- Preview completion is not assessment evidence, competency evidence, mastery, a score or CEFR placement. The summary remains a sample preview.
+- Android SQLite migration, force-stop/relaunch and lifecycle interruption checks remain device gates under AND-06/AND-07.
