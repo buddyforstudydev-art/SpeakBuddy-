@@ -22,6 +22,9 @@
 - PHASE_2_DECISION_REGISTER.md — source-vs-proposal decision log, unresolved product/curriculum/assessment/privacy decisions and implementation gates for Phase 2.
 - PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, review template, qualitative evidence dimensions and curriculum/safety sign-off worksheet.
 
+## Current continuation task
+- `tasks/feat-android-frontend-foundation.md` — FE-24 persisted lesson-attempt snapshot validation is the active source task; FE-23 is the latest verified task.
+
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
 - AI_HANDOFF.md — instructions and verified next task for the next development session.
