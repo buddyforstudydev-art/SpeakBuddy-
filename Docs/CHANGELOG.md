@@ -161,3 +161,17 @@ All dates use the project team's local working date. This file records material 
 - Workflow `47497933446` passed TypeScript, ESLint, all configured regression suites including FE-22 repository/application/UI tests, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
 - Uploaded `speakbuddy-android-debug` artifact ID `15923658999` (58,903,660 bytes; archive digest `sha256:07eb59eeac557c8467e74347f7b6053c6c758b79b78475abda4d0a0f8f3829a1`; expires 12 December 2026).
 - FE-19 through FE-22 are TESTED at source/automated-CI level. Android SQLite force-stop/relaunch, accessibility and physical capture remain device-only gates.
+
+
+## 2026-12-05 — FE-23 Progress focus refresh verification
+
+- Confirmed source commit `9e71b87397ca143f3046c8cf54ad5ff404e15f03` and Android foundation workflow `47501072448` completed successfully.
+- Verified all configured test/build steps, Android debug APK assembly and artifact upload.
+- Artifact: `speakbuddy-android-debug`, ID `15925176412`, 58,903,670 bytes; SHA-256 `d7bd6a72a3f3df92742439e3cc8c47b6bb80fe09d234878c4db2f6e9fd315`; expires 12 December 2026.
+- FE-23 and BL-36 are TESTED at source/automated-CI level. Physical Android SQLite process-restart and accessibility checks remain deferred.
+
+## 2026-12-05 — FE-24 persisted lesson-attempt validation selected
+
+- Selected a focused hardening task for the existing local SQLite lesson-attempt repository. Stored JSON currently receives only shallow shape checking before a TypeScript cast.
+- Scope: validate the existing snapshot contract at read boundaries and cover malformed/corrupt rows through deterministic tests.
+- No schema change, deletion/reset behavior, cloud dependency, score, evidence or learner-facing functionality is included.
