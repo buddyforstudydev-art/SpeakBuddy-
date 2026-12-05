@@ -601,3 +601,15 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - [TESTED] Gradle assembled and uploaded `speakbuddy-android-debug` (58,903,658 bytes), SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; artifact expires 12 December 2026.
 - [DEFERRED] Physical Android installation, keyboard behavior, Back navigation, TalkBack, 200% font scale, visual QA and native lifecycle validation remain deferred. See `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 - Boundary: FE-18 remains a temporary sample preview. It adds no microphone/audio, AI, durable attempts, assessment, learner progress or proficiency scoring.
+
+## FE-19 — durable lesson-attempt persistence (5 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED; root CI validation pending.
+
+- Added SQLite schema migration v2 with `lesson_attempts` and `lesson_attempt_events`, including status constraints, per-attempt event-ID uniqueness, foreign-key cleanup and a resumable-attempt index.
+- Added a typed local repository to create, load and resume active/interrupted attempts and append domain events.
+- Event append and resulting snapshot update run in one SQLite transaction. Exact duplicate delivery is idempotent; invalid transitions do not write.
+- Persisted definitions and event payloads use explicit field allowlists. Transcript, audio URI, raw answers and score fields are not persisted.
+- Added a dedicated repository regression suite and registered it in the Android foundation workflow.
+- This is a storage/domain integration layer only. The lesson player UI is not yet connected; no sample activity is promoted to assessed learning evidence.
+- Native SQLite migration, force-stop/relaunch and process-interruption behavior remain Android device gates.
