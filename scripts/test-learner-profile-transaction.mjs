@@ -84,8 +84,8 @@ function createFakeDatabase({ failCompletionUpdate = false } = {}) {
 test('completeOnboarding writes answers and completion marker in one transaction', async () => {
   const database = createFakeDatabase();
   let connectionRequests = 0;
-  const createRepository = loadRepository(async () => { connectionRequests += 1; return database; });
-  const repository = createRepository(async () => database);
+  const createRepository = loadRepository(async () => database);
+  const repository = createRepository(async () => { connectionRequests += 1; return database; });
 
   await repository.completeOnboarding(completeDraft);
 
@@ -121,8 +121,8 @@ test('standalone draft save remains a single upsert without completion', async (
 
 test('invalid onboarding is rejected before opening the database', async () => {
   let connectionRequests = 0;
-  const createRepository = loadRepository(async () => { connectionRequests += 1; return createFakeDatabase(); });
-  const repository = createRepository(async () => createFakeDatabase());
+  const createRepository = loadRepository(async () => createFakeDatabase());
+  const repository = createRepository(async () => { connectionRequests += 1; return createFakeDatabase(); });
 
   await assert.rejects(
     repository.completeOnboarding({ ...completeDraft, nativeLanguage: null }),
