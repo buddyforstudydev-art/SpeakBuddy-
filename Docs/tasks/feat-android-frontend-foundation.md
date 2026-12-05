@@ -948,7 +948,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-17 — Atomic onboarding completion persistence — 5 December 2026
 
-**Status:** IN PROGRESS  
+**Status:** TESTED  
 **Scope:** Make the existing, approved learner-profile onboarding completion write atomic. Preserve the current schema, onboarding answers, validation and local-only behavior. No new tables or retention policy.
 
 ### Ordered subtasks
@@ -958,8 +958,8 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 3. [IMPLEMENTED — NOT VERIFIED] Execute the draft upsert and `onboarding_completed` state update in one SQLite transaction during `completeOnboarding`.
 4. [IMPLEMENTED — NOT VERIFIED] Keep standalone draft saves as one atomic SQL upsert and preserve their current behavior.
 5. [IMPLEMENTED — NOT VERIFIED] Add isolated repository tests for successful transaction commit, failure rollback, single-connection use and invalid-draft rejection before database access; also cover preservation of the completion marker on later draft saves.
-6. [IN PROGRESS] Run TypeScript, ESLint, all regression tests, Expo exports, Prebuild, native autolinking and APK assembly in workflow `47481951136`.
-7. [NOT STARTED] Synchronize implementation status, changelog and handoff with final CI evidence.
+6. [TESTED] Corrected workflow `47482054920` passed TypeScript, ESLint, the atomic onboarding transaction suite, all configured regression suites, Android/web exports, Expo Prebuild, native audio autolinking, Gradle APK assembly and artifact upload.
+7. [TESTED] Synchronized implementation status, changelog, Android deferred-work log and AI handoff with the successful CI evidence.
 
 ### Acceptance criteria
 
@@ -981,3 +981,39 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - [BLOCKED] First attempt `47481951136` exposed an error in the test harness connection counter (the counter was attached to the module-level mocked dependency rather than the repository's injected connection provider); the application code typechecked and linted successfully.
 - [IMPLEMENTED — NOT VERIFIED] Corrected the test harness injection and added explicit verification that the completed marker survives a subsequent draft update.
 - [IN PROGRESS] Corrected CI run: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47482054920.
+
+
+---
+
+## FE-18 — Lesson player interaction state machine and UX completion — 5 December 2026
+
+**Status:** IN PROGRESS  
+**Scope:** Complete and verify the learner-facing interaction contract for the six existing sample lesson activity types. This is a front-end preview task: it must not imply real audio, microphone capture, AI, saved attempts, assessment or proficiency.
+
+### Ordered subtasks
+
+1. [TESTED] Audit the existing lesson detail/player/summary routes, six activity definitions, shared components and current UI contract suite.
+2. [NOT STARTED] Define a typed, pure, in-memory session state machine for activity selection, response editing, choice selection, submission, retry, advance and completion.
+3. [NOT STARTED] Implement explicit per-activity submit outcomes: repeat/read-aloud text-only acknowledgement; sentence-completion normalized accepted-answer check and retry; listen-and-pick sample explanation and continuation without a listening-assessment claim; quick-fire/guided-dialogue temporary-text acknowledgement without generated reply.
+4. [NOT STARTED] Wire the lesson player UI to the state machine; prevent stale feedback after edits, duplicate submission and invalid advance.
+5. [NOT STARTED] Improve accessibility for choice selection, progress, feedback and keyboard-visible text responses while preserving system text scaling.
+6. [NOT STARTED] Add deterministic transition tests for all six activity types, correct/incorrect answers, reset, final completion and unknown lesson handling.
+7. [NOT STARTED] Run TypeScript, ESLint, all regression suites, Android/web exports, Expo Prebuild, native autolinking and Gradle APK build.
+8. [NOT STARTED] Update the frontend completion matrix, implementation status, changelog and handoff with exact test evidence.
+
+### Acceptance criteria
+
+- All six activity types have an explicit, tested state transition and action label.
+- Editing a response or changing a choice clears stale feedback and returns the action to submit/check.
+- Sentence completion only advances after an accepted answer; incorrect input offers a retry hint.
+- Listen-and-pick shows an explanation based on the selected sample choice, then permits continuing; it is not reported as real listening assessment.
+- Quick-fire and guided-dialogue responses remain in memory only and do not trigger network, persistence or AI calls.
+- The player cannot advance before the current activity is ready, cannot skip an activity through repeated taps, and reaches summary exactly once after the final activity.
+- Exiting returns to lesson detail; unknown lesson IDs render the unavailable state.
+- No microphone/audio controls, scores, CEFR, mastery, progress persistence or AI response are fabricated.
+- Existing lesson summary remains explicit that no learner result was recorded.
+
+### Validation boundary
+
+- The state machine is for the existing sample preview only. Durable attempts/checkpoints remain blocked on approval of the attempt/event schema.
+- Device-specific keyboard, TalkBack, large-font and Back behavior remain AND-01/AND-04/AND-05 in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
