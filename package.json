@@ -47,7 +47,8 @@
     "test:exercise-content-validator": "node scripts/test-exercise-content-validator.mjs",
     "test:speakbuddy-content-pack-validator": "node scripts/test-speakbuddy-content-pack-validator.mjs",
     "test:progress-projection": "node scripts/test-progress-projection.mjs",
-    "test:learner-profile-transaction": "node scripts/test-learner-profile-transaction.mjs"
+    "test:learner-profile-transaction": "node scripts/test-learner-profile-transaction.mjs",
+    "test:lesson-preview-session": "node scripts/test-lesson-preview-session.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
