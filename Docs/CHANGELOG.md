@@ -184,3 +184,11 @@ All dates use the project team's local working date. This file records material 
 - Corrupt rows are preserved; FE-24 does not add destructive auto-reset or deletion behavior.
 - Expanded the repository test suite with valid lifecycle states, malformed data, receipt integrity, safe errors and non-destructive read assertions.
 - Workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911: repository suite, TypeScript, ESLint, all configured regression gates, Android/web exports, Expo Prebuild and native autolinking passed. Gradle APK assembly and artifact upload are in progress.
+
+
+
+## 2026-12-05 — FE-25 queued: corruption-aware async-resource recovery
+
+- Recorded FE-25 after inspection found that `useAsyncResource` drops typed error details while Progress always presents Retry for history read errors.
+- FE-25 is NOT STARTED and depends on closing FE-24 workflow 47522196911 first; no source change is included in this planning update.
+- Scope is limited to validated safe ApplicationError propagation and truthful no-retry handling for terminal DATABASE_CORRUPT errors.
