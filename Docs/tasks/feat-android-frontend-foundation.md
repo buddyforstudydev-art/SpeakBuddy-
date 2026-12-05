@@ -873,7 +873,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-15 — Read-only local progress projection contract — 4 December 2026
 
-**Status:** IMPLEMENTED — NOT VERIFIED  
+**Status:** TESTED  
 **Scope:** Compose existing deterministic lesson completion, evidence eligibility and competency evidence summaries behind one typed application API. No SQLite writes, assessment scoring, CEFR, mastery or learner-facing integration.
 
 ### Ordered subtasks
@@ -908,7 +908,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-16 — Runtime validation for application error envelopes — 4 December 2026
 
-**Status:** IMPLEMENTED — NOT VERIFIED  
+**Status:** TESTED  
 **Scope:** Harden the existing typed application-error boundary so malformed envelopes and unapproved context fields are rejected at runtime. This is a contract-hardening task only; it does not implement retry orchestration, correlation-ID generation, localized message rendering, telemetry, or the proposed failure matrix.
 
 ### Ordered subtasks
@@ -933,7 +933,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ### Validation
 
-- [IN PROGRESS] Workflow triggered by FE-16 source changes; confirm TypeScript, lint, focused test and full pipeline before marking tested.
+- [TESTED] Workflow `47398390133` completed successfully against commit `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`; debug APK artifact uploaded.
 - [DEFERRED] Native lifecycle, permission, storage, migration, offline and process-kill failure injection remains in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 
 
@@ -941,5 +941,4 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 - [BLOCKED] First workflow attempt `47398214209` found a TypeScript narrowing error in the optional `feature` context field.
 - [IMPLEMENTED — NOT VERIFIED] Corrected the runtime guard's narrowing to the non-nullable feature union in commit `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`.
-- [IN PROGRESS] Re-run workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47398390133.
-- Keep FE-16 overall IMPLEMENTED — NOT VERIFIED until the corrected run passes.
+- [TESTED] Corrected workflow `47398390133` succeeded, including the application-result test, complete configured suite, Android packaging and artifact upload.
