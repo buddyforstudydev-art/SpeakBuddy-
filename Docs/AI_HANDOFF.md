@@ -1090,3 +1090,15 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Initial CI run `47398214209` failed at TypeScript because the optional feature union included `undefined` at the allowlist check.
 - Corrected by narrowing to `NonNullable<ApplicationErrorContext['feature']>` in commit `cc777c23bfb96a1393aaf7d2caea38c5fa01c257`.
 - Corrected workflow `47398390133` is running. Do not mark FE-16 tested until the full run concludes successfully.
+
+
+## Latest verified continuation checkpoint — 5 December 2026
+
+- Active branch: `feat/android-frontend-foundation`.
+- FE-15 progress projection and FE-16 application error envelope validation are TESTED at source/CI level.
+- Successful workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47398390133.
+- Workflow passed Expo Doctor, TypeScript, ESLint, all configured regression suites, Android/web exports, Expo Prebuild, SpeakBuddyAudio autolinking, Gradle debug APK assembly and artifact upload.
+- Artifact: `speakbuddy-android-debug`, 58,903,664 bytes; digest `sha256:69336052495eec991b2294e561b0f6e13f978156299e728c01257d714df89b5e`.
+- FE-16 adds `isApplicationError(value)`, strict top-level/context allowlists and runtime validation in `createApplicationError`.
+- Do not claim Android install/device QA, TalkBack, native capture, migration recovery or real speech inference verified. Those remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Persistence integration remains gated on approval of the logical lesson attempt/event/assignment schema. Content publishing/install remains gated on approved curriculum, rights and pack release governance.
