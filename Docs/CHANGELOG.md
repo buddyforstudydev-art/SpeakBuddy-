@@ -141,7 +141,7 @@ All dates use the project team's local working date. This file records material 
 - Added a safe application query for the most recently active sample lesson, exposing only lesson/activity labels and completed/total counts.
 - Added a Learn dashboard Continue sample lesson card that opens the existing player at its locally saved activity position.
 - Added application and UI contract tests. Responses, choices, transcripts and audio remain outside the resume summary and local attempt persistence.
-- Full CI workflow 47493170277 is in progress; Android force-stop/relaunch remains a device-only gate.
+- Full CI workflow 47493791899 is in progress; Android force-stop/relaunch remains a device-only gate.
 
 ## 2026-12-05 — FE-21 explicit sample-attempt abandonment
 
