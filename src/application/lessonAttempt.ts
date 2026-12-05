@@ -5,6 +5,7 @@ import {
   startLessonAttemptRecord,
 } from '../data/lessonAttemptRepository';
 import type { LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
+import { getLessonPreview } from './learningPreview';
 
 const PREVIEW_LESSON_VERSION = 'preview-v1';
 
@@ -139,4 +140,46 @@ export async function completeLessonPreviewActivity(
     occurredAt: timestamp(),
   });
   return attempt;
+}
+
+
+export type ResumableLessonPreview = Readonly<{
+  lessonId: string;
+  lessonTitle: string;
+  currentActivityTitle: string;
+  completedActivityCount: number;
+  totalActivityCount: number;
+}>;
+
+/**
+ * Returns a safe, read-only card model for the most recently active sample
+ * lesson. It exposes labels/counts only; no learner response data exists in
+ * the persisted attempt snapshot.
+ */
+export async function getResumableLessonPreview(): Promise<ResumableLessonPreview | null> {
+  const attempts = await listResumableLessonAttempts();
+  for (const attempt of attempts) {
+    if (attempt.lessonVersion !== PREVIEW_LESSON_VERSION) continue;
+    const lesson = getLessonPreview(attempt.lessonId);
+    if (!lesson) continue;
+    if (
+      attempt.activities.length !== lesson.activities.length ||
+      attempt.activities.some((activity, index) => activity.activityId !== lesson.activities[index]?.id)
+    ) {
+      throw new Error('A saved sample lesson uses an older activity definition and cannot be resumed safely.');
+    }
+    const currentActivity = attempt.activities.find(
+      (activity) => activity.activityId === attempt.currentActivityId,
+    ) ?? attempt.activities.find((activity) => activity.status !== 'completed');
+    return {
+      lessonId: attempt.lessonId,
+      lessonTitle: lesson.title,
+      currentActivityTitle: currentActivity
+        ? lesson.activities.find((activity) => activity.id === currentActivity.activityId)?.title ?? 'Next activity'
+        : 'Finish your sample lesson',
+      completedActivityCount: attempt.activities.filter((activity) => activity.status === 'completed').length,
+      totalActivityCount: attempt.activities.length,
+    };
+  }
+  return null;
 }
