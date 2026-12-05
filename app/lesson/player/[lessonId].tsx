@@ -129,7 +129,7 @@ export default function LessonPlayerScreen() {
 
   function selectChoice(choiceId: string) {
     setSession((current) => current
-      ? selectLessonPreviewChoice(current, activity, choiceId)
+      ? selectLessonPreviewChoice(current, activeActivity, choiceId)
       : current);
   }
 
