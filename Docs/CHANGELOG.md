@@ -135,3 +135,10 @@ All dates use the project team's local working date. This file records material 
 - Added repository and application integration regression suites and registered both in GitHub Actions.
 - Automated CI validation and Android force-stop/relaunch acceptance are pending; see AND-06/AND-07.
 - Hardened preview activity transitions: the application service validates the next activity against the saved lesson sequence and refuses premature final completion. Added regression cases for out-of-order transitions and recovery after a simulated process stop between activity commits.
+
+## 2026-12-05 — FE-20 resumable lesson entry point
+
+- Added a safe application query for the most recently active sample lesson, exposing only lesson/activity labels and completed/total counts.
+- Added a Learn dashboard Continue sample lesson card that opens the existing player at its locally saved activity position.
+- Added application and UI contract tests. Responses, choices, transcripts and audio remain outside the resume summary and local attempt persistence.
+- Full CI workflow 47492932859 is in progress; Android force-stop/relaunch remains a device-only gate.
