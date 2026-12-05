@@ -183,3 +183,27 @@ export async function getResumableLessonPreview(): Promise<ResumableLessonPrevie
   }
   return null;
 }
+
+
+/**
+ * Ends a sample-preview attempt at the learner's explicit request.
+ * This is a lifecycle state change, not a deletion operation. The attempt
+ * becomes terminal and is excluded from the resumable lesson query.
+ */
+export async function abandonLessonPreviewAttempt(
+  attemptId: string,
+): Promise<LessonAttemptSnapshot> {
+  const current = await loadLessonAttemptRecord(attemptId);
+  if (!current) throw new Error('The sample lesson attempt could not be found.');
+  if (current.lessonVersion !== PREVIEW_LESSON_VERSION) {
+    throw new Error('This attempt is not a supported sample lesson preview.');
+  }
+  if (current.status !== 'in_progress' && current.status !== 'interrupted') {
+    throw new Error('Only an active sample lesson attempt can be ended.');
+  }
+  return applyEvent(attemptId, {
+    type: 'attempt_abandoned',
+    eventId: createEventId(attemptId, 'abandoned'),
+    occurredAt: timestamp(),
+  });
+}
