@@ -1,6 +1,6 @@
 # SpeakBuddy — Roadmap Backlog
 
-**Updated:** 2026-12-04  
+**Updated:** 2026-12-05  
 **Branch context:** `feat/android-frontend-foundation`  
 **Purpose:** Capture future engineering work and external gates without expanding an active UI task silently.
 
