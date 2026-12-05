@@ -46,6 +46,22 @@ function setup() {
     require: (specifier) => {
       if (specifier === '../data/lessonAttemptRepository') return repository;
       if (specifier === '../domain/lessonAttemptLifecycle') return domain;
+      if (specifier === './learningPreview') {
+        return {
+          getLessonPreview: (id) => id === 'intro-basics' ? {
+            id,
+            title: 'Your first introduction',
+            activities: [
+              { id: 'repeat-hello', title: 'Repeat a useful phrase' },
+              { id: 'read-intro', title: 'Read a short introduction' },
+              { id: 'complete-name', title: 'Complete the sentence' },
+              { id: 'quick-question', title: 'Answer a simple question' },
+              { id: 'listen-pick', title: 'Choose what you understood' },
+              { id: 'guided-dialogue', title: 'Try a short introduction' },
+            ],
+          } : null,
+        };
+      }
       throw new Error('Unexpected dependency: ' + specifier);
     },
     Date,
@@ -162,4 +178,22 @@ test('recovers when the process stops after activity completion but before next 
   assert.equal(resumed.currentActivityId, 'intro');
   assert.equal(resumed.activities[0].status, 'completed');
   assert.equal(resumed.activities[1].status, 'in_progress');
+});
+
+test('exposes only safe labels and counts for the most recent resumable preview', async () => {
+  const { service } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', [
+    'repeat-hello', 'read-intro', 'complete-name', 'quick-question', 'listen-pick', 'guided-dialogue',
+  ]);
+  await service.completeLessonPreviewActivity(started.attemptId, 'repeat-hello', 'read-intro');
+  const preview = await service.getResumableLessonPreview();
+  assert.deepEqual(JSON.parse(JSON.stringify(preview)), {
+    lessonId: 'intro-basics',
+    lessonTitle: 'Your first introduction',
+    currentActivityTitle: 'Read a short introduction',
+    completedActivityCount: 1,
+    totalActivityCount: 6,
+  });
+  assert.equal(Object.hasOwn(preview, 'attemptId'), false);
+  assert.equal(Object.hasOwn(preview, 'response'), false);
 });
