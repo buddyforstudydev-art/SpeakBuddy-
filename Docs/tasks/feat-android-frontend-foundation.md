@@ -974,3 +974,10 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 - Automated repository tests use a deterministic fake database/transaction harness; they do not replace native SQLite QA.
 - Force-stop, process-kill, WAL and real SQLite rollback checks remain deferred to AND-06/AND-07 in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+### FE-17 test-harness correction — 5 December 2026
+
+- [BLOCKED] First attempt `47481951136` exposed an error in the test harness connection counter (the counter was attached to the module-level mocked dependency rather than the repository's injected connection provider); the application code typechecked and linted successfully.
+- [IMPLEMENTED — NOT VERIFIED] Corrected the test harness injection and added explicit verification that the completed marker survives a subsequent draft update.
+- [IN PROGRESS] Corrected CI run: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47482054920.
