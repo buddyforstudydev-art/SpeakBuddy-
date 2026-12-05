@@ -665,3 +665,21 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Artifact: `speakbuddy-android-debug`, ID `15923658999`, 58,903,660 bytes, expires 12 December 2026.
 - Artifact archive digest: `sha256:07eb59eeac557c8467e74347f7b6053c6c758b79b78475abda4d0a0f8f3829a1`.
 - This does not close Android process-restart, TalkBack, large-font or physical-device speech-capture checks.
+
+
+## FE-23 — Progress history refresh on tab re-entry (5 December 2026)
+
+**Status:** TESTED at source/automated-CI level by workflow `47501072448`; Android SQLite process-restart remains deferred.
+
+- Progress uses Expo Router focus lifecycle to refresh the bounded local history query after the first screen focus.
+- The initial mount relies on the existing async-resource load and is not duplicated.
+- Added a UI contract asserting the one-time focus guard and retry behavior.
+- Full workflow passed TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native module autolinking, Gradle debug APK assembly and artifact upload.
+- Artifact `speakbuddy-android-debug`, ID `15925176412`, 58,903,670 bytes; digest `sha256:d7bd6a72a3f3df92742439e3cc8c47b6bb80fe09d234878c4db2f6e9fd315`; expires 12 December 2026.
+- This source/CI verification does not establish Android process-restart, TalkBack, large-font or physical-device acceptance.
+
+## FE-24 — Persisted lesson-attempt snapshot validation
+
+**Status:** IN PROGRESS
+
+The next source task hardens the existing schema-v2 local attempt repository. Current `parseSnapshot` performs JSON parsing plus a shallow presence check and then casts to `LessonAttemptSnapshot`. FE-24 will validate the existing domain shape and lifecycle invariants on all reads, reject corrupt records with a safe storage error, and add pure/repository regression tests. It will not modify schema, persisted fields, lifecycle semantics or preview-only boundaries.
