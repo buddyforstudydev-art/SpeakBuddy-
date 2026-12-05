@@ -19,7 +19,7 @@ export function isValidReminderTime(value: unknown): value is LocalReminderTime 
 export function isValidLocalReminderSettings(value: unknown): value is LocalReminderSettings {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
   const candidate = value as Record<string, unknown>;
-  if (!isValidReminderTime(candidate) || typeof candidate.enabled !== 'boolean') return false;
+  if (!isValidReminderTime({ hour: candidate.hour as number, minute: candidate.minute as number }) || typeof candidate.enabled !== 'boolean') return false;
   if (candidate.enabled) {
     return typeof candidate.notificationId === 'string' &&
       candidate.notificationId.trim().length > 0 && candidate.notificationId.length <= 200;

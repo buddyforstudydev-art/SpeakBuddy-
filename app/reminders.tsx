@@ -54,7 +54,7 @@ export default function RemindersScreen() {
           : 'Notification permission is blocked. Open app settings to allow notifications.');
       } else if (result.status === 'unsupported') {
         setMessage('Local reminders are available only in the installed Android or iOS app.');
-      } else if (result.cleanupWarning) {
+      } else if ('cleanupWarning' in result && result.cleanupWarning) {
         setMessage('Your new reminder is saved, but an older schedule could not be removed. Review app notifications in system settings.');
       } else {
         setMessage(enabled ? 'Your daily reminder is on.' : 'Your daily reminder is off.');
@@ -77,7 +77,7 @@ export default function RemindersScreen() {
         setMessage('The time was not changed because notification permission is unavailable.');
       } else if (result.status === 'unsupported') {
         setMessage('Local reminders are unavailable on this platform.');
-      } else if (result.cleanupWarning) {
+      } else if ('cleanupWarning' in result && result.cleanupWarning) {
         setMessage('The new time is saved, but an older schedule could not be removed. Review app notifications in system settings.');
       } else {
         setMessage(`Reminder time saved as ${formatReminderTime(time)}.`);
