@@ -218,16 +218,12 @@ export default function LessonPlayerScreen() {
         ) : null}
 
         {activeSession.feedback ? (
-          <GlassCard
-            variant="soft"
-            style={styles.feedback}
-            accessible
-            accessibilityRole="text"
-            accessibilityLiveRegion="polite"
-          >
-            <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.gold} />
-            <AppText variant="bodySmall">{activeSession.feedback.message}</AppText>
-          </GlassCard>
+          <View accessible accessibilityRole="text" accessibilityLiveRegion="polite">
+            <GlassCard variant="soft" style={styles.feedback}>
+              <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.gold} />
+              <AppText variant="bodySmall">{activeSession.feedback.message}</AppText>
+            </GlassCard>
+          </View>
         ) : null}
       </GlassCard>
 
