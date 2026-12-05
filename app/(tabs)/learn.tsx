@@ -13,6 +13,7 @@ import { StatePanel } from '@/components/StatePanel';
 import { getDailyPracticeMinutes } from '@/application/learnerProfile';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { getTodayLearningPreview } from '@/application/learningPreview';
+import { getResumableLessonPreview } from '@/application/lessonAttempt';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
@@ -20,6 +21,8 @@ export default function LearnScreen() {
   const { colors } = useSpeakBuddyTheme();
   const loadDailyMinutes = useCallback(() => getDailyPracticeMinutes(10), []);
   const { state, retry } = useAsyncResource(loadDailyMinutes);
+  const loadResumableLesson = useCallback(() => getResumableLessonPreview(), []);
+  const resumable = useAsyncResource(loadResumableLesson);
   const dailyMinutes = state.status === 'success' ? state.value : 10;
   const snapshot = getTodayLearningPreview(dailyMinutes);
 
@@ -62,6 +65,34 @@ export default function LearnScreen() {
           </View>
         }
       />
+
+      {resumable.state.status === 'success' && resumable.state.value ? (
+        <GlassCard variant="soft" style={styles.resumeCard}>
+          <View style={styles.resumeCopy}>
+            <AppText variant="caption" muted>CONTINUE WHERE YOU LEFT OFF</AppText>
+            <AppText variant="h3">{resumable.state.value.lessonTitle}</AppText>
+            <AppText variant="bodySmall" muted>
+              {resumable.state.value.currentActivityTitle} · {resumable.state.value.completedActivityCount} of {resumable.state.value.totalActivityCount} activities completed
+            </AppText>
+            <AppText variant="caption" muted>Saved on this device. Sample responses are not stored.</AppText>
+          </View>
+          <PrimaryButton
+            size="large"
+            label="Continue sample lesson"
+            onPress={() => router.push(`/lesson/player/${resumable.state.value!.lessonId}`)}
+          />
+        </GlassCard>
+      ) : null}
+
+      {resumable.state.status === 'error' ? (
+        <StatePanel
+          state="error"
+          title="Saved lesson progress is unavailable"
+          description="Your learning space is still available, but the saved sample lesson could not be read. Try again to check your local progress."
+          actionLabel="Retry"
+          onAction={resumable.retry}
+        />
+      ) : null}
 
       <GlassCard variant="raised" style={styles.nextCard}>
         <View style={styles.cardTopline}>
@@ -212,6 +243,8 @@ const styles = StyleSheet.create({
     gap: spacing.xs,
   },
   nextCard: { gap: spacing.md, padding: spacing.xl },
+  resumeCard: { gap: spacing.md, padding: spacing.xl },
+  resumeCopy: { gap: spacing.xs },
   cardTopline: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   sampleBadge: { minHeight: 32, borderRadius: radius.pill, paddingHorizontal: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
