@@ -1064,63 +1064,55 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - FE-18 is closed for source and automated CI acceptance only; it does not make the preview a production lesson engine.
 
 
-## FE-24 — Local lesson-attempt persisted-state validation
+## FE-24 — Persisted lesson-attempt snapshot validation
 
-**Status:** IMPLEMENTED — NOT VERIFIED
+**Status:** TESTED — source and automated CI acceptance; physical-device QA remains deferred.
 
-### Ordered subtasks
-1. [TESTED] Inspect lifecycle types, repository, schema-v2 behavior, existing tests and recovery specification.
-2. [IMPLEMENTED — NOT VERIFIED] Add strict exact-field validation for persisted attempt snapshots, timestamps, identifiers, statuses, nested activities, assessment IDs and event receipts.
-3. [IMPLEMENTED — NOT VERIFIED] Replay receipt fingerprints through the existing lifecycle reducer and require the reconstructed snapshot to match the stored state.
-4. [IMPLEMENTED — NOT VERIFIED] Route load, append, resumable-list and recent-history reads through the validator; malformed values produce safe DATABASE_CORRUPT application errors.
-5. [IMPLEMENTED — NOT VERIFIED] Add tests for valid lifecycle snapshots, invalid shape/status/timestamps/current activity, receipt tampering, malformed JSON, safe error envelopes and no writes/deletes on corrupt reads.
-6. [TESTED] Focused repository suite, TypeScript, ESLint, all configured regression suites, Android export and web export passed in workflow 47522196911.
-7. [IN PROGRESS] Gradle debug APK assembly. Expo Prebuild and native module autolinking passed; APK assembly and artifact upload are not yet verified.
-8. [NOT STARTED] After terminal CI outcome, close or correct FE-24 status and update tracking documents with exact artifact evidence.
-
-### Acceptance criteria
-- Existing valid schema-v2 snapshots created by the lifecycle reducer continue to parse.
-- Invalid stored values are rejected before application/UI use.
-- Read validation never modifies, resets, deletes or silently skips a corrupt record.
-- Returned error contains only a safe DATABASE_CORRUPT classification and allowlisted feature context.
-- Existing schema, idempotency, lifecycle semantics and preview-only product boundary remain unchanged.
+### Verified implementation
+1. [TESTED] Strict exact-shape validation for existing schema-v2 lesson-attempt snapshots, including identifiers, statuses, timestamp formats, nested activity state, assessment IDs and event receipts.
+2. [TESTED] Lifecycle receipt fingerprints replay through the existing reducer; the reconstructed snapshot must match the persisted state.
+3. [TESTED] All repository read paths validate stored state and return safe DATABASE_CORRUPT application errors for invalid snapshots.
+4. [TESTED] Corrupt rows are preserved; reads do not reset, delete, overwrite or silently skip them.
+5. [TESTED] Focused repository tests cover valid lifecycle states, malformed data, receipt tampering, safe error envelopes and absence of writes/deletes on rejected reads.
+6. [TESTED] Workflow `47522196911` passed TypeScript, ESLint, all configured regression tests, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
 
 ### Verification evidence
-- Source commit: d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e.
-- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911
-- [TESTED] TypeScript, ESLint, focused repository tests, full configured regression suite, Android export, web export, Expo Prebuild and native module autolinking.
-- [IN PROGRESS] Gradle debug APK assembly and artifact upload.
+- Source commit: `d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e`.
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911 — SUCCESS.
+- Artifact: `speakbuddy-android-debug`, ID `15934491435`, 58,903,660 bytes.
+- SHA-256: `67d8fa9c9ba66f7dc3929fe6279807f90a617670b51c6ad2b51dfe8374d60313`.
+- Artifact expiry: 12 December 2026.
+- [DEFERRED] Physical Android SQLite corruption, force-stop/restart and device accessibility remain under `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 
-
+---
 
 ## FE-25 — Safe async-resource errors and corruption-aware Progress recovery
 
-**Status:** NOT STARTED  
-**Dependency:** FE-24 committed source implementation; complete/close workflow 47522196911 before any source push so its Android native build is not cancelled.
+**Status:** IMPLEMENTED — NOT VERIFIED  
+**Dependency:** FE-24 source and automated CI acceptance completed in workflow `47522196911`.
 
 ### Context
-FE-24 introduces a safe `DATABASE_CORRUPT` application error for malformed local lesson-attempt snapshots. The shared `useAsyncResource` hook currently discards rejection details and exposes only `{ status: 'error' }`. Consequently, Progress cannot distinguish a terminal corruption error from a retryable read failure and always displays a Retry action. Retrying a terminal corrupt snapshot is misleading and does not recover the record.
+The shared async-resource hook previously discarded all rejection details, so Progress could not distinguish a terminal `DATABASE_CORRUPT` error from a transient history read failure and always showed Retry.
 
 ### Ordered subtasks
-1. [TESTED] Audit `src/hooks/useAsyncResource.ts`, `src/domain/applicationError.ts`, `app/(tabs)/progress.tsx`, `src/components/StatePanel.tsx` and the existing UI/async-resource test contracts.
-2. [NOT STARTED] Extend the async-resource error state to retain only values accepted by `isApplicationError`; never retain or display raw exception objects/messages. Preserve the existing loading/success/retry API for other screens.
-3. [NOT STARTED] Update Progress to distinguish `DATABASE_CORRUPT` from retryable/unknown read failures. A terminal corruption state must not show Retry; ordinary transient/unknown errors retain the existing retry affordance.
-4. [NOT STARTED] Use truthful, privacy-safe copy: sample history is unavailable, other skill overview remains available, and the stored record has not been automatically changed. Do not promise repair, backup or deletion.
-5. [NOT STARTED] Add focused tests for safe error-envelope propagation, unknown-error redaction, terminal no-retry behaviour, retryable/unknown retry behaviour and existing Progress loading/empty/history states.
-6. [NOT STARTED] Run typecheck, lint, focused tests, full configured regressions, Android/web exports, Expo Prebuild, native autolinking and APK build/upload.
-7. [NOT STARTED] Synchronize implementation status, branch checklist, backlog, changelog, frontend matrix, handoff and documentation index with actual test evidence.
+1. [TESTED] Audit `useAsyncResource`, the validated application-error contract, Progress, StatePanel and existing UI/async-resource tests.
+2. [IMPLEMENTED — NOT VERIFIED] Add a safe async-resource error policy that accepts only plain, validated ApplicationError envelopes, rejects raw Error objects and copies only allowlisted fields into an immutable snapshot.
+3. [IMPLEMENTED — NOT VERIFIED] Preserve the copied safe application error in the async-resource error state while leaving loading/success/retry behavior source-compatible.
+4. [IMPLEMENTED — NOT VERIFIED] Update Progress so DATABASE_CORRUPT is terminal and has no Retry action; unknown failures and validated retryable application errors retain Retry. Other typed non-retryable errors do not show a retry action.
+5. [IMPLEMENTED — NOT VERIFIED] Add truthful, privacy-safe corruption copy confirming that the stored record was not automatically changed and that skill areas remain available.
+6. [IMPLEMENTED — NOT VERIFIED] Add focused regression coverage for safe envelope copying, raw exception redaction, unknown/retryable/terminal retry policy, Progress recovery states and the hook/UI contracts.
+7. [IN PROGRESS] Run the focused FE-25 suite, TypeScript, ESLint, all configured regression tests, Android/web exports, Expo Prebuild, native autolinking and APK build/upload in workflow `47524498183`.
+8. [IMPLEMENTED — NOT VERIFIED] Synchronize the branch checklist, implementation status, backlog, changelog, frontend matrix, handoff and documentation index.
 
 ### Acceptance criteria
-- Only validated `ApplicationError` envelopes cross the async-resource boundary.
-- Raw thrown errors, stack traces, SQL text, JSON snapshots and persisted learner data are not stored in the state or rendered.
-- `DATABASE_CORRUPT` is terminal for sample-history loading and does not offer a futile Retry action.
-- Retry remains available for unknown/transient errors and validated retryable application errors.
-- Loading, success, empty and existing history presentation remain unchanged.
-- No destructive repair/reset, data export, database migration, schema change or additional support channel is introduced.
-- Existing screens using `useAsyncResource` remain source-compatible.
+- Only validated plain ApplicationError envelopes cross the async-resource boundary; only allowlisted fields are copied.
+- Raw thrown errors, stack traces, SQL text, JSON snapshots and learner data are never retained in UI state or rendered.
+- DATABASE_CORRUPT never offers Retry, even if an inconsistent retryable flag is supplied.
+- Unknown failures and explicitly retryable application errors retain Retry; typed non-retryable errors do not.
+- Loading, success, empty and populated history behavior remain unchanged.
+- No destructive repair/reset, export, database migration, schema change, cloud behavior or additional support channel is introduced.
+- No existing screen loses the current loading/success/retry API.
 
-### Required tests
-- Pure/application contract tests for the safe error guard and retry classification.
-- Hook contract tests for validated-envelope retention and raw-error redaction.
-- Progress UI contract tests for terminal corruption and retryable/unknown failures.
-- Full Android foundation CI with exact successful build/artifact evidence.
+### Validation boundary
+- [IN PROGRESS] Workflow `47524498183` is the FE-25 verification run. Do not mark FE-25 TESTED until the complete workflow and artifact upload succeed.
+- [DEFERRED] Physical Android corruption, process restart, TalkBack, large-font and keyboard acceptance remain separate device tasks.

@@ -23,7 +23,7 @@
 - PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, review template, qualitative evidence dimensions and curriculum/safety sign-off worksheet.
 
 ## Current continuation task
-- `tasks/feat-android-frontend-foundation.md` — FE-24 persisted lesson-attempt snapshot validation is the active source task; FE-23 is the latest verified task.
+- `tasks/feat-android-frontend-foundation.md` — FE-25 safe async-resource errors and corruption-aware Progress recovery is the active source task; FE-24 is TESTED at source/automated-CI level.
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
@@ -48,4 +48,4 @@
 
 
 ## Current active source task
-- tasks/feat-android-frontend-foundation.md — FE-24 persisted lesson-attempt snapshot validation; source implementation is committed and native CI is in progress.
+- tasks/feat-android-frontend-foundation.md — FE-25 safe async-resource errors and corruption-aware Progress recovery; source is committed and workflow 47524498183 is in progress.

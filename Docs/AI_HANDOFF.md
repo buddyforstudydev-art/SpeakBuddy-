@@ -1249,3 +1249,18 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Once the run is terminal, finish FE-24 verification/documentation first.
 - Next planned task: FE-25 — safe async-resource errors and corruption-aware Progress recovery. The current `useAsyncResource` discards rejection details, so Progress cannot distinguish terminal `DATABASE_CORRUPT` from retryable read errors and always displays Retry. FE-25 will preserve only validated safe ApplicationError envelopes, remove Retry for terminal corruption, retain retry for unknown/transient errors, and add focused contracts. Branch checklist contains the ordered plan and acceptance criteria.
 - No raw exceptions, SQL/JSON contents or learner response data may enter UI state. Do not add automatic database repair, reset, export or cloud recovery.
+
+
+## FE-24 verified; FE-25 implementation checkpoint — 5 December 2026
+
+- Active branch: `feat/android-frontend-foundation`.
+- FE-24 source commit: `d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e`; workflow `47522196911` completed SUCCESS, including all configured tests and Android debug APK assembly/upload.
+- FE-24 artifact: `speakbuddy-android-debug`, ID `15934491435`, 58,903,660 bytes; SHA-256 `67d8fa9c9ba66f7dc3929fe6279807f90a617670b51c6ad2b51dfe8374d60313`; expires 12 December 2026.
+- FE-24 is TESTED at source/automated-CI level. Android SQLite corruption, force-stop/restart and accessibility remain deferred; see `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- FE-25 source commit: `9468895baefedfd56e48ff67af6bf776549f070c` (`fix(progress): handle terminal history corruption safely`).
+- FE-25 adds a plain-object/runtime-guarded error normalizer that copies and freezes only safe ApplicationError fields; raw Error objects and arbitrary values are not stored. The async-resource state preserves the optional safe envelope.
+- Progress has no Retry affordance for `DATABASE_CORRUPT` or other typed non-retryable errors. Unknown failures and explicitly retryable errors retain Retry. The corruption message says the stored record has not been changed/reset and that skill areas remain available.
+- Focused suite `test:async-resource-recovery` is registered in package scripts and Android foundation CI.
+- [IN PROGRESS] Workflow `47524498183` is the FE-25 verification run. Keep FE-25 IMPLEMENTED — NOT VERIFIED until the full workflow and APK artifact upload succeed.
+- Next action: inspect all FE-25 CI steps; correct any actual issue before moving on. Do not begin a new source task before FE-25 is closed.
+- Do not merge, deploy, delete branches or start Phase 2 Debate/Group Discussion before BL-31/P2-01 approval. Keep native/device work separately tracked.

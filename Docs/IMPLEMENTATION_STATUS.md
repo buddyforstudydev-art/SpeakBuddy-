@@ -696,3 +696,25 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Malformed JSON or impossible persisted state returns a safe DATABASE_CORRUPT application error with feature-only context. No corrupt record is deleted, reset or silently overwritten.
 - Added focused tests for valid snapshots, tampering, malformed JSON, invalid shapes, safe error envelopes and no writes/deletes on rejected reads.
 - Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911
+
+
+## FE-24 verification closeout — 5 December 2026
+
+**Status:** TESTED at source/automated-CI level. Physical-device acceptance remains deferred.
+
+- Source commit: `d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e`.
+- Workflow `47522196911` completed SUCCESS. TypeScript, ESLint, all configured regression tests, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle debug APK assembly and artifact upload passed.
+- Artifact `speakbuddy-android-debug`, ID `15934491435`, 58,903,660 bytes; SHA-256 `67d8fa9c9ba66f7dc3929fe6279807f90a617670b51c6ad2b51dfe8374d60313`; expires 12 December 2026.
+- FE-24 is closed for source and automated CI acceptance only. SQLite corruption injection, process restart and Android UI/device acceptance remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+## FE-25 implementation checkpoint — 5 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED.
+
+- Source commit: `9468895baefedfd56e48ff67af6bf776549f070c`.
+- Added `src/domain/asyncResourceErrorPolicy.ts` to reject raw Error objects/non-plain values, validate application-error envelopes, copy only allowlisted fields and freeze the result. Unknown failures remain represented by an error state without attaching raw rejection data.
+- Extended `useAsyncResource` error state with an optional validated ApplicationError snapshot.
+- Progress now removes Retry for DATABASE_CORRUPT and other typed non-retryable errors; unknown and explicitly retryable application errors retain the Retry action.
+- Added `scripts/test-async-resource-recovery.mjs`, registered as `test:async-resource-recovery` in package scripts and Android foundation CI.
+- [IN PROGRESS] Workflow `47524498183` is the verification run. FE-25 must remain IMPLEMENTED — NOT VERIFIED until every CI step and APK artifact upload succeeds.
+- No schema, database mutation, repair/reset, cloud service, account, audio upload or learning-score behavior was added.

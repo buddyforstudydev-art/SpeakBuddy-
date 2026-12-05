@@ -192,3 +192,19 @@ All dates use the project team's local working date. This file records material 
 - Recorded FE-25 after inspection found that `useAsyncResource` drops typed error details while Progress always presents Retry for history read errors.
 - FE-25 is NOT STARTED and depends on closing FE-24 workflow 47522196911 first; no source change is included in this planning update.
 - Scope is limited to validated safe ApplicationError propagation and truthful no-retry handling for terminal DATABASE_CORRUPT errors.
+
+
+## 2026-12-05 — FE-24 automated verification closeout
+
+- Workflow `47522196911` completed SUCCESS for source commit `d26ce80de6321c4c77e766cf8f62b2bcbdb3ab9e`.
+- Confirmed TypeScript, ESLint, focused repository tests, all configured regression tests, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle debug APK assembly and artifact upload.
+- Uploaded `speakbuddy-android-debug`, artifact ID `15934491435`, 58,903,660 bytes; SHA-256 `67d8fa9c9ba66f7dc3929fe6279807f90a617670b51c6ad2b51dfe8374d60313`; expires 12 December 2026.
+- FE-24 is TESTED at source/automated-CI level. Physical Android SQLite corruption/restart remains deferred.
+
+## 2026-12-05 — FE-25 safe async-resource errors and Progress recovery implemented
+
+- Added immutable safe ApplicationError normalization for the async-resource boundary; arbitrary rejection data and raw Error instances are not retained.
+- Progress now recognizes terminal DATABASE_CORRUPT failures and does not offer Retry. Unknown/transient and explicitly retryable application errors retain Retry; typed non-retryable errors do not.
+- Added focused error-policy, hook-state and Progress UI contract tests and registered the suite in Android foundation CI.
+- Source commit: `9468895baefedfd56e48ff67af6bf776549f070c`.
+- Status: IMPLEMENTED — NOT VERIFIED; full workflow `47524498183` and debug APK artifact upload are pending.

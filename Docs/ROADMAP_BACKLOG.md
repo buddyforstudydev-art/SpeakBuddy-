@@ -89,11 +89,11 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-35 | Show a read-only history of local sample lesson activity in Progress | TESTED | FE-22 projects only lesson/activity labels, lifecycle status, completed/total preview counts and last-activity date. No response content, assessment result, mastery or CEFR value is exposed. Full CI including APK build passed in workflow 47497933446; Android SQLite restart remains a device gate. |
 
 | BL-36 | Refresh local sample activity history whenever the learner returns to the Progress tab | TESTED | FE-23 refreshes the existing bounded SQLite history query on tab re-entry; the initial mount uses the normal async-resource load. Workflow 47501072448 passed the full configured regression suite, TypeScript, ESLint, Android/web exports, Prebuild, native autolinking, Gradle APK assembly and artifact upload. Physical-device SQLite restart remains AND-06/AND-07. |
-| BL-37 | Validate persisted local lesson-attempt snapshots before application/UI use | IMPLEMENTED — NOT VERIFIED | FE-24 adds exact-shape validation, lifecycle receipt replay, safe DATABASE_CORRUPT errors and non-destructive read tests. Focused repository tests, TypeScript, ESLint, full regression suite, Android/web exports, Expo Prebuild and native autolinking passed in workflow 47522196911; Gradle APK assembly and artifact upload are in progress. |
+| BL-37 | Validate persisted local lesson-attempt snapshots before application/UI use | TESTED | FE-24 strict snapshot validation, lifecycle receipt replay, safe DATABASE_CORRUPT errors and non-destructive repository tests passed in workflow 47522196911; Android debug APK uploaded as artifact 15934491435. Device QA remains deferred. |
 
 
 ## Async-resource error handling
 
 | ID | Work item | Status | Notes |
 |---|---|---|---|
-| BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | NOT STARTED | Planned as FE-25 after FE-24 workflow 47522196911 reaches a terminal result. Preserve only validated ApplicationError envelopes; Progress must not offer retry for DATABASE_CORRUPT. |
+| BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | IMPLEMENTED — NOT VERIFIED | FE-25 adds immutable safe-envelope propagation, raw-error redaction and corruption-aware Progress retry policy. Focused and full CI verification is running in workflow 47524498183. |

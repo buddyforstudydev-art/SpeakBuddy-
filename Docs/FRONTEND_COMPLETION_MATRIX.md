@@ -211,3 +211,17 @@ FE-22 status: TESTED at source/automated-CI level by workflow `47497933446`. Art
 - [IMPLEMENTED — NOT VERIFIED] All repository read paths map malformed persisted state to safe DATABASE_CORRUPT errors without deleting or resetting the row.
 - [TESTED] Workflow 47522196911 passed TypeScript, ESLint, configured regression tests (including FE-24 repository tests), Android/web JavaScript exports, Expo Prebuild and native autolinking.
 - [IN PROGRESS] Gradle APK assembly and artifact upload.
+
+
+## FE-24 — persisted lesson-attempt snapshot validation closeout
+
+- [TESTED] Workflow `47522196911` completed successfully, including repository tests, TypeScript, ESLint, full configured regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+- [TESTED] Artifact `speakbuddy-android-debug`, ID `15934491435`, 58,903,660 bytes; SHA-256 `67d8fa9c9ba66f7dc3929fe6279807f90a617670b51c6ad2b51dfe8374d60313`.
+- [DEFERRED] Real-device SQLite corruption and force-stop/restart acceptance remain open.
+
+## FE-25 — safe async-resource errors and corruption-aware Progress
+
+- [IMPLEMENTED — NOT VERIFIED] Async-resource failures now preserve only immutable, copied ApplicationError envelopes accepted by the runtime guard; raw Error instances and unknown rejection values are redacted.
+- [IMPLEMENTED — NOT VERIFIED] Progress suppresses Retry for DATABASE_CORRUPT and other typed non-retryable errors; unknown and explicitly retryable errors retain Retry.
+- [IMPLEMENTED — NOT VERIFIED] Focused regression suite added and registered in Android foundation CI.
+- [IN PROGRESS] Workflow `47524498183` is the complete verification gate; do not claim TESTED until APK upload succeeds.
