@@ -630,12 +630,12 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 
 ## FE-20 — resumable lesson entry point (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47493066081 is validating the corrected source.
+**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47493170277 is validating the corrected source.
 
 - Added `getResumableLessonPreview`, a read-only application query returning only lesson/activity labels and completion counts for the most recently active supported sample lesson.
 - The Learn dashboard now shows a Continue sample lesson card with the saved activity, completed/total activity count and an explicit on-device persistence note.
 - The resume card routes into the existing player, which restores the saved activity through FE-19.
 - Added application-service coverage for safe resume-summary projection and a learner-experience contract asserting the dashboard affordance and privacy copy.
 - No sample answer, selected choice, transcript, audio or assessment result is exposed by the resume summary.
-- Workflow 47493066081 is the current validation run. Check its final result before marking FE-20 tested.
+- Workflow 47493170277 is the current validation run. Check its final result before marking FE-20 tested.
 - Android force-stop/relaunch and native SQLite behavior remain deferred device gates.
