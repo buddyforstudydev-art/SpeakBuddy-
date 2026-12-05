@@ -23,7 +23,7 @@
 - PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, review template, qualitative evidence dimensions and curriculum/safety sign-off worksheet.
 
 ## Current continuation task
-- `tasks/feat-android-frontend-foundation.md` — FE-25 safe async-resource errors and corruption-aware Progress recovery is the active source task; FE-24 is TESTED at source/automated-CI level.
+- `tasks/feat-android-frontend-foundation.md` — FE-25 safe async-resource errors and corruption-aware Progress recovery is TESTED at source/automated-CI level; next task follows a bounded source-side gap audit.
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
@@ -48,4 +48,4 @@
 
 
 ## Current active source task
-- tasks/feat-android-frontend-foundation.md — FE-25 safe async-resource errors and corruption-aware Progress recovery; source is committed and workflow 47524747556 is in progress.
+- tasks/feat-android-frontend-foundation.md — FE-25 safe async-resource errors and corruption-aware Progress recovery; FE-25 is TESTED; workflow 47524747556 completed successfully with APK artifact 15935213691.
