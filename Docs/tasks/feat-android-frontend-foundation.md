@@ -4,7 +4,7 @@
 **Baseline:** `a53ddc8e83622789e0883c609ac86be26e1cb76a`  
 **Scope:** Complete the Android-first learner UI/UX and frontend, preserving the approved local-first architecture.  
 **Owner:** Product owner + development assistant  
-**Updated:** 2026-12-04
+**Updated:** 2026-12-05
 
 ## Scope and guardrails
 
@@ -16,6 +16,32 @@
 - [SOURCE] Keep deterministic demo repositories separate from production interfaces; label simulated outputs and avoid claims of validated AI or assessment.
 - [OPEN] Exact placement scoring, inference, model artifact/licence selection and under-18 policy remain gated by their source specifications and approval.
 - No main-branch merge, deployment or branch deletion without approval.
+
+## Current verified continuation — 5 December 2026
+
+**Last verified task:** FE-23 — Progress history refresh on tab re-entry. [TESTED] Workflow `47501072448` completed successfully against commit `9e71b87397ca143f3046c8cf54ad5ff404e15f03`; all 58 job steps passed, including TypeScript, ESLint, configured root regression suites, Android/web exports, Expo Prebuild, native module autolinking, Gradle APK assembly and artifact upload. APK artifact `speakbuddy-android-debug`, ID `15925176412`, 58,903,670 bytes; SHA-256 `d7bd6a72a3f3df92742439e3cc8c47b6bb80fe09d234878c4db2f6e9fd315`; expires 12 December 2026.
+
+**Next active source task:** FE-24 — harden local lesson-attempt snapshot parsing and persisted-state validation. [PROPOSED] The repository uses durable local attempt snapshots, but its read parser currently performs only a shallow shape check before a TypeScript cast. Scope: validate the existing `preview-v1` snapshot contract, reject malformed stored records with safe errors, add focused tests and update documentation. No schema, event semantics, learner evidence, score fields, cloud behavior or product scope changes.
+
+### FE-24 — Local lesson-attempt persisted-state validation
+
+**Status:** IN PROGRESS
+
+#### Ordered subtasks
+1. [TESTED] Inspect existing attempt lifecycle types, snapshot/event reducers, schema v2 repository, current tests and error/recovery specification.
+2. [IN PROGRESS] Define a strict runtime parser for the persisted lesson-attempt snapshot shape produced by `startLessonAttempt` and `applyLessonAttemptEvent`; reject unknown/missing fields, invalid IDs/status/timestamps/activity ordering and malformed nested records.
+3. [NOT STARTED] Integrate the validator into every snapshot read in `lessonAttemptRepository.ts`; return a safe typed storage-corruption error without exposing raw JSON or learner content.
+4. [NOT STARTED] Add regression tests for valid lifecycle snapshots, malformed JSON, missing/extra fields, invalid status, invalid event order, inconsistent current activity, corrupt rows in list queries and no accidental persistence writes on read.
+5. [NOT STARTED] Run focused tests, full configured regression suite, TypeScript, ESLint and Android foundation CI including APK upload.
+6. [NOT STARTED] Synchronize implementation status, changelog, backlog, frontend matrix, handoff and documentation index with exact verification evidence.
+
+#### Acceptance criteria
+- Valid snapshots created by all existing lifecycle transitions continue to parse unchanged.
+- Malformed JSON or invalid stored shapes are rejected before application/UI use.
+- Read validation performs no database mutation and never silently resets/deletes a corrupt attempt.
+- Error messages contain no snapshot JSON, answer text, transcript, audio URI or personal learner data.
+- Event ordering/current-activity invariants agree with `lessonAttemptLifecycle.ts`; no new learning/scoring policy is introduced.
+- Existing schema v2 and event idempotency semantics remain unchanged.
 
 ## Overall frontend work plan
 
