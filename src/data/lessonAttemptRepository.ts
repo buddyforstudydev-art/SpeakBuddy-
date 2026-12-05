@@ -6,7 +6,7 @@ import {
   type LessonAttemptEvent,
   type LessonAttemptSnapshot,
   type StartLessonAttemptInput,
-} from '@/domain/lessonAttemptLifecycle';
+} from '../domain/lessonAttemptLifecycle';
 
 type AttemptRow = {
   snapshot_json: string;
