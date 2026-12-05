@@ -97,3 +97,4 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | ID | Work item | Status | Notes |
 |---|---|---|---|
 | BL-38 | Preserve safe async-resource errors and prevent retry affordances for terminal local-history corruption | TESTED | FE-25 safe immutable error-envelope propagation, raw-exception redaction and corruption-aware Progress retry policy passed focused/full CI. Workflow 47524747556 SUCCESS; APK artifact 15935213691 uploaded. Physical-device acceptance remains deferred. |
+| BL-39 | Validate persisted learner-profile rows before application use | NOT STARTED | FE-26: runtime validation of existing SQLite profile values, safe DATABASE_CORRUPT errors and non-destructive read behavior; no schema changes. |
