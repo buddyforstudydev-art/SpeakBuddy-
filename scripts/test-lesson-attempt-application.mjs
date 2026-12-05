@@ -119,3 +119,28 @@ test('refuses to resume an attempt against a changed activity definition', async
     /different activity definition/,
   );
 });
+
+test('rejects an out-of-order next activity without completing the current activity', async () => {
+  const { service, attempts } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro', 'closing']);
+  await assert.rejects(
+    service.completeLessonPreviewActivity(started.attemptId, 'greeting', 'closing'),
+    /does not match the saved lesson sequence/,
+  );
+  const unchanged = await service.loadLessonAttemptRecord(started.attemptId);
+  assert.equal(unchanged.currentActivityId, 'greeting');
+  assert.equal(unchanged.activities[0].status, 'in_progress');
+  assert.equal(attempts.size, 1);
+});
+
+test('rejects a premature final completion when a later activity remains', async () => {
+  const { service } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
+  await assert.rejects(
+    service.completeLessonPreviewActivity(started.attemptId, 'greeting', null),
+    /does not match the saved lesson sequence/,
+  );
+  const unchanged = await service.loadLessonAttemptRecord(started.attemptId);
+  assert.equal(unchanged.currentActivityId, 'greeting');
+  assert.equal(unchanged.status, 'in_progress');
+});
