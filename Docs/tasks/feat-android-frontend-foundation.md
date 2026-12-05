@@ -987,7 +987,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-18 — Lesson player interaction state machine and UX completion — 5 December 2026
 
-**Status:** IN PROGRESS  
+**Status:** TESTED (automated source/CI scope; device gates deferred)  
 **Scope:** Complete and verify the learner-facing interaction contract for the six existing sample lesson activity types. This is a front-end preview task: it must not imply real audio, microphone capture, AI, saved attempts, assessment or proficiency.
 
 ### Ordered subtasks
@@ -998,8 +998,8 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 4. [IMPLEMENTED — NOT VERIFIED] Wire the lesson player UI to the state machine; prevent stale feedback after edits, duplicate submission and invalid advance.
 5. [IMPLEMENTED — NOT VERIFIED] Improve accessibility for choice selection, progress, feedback and keyboard-visible text responses while preserving system text scaling.
 6. [IMPLEMENTED — NOT VERIFIED] Add deterministic transition tests for all six activity types, correct/incorrect answers, reset, final completion and unknown lesson handling.
-7. [IN PROGRESS] Run TypeScript, ESLint, all regression suites, Android/web exports, Expo Prebuild, native autolinking and Gradle APK build in workflow 47488336865.
-8. [NOT STARTED] Update the frontend completion matrix, implementation status, changelog and handoff with exact test evidence.
+7. [TESTED] Workflow 47488696511 passed TypeScript, ESLint, all configured regression suites, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+8. [TESTED] Updated the frontend completion matrix, implementation status, changelog, deferred-work log and AI handoff with exact CI/artifact evidence.
 
 ### Acceptance criteria
 
@@ -1025,4 +1025,14 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - [IMPLEMENTED — NOT VERIFIED] Rewired app/lesson/player/[lessonId].tsx to use the state machine, protect primary actions against rapid duplicate taps and expose accessible choice-group and live feedback semantics.
 - [IMPLEMENTED — NOT VERIFIED] Added scripts/test-lesson-preview-session.mjs and registered it in package scripts and Android foundation CI.
 - [IMPLEMENTED — NOT VERIFIED] Updated the existing learning-experience UI contract test to assert the state-machine boundary.
-- [IN PROGRESS] Full verification workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47488336865.
+- [TESTED] Full verification workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47488696511; all jobs and steps completed successfully.
+
+
+### FE-18 automated verification closeout — 5 December 2026
+
+- [TESTED] Workflow `47488696511` completed successfully on source commit `61182bf0a5b2d465ea24e243345e35aaf72056f1`.
+- [TESTED] TypeScript, ESLint, lesson preview state-machine tests, UI contract tests and all configured root regression suites passed.
+- [TESTED] Android and web exports, Expo Prebuild, SpeakBuddyAudio autolinking, Gradle debug APK assembly and artifact upload passed.
+- [TESTED] Artifact `speakbuddy-android-debug` uploaded (58,903,658 bytes), SHA-256 `1ed2b99e983c3a2244c66107f66c3477c31e03c7c9641c8c9b455145fb1f1980`; expires 12 December 2026.
+- [DEFERRED] Android install/cold launch, keyboard, TalkBack, 200% font scale, visual checks and real-device Back behavior remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- FE-18 is closed for source and automated CI acceptance only; it does not make the preview a production lesson engine.
