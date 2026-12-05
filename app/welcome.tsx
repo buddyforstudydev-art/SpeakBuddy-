@@ -7,7 +7,6 @@ import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
-import { ScreenHeader } from '@/components/ScreenHeader';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
