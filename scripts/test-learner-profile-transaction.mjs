@@ -21,6 +21,7 @@ function loadRepository(getDatabaseConnection) {
   const module = { exports: {} };
   const mockedRequire = (specifier) => {
     if (specifier === './database') return { getDatabase: getDatabaseConnection };
+    if (specifier === './learnerProfileValidator') return { parsePersistedLearnerProfileRow: () => { throw new Error('Profile read was not expected in this transaction test.'); } };
     if (specifier === './onboarding') {
       return {
         isOnboardingDraftComplete: (draft) => Boolean(
