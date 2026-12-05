@@ -954,12 +954,12 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 ### Ordered subtasks
 
 1. [TESTED] Inspect the current learner-profile repository, schema version 1, onboarding validation and database transaction API.
-2. [IN PROGRESS] Refactor onboarding draft persistence into a repository-private helper that accepts the already-open database connection.
-3. [NOT STARTED] Execute the draft upsert and `onboarding_completed` state update in one SQLite transaction during `completeOnboarding`.
-4. [NOT STARTED] Keep standalone draft saves as one atomic SQL upsert and preserve their current behavior.
-5. [NOT STARTED] Add isolated repository tests for successful transaction commit, failure rollback, single-connection use and invalid-draft rejection before database access.
-6. [NOT STARTED] Register the focused suite in the Android foundation workflow and run TypeScript, ESLint, all regression tests, Expo exports, Prebuild, native autolinking and APK assembly.
-7. [NOT STARTED] Synchronize implementation status, changelog and handoff with actual CI evidence.
+2. [IMPLEMENTED — NOT VERIFIED] Refactor onboarding draft persistence into a repository-private helper that accepts the already-open database connection.
+3. [IMPLEMENTED — NOT VERIFIED] Execute the draft upsert and `onboarding_completed` state update in one SQLite transaction during `completeOnboarding`.
+4. [IMPLEMENTED — NOT VERIFIED] Keep standalone draft saves as one atomic SQL upsert and preserve their current behavior.
+5. [IMPLEMENTED — NOT VERIFIED] Add isolated repository tests for successful transaction commit, failure rollback, single-connection use and invalid-draft rejection before database access; also cover preservation of the completion marker on later draft saves.
+6. [IN PROGRESS] Run TypeScript, ESLint, all regression tests, Expo exports, Prebuild, native autolinking and APK assembly in workflow `47481951136`.
+7. [NOT STARTED] Synchronize implementation status, changelog and handoff with final CI evidence.
 
 ### Acceptance criteria
 
