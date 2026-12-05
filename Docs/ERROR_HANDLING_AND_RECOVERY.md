@@ -129,3 +129,11 @@ Examples:
 - [ ] Simulate low memory and thermal pressure.
 - [ ] Test offline launch, stale manifest and airplane mode.
 - [ ] Verify DB corruption does not trigger silent destructive reset.
+
+
+## Lesson-attempt persisted-state recovery boundary — 5 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] The lesson-attempt repository validates persisted snapshots before returning or transitioning them. Invalid JSON or structurally/lifecycle-invalid state produces DATABASE_CORRUPT with safe message key storage.lessonAttemptCorrupt and feature-only context.
+- Corrupt rows are preserved. Reads do not delete, reset, overwrite or silently skip corrupt records. Recovery must follow a separately approved backup/export/reset policy; FE-24 does not implement one.
+- Receipt fingerprints are replayed through the existing lifecycle reducer; this validates the snapshot against current event semantics but does not replace Android SQLite integrity or process-restart checks.
+- [OPEN] Learner-facing recovery copy, export/reset workflow and physical corruption acceptance remain separate product/device decisions.
