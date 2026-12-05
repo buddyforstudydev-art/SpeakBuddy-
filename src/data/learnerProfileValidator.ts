@@ -8,15 +8,15 @@ import type {
 } from './onboarding';
 
 export type PersistedLearnerProfileRow = Readonly<{
-  goal: unknown;
-  goal_detail: unknown;
-  deadline: unknown;
-  daily_minutes: unknown;
-  native_language_code: unknown;
-  native_language_name: unknown;
-  speaking_comfort: unknown;
-  onboarding_completed: unknown;
-  diagnostic_status: unknown;
+  goal: LearningGoal | null;
+  goal_detail: string | null;
+  deadline: LearningDeadline | null;
+  daily_minutes: DailyMinutes | null;
+  native_language_code: string | null;
+  native_language_name: string | null;
+  speaking_comfort: SpeakingComfort | null;
+  onboarding_completed: 0 | 1;
+  diagnostic_status: 'not_started' | 'deferred';
 }>;
 
 const ROW_KEYS = [
