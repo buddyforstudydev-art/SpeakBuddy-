@@ -50,7 +50,10 @@ test('async-resource normalization copies only a validated safe application-erro
   const original = createError();
   const safe = policy.getSafeAsyncResourceError(original);
 
-  assert.deepEqual({ ...safe }, { ...original });
+  assert.deepEqual(
+    { ...safe, ...(safe?.context ? { context: { ...safe.context } } : {}) },
+    { ...original, ...(original.context ? { context: { ...original.context } } : {}) },
+  );
   assert.notEqual(safe, original);
   assert.notEqual(safe.context, original.context);
   assert.equal(Object.isFrozen(safe), true);
