@@ -1090,3 +1090,37 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47522196911
 - [TESTED] TypeScript, ESLint, focused repository tests, full configured regression suite, Android export, web export, Expo Prebuild and native module autolinking.
 - [IN PROGRESS] Gradle debug APK assembly and artifact upload.
+
+
+
+## FE-25 — Safe async-resource errors and corruption-aware Progress recovery
+
+**Status:** NOT STARTED  
+**Dependency:** FE-24 committed source implementation; complete/close workflow 47522196911 before any source push so its Android native build is not cancelled.
+
+### Context
+FE-24 introduces a safe `DATABASE_CORRUPT` application error for malformed local lesson-attempt snapshots. The shared `useAsyncResource` hook currently discards rejection details and exposes only `{ status: 'error' }`. Consequently, Progress cannot distinguish a terminal corruption error from a retryable read failure and always displays a Retry action. Retrying a terminal corrupt snapshot is misleading and does not recover the record.
+
+### Ordered subtasks
+1. [TESTED] Audit `src/hooks/useAsyncResource.ts`, `src/domain/applicationError.ts`, `app/(tabs)/progress.tsx`, `src/components/StatePanel.tsx` and the existing UI/async-resource test contracts.
+2. [NOT STARTED] Extend the async-resource error state to retain only values accepted by `isApplicationError`; never retain or display raw exception objects/messages. Preserve the existing loading/success/retry API for other screens.
+3. [NOT STARTED] Update Progress to distinguish `DATABASE_CORRUPT` from retryable/unknown read failures. A terminal corruption state must not show Retry; ordinary transient/unknown errors retain the existing retry affordance.
+4. [NOT STARTED] Use truthful, privacy-safe copy: sample history is unavailable, other skill overview remains available, and the stored record has not been automatically changed. Do not promise repair, backup or deletion.
+5. [NOT STARTED] Add focused tests for safe error-envelope propagation, unknown-error redaction, terminal no-retry behaviour, retryable/unknown retry behaviour and existing Progress loading/empty/history states.
+6. [NOT STARTED] Run typecheck, lint, focused tests, full configured regressions, Android/web exports, Expo Prebuild, native autolinking and APK build/upload.
+7. [NOT STARTED] Synchronize implementation status, branch checklist, backlog, changelog, frontend matrix, handoff and documentation index with actual test evidence.
+
+### Acceptance criteria
+- Only validated `ApplicationError` envelopes cross the async-resource boundary.
+- Raw thrown errors, stack traces, SQL text, JSON snapshots and persisted learner data are not stored in the state or rendered.
+- `DATABASE_CORRUPT` is terminal for sample-history loading and does not offer a futile Retry action.
+- Retry remains available for unknown/transient errors and validated retryable application errors.
+- Loading, success, empty and existing history presentation remain unchanged.
+- No destructive repair/reset, data export, database migration, schema change or additional support channel is introduced.
+- Existing screens using `useAsyncResource` remain source-compatible.
+
+### Required tests
+- Pure/application contract tests for the safe error guard and retry classification.
+- Hook contract tests for validated-envelope retention and raw-error redaction.
+- Progress UI contract tests for terminal corruption and retryable/unknown failures.
+- Full Android foundation CI with exact successful build/artifact evidence.
