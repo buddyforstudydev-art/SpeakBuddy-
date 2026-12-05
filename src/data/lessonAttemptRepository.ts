@@ -71,7 +71,8 @@ export function createLessonAttemptRepository(
     event: LessonAttemptEvent,
   ): Promise<{ outcome: 'applied' | 'duplicate'; attempt: LessonAttemptSnapshot }> {
     const database = await getDatabaseConnection();
-    return database.withTransactionAsync(async () => {
+    let outcome: { outcome: 'applied' | 'duplicate'; attempt: LessonAttemptSnapshot } | null = null;
+    await database.withTransactionAsync(async () => {
       const row = await database.getFirstAsync<AttemptRow>(
         'SELECT snapshot_json FROM lesson_attempts WHERE attempt_id = ?',
         attemptId,
@@ -79,7 +80,10 @@ export function createLessonAttemptRepository(
       if (!row) throw new Error('Lesson attempt does not exist.');
       const current = parseSnapshot(row.snapshot_json);
       const result = applyLessonAttemptEvent(current, event);
-      if (result.outcome === 'duplicate') return result;
+      if (result.outcome === 'duplicate') {
+        outcome = result;
+        return;
+      }
 
       await database.runAsync(
         'INSERT INTO lesson_attempt_events (attempt_id, event_id, event_type, occurred_at, payload_json) VALUES (?, ?, ?, ?, ?)',
@@ -96,8 +100,10 @@ export function createLessonAttemptRepository(
         JSON.stringify(result.attempt),
         attemptId,
       );
-      return result;
+      outcome = result;
     });
+    if (!outcome) throw new Error('Lesson attempt event transaction did not produce a result.');
+    return outcome;
   }
 
   async function listResumableAttempts(): Promise<readonly LessonAttemptSnapshot[]> {
