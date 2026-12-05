@@ -49,6 +49,12 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-20 | AI debate, group discussion, streaming captions and phoneme scoring | DEFERRED | Phase 2 |
 | BL-21 | iOS parity | DEFERRED | After Android MVP stabilizes |
 
+## Phase 2 product review
+
+| ID | Work item | Status | Dependency / notes |
+|---|---|---|---|
+| BL-31 | Complete and sign off Phase 2 Debate/Group Discussion product, curriculum, safety and assessment review | IN PROGRESS | Review register prepared in `Docs/PHASE_2_DECISION_REGISTER.md`; approvals and MVP/device/runtime gates remain open. Do not begin production feature implementation until the required gates are signed. |
+
 ## Frontend follow-on work
 
 | ID | Work item | Status | Notes |
