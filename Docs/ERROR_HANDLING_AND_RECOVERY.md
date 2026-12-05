@@ -145,3 +145,12 @@ Examples:
 - [TESTED] Progress does not offer Retry for DATABASE_CORRUPT or typed non-retryable errors. Unknown failures and explicitly retryable application errors retain Retry.
 - [TESTED] Workflow `47524747556` completed successfully, including the focused recovery suite and Android debug APK artifact upload.
 - [DEFERRED] Real-device SQLite corruption and process-restart acceptance remain separate from source/automated-CI validation.
+
+
+## FE-26 — learner-profile persisted-row validation
+
+- Persisted SQLite profile rows are parsed from `unknown` and validated against the existing schema/value domains before application mapping.
+- Invalid rows map to a safe, terminal-for-feature `DATABASE_CORRUPT` error with feature-only context; profile values, SQL, language content and raw exceptions are not copied into the error.
+- Repository reads do not repair, overwrite, reset or delete malformed rows.
+- Focused validation and existing onboarding transaction suites passed in workflow `47527286422`; the full Android foundation workflow and APK artifact upload completed successfully.
+- The typed corruption state must remain terminal for this feature and must not be presented with a Retry action. Physical SQLite corruption/restart acceptance remains a separate Android device gate.

@@ -1287,3 +1287,14 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Checklist and acceptance criteria are recorded at the end of `Docs/tasks/feat-android-frontend-foundation.md`; backlog item BL-39 is NOT STARTED.
 - Scope excludes schema migration, database reset/repair, cloud sync, export/deletion, AI/runtime integrations and Phase 2 Debate/GD.
 - Keep Android Studio/device acceptance in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`. Do not merge, deploy or delete branches without approval.
+
+
+## FE-26 verified closeout and next frontend task — 5 December 2026
+
+- Active branch: `feat/android-frontend-foundation`.
+- FE-26 source commit: `1fb3d563c7c1d2442135839f36d1776b8c180d5e`.
+- Workflow `47527286422` completed SUCCESS: focused profile validation and transaction tests, TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
+- APK artifact: `speakbuddy-android-debug`, ID `15935564896`, 58,903,661 bytes; SHA-256 `e218487c50a8be7e041c318ff1f864756cb9f497232b6e45f19992a1fa4883d5`; expires 12 December 2026.
+- FE-26 / BL-39 is TESTED at source/automated-CI level. Physical SQLite corruption/restart and Android accessibility acceptance remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Next task: FE-UX-06 — refine the remaining learner-facing Practice skill screens (Grammar, Listening and Pronunciation) and Pack Manager. This is frontend work, not backend work. Preserve preview/readiness boundaries and do not add unsupported controls.
+- Continue only on this branch. Do not merge, deploy, delete branches or implement unapproved Phase 2 Debate/GD, cloud accounts, cloud AI or backend services.

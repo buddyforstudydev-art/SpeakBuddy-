@@ -23,7 +23,7 @@
 - PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, review template, qualitative evidence dimensions and curriculum/safety sign-off worksheet.
 
 ## Current continuation task
-- `tasks/feat-android-frontend-foundation.md` — FE-25 safe async-resource errors and corruption-aware Progress recovery is TESTED at source/automated-CI level; FE-26 persisted learner-profile validation is the next source task (NOT STARTED).
+- `tasks/feat-android-frontend-foundation.md` — FE-26 persisted learner-profile validation is TESTED (workflow 47527286422; APK artifact 15935564896). FE-UX-06 is IN PROGRESS: Practice skill routes and Pack Manager frontend completion.
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
@@ -47,5 +47,5 @@
 - Update implementation status, changelog, relevant decision records and AI_HANDOFF.md at the end of every development session.
 
 
-## Current active source task
-- tasks/feat-android-frontend-foundation.md — FE-25 safe async-resource errors and corruption-aware Progress recovery; FE-25 is TESTED; workflow 47524747556 completed successfully with APK artifact 15935213691.
+## Current active frontend task
+- tasks/feat-android-frontend-foundation.md — FE-UX-06: refine Grammar, Listening, Pronunciation and Pack Manager learner-facing screens. Preserve truthful capability states and keep unavailable AI/audio/pack-install controls inactive.

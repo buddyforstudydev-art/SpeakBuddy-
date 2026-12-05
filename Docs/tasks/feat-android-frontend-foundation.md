@@ -19,13 +19,13 @@
 
 ## Current verified continuation — 5 December 2026
 
-**Last verified task:** FE-23 — Progress history refresh on tab re-entry. [TESTED] Workflow `47501072448` completed successfully against commit `9e71b87397ca143f3046c8cf54ad5ff404e15f03`; all 58 job steps passed, including TypeScript, ESLint, configured root regression suites, Android/web exports, Expo Prebuild, native module autolinking, Gradle APK assembly and artifact upload. APK artifact `speakbuddy-android-debug`, ID `15925176412`, 58,903,670 bytes; SHA-256 `d7bd6a72a3f3df92742439e3cc8c47b6bb80fe09d234878c4db2f6e9fd315`; expires 12 December 2026.
+**Last verified task:** FE-26 — persisted learner-profile runtime validation. [TESTED] Source commit `1fb3d563c7c1d2442135839f36d1776b8c180d5e`; workflow `47527286422` completed SUCCESS with TypeScript, ESLint, the focused learner-profile validation suite, all configured regressions, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`, ID `15935564896`, 58,903,661 bytes; SHA-256 `e218487c50a8be7e041c318ff1f864756cb9f497232b6e45f19992a1fa4883d5`; expires 12 December 2026.
 
-**Next active source task:** FE-24 — harden local lesson-attempt snapshot parsing and persisted-state validation. [PROPOSED] The repository uses durable local attempt snapshots, but its read parser currently performs only a shallow shape check before a TypeScript cast. Scope: validate the existing `preview-v1` snapshot contract, reject malformed stored records with safe errors, add focused tests and update documentation. No schema, event semantics, learner evidence, score fields, cloud behavior or product scope changes.
+**Next frontend task:** FE-UX-06 — complete the learner-facing Practice skill routes and Pack Manager presentation. Prioritize the visible Grammar, Listening, Pronunciation and Packs screens. Improve hierarchy, state communication, route continuity and accessibility while preserving honest capability gates: no synthetic audio, microphone, AI, download or installation actions. Do not divert into unrelated infrastructure or backend work.
 
-### FE-24 — Local lesson-attempt persisted-state validation
+### Closed task record — FE-24 local lesson-attempt persisted-state validation
 
-**Status:** IN PROGRESS
+**Status:** TESTED — source and automated CI acceptance; physical-device QA remains deferred.
 
 #### Ordered subtasks
 1. [TESTED] Inspect existing attempt lifecycle types, snapshot/event reducers, schema v2 repository, current tests and error/recovery specification.
@@ -64,6 +64,7 @@
 | FE-UX-03 | Today, Path and Lesson visual experience | IMPLEMENTED — NOT VERIFIED | Depends on shared design-system and shell foundations |
 | FE-UX-04 | Practice, conversation previews and Buddy identity | IMPLEMENTED — NOT VERIFIED | Keep scripted flows distinct from production speech functionality |
 | FE-UX-05 | Vocabulary, Progress, Profile and Settings visual experience | IMPLEMENTED — NOT VERIFIED | Preserve sample/evidence boundaries |
+| FE-UX-06 | Practice skill routes and Pack Manager visual/interaction completion | IN PROGRESS | Grammar, Listening, Pronunciation and Pack Manager; preserve truthful capability boundaries |
 
 ## Active task — FE-01 shared UI system and navigation shell
 
@@ -1111,7 +1112,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ## FE-26 — Validate persisted learner-profile records before application use
 
-**Status:** IMPLEMENTED — NOT VERIFIED
+**Status:** TESTED — source and automated CI acceptance; physical-device QA remains deferred.
 **Task type:** Source-side local persistence integrity
 **Scope:** Existing SQLite schema v1 and current learner-profile repository only. No schema migration, data reset, encryption change, cloud sync or product-flow change.
 
@@ -1125,8 +1126,8 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 4. [IMPLEMENTED — NOT VERIFIED] Mapped invalid persisted rows to a safe `DATABASE_CORRUPT` application error with feature-only context; never include raw row values, SQL, profile text or native-language content in the error.
 5. [IMPLEMENTED — NOT VERIFIED] Ensured reads do not repair, reset, overwrite or delete malformed rows. Keep valid existing rows and the SQLite schema unchanged.
 6. [IMPLEMENTED — NOT VERIFIED] Added focused tests for valid rows, nullable values, invalid enum/flag/value types, unknown fields, language-pair inconsistencies, safe error redaction and absence of writes/deletes on failed reads.
-7. [IN PROGRESS] Run focused tests, TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native autolinking and APK build/upload.
-8. [IMPLEMENTED — NOT VERIFIED] Synchronize implementation status, backlog, frontend matrix, error/recovery spec, changelog, docs index and AI handoff with exact test evidence.
+7. [TESTED] Workflow `47527286422` passed the focused suite, TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
+8. [TESTED] Synchronized implementation status, backlog, frontend matrix, error/recovery spec, changelog, docs index and AI handoff with exact verification evidence.
 
 ### Acceptance criteria
 - Persisted learner-profile values are runtime-validated before they enter application state.
@@ -1136,6 +1137,37 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - Existing onboarding save/complete/defer behavior and valid profile mapping remain unchanged.
 - Physical-device corruption/restart and accessibility checks remain separately tracked in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 
-### Verification boundary
-- Source implementation is committed; focused and full CI verification is pending in workflow `47527201836`. Do not mark FE-26 TESTED until the complete workflow and APK artifact upload succeed.
-- Do not expand into database bootstrap/migration changes, learner export/deletion, cloud behavior, AI/runtime integrations or Phase 2 Debate/Group Discussion.
+### Verification evidence
+- Source commit: `1fb3d563c7c1d2442135839f36d1776b8c180d5e`.
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47527286422 — SUCCESS.
+- Artifact: `speakbuddy-android-debug`, ID `15935564896`, 58,903,661 bytes.
+- SHA-256: `e218487c50a8be7e041c318ff1f864756cb9f497232b6e45f19992a1fa4883d5`.
+- Expires 12 December 2026.
+- [DEFERRED] Physical Android corruption, restart and accessibility acceptance remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+---
+
+## FE-UX-06 — Practice skill routes and Pack Manager visual completion
+
+**Status:** IN PROGRESS
+**Task type:** Learner-facing frontend completion
+**Routes:** `/practice/grammar`, `/practice/listening`, `/practice/pronunciation`, `/packs`
+
+### Ordered checklist
+1. [TESTED] Audited the four current routes, shared design-system components, route registry, learner feature flows and frontend integration constraints.
+2. [IN PROGRESS] Refine the four screens to use consistent screen headers, capability/status hierarchy, section structure, action placement and mobile-first spacing.
+3. [NOT STARTED] Improve Grammar preview progress, answer selection/feedback/finish affordances while keeping the three authored examples temporary and unscored.
+4. [NOT STARTED] Improve Listening and Pronunciation readiness experiences so blockers, planned learner value and safe next actions are easy to understand; do not add audio, microphone or score controls.
+5. [NOT STARTED] Improve Pack Manager inventory hierarchy and blocker presentation; do not add install/download/pause/resume/delete controls before release governance and verified artifacts are approved.
+6. [NOT STARTED] Add route-focused UI contract tests covering navigation, accessibility labels, preview-only behaviour and absence of unsupported capability actions.
+7. [NOT STARTED] Run focused tests, TypeScript, ESLint, complete configured regressions and Android foundation CI through APK artifact upload.
+8. [NOT STARTED] Update frontend matrix, implementation status, changelog, handoff and documentation index with exact evidence.
+
+### Acceptance criteria
+- The four routes look and behave as one coherent extension of the approved Practice and Settings design system.
+- Grammar remains a deterministic, authored three-question sample; answers and feedback are temporary, and no mastery, score or progress is written.
+- Listening remains unavailable until reviewed offline audio, transcript/caption and playback assets are approved and installed; no fake playback control is shown.
+- Pronunciation remains a capability-readiness screen until speech recognition, timestamps and confidence calibration are approved; no microphone prompt or synthetic score is shown.
+- Pack Manager describes only verified local preview availability and production integration blockers; no fictitious download progress or install action appears.
+- Every route has clear back/return navigation, meaningful empty/unavailable states, screen-reader semantics and large-text-safe content layout.
+- No backend, cloud sync, account, analytics, AI inference, audio upload or new product capability is introduced.

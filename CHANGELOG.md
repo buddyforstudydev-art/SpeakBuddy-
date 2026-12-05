@@ -191,3 +191,8 @@ All notable project changes are documented here.
 - The engine is not connected to the sample vocabulary review screen or production SQLite.
 - Exact intervals, aggregation requirements, mastery semantics, event schema and retention remain open in the product specifications.
 - Android Studio, emulator and physical-device checks remain separate in Docs/ANDROID_STUDIO_DEFERRED_WORK.md.
+
+## 5 December 2026 — FE-26 verification and frontend continuation
+
+- TESTED: Persisted learner-profile runtime validation, safe corruption errors and non-destructive reads. Workflow `47527286422` completed with all configured checks and Android APK upload (artifact `15935564896`).
+- IN PROGRESS: FE-UX-06 learner-facing refinement for Grammar, Listening, Pronunciation and Pack Manager routes. No unsupported speech, AI or pack-install actions are exposed.

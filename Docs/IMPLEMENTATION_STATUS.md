@@ -741,3 +741,22 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Updated `learnerProfileRepository.ts` to treat SQLite row data as unknown and validate it before returning state. Invalid data produces a safe `DATABASE_CORRUPT` error with feature-only profile context; reads remain non-destructive.
 - Added `scripts/test-learner-profile-validation.mjs` and registered `test:learner-profile-validation` in package scripts and Android foundation CI.
 - Workflow `47527201836` is the verification run. Do not mark FE-26 TESTED until the full workflow and APK artifact upload succeed.
+
+
+## FE-26 verification closeout — 5 December 2026
+
+**Status:** TESTED at source/automated-CI level. Physical-device acceptance remains deferred.
+
+- Source commit: `1fb3d563c7c1d2442135839f36d1776b8c180d5e`.
+- Workflow `47527286422` completed SUCCESS. The learner-profile validator suite, TypeScript, ESLint, all configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle debug APK assembly and artifact upload passed.
+- Artifact `speakbuddy-android-debug`, ID `15935564896`, 58,903,661 bytes; SHA-256 `e218487c50a8be7e041c318ff1f864756cb9f497232b6e45f19992a1fa4883d5`; expires 12 December 2026.
+- The repository read path rejects malformed profile records without repair, deletion, reset or raw-value error leakage.
+- Device SQLite corruption/restart, TalkBack, large-font and keyboard checks remain deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+## FE-UX-06 frontend checkpoint — 5 December 2026
+
+**Status:** IN PROGRESS.
+
+- Focus: learner-facing Grammar, Listening, Pronunciation and Pack Manager route presentation.
+- Scope: visual hierarchy, consistent navigation, truthful readiness/blocker communication, accessible interaction contracts and focused regression tests.
+- No inactive controls or simulated capabilities will be added for speech, AI, offline audio or pack installation.

@@ -49,10 +49,10 @@ Automated contracts do not replace device visual QA, TalkBack, large-font or key
 
 ## 4. Current CI validation record
 
-**Latest source commit:** `9e71b87397ca143f3046c8cf54ad5ff404e15f03`  
-**Latest workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47501072448
+**Latest source commit:** `1fb3d563c7c1d2442135839f36d1776b8c180d5e`  
+**Latest workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47527286422
 
-[TESTED] Workflow completed successfully: TypeScript, ESLint, all configured regression suites including FE-23 Progress focus-refresh contract, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug` ID `15925176412`, 58,903,670 bytes, SHA-256 `d7bd6a72a3f3df92742439e3cc8c47b6bb80fe09d234878c4db2f6e9fd315`, expires 12 December 2026. FE-23 is verified at source/automated-CI level; physical device and SQLite restart checks remain open.
+[TESTED] Workflow completed successfully: TypeScript, ESLint, focused learner-profile validator and transaction suites, all configured regression suites, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug` ID `15935564896`, 58,903,661 bytes, SHA-256 `e218487c50a8be7e041c318ff1f864756cb9f497232b6e45f19992a1fa4883d5`, expires 12 December 2026. FE-26 is verified at source/automated-CI level; physical device and SQLite restart checks remain open.
 
 
 ## 5. Manual Android release gates
@@ -235,3 +235,16 @@ FE-22 status: TESTED at source/automated-CI level by workflow `47497933446`. Art
 - [TESTED] Workflow `47524747556` completed SUCCESS, including regressions, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload.
 - [TESTED] Artifact `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes; SHA-256 `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`.
 - [DEFERRED] Physical-device corruption/restart and accessibility acceptance remain open.
+
+
+## FE-UX-06 — Practice skill routes and Pack Manager frontend continuation
+
+**Status:** IN PROGRESS on `feat/android-frontend-foundation`.
+
+The next visual/interaction completion slice covers:
+- Grammar in Use: a clearer three-question preview progression, selected/checked feedback and finish state, without durable progress or proficiency claims.
+- Listening: a useful unavailable/readiness screen that explains the missing reviewed audio/caption pack and routes to Pack Manager without a fake play action.
+- Pronunciation: a clear word-level readiness screen explaining the required recognition evidence while preserving the accent-respectful product voice and avoiding microphone/score controls.
+- Pack Manager: a clearer distinction between bundled sample content, production packs not integrated, and blocked release prerequisites; no fictitious install/download lifecycle.
+
+Required: focused route contract tests, TypeScript, ESLint, configured regression suites and a complete Android foundation workflow. Device visual/TalkBack/font-scale acceptance remains separately deferred.
