@@ -64,6 +64,8 @@ export default function LessonPlayerScreen() {
     );
   }
 
+  const activeLesson = lesson;
+
   if (!session || session.status === 'completed') {
     return (
       <Screen>
@@ -72,13 +74,14 @@ export default function LessonPlayerScreen() {
           title="Sample preview finished"
           description="Opening the sample summary."
           actionLabel="View summary"
-          onAction={() => router.replace(`/lesson/summary/${lesson.id}`)}
+          onAction={() => router.replace(`/lesson/summary/${activeLesson.id}`)}
         />
       </Screen>
     );
   }
 
-  const activity: DemoActivity | undefined = lesson.activities[session.activityIndex];
+  const activeSession = session;
+  const activity: DemoActivity | undefined = activeLesson.activities[activeSession.activityIndex];
   if (!activity) {
     return (
       <Screen>
@@ -87,29 +90,29 @@ export default function LessonPlayerScreen() {
           title="This activity is unavailable"
           description="The sample activity list changed. Return to the lesson details and start again."
           actionLabel="Return to lesson"
-          onAction={() => router.replace(`/lesson/${lesson.id}`)}
+          onAction={() => router.replace(`/lesson/${activeLesson.id}`)}
         />
       </Screen>
     );
   }
 
   function handlePrimaryAction() {
-    if (actionLocked.current || session.status !== 'active') return;
+    if (actionLocked.current || activeSession.status !== 'active') return;
     actionLocked.current = true;
 
-    if (shouldAdvanceLessonPreviewActivity(session, activity)) {
-      const next = advanceLessonPreviewActivity(session, activity, lesson.activities.length);
+    if (shouldAdvanceLessonPreviewActivity(activeSession, activity)) {
+      const next = advanceLessonPreviewActivity(activeSession, activity, activeLesson.activities.length);
       if (next.status === 'completed') {
-        router.replace(`/lesson/summary/${lesson.id}`);
+        router.replace(`/lesson/summary/${activeLesson.id}`);
         return;
       }
       setSession(next);
       return;
     }
 
-    if (canSubmitLessonPreviewActivity(session, activity)) {
-      const next = submitLessonPreviewActivity(session, activity, checkSampleSentenceAnswer);
-      if (next !== session) {
+    if (canSubmitLessonPreviewActivity(activeSession, activity)) {
+      const next = submitLessonPreviewActivity(activeSession, activity, checkSampleSentenceAnswer);
+      if (next !== activeSession) {
         setSession(next);
         return;
       }
@@ -134,12 +137,12 @@ export default function LessonPlayerScreen() {
         size="compact"
         label="Exit preview"
         variant="ghost"
-        onPress={() => router.replace(`/lesson/${lesson.id}`)}
+        onPress={() => router.replace(`/lesson/${activeLesson.id}`)}
         accessibilityLabel="Exit sample lesson preview"
       />
 
       <ScreenHeader
-        eyebrow={`ACTIVITY ${session.activityIndex + 1} OF ${lesson.activities.length} · ${activity.type.replaceAll('-', ' ').toUpperCase()}`}
+        eyebrow={`ACTIVITY ${activeSession.activityIndex + 1} OF ${activeLesson.activities.length} · ${activity.type.replaceAll('-', ' ').toUpperCase()}`}
         title={activity.title}
         description={activity.instruction}
         trailing={
@@ -151,8 +154,8 @@ export default function LessonPlayerScreen() {
       />
 
       <ProgressBar
-        value={((session.activityIndex + 1) / lesson.activities.length) * 100}
-        label={`Preview step ${session.activityIndex + 1} of ${lesson.activities.length}`}
+        value={((activeSession.activityIndex + 1) / activeLesson.activities.length) * 100}
+        label={`Preview step ${activeSession.activityIndex + 1} of ${activeLesson.activities.length}`}
         showValue={false}
         height={6}
       />
@@ -183,7 +186,7 @@ export default function LessonPlayerScreen() {
               <OptionCard
                 key={choice.id}
                 label={choice.label}
-                selected={session.selectedChoiceId === choice.id}
+                selected={activeSession.selectedChoiceId === choice.id}
                 onPress={() => selectChoice(choice.id)}
               />
             ))}
@@ -194,7 +197,7 @@ export default function LessonPlayerScreen() {
           <View style={styles.inputGroup}>
             <AppText variant="bodySmall" style={{ fontWeight: '700' }}>YOUR SAMPLE RESPONSE</AppText>
             <TextInput
-              value={session.response}
+              value={activeSession.response}
               onChangeText={updateResponse}
               placeholder={activity.type === 'sentence-completion' ? 'Type the missing word' : 'Write a short response'}
               placeholderTextColor={colors.tertiary}
@@ -214,7 +217,7 @@ export default function LessonPlayerScreen() {
           </View>
         ) : null}
 
-        {session.feedback ? (
+        {activeSession.feedback ? (
           <GlassCard
             variant="soft"
             style={styles.feedback}
@@ -223,7 +226,7 @@ export default function LessonPlayerScreen() {
             accessibilityLiveRegion="polite"
           >
             <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.gold} />
-            <AppText variant="bodySmall">{session.feedback.message}</AppText>
+            <AppText variant="bodySmall">{activeSession.feedback.message}</AppText>
           </GlassCard>
         ) : null}
       </GlassCard>
@@ -231,9 +234,9 @@ export default function LessonPlayerScreen() {
       <View style={styles.footer}>
         <PrimaryButton
           size="large"
-          label={getLessonPreviewActionLabel(session, activity, lesson.activities.length)}
+          label={getLessonPreviewActionLabel(activeSession, activity, activeLesson.activities.length)}
           onPress={handlePrimaryAction}
-          disabled={!shouldAdvanceLessonPreviewActivity(session, activity) && !canSubmitLessonPreviewActivity(session, activity)}
+          disabled={!shouldAdvanceLessonPreviewActivity(activeSession, activity) && !canSubmitLessonPreviewActivity(activeSession, activity)}
         />
         <AppText variant="caption" muted style={styles.disclaimer}>
           Sample responses are temporary and are not saved, uploaded or used to estimate English proficiency.
@@ -253,4 +256,5 @@ const styles = StyleSheet.create({
   textInput: { minHeight: 56, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: 17, lineHeight: 25 },
   feedback: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   footer: { gap: spacing.sm },
+  disclaimer: { textAlign: 'center' },
 });
