@@ -1,0 +1,187 @@
+import { useCallback, useEffect, useState } from 'react';
+import { Linking, StyleSheet, Switch, View } from 'react-native';
+import { router } from 'expo-router';
+
+import { AppText } from '@/components/AppText';
+import { GlassCard } from '@/components/GlassCard';
+import { PrimaryButton } from '@/components/PrimaryButton';
+import { Screen } from '@/components/Screen';
+import { ScreenHeader } from '@/components/ScreenHeader';
+import { StatePanel } from '@/components/StatePanel';
+import {
+  disableDailyReminder, enableDailyReminder, getLocalReminderSnapshot, updateDailyReminderTime,
+  type LocalReminderSnapshot,
+} from '@/application/localReminders';
+import { formatReminderTime } from '@/domain/localReminder';
+import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { spacing } from '@/design-system/tokens';
+
+function shiftTime(hour: number, minute: number, delta: number) {
+  const total = (hour * 60 + minute + delta + 1440) % 1440;
+  return { hour: Math.floor(total / 60), minute: total % 60 };
+}
+
+export default function RemindersScreen() {
+  const { colors } = useSpeakBuddyTheme();
+  const [snapshot, setSnapshot] = useState<LocalReminderSnapshot | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
+  const [message, setMessage] = useState<string | null>(null);
+
+  const refresh = useCallback(async () => setSnapshot(await getLocalReminderSnapshot()), []);
+
+  useEffect(() => {
+    let active = true;
+    getLocalReminderSnapshot().then((value) => {
+      if (active) setSnapshot(value);
+    }).catch(() => {
+      if (active) setError(true);
+    }).finally(() => {
+      if (active) setLoading(false);
+    });
+    return () => { active = false; };
+  }, []);
+
+  const handleEnabledChange = useCallback(async (enabled: boolean) => {
+    setBusy(true); setError(false); setMessage(null);
+    try {
+      const result = enabled ? await enableDailyReminder() : await disableDailyReminder();
+      await refresh();
+      if (result.status === 'permission-denied') {
+        setMessage(result.canAskAgain
+          ? 'Notifications were not enabled. You can try turning the reminder on again.'
+          : 'Notification permission is blocked. Open app settings to allow notifications.');
+      } else if (result.status === 'unsupported') {
+        setMessage('Local reminders are available only in the installed Android or iOS app.');
+      } else if (result.cleanupWarning) {
+        setMessage('Your new reminder is saved, but an older schedule could not be removed. Review app notifications in system settings.');
+      } else {
+        setMessage(enabled ? 'Your daily reminder is on.' : 'Your daily reminder is off.');
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }, [refresh]);
+
+  const handleTimeChange = useCallback(async (delta: number) => {
+    if (!snapshot) return;
+    const time = shiftTime(snapshot.settings.hour, snapshot.settings.minute, delta);
+    setBusy(true); setError(false); setMessage(null);
+    try {
+      const result = await updateDailyReminderTime(time);
+      await refresh();
+      if (result.status === 'permission-denied') {
+        setMessage('The time was not changed because notification permission is unavailable.');
+      } else if (result.status === 'unsupported') {
+        setMessage('Local reminders are unavailable on this platform.');
+      } else if (result.cleanupWarning) {
+        setMessage('The new time is saved, but an older schedule could not be removed. Review app notifications in system settings.');
+      } else {
+        setMessage(`Reminder time saved as ${formatReminderTime(time)}.`);
+      }
+    } catch {
+      setError(true);
+    } finally {
+      setBusy(false);
+    }
+  }, [refresh, snapshot]);
+
+  const openSystemSettings = useCallback(async () => {
+    try { await Linking.openSettings(); }
+    catch { setMessage('Open Android Settings, find SpeakBuddy, then allow notifications.'); }
+  }, []);
+
+  const active = snapshot?.active ?? false;
+  const savedButInactive = Boolean(snapshot?.settings.enabled && !snapshot.active);
+  const timeLabel = snapshot ? formatReminderTime(snapshot.settings) : '7:00 PM';
+
+  return (
+    <Screen>
+      <PrimaryButton label="Back to Settings" size="compact" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Settings" />
+      <ScreenHeader
+        eyebrow="YOUR DAILY ROUTINE"
+        title="Daily reminder"
+        description="Choose a gentle time for SpeakBuddy to remind you to practise. The reminder is scheduled on this device."
+      />
+      {loading ? (
+        <StatePanel state="loading" title="Checking reminder settings" description="Reading your saved reminder and notification permission." />
+      ) : error ? (
+        <StatePanel state="error" title="Reminder settings are unavailable" description="SpeakBuddy could not read or update your local reminder. Your learner profile has not been changed." actionLabel="Try again" onAction={() => { setError(false); setLoading(true); void refresh().catch(() => setError(true)).finally(() => setLoading(false)); }} />
+      ) : snapshot ? (
+        <>
+          {!snapshot.supported ? (
+            <StatePanel state="notice" title="Local reminders require the installed app" description="This platform does not support the device-local notification scheduler used by SpeakBuddy." />
+          ) : null}
+          <GlassCard style={styles.reminderCard}>
+            <View style={styles.switchRow}>
+              <View style={styles.flex}>
+                <AppText variant="h3">Daily practice reminder</AppText>
+                <AppText variant="bodySmall" muted>{active ? 'On · scheduled on this device' : 'Off · no reminder will be delivered'}</AppText>
+              </View>
+              <Switch
+                value={active}
+                onValueChange={(value) => { void handleEnabledChange(value); }}
+                disabled={busy || !snapshot.supported}
+                accessibilityRole="switch"
+                accessibilityLabel="Daily practice reminder"
+                accessibilityHint="Schedules one local reminder each day at the selected time."
+                accessibilityState={{ checked: active, disabled: busy || !snapshot.supported }}
+                trackColor={{ false: colors.tertiary, true: colors.success }}
+                thumbColor={colors.raised}
+              />
+            </View>
+            <View style={styles.divider} />
+            <AppText variant="caption" muted>REMIND ME EVERY DAY AT</AppText>
+            <AppText variant="display" style={styles.time}>{timeLabel}</AppText>
+            <View style={styles.timeControls}>
+              <View style={styles.flex}>
+                <PrimaryButton label="Earlier · 15 min" variant="secondary" size="compact" disabled={busy || !snapshot.supported} onPress={() => { void handleTimeChange(-15); }} />
+              </View>
+              <View style={styles.flex}>
+                <PrimaryButton label="Later · 15 min" variant="secondary" size="compact" disabled={busy || !snapshot.supported} onPress={() => { void handleTimeChange(15); }} />
+              </View>
+            </View>
+            <AppText variant="caption" muted>Time is saved locally. Changing it reschedules the reminder when notifications are allowed.</AppText>
+          </GlassCard>
+          {savedButInactive ? (
+            <StatePanel
+              state="notice"
+              title="Your reminder needs attention"
+              description={snapshot.permission === 'denied'
+                ? 'Notification permission is off. Allow notifications for SpeakBuddy in Android app settings, then turn the reminder on again.'
+                : 'The saved reminder is no longer scheduled. Turn it on again to create a new daily schedule.'}
+              actionLabel={snapshot.permission === 'denied' && !snapshot.canAskAgain ? 'Open app settings' : 'Turn reminder on'}
+              onAction={() => {
+                if (snapshot.permission === 'denied' && !snapshot.canAskAgain) void openSystemSettings();
+                else void handleEnabledChange(true);
+              }}
+            />
+          ) : null}
+          {snapshot.permission === 'denied' && !savedButInactive ? (
+            <StatePanel state="notice" title="Notifications are not allowed" description="SpeakBuddy will keep the reminder off until notification permission is granted." />
+          ) : null}
+          {message ? <StatePanel state="notice" title="Reminder update" description={message} /> : null}
+          <GlassCard style={styles.infoCard}>
+            <AppText variant="h3">What this reminder does</AppText>
+            <AppText variant="bodySmall" muted>It creates one repeating local notification and opens your Learn screen when tapped. It does not use push notifications or send your activity to a server.</AppText>
+          </GlassCard>
+          <StatePanel state="notice" title="Streak tracking is not connected" description="SpeakBuddy does not yet calculate practice streaks or repair missed days. This reminder will not create or claim a streak." />
+          {error ? <PrimaryButton label="Retry" variant="secondary" onPress={() => { setError(false); setLoading(true); void refresh().catch(() => setError(true)).finally(() => setLoading(false)); }} /> : null}
+        </>
+      ) : null}
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  reminderCard: { gap: spacing.md },
+  switchRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  flex: { flex: 1 },
+  divider: { height: StyleSheet.hairlineWidth, backgroundColor: 'rgba(128,128,128,0.28)' },
+  time: { fontVariant: ['tabular-nums'], textAlign: 'center', marginVertical: spacing.xs },
+  timeControls: { flexDirection: 'row', gap: spacing.sm },
+  infoCard: { gap: spacing.xs },
+});

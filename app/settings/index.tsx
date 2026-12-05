@@ -11,7 +11,7 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 const groups = [
-  { id: 'learning', title: 'Learning', detail: 'Goals and daily practice preferences', icon: 'school-outline' },
+  { id: 'learning', title: 'Learning', detail: 'Goals, daily practice and local reminders', icon: 'school-outline' },
   { id: 'audio', title: 'Audio & Speech', detail: 'Voice and speaking availability', icon: 'volume-high-outline' },
   { id: 'accessibility', title: 'Accessibility', detail: 'System text scale and motion preferences', icon: 'accessibility-outline' },
   { id: 'privacy', title: 'Privacy & Data', detail: 'Local storage and data handling', icon: 'shield-checkmark-outline' },

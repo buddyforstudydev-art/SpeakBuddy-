@@ -78,6 +78,9 @@ jobs:
       - name: Learner route-access and deep-link guard regression tests
         run: npm run test:learner-route-access
 
+      - name: Local daily reminder settings and scheduling regression tests
+        run: npm run test:local-reminders
+
       - name: Atomic learner-profile onboarding transaction tests
         run: npm run test:learner-profile-transaction
       - name: Test persisted learner profile validation

@@ -126,7 +126,9 @@ export default function SettingsSectionScreen() {
           ) : (
             <StatePanel state="empty" title="No completed learner profile" description="Complete onboarding to save your learning preferences on this device." actionLabel="Start setup" onAction={() => router.replace('/welcome')} />
           )}
-          <StatePanel state="notice" title="Editing and reminders are not active" description="Changing preferences and recalculating a plan are not implemented. Local reminders and streak repair are also unavailable; no inactive controls are shown." />
+          <StatePanel state="notice" title="Profile editing is not active" description="Changing learning preferences and recalculating a plan are not implemented in this build." />
+          <PrimaryButton label="Manage daily reminder" variant="secondary" onPress={() => router.push('/reminders')} />
+          <StatePanel state="notice" title="Streak tracking is not connected" description="Practice streaks and missed-day repair are not implemented. The daily reminder does not create or claim a streak." />
           <PrimaryButton label="View full profile" onPress={() => router.push('/profile')} />
         </>
       ) : null}

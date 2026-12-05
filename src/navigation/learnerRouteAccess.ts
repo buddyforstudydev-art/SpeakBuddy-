@@ -45,6 +45,7 @@ const staticReturnPaths = new Set([
   '/settings/storage',
   '/settings/about',
   '/packs',
+  '/reminders',
 ]);
 
 function firstValue(value: string | string[] | undefined): string | undefined {

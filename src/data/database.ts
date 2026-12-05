@@ -64,5 +64,14 @@ async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase>
     });
   }
 
+  if (version < 3) {
+    await database.withTransactionAsync(async () => {
+      await database.execAsync(
+        "CREATE TABLE IF NOT EXISTS local_reminder_settings (reminder_id INTEGER PRIMARY KEY NOT NULL CHECK (reminder_id = 1), enabled INTEGER NOT NULL DEFAULT 0 CHECK (enabled IN (0, 1)), hour INTEGER NOT NULL DEFAULT 19 CHECK (hour BETWEEN 0 AND 23), minute INTEGER NOT NULL DEFAULT 0 CHECK (minute BETWEEN 0 AND 59), notification_id TEXT, updated_at TEXT NOT NULL, CHECK ((enabled = 0 AND notification_id IS NULL) OR (enabled = 1 AND notification_id IS NOT NULL));",
+      );
+      await database.execAsync('PRAGMA user_version = 3;');
+    });
+  }
+
   return database;
 }
