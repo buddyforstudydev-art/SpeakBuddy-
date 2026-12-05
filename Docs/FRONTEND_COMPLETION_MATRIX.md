@@ -49,10 +49,10 @@ Automated contracts do not replace device visual QA, TalkBack, large-font or key
 
 ## 4. Current CI validation record
 
-**Source commit:** `5c79f22be75641ef3829e57b828499c7531180ab`  
-**Workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47497933446
+**Latest source commit:** `9e71b87397ca143f3046c8cf54ad5ff404e15f03`  
+**Latest workflow:** https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47501072448
 
-TypeScript, ESLint, the learner-experience UI contract, lesson-attempt repository/application suites, all configured regression suites, Android/web bundle exports, Expo Prebuild and native speech-module autolinking have passed. Android debug APK assembly is the remaining active gate; artifact upload follows it. FE-22 remains IMPLEMENTED — NOT VERIFIED until this workflow completes successfully.
+[TESTED] Workflow completed successfully: TypeScript, ESLint, all configured regression suites including FE-23 Progress focus-refresh contract, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug` ID `15925176412`, 58,903,670 bytes, SHA-256 `d7bd6a72a3f3df92742439e3cc8c47b6bb80fe09d234878c4db2f6e9fd315`, expires 12 December 2026. FE-23 is verified at source/automated-CI level; physical device and SQLite restart checks remain open.
 
 
 ## 5. Manual Android release gates
