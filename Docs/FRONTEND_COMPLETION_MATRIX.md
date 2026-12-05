@@ -200,3 +200,5 @@ A route is production-integrated only when approved behaviour and typed data con
 ## FE-22 — sample activity history
 
 The Progress tab reads an eight-item local history window and displays preview lifecycle state, lesson/activity labels, completed/total activity counts and last activity date. It deliberately does not expose answer text, transcript/audio, event receipts, assessment evidence, mastery, scores or CEFR placement. Android force-stop/relaunch remains an AND-06 device-only gate.
+
+FE-22 status: TESTED at source/automated-CI level by workflow `47497933446`. Artifact `speakbuddy-android-debug` (ID `15923658999`) is available until 12 December 2026. Physical device acceptance remains open.

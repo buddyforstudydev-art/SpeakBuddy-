@@ -604,7 +604,7 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 
 ## FE-19 — durable lesson-attempt persistence (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; corrected CI rerun pending.
+**Status:** TESTED at source/automated-CI level; Android native persistence remains a device gate.
 
 - Added SQLite schema migration v2 with `lesson_attempts` and `lesson_attempt_events`, including status constraints, per-attempt event-ID uniqueness, foreign-key cleanup and a resumable-attempt index.
 - Added a typed local repository to create, load and resume active/interrupted attempts and append domain events.
@@ -613,12 +613,12 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Added an application service and connected the six-activity sample player to open/resume attempts and persist activity/attempt lifecycle transitions.
 - Sample response text and selected choices remain temporary. Preview completion is not assessment or competency evidence.
 - Repository and application integration regression suites are registered in CI.
-- Workflow 47492289247 failed TypeScript at the preview-session union narrowing; corrected in commit `6038fc95a0d0011dc203e387fd268cad6bbf0721`. The corrected full CI result is pending; no run is associated with the latest source commits.
+- Full workflow `47497933446` passed TypeScript, ESLint, all configured regression suites, Android/web exports, Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload for the FE-19/FE-21 source.
 - Native SQLite migration, force-stop/relaunch and process-interruption behavior remain Android device gates.
 
 ## FE-19 — lesson-attempt persistence and preview integration (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47492289247 failed before the latest corrections; no CI run has yet validated the latest source commits.
+**Status:** TESTED at source/automated-CI level by workflow `47497933446`; Android SQLite restart and migration checks remain open.
 
 - Added SQLite schema migration v2 with lesson-attempt snapshots and append-only event records.
 - Added a typed local repository with transactional event/snapshot updates, duplicate-event idempotency, resumable-attempt lookup and explicit persisted-field allowlists.
@@ -630,19 +630,18 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 
 ## FE-20 — resumable lesson entry point (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; workflow 47493791899 is validating the current source.
+**Status:** TESTED at source/automated-CI level by workflow `47497933446`; physical SQLite restart remains deferred.
 
 - Added `getResumableLessonPreview`, a read-only application query returning only lesson/activity labels and completion counts for the most recently active supported sample lesson.
 - The Learn dashboard now shows a Continue sample lesson card with the saved activity, completed/total activity count and an explicit on-device persistence note.
 - The resume card routes into the existing player, which restores the saved activity through FE-19.
 - Added application-service coverage for safe resume-summary projection and a learner-experience contract asserting the dashboard affordance and privacy copy.
 - No sample answer, selected choice, transcript, audio or assessment result is exposed by the resume summary.
-- Workflow 47493170277 is the current validation run. Check its final result before marking FE-20 tested.
 - Android force-stop/relaunch and native SQLite behavior remain deferred device gates.
 
 ## FE-21 — explicit sample-attempt abandonment (5 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; the previous CI run was cancelled when this follow-on source work landed. Workflow `47493791899` is validating the current branch head; TypeScript, ESLint, the focused lesson-attempt tests and all configured regression suites have passed so far. Android/web exports and APK assembly remain in progress.
+**Status:** TESTED at source/automated-CI level by workflow `47497933446`; physical SQLite lifecycle remains deferred.
 
 - Added `abandonLessonPreviewAttempt` in the application layer. It only ends a supported `preview-v1` attempt that is currently active or interrupted.
 - Added a confirmation-gated **End this attempt** action in the sample player. The learner can cancel and continue, or confirm to end the attempt and return to lesson detail.
@@ -657,4 +656,12 @@ Inspect workflow 47396233850. Fix any real TypeScript/test failures, then update
 - Added `getLessonPreviewHistory`, which projects only supported `preview-v1` lesson labels, lifecycle state, completed/total activity counts and last-event time.
 - Progress shows loading, error, empty and populated history states. Skill areas remain NOT YET MEASURED; sample completion is not assessed learning evidence.
 - Repository, application and UI contract suites passed in workflow `47497933446`. Android/web exports, Prebuild and native autolinking also passed.
-- Full CI status: Android debug APK assembly is still running; do not mark FE-22 TESTED until workflow `47497933446` completes successfully.
+- Workflow `47497933446` completed successfully, including Android debug APK assembly and artifact upload. FE-22 is TESTED at source/automated-CI level; Android SQLite force-stop/relaunch remains a separate device gate.
+
+## Latest FE-22 automated build evidence
+
+- Workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47497933446
+- Result: SUCCESS — TypeScript, ESLint, all configured regression suites, Android/web exports, Expo Prebuild, speech-module autolinking, Gradle APK assembly and artifact upload.
+- Artifact: `speakbuddy-android-debug`, ID `15923658999`, 58,903,660 bytes, expires 12 December 2026.
+- Artifact archive digest: `sha256:07eb59eeac557c8467e74347f7b6053c6c758b79b78475abda4d0a0f8f3829a1`.
+- This does not close Android process-restart, TalkBack, large-font or physical-device speech-capture checks.

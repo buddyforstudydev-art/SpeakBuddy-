@@ -1200,3 +1200,10 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Progress now presents loading/error/empty/history states. Skill evidence remains NOT YET MEASURED; sample activity completion does not count as assessed English evidence.
 - New coverage: repository all-status ordering and limit, application completed/abandoned projection and stale-definition guard, Progress UI contract and FE-21 explicit end-attempt assertion.
 - Status: IMPLEMENTED — NOT VERIFIED. Workflow 47497933446 is active: TypeScript, ESLint, all focused history tests, configured regression suites, Android/web exports, Prebuild and native autolinking passed; Android debug APK assembly and artifact upload remain pending. Android SQLite force-stop/relaunch, TalkBack and large-font checks remain in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+## FE-22 verification update — 5 December 2026
+
+- Workflow `47497933446` completed successfully for source commit `5c79f22be75641ef3829e57b828499c7531180ab`, including TypeScript, ESLint, all configured regression suites, Android/web exports, Expo Prebuild, native speech autolinking, Gradle APK assembly and artifact upload.
+- APK artifact: `speakbuddy-android-debug`, ID `15923658999`, 58,903,660 bytes, archive SHA-256 `07eb59eeac557c8467e74347f7b6053c6c758b79b78475abda4d0a0f8f3829a1`, expires 12 December 2026.
+- FE-19/20/21/22 are verified at source/automated-CI level. Physical SQLite process-restart, Android accessibility and speech-capture checks remain deferred.
+- Documentation-only status updates follow on the same branch. Continue development only on `feat/android-frontend-foundation`; do not merge or deploy without explicit approval.

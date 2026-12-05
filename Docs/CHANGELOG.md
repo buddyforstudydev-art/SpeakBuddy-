@@ -155,3 +155,9 @@ All dates use the project team's local working date. This file records material 
 - FE-22 source commit `5c79f22be75641ef3829e57b828499c7531180ab` is being validated by workflow `47497933446`.
 - TypeScript, ESLint, history repository/application tests, UI contract tests, remaining regression suites, Android/web exports, Expo Prebuild and native module autolinking passed.
 - Android Gradle debug APK assembly is the remaining gate at the time of this update; physical-device SQLite restart remains deferred.
+
+## 2026-12-05 — FE-22 full CI verification
+
+- Workflow `47497933446` passed TypeScript, ESLint, all configured regression suites including FE-22 repository/application/UI tests, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
+- Uploaded `speakbuddy-android-debug` artifact ID `15923658999` (58,903,660 bytes; archive digest `sha256:07eb59eeac557c8467e74347f7b6053c6c758b79b78475abda4d0a0f8f3829a1`; expires 12 December 2026).
+- FE-19 through FE-22 are TESTED at source/automated-CI level. Android SQLite force-stop/relaunch, accessibility and physical capture remain device-only gates.
