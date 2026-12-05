@@ -105,3 +105,10 @@ All dates use the project team's local working date. This file records material 
 
 - Added `Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_UX_FLOW_INVENTORY.md` with shared screens, separate Debate/Group Discussion journeys, active-session layout, recovery states, feedback structure, accessibility requirements and open decisions.
 - Route names and screen behaviors remain conceptual proposals; no production routes, UI or AI orchestration were implemented. Phase 2 implementation remains gated on MVP stability and separate review.
+
+
+## 2026-12-05 — P2-01 decision review preparation
+
+- Added `Docs/PHASE_2_DECISION_REGISTER.md` separating source requirements, selected planning defaults, open product/curriculum/assessment/privacy decisions and technical/device gates.
+- Reconciled the parent FR-13/FR-14/FR-15 and Phase 2 roadmap scope. The current Debate/Group Discussion slice excludes phoneme-level scoring, streaming captions and Phase 3 real-person rooms unless separately approved.
+- Added BL-31 to track the remaining product, curriculum, safety and assessment sign-offs. P2-01 remains IN PROGRESS; no unapproved policy or scoring decision was promoted to approved.
