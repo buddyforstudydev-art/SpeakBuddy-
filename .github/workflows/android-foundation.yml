@@ -77,6 +77,8 @@ jobs:
 
       - name: Atomic learner-profile onboarding transaction tests
         run: npm run test:learner-profile-transaction
+      - name: Test persisted learner profile validation
+        run: npm run test:learner-profile-validation
 
       - name: Learning experience UI contract regression tests
         run: npm run test:learning-experience-contract
