@@ -1,19 +1,19 @@
 # SpeakBuddy — Android Device Acceptance Runbook
 
 **Branch:** `feat/android-frontend-foundation`  
-**Current code head:** `999ce5a3085cf6abfcc63e4a1957d6ffead07640`  
-**Latest automated workflow:** [47345313357](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357)  
+**Current code head:** `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`  
+**Latest automated workflow:** [47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464)  
 **Status:** Manual/device acceptance not yet performed.
 
 This runbook is the execution record for FE-11 release readiness and the remaining FE-UX visual gates. Do not mark a check as passed from a source inspection, JavaScript export or CI compile. Record the actual Android device, OS version and observed outcome.
 
 ## 1. Get and install the debug APK
 
-The latest workflow has passed source checks, regression suites, Android/web JavaScript exports, Expo Prebuild and native module autolinking. At the last status check, Gradle debug APK assembly was still running and no artifact had been published.
+The latest workflow completed SUCCESS, including source checks, configured regressions, Android/web JavaScript exports, Expo Prebuild, native module autolinking, Gradle debug APK assembly and artifact upload. Artifact `speakbuddy-android-debug` (ID `15943411074`, 58,903,660 bytes) is available until 12 December 2026 at 16:53:51 UTC. Artifact archive SHA-256: `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`. This is CI packaging evidence, not device acceptance.
 
-1. Open [workflow 47345313357](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357).
-2. Wait until the workflow is completed with a successful conclusion.
-3. Confirm the `speakbuddy-android-debug` artifact is listed, download it and extract `app-debug.apk`.
+1. Open [workflow 47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464).
+2. Confirm the workflow conclusion is SUCCESS and the `speakbuddy-android-debug` artifact (ID `15943411074`) is listed.
+3. Download the artifact ZIP from the Actions run and extract `app-debug.apk`.
 4. On Windows, connect an Android device with USB debugging enabled, accept its authorization prompt, and open PowerShell in the directory containing the APK.
 
 ```powershell
@@ -182,3 +182,8 @@ Do not include learner speech, transcripts, real names, phone numbers, accounts 
 | Privacy/network inspection | Pending | |
 
 **Release rule:** do not report Android release readiness until required automated CI, native packaging, physical device and accessibility gates have evidence. A successful APK build alone is not release acceptance.
+
+
+## FE-UX-07 / FE-UX-08 / FE-UX-09 device acceptance notes
+
+The source and native build passed workflow 47543376464 on commit 5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38. Use the APK artifact ID 15943411074 for later device execution. In addition to the route checks above, explicitly verify: the Welcome → Privacy → five-step Onboarding → Diagnostic deferral sequence; return to a requested safe learner deep link after setup; rejection of unsafe/external destinations; hardware Back from each tab root; double-Back exit hint on Learn; active lesson Keep learning / Save and exit / End attempt choices; persistence of attempt position after Save and exit; TalkBack announcement and focus order; 200% text scale; and keyboard/safe-area layout. Record device/API, commit, date and observed results. These checks remain unperformed until executed on a real Android environment.
