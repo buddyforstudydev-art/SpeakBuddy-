@@ -36,9 +36,9 @@ test('Privacy notice distinguishes shipped local behaviour from planned speech c
 });
 
 test('Onboarding captures exactly the approved five answers with progress and accessible selection states', () => {
-  const titleBlock = onboarding.match(/const questionTitles = \[([\\s\\S]*?)\];/);
+  const titleBlock = onboarding.match(/const questionTitles = \[([\s\S]*?)\];/);
   assert.ok(titleBlock, 'onboarding must define one ordered question list');
-  assert.equal((titleBlock[1].match(/^\\s*'.*',?$/gm) ?? []).length, 5, 'the approved onboarding contains exactly five questions');
+  assert.equal((titleBlock[1].match(/^\s*'.*',?$/gm) ?? []).length, 5, 'the approved onboarding contains exactly five questions');
   assert.match(onboarding, /Step \{step \+ 1\} of 5/);
   assert.match(onboarding, /ProgressBar/);
   assert.match(onboarding, /QUESTION \$\{step \+ 1\} · 5/);
