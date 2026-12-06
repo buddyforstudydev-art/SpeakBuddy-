@@ -1137,3 +1137,25 @@ It does **not** specify a full SQL schema, conventional MVP backend, REST API, a
 Those items are intentionally marked **[OPEN]** or **[PROPOSED]** rather than being presented as established decisions.
 
 **End of Document 7.**
+
+---
+
+## 23. Current code alignment — SQLite schema v5 (6 December 2026)
+
+**Status:** [IMPLEMENTED] in `feat/android-frontend-foundation`; this section records the current source implementation and does not convert the still-open logical schema review in Section 5 into a formally approved complete ERD.
+
+The current application migration sequence reaches `PRAGMA user_version = 5`. Migration v5 creates:
+
+```sql
+CREATE TABLE IF NOT EXISTS local_appearance_settings (
+  setting_id INTEGER PRIMARY KEY NOT NULL CHECK (setting_id = 1),
+  color_scheme TEXT NOT NULL CHECK (color_scheme IN ('system', 'light', 'dark')),
+  updated_at TEXT NOT NULL
+);
+```
+
+The row stores an app-level appearance preference. It is deliberately separate from learner profile, lesson attempts, progress and activity tables, so learner-data export/deletion does not treat the device's app display preference as learner progress. No remote preference API or synchronization is introduced.
+
+The source repository validates the enum before writes and performs a transactional upsert. A missing row resolves to `system`. The root provider applies the value through NativeWind and uses System as a safe appearance fallback if a read fails.
+
+**Verification boundary:** `scripts/test-appearance-settings.mjs` covers the schema, repository default/read/write/invalid-value behavior and provider/settings wiring. Browser workflow 47660590725 passed selection and reload persistence checks. Full Android workflow 47660609731 is still required for native build verification; force-stop/restart, OS-theme lifecycle, TalkBack and large-font behavior remain device acceptance items under AND-23.
