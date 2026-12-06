@@ -1620,3 +1620,33 @@ The user asked to continue frontend development and delegated product/engineerin
 - Do not claim the diagnostic assigns CEFR placement, or that practice produces validated assessment evidence.
 - No production STT, VAD, LLM, TTS, pronunciation scoring, cloud backend, mandatory authentication, cloud sync, audio uploading or telemetry has been introduced.
 - Continue updating source ↔ tests ↔ docs ↔ task checklist ↔ commits. Do not restart completed onboarding, tab, profile or FE-UX-01–18 work.
+
+---
+
+# Superseding continuation update — browser route acceptance passed (6 December 2026)
+
+This update supersedes earlier notes in this handoff that say FE-UX-19 browser workflow is still running or that the Daily Reminder / Pack Manager findings are unresolved.
+
+## FE-UX-19 — current verified state
+
+- Browser workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) completed SUCCESS with 12/12 steps on source commit `8e5dcb12806f8772744ebc1691c58f190b8236af`.
+- It covered 23 secondary learner routes at 390×844 plus six routes at 768×1024 and 1280×900. The configured axe WCAG 2.2 A/AA checks and horizontal-overflow assertions passed.
+- It verified the corrections made from earlier scans: light-theme violet (#5F4CC8), light-theme success (#0F6B41), explicit `aria-checked` plus checked state on shared `OptionCard`, and explicit `aria-checked` on the Daily Reminder switch.
+- Artifact: `speakbuddy-web-ui-smoke`, ID `15992952661`, 2,327,019 bytes, expires 13 December 2026 at 14:51:44 UTC.
+- FE-UX-19 / BL-50: browser route matrix is TESTED. Overall task remains IN PROGRESS until full native CI/APK verification and any remaining native gate are recorded.
+
+## FE-UX-18 — current native gate
+
+- Browser verification remains green on run [47661313286](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661313286), including theme-surface checks and reload persistence.
+- Android foundation workflow [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) is running on code/test commit `6721be76acaa3602e619a1b83de497656a797a22`. All registered regressions, TypeScript/lint and Android/web exports have passed; Gradle debug APK assembly is in progress and upload is pending.
+- Do not mark FE-UX-18 fully TESTED until this current-head Android run and APK artifact upload complete. AND-23 device checks (OS theme lifecycle, restart, TalkBack, 200% font scale) remain DEFERRED.
+
+## Next exact task
+
+1. Check workflow 47663164954 through Gradle APK assembly and artifact upload. Record exact conclusion, artifact name/ID/size and tested commit. If it fails, inspect the job log and fix only the reproduced failure.
+2. After native CI success, update FE-UX-18 / BL-49 and FE-UX-19 / BL-50 statuses. Keep AND-23 device tasks deferred unless actual Android device evidence is provided.
+3. Add an interactive radio checked-state assertion to the route smoke only if it can be done without weakening the now-passing route matrix; then rerun the browser workflow if changed.
+
+## Current branch scope
+
+Continue on `feat/android-frontend-foundation`; default branch `main` remains untouched. No merge/deploy was requested or performed.
