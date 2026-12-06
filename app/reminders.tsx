@@ -126,6 +126,7 @@ export default function RemindersScreen() {
                 onValueChange={(value) => { void handleEnabledChange(value); }}
                 disabled={busy || !snapshot.supported}
                 accessibilityRole="switch"
+                aria-checked={active}
                 accessibilityLabel="Daily practice reminder"
                 accessibilityHint="Schedules one local reminder each day at the selected time."
                 accessibilityState={{ checked: active, disabled: busy || !snapshot.supported }}
