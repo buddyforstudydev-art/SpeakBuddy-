@@ -1,0 +1,92 @@
+# SpeakBuddy — Backend Implementation Plan
+
+**Status:** Active engineering sequence; product, curriculum and licensing approvals remain explicit gates.  
+**Branch:** feat/android-frontend-foundation  
+**Architecture authority:** Product & Engineering Documentation Pack and the linked architecture / data-contract specifications.  
+**Implementation baseline:** Android-first, offline-first, SQLite learner-data source of truth, on-device inference.
+
+## 1. What “backend” means in this product
+
+SpeakBuddy's approved MVP does not define a conventional remote learner backend. Its backend is primarily the device-local application and data layer:
+
+- Application services orchestrate onboarding, lesson attempts, learning activity, vocabulary, progress and local reminders.
+- Domain services contain deterministic learning, validation, scheduling and evidence rules.
+- SQLite stores learner-owned state and local learning records.
+- A separate private pack store holds approved model/content assets.
+- Native Android adapters provide microphone capture, inference runtimes, audio playback, downloads and platform scheduling.
+- Remote infrastructure is limited to static manifest and pack delivery over HTTPS.
+
+There is currently no approved learner REST/GraphQL API, remote learner database, remote authentication, cloud sync, server-side AI, audio upload or transcript storage. Do not add one without a recorded product and architecture decision.
+
+## 2. Current backend baseline
+
+### Implemented in source
+
+- SQLite database initialization with WAL and foreign-key enforcement.
+- Schema migrations v1–v5 for learner profile, lesson attempts/events, local reminders, streak/recovery and app appearance preference.
+- Transactional learner onboarding and preference updates, persisted-row validation and typed application results/errors.
+- Lesson-attempt lifecycle repository, persisted activity checkpoints, interruption recovery and safe local history projection.
+- Local reminder scheduling/repository, streak ledger/recovery policy and learner export/deletion.
+- Pure validators for content structures, assessment definitions, speaking tasks, dialogue/scenarios, content sources/rights, pack manifests and pack-build preflight.
+- Deterministic progress/evidence projections and vocabulary-review scheduling policy.
+- Development-only Android PCM capture proof of concept; it is not a production speech recognizer.
+
+### Still demo-backed
+
+- Learn / Today / learning path / four-week plan currently use fixed demo content.
+- Vocabulary search/detail/review currently reads a small sample catalogue.
+- Free Talk / Role-play and Debate / Group Discussion are scripted UI previews.
+- Diagnostic currently offers briefing/deferral; it does not run a speech test or assign placement.
+- No production adaptive plan, approved 3,000-word corpus or on-device AI inference is connected.
+
+Demo repositories and preview data must remain clearly labelled until a validated production content/runtime source replaces them.
+
+## 3. Backend workstream and gates
+
+| ID | Work item | Status | Prerequisite / exit evidence |
+|---|---|---|---|
+| BE-01 | Harden SQLite schema-version handling and migration acceptance | IN PROGRESS | CI must pass fresh install, upgrades from schema v0–v5, row preservation, foreign keys, idempotence, rollback and newer-schema rejection |
+| BE-02 | Approve canonical content schema, editorial states and required metadata | BLOCKED | Owner + curriculum/editorial review of the proposed Educational Content Library Specification |
+| BE-03 | Build a deterministic content import, validation and pack-build pipeline | BLOCKED | BE-02 plus reviewed content records, source provenance and redistribution rights |
+| BE-04 | Implement local content repositories and connect Learn / lesson / Grammar / Practice views to approved pack data | BLOCKED | BE-02/BE-03 and a reviewed initial content corpus; no empty or placeholder catalogue presented as real content |
+| BE-05 | Implement diagnostic evidence collection and placement evaluator | BLOCKED | Approved assessment rubric, confidence/evidence policy, teacher calibration data and validated on-device speech recognition |
+| BE-06 | Implement explainable four-week plan generation and adaptive replanning | BLOCKED | Approved curriculum/competency mapping, placement evidence and accepted deterministic adaptation rules |
+| BE-07 | Populate the Core-3000 vocabulary catalogue and persist review/retention state | BLOCKED | Curated word/sense corpus, editorial review, licensing/provenance and approved review scheduling policy |
+| BE-08 | Integrate production VAD, STT, on-device tutor LLM and TTS adapters | BLOCKED | Exact pinned model/runtime artifacts, redistribution review, device benchmarks and speech evaluation evidence |
+| BE-09 | Implement static manifest retrieval, resumable downloads, SHA-256 verification and atomic pack installation | BLOCKED | Final approved manifest contract, real asset metadata, allowed HTTPS origin, rights and install/recovery decisions |
+| BE-10 | Production Debate / Group Discussion AI and assessment | DEFERRED | Separate Phase 2 decision-register approvals, curriculum/safety/assessment and runtime gates |
+
+A status of BLOCKED is a dependency, not a claim that code is broken. Do not bypass a gate by inventing schemas, scores, content, model files or licensing evidence.
+
+## 4. Execution order
+
+1. Complete BE-01 and keep every existing SQLite schema upgrade non-destructive.
+2. Reconcile BE-02 requirements against the Learning System, Curriculum, Diagnostic, Content Library and API/Data Contracts documents. Record unresolved choices; obtain approval before treating proposed content fields as canonical.
+3. Build BE-03 as an offline/CI content pipeline: parse → validate schema → validate provenance/rights → run editorial checks → generate deterministic manifest/pack metadata → produce build-readiness report. Publishing remains a separate release decision.
+4. Implement BE-04 local repositories over installed, versioned and validated packs. Replace one demo source at a time and retain truthful unavailable states until approved content is present.
+5. Add BE-05 and BE-06 only after assessment and curriculum decisions are approved. Keep placement and plan generation deterministic, explainable and testable.
+6. Deliver BE-07 vocabulary content and durable review history only when the approved corpus and policy exist.
+7. Integrate BE-08 native inference behind typed interfaces with safe fallbacks. Measure accuracy, latency, memory, thermal and lifecycle behavior before enabling learner-facing speech.
+8. Complete BE-09 static delivery and install recovery with real, hash-verified artifacts. No learner data is sent to the origin.
+9. Revisit Phase 2 only through BE-10's separate authorization gates.
+
+## 5. Engineering invariants
+
+- SQLite remains the source of truth for learner state; do not add remote sync as an incidental implementation detail.
+- Keep domain rules independent of React Native, SQLite and specific model providers.
+- UI must call application use cases; it must not issue SQL directly.
+- Keep model binaries and large media outside SQLite in a controlled pack store.
+- Treat content manifests, downloaded content, learner utterances and model output as untrusted inputs.
+- Validate content structure, provenance, rights and integrity before content is made available.
+- Never infer CEFR, competency mastery, numeric scores or progress from demo interactions.
+- Do not store or upload raw audio/transcripts. The parent architecture requires audio to remain on-device.
+- Every runtime-dependent feature needs typed failures, lifecycle cleanup and an honest scripted/unavailable fallback.
+- Keep product decisions and device/runtime test gates separate from source/CI status.
+
+## 6. Definition of backend completion
+
+A backend slice is complete only when its source contracts, migrations (where applicable), error/recovery behavior, automated tests, CI evidence and documentation agree. For content and AI capabilities, include approved input assets and the relevant provenance, license, evaluation and device evidence. A compiling APK does not prove speech accuracy, offline runtime performance or physical-device acceptance.
+
+## 7. Current next task
+
+BE-01 is the active slice. The current source commit adds a single explicit schema-version constant, safely rejects invalid or newer-than-supported SQLite schema versions, and expands the migration suite to cover upgrades from every prior schema version, preserved rows, constraints, no-op reruns and rollback. Mark it TESTED only after the current Android foundation workflow completes successfully.

@@ -1742,3 +1742,28 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 - The FE-UX-21 change is test-only in scripts/test-ui-smoke.mjs; it does not change the learner application bundle. Android app source remains identical to the app/test commit 52a1351d, for which APK artifact 15996204278 was already built successfully.
 - Android workflow 47673221449 was retried after attempt 1 hit a transient Maven Central 429 while resolving Gson 2.9.1. Attempt 2 passed 72 steps and is at Gradle debug APK assembly with no failure recorded at the latest check. Check for the actual conclusion/artifact before making a new APK claim.
 - Current app source feature scope and browser QA backlog are closed through FE-UX-21; physical Android AND-01–AND-23 remain deferred. No new learner-facing product feature should be invented while curriculum, content rights, assessment, legal/privacy and model/runtime approval gates remain open.
+
+---
+
+# Backend engineering handoff — 6 December 2026
+
+## Current branch and architecture
+
+- Repository: buddyforstudydev-art/SpeakBuddy-
+- Active branch: feat/android-frontend-foundation
+- Current backend foundation commit: 736a029c06fdc7d48fef2ec19dabded96b1202da
+- Do not merge, deploy, switch branch or add a conventional remote learner backend without explicit authorization.
+- The approved MVP backend is primarily on-device: application/domain services, SQLite repositories, validated static content/model packs and native runtime adapters. There is no approved learner REST/GraphQL API, cloud learner DB, cloud AI, audio upload or sync protocol.
+
+## BE-01 — SQLite schema hardening
+
+- src/data/database.ts now declares CURRENT_SCHEMA_VERSION = 5 and rejects invalid/negative or newer-than-supported PRAGMA user_version values after closing the opened handle.
+- scripts/test-database-migrations.mjs now validates contiguous versioned migrations, transactional migration blocks, fresh install, upgrade paths from v0 through v5, preservation of all existing row categories, final tables/indexes, foreign-key behavior, singleton constraints, migration idempotence, rollback and a newer-schema rejection path.
+- CI: Android workflow 47676326590; at the last check it had passed setup, Expo configuration, TypeScript, ESLint and the earlier regression suites. It had not yet reached the SQLite migration test step. Poll to completion and inspect the exact result before marking BE-01 TESTED.
+- Web workflow 47676326584 was also triggered by the commit and was still installing its browser runner; no application UI source changed in this commit.
+
+## Backend continuation
+
+Read Docs/BACKEND_IMPLEMENTATION_PLAN.md before selecting another backend slice. BE-02 content schema and BE-03 import/pack pipeline are blocked on approval of the proposed content schema/editorial states and provenance/rights requirements. BE-05 diagnostic/placement is blocked on an approved assessment rubric, teacher calibration and validated speech evidence. BE-06 plan/adaptation requires approved curriculum and assessment inputs. BE-07 requires an approved Core-3000 corpus. BE-08 requires pinned licensed native model artifacts and Tier L/Tier M measurements. BE-09 requires a final manifest contract and real pack artifacts.
+
+Do not create invented production content, scores, CEFR levels, schemas, licensing claims or model outputs to make the backend appear further along than it is. Replace demo-backed sources only when the real validated local source is ready.

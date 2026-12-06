@@ -99,3 +99,8 @@
 - The current app source is represented by Android APK artifact 15996204278 from successful workflow 47668675021. Branch tip bd2dfd4386aa246606cd4dfca7bac2013edd9284 contains only the expanded browser test script.
 - Physical Android acceptance remains open under AND-01–AND-23. Start with ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md; CI and browser checks do not close native device gates.
 - No new production AI, curriculum or Phase 2 work is authorized by the UI prototypes. Follow ROADMAP_BACKLOG.md and PHASE_2_DECISION_REGISTER.md for gated work.
+
+## Backend implementation
+
+- BACKEND_IMPLEMENTATION_PLAN.md — local-first backend scope, current implementation baseline, backend workstream sequencing and the explicit curriculum/content/licensing/AI gates.
+- API_AND_DATA_CONTRACTS.md and Technical_Architecture_and_Database_Specification.md remain authoritative for the no-conventional-MVP-backend boundary.

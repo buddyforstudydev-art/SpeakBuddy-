@@ -114,3 +114,20 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-51 | Add Debate and Group Discussion text-only UI prototypes | TESTED | Practice entry cards, protected Debate and Group Discussion routes, overview/briefing/session/pause/resume/summary flows and temporary-response clearing passed browser workflow 47668615698 (axe WCAG 2.2 A/AA, runtime and overflow; artifact 15995532854) and Android workflow 47668675021, which passed the full registered tests/exports and uploaded APK artifact 15996204278. This tests the text-only UI prototype only; production Phase 2 AI, topics, assessment, licences and policy approvals remain open under BL-20/BL-31. |
 
 | BL-52 | Run full responsive accessibility matrix for every learner route | TESTED | Browser workflow 47673221408 completed SUCCESS (12/12 steps) on commit bd2dfd4386aa246606cd4dfca7bac2013edd9284. All 25 learner routes passed at 360×800, 390×844, 768×1024 and 1280×900 (100 route/viewport combinations), with axe WCAG 2.2 A/AA, runtime and horizontal-overflow checks. Screenshot artifact speakbuddy-web-ui-smoke ID 15997474099 (2,756,600 bytes). Physical Android/TalkBack/foldable acceptance remains separate. |
+
+## Backend engineering workstream
+
+| ID | Work item | Status | Dependency / notes |
+|---|---|---|---|
+| BE-01 | Harden SQLite schema-version handling and migration acceptance | IN PROGRESS | Commit 736a029c06fdc7d48fef2ec19dabded96b1202da; Android workflow 47676326590 must pass the expanded migration suite and full CI before TESTED. |
+| BE-02 | Approve the canonical content schema, editorial states and required metadata | BLOCKED | Educational Content Library Specification remains proposed; requires explicit owner and curriculum/editorial approval. |
+| BE-03 | Build deterministic content import, validation and pack-build pipeline | BLOCKED | Requires BE-02, real reviewed content, provenance and redistribution rights. |
+| BE-04 | Implement local repositories over approved installed content packs and replace demo-backed content reads | BLOCKED | Requires approved content schema, validated pack and reviewed starter corpus. |
+| BE-05 | Implement diagnostic evidence collection and placement evaluator | BLOCKED | Requires approved rubric/confidence policy, teacher calibration data and validated on-device speech recognition. |
+| BE-06 | Implement explainable four-week plan generation and adaptive replanning | BLOCKED | Requires approved curriculum/competency mapping, placement evidence and accepted deterministic rules. |
+| BE-07 | Populate Core-3000 vocabulary and persistent review/retention state | BLOCKED | Requires curated corpus, editorial review, rights/provenance and approved review policy. |
+| BE-08 | Integrate production VAD, STT, on-device tutor LLM and TTS | BLOCKED | Requires pinned licensed runtime/model artifacts, speech evaluation and Tier L/Tier M benchmark evidence. |
+| BE-09 | Implement static manifest retrieval, resumable download, hash verification and atomic pack install | BLOCKED | Requires final manifest contract, real pack metadata, approved HTTPS origin, rights and install/recovery decisions. |
+| BE-10 | Production Debate / Group Discussion AI and assessment | DEFERRED | Phase 2; remain gated by the separate decision register and product/curriculum/privacy/assessment/runtime sign-offs. |
+
+See `Docs/BACKEND_IMPLEMENTATION_PLAN.md` for sequencing and definition of done. These IDs do not authorize overriding a blocked product or legal decision.

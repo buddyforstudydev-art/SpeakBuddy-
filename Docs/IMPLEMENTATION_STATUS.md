@@ -1051,3 +1051,10 @@ Physical Android acceptance remains deferred under AND-01–AND-23. The next sou
 - Android workflow [47673221449](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221449) is rebuilding the test-only branch tip. Attempt 1 failed during external Maven Central Gson resolution with HTTP 429; attempt 2 passed steps 1–72 and was still at Gradle APK assembly at the last check. No artifact from attempt 2 is recorded yet.
 - Physical Android acceptance AND-01–AND-23 remains DEFERRED. APK packaging and browser viewport testing do not establish TalkBack, 200% font scaling, Android keyboard/Back behavior, SQLite process restart, notification delivery, privacy network inspection, foldable behavior or microphone performance.
 - No further learner-facing feature is pulled into scope without its required curriculum, content/licensing, policy, assessment or model/runtime approvals. Use `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md` for the next executable acceptance step.
+
+## Backend phase kickoff — 6 December 2026
+
+- Backend work now proceeds as device-local application/data engineering, not as a new remote learner API. The approved MVP remains SQLite-first and on-device; remote delivery is limited to static manifest/packs.
+- BE-01 has been pushed in commit `736a029c06fdc7d48fef2ec19dabded96b1202da`: schema version is explicit, invalid/newer database versions are rejected safely, and migration tests cover schema v0–v5 upgrades, preserved rows, constraints, idempotence, rollback and forward-schema rejection.
+- Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) is currently validating the change. Do not mark BE-01 TESTED until the migration test and complete workflow pass.
+- The next workstreams and their gates are recorded in `Docs/BACKEND_IMPLEMENTATION_PLAN.md`. Content schema/corpus, assessment rubric, production model artifacts, licenses and device performance remain approval/evidence dependencies.

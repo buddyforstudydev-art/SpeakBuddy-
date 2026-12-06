@@ -394,3 +394,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Browser workflow 47673221408 passed 100 route/viewport combinations with unchanged axe WCAG 2.2 A/AA, runtime-error and horizontal-overflow checks (12/12 workflow steps).
 - Screenshot artifact speakbuddy-web-ui-smoke ID 15997474099, 2,756,600 bytes.
 - Android workflow 47673221449 had a transient Maven Central HTTP 429 for Gson 2.9.1 during Gradle dependency resolution; rerun attempt 2 started without changing app code.
+
+## 2026-12-06 — Backend engineering kickoff and SQLite migration hardening
+
+- Started the on-device backend workstream in line with the approved local-first architecture; no conventional remote learner API or cloud database was added.
+- Added explicit CURRENT_SCHEMA_VERSION handling and safe rejection for invalid/newer SQLite schema versions.
+- Expanded the SQLite migration test to cover schema version continuity, fresh install, upgrades from v0–v5, row preservation, foreign keys, migration idempotence, transactional rollback and future-schema rejection.
+- Commit: 736a029c06fdc7d48fef2ec19dabded96b1202da. BE-01 remains IN PROGRESS pending full Android foundation CI.
+- Added Docs/BACKEND_IMPLEMENTATION_PLAN.md with the ordered backend workstreams and the approval/evidence gates that must precede content, assessment, model runtime and static-pack release implementation.
