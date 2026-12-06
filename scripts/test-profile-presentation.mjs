@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
 import ts from 'typescript';
 
-const source = readFileSync(new URL('../src/data/profilePresentation.ts', import.meta.url), 'utf8');
+const source = readFileSync(new URL('../src/application/profilePresentation.ts', import.meta.url), 'utf8');
 const compiled = ts.transpileModule(source, {
   compilerOptions: {
     module: ts.ModuleKind.CommonJS,
@@ -29,7 +29,7 @@ runInNewContext(compiled.outputText, {
   exports: moduleContext.exports,
   module: moduleContext,
   require: (id) => {
-    if (id === './onboarding') return labels;
+    if (id === '../data/onboarding') return labels;
     throw new Error('Unexpected module dependency: ' + id);
   },
 });
