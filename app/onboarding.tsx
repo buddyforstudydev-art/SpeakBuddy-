@@ -140,7 +140,7 @@ export default function OnboardingScreen() {
         setLanguageQuery('');
       } else {
         await completeOnboarding(draft);
-        router.replace(next ? `/diagnostic?next=${encodeURIComponent(next)}` : '/diagnostic');
+        router.replace(next ? { pathname: '/diagnostic', params: { next } } : '/diagnostic');
       }
     } catch {
       setError('We could not save this answer. Your previous saved answers are unchanged. Please try again.');
