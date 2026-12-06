@@ -316,7 +316,7 @@ test('settings UI explains the typed export-size failure and avoids raw storage 
   assert.match(screen, /isApplicationError\(error\)/);
   assert.match(screen, /storage\.localExportTooLarge/);
   assert.match(screen, /No records were omitted or changed/);
-  assert.match(screen, /storage\/lesson/i.test(screen) ? /storage\/lesson/i : /local export could not be prepared/);
+  assert.match(screen, /The local export could not be prepared/);
 });
 
 test('deletes only learner-owned rows in a single SQLite transaction', async () => {
