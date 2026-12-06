@@ -32,7 +32,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 - [Android Studio and Device Deferred Work](ANDROID_STUDIO_DEFERRED_WORK.md) — tasks requiring Android Studio, SDK, emulator or physical hardware.
 - [Android Device Acceptance Runbook](ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md) — execution procedure for deferred device gates.
 - [AI Handoff](AI_HANDOFF.md) — exact new-chat continuation state.
-- Current verified frontend slice: FE-UX-10 local daily practice reminder; source/automated CI passed in workflow [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986). Physical Android notification acceptance remains deferred.
+- Current frontend continuation: FE-UX-18 device-local System/Dark/Light appearance preference. Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) passed selection, checked-state, reload persistence, axe and responsive checks; Android workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) is at the Gradle APK assembly gate. Android OS-theme, restart, TalkBack and large-font acceptance remains AND-23.
 
 ## Architecture decisions
 
