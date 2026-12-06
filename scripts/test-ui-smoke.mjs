@@ -435,6 +435,8 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       { path: '/practice/grammar', name: 'Grammar' },
       { path: '/practice/listening', name: 'Listening availability' },
       { path: '/practice/pronunciation', name: 'Pronunciation readiness' },
+      { path: '/practice/debate', name: 'Phase 2 Debate UI preview' },
+      { path: '/practice/group-discussion', name: 'Phase 2 Group Discussion UI preview' },
       { path: '/word/introduce', name: 'Word detail' },
       { path: '/words/review', name: 'Vocabulary review' },
       { path: '/progress/skill/speaking', name: 'Skill detail' },
@@ -475,10 +477,81 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
     }
 
+        const exercisePhaseTwoPreview = async ({ path, title, fileName }) => {
+      await page.setViewportSize({ width: 390, height: 844 });
+      await page.goto(baseUrl + path, { waitUntil: 'networkidle', timeout: 45000 });
+      await page.getByRole('heading', { name: title, exact: true }).waitFor({ timeout: 15000 });
+      await assertNoHorizontalOverflow(page, fileName + ' overview at 390px');
+      await assertAccessible(page, fileName + ' overview at 390px');
+
+      await page.getByRole('button', { name: 'Review briefing', exact: true }).click();
+      await page.getByRole('heading', { name: 'Before you begin', exact: true }).waitFor();
+      await assertNoHorizontalOverflow(page, fileName + ' briefing at 390px');
+      await assertAccessible(page, fileName + ' briefing at 390px');
+      await page.screenshot({
+        path: join(output, fileName + '-briefing-390.png'),
+        fullPage: true,
+        animations: 'disabled',
+      });
+
+      await page.getByRole('button', { name: 'Start text-only preview', exact: true }).click();
+      const response = page.getByRole('textbox', { name: 'Your temporary text response' });
+      await response.waitFor({ timeout: 15000 });
+      await assertNoHorizontalOverflow(page, fileName + ' session at 390px');
+      await assertAccessible(page, fileName + ' session at 390px');
+
+      for (let turn = 1; turn <= 3; turn += 1) {
+        const answer = 'This is a temporary example contribution for turn ' + turn + '.';
+        await response.fill(answer);
+
+        if (turn === 1) {
+          await page.getByRole('button', { name: 'Pause preview', exact: true }).click();
+          await page.getByRole('heading', { name: 'Preview paused', exact: true }).waitFor();
+          await assertNoHorizontalOverflow(page, fileName + ' paused state at 390px');
+          await assertAccessible(page, fileName + ' paused state at 390px');
+          await page.getByRole('button', { name: 'Resume preview', exact: true }).click();
+          await response.waitFor({ timeout: 10000 });
+          assert.equal(await response.inputValue(), answer, fileName + ' should resume at the same temporary turn');
+        }
+
+        const action = turn === 3 ? 'Finish preview' : 'Submit response';
+        await page.getByRole('button', { name: action, exact: true }).click();
+
+        if (turn < 3) {
+          await page.getByText('YOUR CONTRIBUTION · TURN ' + (turn + 1), { exact: true }).waitFor({ timeout: 10000 });
+          assert.equal(await response.inputValue(), '', 'submitted response must be cleared before the next turn');
+          await assertNoHorizontalOverflow(page, fileName + ' turn ' + (turn + 1) + ' at 390px');
+          await assertAccessible(page, fileName + ' turn ' + (turn + 1) + ' at 390px');
+        } else {
+          await page.getByRole('heading', { name: 'Preview complete', exact: true }).waitFor({ timeout: 15000 });
+          await assertNoHorizontalOverflow(page, fileName + ' summary at 390px');
+          await assertAccessible(page, fileName + ' summary at 390px');
+          await page.screenshot({
+            path: join(output, fileName + '-summary-390.png'),
+            fullPage: true,
+            animations: 'disabled',
+          });
+        }
+      }
+    };
+
+    await exercisePhaseTwoPreview({
+      path: '/practice/debate',
+      title: 'AI Debate',
+      fileName: 'phase-two-debate',
+    });
+    await exercisePhaseTwoPreview({
+      path: '/practice/group-discussion',
+      title: 'AI Group Discussion',
+      fileName: 'phase-two-group-discussion',
+    });
+
     const wideRoutes = [
       '/path',
       '/lesson/player/intro-basics',
       '/practice/grammar',
+      '/practice/debate',
+      '/practice/group-discussion',
       '/words',
       '/progress',
       '/settings/learning',
