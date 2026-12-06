@@ -1,0 +1,72 @@
+name: Web UI smoke and responsive screenshots
+
+on:
+  push:
+    branches:
+      - feat/android-frontend-foundation
+    paths:
+      - "app/**"
+      - "src/**"
+      - "scripts/test-ui-smoke.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "app.json"
+      - "global.css"
+      - ".github/workflows/ui-smoke.yml"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - "src/**"
+      - "scripts/test-ui-smoke.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "app.json"
+      - "global.css"
+      - ".github/workflows/ui-smoke.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: speakbuddy-ui-smoke-\${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-smoke:
+    name: Export web, exercise learner journey and capture responsive UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install locked app dependencies
+        run: npm ci
+
+      - name: Export Expo web app
+        run: npx expo export --platform web --output-dir dist/web
+
+      - name: Install pinned browser runner without modifying the project lockfile
+        run: npm install --no-save --package-lock=false playwright@1.65.2
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run browser UI smoke and responsive checks
+        run: node scripts/test-ui-smoke.mjs
+
+      - name: Upload responsive UI screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: speakbuddy-web-ui-smoke
+          path: artifacts/ui-smoke/**
+          if-no-files-found: ignore
+          retention-days: 7
