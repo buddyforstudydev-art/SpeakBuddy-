@@ -1822,3 +1822,14 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Workflow [47686545781](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47686545781) passed TypeScript, ESLint, relevant existing regression suites, SQLite migration tests, Android/web JS exports, Expo Prebuild and native-module autolinking. At the checkpoint, Gradle debug APK assembly was still in progress.
 - **Resume by checking workflow 47686545781.** If APK assembly and artifact upload pass, reconcile Task 04 to TESTED in the canonical tracker, implementation status, changelog, backend plan and this handoff; increment to 3/50. If it fails, inspect the exact Gradle failure and fix before closing.
 - Physical Android process-restart and device acceptance remain separate deferred gates. Do not count Task 02 from CI.
+
+
+---
+
+# Superseding checkpoint — Task 04 APK verification refreshed — 7 December 2026
+
+- The earlier source implementation and targeted regression evidence remain valid. Latest application/data source commit: `99fca3b521a8620b8d2f9da194d63ab2370c71ff`.
+- Workflow `47686545781` passed all relevant source tests, typecheck/lint, SQLite migrations, Android/web exports, Expo Prebuild and speech-module autolinking, but its Gradle debug APK assembly remained in progress and no artifact was produced.
+- CI diagnostic commit `ce5d776214003fb80865bd8c36403a67bd046a01` adds `--console=plain --stacktrace` to Gradle assembly so the next run exposes useful diagnostics. Replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is running.
+- **Resume by polling workflow 47687129273.** If Gradle and APK artifact upload pass, reconcile Task 04 to TESTED and increment to 3/50. If it fails, inspect Gradle output and fix the concrete issue. Do not start Task 05 before Task 04 is reconciled.
+- Tracker remains 2/50; Task 04 IN PROGRESS. Task 02 remains DEFERRED pending physical Android SQLite restart acceptance.
