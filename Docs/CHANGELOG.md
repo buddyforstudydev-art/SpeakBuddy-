@@ -371,3 +371,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - The new Playwright interaction selected the second Grammar answer and verified all three states changed from `false / false / false` to `false / true / false`; exactly one option was checked.
 - The full 23-route phone matrix and six wide-route checks still passed. Artifact `speakbuddy-web-ui-smoke` ID `15994166968`, 2,327,002 bytes.
 - Current Android run 47664391305 remains in progress; the previous Gradle build run was cancelled before APK upload.
+
+
+## 2026-12-06 — Phase 2 Debate and Group Discussion frontend previews
+
+- Added Debate and Group Discussion cards to Practice and protected Expo Router screens for both experiences.
+- Added a shared text-only session UI with overview, briefing, scripted turn sequence, pause/resume and a sample summary.
+- Added a scripted Debate opponent and three distinct simulated Group Discussion roles. Topics are illustrative and marked content review pending.
+- Added pure state-machine tests, route-access/registry tests, Android CI registration and Playwright end-to-end coverage.
+- Browser workflow 47668615698 passed both prototype routes, accessibility and responsive checks. Android workflow 47668675021 passed TypeScript, ESLint, regression suite and JS exports; APK build gate remained pending at this changelog update.
+- No production AI, microphone, audio, transcript, CEFR scoring, learning progress, network or persistence capability was added. Phase 2 remains subject to the separate approval register.
