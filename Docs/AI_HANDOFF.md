@@ -1696,3 +1696,31 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 - Latest Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021 is running on exact branch code/test head 52a1351d516fd9136776598681da24a7f68c4824. TypeScript, ESLint, all registered regressions including test:phase-two-preview, learner route access and route registry passed. Android/web JS exports passed; SDK/Gradle APK packaging and artifact upload remained pending at this update. Poll the run before claiming Android packaging success.
 - Phase 2 production gates remain open in Docs/PHASE_2_DECISION_REGISTER.md (MVP stability/sign-off, topic review/licensing, age/privacy/consent, evaluation rubric, speech runtime/model licenses, Tier L/Tier M performance and accessibility/device acceptance). Do not describe these preview routes as production Debate/GD.
 - After Android workflow completion, record actual APK artifact metadata in task/backlog/status/handoff. Then update BL-47–BL-50 CI statuses from the exact verified workflow evidence. Keep all physical-device acceptance entries deferred unless actual device results are obtained.
+
+---
+
+# Superseding handoff — verified frontend closeout (6 December 2026)
+
+## Current branch
+- Repository: buddyforstudydev-art/SpeakBuddy-
+- Work only on feat/android-frontend-foundation. Do not merge, deploy or switch branches without explicit user approval.
+- Latest verified application/test commit: 52a1351d516fd9136776598681da24a7f68c4824. Later commits only update documentation; app/test sources are unchanged.
+
+## Verified CI results
+- Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021 completed SUCCESS (78 steps): Expo Doctor, TypeScript, ESLint, registered regressions, Android/web exports, Prebuild, local native module autolinking, Gradle debug APK assembly and artifact upload.
+- APK artifact: speakbuddy-android-debug, ID 15996204278, 59,667,029 bytes, SHA-256 70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd, expires 13 December 2026 16:04:09 UTC.
+- Browser workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668615698 completed SUCCESS for Debate/GD text-only UI previews, axe WCAG 2.2 A/AA, runtime and overflow checks. Artifact speakbuddy-web-ui-smoke ID 15995532854, 2,756,555 bytes, expires 13 December 2026 15:45:15 UTC.
+- Frontend backlog BL-47–BL-51 and task slices FE-UX-16–FE-UX-20 are TESTED at automated browser/source/CI scope.
+
+## Product boundary
+- Debate and Group Discussion are text-only prototypes, not live AI. They use scripted turns and temporary typed responses. No mic, VAD, STT, LLM, TTS, captions, scores, progress writes or CEFR placement are connected.
+- Core frontend screens cover five learner tabs, onboarding, profile/preferences, local settings and appearance, lesson preview/resume, grammar, vocabulary, progress, streak/recovery, privacy export/deletion, reminders, Pack Manager availability, responsive navigation and the Debate/GD prototypes.
+- Production diagnostic/placement, adaptive plan, approved Core-3000 and lesson/audio content, live AI conversation, pronunciation processing, production Debate/GD and iOS remain unimplemented or gated.
+
+## Deferred acceptance
+- Physical Android checks AND-01–AND-23 remain deferred until emulator/device evidence is recorded. This includes APK install/cold launch, TalkBack, 200% font scale, theme lifecycle, SQLite force-stop/restart, notification delivery, share/delete, Back/keyboard, tablet/foldable, microphone capture and privacy network inspection.
+- Phase 2 approval register Docs/PHASE_2_DECISION_REGISTER.md remains open for topic policy/licensing, age/privacy/consent, assessment rubrics, model/runtime artefacts and Tier L/Tier M performance.
+
+## Next-work selection
+- Do not invent a product feature to fill the queue. BL-28 requires an approved content schema/editorial policy; BL-31 requires product/curriculum/legal/device/runtime sign-off; BL-05–BL-08 require approved licensed model artifacts and benchmarks; physical tasks require Android hardware.
+- A bounded source-side frontend QA improvement may continue without product changes: expand responsive browser acceptance from the selected wide routes to all registered learner routes, at compact phone, tablet and desktop widths. Keep it test-only unless an actual defect is reproduced. Track it as FE-UX-21 / BL-52 and do not weaken axe rules.
