@@ -11,7 +11,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
-import { getPracticeStreakSnapshot, useWeeklyStreakRestDay } from '@/application/streaks';
+import { getPracticeStreakSnapshot, claimWeeklyStreakRestDay } from '@/application/streaks';
 import { getLessonPreviewHistory, type LessonPreviewHistoryItem } from '@/application/lessonAttempt';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { shouldOfferAsyncResourceRetry } from '@/domain/asyncResourceErrorPolicy';
@@ -55,23 +55,25 @@ export default function ProgressScreen() {
   const history = useAsyncResource(loadHistory);
   const loadStreak = useCallback(() => getPracticeStreakSnapshot(), []);
   const streak = useAsyncResource(loadStreak);
+  const retryHistory = history.retry;
+  const retryStreak = streak.retry;
   const [restDayBusy, setRestDayBusy] = useState(false);
   const [restDayError, setRestDayError] = useState<string | null>(null);
   const handleUseRestDay = useCallback(async () => {
     setRestDayBusy(true);
     setRestDayError(null);
     try {
-      const result = await useWeeklyStreakRestDay();
+      const result = await claimWeeklyStreakRestDay();
       if (result.status !== 'claimed') {
         setRestDayError('This rest day is no longer available. Refresh your progress and try again.');
       }
-      streak.retry();
+      retryStreak();
     } catch {
       setRestDayError('The rest day could not be saved. Your learning history has not been changed.');
     } finally {
       setRestDayBusy(false);
     }
-  }, [streak.retry]);
+  }, [retryStreak]);
   const hasFocusedOnce = useRef(false);
   const historyError = history.state.status === 'error' ? history.state.error : undefined;
   const historyIsCorrupt = historyError?.code === 'DATABASE_CORRUPT';
@@ -82,9 +84,9 @@ export default function ProgressScreen() {
       hasFocusedOnce.current = true;
       return;
     }
-    history.retry();
-    streak.retry();
-  }, [history.retry, streak.retry]));
+    retryHistory();
+    retryStreak();
+  }, [retryHistory, retryStreak]));
 
   return (
     <Screen>
