@@ -77,5 +77,11 @@
 - `tasks/feat-android-frontend-foundation.md` — FE-UX-16 shared accessibility contracts and expanded Welcome/Privacy browser audit. Browser workflow 47637106329 passed; Android workflow 47637173411 has passed the focused accessibility step and is awaiting final APK assembly/upload.
 
 ## Latest frontend continuation — 6 December 2026
-- `tasks/feat-android-frontend-foundation.md` — FE-UX-17 NativeWind class dark-mode correction, SQLite v3 migration repair, root-stack route continuity and Profile refresh. Browser workflow 47658076938 passed the full learner/profile E2E; Android workflow 47658089787 is at the APK assembly gate.
+- `tasks/feat-android-frontend-foundation.md` — FE-UX-18 local System/Dark/Light appearance preference. Browser workflow 47660590725 passed the learner journey, axe, checked-state and reload-persistence tests; Android workflow 47660609731 is at the Gradle APK assembly gate. Device acceptance remains AND-23.
 - `FRONTEND_COMPLETION_MATRIX.md` — current verification boundaries, browser E2E evidence and device acceptance status.
+
+## Latest FE-UX-18 verification — 6 December 2026
+
+- Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) completed SUCCESS on app source commit `9958290cfc33c045c99d84b82069ae3dece891c8`; screenshot artifact `15992193885`.
+- Android workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) is on source commit `aed45408145c43a1796b295ea80d238a8b193352`; all steps through local speech autolinking and the appearance regression have passed, while Gradle APK assembly/upload remains in progress.
+- FE-UX-18 / BL-49 remains IN PROGRESS until Android workflow completion. Native theme lifecycle, restart and TalkBack checks remain deferred under AND-23.
