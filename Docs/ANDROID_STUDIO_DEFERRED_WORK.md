@@ -1,19 +1,19 @@
 # SpeakBuddy — Android Studio and device-only deferred work log
 
-**Updated:** 5 December 2026
+**Updated:** 6 December 2026
 **Branch:** feat/android-frontend-foundation
 **Purpose:** Keep Android Studio, emulator and physical-device acceptance tasks out of the active source-development queue. Source implementation, automated tests and GitHub CI continue independently.
 
 ## Current build available for later device testing
 
-- Latest completed workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464
-- Result: SUCCESS (TypeScript, ESLint, all configured regression suites, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload).
-- Artifact: `speakbuddy-android-debug` (artifact ID `15943411074`, 58,903,660 bytes).
-- Source commit: `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38` (FE-UX-07/08/09 verified source head).
-- Artifact archive digest: `sha256:b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`.
-- Artifact expiry: 12 December 2026 at 16:53:51 UTC.
+- Latest completed workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986
+- Result: SUCCESS (65 numbered steps: TypeScript, ESLint, configured regression suites including local reminders, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload).
+- Artifact: `speakbuddy-android-debug` (artifact ID `15945285473`, 59,667,020 bytes).
+- Source commit: `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` (FE-UX-10 local daily reminder source and TypeScript correction).
+- Artifact archive digest: `sha256:5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`.
+- Artifact expiry: 12 December 2026 at 17:43:13 UTC.
 - Application ID: `com.speakbuddy.app`.
-- CI build and artifact upload are verified. Local installation, cold launch and real-device behaviour are not.
+- CI build and artifact upload are verified. Local installation, cold launch, real notification delivery and physical-device behaviour are not.
 - Execution instructions: `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
 
 ## Deferred Android Studio / SDK / emulator / physical-device tasks
@@ -65,7 +65,7 @@ The active development queue must not pause for AND-01 through AND-14. Continue 
 
 ## AND-18 — FE-UX-10 local notification acceptance
 
-**Status:** DEFERRED — source implementation is committed; wait for the successful FE-UX-10 CI workflow and use its matching APK.
+**Status:** DEFERRED — FE-UX-10 CI passed; use artifact `15945285473` from workflow `47547477986` for device acceptance.
 
 | ID | Check | Required environment | Status | Evidence to record |
 |---|---|---|---|---|
