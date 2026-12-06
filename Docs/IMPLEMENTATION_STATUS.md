@@ -926,3 +926,11 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Browser smoke is intentionally limited to DB-independent Welcome/Privacy interactions and responsive overflow checks.
 - Attempting to open onboarding in the web runtime displayed the app's safe local learner-data storage error. The current Expo web SQLite runtime is therefore not accepted as a persisted profile test environment.
 - Profile preference persistence remains covered by repository/application transaction and rollback tests; route/UI contracts are in Android CI. End-to-end local persistence, save/cancel, Back and accessibility remain AND-22 physical/emulator checks.
+
+
+## FE-UX-14 validation hardening — 6 December 2026
+
+- Profile preference writes now validate non-`other` language codes against the onboarding language allowlist, rather than accepting any syntactically valid two/three-letter code.
+- Existing English-only language display names and current localized labels are both accepted for supported codes, preserving backward compatibility for saved profiles.
+- Added regression cases for unsupported codes, mismatched language names, localized labels, legacy names and learner-entered `other` values.
+- Existing transaction, rollback, onboarding-completion and diagnostic-preservation rules are unchanged.

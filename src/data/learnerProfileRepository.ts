@@ -7,6 +7,7 @@ import {
   deadlines,
   isOnboardingDraftComplete,
   learningGoals,
+  nativeLanguages,
 } from './onboarding';
 import { getDatabase } from './database';
 import { parsePersistedLearnerProfileRow } from './learnerProfileValidator';
@@ -38,10 +39,13 @@ function isValidLearnerPreferences(draft: OnboardingDraft): boolean {
     draft.goalDetail.length <= 500 &&
     language &&
     typeof language.code === 'string' &&
-    (language.code === 'other' || /^[a-z]{2,3}$/.test(language.code)) &&
     typeof language.name === 'string' &&
     language.name.trim().length >= 2 &&
-    language.name.length <= 100,
+    language.name.length <= 100 &&
+    (language.code === 'other' || nativeLanguages.some((option) =>
+      option.code === language.code &&
+      (option.name === language.name || option.name.split(' · ')[0] === language.name)
+    )),
   );
 }
 

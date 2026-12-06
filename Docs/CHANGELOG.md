@@ -280,3 +280,9 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Playwright remains scoped to DB-independent Welcome/Privacy interactions, accessible control names and responsive horizontal-overflow checks at phone/tablet/desktop sizes, with screenshot artifacts.
 - An attempted web onboarding/profile E2E reached the app's local learner-data storage error when the web SQLite runtime opened the database. This runtime is not accepted as evidence for persisted profile editing.
 - Profile editing remains covered by SQLite repository transaction/rollback and UI contract suites in Android CI. Full persisted onboarding/profile edit save/cancel and accessibility behavior remains an Android device/emulator gate under AND-22.
+
+
+## 2026-12-06 — Profile language allowlist validation
+
+- Tightened profile editing to accept only onboarding-supported built-in language codes; preserve localized and legacy English labels for existing learners.
+- Added rejection coverage for unsupported codes and mismatched names, plus acceptance coverage for supported labels and Other-language input.

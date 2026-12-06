@@ -48,6 +48,10 @@ function loadRepository(database) {
           deadlines: ['asap', 'one_month', 'three_months', 'six_months', 'none'].map((value) => ({ value })),
           dailyMinutesOptions: [5, 10, 15, 20, 30],
           comfortOptions: ['not_speaking', 'words_only', 'simple_sentences', 'short_conversation', 'hesitant', 'comfortable'].map((value) => ({ value })),
+          nativeLanguages: [
+            { code: 'hi', name: 'Hindi · हिन्दी' },
+            { code: 'mr', name: 'Marathi · मराठी' },
+          ],
         };
       }
       throw new Error('Unexpected import: ' + id);
@@ -150,6 +154,21 @@ test('refuses to edit when no completed learner profile exists', async () => {
   }
 });
 
+test('accepts allowlisted language codes with localized or legacy English labels', async () => {
+  for (const nativeLanguage of [
+    { code: 'hi', name: 'Hindi' },
+    { code: 'hi', name: 'Hindi · हिन्दी' },
+    { code: 'mr', name: 'Marathi' },
+    { code: 'mr', name: 'Marathi · मराठी' },
+    { code: 'other', name: 'Konkani' },
+  ]) {
+    const database = createDatabase();
+    const repository = loadRepository(database)(async () => database);
+    await repository.updateLearnerPreferences({ ...validDraft, nativeLanguage });
+    assert.equal(database.getRow().native_language_code, nativeLanguage.code);
+  }
+});
+
 test('rejects invalid values before opening the database', async () => {
   let connectionCount = 0;
   const database = createDatabase();
@@ -160,6 +179,8 @@ test('rejects invalid values before opening the database', async () => {
     { ...validDraft, dailyMinutes: 12 },
     { ...validDraft, speakingComfort: 'unknown' },
     { ...validDraft, nativeLanguage: { code: 'other', name: ' ' } },
+    { ...validDraft, nativeLanguage: { code: 'xx', name: 'Unknown' } },
+    { ...validDraft, nativeLanguage: { code: 'hi', name: 'Unrelated language label' } },
     { ...validDraft, goalDetail: 'x'.repeat(501) },
   ];
   for (const invalid of invalidDrafts) {

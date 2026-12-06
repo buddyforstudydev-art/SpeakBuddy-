@@ -16,7 +16,7 @@ The current `/plan` route contains a fixed sample outline, not a generated or pe
 ### Editing behaviour
 
 - Expose a five-step, pre-populated editor from Profile and Settings → Learning.
-- Validate goal, deadline, daily-minute value, speaking-comfort enum, native-language code/name and optional goal-detail length against the existing onboarding model.
+- Validate goal, deadline, daily-minute value, speaking-comfort enum, native-language code/name and optional goal-detail length against the existing onboarding model. Built-in language codes must come from the onboarding allowlist; the localized label or its legacy English name is accepted for backward compatibility. 'other' accepts a learner-entered name.
 - Keep draft changes in screen memory until the learner selects Save. Back/Cancel discards unsaved draft values without writing.
 - Save all five preference dimensions to the existing learner-profile row in one SQLite transaction.
 - Preserve `onboarding_completed`, `onboarding_completed_at`, `diagnostic_status` and `created_at`. An edit must never return a learner to first-launch onboarding or erase diagnostic history.
