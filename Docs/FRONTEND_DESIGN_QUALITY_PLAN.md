@@ -63,6 +63,7 @@ Each workstream must have a branch checklist entry before implementation, focuse
 | Revision | Date | Change |
 |---|---|---|
 | 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |\n| 0.3 | 4 December 2026 | Recorded FE-UX-01 automated verification and opened FE-UX-02 navigation/header refinement. |\n| 0.4 | 4 December 2026 | Recorded FE-UX-02 shared tab-header and navigation-shell source implementation; CI pending. |\n| 0.5 | 6 December 2026 | Recorded the device-local appearance preference extension and its automated verification/device-acceptance boundary. |
+| 0.6 | 6 December 2026 | Added the FE-UX-19 rendered route accessibility/responsive acceptance matrix and recorded the browser pass plus four corrected defects. |
 
 
 ## FE-UX-01 verification record — 4 December 2026
@@ -149,3 +150,20 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [TESTED — SOURCE] Appearance repository, migration, provider and settings contracts are registered in Android foundation CI; their focused step passed in workflow 47660609731.
 - [IN PROGRESS — ANDROID CI] The same Android workflow is still completing Gradle APK assembly/upload.
 - [DEFERRED — DEVICE] Android OS theme-change, override, restart, TalkBack, contrast and large-font validation remain AND-23.
+
+## FE-UX-19 — Route-level browser acceptance — 6 December 2026
+
+**Scope:** Add rendered browser verification for existing learner routes not covered by the original first-launch/tab/profile smoke journey. This is a QA and defect-correction task, not a new UI feature or visual redesign.
+
+**[TESTED — BROWSER]** Workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) completed SUCCESS with 12/12 steps on source commit `8e5dcb12806f8772744ebc1691c58f190b8236af`. The route matrix covered 23 learner routes at 390×844 and six representative screens at 768×1024 and 1280×900. Configured axe WCAG 2.2 A/AA, runtime-error and horizontal-overflow checks passed. Artifact `speakbuddy-web-ui-smoke`, ID `15992952661`, expires 13 December 2026 at 14:51:44 UTC.
+
+**Corrections driven by observed failures:**
+- Light-theme violet changed from `#6250D0` to `#5F4CC8` after a 4.29:1 result on nested Role-play surface `#DFDCD8`; the observed ratio is now approximately 4.58:1.
+- Shared `OptionCard` radio semantics now expose explicit `aria-checked` and checked/selected state, with accessibility and layout source contracts.
+- Daily Reminder switch now exposes explicit `aria-checked` alongside native checked/disabled state.
+- Light-theme success changed from `#117547` to `#0F6B41` after Pack Manager nested-surface contrast measured 4.19:1; the corrected result is approximately 4.80:1. The theme regression covers success on the nested surface.
+
+Axe rules were not weakened. These browser results do not imply Android TalkBack, keyboard focus, OS theme lifecycle, 200% font scaling or device acceptance.
+
+**[IN PROGRESS — ANDROID CI]** Workflow [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) passed the registered regression suite and Android/web exports, Prebuild and native speech-module autolinking, and is assembling the debug APK. Artifact upload is pending.
+
