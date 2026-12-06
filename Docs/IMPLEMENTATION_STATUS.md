@@ -989,7 +989,7 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 
 ## FE-UX-19 — Route-level browser accessibility and responsive acceptance (6 December 2026)
 
-**Status:** IN PROGRESS. **Tracking:** BL-50.
+**Status:** IN PROGRESS — browser route coverage TESTED; Android CI/APK verification pending. **Tracking:** BL-50.
 
 - [TESTED — SOURCE AUDIT] Confirmed the existing browser journey covers Welcome/Privacy, onboarding and diagnostic deferral, the five learner tab roots, Profile edit/save/cancel, and Settings → Appearance; detailed lesson, speaking, vocabulary review, skill-detail, reminder, Pack Manager and other Settings routes were not all included in rendered axe scans.
 - [IMPLEMENTED — NOT VERIFIED] Added a reusable route audit to `scripts/test-ui-smoke.mjs` after learner onboarding. It navigates 23 existing secondary learner routes and checks rendered heading availability, runtime exceptions, configured axe WCAG 2.2 A/AA rules and horizontal overflow at 390×844.
@@ -997,5 +997,6 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - [IN PROGRESS — WEB CI] Workflow [47662487019](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47662487019) is re-running the expanded route matrix after fixing the reproduced role-play contrast and shared-radio checked-state failures.
 - [QUEUED — ANDROID CI] Workflow [47661891043](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891043) is the current-head Android foundation build. CI is not device acceptance.
 - [IMPLEMENTED — NOT VERIFIED] The first route scan exposed two defects: small violet text on a nested Role-play surface failed contrast at 4.29:1, and shared Grammar/lesson answer radio options lacked explicit checked state. Light violet was adjusted to #5F4CC8 with a nested-surface regression; OptionCard now exposes aria-checked and checked state with a strengthened accessibility contract.
-- [OPEN] Fix only further defects that the expanded browser checks reproduce. Keep all existing deterministic preview and unavailable-state boundaries.
+- [TESTED — BROWSER] Three reproduced issues were corrected: Role-play violet contrast, shared OptionCard radio checked state, and Daily Reminder switch aria-checked; a fourth Pack Manager success-contrast issue was corrected through the shared light success token. The final route audit is green with axe unchanged.
+- [IN PROGRESS — ANDROID] Await full Android foundation workflow and APK artifact; no device acceptance inferred.
 - [DEFERRED — DEVICE] TalkBack, hardware Back, keyboard, tablet/foldable and 200% font-scale acceptance stays in AND-01–AND-23.
