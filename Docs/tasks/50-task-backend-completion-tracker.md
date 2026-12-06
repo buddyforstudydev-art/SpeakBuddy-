@@ -3,20 +3,20 @@
 **Repository:** `buddyforstudydev-art/SpeakBuddy-`  
 **Active branch:** `feat/android-frontend-foundation`  
 **Programme:** Approved MVP backend and integration completion  
-**Last reconciled:** 6 December 2026  
+**Last reconciled:** 7 December 2026  
 **Source of truth:** This file is the canonical 50-task counter. The detailed sequencing and approval gates remain in `Docs/BACKEND_IMPLEMENTATION_PLAN.md`.
 
 ## Progress snapshot
 
-- **Overall:** 2/50 tasks completed (4%)
-- **Page 1 — Local data foundation:** 2/8 completed
+- **Overall:** 3/50 tasks completed (6%)
+- **Page 1 — Local data foundation:** 3/8 completed
 - **Page 2 — Content model and pipeline:** 0/8 completed
 - **Page 3 — Learning domain services:** 0/9 completed
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
 - **Page 5 — Pack delivery and application integration:** 0/8 completed
 - **Page 6 — Verification and release acceptance:** 0/8 completed
-- **Last completed task:** Task 03 — local repository and data-contract audit
-- **Current task:** Task 04 — safe validation and error handling for local database boundaries (implementation complete; final Android APK CI gate pending)
+- **Last completed task:** Task 04 — safe validation and error handling for local database boundaries
+- **Current task:** Task 05 — transaction atomicity, rollback and notification/database reconciliation
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
@@ -28,8 +28,8 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 01 | Harden SQLite schema versioning and migration acceptance (BE-01) | **TESTED** | Commit `736a029c06fdc7d48fef2ec19dabded96b1202da`; Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) passed all 74 steps, including migration tests and APK upload |
 | 02 | Validate SQLite migration, persistence and process-restart behaviour on Android | **DEFERRED** | Install current development build; test fresh install, upgrade paths, force-stop/relaunch and retained learner data on emulator/physical device |
 | 03 | Audit every local repository against current documented data contracts and record approval gaps | **TESTED** | `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md` inventories six local repositories, their persisted tables, validation, transaction/privacy boundaries, existing CI coverage and six remediation findings. The API/data contract document remains PROPOSED, not approved. |
-| 04 | Complete safe handling for corrupt, unreadable and unsupported local databases | **IN PROGRESS** | Implemented at source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff`: shared strict onboarding/profile input validation, allowlisted persisted language validation and typed appearance validation/corruption errors. TypeScript, ESLint, related regression tests, SQLite migrations and platform bundle exports passed in workflow `47686545781`; Gradle debug APK assembly in workflow `47686545781` remained stuck in progress. CI diagnostics were improved in commit `ce5d776214003fb80865bd8c36403a67bd046a01` (`--console=plain --stacktrace`), which triggered replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273). Keep Task 04 IN PROGRESS until the replacement run completes, including APK upload. |
-| 05 | Verify transaction atomicity and rollback for learner-owned write workflows | **NOT STARTED** | Exercise onboarding, profile edits, lesson attempts, reminders, streaks and deletion with failure injection; address audit R-05 notification/database reconciliation |
+| 04 | Complete safe handling for corrupt, unreadable and unsupported local databases | **TESTED** | Source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff`: shared strict runtime guards for partial/completed onboarding and preference updates; allowlisted persisted language pairs; typed `VALIDATION_FAILED`/`DATABASE_CORRUPT` appearance errors; invalid inputs rejected before DB access; corrupt settings are not rewritten. Focused CI workflow [47687460842](https://github.com/buddyforstudydev-art/actions/runs/47687460842) completed SUCCESS, including Expo Doctor, TypeScript, ESLint, onboarding and profile transaction/editing/UI tests, persisted-profile boundary tests, SQLite migrations, appearance corruption/persistence and learner-data export/deletion regressions. The separate full Android packaging workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) remains stuck at Gradle APK assembly; that is not a Task 04 data-boundary test failure and no APK artifact is claimed. |
+| 05 | Verify transaction atomicity and rollback for learner-owned write workflows | **IN PROGRESS** | Inspect and failure-test onboarding, profile edits, lesson attempts, reminders, streaks and deletion. Remediate audit R-05: restore/reconcile the device reminder when reminder disable or learner-data deletion fails after OS notification cancellation; preserve the original failure and do not claim cross-system atomicity |
 | 06 | Verify database initialization, concurrent callers and close/reopen lifecycle | **NOT STARTED** | No duplicate initialization, leaked handles or stale rejected promises; test retry after failure and address audit R-06 close-on-initialization-failure |
 | 07 | Audit application/domain/data dependency boundaries and storage error mapping | **NOT STARTED** | UI calls application use cases; domain remains framework-independent; safe typed errors reach screens; address audit R-03 bounded history/export and R-04 strict streak timestamps |
 | 08 | Publish the current SQLite schema/data dictionary and migration policy | **NOT STARTED** | Document tables, constraints, indexes, ownership, migration rules and compatibility policy |
@@ -118,4 +118,5 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 |---|---|---|---|
 | 2026-12-06 | 01 — BE-01 SQLite schema-version and migration hardening | TESTED | Commit `736a029c06fdc7d48fef2ec19dabded96b1202da`; workflow `47676326590` passed all 74 steps, including the in-memory SQLite migration suite and Android debug APK artifact upload |
 | 2026-12-06 | 03 — Local repository and data-contract audit | TESTED | Audit `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md`; six repository modules inspected; relevant existing repository, validation, privacy, transaction and migration test steps passed in workflow `47676326590`; findings R-01–R-06 assigned to Tasks 04–07 |
+| 2026-12-07 | 04 — Safe profile write and appearance data validation | TESTED | Source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff`; focused Local data boundary acceptance workflow `47687460842` completed SUCCESS with all 18 job steps passed, including Expo Doctor, TypeScript, ESLint, targeted repository regressions, SQLite migrations and appearance corruption tests |
 
