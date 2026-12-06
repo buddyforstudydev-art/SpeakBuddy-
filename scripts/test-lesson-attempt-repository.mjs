@@ -61,6 +61,10 @@ class MemoryDatabase {
     return rows.map((row) => ({ snapshot_json: row.snapshot_json }));
   }
 
+  async *getEachAsync(sql) {
+    for (const row of await this.getAllAsync(sql)) yield row;
+  }
+
   async *getEachAsync(sql, ...params) {
     for (const row of await this.getAllAsync(sql, ...params)) yield row;
   }
@@ -320,6 +324,56 @@ test('resumable and materialized full-history reads reject overflow rather than 
   };
   const allHistoryRepository = createLessonAttemptRepository(async () => allHistoryDatabase);
   await assert.rejects(allHistoryRepository.listAllAttempts(), (error) =>
+    error.code === 'DATABASE_READ_FAILED' &&
+    error.safeMessageKey === 'storage.lessonAttemptHistoryLimitExceeded');
+});
+
+
+test('streams complete attempt history through getEachAsync without materializing getAllAsync rows', async () => {
+  const { repository, database } = setup();
+  await repository.startAttempt({ ...definition, attemptId: 'stream-a' });
+  await repository.startAttempt({ ...definition, attemptId: 'stream-b', startedAt: '2026-12-05T10:01:00Z' });
+
+  const originalGetAll = database.getAllAsync.bind(database);
+  let allReads = 0;
+  database.getAllAsync = async (...args) => {
+    allReads += 1;
+    return originalGetAll(...args);
+  };
+
+  const streamed = [];
+  for await (const snapshot of repository.iterateAllAttempts()) {
+    streamed.push(snapshot.attemptId);
+  }
+  assert.deepEqual(streamed, ['stream-b', 'stream-a']);
+  assert.equal(allReads, 0, 'streaming history must use SQLite getEachAsync directly');
+});
+
+test('resumable and full-history reads reject overflow instead of silently truncating', async () => {
+  const valid = domain.startLessonAttempt(definition);
+  const row = { snapshot_json: JSON.stringify(valid) };
+
+  const resumableRepository = createLessonAttemptRepository(async () => ({
+    async getAllAsync(sql, limit) {
+      assert.match(sql, /WHERE status IN/);
+      assert.match(sql, /LIMIT \?/);
+      assert.equal(limit, 101);
+      return Array.from({ length: 101 }, () => row);
+    },
+  }));
+  await assert.rejects(resumableRepository.listResumableAttempts(), (error) =>
+    error.code === 'DATABASE_READ_FAILED' &&
+    error.safeMessageKey === 'storage.lessonAttemptHistoryLimitExceeded');
+
+  const historyRepository = createLessonAttemptRepository(async () => ({
+    async getAllAsync(sql, limit) {
+      assert.doesNotMatch(sql, /WHERE status IN/);
+      assert.match(sql, /LIMIT \?/);
+      assert.equal(limit, 5001);
+      return Array.from({ length: 5001 }, () => row);
+    },
+  }));
+  await assert.rejects(historyRepository.listAllAttempts(), (error) =>
     error.code === 'DATABASE_READ_FAILED' &&
     error.safeMessageKey === 'storage.lessonAttemptHistoryLimitExceeded');
 });
