@@ -108,6 +108,20 @@ async function assertAccessible(page, label) {
   assert.equal(details.length, 0, label + ' accessibility violations: ' + JSON.stringify(details));
 }
 
+async function assertAppearanceSurface(page, mode, label) {
+  const background = mode === 'dark' ? 'rgb(10, 12, 18)' : 'rgb(247, 244, 238)';
+  const available = await page.evaluate((expected) => (
+    Array.from(document.querySelectorAll('div')).some((element) => (
+      getComputedStyle(element).backgroundColor === expected
+    ))
+  ), background);
+  assert.equal(
+    available,
+    true,
+    label + ' did not apply the ' + mode + ' theme surface (' + background + ')',
+  );
+}
+
 async function assertNoHorizontalOverflow(page, label) {
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -339,7 +353,18 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       await page.waitForFunction((label) => (
         document.querySelector('[aria-label="' + label + '"]')?.getAttribute('aria-checked') === 'true'
       ), choice + ' theme', { timeout: 10000 });
+      if (choice === 'Dark' || choice === 'Light') {
+        await assertAppearanceSurface(page, choice.toLowerCase(), choice + ' Appearance setting');
+      }
     }
+    const followsDarkSystem = await page.evaluate(() => (
+      window.matchMedia('(prefers-color-scheme: dark)').matches
+    ));
+    await assertAppearanceSurface(
+      page,
+      followsDarkSystem ? 'dark' : 'light',
+      'System Appearance setting',
+    );
 
     await page.screenshot({
       path: join(output, 'learner-appearance-system-390x844.png'),
