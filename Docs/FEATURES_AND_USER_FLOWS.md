@@ -204,3 +204,12 @@ The flows in Sections 2–9 describe intended MVP product behaviour. The table b
 - Search and empty states remain consistent. Selection falls back to the first filtered word if the active selection is no longer in the result set.
 - This is a presentation change only; no review, pronunciation, progress or mastery is saved.
 
+
+
+## 16. Combined frontend implementation and CI status — 6 December 2026
+
+- FE-UX-11–FE-UX-15 are implemented and passed their registered automated tests on branch head `6ef917367e80e6e62f4523f945af4458fa145bf1`; Android workflow 47629933249 passed including debug APK assembly and upload.
+- Browser smoke workflow 47629933155 passed DB-independent Welcome/Privacy and responsive overflow/runtime/accessibility-control checks at phone/tablet/desktop widths; screenshots are artifact 15979287647. It does not exercise web SQLite persistence.
+- The five learner tabs, profile edit route, local privacy controls, reminder, streak, vocabulary responsive master/detail and learner lesson/practice sample flows are source-complete at the current automated CI scope.
+- Physical Android tests remain open for SQLite migration/restart, notifications, export/delete, keyboard, resizing, fold/unfold, TalkBack and large fonts (AND-19–AND-22).
+- Production STT/TTS/VAD/LLM, pronunciation assessment, validated diagnostic/CEFR placement, approved curriculum/content packs, adaptive planning, Phase 2 Debate/Group Discussion and iOS remain gated or deferred. A debug APK build does not close those dependencies.

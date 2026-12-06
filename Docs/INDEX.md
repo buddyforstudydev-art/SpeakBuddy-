@@ -65,3 +65,9 @@
 
 ## Current active frontend task
 - `tasks/feat-android-frontend-foundation.md` — FE-UX-14 editable device-local learner preferences; full CI and physical Android acceptance pending.
+
+
+## Latest CI evidence — 6 December 2026
+- Android workflow `47629933249` passed on branch head `6ef917367e80e6e62f4523f945af4458fa145bf1`; debug APK artifact `15979602894`.
+- Browser workflow `47629933155` passed; responsive UI screenshot artifact `15979287647`.
+- FE-UX-11–FE-UX-15 and BL-23–BL-26 are TESTED at automated CI scope. Physical Android acceptance remains deferred under AND-19–AND-22.

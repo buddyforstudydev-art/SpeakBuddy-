@@ -1337,19 +1337,19 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-11 — Local practice streak and weekly recovery
 
-**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android device acceptance have not yet passed.
+**Status:** TESTED in automated CI (6 December 2026); Android physical-device acceptance remains DEFERRED. Full CI and Android device acceptance have not yet passed.
 
 **Decision record:** `Docs/DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md`
 
 ### Ordered implementation checklist
 1. [DECIDED] Use one completed required activity in an approved, versioned lesson as a qualifying day. Exclude sample previews, app opens, reminders and unpersisted interactions.
-2. [IMPLEMENTED — NOT VERIFIED] Capture local calendar date and IANA time zone at activity completion; keep historical dates stable after later time-zone changes.
-3. [IMPLEMENTED — NOT VERIFIED] Add SQLite schema v4 for an idempotent activity ledger and one-recovery-per-ISO-week table, with runtime validation and non-destructive corrupt-row handling.
-4. [IMPLEMENTED — NOT VERIFIED] Record a qualifying activity in the same SQLite transaction as its accepted lesson-attempt event. Only required completed activities from the approved-version namespace qualify.
-5. [IMPLEMENTED — NOT VERIFIED] Derive current/longest continuity, actual practice days and recovery days separately. Read the full local date history so longest streak is not silently truncated.
-6. [IMPLEMENTED — NOT VERIFIED] Add the Progress consistency card, explicit no-qualifying-activity state and an on-demand weekly recovery action. Keep competency areas marked NOT YET MEASURED.
-7. [IMPLEMENTED — NOT VERIFIED] Add domain, timezone, week-boundary, eligibility, no-chaining, repository, service and UI-contract regression tests; register `test:streaks` in Android foundation CI.
-8. [IN PROGRESS] Pass Expo Doctor, TypeScript, ESLint, the full configured regression suite, Android/web exports, Expo Prebuild, native module autolinking, Gradle APK assembly and artifact upload. Record exact successful run and artifact before marking TESTED.
+2. [TESTED — AUTOMATED CI] Capture local calendar date and IANA time zone at activity completion; keep historical dates stable after later time-zone changes.
+3. [TESTED — AUTOMATED CI] Add SQLite schema v4 for an idempotent activity ledger and one-recovery-per-ISO-week table, with runtime validation and non-destructive corrupt-row handling.
+4. [TESTED — AUTOMATED CI] Record a qualifying activity in the same SQLite transaction as its accepted lesson-attempt event. Only required completed activities from the approved-version namespace qualify.
+5. [TESTED — AUTOMATED CI] Derive current/longest continuity, actual practice days and recovery days separately. Read the full local date history so longest streak is not silently truncated.
+6. [TESTED — AUTOMATED CI] Add the Progress consistency card, explicit no-qualifying-activity state and an on-demand weekly recovery action. Keep competency areas marked NOT YET MEASURED.
+7. [TESTED — AUTOMATED CI] Add domain, timezone, week-boundary, eligibility, no-chaining, repository, service and UI-contract regression tests; register `test:streaks` in Android foundation CI.
+8. [TESTED] Pass Expo Doctor, TypeScript, ESLint, the full configured regression suite, Android/web exports, Expo Prebuild, native module autolinking, Gradle APK assembly and artifact upload. Record exact successful run and artifact before marking TESTED.
 9. [DEFERRED] Run AND-19a–AND-19f on representative Android hardware/emulator, including SQLite migration/restart, timezone/DST and accessibility. Do not mark device checks TESTED from CI.
 
 ### Acceptance criteria
@@ -1367,18 +1367,18 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-12 — Local learner data export and deletion
 
-**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android device acceptance are pending.
+**Status:** TESTED in automated CI (6 December 2026); Android physical-device acceptance remains DEFERRED. Full CI and Android device acceptance are pending.
 
 **Privacy decision:** `Docs/DECISIONS/ADR-004-local-learner-data-export-and-deletion.md`
 
 ### Ordered implementation checklist
 1. [DECIDED] Export only the actual local MVP inventory: learner profile, lesson attempt/activity metadata, reminder enabled/time, practice dates/time zones and protected rest-day records. No cloud account, audio, transcripts, typed answers or credentials exist in this export.
-2. [IMPLEMENTED — NOT VERIFIED] Read all locally persisted lesson attempts, not just the recent-history limit.
-3. [IMPLEMENTED — NOT VERIFIED] Build a versioned JSON export with explicit field allowlisting, internal identifiers removed and a 2 MB share-payload bound.
-4. [IMPLEMENTED — NOT VERIFIED] Show included data categories/counts before opening Android's native share sheet. The app does not upload the export; the learner chooses a share destination.
-5. [IMPLEMENTED — NOT VERIFIED] Require destructive confirmation; cancel the local notification before deleting learner records; delete attempts/events, streaks/rest days, reminder settings and profile in one SQLite transaction. Preserve DB schema, app install and separately managed content.
-6. [IMPLEMENTED — NOT VERIFIED] Add regression coverage for export allowlisting/counts, internal-ID exclusion, size limit, cancellation-before-delete, failure safety, table ownership and UI confirmation.
-7. [IN PROGRESS] Pass full CI including typecheck, lint, all regressions, Android/web exports and native APK packaging.
+2. [TESTED — AUTOMATED CI] Read all locally persisted lesson attempts, not just the recent-history limit.
+3. [TESTED — AUTOMATED CI] Build a versioned JSON export with explicit field allowlisting, internal identifiers removed and a 2 MB share-payload bound.
+4. [TESTED — AUTOMATED CI] Show included data categories/counts before opening Android's native share sheet. The app does not upload the export; the learner chooses a share destination.
+5. [TESTED — AUTOMATED CI] Require destructive confirmation; cancel the local notification before deleting learner records; delete attempts/events, streaks/rest days, reminder settings and profile in one SQLite transaction. Preserve DB schema, app install and separately managed content.
+6. [TESTED — AUTOMATED CI] Add regression coverage for export allowlisting/counts, internal-ID exclusion, size limit, cancellation-before-delete, failure safety, table ownership and UI confirmation.
+7. [TESTED] Pass full CI including typecheck, lint, all regressions, Android/web exports and native APK packaging.
 8. [DEFERRED] Run Android share-sheet, cancellation, transaction rollback, reminder cancellation/relaunch, TalkBack and large-font tests (AND-20a–AND-20f).
 
 ### Acceptance criteria
@@ -1393,16 +1393,16 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-13 — Responsive tablet/foldable navigation and reading width
 
-**Status:** IMPLEMENTED — NOT VERIFIED. CI and real device/window testing pending.
+**Status:** TESTED in automated CI (6 December 2026); Android physical-device acceptance remains DEFERRED. CI and real device/window testing pending.
 
 ### Ordered implementation checklist
 1. [DECIDED] Preserve bottom tabs for compact phone windows and use a left material navigation rail at 768dp and wider.
-2. [IMPLEMENTED — NOT VERIFIED] Use `useWindowDimensions` so the navigation position follows live window-size changes.
-3. [IMPLEMENTED — NOT VERIFIED] Use a 216dp rail with labels beside icons and maintain the five existing route names/order.
-4. [IMPLEMENTED — NOT VERIFIED] Constrain shared learner screen content to a 960dp maximum width; use 20dp phone gutters and 32dp wide-window gutters.
-5. [IMPLEMENTED — NOT VERIFIED] Allow default orientation so Android landscape and foldable postures can be represented.
-6. [IMPLEMENTED — NOT VERIFIED] Add responsive-layout unit/contract coverage and register it in Android foundation CI.
-7. [IN PROGRESS] Pass typecheck, lint, responsive and full regression suites, Android/web exports and native APK packaging.
+2. [TESTED — AUTOMATED CI] Use `useWindowDimensions` so the navigation position follows live window-size changes.
+3. [TESTED — AUTOMATED CI] Use a 216dp rail with labels beside icons and maintain the five existing route names/order.
+4. [TESTED — AUTOMATED CI] Constrain shared learner screen content to a 960dp maximum width; use 20dp phone gutters and 32dp wide-window gutters.
+5. [TESTED — AUTOMATED CI] Allow default orientation so Android landscape and foldable postures can be represented.
+6. [TESTED — AUTOMATED CI] Add responsive-layout unit/contract coverage and register it in Android foundation CI.
+7. [TESTED] Pass typecheck, lint, responsive and full regression suites, Android/web exports and native APK packaging.
 8. [DEFERRED] Validate actual tablet/foldable resizing, split-screen, fold/unfold, landscape, TalkBack and 200% font scale using Android hardware/emulator (AND-21a–AND-21c).
 
 ### Acceptance criteria
@@ -1416,19 +1416,19 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-14 — Editable device-local learner preferences
 
-**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android device acceptance are pending.
+**Status:** TESTED in automated CI (6 December 2026); Android physical-device acceptance remains DEFERRED. Full CI and Android device acceptance are pending.
 
 **Decision record:** `Docs/DECISIONS/ADR-005-learner-preference-editing.md`
 
 ### Ordered implementation checklist
 1. [DECIDED] Allow edits to the existing five saved onboarding dimensions: goal/optional detail, deadline, daily minutes, native language and self-reported speaking comfort.
-2. [IMPLEMENTED — NOT VERIFIED] Add a dedicated five-step editor, prefilled from the persisted local profile and reachable from Profile and Settings → Learning.
-3. [IMPLEMENTED — NOT VERIFIED] Validate all values against the current onboarding enums and language allowlist, accepting localized labels plus legacy English names for existing profiles; validate Other-language text and bounded optional goal detail before opening SQLite.
-4. [IMPLEMENTED — NOT VERIFIED] Update the existing learner row in a single SQLite transaction. Preserve `onboarding_completed`, `onboarding_completed_at`, `diagnostic_status` and `created_at`.
-5. [IMPLEMENTED — NOT VERIFIED] Keep draft changes in screen-local state until Save; Cancel/back discards the draft. After save, return to the route that opened the editor.
+2. [TESTED — AUTOMATED CI] Add a dedicated five-step editor, prefilled from the persisted local profile and reachable from Profile and Settings → Learning.
+3. [TESTED — AUTOMATED CI] Validate all values against the current onboarding enums and language allowlist, accepting localized labels plus legacy English names for existing profiles; validate Other-language text and bounded optional goal detail before opening SQLite.
+4. [TESTED — AUTOMATED CI] Update the existing learner row in a single SQLite transaction. Preserve `onboarding_completed`, `onboarding_completed_at`, `diagnostic_status` and `created_at`.
+5. [TESTED — AUTOMATED CI] Keep draft changes in screen-local state until Save; Cancel/back discards the draft. After save, return to the route that opened the editor.
 6. [DECIDED] Do not automatically rebuild a plan, rerun diagnostic or change CEFR/proficiency. The current plan is a sample; a future approved planner must expose a separate explicit rebuild action.
-7. [IMPLEMENTED — NOT VERIFIED] Add repository transaction/rollback, invalid value, incomplete profile, UI route and no-auto-recalculation regression coverage to Android CI.
-8. [IN PROGRESS] Pass Expo Doctor, TypeScript, ESLint, all configured regression tests, Android/web exports, Prebuild, native autolinking, APK assembly and artifact upload.
+7. [TESTED — AUTOMATED CI] Add repository transaction/rollback, invalid value, incomplete profile, UI route and no-auto-recalculation regression coverage to Android CI.
+8. [TESTED] Pass Expo Doctor, TypeScript, ESLint, all configured regression tests, Android/web exports, Prebuild, native autolinking, APK assembly and artifact upload.
 9. [DEFERRED] Complete AND-22a–AND-22f on Android hardware/emulator, including save/cancel, Back navigation, profile preservation, TalkBack and large text.
 
 ### Acceptance criteria
@@ -1446,26 +1446,26 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ### Browser smoke boundary
 
-- [IMPLEMENTED — NOT VERIFIED] The separate Playwright workflow covers DB-independent Welcome/Privacy interactions, accessible control labels, browser runtime errors and horizontal overflow at phone/tablet/desktop widths; screenshots are retained as an artifact.
+- [TESTED — AUTOMATED CI] The separate Playwright workflow covers DB-independent Welcome/Privacy interactions, accessible control labels, browser runtime errors and horizontal overflow at phone/tablet/desktop widths; screenshots are retained as an artifact.
 - [VERIFICATION LIMIT] The current Expo web SQLite runtime returns a learner-data storage-open error when first-launch onboarding attempts to open the local DB. The browser workflow therefore does not claim to test persisted onboarding/profile editing.
-- [IMPLEMENTED — NOT VERIFIED] Profile editing is covered by SQLite repository transaction/rollback tests and UI route/contract tests in Android CI.
+- [TESTED — AUTOMATED CI] Profile editing is covered by SQLite repository transaction/rollback tests and UI route/contract tests in Android CI.
 - [DEFERRED] Full onboarding/profile save/cancel, SQLite persistence, Back, TalkBack and 200% font behavior must be verified on Android under AND-22a–AND-22f. Do not substitute browser smoke for this device gate.
 
 ## FE-UX-15 — Responsive vocabulary master/detail workspace
 
-**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android tablet/device acceptance are pending.
+**Status:** TESTED in automated CI (6 December 2026); Android physical-device acceptance remains DEFERRED. Full CI and Android tablet/device acceptance are pending.
 
 **Scope:** FE-UX-13 follow-on for the existing vocabulary sample catalogue. This does not expand the approved Core-3000/content scope.
 
 ### Ordered implementation checklist
 1. [DECIDED] Keep the existing phone flow: tap a word to open the dedicated /word/[wordId] screen.
-2. [IMPLEMENTED — NOT VERIFIED] At a window width of 1024dp and wider, present a master list and selected-word detail panel side by side inside the existing Words tab.
-3. [IMPLEMENTED — NOT VERIFIED] At wide widths, select a list item in place and announce the selected state to assistive technology; default to the first filtered result.
-4. [IMPLEMENTED — NOT VERIFIED] Keep the full word-detail route reachable from the detail panel for a consistent deep-link and focused reading experience.
-5. [IMPLEMENTED — NOT VERIFIED] Preserve search/filter behaviour; when the current selection is filtered out, safely show the first remaining result. Empty search continues to use the shared empty state.
-6. [IMPLEMENTED — NOT VERIFIED] Recalculate the layout from live window dimensions when the learner resizes or folds/unfolds the device; no word mastery or completion state is written.
-7. [IMPLEMENTED — NOT VERIFIED] Add width-boundary and UI contract coverage to the existing responsive-layout CI step.
-8. [IN PROGRESS] Pass TypeScript, ESLint, all regression suites, Android/web exports, native Prebuild and APK assembly.
+2. [TESTED — AUTOMATED CI] At a window width of 1024dp and wider, present a master list and selected-word detail panel side by side inside the existing Words tab.
+3. [TESTED — AUTOMATED CI] At wide widths, select a list item in place and announce the selected state to assistive technology; default to the first filtered result.
+4. [TESTED — AUTOMATED CI] Keep the full word-detail route reachable from the detail panel for a consistent deep-link and focused reading experience.
+5. [TESTED — AUTOMATED CI] Preserve search/filter behaviour; when the current selection is filtered out, safely show the first remaining result. Empty search continues to use the shared empty state.
+6. [TESTED — AUTOMATED CI] Recalculate the layout from live window dimensions when the learner resizes or folds/unfolds the device; no word mastery or completion state is written.
+7. [TESTED — AUTOMATED CI] Add width-boundary and UI contract coverage to the existing responsive-layout CI step.
+8. [TESTED] Pass TypeScript, ESLint, all regression suites, Android/web exports, native Prebuild and APK assembly.
 9. [DEFERRED] Verify phone/two-pane transition, selection, scroll, split-screen resizing, TalkBack and 200% font scale on actual Android hardware/emulator (AND-21d–AND-21e).
 
 ### Acceptance criteria
@@ -1477,3 +1477,13 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - The sample catalogue stays labelled as a sample. No pronunciation audio, review dates, retention or mastery are implied.
 - The feature introduces no storage writes, model, backend, permission or telemetry.
 
+
+
+## Automated CI verification closeout — 6 December 2026
+
+- Source branch head: `6ef917367e80e6e62f4523f945af4458fa145bf1`.
+- Android workflow [47629933249](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933249) completed SUCCESS. It passed Expo Doctor/configuration, TypeScript, ESLint, the complete registered regression suite including FE-UX-11 through FE-UX-15, Android/web exports, Prebuild, local native speech module autolinking, Gradle debug APK assembly and artifact upload.
+- Android artifact: `speakbuddy-android-debug`, ID `15979602894`, 59,667,029 bytes, expires 13 December 2026 09:10:39 UTC.
+- Browser workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) completed SUCCESS. It passed web export, Welcome/Privacy interactions at 360/390/768/1280px, overflow/runtime/accessibility-control checks and screenshot upload. Artifact `speakbuddy-web-ui-smoke`, ID `15979287647`, 441,017 bytes, expires 13 December 2026 08:51:44 UTC.
+- FE-UX-11 through FE-UX-15 and BL-23 through BL-26 are TESTED at automated CI/source level only. AND-19 through AND-22 remain DEFERRED pending physical Android/emulator and TalkBack evidence.
+- This verification does not validate live STT/TTS/LLM/VAD, approved curriculum, diagnostic placement, real speech scoring, production adaptive planning, Phase 2 Debate/Group Discussion, or iOS.

@@ -1513,3 +1513,17 @@ The user asked to continue frontend development and delegated product/engineerin
 - An attempted full onboarding/profile journey navigated to the app root storage-error screen because the current Expo web SQLite runtime could not open learner data. This does not establish failure on native Android, where the source of truth is Expo SQLite on the device.
 - Profile editor data correctness remains covered by `test:profile-editing`; route/UI by `test:profile-editing-ui` and learner route registry tests. Persisted Android profile save/cancel, keyboard, restart and TalkBack remain AND-22.
 - Do not reinstate a web profile persistence E2E unless the web SQLite runtime is explicitly implemented and verified.
+
+
+---
+
+# Authoritative continuation update — combined frontend CI closeout (6 December 2026)
+
+- Current source branch head: `6ef917367e80e6e62f4523f945af4458fa145bf1` on `feat/android-frontend-foundation`.
+- Android workflow [47629933249](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933249) completed SUCCESS. Expo Doctor/configuration, TypeScript, ESLint, all registered regression suites (including FE-UX-11–15), Android/web exports, Prebuild, local speech native-module autolinking, Gradle APK assembly and artifact upload all passed.
+- Android debug APK artifact: `speakbuddy-android-debug`, ID `15979602894`, 59,667,029 bytes, expires 13 December 2026 09:10:39 UTC.
+- Browser workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) completed SUCCESS. DB-independent Welcome/Privacy journeys, accessible control checks, horizontal overflow/runtime checks at 360/390/768/1280px and screenshot upload passed. Artifact `speakbuddy-web-ui-smoke`, ID `15979287647`, 441,017 bytes, expires 13 December 2026 08:51:44 UTC.
+- BL-23–BL-26 and BL-45 are TESTED at automated CI scope; FE-UX-11–FE-UX-15 passed their registered test suites. AND-19–AND-22 remain DEFERRED for physical Android/emulator/TalkBack acceptance.
+- Current browser smoke deliberately excludes persisted web SQLite onboarding/profile E2E because the web SQLite runtime cannot open the learner DB. Profile data logic remains covered by Android-targeted repository/application regression tests.
+- Pixel-diff baselines are not implemented. No claim of production STT/TTS/VAD/LLM, approved content, diagnostic/CEFR assessment, production adaptive planner, Phase 2 Debate/Group Discussion or iOS parity.
+- Continue on `feat/android-frontend-foundation`. Do not merge to `main`, deploy, or change branches without explicit user approval.

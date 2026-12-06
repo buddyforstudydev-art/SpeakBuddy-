@@ -364,3 +364,13 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [IMPLEMENTED — NOT VERIFIED] A Playwright journey verifies onboarding persistence, diagnostic deferral, profile loading, edits to all five saved preferences, save/return, preserved diagnostic state and cancel-without-save.
 - [IMPLEMENTED — NOT VERIFIED] The browser journey runs at phone and wide-window sizes and captures profile editor/summary screenshots with overflow and runtime-error checks.
 - [DEFERRED] Physical Android persistence, keyboard, navigation, TalkBack and large-font acceptance remains AND-22a–AND-22f. The web flow does not replace device acceptance.
+
+
+## FE-UX-11 through FE-UX-15 combined verification — 6 December 2026
+
+- [TESTED — CI] Branch head `6ef917367e80e6e62f4523f945af4458fa145bf1` passed Android workflow [47629933249](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933249), including Expo Doctor, TypeScript, ESLint, all registered regressions, Android/web exports, Prebuild, native speech module autolinking, Gradle APK assembly and upload.
+- [TESTED — CI] Android debug artifact `15979602894`, 59,667,029 bytes. The artifact is a debug build, not a production release.
+- [TESTED — BROWSER] Playwright workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) passed the DB-independent Welcome/Privacy journey, accessible control checks, no-horizontal-overflow checks at phone/tablet/desktop sizes and screenshot upload. Artifact `15979287647`.
+- [TESTED — CI] FE-UX-11 local streak/recovery, FE-UX-12 privacy export/deletion, FE-UX-13 responsive navigation, FE-UX-14 profile preference editing and FE-UX-15 vocabulary master/detail all pass their registered automated suites.
+- [DEFERRED — DEVICE] AND-19, AND-20, AND-21 and AND-22 remain open for real Android migration/restart, notifications, share/delete, resizing, keyboard, TalkBack and large-font acceptance.
+- [NOT IMPLEMENTED / GATED] Production curriculum, diagnostic placement, STT/TTS/VAD/LLM inference, phoneme scoring, production adaptive planning, Phase 2 Debate/Group Discussion and iOS are not included in this CI result.

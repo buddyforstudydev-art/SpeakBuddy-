@@ -121,3 +121,8 @@ Learners can edit their saved goal, target timeline, daily practice minutes, nat
 ## Responsive vocabulary workspace — 6 December 2026
 
 The Words tab now presents a master list and selected-word detail panel on wide tablet/foldable windows (1024dp+). Phones retain the dedicated word detail route. It remains a sample vocabulary catalogue; no Core-3000 coverage, audio, spaced-review dates or mastery are implied. See the branch task checklist and AND-21d/AND-21e acceptance gates.
+
+
+## Frontend verification — 6 December 2026
+
+The current feature branch passed Android workflow [47629933249](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933249), including the registered regression suite, TypeScript, ESLint, Android/web exports, native Prebuild, local speech-module autolinking and debug APK assembly/upload. Browser workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) passed the DB-independent Welcome/Privacy and responsive UI smoke checks with screenshots. Physical Android acceptance remains open; this does not mean production speech AI, approved curriculum, diagnostic placement or Phase 2 discussion features are complete.

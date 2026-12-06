@@ -286,3 +286,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 
 - Tightened profile editing to accept only onboarding-supported built-in language codes; preserve localized and legacy English labels for existing learners.
 - Added rejection coverage for unsupported codes and mismatched names, plus acceptance coverage for supported labels and Other-language input.
+
+
+## 2026-12-06 — Combined frontend verification closeout
+
+- FE-UX-11–FE-UX-15 passed the registered Android CI suites on branch head `6ef917367e80e6e62f4523f945af4458fa145bf1`.
+- Android workflow [47629933249](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933249) passed all checks including TypeScript, ESLint, regression tests, Android/web exports, Expo Prebuild, native module autolinking, Gradle APK assembly and upload. Debug APK artifact ID `15979602894` (59,667,029 bytes).
+- Browser workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) passed DB-independent Welcome/Privacy interactions, responsive overflow/runtime/accessibility checks and screenshot upload. Artifact ID `15979287647` (441,017 bytes).
+- Physical Android acceptance remains deferred under AND-19–AND-22. Browser smoke does not validate web SQLite persistence; Playwright covers DB-independent screens only. Pixel-diff screenshot baselines are not yet implemented.
+- No production AI inference, assessed curriculum, diagnostic placement, real pronunciation scoring, Phase 2 Debate/Group Discussion or iOS is claimed.

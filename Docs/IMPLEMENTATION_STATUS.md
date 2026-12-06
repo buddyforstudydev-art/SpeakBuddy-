@@ -867,13 +867,13 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 
 ## FE-UX-12 — Local learner data export and deletion
 
-**Status:** IMPLEMENTED — NOT VERIFIED; CI and Android device acceptance pending.
+**Status:** TESTED in automated CI (workflow 47629933249); Android device acceptance remains DEFERRED.
 
 - ADR-004 defines the local-only data inventory and deletion boundary.
 - Versioned JSON includes allowlisted profile, full attempt/activity metadata, reminder preference, practice dates/time zones and protected rest days. A 2 MB cap prevents oversized native share-sheet payloads.
 - Settings → Privacy & Data previews categories/counts before the native Android share sheet. The app does not upload the JSON.
 - Deletion requires destructive confirmation, cancels the local reminder first, then transactionally deletes six learner-owned SQLite tables while preserving schema and separate app/content assets.
-- Full regression tests cover privacy allowlist, internal identifiers, size cap, cancel-before-delete ordering and failure safety.
+- Full regression tests cover privacy allowlist, internal identifiers, size cap, cancel-before-delete ordering and failure safety. All passed in workflow 47629933249; Android share/delete/TalkBack checks remain AND-20.
 
 ## FE-UX-13 — Responsive tablet/foldable navigation and reading width
 
@@ -887,7 +887,7 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 
 ## FE-UX-14 — Editable device-local learner preferences (6 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; full CI and Android device acceptance pending.
+**Status:** TESTED in automated CI (workflow 47629933249); Android device acceptance remains DEFERRED.
 
 - Profile and Settings → Learning link to a five-step editor prefilled from the saved learner profile.
 - The editor covers goal/optional detail, target timeline, daily minutes, native language and self-reported comfort.
@@ -896,18 +896,18 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Unsaved changes remain local to the editor; Cancel/back discards them. Successful save returns to the originating route.
 - ADR-005 explicitly prohibits automatic plan rebuild, diagnostic rerun or CEFR inference. The current four-week plan remains a sample outline.
 - New regression suites `test:profile-editing` and `test:profile-editing-ui` cover transaction, rollback, invalid input, route exposure and capability copy.
-- Full CI/APK and physical Android save/cancel/navigation/TalkBack/large-font checks remain pending.
+- Full CI/APK passed in workflow 47629933249; physical Android save/cancel/navigation/TalkBack/large-font checks remain deferred under AND-22.
 
 
 ## FE-UX-15 — Responsive vocabulary master/detail workspace (6 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED; full CI and Android tablet acceptance pending.
+**Status:** TESTED in automated CI (workflow 47629933249); Android tablet/foldable acceptance remains DEFERRED.
 
 - The Words tab now switches to a side-by-side master list and selected-word detail panel at 1024dp and wider.
 - Below 1024dp, the existing phone list and dedicated /word/[wordId] detail route remain unchanged.
 - Wide-screen selection is stateful and accessible. Search changes the filtered list; if a selection disappears, the first remaining result is shown.
 - The detail panel continues to label entries as sample words and does not imply pronunciation audio, Core-3000 coverage, spaced review, retention or mastery.
-- The 1024dp breakpoint and route integration are covered in the responsive layout regression suite.
+- The 1024dp breakpoint and route integration are covered in the responsive layout regression suite. Full suite passed in workflow 47629933249; physical tablet/foldable acceptance remains AND-21.
 - Physical tablet/foldable, split-screen, TalkBack and 200% font acceptance remains deferred under AND-21d–AND-21e.
 
 
@@ -934,3 +934,11 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Existing English-only language display names and current localized labels are both accepted for supported codes, preserving backward compatibility for saved profiles.
 - Added regression cases for unsupported codes, mismatched language names, localized labels, legacy names and learner-entered `other` values.
 - Existing transaction, rollback, onboarding-completion and diagnostic-preservation rules are unchanged.
+
+
+## Combined frontend CI verification — 6 December 2026
+
+- Branch head `6ef917367e80e6e62f4523f945af4458fa145bf1` passed Android workflow [47629933249](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933249): Expo Doctor/configuration, TypeScript, ESLint, all registered regression tests, Android/web exports, Prebuild, native module autolinking, Gradle APK assembly and artifact upload.
+- Android debug artifact `15979602894` (`speakbuddy-android-debug`, 59,667,029 bytes; expires 13 December 2026 09:10:39 UTC).
+- Browser workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) passed web export, DB-independent Welcome/Privacy interactions at phone/tablet/desktop widths, overflow/runtime checks and screenshot upload. UI artifact `15979287647` (`speakbuddy-web-ui-smoke`, 441,017 bytes; expires 13 December 2026 08:51:44 UTC).
+- FE-UX-11–FE-UX-15 / BL-23–BL-26 are TESTED at automated CI level. Physical Android acceptance AND-19–AND-22 remains DEFERRED. No live AI/STT/TTS, approved curriculum or Phase 2 behavior is claimed.
