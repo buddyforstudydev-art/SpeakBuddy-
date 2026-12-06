@@ -15,9 +15,9 @@
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
 - **Page 5 — Pack delivery and application integration:** 0/8 completed
 - **Page 6 — Verification and release acceptance:** 0/8 completed
-- **Current task:** Task 02 — physical Android SQLite migration and persistence acceptance
-- **Last completed:** Task 01 — BE-01 SQLite schema-version and migration hardening
-- **Next task:** Task 02 — run the migration/persistence checks on a representative Android development build
+- **Current task just closed:** Task 01 — BE-01 SQLite schema-version and migration hardening
+- **Next executable task:** Task 03 — audit every local repository against the approved data contracts
+- **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
 
