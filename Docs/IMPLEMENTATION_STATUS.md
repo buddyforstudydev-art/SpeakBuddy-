@@ -1031,3 +1031,12 @@ The learner frontend work through FE-UX-20 is verified at automated source/brows
 Verified UI scope includes the five learner tabs, first-launch/profile/settings, local streak and privacy workflows, responsive vocabulary workspace, appearance choice, route-level browser audits and the text-only Debate/GD prototypes. This does not mean production diagnostic assessment, adaptive curriculum, Core-3000 vocabulary, listening audio, VAD/STT/LLM/TTS, scored pronunciation or production Phase 2 AI is complete.
 
 Physical Android acceptance remains deferred under AND-01–AND-23. The next source-side work must not invent a new learning feature: backlog items requiring product, curriculum, licensing, age/privacy, model/runtime or assessment approval remain gated. See ROADMAP_BACKLOG.md and PHASE_2_DECISION_REGISTER.md.
+
+## Full responsive learner route verification — 6 December 2026
+
+- FE-UX-21 / BL-52 extends rendered accessibility/responsive acceptance from selected wide routes to all 25 learner routes.
+- Browser workflow 47673221408 completed SUCCESS (12/12 steps) on commit bd2dfd4386aa246606cd4dfca7bac2013edd9284.
+- Verified 100 route/viewport combinations: every route at 360×800, 390×844, 768×1024 and 1280×900, with axe WCAG 2.2 A/AA, runtime-error and horizontal document/body overflow checks.
+- Screenshot artifact speakbuddy-web-ui-smoke ID 15997474099, 2,756,600 bytes, SHA-256 6c523028329f6d022de0e8303c08cafc0cbea2c6da2c8618a9facd0e89ea4b86.
+- The separate Android workflow 47673221449 passed all registered tests/exports but its first APK attempt encountered Maven Central HTTP 429 while resolving Gson 2.9.1 for the existing Foojay Gradle plugin. Attempt 2 was started; this is external dependency rate limiting, not an application compile/test failure.
+- Browser checks do not replace physical Android TalkBack, 200% font-scale, split-screen/foldable, keyboard or lifecycle acceptance.
