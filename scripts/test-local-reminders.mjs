@@ -36,10 +36,10 @@ function createDatabase(row = null) {
   };
 }
 
-function harness({ initial = { enabled: false, hour: 19, minute: 0, notificationId: null }, permission = { state: 'granted', canAskAgain: true }, supported = true, scheduled = [], failSave = false } = {}) {
+function harness({ initial = { enabled: false, hour: 19, minute: 0, notificationId: null }, permission = { state: 'granted', canAskAgain: true }, supported = true, scheduled = [], failSave = false, failSaveCount = 0 } = {}) {
   let saved = { ...initial };
   let currentPermission = { ...permission };
-  let saveFails = failSave;
+  let saveFailuresRemaining = failSave ? Number.POSITIVE_INFINITY : failSaveCount;
   const operations = [];
   const scheduledIds = new Set(scheduled);
   let nextId = 1;
@@ -47,7 +47,10 @@ function harness({ initial = { enabled: false, hour: 19, minute: 0, notification
     async getSettings() { operations.push('read'); return { ...saved }; },
     async saveSettings(value) {
       operations.push('save');
-      if (saveFails) throw new Error('synthetic database failure');
+      if (saveFailuresRemaining > 0) {
+        if (Number.isFinite(saveFailuresRemaining)) saveFailuresRemaining -= 1;
+        throw new Error('synthetic database failure');
+      }
       saved = { ...value };
     },
   };
@@ -75,7 +78,7 @@ function harness({ initial = { enabled: false, hour: 19, minute: 0, notification
   return {
     service: module.createLocalReminderService(repository, scheduler), operations,
     getSaved: () => ({ ...saved }), getScheduled: () => [...scheduledIds],
-    allowSave: () => { saveFails = false; },
+    allowSave: () => { saveFailuresRemaining = 0; },
   };
 }
 
@@ -198,6 +201,44 @@ test('disabling cancels the scheduled local reminder before saving the off state
   assert.equal(app.getSaved().notificationId, null);
   assert.equal(app.getScheduled().length, 0);
   assert.ok(app.operations.indexOf('cancel:old') < app.operations.indexOf('save'));
+});
+
+
+test('failed disable persistence restores the scheduled reminder and a truthful enabled row', async () => {
+  const app = harness({
+    initial: { enabled: true, hour: 8, minute: 30, notificationId: 'old' },
+    scheduled: ['old'],
+    failSaveCount: 1,
+  });
+
+  await assert.rejects(app.service.disable(), /synthetic database failure/);
+
+  assert.equal(app.getSaved().enabled, true);
+  assert.equal(app.getSaved().hour, 8);
+  assert.equal(app.getSaved().minute, 30);
+  assert.equal(app.getSaved().notificationId, 'scheduled-1');
+  assert.deepEqual(app.getScheduled(), ['scheduled-1']);
+  assert.ok(app.operations.includes('cancel:old'));
+  assert.ok(app.operations.includes('schedule:8:30:scheduled-1'));
+});
+
+test('failed reminder restoration exposes a typed reconciliation failure and cancels the unpersisted replacement', async () => {
+  const app = harness({
+    initial: { enabled: true, hour: 8, minute: 30, notificationId: 'old' },
+    scheduled: ['old'],
+    failSave: true,
+  });
+
+  await assert.rejects(app.service.disable(), (error) =>
+    error.code === 'DATABASE_WRITE_FAILED' &&
+    error.category === 'database' &&
+    error.retryable === true &&
+    error.safeMessageKey === 'storage.localReminderReconciliationFailed' &&
+    error.context.feature === 'settings');
+
+  assert.equal(app.getSaved().enabled, true);
+  assert.equal(app.getSaved().notificationId, 'old');
+  assert.deepEqual(app.getScheduled(), [], 'do not leave a replacement schedule that SQLite does not reference');
 });
 
 test('revoked notification permission or a missing OS schedule never appears active', async () => {
