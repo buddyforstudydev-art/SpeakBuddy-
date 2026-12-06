@@ -105,3 +105,5 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-44 | Add the opt-in device-local daily practice reminder | TESTED | FE-UX-10 source and all configured regression/build steps passed workflow 47547477986; APK artifact 15945285473 uploaded. Physical Android notification delivery, lifecycle, tap and accessibility checks remain DEFERRED under AND-18a–AND-18g. |
 
 | BL-45 | Allow learners to edit device-local learning preferences safely | TESTED | FE-UX-14 five-step editor, allowlist validation, atomic SQLite update, rollback, onboarding/diagnostic preservation, save/cancel and route contracts passed workflow 47629933249. Android keyboard/navigation/TalkBack/large-font acceptance remains DEFERRED under AND-22. |
+
+| BL-46 | Add automated WCAG 2.2 A/AA browser audits for Welcome and Privacy journeys | TESTED | Axe scans for WCAG 2.0/2.1/2.2 A/AA and responsive browser checks passed workflow 47635194308; screenshot artifact 15981770555 uploaded. Light-theme nested-card contrast tokens and regression coverage corrected. Android TalkBack/large-font/device acceptance remains DEFERRED. |
