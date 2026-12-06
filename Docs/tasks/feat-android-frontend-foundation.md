@@ -1442,3 +1442,31 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - The existing plan remains unchanged. No production plan recalculation is claimed.
 - No account, backend, cloud sync, AI service, permission or telemetry is introduced.
 
+
+
+## FE-UX-15 — Responsive vocabulary master/detail workspace
+
+**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android tablet/device acceptance are pending.
+
+**Scope:** FE-UX-13 follow-on for the existing vocabulary sample catalogue. This does not expand the approved Core-3000/content scope.
+
+### Ordered implementation checklist
+1. [DECIDED] Keep the existing phone flow: tap a word to open the dedicated /word/[wordId] screen.
+2. [IMPLEMENTED — NOT VERIFIED] At a window width of 1024dp and wider, present a master list and selected-word detail panel side by side inside the existing Words tab.
+3. [IMPLEMENTED — NOT VERIFIED] At wide widths, select a list item in place and announce the selected state to assistive technology; default to the first filtered result.
+4. [IMPLEMENTED — NOT VERIFIED] Keep the full word-detail route reachable from the detail panel for a consistent deep-link and focused reading experience.
+5. [IMPLEMENTED — NOT VERIFIED] Preserve search/filter behaviour; when the current selection is filtered out, safely show the first remaining result. Empty search continues to use the shared empty state.
+6. [IMPLEMENTED — NOT VERIFIED] Recalculate the layout from live window dimensions when the learner resizes or folds/unfolds the device; no word mastery or completion state is written.
+7. [IMPLEMENTED — NOT VERIFIED] Add width-boundary and UI contract coverage to the existing responsive-layout CI step.
+8. [IN PROGRESS] Pass TypeScript, ESLint, all regression suites, Android/web exports, native Prebuild and APK assembly.
+9. [DEFERRED] Verify phone/two-pane transition, selection, scroll, split-screen resizing, TalkBack and 200% font scale on actual Android hardware/emulator (AND-21d–AND-21e).
+
+### Acceptance criteria
+- Widths below 1024dp preserve the current list-to-detail route flow.
+- Widths at/above 1024dp show a selectable vocabulary master list and a detail panel with meaning, example and learning hint.
+- Selected item has both visual and accessible selected-state semantics; selection is not represented by colour alone.
+- Search filters the master list and updates detail selection safely.
+- The dedicated /word/[wordId] route remains accessible.
+- The sample catalogue stays labelled as a sample. No pronunciation audio, review dates, retention or mastery are implied.
+- The feature introduces no storage writes, model, backend, permission or telemetry.
+

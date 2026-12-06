@@ -263,3 +263,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Recorded ADR-005: saving preferences does not rerun diagnostic, infer proficiency or automatically rebuild the sample plan.
 - Added profile transaction/rollback and UI contract suites to Android CI.
 - CI and Android device acceptance remain pending; no plan recalculation is claimed.
+
+
+## 2026-12-06 — FE-UX-15 responsive vocabulary master/detail (verification pending)
+
+- Added a vocabulary list/detail workspace at 1024dp and wider while preserving the phone route-based detail flow.
+- Added accessible selected state, safe filtered-selection fallback and a direct full word-detail action.
+- Added a dedicated responsive breakpoint helper and regression coverage for 1023/1024dp.
+- The screen remains sample vocabulary only; no learning history, pronunciation, spaced-review or mastery signal is introduced.
+- Full CI and physical tablet/foldable acceptance remain pending under AND-21d–AND-21e.
+

@@ -34,3 +34,14 @@ export function resolveResponsiveScreenLayout(width: number): ResponsiveScreenLa
     maxWidth: MAX_SCREEN_CONTENT_WIDTH,
   };
 }
+
+export const WORDS_MASTER_DETAIL_BREAKPOINT = 1024;
+
+/**
+ * Use a two-pane vocabulary workspace only when the window can comfortably
+ * fit a list, reading panel and tablet navigation rail. Fold/unfold and
+ * split-screen changes are evaluated from the current window width.
+ */
+export function shouldUseWordsMasterDetail(width: number): boolean {
+  return Number.isFinite(width) && width >= WORDS_MASTER_DETAIL_BREAKPOINT;
+}

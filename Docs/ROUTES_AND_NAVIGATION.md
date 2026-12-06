@@ -245,3 +245,15 @@ Automated verification is tracked under FE-UX-14 and `test:profile-editing` / `t
 - The root Expo Router stack registers the route explicitly as `profile/edit`.
 - The same-app return-path allowlist includes `/profile/edit` so the learner can resume the requested route after first-launch setup without accepting arbitrary destinations.
 - The route registry and protected-route tests verify screen-file existence, root-stack registration and access guard behavior.
+
+
+## 15. Responsive Words route behaviour — 6 December 2026
+
+The current Words tab supports two layouts based on live window width:
+
+- Below 1024dp, select a word to navigate to /word/[wordId] as on a phone.
+- At 1024dp and wider, select a word in the master list to update the inline detail panel; the full /word/[wordId] route remains available from that panel.
+- useWindowDimensions and shouldUseWordsMasterDetail resolve layout when a foldable, landscape or split-screen window changes width.
+
+No content schema, review schedule or learning evidence is added by the two-pane view. Device accessibility and foldable acceptance remains AND-21d–AND-21e.
+

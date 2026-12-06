@@ -897,3 +897,16 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - ADR-005 explicitly prohibits automatic plan rebuild, diagnostic rerun or CEFR inference. The current four-week plan remains a sample outline.
 - New regression suites `test:profile-editing` and `test:profile-editing-ui` cover transaction, rollback, invalid input, route exposure and capability copy.
 - Full CI/APK and physical Android save/cancel/navigation/TalkBack/large-font checks remain pending.
+
+
+## FE-UX-15 — Responsive vocabulary master/detail workspace (6 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED; full CI and Android tablet acceptance pending.
+
+- The Words tab now switches to a side-by-side master list and selected-word detail panel at 1024dp and wider.
+- Below 1024dp, the existing phone list and dedicated /word/[wordId] detail route remain unchanged.
+- Wide-screen selection is stateful and accessible. Search changes the filtered list; if a selection disappears, the first remaining result is shown.
+- The detail panel continues to label entries as sample words and does not imply pronunciation audio, Core-3000 coverage, spaced review, retention or mastery.
+- The 1024dp breakpoint and route integration are covered in the responsive layout regression suite.
+- Physical tablet/foldable, split-screen, TalkBack and 200% font acceptance remains deferred under AND-21d–AND-21e.
+

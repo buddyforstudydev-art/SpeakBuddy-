@@ -116,3 +116,8 @@ The five learner tabs adapt from bottom navigation on compact windows to a left 
 ## Editable local learner preferences — 6 December 2026
 
 Learners can edit their saved goal, target timeline, daily practice minutes, native language and self-reported speaking comfort from Profile or Settings → Learning. The update is local and transactional and preserves diagnostic history. It does not automatically recalculate the sample learning plan or assign a proficiency level. See [ADR-005](Docs/DECISIONS/ADR-005-learner-preference-editing.md).
+
+
+## Responsive vocabulary workspace — 6 December 2026
+
+The Words tab now presents a master list and selected-word detail panel on wide tablet/foldable windows (1024dp+). Phones retain the dedicated word detail route. It remains a sample vocabulary catalogue; no Core-3000 coverage, audio, spaced-review dates or mastery are implied. See the branch task checklist and AND-21d/AND-21e acceptance gates.

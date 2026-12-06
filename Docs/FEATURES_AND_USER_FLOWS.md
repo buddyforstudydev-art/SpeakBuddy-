@@ -194,3 +194,13 @@ The flows in Sections 2–9 describe intended MVP product behaviour. The table b
 - The update does not write onboarding completion markers or diagnostic status. It does not assign a CEFR level or rerun placement.
 - The current four-week plan is a sample outline and does not change when profile preferences are edited. A future approved adaptive planner must offer an explicit, separate rebuild action.
 - The editor returns to the route from which it was opened. A failed write preserves the previous profile and keeps the learner on the editor with a retryable message.
+
+
+## 15. Responsive vocabulary master/detail — 6 December 2026
+
+- On compact phone windows (<1024dp), the Words catalogue remains a list that opens the dedicated /word/[wordId] detail route.
+- At 1024dp and wider, the Words tab becomes a two-pane workspace: sample word list on the left and the selected word's meaning, example and learning hint on the right.
+- The learner can select another word in place; the selected state is accessible. The full detail route remains available from the detail panel.
+- Search and empty states remain consistent. Selection falls back to the first filtered word if the active selection is no longer in the result set.
+- This is a presentation change only; no review, pronunciation, progress or mastery is saved.
+

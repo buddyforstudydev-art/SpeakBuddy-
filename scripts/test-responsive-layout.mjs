@@ -17,6 +17,7 @@ function loadTypeScriptModule(path) {
 const layout = loadTypeScriptModule('../src/design-system/responsiveLayout.ts');
 const tabs = readFileSync(new URL('../app/(tabs)/_layout.tsx', import.meta.url), 'utf8');
 const screen = readFileSync(new URL('../src/components/Screen.tsx', import.meta.url), 'utf8');
+const words = readFileSync(new URL('../app/(tabs)/words.tsx', import.meta.url), 'utf8');
 const config = JSON.parse(readFileSync(new URL('../app.json', import.meta.url), 'utf8'));
 
 test('phones retain bottom navigation and compact labels', () => {
@@ -69,4 +70,17 @@ test('shared screen constrains reading width and adapts content gutters', () => 
 
 test('Android orientation supports landscape windows and foldable postures', () => {
   assert.equal(config.expo.orientation, 'default');
+});
+
+test('vocabulary switches to a real list/detail workspace only at wide tablet widths', () => {
+  assert.equal(layout.shouldUseWordsMasterDetail(1023), false);
+  assert.equal(layout.shouldUseWordsMasterDetail(1024), true);
+  assert.equal(layout.shouldUseWordsMasterDetail(1280), true);
+  assert.equal(layout.shouldUseWordsMasterDetail(Number.NaN), false);
+  assert.match(words, /useWindowDimensions/);
+  assert.match(words, /shouldUseWordsMasterDetail\(width\)/);
+  assert.match(words, /masterDetail/);
+  assert.match(words, /Selected word/);
+  assert.match(words, /Open full word detail/);
+  assert.match(words, /router\.push\('\/word\/' \+ entry\.id\)/);
 });

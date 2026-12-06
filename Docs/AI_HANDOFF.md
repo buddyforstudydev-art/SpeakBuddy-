@@ -1478,3 +1478,17 @@ The user asked to continue frontend development and delegated product/engineerin
 - Android workflow `47625577881` checks the preceding source state without FE-UX-14 and is superseded by the FE-UX-14 combined commit. Inspect the newest workflow attached to the resulting branch head for full verification and artifact evidence. Browser smoke workflow `47625577849` passed on source `30b42712d7656c8b3d1df26eae0288963ece71d8`.
 - Physical Android acceptance for the editor is tracked under AND-22a–AND-22f. No device verification is claimed.
 - FE-UX-11/12/13 automated acceptance remains pending until the full current source branch completes a successful Android workflow.
+
+
+---
+
+# Authoritative continuation update — FE-UX-15 (6 December 2026)
+
+- Source branch: feat/android-frontend-foundation; do not merge/deploy without approval.
+- FE-UX-14: local preference editor includes root stack and route allowlist registration; UI copy assertion is aligned with the visible wording.
+- FE-UX-15: Words uses a master/detail list at 1024dp and wider and the existing route-based detail screen below 1024dp; it remains sample content.
+- New helper: shouldUseWordsMasterDetail(width) in src/design-system/responsiveLayout.ts; test:responsive-layout covers boundary and screen wiring.
+- Physical tablet/foldable and accessibility testing remains deferred under AND-21d/AND-21e.
+- Android run 47626640655 validated the previous branch checkpoint through native Prebuild and speech autolink; Gradle APK assembly was active, so no artifact was uploaded/confirmed.
+- Browser UI smoke succeeded in 47626484027 for the prior profile-edit route checkpoint. The current combined run must verify FE-UX-15 and the latest code.
+

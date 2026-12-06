@@ -33,6 +33,7 @@
 - DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md — local practice-day qualification, time-zone semantics and non-monetized weekly recovery decision.
 - DECISIONS/ADR-004-local-learner-data-export-and-deletion.md — JSON export allowlist, native share-sheet handoff and learner-owned SQLite deletion boundary.
 - DECISIONS/ADR-005-learner-preference-editing.md — validated, transactional local preference changes without diagnostic or automatic plan recalculation.
+- DECISIONS/ADR-006-responsive-vocabulary-master-detail.md — tablet-width vocabulary list/detail layout, phone route fallback and accessibility boundary.
 
 ## Project tracking
 - IMPLEMENTATION_STATUS.md — milestone status and verification evidence.

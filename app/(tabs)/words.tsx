@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -12,12 +12,20 @@ import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { searchVocabularyPreview } from '@/application/vocabularyPreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { shouldUseWordsMasterDetail } from '@/design-system/responsiveLayout';
 import { radius, spacing } from '@/design-system/tokens';
 
 export default function WordsScreen() {
   const { colors } = useSpeakBuddyTheme();
+  const { width } = useWindowDimensions();
+  const masterDetail = shouldUseWordsMasterDetail(width);
   const [query, setQuery] = useState('');
+  const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
   const words = useMemo(() => searchVocabularyPreview(query), [query]);
+  const selectedWord = useMemo(
+    () => words.find((entry) => entry.id === selectedWordId) ?? words[0] ?? null,
+    [selectedWordId, words],
+  );
 
   return (
     <Screen>
@@ -68,28 +76,102 @@ export default function WordsScreen() {
         />
       </View>
 
-      {words.length ? words.map((entry) => (
-        <Pressable
-          key={entry.id}
-          accessibilityRole="button"
-          accessibilityLabel={`Open word ${entry.word}`}
-          onPress={() => router.push(`/word/${entry.id}`)}
-          style={({ pressed }) => ({ opacity: pressed ? 0.82 : 1 })}
-        >
-          <GlassCard>
-            <View style={styles.wordTop}>
-              <View style={styles.wordCopy}>
-                <AppText variant="h3">{entry.word}</AppText>
-                <AppText variant="caption" muted>{entry.partOfSpeech}</AppText>
-              </View>
-              <Ionicons name="chevron-forward" size={20} color={colors.tertiary} />
+      {words.length ? (
+        masterDetail ? (
+          <View style={styles.masterDetail} accessibilityLabel="Vocabulary list and selected word">
+            <View style={styles.masterColumn}>
+              {words.map((entry) => {
+                const selected = selectedWord?.id === entry.id;
+                return (
+                  <Pressable
+                    key={entry.id}
+                    accessibilityRole="button"
+                    accessibilityLabel={selected ? 'Selected word ' + entry.word : 'Select word ' + entry.word}
+                    accessibilityState={{ selected }}
+                    accessibilityHint="Shows this word in the detail panel."
+                    onPress={() => setSelectedWordId(entry.id)}
+                    style={({ pressed }) => ({ opacity: pressed ? 0.84 : 1 })}
+                  >
+                    <GlassCard
+                      style={{
+                        ...styles.masterWordCard,
+                        borderColor: selected ? colors.gold : colors.border,
+                        backgroundColor: selected ? colors.glassStrong : colors.glass,
+                      }}
+                    >
+                      <View style={styles.wordTop}>
+                        <View style={styles.wordCopy}>
+                          <AppText variant="h3">{entry.word}</AppText>
+                          <AppText variant="caption" muted>{entry.partOfSpeech}</AppText>
+                        </View>
+                        <Ionicons
+                          name={selected ? 'checkmark-circle' : 'chevron-forward'}
+                          size={20}
+                          color={selected ? colors.gold : colors.tertiary}
+                        />
+                      </View>
+                      <AppText variant="bodySmall" muted numberOfLines={2}>{entry.meaning}</AppText>
+                    </GlassCard>
+                  </Pressable>
+                );
+              })}
             </View>
-            <AppText muted>{entry.meaning}</AppText>
-            <AppText variant="bodySmall">“{entry.example}”</AppText>
-            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SAMPLE WORD</AppText>
-          </GlassCard>
-        </Pressable>
-      )) : (
+            {selectedWord ? (
+              <GlassCard style={styles.detailColumn}>
+                <View style={styles.detailEyebrow}>
+                  <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SAMPLE WORD DETAIL</AppText>
+                  <AppText variant="caption" muted>{selectedWord.partOfSpeech}</AppText>
+                </View>
+                <AppText variant="h1">{selectedWord.word}</AppText>
+                <View style={[styles.detailDivider, { backgroundColor: colors.border }]} />
+                <View style={styles.detailSection}>
+                  <AppText variant="caption" muted>MEANING</AppText>
+                  <AppText variant="bodyLarge">{selectedWord.meaning}</AppText>
+                </View>
+                <View style={styles.detailSection}>
+                  <AppText variant="caption" muted>EXAMPLE</AppText>
+                  <AppText variant="h3">“{selectedWord.example}”</AppText>
+                </View>
+                <View style={[styles.detailHint, { backgroundColor: colors.glassStrong }]}>
+                  <Ionicons name="bulb-outline" size={19} color={colors.gold} />
+                  <AppText variant="bodySmall" muted>{selectedWord.learningHint}</AppText>
+                </View>
+                <AppText variant="caption" muted>
+                  Audio, Core-3000 coverage and spaced-review scheduling are not connected.
+                </AppText>
+                <PrimaryButton
+                  label="Open full word detail"
+                  variant="secondary"
+                  onPress={() => router.push('/word/' + selectedWord.id)}
+                />
+              </GlassCard>
+            ) : null}
+          </View>
+        ) : (
+          words.map((entry) => (
+            <Pressable
+              key={entry.id}
+              accessibilityRole="button"
+              accessibilityLabel={'Open word ' + entry.word}
+              onPress={() => router.push('/word/' + entry.id)}
+              style={({ pressed }) => ({ opacity: pressed ? 0.82 : 1 })}
+            >
+              <GlassCard>
+                <View style={styles.wordTop}>
+                  <View style={styles.wordCopy}>
+                    <AppText variant="h3">{entry.word}</AppText>
+                    <AppText variant="caption" muted>{entry.partOfSpeech}</AppText>
+                  </View>
+                  <Ionicons name="chevron-forward" size={20} color={colors.tertiary} />
+                </View>
+                <AppText muted>{entry.meaning}</AppText>
+                <AppText variant="bodySmall">“{entry.example}”</AppText>
+                <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SAMPLE WORD</AppText>
+              </GlassCard>
+            </Pressable>
+          ))
+        )
+      ) : (
         <StatePanel
           state="empty"
           title="No sample words found"
@@ -126,6 +208,14 @@ const styles = StyleSheet.create({
   noticeCard: { gap: spacing.sm },
   noticeHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   listHeader: { gap: spacing.xs },
+  masterDetail: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
+  masterColumn: { flex: 0.9, minWidth: 230, gap: spacing.sm },
+  masterWordCard: { gap: spacing.xs },
+  detailColumn: { flex: 1.35, minWidth: 300, gap: spacing.md },
+  detailEyebrow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: spacing.sm },
+  detailDivider: { width: '100%', height: StyleSheet.hairlineWidth },
+  detailSection: { gap: spacing.xs },
+  detailHint: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, padding: spacing.md, borderRadius: radius.md },
   wordTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   wordCopy: { flex: 1, gap: 2 },
   reviewCard: { gap: spacing.sm },

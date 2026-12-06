@@ -118,7 +118,7 @@ Do not mark AND-19 items TESTED from the JavaScript regression suite, successful
 | AND-21b | Fold/unfold, resize/split-screen and rotate; verify live layout change without route loss or clipping | Foldable emulator/physical device | DEFERRED | Posture, window size, route before/after and screenshot |
 | AND-21c | Verify rail focus order, large-font scale and TalkBack traversal | Android tablet/foldable + TalkBack | DEFERRED | Accessibility tree, focus order, label announcements and overlap |
 
-Do not mark AND-20 or AND-21 TESTED from JavaScript contracts or successful APK packaging alone.
+Do not mark AND-20, AND-21 or AND-22 TESTED from JavaScript contracts or successful APK packaging alone.
 
 ## AND-22 — FE-UX-14 editable learner preference acceptance
 
@@ -134,3 +134,8 @@ Do not mark AND-20 or AND-21 TESTED from JavaScript contracts or successful APK 
 | AND-22f | Verify Android Back from every edit step returns safely and does not discard a saved profile or leave incomplete onboarding state | Android device/emulator | DEFERRED | Route stack, step index and persisted profile state |
 
 Do not mark AND-22 TESTED from source, JavaScript regression suites or APK packaging alone.
+
+
+| AND-21d | At 1023dp the Words tab remains route-based; at 1024dp and wider it switches to master/detail. Select several words and verify meaning/example/hint update, filtered selection remains valid and full detail route opens | Android tablet/foldable emulator or device; controlled window width | DEFERRED | Window width in dp, selected IDs, visible detail text, route navigation and screenshots |
+| AND-21e | Verify vocabulary master/detail across split-screen resize/fold/unfold; TalkBack announces word selected state and selected detail; 200% font scale has no clipped content | Android tablet/foldable + TalkBack | DEFERRED | Window/posture, accessibility announcements, focus order, clipping and before/after selection |
+
