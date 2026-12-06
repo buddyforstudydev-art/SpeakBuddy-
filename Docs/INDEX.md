@@ -90,5 +90,5 @@
 
 ## Latest frontend status — FE-UX-18 / FE-UX-19 (6 December 2026)
 - Device-local System/Dark/Light appearance preference is implemented and browser-tested; see ADR-007 and BL-49. Browser workflow 47661313286 passed actual rendered theme-surface checks plus selection, persistence, axe and overflow (artifact 15993355811).
-- FE-UX-19 / BL-50 now adds route-level axe and overflow checks for the remaining learner screens. Web workflow 47661891053 is running; current-head Android workflow 47661891043 is queued.
+- FE-UX-19 / BL-50 now adds route-level axe and overflow checks for the remaining learner screens. The first expanded browser scan found and documented Role-play contrast and Grammar radio-state defects. Shared theme and OptionCard fixes are now in place; web workflow 47662487019 is rerunning the matrix and Android workflow 47662490934 is verifying the updated contracts/native build.
 - AND-23 OS theme, restart, TalkBack and large-font device acceptance remains deferred.
