@@ -91,10 +91,10 @@ test('appearance preference defaults to System and persists only approved choice
 
 test('appearance preference is wired to NativeWind and the root provider', () => {
   assert.match(providerSource, /from 'nativewind'/);
-  assert.match(providerSource, /setColorScheme\(saved\)/);
-  assert.match(providerSource, /setColorScheme\(nextPreference\)/);
+  assert.match(providerSource, /applyColorScheme\(saved\)/);
+  assert.match(providerSource, /applyColorScheme\(nextPreference\)/);
   assert.match(providerSource, /getAppearancePreference\(\)/);
-  assert.match(providerSource, /saveAppearancePreference\(nextPreference\)/);
+  assert.match(providerSource, /saveAppearancePreference\(nextPreference\)/);\n  assert.match(migrationSource, /if \\(version < 5\\)/);\n  assert.match(migrationSource, /PRAGMA user_version = 5/);
   assert.match(themeSource, /useColorScheme.*from 'nativewind'/);
   assert.match(rootLayout, /<AppearancePreferenceProvider>/);
   assert.equal(tailwindConfig.includes('darkMode: "class"'), true);
