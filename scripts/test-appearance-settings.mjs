@@ -51,6 +51,9 @@ function loadRepository(database) {
     module: moduleContext,
     require: (specifier) => {
       if (specifier === './database') return { getDatabase: async () => fakeDatabase };
+      if (specifier === '../domain/applicationError') {
+        return { createApplicationError: (descriptor) => ({ ...descriptor }) };
+      }
       throw new Error('Unexpected repository dependency: ' + specifier);
     },
   });
@@ -73,9 +76,22 @@ test('appearance preference defaults to System and persists only approved choice
     await repository.saveAppearancePreference('system');
     assert.equal(await repository.getAppearancePreference(), 'system');
 
+    const writesBeforeInvalidInput = database.prepare(
+      'SELECT COUNT(*) AS count FROM local_appearance_settings',
+    ).get().count;
     await assert.rejects(
       () => repository.saveAppearancePreference('sepia'),
-      /Choose System, Light or Dark appearance/,
+      (error) => error.code === 'VALIDATION_FAILED' &&
+        error.category === 'validation' &&
+        error.recoverability === 'user_action' &&
+        error.retryable === false &&
+        error.safeMessageKey === 'validation.appearancePreferenceInvalid' &&
+        error.context.feature === 'settings',
+    );
+    assert.equal(
+      database.prepare('SELECT COUNT(*) AS count FROM local_appearance_settings').get().count,
+      writesBeforeInvalidInput,
+      'invalid input must not modify the persisted preference',
     );
     assert.equal(await repository.getAppearancePreference(), 'system');
 
@@ -86,6 +102,53 @@ test('appearance preference defaults to System and persists only approved choice
     assert.ok(typeof stored.updated_at === 'string' && stored.updated_at.length > 0);
   } finally {
     database.close();
+  }
+});
+
+
+test('malformed persisted appearance values produce a typed corruption error without repair', async () => {
+  const database = createDatabaseFromSource();
+  try {
+    database.exec('PRAGMA ignore_check_constraints = ON;');
+    database.prepare(
+      'INSERT INTO local_appearance_settings (setting_id, color_scheme, updated_at) VALUES (1, ?, ?)',
+    ).run('sepia', '2026-12-06T10:00:00.000Z');
+    database.exec('PRAGMA ignore_check_constraints = OFF;');
+
+    const repository = loadRepository(database);
+    await assert.rejects(repository.getAppearancePreference(), (error) =>
+      error.code === 'DATABASE_CORRUPT' &&
+      error.category === 'database' &&
+      error.recoverability === 'terminal_for_feature' &&
+      error.retryable === false &&
+      error.safeMessageKey === 'storage.appearancePreferenceCorrupt' &&
+      error.context.feature === 'settings');
+
+    const persisted = database.prepare(
+      'SELECT color_scheme FROM local_appearance_settings WHERE setting_id = 1',
+    ).get();
+    assert.equal(persisted.color_scheme, 'sepia', 'corrupt persisted state must not be silently overwritten');
+  } finally {
+    database.close();
+  }
+});
+
+test('appearance row parser rejects unknown fields and missing or non-string values', () => {
+  const repository = loadRepository(createDatabaseFromSource());
+  assert.equal(repository.parsePersistedAppearancePreferenceRow({ color_scheme: 'dark' }), 'dark');
+  for (const invalid of [
+    null,
+    [],
+    {},
+    { color_scheme: 'sepia' },
+    { color_scheme: 1 },
+    { color_scheme: 'dark', unexpected: true },
+  ]) {
+    assert.throws(
+      () => repository.parsePersistedAppearancePreferenceRow(invalid),
+      (error) => error.code === 'DATABASE_CORRUPT' &&
+        error.safeMessageKey === 'storage.appearancePreferenceCorrupt',
+    );
   }
 });
 
