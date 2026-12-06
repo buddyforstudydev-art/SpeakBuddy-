@@ -1,15 +1,15 @@
 # SpeakBuddy — Android Device Acceptance Runbook
 
 **Branch:** `feat/android-frontend-foundation`  
-**Current code head:** `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`  
-**Latest automated workflow:** [47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464)  
+**Current code head:** `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` (FE-UX-10 reminder implementation)  
+**Latest automated workflow:** [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986)  
 **Status:** Manual/device acceptance not yet performed.
 
 This runbook is the execution record for FE-11 release readiness and the remaining FE-UX visual gates. Do not mark a check as passed from a source inspection, JavaScript export or CI compile. Record the actual Android device, OS version and observed outcome.
 
 ## 1. Get and install the debug APK
 
-The latest workflow completed SUCCESS, including source checks, configured regressions, Android/web JavaScript exports, Expo Prebuild, native module autolinking, Gradle debug APK assembly and artifact upload. Artifact `speakbuddy-android-debug` (ID `15943411074`, 58,903,660 bytes) is available until 12 December 2026 at 16:53:51 UTC. Artifact archive SHA-256: `b44e801943a06d2e35cb8a144c59d3afe2506644e48067f53d5e554389779a25`. This is CI packaging evidence, not device acceptance.
+The latest workflow completed SUCCESS on source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`, including all 65 numbered source, regression, export, Prebuild, native autolinking, Gradle APK assembly and artifact-upload steps. Artifact `speakbuddy-android-debug` (ID `15945285473`, 59,667,020 bytes) is available until 12 December 2026 at 17:43:13 UTC. Artifact archive SHA-256: `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`. This is CI packaging evidence, not device acceptance.
 
 1. Open [workflow 47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464).
 2. Confirm the workflow conclusion is SUCCESS and the `speakbuddy-android-debug` artifact (ID `15943411074`) is listed.
@@ -187,3 +187,21 @@ Do not include learner speech, transcripts, real names, phone numbers, accounts 
 ## FE-UX-07 / FE-UX-08 / FE-UX-09 device acceptance notes
 
 The source and native build passed workflow 47543376464 on commit 5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38. Use the APK artifact ID 15943411074 for later device execution. In addition to the route checks above, explicitly verify: the Welcome → Privacy → five-step Onboarding → Diagnostic deferral sequence; return to a requested safe learner deep link after setup; rejection of unsafe/external destinations; hardware Back from each tab root; double-Back exit hint on Learn; active lesson Keep learning / Save and exit / End attempt choices; persistence of attempt position after Save and exit; TalkBack announcement and focus order; 200% text scale; and keyboard/safe-area layout. Record device/API, commit, date and observed results. These checks remain unperformed until executed on a real Android environment.
+
+
+## 10. FE-UX-10 local daily reminder acceptance (AND-18)
+
+Use the FE-UX-10 APK from workflow [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986), artifact ID `15945285473`, built from `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`. Keep these checks DEFERRED until directly observed on Android:
+
+- [ ] Open Settings → Learning → Daily reminder. Confirm opening the screen does not request notification permission and the default is off.
+- [ ] Enable the reminder. On Android 13+, confirm the notification permission prompt appears only after this action; test both allow and deny paths.
+- [ ] With permission granted, confirm the notification channel exists and one repeating local reminder is scheduled for the selected local time.
+- [ ] Change the reminder time. Confirm the old notification is replaced without a duplicate; repeat with storage failure injection where available and verify rollback.
+- [ ] Disable the reminder and confirm the scheduled notification is cancelled and the persisted setting is off.
+- [ ] Revoke notification permission from Android Settings; return to SpeakBuddy and confirm the UI does not claim the reminder is active.
+- [ ] Verify delivery using clock/timezone control; do not infer delivery correctness from the schedule record alone.
+- [ ] Force-stop, relaunch, reboot and test Doze/battery optimization; verify delivery and state restoration.
+- [ ] Tap a reminder notification with the app foregrounded, backgrounded and cold-started; confirm it navigates to Learn.
+- [ ] Verify TalkBack labels/focus order and large-font layout on the reminder screen.
+
+Record device model, Android/API, timezone, selected reminder time, actual delivery observations and tested commit. Do not record personal profile data or spoken content. CI does not close AND-18.
