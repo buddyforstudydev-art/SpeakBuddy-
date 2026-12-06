@@ -350,3 +350,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - The route audit found the Daily Reminder switch lacked explicit `aria-checked`, despite exposing its native checked accessibility state. Added `aria-checked={active}` to the switch.
 - Added a source accessibility regression requiring role=switch, aria-checked and the checked/disabled state. Android/web verification is pending.
 - Latest browser workflow 47662899453 is running the reminder fix and remaining route matrix. The previous Android failure 47662490934 was a stale layout-contract assertion; `scripts/test-layout-contract.mjs` is now aligned with OptionCard's checked/selected state.
+
+## 2026-12-06 — FE-UX-19 route matrix passed
+
+- Browser workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) completed SUCCESS with 12/12 workflow steps on source commit `8e5dcb12806f8772744ebc1691c58f190b8236af`.
+- The expanded rendered journey checked 23 secondary learner routes at 390×844 and six representative routes at 768×1024 and 1280×900. All configured axe WCAG 2.2 A/AA and horizontal-overflow checks passed.
+- Corrected defects discovered by earlier runs: light-theme violet contrast, shared OptionCard radio checked state, Daily Reminder switch aria-checked and light-theme Pack Manager success-label contrast. Regression tests were added or updated; axe rules were not relaxed.
+- Screenshot artifact `speakbuddy-web-ui-smoke` ID `15992952661`, 2,327,019 bytes, expires 13 December 2026 at 14:51:44 UTC.
+- Android workflow [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) passed regression suite and bundle exports and is assembling the debug APK. APK artifact is not yet uploaded.
