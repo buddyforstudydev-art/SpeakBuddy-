@@ -1539,3 +1539,11 @@ The user asked to continue frontend development and delegated product/engineerin
 - Android workflow 47635204338 passed TypeScript, ESLint, configured regressions and the design-token contrast test; Gradle APK assembly was still in progress at the last check.
 - Do not describe axe coverage as complete app-wide coverage. Only Welcome and Privacy states are scanned. Native TalkBack, 200% font scale, focus order, keyboard behavior and physical Android acceptance remain separate gates.
 - Local development dependency note: expo-notifications@~0.32.17 is already declared in both package.json and package-lock.json. If Expo reports that its config plugin cannot be resolved, restore the checkout's dependencies with npm ci; do not remove the plugin from app.json.
+
+## Continuation update — shared accessibility contracts
+
+- Current source work adds FE-UX-16: source-level accessibility contracts for AppText heading/scaling, PrimaryButton role/name/state and 48dp targets, OptionCard radio semantics, ProgressBar values, StatePanel live/busy announcements, Screen keyboard-aware scrolling and explicit labels on all five tabs.
+- Playwright now scans expanded Welcome content at 360/768/1280px as well as expanded Privacy at 390/1280px. Browser workflow 47637106329 passed.
+- Android workflow 47637173411 passed the shared accessibility contract step (step 53). The native APK build gate is still running; verify its final result before marking FE-UX-16/BL-47 TESTED.
+- Accessibility coverage is still bounded: Welcome and Privacy browser states plus shared component source contracts. Do not claim app-wide WCAG conformance. Android TalkBack, focus, 200% text scale, keyboard and physical-device checks remain open.
+- Continue on feat/android-frontend-foundation only; do not merge, deploy or switch branches.
