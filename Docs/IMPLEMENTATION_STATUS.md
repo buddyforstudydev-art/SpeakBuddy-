@@ -1007,3 +1007,10 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - This is an interaction-level assertion; the prior full route matrix remains verified by browser workflow 47663160930.
 - Current browser workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) is running the expanded route matrix with this additional interaction.
 - Current Android foundation workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is pending/running on the same commit.
+
+## FE-UX-19 Grammar radio interaction verification — 6 December 2026
+
+- [TESTED — BROWSER] Workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) completed SUCCESS (12/12 steps) on source/test commit `eaa2927443227e57978df932e56d412cf6d5406b`.
+- Playwright confirmed the Grammar preview exposes three radios initially unchecked, selecting option two updates the state to `false / true / false`, and exactly one radio is checked. The route scan and wide-screen checks remained green.
+- Screenshot artifact `speakbuddy-web-ui-smoke` ID `15994166968`, 2,327,002 bytes, expires 13 December 2026 at 15:04:19 UTC.
+- [IN PROGRESS — ANDROID CI] Workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is the current-head Android foundation run. It has passed 68 steps and is preparing the Android SDK/native toolchain; artifact upload is not yet available.
