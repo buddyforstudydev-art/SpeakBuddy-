@@ -48,10 +48,10 @@ export default function PrivacyNoticeScreen() {
       router.replace('/settings/privacy');
       return;
     }
-    const onboardingHref = next
-      ? `/onboarding?noticeSeen=1&next=${encodeURIComponent(next)}`
-      : '/onboarding?noticeSeen=1';
-    router.push(onboardingHref);
+    router.push({
+      pathname: '/onboarding',
+      params: next ? { noticeSeen: '1', next } : { noticeSeen: '1' },
+    });
   }
 
   return (
