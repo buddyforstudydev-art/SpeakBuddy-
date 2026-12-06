@@ -20,6 +20,7 @@ on:
       - "src/data/lessonAttemptRepository.ts"
       - "src/data/streakRepository.ts"
       - "src/data/database.ts"
+      - "Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md"
       - "scripts/test-learner-profile-transaction.mjs"
       - "scripts/test-profile-editing.mjs"
       - "scripts/test-profile-editing-ui.mjs"
@@ -27,6 +28,7 @@ on:
       - "scripts/test-appearance-settings.mjs"
       - "scripts/test-database-migrations.mjs"
       - "scripts/test-database-lifecycle.mjs"
+      - "scripts/test-schema-data-dictionary.mjs"
       - "scripts/test-local-learner-data.mjs"
       - "scripts/test-local-reminders.mjs"
       - "scripts/test-streaks.mjs"
@@ -92,6 +94,9 @@ jobs:
 
       - name: SQLite initialization and close/reopen lifecycle tests
         run: npm run test:database-lifecycle
+
+      - name: SQLite schema/data dictionary source parity tests
+        run: npm run test:schema-data-dictionary
 
       - name: Appearance preference persistence and corruption tests
         run: npm run test:appearance-settings
