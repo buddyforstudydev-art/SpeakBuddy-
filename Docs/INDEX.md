@@ -138,3 +138,9 @@
 - Canonical six-page tracker: 6/50 (12%), Page 1 6/8.
 - Task 07 application/domain/data boundary, bounded history/export and strict streak timestamp tests passed focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388), 26/26 steps.
 - Task 08 is next: publish the implementation-derived SQLite schema/data dictionary and migration policy. Physical Android restart acceptance (Task 02) remains deferred.
+
+
+## SQLite schema reference — 7 December 2026
+- `SQLITE_SCHEMA_DATA_DICTIONARY.md` — implementation-derived schema v5 data dictionary, table/column constraints, repository ownership, data lifecycle, export/deletion boundaries, and v1–v5 migration behaviour.
+- Source parity is verified by `scripts/test-schema-data-dictionary.mjs`; focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) passed all 27 steps.
+- Canonical backend tracker is now **7/50 (14%)**, Page 1 **7/8**. Task 09 is active; Task 02 physical Android persistence remains deferred.
