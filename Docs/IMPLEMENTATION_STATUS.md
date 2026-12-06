@@ -1058,3 +1058,13 @@ Physical Android acceptance remains deferred under AND-01–AND-23. The next sou
 - BE-01 has been pushed in commit `736a029c06fdc7d48fef2ec19dabded96b1202da`: schema version is explicit, invalid/newer database versions are rejected safely, and migration tests cover schema v0–v5 upgrades, preserved rows, constraints, idempotence, rollback and forward-schema rejection.
 - Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) is currently validating the change. Do not mark BE-01 TESTED until the migration test and complete workflow pass.
 - The next workstreams and their gates are recorded in `Docs/BACKEND_IMPLEMENTATION_PLAN.md`. Content schema/corpus, assessment rubric, production model artifacts, licenses and device performance remain approval/evidence dependencies.
+
+
+## Backend BE-01 verification closeout — 6 December 2026
+
+- **Status: TESTED at source/automated-CI scope.**
+- Commit: `736a029c06fdc7d48fef2ec19dabded96b1202da` — explicit SQLite schema version 5 and safe rejection of invalid/newer schema versions.
+- Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) completed successfully. All 74 steps passed, including the in-memory migration suite, TypeScript, ESLint, registered regression tests, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
+- Migration coverage includes fresh install, upgrade from schema v0–v5, row preservation, schema/index/foreign-key and singleton constraints, idempotent rerun, transactional rollback and rejection of a newer schema.
+- **Not implied:** physical Android migration, process-restart persistence, TalkBack or device acceptance. These remain separate device gates under the Android runbook and Task 02 of `Docs/tasks/50-task-backend-completion-tracker.md`.
+- Canonical 6-page/50-task progress: **1/50 complete**. Next source-side task: Task 03, local repository/data-contract audit. Task 02 remains deferred pending device access.
