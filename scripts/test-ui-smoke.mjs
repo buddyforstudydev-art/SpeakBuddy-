@@ -182,6 +182,10 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
   const page = await context.newPage();
   const pageErrors = [];
   const browserErrors = [];
+  const routeTrace = [];
+  page.on('framenavigated', (frame) => {
+    if (frame === page.mainFrame()) routeTrace.push(frame.url());
+  });
   page.on('pageerror', (error) => pageErrors.push(error.message));
   page.on('console', (message) => {
     if (message.type() === 'error') browserErrors.push(message.text());
@@ -199,7 +203,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       });
       throw new Error(
         'Expected onboarding question "' + title + '". Visible page text: ' + body +
-        '\\nCurrent URL: ' + page.url() +
+        '\\nCurrent URL: ' + page.url() +\n        '\\nRoute trace: ' + routeTrace.join(' -> ') +
         '\\nPage errors: ' + pageErrors.join(' | ') +
         '\\nBrowser console errors: ' + browserErrors.join(' | ') +
         '\\nOriginal error: ' + String(error),
@@ -212,6 +216,19 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
   const continueButton = () => page.getByRole('button', { name: 'Continue', exact: true });
 
   try {
+    const directRouteContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    const directRoutePage = await directRouteContext.newPage();
+    const directRouteErrors = [];
+    directRoutePage.on('pageerror', (error) => directRouteErrors.push(error.message));
+    await directRoutePage.goto(baseUrl + '/onboarding?noticeSeen=1', { waitUntil: 'networkidle', timeout: 45000 });
+    const directRouteText = await directRoutePage.locator('body').innerText();
+    console.log('Direct onboarding route check: ' + JSON.stringify({
+      url: directRoutePage.url(),
+      visibleText: directRouteText.slice(0, 500),
+      errors: directRouteErrors,
+    }));
+    await directRouteContext.close();
+
     await page.goto(baseUrl + '/welcome', { waitUntil: 'networkidle', timeout: 45000 });
     await page.getByRole('button', { name: 'Get started' }).click();
     await page.waitForURL('**/privacy', { timeout: 10000 });
