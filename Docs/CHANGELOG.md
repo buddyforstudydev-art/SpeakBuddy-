@@ -319,3 +319,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Browser workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47658076938) completed SUCCESS, including the first-launch journey, all five learner tabs, profile edit/save/cancel, responsive overflow and screenshot upload (artifact 15991590588).
 - Android workflow 47658089787 passed the NativeWind and SQLite migration regressions, the registered regression suite, TypeScript/ESLint and Android/web JS exports; APK assembly was still in progress at this update.
 - Physical Android migration/restart, TalkBack, 200% text scaling, notifications, share/delete and other AND-18–AND-22 device checks remain deferred.
+
+## 2026-12-06 — FE-UX-18 local appearance preference
+
+- Added a separate SQLite v5 app-preference row for System, Dark and Light; the value is independent of learner progress and learner-data deletion.
+- Added the application facade and root provider to restore and apply the saved NativeWind color scheme.
+- Added an accessible Settings → Appearance radio group and regression coverage for the v5 migration, enum validation, repository persistence and provider wiring.
+- Browser workflow 47660590725 passed the learner journey, all three appearance choices, checked-state assertions, System reload persistence, axe accessibility and responsive overflow checks. Screenshot artifact 15992193885.
+- The first browser axe run identified missing `aria-checked` on the three options; explicit checked-state exposure corrected the issue before the successful rerun.
+- Android workflow 47660609731 is still at Gradle APK assembly; no full Android CI success or APK artifact is recorded yet.
+- Native Android OS-theme, restart, TalkBack and large-font acceptance remains deferred under AND-23.
