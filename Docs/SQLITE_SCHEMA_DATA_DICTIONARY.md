@@ -18,6 +18,7 @@
 - SQLite runtime: Expo SQLite (`expo-sqlite`).
 - Initialization executes `PRAGMA journal_mode = WAL;` and `PRAGMA foreign_keys = ON;`.
 - The learner database is opened through the cached `getDatabase()` initializer. Concurrent callers share the current initialization promise.
+- A database version greater than `CURRENT_SCHEMA_VERSION = 5` is rejected as unsupported; the app does not attempt an automatic downgrade.
 - Initialization closes an acquired handle on PRAGMA, schema-version or migration failure. A close failure does not mask the original initialization error.
 - A rejected initializer clears only its own cached promise so a later call can retry.
 - `closeDatabase()` explicitly closes the learner database; `closeIsolatedDatabaseForTesting()` manages the separate development-only QA database. The QA database is not part of the learner production schema.
@@ -241,6 +242,7 @@ The entire SQL sequence runs in one `withTransactionAsync` transaction. An inter
 - `scripts/test-database-migrations.mjs` — schema/migration acceptance.
 - `scripts/test-database-lifecycle.mjs` — initialization failure, cleanup, cache retry and close/reopen acceptance.
 - `scripts/test-local-learner-data.mjs` — export allowlist and transactional deletion acceptance.
+- The current export is one complete JSON share action with a 2,000,000-character budget. The implementation consumes the full attempt cursor and fails without returning partial JSON if the limit is exceeded or cursor iteration fails. It does not silently omit records.
 - `Docs/DECISIONS/ADR-004-local-learner-data-export-and-deletion.md` — accepted current MVP data export/deletion scope.
 - `Docs/DECISIONS/ADR-007-device-local-appearance-preference.md` — accepted current MVP separation of appearance preference from learner progress.
 
