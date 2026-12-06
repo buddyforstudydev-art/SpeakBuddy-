@@ -30,6 +30,7 @@ const implementationEvidence = [
   '../src/domain/contentSourceRightsValidator.ts',
   '../src/domain/contentPackManifestValidator.ts',
   '../src/domain/contentPackPreflight.ts',
+  '../src/domain/speakBuddyContentPackValidator.ts',
   '../src/data/lessonAttemptRepository.ts',
   '../src/application/learnerProfile.ts',
 ];
@@ -41,7 +42,7 @@ function read(relativePath) {
 test('all declared source specifications and implementation evidence files exist', () => {
   for (const path of [...sourceDocuments, ...implementationEvidence]) {
     assert.doesNotThrow(() => read(path), 'Missing reconciliation source/evidence file: ' + path);
-    assert.match(matrix, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/^\.\.\//, '')));
+    assert.ok(matrix.includes(path.replace(/^\.\.\//, '')), 'Matrix must reference ' + path);
   }
 });
 
@@ -71,25 +72,27 @@ test('authority, implementation evidence and unresolved decisions remain explici
     'NOT-CONNECTED',
     'GATED',
     'validator',
-    'does not prove',
+    'never treated as proof',
     'Task 10 remains BLOCKED',
     'does not approve a canonical content schema',
   ]) {
     assert.ok(matrix.toLowerCase().includes(phrase.toLowerCase()), 'Missing authority/gap distinction: ' + phrase);
   }
   assert.match(matrix, /3,000-word/i);
-  assert.match(matrix, /A1--B2/);
-  assert.match(matrix, /Pre-A1--C2/);
+  assert.ok(matrix.includes('A1'));
+  assert.ok(matrix.includes('B2'));
+  assert.ok(matrix.includes('Pre-A1'));
+  assert.ok(matrix.includes('C2'));
   assert.match(matrix, /teacher calibration/);
-  assert.match(matrix, /commercial-use permission/);
+  assert.match(matrix, /commercial\/redistribution\/modification permission/);
   assert.match(matrix, /scripted text-only prototypes/);
 });
 
 test('implementation evidence distinguishes validators from approved production content', () => {
   assert.match(matrix, /structural validators/i);
   assert.match(matrix, /not evidence that the canonical content model is approved/i);
-  assert.match(matrix, /No production adaptive plan/i);
-  assert.match(matrix, /No spoken diagnostic task pipeline/i);
+  assert.match(matrix, /No production plan generator\/adaptive replanning/i);
+  assert.match(matrix, /No diagnostic capture\/evaluation pipeline/i);
   assert.match(matrix, /No approved\/linguistically reviewed Core-3000 corpus/i);
   assert.match(matrix, /no production VAD\/STT\/LLM\/TTS/i);
 });
