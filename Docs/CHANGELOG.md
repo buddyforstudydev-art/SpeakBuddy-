@@ -337,3 +337,10 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Per-route screenshots are emitted; failures include route, viewport, visible text and runtime/axe details.
 - Web workflow 47661891053 and Android workflow 47661891043 are running/queued on source/test commit b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0. No result has yet been inferred.
 - FE-UX-18's rendered theme-surface checks passed in browser workflow 47661313286 (artifact 15993355811). Native Android build and AND-23 device validation remain separate gates.
+
+## 2026-12-06 — Route audit findings and shared radio semantics
+
+- The expanded browser audit found the Role-play TEXT PREVIEW light-violet label at 4.29:1 on a nested light card surface. Changed light-theme violet to #5F4CC8 (4.58:1 against the observed #DFDCD8 surface) and added the nested-surface case to the theme contrast unit test.
+- The next run passed Role-play and found Grammar's answer choices missing the required aria-checked attribute. Updated shared OptionCard to expose aria-checked and accessibilityState.checked while preserving selected and disabled state.
+- Strengthened the shared accessibility contract test so radio controls must expose both checked and selected state. This applies to onboarding, profile editing, Grammar and lesson-choice activities.
+- Web workflow 47662487019 is re-running the expanded route matrix. Android workflow 47662490934 is running the full regression and native build on the current branch. Neither result is recorded as passed yet.
