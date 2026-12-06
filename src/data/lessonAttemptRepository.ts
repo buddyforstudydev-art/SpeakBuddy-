@@ -171,6 +171,14 @@ export function createLessonAttemptRepository(
   }
 
   /** Read-only bounded history including terminal attempts. */
+  async function listAllAttempts(): Promise<readonly LessonAttemptSnapshot[]> {
+    const database = await getDatabaseConnection();
+    const rows = await database.getAllAsync<ResumableAttemptRow>(
+      'SELECT snapshot_json FROM lesson_attempts ORDER BY last_event_at DESC',
+    );
+    return rows.map((row) => parseSnapshot(row.snapshot_json));
+  }
+
   async function listRecentAttempts(limit = 20): Promise<readonly LessonAttemptSnapshot[]> {
     if (!Number.isSafeInteger(limit) || limit < 1 || limit > 50) {
       throw new Error('Lesson attempt history limit must be an integer from 1 to 50.');
@@ -183,7 +191,7 @@ export function createLessonAttemptRepository(
     return rows.map((row) => parseSnapshot(row.snapshot_json));
   }
 
-  return { startAttempt, loadAttempt, appendEvent, listResumableAttempts, listRecentAttempts };
+  return { startAttempt, loadAttempt, appendEvent, listResumableAttempts, listRecentAttempts, listAllAttempts };
 }
 
 
@@ -194,3 +202,4 @@ export const loadLessonAttemptRecord = lessonAttemptRepository.loadAttempt;
 export const appendLessonAttemptEvent = lessonAttemptRepository.appendEvent;
 export const listResumableLessonAttempts = lessonAttemptRepository.listResumableAttempts;
 export const listRecentLessonAttempts = lessonAttemptRepository.listRecentAttempts;
+export const listAllLessonAttempts = lessonAttemptRepository.listAllAttempts;

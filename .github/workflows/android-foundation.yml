@@ -84,6 +84,9 @@ jobs:
       - name: Local practice streak and rest-day recovery regression tests
         run: npm run test:streaks
 
+      - name: Local learner data export and deletion regression tests
+        run: npm run test:local-learner-data
+
       - name: Atomic learner-profile onboarding transaction tests
         run: npm run test:learner-profile-transaction
       - name: Test persisted learner profile validation

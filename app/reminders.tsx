@@ -168,7 +168,7 @@ export default function RemindersScreen() {
             <AppText variant="h3">What this reminder does</AppText>
             <AppText variant="bodySmall" muted>It creates one repeating local notification and opens your Learn screen when tapped. It does not use push notifications or send your activity to a server.</AppText>
           </GlassCard>
-          <StatePanel state="notice" title="Streak tracking is not connected" description="SpeakBuddy does not yet calculate practice streaks or repair missed days. This reminder will not create or claim a streak." />
+          <StatePanel state="notice" title="Reminder and practice streaks are separate" description="A reminder never counts as practice. Only a completed required activity in an approved lesson qualifies for a practice day. Sample previews do not count." />
           {error ? <PrimaryButton label="Retry" variant="secondary" onPress={() => { setError(false); setLoading(true); void refresh().catch(() => setError(true)).finally(() => setLoading(false)); }} /> : null}
         </>
       ) : null}
