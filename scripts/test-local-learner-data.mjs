@@ -99,7 +99,9 @@ test('export allowlists fields and excludes internal IDs, audio references and r
   const service = app.createLocalLearnerDataService({
     getProfile: async () => profile, listAttempts: async () => [attempt],
     getReminderSettings: async () => reminder, getStreakRecords: async () => streaks,
-    disableReminder: async () => undefined, deleteLearnerRecords: async () => undefined,
+    disableReminder: async () => undefined,
+    enableReminder: async () => ({ status: 'enabled' }),
+    deleteLearnerRecords: async () => undefined,
     now: () => new Date('2026-12-06T10:00:00.000Z'),
   });
   const { json } = await service.createExport();
