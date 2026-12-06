@@ -34,7 +34,7 @@ test('Privacy notice distinguishes shipped local behaviour from planned speech c
   assert.match(privacy, /Review details/);
   assert.match(privacy, /returnTo === 'settings'/);
   assert.match(privacy, /normalizeLearnerReturnPath/);
-  assert.match(privacy, /noticeSeen=1/);
+  assert.match(privacy, /pathname: '\/onboarding'/);\n  assert.match(privacy, /noticeSeen: '1'/);
   assert.doesNotMatch(privacy, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
 });
 
