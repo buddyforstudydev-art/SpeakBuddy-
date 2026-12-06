@@ -2,7 +2,8 @@ import { createApplicationError } from '../domain/applicationError';
 import {
   getLearnerProfile,
 } from './learnerProfile';
-import { listAllLessonAttempts } from '../data/lessonAttemptRepository';
+import { iterateAllLessonAttempts } from '../data/lessonAttemptRepository';
+import type { LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
 import { getLocalReminderSettings } from '../data/localReminderRepository';
 import { getStreakRecords } from '../data/streakRepository';
 import { disableDailyReminder, enableDailyReminder } from './localReminders';
@@ -12,7 +13,7 @@ const MAX_EXPORT_CHARACTERS = 2_000_000;
 
 type Dependencies = {
   getProfile: typeof getLearnerProfile;
-  listAttempts: typeof listAllLessonAttempts;
+  iterateAttempts: () => AsyncIterable<LessonAttemptSnapshot>;
   getReminderSettings: typeof getLocalReminderSettings;
   getStreakRecords: typeof getStreakRecords;
   disableReminder: typeof disableDailyReminder;
@@ -20,6 +21,18 @@ type Dependencies = {
   deleteLearnerRecords: typeof deleteAllLocalLearnerRecords;
   now: () => Date;
 };
+
+function localExportTooLarge() {
+  return createApplicationError({
+    code: 'DATABASE_READ_FAILED',
+    category: 'database',
+    recoverability: 'fallback',
+    retryable: false,
+    correlationId: 'local-learner-data-export-size',
+    safeMessageKey: 'storage.localExportTooLarge',
+    context: { feature: 'settings' },
+  });
+}
 
 export type LocalDataExportPreview = Readonly<{
   profileIncluded: boolean;
@@ -33,9 +46,8 @@ export type LocalDataExportPreview = Readonly<{
 
 export function createLocalLearnerDataService(dependencies: Dependencies) {
   async function createExport(): Promise<{ json: string; preview: LocalDataExportPreview }> {
-    const [profile, attempts, reminder, streaks] = await Promise.all([
+    const [profile, reminder, streaks] = await Promise.all([
       dependencies.getProfile(),
-      dependencies.listAttempts(),
       dependencies.getReminderSettings(),
       dependencies.getStreakRecords(),
     ]);
@@ -54,7 +66,36 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
       practiceDays.set(activity.localDate, current);
     }
 
-    const bundle = {
+    const practiceConsistency = {
+      practiceDays: [...practiceDays.values()].map((day) => ({
+        localDate: day.localDate,
+        timeZones: [...day.timeZones],
+        activityKinds: [...day.activityKinds],
+        activityCount: day.activityCount,
+      })).sort((a, b) => a.localDate.localeCompare(b.localDate)),
+      protectedRestDays: streaks.restDays.map((day) => ({
+        localDate: day.localDate,
+        isoWeek: day.isoWeek,
+        timeZone: day.timeZone,
+        claimedAt: day.claimedAt,
+      })),
+    };
+    const reminderPreferences = {
+      enabled: reminder.enabled,
+      hour: reminder.hour,
+      minute: reminder.minute,
+    };
+    const excludedData = [
+      'Microphone audio and audio files',
+      'Speech transcripts and typed practice answers',
+      'Authentication credentials, because this build has no learner account',
+      'Cloud or remote activity, because this build has no learner sync',
+      'Application binaries and separately managed content/model files',
+    ];
+
+    // Build the JSON incrementally from a SQLite async cursor. No unbounded
+    // getAllAsync array or complete attempt-snapshot array is materialized.
+    const prefix = JSON.stringify({
       exportSchemaVersion: 1,
       exportedAt: dependencies.now().toISOString(),
       product: 'SpeakBuddy',
@@ -63,7 +104,16 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
         onboardingCompleted: profile.onboardingCompleted,
         diagnosticStatus: profile.diagnosticStatus,
       } : null,
-      lessonHistory: attempts.map((attempt) => ({
+    }).slice(0, -1) + ',"lessonHistory":[';
+    const suffix = '],"reminderPreferences":' + JSON.stringify(reminderPreferences) +
+      ',"practiceConsistency":' + JSON.stringify(practiceConsistency) +
+      ',"excludedData":' + JSON.stringify(excludedData) + '}';
+    const attemptFragments: string[] = [];
+    let historyCharacters = 0;
+    let attemptCount = 0;
+
+    for await (const attempt of dependencies.iterateAttempts()) {
+      const exportedAttempt = {
         lessonId: attempt.lessonId,
         lessonVersion: attempt.lessonVersion,
         status: attempt.status,
@@ -74,45 +124,25 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
           required: activity.required,
           status: activity.status,
         })),
-      })),
-      reminderPreferences: {
-        enabled: reminder.enabled,
-        hour: reminder.hour,
-        minute: reminder.minute,
-      },
-      practiceConsistency: {
-        practiceDays: [...practiceDays.values()].map((day) => ({
-          localDate: day.localDate,
-          timeZones: [...day.timeZones],
-          activityKinds: [...day.activityKinds],
-          activityCount: day.activityCount,
-        })).sort((a, b) => a.localDate.localeCompare(b.localDate)),
-        protectedRestDays: streaks.restDays.map((day) => ({
-          localDate: day.localDate,
-          isoWeek: day.isoWeek,
-          timeZone: day.timeZone,
-          claimedAt: day.claimedAt,
-        })),
-      },
-      excludedData: [
-        'Microphone audio and audio files',
-        'Speech transcripts and typed practice answers',
-        'Authentication credentials, because this build has no learner account',
-        'Cloud or remote activity, because this build has no learner sync',
-        'Application binaries and separately managed content/model files',
-      ],
-    };
-
-    const json = JSON.stringify(bundle, null, 2);
-    if (json.length > MAX_EXPORT_CHARACTERS) {
-      throw new RangeError('The local export is too large to share safely in one Android share action.');
+      };
+      const fragment = JSON.stringify(exportedAttempt);
+      const addedCharacters = fragment.length + (attemptCount > 0 ? 1 : 0);
+      if (prefix.length + historyCharacters + addedCharacters + suffix.length > MAX_EXPORT_CHARACTERS) {
+        throw localExportTooLarge();
+      }
+      attemptFragments.push(fragment);
+      historyCharacters += addedCharacters;
+      attemptCount += 1;
     }
+
+    const json = prefix + attemptFragments.join(',') + suffix;
+    if (json.length > MAX_EXPORT_CHARACTERS) throw localExportTooLarge();
 
     return {
       json,
       preview: {
         profileIncluded: profile !== null,
-        lessonAttemptCount: attempts.length,
+        lessonAttemptCount: attemptCount,
         practiceDayCount: practiceDays.size,
         protectedRestDayCount: streaks.restDays.length,
         reminderEnabled: reminder.enabled,
@@ -121,7 +151,6 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
       },
     };
   }
-
   async function deleteLearnerData(): Promise<void> {
     // Keep the prior reminder state so cross-system work can be reconciled if
     // cancellation or the subsequent SQLite delete transaction fails.
@@ -163,7 +192,7 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
 
 const service = createLocalLearnerDataService({
   getProfile: getLearnerProfile,
-  listAttempts: listAllLessonAttempts,
+  iterateAttempts: iterateAllLessonAttempts,
   getReminderSettings: getLocalReminderSettings,
   getStreakRecords,
   disableReminder: disableDailyReminder,
