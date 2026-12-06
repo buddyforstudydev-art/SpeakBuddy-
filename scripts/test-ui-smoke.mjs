@@ -163,7 +163,12 @@ async function testProfilePreferenceJourney(browser, baseUrl, width, height) {
   await page.goto(baseUrl + '/welcome', { waitUntil: 'networkidle', timeout: 45000 });
   await page.getByRole('button', { name: 'Get started' }).click();
   await page.getByRole('button', { name: 'Continue to questions' }).click();
-  await page.getByText('What do you want to speak English for?').waitFor({ timeout: 15000 });
+  await page.waitForURL((url) => url.pathname === '/onboarding', { timeout: 15000 }).catch(async () => {
+    throw new Error('Privacy did not navigate to onboarding. URL: ' + page.url() + '. Visible page: ' + (await page.locator('body').innerText()).slice(0, 1800));
+  });
+  await page.getByText('What do you want to speak English for?').waitFor({ timeout: 15000 }).catch(async () => {
+    throw new Error('Onboarding did not show its first question. URL: ' + page.url() + '. Visible page: ' + (await page.locator('body').innerText()).slice(0, 1800));
+  });
 
   await choosePreferenceAndContinue(page, 'Speak confidently in everyday situations');
   await choosePreferenceAndContinue(page, 'Within three months');
