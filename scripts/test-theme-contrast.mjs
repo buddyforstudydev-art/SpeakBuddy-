@@ -47,7 +47,6 @@ const surfaces = {
     raised: colors.light.raised,
     glass: '#F0EDEA',
     glassStrong: '#E9E6E0',
-    nestedGlassStrong: '#DFDCD8',
   },
 };
 
@@ -60,6 +59,17 @@ test('light theme semantic text colours meet WCAG AA on base and composited card
         `light.${key} on ${surfaceName} is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
       );
     }
+  }
+});
+
+test('privacy notice accent and secondary icon colours meet WCAG AA on the observed nested card surface', () => {
+  const background = '#DFDCD8';
+  for (const key of ['gold', 'tertiary']) {
+    const ratio = contrastRatio(colors.light[key], background);
+    assert.ok(
+      meetsWcagAaTextContrast(colors.light[key], background),
+      `light.${key} on privacy nested card is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
+    );
   }
 });
 
