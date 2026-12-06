@@ -214,7 +214,15 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
   try {
     await page.goto(baseUrl + '/welcome', { waitUntil: 'networkidle', timeout: 45000 });
     await page.getByRole('button', { name: 'Get started' }).click();
+    await page.waitForURL('**/privacy', { timeout: 10000 });
+    await page.getByText('Your data, explained.', { exact: true }).waitFor({ timeout: 15000 });
+    await page.screenshot({
+      path: join(output, 'learner-privacy-before-onboarding.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
     await page.getByRole('button', { name: 'Continue to questions' }).click();
+    await page.waitForURL('**/onboarding?noticeSeen=1', { timeout: 10000 });
 
     await question('What do you want to speak English for?');
     await choose('Speak confidently in everyday situations');
