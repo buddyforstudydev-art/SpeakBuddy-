@@ -61,10 +61,6 @@ class MemoryDatabase {
     return rows.map((row) => ({ snapshot_json: row.snapshot_json }));
   }
 
-  async *getEachAsync(sql) {
-    for (const row of await this.getAllAsync(sql)) yield row;
-  }
-
   async *getEachAsync(sql, ...params) {
     for (const row of await this.getAllAsync(sql, ...params)) yield row;
   }
