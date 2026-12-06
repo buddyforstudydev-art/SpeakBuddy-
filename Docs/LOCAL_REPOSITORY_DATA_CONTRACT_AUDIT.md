@@ -52,7 +52,7 @@ No production learner content-pack repository is treated as complete by this aud
 
 **Required action:** Reuse one runtime draft validator across partial draft save, completion and preference update. Validate before opening the database. Partial drafts must remain valid when fields are intentionally null.
 
-**Assigned:** Task 04 — safe local database and persisted-data handling.
+**Resolution:** Task 04 TESTED on 7 December 2026. Source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff` adds the shared strict runtime draft validator and applies it before all three learner-profile writes. Invalid input is rejected before opening SQLite. Focused workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) passed the persisted-profile boundary and repository regression tests.
 
 ### R-02 — Appearance repository bypasses the shared safe error contract
 
@@ -65,7 +65,7 @@ No production learner content-pack repository is treated as complete by this aud
 
 **Required action:** Map malformed persisted state to `DATABASE_CORRUPT` with a settings-safe message key; map invalid caller input to the shared validation error contract. Add tests for both paths without modifying the stored row.
 
-**Assigned:** Task 04.
+**Resolution:** Task 04 TESTED on 7 December 2026. Appearance invalid inputs now map to typed `VALIDATION_FAILED`; malformed persisted rows map to `DATABASE_CORRUPT` with a settings-safe key and are not rewritten. Focused workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) passed the appearance persistence/corruption suite.
 
 ### R-03 — Unbounded history reads
 
@@ -106,7 +106,7 @@ No production learner content-pack repository is treated as complete by this aud
 
 **Required action:** Add a reconciliation/recovery test and make the post-failure state explicit. Do not claim cross-system atomicity.
 
-**Assigned:** Task 05 — transaction atomicity and rollback verification.
+**Assigned:** Task 05 — transaction atomicity and rollback verification. Add failure-injection coverage for scheduler cancellation, reminder-settings persistence and learner-data deletion; verify recovery/restoration of the OS schedule and persisted reminder row without claiming cross-system atomicity.
 
 ### R-06 — Database handle cleanup on initialization failure needs explicit coverage
 
