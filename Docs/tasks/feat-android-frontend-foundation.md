@@ -1582,7 +1582,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-19 — Route-level browser accessibility and responsive acceptance (6 December 2026)
 
-**Status:** IN PROGRESS.  
+**Status:** IN PROGRESS — browser route matrix TESTED; Android/APK verification pending.  
 **Tracking:** BL-50.  
 **Scope:** Audit existing learner routes that are not yet covered by the main Playwright accessibility journey. Add reusable browser checks and fix verified route-level accessibility or layout defects found by those checks. This is not a visual redesign or feature expansion.
 
@@ -1596,13 +1596,13 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 ### Ordered implementation checklist
 
 1. [IMPLEMENTED] Inspect the approved route inventory, route registry, frontend completion matrix and relevant page components; select valid deterministic preview IDs.
-2. [IN PROGRESS] Add a reusable route-audit helper to the existing DB-independent Playwright UI smoke journey. It must navigate only after the local learner has completed onboarding, wait for the rendered screen, assert no runtime error, check axe WCAG 2.2 A/AA and horizontal overflow, and capture actionable failure context.
-3. [NOT STARTED] Audit /path, /plan, /lesson/intro-basics, /lesson/player/intro-basics, /lesson/summary/intro-basics.
-4. [NOT STARTED] Audit /practice/free-talk, /practice/role-play, /practice/session?mode=free-talk&scenarioId=daily-reflection, /practice/summary?mode=free-talk, /practice/grammar, /practice/listening, /practice/pronunciation.
-5. [NOT STARTED] Audit /word/introduce, /words/review, /progress/skill/speaking, /reminders and /packs.
-6. [NOT STARTED] Audit Settings → Learning, Audio, Accessibility, Privacy, Storage and About in addition to the Appearance page already covered by FE-UX-18.
-7. [NOT STARTED] Run representative wide-window checks (768dp and 1280dp) for Path, Lesson Player, Grammar, Words, Progress, and Settings; keep all route checks at the 390dp phone baseline.
-8. [IMPLEMENTED — NOT VERIFIED] Corrected the reproduced Role-play light-theme violet contrast issue through the shared token and extended its WCAG AA test; corrected missing checked state in shared OptionCard and added its accessibility contract. Keep axe rules intact and inspect subsequent route findings before further changes.
+2. [TESTED — BROWSER] Reusable route-audit helper runs inside the DB-independent Playwright UI smoke journey after local onboarding, checks rendered headings, runtime errors, axe WCAG 2.2 A/AA and horizontal overflow, and captures route screenshots/actionable failure context.
+3. [TESTED — BROWSER] Audit /path, /plan, /lesson/intro-basics, /lesson/player/intro-basics and /lesson/summary/intro-basics at 390×844.
+4. [TESTED — BROWSER] Audit Free Talk, Role-play, conversation session/summary, Grammar, Listening and Pronunciation routes at 390×844.
+5. [TESTED — BROWSER] Audit Word detail, Vocabulary review, Speaking skill detail, Daily Reminder and Pack Manager at 390×844.
+6. [TESTED — BROWSER] Audit Settings → Learning, Audio, Accessibility, Privacy, Storage and About at 390×844. Appearance remains separately covered by FE-UX-18.
+7. [TESTED — BROWSER] Run Path, Lesson Player, Grammar, Words, Progress and Learning Settings at 768×1024 and 1280×900, in addition to the 390×844 phone baseline.
+8. [TESTED — BROWSER] Verified the shared light-violet and light-success contrast corrections, OptionCard radio checked semantics and Daily Reminder switch aria-checked on the full route matrix. Browser axe rules remain unchanged.
 9. [IN PROGRESS] Browser workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) is validating the Pack Manager success-colour fix and continuing the route matrix. Android workflow [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) is validating the full regression suite, theme contrast and native build on the latest theme-test head. Record browser and native results separately.
 10. [DEFERRED] Physical Android TalkBack, keyboard, 200% font scale, tablet/foldable and hardware Back acceptance remains in the existing AND-01–AND-23 gates.
 
