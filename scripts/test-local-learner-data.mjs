@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
@@ -281,6 +282,95 @@ test('deletes only learner-owned rows in a single SQLite transaction', async () 
   assert.equal(calls.length, 6);
   for (const table of ['lesson_attempt_events', 'lesson_attempts', 'streak_activity_events', 'streak_rest_days', 'local_reminder_settings', 'learner_profile']) {
     assert.equal(calls.some((sql) => sql.includes('DELETE FROM ' + table)), true);
+  }
+});
+
+
+test('learner-data deletion rolls back every table when an intermediate delete fails', async () => {
+  const database = new DatabaseSync(':memory:');
+  try {
+    database.exec(`
+      PRAGMA foreign_keys = ON;
+      CREATE TABLE learner_profile (learner_id INTEGER PRIMARY KEY);
+      CREATE TABLE lesson_attempts (attempt_id TEXT PRIMARY KEY);
+      CREATE TABLE lesson_attempt_events (
+        event_id TEXT PRIMARY KEY,
+        attempt_id TEXT NOT NULL REFERENCES lesson_attempts(attempt_id)
+      );
+      CREATE TABLE streak_activity_events (event_id TEXT PRIMARY KEY);
+      CREATE TABLE streak_rest_days (rest_day_id TEXT PRIMARY KEY);
+      CREATE TABLE local_reminder_settings (reminder_id INTEGER PRIMARY KEY);
+      CREATE TABLE local_appearance_settings (setting_id INTEGER PRIMARY KEY, color_scheme TEXT NOT NULL);
+      INSERT INTO learner_profile (learner_id) VALUES (1);
+      INSERT INTO lesson_attempts (attempt_id) VALUES ('attempt-1');
+      INSERT INTO lesson_attempt_events (event_id, attempt_id) VALUES ('event-1', 'attempt-1');
+      INSERT INTO streak_activity_events (event_id) VALUES ('streak-1');
+      INSERT INTO streak_rest_days (rest_day_id) VALUES ('rest-1');
+      INSERT INTO local_reminder_settings (reminder_id) VALUES (1);
+      INSERT INTO local_appearance_settings (setting_id, color_scheme) VALUES (1, 'dark');
+      CREATE TRIGGER fail_rest_day_delete
+      BEFORE DELETE ON streak_rest_days
+      BEGIN
+        SELECT RAISE(ABORT, 'injected rest-day delete failure');
+      END;
+    `);
+
+    const fakeDatabase = {
+      async withTransactionAsync(operation) {
+        database.exec('BEGIN IMMEDIATE');
+        try {
+          await operation();
+          database.exec('COMMIT');
+        } catch (error) {
+          database.exec('ROLLBACK');
+          throw error;
+        }
+      },
+      async runAsync(sql) {
+        database.prepare(sql).run();
+      },
+    };
+    const repositoryModule = compile('src/data/localLearnerDataRepository.ts', {
+      './database': { getDatabase: async () => fakeDatabase },
+    });
+    const repository = repositoryModule.createLocalLearnerDataRepository(async () => fakeDatabase);
+
+    await assert.rejects(repository.deleteAllLearnerRecords(), /injected rest-day delete failure/);
+    for (const table of [
+      'learner_profile',
+      'lesson_attempts',
+      'lesson_attempt_events',
+      'streak_activity_events',
+      'streak_rest_days',
+      'local_reminder_settings',
+    ]) {
+      assert.equal(
+        database.prepare('SELECT COUNT(*) AS count FROM ' + table).get().count,
+        1,
+        table + ' must remain unchanged after rollback',
+      );
+    }
+    assert.equal(
+      database.prepare('SELECT color_scheme FROM local_appearance_settings WHERE setting_id = 1').get().color_scheme,
+      'dark',
+      'application appearance remains outside learner-data deletion',
+    );
+
+    database.exec('DROP TRIGGER fail_rest_day_delete');
+    await repository.deleteAllLearnerRecords();
+    for (const table of [
+      'learner_profile',
+      'lesson_attempts',
+      'lesson_attempt_events',
+      'streak_activity_events',
+      'streak_rest_days',
+      'local_reminder_settings',
+    ]) {
+      assert.equal(database.prepare('SELECT COUNT(*) AS count FROM ' + table).get().count, 0);
+    }
+    assert.equal(database.prepare('SELECT COUNT(*) AS count FROM local_appearance_settings').get().count, 1);
+  } finally {
+    database.close();
   }
 });
 
