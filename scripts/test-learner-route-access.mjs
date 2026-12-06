@@ -93,6 +93,9 @@ test('root navigation applies a route access guard before rendering protected sc
   assert.match(rootLayout, /Opening your learning setup/);
   assert.match(rootLayout, /saved learner profile could not be read/i);
   assert.match(rootLayout, /router\.replace/);
+  assert.match(rootLayout, /Keep Expo Router mounted while the access check is pending/);
+  assert.match(rootLayout, /<RootStack colors=\{colors\} mode=\{mode\} \/>/);
+  assert.match(rootLayout, /pointerEvents=\{accessBlocked \? 'none' : 'auto'\}/);
 });
 
 test('Welcome, Privacy, Onboarding and Diagnostic safely preserve a valid internal destination', () => {
