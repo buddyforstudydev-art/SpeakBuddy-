@@ -178,8 +178,8 @@ test('rejects duplicate events, duplicate weekly recovery and malformed records'
     today: '2026-12-06',
   }));
   assert.throws(() => domain.buildStreakSummary({
-    activities: [activity('event-1', '2026-12-04'), activity('event-2', '2026-12-05')],
-    restDays: [restDay('2026-12-05'), restDay('2026-12-06')],
+    activities: [activity('event-1', '2026-12-03'), activity('event-2', '2026-12-05')],
+    restDays: [restDay('2026-12-04'), restDay('2026-12-06')],
     today: '2026-12-06',
   }));
   assert.throws(() => domain.buildStreakSummary({
