@@ -1523,3 +1523,58 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - [TESTED — CI STEPS] NativeWind class-mode configuration and executable SQLite schema migration tests passed in Android workflow 47658089787, along with the Android and web JavaScript bundle exports. The workflow is completing the final Gradle APK gate; do not mark the full native workflow complete until that run succeeds.
 - [DEFERRED — DEVICE] Native SQLite migration on device, process restart, TalkBack, Back navigation, keyboard/focus, notifications, share/delete, 200% text scaling and physical-device acceptance remain separately tracked under AND-18 through AND-22.
 
+---
+
+## FE-UX-18 — Device-local System / Dark / Light appearance preference (6 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED.  
+**Tracking:** BL-49.  
+**Scope:** Complete the appearance preference already added to Settings and close its automated acceptance. Do not expand this task into a broader visual redesign.
+
+### Implementation present in source
+
+- [IMPLEMENTED] Add SQLite schema v5 table `local_appearance_settings`, separate from learner profile/progress data, with the allowlisted values `system`, `light` and `dark`.
+- [IMPLEMENTED] Add repository and application facade for reading and transactionally saving the preference. Missing preference defaults to System; unsupported values are rejected.
+- [IMPLEMENTED] Add the root `AppearancePreferenceProvider` to apply saved changes through NativeWind and retain System appearance as the safe fallback if loading fails.
+- [IMPLEMENTED] Add the Settings → Appearance radio group with System, Dark and Light options, explanatory copy, save/loading/error states and selected-state semantics.
+- [IMPLEMENTED] Add `test:appearance-settings` for SQLite persistence, enum validation, provider wiring, schema v5 and Settings contracts.
+- [IMPLEMENTED] Extend the browser learner journey to select Dark, Light and System, confirm checked-state updates and verify the System choice after a browser reload.
+- [IMPLEMENTED] Expose an explicit `aria-checked` value in addition to React Native accessibility state after the first axe scan identified missing required ARIA state on the three radio options.
+
+### Ordered verification checklist
+
+1. [IMPLEMENTED] Verify the schema migration creates the separate appearance table without changing learner-profile data.
+2. [IMPLEMENTED] Verify repository defaults, all three allowed writes, readback and rejection of an unsupported value.
+3. [IMPLEMENTED] Verify the provider is mounted at the root, applies the saved preference and uses System as the load-error fallback.
+4. [IMPLEMENTED] Verify the three Settings choices expose radio semantics and explicit checked state.
+5. [IN PROGRESS] Complete browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725), including axe, choice changes, checked-state updates and reload persistence after the explicit `aria-checked` correction.
+6. [IN PROGRESS] Complete Android foundation workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731), including TypeScript, ESLint, registered regression suites, Android/web exports, Prebuild, native module autolinking, Gradle APK assembly and artifact upload.
+7. [NOT STARTED] Record exact successful workflow conclusions and artifact metadata; update this status only from the final results of the current-head runs.
+8. [DEFERRED] Validate on Android hardware/emulator: System follows OS theme changes, Light and Dark override System, selection survives app restart, and TalkBack announces the group and checked option.
+
+### Acceptance criteria
+
+- Only System, Dark or Light can be persisted; invalid values do not overwrite the last valid value.
+- First install/no saved row resolves to System.
+- A saved choice is applied at app startup and after the learner changes it.
+- A failed preference read does not crash the app or silently mutate saved data; the visible error state offers retry and System is the safe appearance fallback.
+- A failed save leaves the previously saved choice in place and reports that the change did not complete.
+- The choice is stored separately from learner data and is not removed by the learner-data deletion flow.
+- The three choices are exposed as one radio group with a single checked option, accessible names and visible focus/selected feedback.
+- Browser automation covers choice changes and reload behavior; repository tests cover persistence for all three allowed enum values.
+- No backend, account, sync, telemetry or cloud preference service is introduced.
+- CI/APK success does not count as Android hardware, TalkBack or OS-theme lifecycle acceptance.
+
+### Files in scope
+
+- `app/settings/[section].tsx`
+- `app/settings/index.tsx`
+- `app/_layout.tsx`
+- `src/design-system/AppearancePreferenceProvider.tsx`
+- `src/design-system/theme.ts`
+- `src/application/appearanceSettings.ts`
+- `src/data/appearanceSettingsRepository.ts`
+- `src/data/database.ts`
+- `scripts/test-appearance-settings.mjs`
+- `scripts/test-ui-smoke.mjs`
+- `.github/workflows/android-foundation.yml`
