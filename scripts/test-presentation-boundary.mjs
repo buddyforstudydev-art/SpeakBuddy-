@@ -46,6 +46,35 @@ test('learner presentation screens depend on application services, not data repo
   ].join('\n'));
 });
 
+
+test('profile presentation mapping belongs to the application layer', () => {
+  const learnerProfile = readFileSync(new URL('../src/application/learnerProfile.ts', import.meta.url), 'utf8');
+  const applicationMapper = readFileSync(new URL('../src/application/profilePresentation.ts', import.meta.url), 'utf8');
+  assert.match(learnerProfile, /from '\.\/profilePresentation'/);
+  assert.match(applicationMapper, /export function presentLearnerProfile/);
+  assert.throws(
+    () => readFileSync(new URL('../src/data/profilePresentation.ts', import.meta.url), 'utf8'),
+    (error) => error.code === 'ENOENT',
+  );
+});
+
+test('domain modules remain independent of presentation, application, data and platform frameworks', () => {
+  const domainRoot = fileURLToPath(new URL('../src/domain/', import.meta.url));
+  const files = collectFiles(domainRoot).map((file) => file.absolute);
+  const forbiddenImport = /(?:\\bfrom\\s*|\\bimport\\s*\\(\\s*)['"](?:react(?:-native)?|expo(?:-[^'"]*)?|@\\/(?:data|application)\\/|(?:\\.\\.?\\/)+(?:data|application)\\/)/;
+  const violations = [];
+
+  for (const path of files) {
+    const source = readFileSync(path, 'utf8');
+    if (forbiddenImport.test(source)) violations.push(path.replace(domainRoot, ''));
+  }
+
+  assert.deepEqual(violations, [], [
+    'Domain modules must not depend on React, Expo, application or data layers.',
+    ...violations.map((path) => '- ' + path),
+  ].join('\\n'));
+});
+
 test('application use-case facades exist for the learner feature groups', () => {
   const required = [
     '../src/application/learnerProfile.ts',
