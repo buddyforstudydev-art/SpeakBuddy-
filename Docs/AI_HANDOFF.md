@@ -1527,3 +1527,15 @@ The user asked to continue frontend development and delegated product/engineerin
 - Current browser smoke deliberately excludes persisted web SQLite onboarding/profile E2E because the web SQLite runtime cannot open the learner DB. Profile data logic remains covered by Android-targeted repository/application regression tests.
 - Pixel-diff baselines are not implemented. No claim of production STT/TTS/VAD/LLM, approved content, diagnostic/CEFR assessment, production adaptive planner, Phase 2 Debate/Group Discussion or iOS parity.
 - Continue on `feat/android-frontend-foundation`. Do not merge to `main`, deploy, or change branches without explicit user approval.
+
+---
+
+# Automated accessibility audit — 6 December 2026
+
+- Current branch remains feat/android-frontend-foundation; continue from the latest branch head.
+- Browser smoke now runs axe-core scans for WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA on Welcome and expanded Privacy states at the recorded phone/tablet/desktop viewports.
+- The scan found and drove a real light-theme contrast correction: gold text and tertiary icon/text colour on the nested Privacy card. The theme regression now explicitly covers those two colours on the observed #DFDCD8 composite.
+- Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) passed; screenshot artifact 15981770555.
+- Android workflow 47635204338 passed TypeScript, ESLint, configured regressions and the design-token contrast test; Gradle APK assembly was still in progress at the last check.
+- Do not describe axe coverage as complete app-wide coverage. Only Welcome and Privacy states are scanned. Native TalkBack, 200% font scale, focus order, keyboard behavior and physical Android acceptance remain separate gates.
+- Local development dependency note: expo-notifications@~0.32.17 is already declared in both package.json and package-lock.json. If Expo reports that its config plugin cannot be resolved, restore the checkout's dependencies with npm ci; do not remove the plugin from app.json.
