@@ -25,6 +25,31 @@ export default function PracticeScreen() {
 
       <View style={styles.section}>
         <SectionHeader
+          title="Explore advanced speaking formats"
+          description="Preview the planned Phase 2 learning experiences. These are text-only scripted UI prototypes, not live AI sessions."
+        />
+        <PracticeCategoryCard
+          title="Debate"
+          eyebrow="BUILD AND DEFEND AN ARGUMENT"
+          description="Explore a structured debate flow with an opening response, counterargument and closing statement."
+          accessibilityLabel="Open the scripted Phase 2 Debate interface preview"
+          icon="chatbubbles-outline"
+          availability="preview"
+          onPress={() => router.push('/practice/debate')}
+        />
+        <PracticeCategoryCard
+          title="Group Discussion"
+          eyebrow="SHARE AND BUILD ON IDEAS"
+          description="Explore sequential discussion turns with three clearly labelled simulated participant roles."
+          accessibilityLabel="Open the scripted Phase 2 Group Discussion interface preview"
+          icon="people-circle-outline"
+          availability="preview"
+          onPress={() => router.push('/practice/group-discussion')}
+        />
+      </View>
+
+      <View style={styles.section}>
+        <SectionHeader
           title="Speak with confidence"
           description="Two ways to explore everyday conversation."
         />
