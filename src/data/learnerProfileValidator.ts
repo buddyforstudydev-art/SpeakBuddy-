@@ -1,10 +1,6 @@
 import { createApplicationError } from '../domain/applicationError';
 import {
-  comfortOptions,
-  dailyMinutesOptions,
-  deadlines,
   isOnboardingDraftComplete,
-  learningGoals,
   nativeLanguages,
   type DailyMinutes,
   type LearningDeadline,
