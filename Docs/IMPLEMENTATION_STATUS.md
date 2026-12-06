@@ -1040,3 +1040,14 @@ Physical Android acceptance remains deferred under AND-01–AND-23. The next sou
 - Screenshot artifact speakbuddy-web-ui-smoke ID 15997474099, 2,756,600 bytes, SHA-256 6c523028329f6d022de0e8303c08cafc0cbea2c6da2c8618a9facd0e89ea4b86.
 - The separate Android workflow 47673221449 passed all registered tests/exports but its first APK attempt encountered Maven Central HTTP 429 while resolving Gson 2.9.1 for the existing Foojay Gradle plugin. Attempt 2 was started; this is external dependency rate limiting, not an application compile/test failure.
 - Browser checks do not replace physical Android TalkBack, 200% font-scale, split-screen/foldable, keyboard or lifecycle acceptance.
+
+## Latest frontend QA closeout — 6 December 2026
+
+- FE-UX-21 / BL-52 is TESTED at browser scope. Workflow [47673221408](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408) passed all 25 registered learner routes at 360×800, 390×844, 768×1024 and 1280×900: 100 route/viewport combinations.
+- Each route/viewport received axe WCAG 2.2 A/AA, browser runtime-error and horizontal document/body overflow checks. No axe rules were weakened; the run completed 12/12 workflow steps. Screenshot artifact 15997474099.
+- Debate and Group Discussion are included as complete text-only UI prototypes (overview, briefing, scripted turns, pause/resume, illustrative summary). They are not live AI, speech, transcript, scoring or progress features.
+- The current branch tip is `bd2dfd4386aa246606cd4dfca7bac2013edd9284`. This route-matrix update changed only `scripts/test-ui-smoke.mjs`; application source remains the app/test commit `52a1351d516fd9136776598681da24a7f68c4824`.
+- The latest completed Android debug APK is artifact `15996204278` from workflow [47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021), 59,667,029 bytes, archive SHA-256 `70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd`. It contains the current application source.
+- Android workflow [47673221449](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221449) is rebuilding the test-only branch tip. Attempt 1 failed during external Maven Central Gson resolution with HTTP 429; attempt 2 passed steps 1–72 and was still at Gradle APK assembly at the last check. No artifact from attempt 2 is recorded yet.
+- Physical Android acceptance AND-01–AND-23 remains DEFERRED. APK packaging and browser viewport testing do not establish TalkBack, 200% font scaling, Android keyboard/Back behavior, SQLite process restart, notification delivery, privacy network inspection, foldable behavior or microphone performance.
+- No further learner-facing feature is pulled into scope without its required curriculum, content/licensing, policy, assessment or model/runtime approvals. Use `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md` for the next executable acceptance step.
