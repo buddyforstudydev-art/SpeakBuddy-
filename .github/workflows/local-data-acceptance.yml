@@ -21,6 +21,16 @@ on:
       - "src/data/streakRepository.ts"
       - "src/data/database.ts"
       - "Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md"
+      - "Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md"
+      - "Docs/Product & Engineering Documentation Pack.md"
+      - "Docs/Learning_System_Specification.md"
+      - "Docs/Learning_Methodology_and_Curriculum_Specification.md"
+      - "Docs/Diagnostic_Assessment_and_Learner_Placement_Specification.md"
+      - "Docs/Educational_Content_Library_Specification (1).md"
+      - "Docs/AI_Learning_and_Intelligence_System_Specification.md"
+      - "Docs/Personalization_and_Progress_Tracking_Specification.md"
+      - "Docs/PHASE_2_DECISION_REGISTER.md"
+      - "scripts/test-content-requirements-reconciliation.mjs"
       - "scripts/test-learner-profile-transaction.mjs"
       - "scripts/test-profile-editing.mjs"
       - "scripts/test-profile-editing-ui.mjs"
@@ -97,6 +107,9 @@ jobs:
 
       - name: SQLite schema/data dictionary source parity tests
         run: npm run test:schema-data-dictionary
+
+      - name: Content and learning requirements traceability tests
+        run: npm run test:content-requirements-reconciliation
 
       - name: Appearance preference persistence and corruption tests
         run: npm run test:appearance-settings
