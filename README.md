@@ -144,3 +144,9 @@ Browser workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBudd
 ## Device-local appearance preference — 6 December 2026
 
 Settings → Appearance now supports System, Dark and Light. The selected value is stored in a separate SQLite v5 app-preference row, applied through the root NativeWind provider and kept independent of learner progress/data deletion. Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) passed the integrated appearance journey and accessibility checks. Android workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) is still completing Gradle APK assembly; Android OS theme, restart, TalkBack and large-font checks remain deferred under AND-23.
+
+## Route-level accessibility coverage — FE-UX-19 (6 December 2026)
+
+A rendered browser route-audit matrix is being added for the detailed learner screens not all individually covered by the first-launch and tab smoke. The 390×844 phone baseline covers Path/Plan, Lesson detail/player/summary, Free Talk/Role-play/session/summary, Grammar/Listening/Pronunciation, Word detail/Review, skill detail, Reminders, Pack Manager and Settings sections. Path, Lesson Player, Grammar, Words, Progress and Learning Settings also receive 768×1024 and 1280×900 checks.
+
+Current browser workflow [47661891053](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891053) and Android workflow [47661891043](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891043) are pending on commit `b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0`. The workflow checks axe WCAG 2.2 A/AA, horizontal overflow and runtime errors; CI evidence is not a substitute for Android TalkBack or hardware tests.
