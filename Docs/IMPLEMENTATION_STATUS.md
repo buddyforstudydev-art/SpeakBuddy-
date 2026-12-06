@@ -1117,3 +1117,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Existing onboarding completion, profile preference-edit, lesson-attempt event/snapshot and streak recovery suites were included in the focused regression run.
 - Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) completed SUCCESS: **22/22 job steps**, including Expo Doctor, TypeScript, ESLint, and all nine registered learner-data/transaction regression suites.
 - Finding R-05 is resolved. Tracker: **4/50**, Page 1 **4/8**. Next: Task 06 — SQLite initialization concurrency and close/reopen lifecycle.
+
+
+## Backend Task 06 — database initialization and handle lifecycle — TESTED, 7 December 2026
+
+- `src/data/database.ts` now centralizes initialization inside one `try/catch` that closes every acquired handle if PRAGMA setup, version inspection or any migration fails.
+- Cleanup preserves the original initialization error even when `closeAsync()` also fails.
+- Cached promise rejection clears only the promise that actually failed, preventing a stale initializer from clearing a newer retry. Concurrent callers share one initialization promise and the same handle.
+- Added `closeDatabase()` and `closeIsolatedDatabaseForTesting()`; each closes only its own cached database and clears the cache after successful close. New opens arriving during close wait for the close and then initialize a new handle.
+- Added `scripts/test-database-lifecycle.mjs` and `npm run test:database-lifecycle`. Failure injection covers concurrent callers, PRAGMA/version/migration failures, close failure preserving original error, retry after initialization failure, explicit close/reopen, opens during an active close, isolated QA DB separation and dev-only validation.
+- Focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500) completed SUCCESS: **23/23 steps**, including Expo Doctor, TypeScript, ESLint, migration and lifecycle tests, and all local-data regression suites.
+- Audit finding R-06 is resolved. Tracker: **5/50 (10%)**, Page 1 **5/8**. Next: Task 07 — application/domain/data boundaries and storage error mapping.
