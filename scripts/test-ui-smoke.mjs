@@ -93,7 +93,10 @@ function close(target) {
 }
 
 async function assertAccessible(page, label) {
+  // These learner screens contain no embedded frames; legacy mode avoids Axe's helper-page
+  // requirement while applying the same WCAG rules to the active document.
   const results = await new AxeBuilder({ page })
+    .setLegacyMode(true)
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
   const details = results.violations.map((violation) => ({
