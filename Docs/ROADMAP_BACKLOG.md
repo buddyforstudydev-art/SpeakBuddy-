@@ -119,7 +119,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 
 | ID | Work item | Status | Dependency / notes |
 |---|---|---|---|
-| BE-01 | Harden SQLite schema-version handling and migration acceptance | IN PROGRESS | Commit 736a029c06fdc7d48fef2ec19dabded96b1202da; Android workflow 47676326590 must pass the expanded migration suite and full CI before TESTED. |
+| BE-01 | Harden SQLite schema-version handling and migration acceptance | TESTED | Commit 736a029c06fdc7d48fef2ec19dabded96b1202da; Android workflow 47676326590 passed all 74 steps, including migration tests, full registered regressions, Android/web exports, Prebuild, native autolinking, APK assembly and artifact upload. Physical-device SQLite migration/restart remains a separate deferred gate (50-task tracker Task 02). |
 | BE-02 | Approve the canonical content schema, editorial states and required metadata | BLOCKED | Educational Content Library Specification remains proposed; requires explicit owner and curriculum/editorial approval. |
 | BE-03 | Build deterministic content import, validation and pack-build pipeline | BLOCKED | Requires BE-02, real reviewed content, provenance and redistribution rights. |
 | BE-04 | Implement local repositories over approved installed content packs and replace demo-backed content reads | BLOCKED | Requires approved content schema, validated pack and reviewed starter corpus. |
