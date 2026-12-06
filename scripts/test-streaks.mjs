@@ -119,7 +119,7 @@ test('counts a protected rest day separately and never as a practice day', () =>
   assert.equal(summary.totalPracticeDays, 1);
 });
 
-test('offers one recovery only for yesterday after a preceding active/rest day', () => {
+test('offers one recovery only for yesterday after a preceding practice day', () => {
   const summary = domain.buildStreakSummary({
     activities: [activity('event-1', '2026-12-04')],
     restDays: [],
@@ -155,9 +155,9 @@ test('does not allow a protected rest day to anchor another recovery', () => {
 
 test('does not offer a second recovery in the same ISO week', () => {
   const summary = domain.buildStreakSummary({
-    activities: [activity('event-1', '2026-12-04')],
-    restDays: [restDay('2026-12-03')],
-    today: '2026-12-06',
+    activities: [activity('event-1', '2026-12-03'), activity('event-2', '2026-12-05')],
+    restDays: [restDay('2026-12-04')],
+    today: '2026-12-07',
   });
   assert.equal(summary.recoveryDate, null);
   assert.equal(summary.restDaysUsedThisWeek, 1);
@@ -165,7 +165,7 @@ test('does not offer a second recovery in the same ISO week', () => {
 
 test('rejects a rest-day record on a date that already has qualifying practice', () => {
   assert.throws(() => domain.buildStreakSummary({
-    activities: [activity('event-1', '2026-12-05')],
+    activities: [activity('event-1', '2026-12-04'), activity('event-2', '2026-12-05')],
     restDays: [restDay('2026-12-05')],
     today: '2026-12-06',
   }));
@@ -178,7 +178,7 @@ test('rejects duplicate events, duplicate weekly recovery and malformed records'
     today: '2026-12-06',
   }));
   assert.throws(() => domain.buildStreakSummary({
-    activities: [activity('event-1', '2026-12-04')],
+    activities: [activity('event-1', '2026-12-04'), activity('event-2', '2026-12-05')],
     restDays: [restDay('2026-12-05'), restDay('2026-12-06')],
     today: '2026-12-06',
   }));
