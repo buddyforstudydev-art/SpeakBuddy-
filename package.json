@@ -65,7 +65,8 @@
     "test:appearance-settings": "node scripts/test-appearance-settings.mjs",
     "test:responsive-layout": "node scripts/test-responsive-layout.mjs",
     "test:profile-editing": "node scripts/test-profile-editing.mjs",
-    "test:profile-editing-ui": "node scripts/test-profile-editing-ui.mjs"
+    "test:profile-editing-ui": "node scripts/test-profile-editing-ui.mjs",
+    "test:phase-two-preview": "node scripts/test-phase-two-preview.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
