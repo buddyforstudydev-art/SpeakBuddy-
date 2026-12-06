@@ -63,7 +63,7 @@ export function PhaseTwoPracticePreview({ mode }: Props) {
             <AppText>{config.learningObjective}</AppText>
           </View>
         </GlassCard>
-        <View style={styles.twoColumn}>
+        <View style={wide ? styles.twoColumn : styles.oneColumn}>
           <GlassCard style={styles.infoCard}>
             <Ionicons name="list-outline" color={colors.gold} size={21} />
             <AppText variant="h3">Structured turns</AppText>
