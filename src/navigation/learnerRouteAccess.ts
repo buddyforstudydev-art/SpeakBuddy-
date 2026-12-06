@@ -35,6 +35,8 @@ const staticReturnPaths = new Set([
   '/practice/grammar',
   '/practice/listening',
   '/practice/pronunciation',
+  '/practice/debate',
+  '/practice/group-discussion',
   '/words/review',
   '/profile',
   '/profile/edit',
