@@ -1890,3 +1890,29 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Add deterministic fake-database lifecycle tests and run focused TypeScript/ESLint/migration tests.
 - Keep working on `feat/android-frontend-foundation`; no merge/deploy/branch change or remote learner backend.
 
+
+
+---
+
+# Superseding handoff — Task 06 TESTED; Task 07 active — 7 December 2026
+
+## Canonical counter
+- `Docs/tasks/50-task-backend-completion-tracker.md` is authoritative.
+- Overall: **5/50 (10%)**.
+- Page 1: **5/8**; Pages 2–6: **0 completed** each.
+- Completed tasks: 01, 03, 04, 05, 06. Task 02 remains DEFERRED for physical Android SQLite migration/restart acceptance.
+- Active: **Task 07 — application/domain/data boundaries and storage error mapping**.
+
+## Task 06 evidence
+- Source implementation commit: `5ad239d0049cd341380856a0cbd56b5638989d08`.
+- Lifecycle test suite: `scripts/test-database-lifecycle.mjs`; script `npm run test:database-lifecycle`.
+- Focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500) completed SUCCESS, 23/23 steps. TypeScript, ESLint, SQLite migration and lifecycle tests plus the complete local-data regression suite passed.
+- Initialization failures now close every acquired handle; cleanup failures preserve the original initialization error; cached promise reset is identity-safe; concurrent callers share a promise; explicit close/reopen exists for learner and isolated QA DBs.
+- R-06 resolved.
+
+## Task 07 — next work
+- Audit presentation → application → domain/data dependencies and typed storage error presentation.
+- R-03: inspect unbounded `listAllAttempts`, `listResumableAttempts`, streak history reads and export aggregation. Define pagination or bounded/streamed export that never silently truncates learner data.
+- R-04: replace permissive `Date.parse` for streak `claimedAt` values with the domain's strict ISO-8601-with-timezone contract, with fixtures for ambiguous and malformed timestamps.
+- Preserve safe `ApplicationError` contracts, redaction and retry policy. Do not leak SQL or private learner values into UI messages.
+- Work only on `feat/android-frontend-foundation`; no merge/deploy/branch change or cloud learner backend.
