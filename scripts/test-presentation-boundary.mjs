@@ -66,7 +66,7 @@ test('domain modules remain independent of presentation, application, data and p
     return entry.isFile() && entry.name.endsWith('.ts') ? [absolute] : [];
   });
   const files = collectDomainFiles(domainRoot);
-  const forbiddenImport = /(?:\\bfrom\\s*|\\bimport\\s*\\(\\s*)['"](?:react(?:-native)?|expo(?:-[^'"]*)?|@\\/(?:data|application)\\/|(?:\\.\\.?\\/)+(?:data|application)\\/)/;
+  const forbiddenImport = /(?:\bfrom\s*|\bimport\s*\(\s*)['"](?:react(?:-native)?|expo(?:-[^'"]*)?|@\/(?:data|application)\/|(?:\.\.\/)+(?:data|application)\/)/;
   const violations = [];
 
   for (const path of files) {
