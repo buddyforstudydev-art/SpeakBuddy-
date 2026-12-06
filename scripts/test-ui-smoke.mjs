@@ -181,9 +181,30 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
   });
   const page = await context.newPage();
   const pageErrors = [];
+  const browserErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') browserErrors.push(message.text());
+  });
 
-  const question = (title) => page.getByText(title, { exact: true }).waitFor({ timeout: 20000 });
+  const question = async (title) => {
+    try {
+      await page.getByText(title, { exact: true }).waitFor({ timeout: 20000 });
+    } catch (error) {
+      const body = await page.locator('body').innerText().catch(() => 'Unable to read page text');
+      await page.screenshot({
+        path: join(output, 'learner-onboarding-failure.png'),
+        fullPage: true,
+        animations: 'disabled',
+      });
+      throw new Error(
+        'Expected onboarding question "' + title + '". Visible page text: ' + body +
+        '\\nPage errors: ' + pageErrors.join(' | ') +
+        '\\nBrowser console errors: ' + browserErrors.join(' | ') +
+        '\\nOriginal error: ' + String(error),
+      );
+    }
+  };
   const choose = async (name) => {
     await page.getByRole('radio', { name, exact: true }).click();
   };
