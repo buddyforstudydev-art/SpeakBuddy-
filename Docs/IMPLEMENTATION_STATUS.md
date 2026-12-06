@@ -970,3 +970,19 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - [TESTED — BROWSER] Browser E2E workflow 47658076938 completed SUCCESS, with artifact 15991590588. It covers first-launch routing, profile read/edit/save/cancel and responsive learner navigation.
 - [TESTED — ANDROID CI STEPS] Workflow 47658089787 passed the NativeWind and SQLite migration regression steps, TypeScript/ESLint, registered test suites, Android/web JS exports, Prebuild and native autolinking. APK assembly is still in progress; do not mark the full native workflow complete until that run succeeds.
 - [DEFERRED — DEVICE] Native migration/restart, TalkBack, hardware Back, 200% font size, keyboard/focus, notifications, share/delete and physical-device acceptance remain open.
+
+## FE-UX-18 — Device-local appearance preference (6 December 2026)
+
+**Status:** IN PROGRESS — browser verification passed; full Android foundation CI/APK gate pending.  
+**Tracking:** BL-49.  
+**Active source branch:** `feat/android-frontend-foundation`.
+
+- [IMPLEMENTED] SQLite schema v5 adds `local_appearance_settings`, a separate app-preference table with the allowlisted `system`, `light` and `dark` values. It is not learner-progress data.
+- [IMPLEMENTED] Repository/application facade reads and transactionally saves the preference. A missing row defaults to System; unsupported values are rejected.
+- [IMPLEMENTED] Root `AppearancePreferenceProvider` applies saved choices through NativeWind. A read failure falls back to System and exposes a retryable error state; failed saves preserve the previous preference.
+- [IMPLEMENTED] Settings → Appearance exposes System, Dark and Light as a radio group with names, hints and explicit `aria-checked` state.
+- [TESTED — SOURCE SUITE] `test:appearance-settings` is registered in Android foundation CI and covers migration, default, all three persisted values, invalid-value rejection, provider wiring and Settings contracts.
+- [TESTED — BROWSER] Workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) completed SUCCESS on source commit `9958290cfc33c045c99d84b82069ae3dece891c8`. The Playwright journey selected Dark, Light and System, checked the exposed checked state, reloaded and verified System persistence, and passed the route accessibility/overflow checks. Screenshot artifact `speakbuddy-web-ui-smoke`, ID `15992193885`, 1,027,184 bytes; expires 13 December 2026 14:25:39 UTC.
+- [IN PROGRESS — ANDROID CI] Workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) is running on source commit `aed45408145c43a1796b295ea80d238a8b193352`. TypeScript, ESLint and the registered regressions have progressed to Gradle APK assembly; the run and artifact upload must succeed before marking the task TESTED.
+- [DEFERRED — DEVICE] AND-23 covers OS theme changes, explicit Light/Dark overrides, process-restart persistence, accessibility selection announcements, font scaling and real Android surface contrast. Browser and CI evidence do not close device acceptance.
+- No backend, mandatory account, synchronization, telemetry or cloud preference service was introduced.
