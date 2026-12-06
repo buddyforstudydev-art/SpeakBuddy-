@@ -309,3 +309,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Expanded the Playwright axe/overflow scan to include the expanded Welcome explainer state at phone, tablet and desktop widths.
 - Browser workflow 47637106329 passed. The new shared accessibility contract step passed in Android workflow 47637173411; the final Android APK gate was still running at this update.
 - Native TalkBack, focus order, large text, keyboard and physical-device acceptance remain deferred.
+## 2026-12-06 — FE-UX-17 NativeWind, SQLite startup and first-launch/profile continuity
+
+- Configured NativeWind with class-based dark mode to prevent the web runtime error caused by a media dark-mode strategy.
+- Corrected the SQLite v3 reminder-settings table constraint and added an executable in-memory SQLite schema regression test for the current tables and indexes.
+- Changed Privacy → Onboarding and Onboarding → Diagnostic navigation to structured Expo Router pathname/params objects.
+- Preserved the mounted Expo Router stack behind an opaque access-check overlay so first-launch navigation no longer resets to Welcome while the learner profile is checked.
+- Refreshed the Profile summary when it regains focus after editing, so saved preference changes are reflected immediately on return.
+- Browser workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47658076938) completed SUCCESS, including the first-launch journey, all five learner tabs, profile edit/save/cancel, responsive overflow and screenshot upload (artifact 15991590588).
+- Android workflow 47658089787 passed the NativeWind and SQLite migration regressions, the registered regression suite, TypeScript/ESLint and Android/web JS exports; APK assembly was still in progress at this update.
+- Physical Android migration/restart, TalkBack, 200% text scaling, notifications, share/delete and other AND-18–AND-22 device checks remain deferred.
