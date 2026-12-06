@@ -106,7 +106,7 @@ No production learner content-pack repository is treated as complete by this aud
 
 **Required action:** Add a reconciliation/recovery test and make the post-failure state explicit. Do not claim cross-system atomicity.
 
-**Assigned:** Task 05 — transaction atomicity and rollback verification. Add failure-injection coverage for scheduler cancellation, reminder-settings persistence and learner-data deletion; verify recovery/restoration of the OS schedule and persisted reminder row without claiming cross-system atomicity.
+**Resolution:** Task 05 TESTED on 7 December 2026. `src/application/localReminders.ts` now checks whether a schedule survived cancellation failure and restores/persists a replacement schedule when a later reminder save fails. `src/application/localLearnerData.ts` restores a previously enabled reminder if disable or the learner-data deletion transaction fails; restoration failure becomes a typed `DATABASE_WRITE_FAILED` recovery error. Tests inject failures at reminder cancellation/persistence and data deletion. Real in-memory SQLite tests prove learner-data multi-table deletion and rest-day claims roll back. Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) passed all 22 steps. Cross-system notification/SQLite atomicity is not claimed.
 
 ### R-06 — Database handle cleanup on initialization failure needs explicit coverage
 
