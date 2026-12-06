@@ -1629,3 +1629,49 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - Docs/CHANGELOG.md
 - Docs/AI_HANDOFF.md
 
+
+
+## FE-UX-20 — Phase 2 Debate and Group Discussion text-only UI prototypes (6 December 2026)
+
+**Status:** Browser journey TESTED; Android CI regression/export gates passed; native APK packaging is in progress at this update.  
+**Scope:** Add presentational, text-only interface prototypes for the two documented Phase 2 formats. This is not Phase 2 product approval and not production AI implementation.
+
+### Delivered
+- Added Practice cards for Debate and Group Discussion while preserving the five-tab navigation.
+- Added /practice/debate and /practice/group-discussion, registered with Expo Router and the learner route-access/return-path allowlist.
+- Shared journey: overview → briefing → active session → pause/resume → summary.
+- Debate prototype: one learner and one explicitly simulated, scripted opponent; stages cover position, counterargument response and closing statement.
+- Group Discussion prototype: one learner and three explicitly simulated, scripted discussion roles; turns are sequential and finish with a learner summary.
+- Each mode contains three illustrative turns, useful expressions, a single-active-speaker layout and a two-part future feedback example separating English communication from task performance.
+- Topic examples and sample statements are visibly marked illustrative / content review pending. They are not released or teacher-reviewed content.
+- Typed answers are held only in component state, capped at 600 characters and cleared on each successful turn submission. No database, network, audio, transcript, analytics, learning-progress or assessment write is introduced.
+- No microphone, VAD, STT, LLM, TTS, live caption, score or CEFR result is connected. Summary copy explicitly says no learning result was recorded.
+
+### Verification
+- [TESTED — BROWSER] Workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668615698 completed SUCCESS on UI commit 217ba4a533381ad42a42767a229c63dc433c366f. It audited both new routes for axe WCAG 2.2 A/AA, runtime errors and horizontal overflow, then exercised the overview, briefing, each turn, pause/resume and summary. It confirmed submitted answers are cleared before the next turn. Screenshot artifact speakbuddy-web-ui-smoke, ID 15995532854, 2,756,555 bytes, expires 13 December 2026 15:45:15 UTC.
+- [TESTED — SOURCE/ANDROID REGRESSION STEPS] The latest Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021 on commit 52a1351d516fd9136776598681da24a7f68c4824 passed Expo Doctor/configuration, TypeScript, ESLint and all registered regression tests, including the new test:phase-two-preview, route registry and learner return-path assertions. Android/web JS export steps have passed; native Android SDK toolchain setup / Gradle APK assembly and artifact upload are still pending at this update.
+- [DEFERRED — PRODUCT GATES] P2-G01 through P2-G09 remain open in Docs/PHASE_2_DECISION_REGISTER.md. This interface preview does not meet the separate product, curriculum, safety, licensing, rubric, model and device acceptance criteria for production Phase 2.
+
+### Acceptance boundary
+- Both modes can be completed end-to-end as text-only UI previews.
+- Group Discussion clearly identifies three simulated roles and never implies real people or a live room.
+- One speaker is displayed at a time; no audio overlaps or simulated voice playback exists.
+- Pause/resume affects only the in-memory prototype state; exiting the route discards it.
+- A successful submit clears the temporary answer before the next turn; no response is persisted, uploaded or scored.
+- The future-feedback layout does not create a numeric score, grade, skill metric or CEFR placement.
+- Physical Android TalkBack, font-scale, keyboard and process lifecycle acceptance remains a separate device gate.
+
+### Files
+- src/domain/phaseTwoPreview.ts
+- src/components/PhaseTwoPracticePreview.tsx
+- app/practice/debate.tsx
+- app/practice/group-discussion.tsx
+- app/(tabs)/practice.tsx
+- app/_layout.tsx
+- src/navigation/learnerRouteAccess.ts
+- scripts/test-phase-two-preview.mjs
+- scripts/test-learner-route-access.mjs
+- scripts/test-route-registry.mjs
+- scripts/test-ui-smoke.mjs
+- package.json
+- .github/workflows/android-foundation.yml
