@@ -75,3 +75,7 @@
 
 ## Current accessibility continuation
 - `tasks/feat-android-frontend-foundation.md` — FE-UX-16 shared accessibility contracts and expanded Welcome/Privacy browser audit. Browser workflow 47637106329 passed; Android workflow 47637173411 has passed the focused accessibility step and is awaiting final APK assembly/upload.
+
+## Latest frontend continuation — 6 December 2026
+- `tasks/feat-android-frontend-foundation.md` — FE-UX-17 NativeWind class dark-mode correction, SQLite v3 migration repair, root-stack route continuity and Profile refresh. Browser workflow 47658076938 passed the full learner/profile E2E; Android workflow 47658089787 is at the APK assembly gate.
+- `FRONTEND_COMPLETION_MATRIX.md` — current verification boundaries, browser E2E evidence and device acceptance status.
