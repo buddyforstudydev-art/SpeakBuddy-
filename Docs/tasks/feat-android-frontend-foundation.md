@@ -1487,3 +1487,19 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - Browser workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) completed SUCCESS. It passed web export, Welcome/Privacy interactions at 360/390/768/1280px, overflow/runtime/accessibility-control checks and screenshot upload. Artifact `speakbuddy-web-ui-smoke`, ID `15979287647`, 441,017 bytes, expires 13 December 2026 08:51:44 UTC.
 - FE-UX-11 through FE-UX-15 and BL-23 through BL-26 are TESTED at automated CI/source level only. AND-19 through AND-22 remain DEFERRED pending physical Android/emulator and TalkBack evidence.
 - This verification does not validate live STT/TTS/LLM/VAD, approved curriculum, diagnostic placement, real speech scoring, production adaptive planning, Phase 2 Debate/Group Discussion, or iOS.
+
+
+## FE-UX-16 — Shared accessibility contracts and expanded first-launch browser audit
+
+**Status:** IMPLEMENTED — ANDROID FOUNDATION CI IN PROGRESS; browser audit passed.
+
+### Scope
+- Extend the existing shared accessibility contract suite beyond pure resolver helpers to inspect the real reusable component contracts: scalable heading text, named action buttons, disabled/busy states, 48dp minimum button heights, radio choice semantics, progress values, state-panel announcements, keyboard-aware scroll layout and all five tab labels.
+- Extend the Playwright axe audit to the expanded Welcome explainer state at 360/768/1280px; retain expanded Privacy scans at 390/1280px.
+- Keep this a bounded audit of shared components and public first-launch screens. It is not an app-wide axe scan and does not validate persisted web SQLite.
+
+### Verification
+- [TESTED — BROWSER] Workflow 47637106329 completed SUCCESS after the expanded Welcome state was added to the axe/overflow audit.
+- [TESTED — SOURCE SUITE] The new component assertions passed in Android workflow 47637173411 at step 53, Shared accessibility contract regression tests.
+- [IN PROGRESS] Android workflow 47637173411 is completing the remaining export/native APK gate; do not mark FE-UX-16 fully TESTED until the workflow succeeds.
+- [DEFERRED — DEVICE] Android TalkBack, focus order, 200% font scale, keyboard interaction, reduced motion and physical-device accessibility remain separate device gates.
