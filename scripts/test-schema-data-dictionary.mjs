@@ -124,7 +124,7 @@ test('dictionary contains the complete named-index definitions and relational co
 
   for (const index of indexes) {
     const name = index.match(/CREATE INDEX IF NOT EXISTS\s+(\w+)/)[1];
-    const definition = index.match(/ON\\s+([^;]+);$/)[1];
+    const definition = index.match(/ON\s+([^;]+);$/)[1];
     assert.ok(dictionary.includes('`' + name + '`'), 'Missing index ' + name);
     assert.ok(dictionary.includes('`' + definition + '`'), 'Index definition drift for ' + name);
   }
