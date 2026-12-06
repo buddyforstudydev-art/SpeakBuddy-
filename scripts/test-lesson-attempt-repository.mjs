@@ -31,6 +31,7 @@ const repositoryModule = compile(
     if (specifier === '../domain/lessonAttemptSnapshotValidator') return validator;
     if (specifier === '../domain/applicationError') return applicationErrors;
     if (specifier === './database') return { getDatabase: async () => { throw new Error('The default database is not used by this isolated repository test.'); } };
+    if (specifier === './streakRepository') return { recordApprovedLessonActivity: async () => undefined };
     throw new Error('Unexpected dependency: ' + specifier);
   },
 );
