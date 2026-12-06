@@ -1810,3 +1810,15 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Contract status: `API_AND_DATA_CONTRACTS.md` and `ENGINEERING_MODULES.md` remain PROPOSED. Audit compares implementation with documented local-first constraints; no formal product/curriculum/legal approval is implied.
 - Next executable task: **Task 04 — safe handling for corrupt, unreadable and unsupported local databases**, beginning with strict runtime validation across all learner-profile write paths and typed safe errors for malformed appearance preferences.
 - Preserve branch `feat/android-frontend-foundation`; do not merge/deploy or introduce remote learner APIs/cloud sync/audio upload.
+
+
+---
+
+# Cross-chat checkpoint — Task 04 verification pending — 6 December 2026
+
+- Canonical counter: `Docs/tasks/50-task-backend-completion-tracker.md`. Current verified total remains **2/50 (4%)**; Page 1 **2/8**, Pages 2–6 **0 completed**.
+- Task 04 source implementation is committed at `99fca3b521a8620b8d2f9da194d63ab2370c71ff`: strict onboarding/profile input guards across all three write paths; persisted language allowlist validation; typed appearance validation and corruption errors; non-destructive corrupt-row handling.
+- Regression changes cover partial/complete/invalid onboarding drafts, reject-before-open behavior, persisted-language validation, appearance invalid input and malformed persisted appearance rows.
+- Workflow [47686545781](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47686545781) passed TypeScript, ESLint, relevant existing regression suites, SQLite migration tests, Android/web JS exports, Expo Prebuild and native-module autolinking. At the checkpoint, Gradle debug APK assembly was still in progress.
+- **Resume by checking workflow 47686545781.** If APK assembly and artifact upload pass, reconcile Task 04 to TESTED in the canonical tracker, implementation status, changelog, backend plan and this handoff; increment to 3/50. If it fails, inspect the exact Gradle failure and fix before closing.
+- Physical Android process-restart and device acceptance remain separate deferred gates. Do not count Task 02 from CI.
