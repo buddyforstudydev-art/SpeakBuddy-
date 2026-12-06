@@ -175,6 +175,7 @@ function RootStack({
         <Stack.Screen name="words/review" />
         <Stack.Screen name="progress/skill/[skillId]" />
         <Stack.Screen name="profile" />
+        <Stack.Screen name="profile/edit" />
         <Stack.Screen name="reminders" />
         <Stack.Screen name="settings/index" />
         <Stack.Screen name="settings/[section]" />

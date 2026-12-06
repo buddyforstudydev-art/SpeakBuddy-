@@ -37,6 +37,7 @@ const staticReturnPaths = new Set([
   '/practice/pronunciation',
   '/words/review',
   '/profile',
+  '/profile/edit',
   '/settings',
   '/settings/learning',
   '/settings/audio',

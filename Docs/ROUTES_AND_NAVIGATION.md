@@ -237,3 +237,11 @@ The current implementation is in `feat/android-frontend-foundation`, using Expo 
 The editor validates the selected options and preserves `onboarding_completed`, `onboarding_completed_at` and `diagnostic_status`. It does not re-run the diagnostic, infer a CEFR level or automatically rebuild the current sample plan. Those behaviours remain explicitly outside this route's contract.
 
 Automated verification is tracked under FE-UX-14 and `test:profile-editing` / `test:profile-editing-ui`. Physical-device selection, back navigation, TalkBack and large-font checks remain AND-22.
+
+
+## 14. Profile preference editor route guard and root stack — 6 December 2026
+
+- `/profile/edit` is a protected learner route. It is not a public/setup route.
+- The root Expo Router stack registers the route explicitly as `profile/edit`.
+- The same-app return-path allowlist includes `/profile/edit` so the learner can resume the requested route after first-launch setup without accepting arbitrary destinations.
+- The route registry and protected-route tests verify screen-file existence, root-stack registration and access guard behavior.

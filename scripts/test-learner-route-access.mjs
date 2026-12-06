@@ -36,6 +36,7 @@ test('public entry routes do not require a learner profile; learner routes do', 
   assert.equal(requiresLearnerProfile('/welcome'), false);
   assert.equal(requiresLearnerProfile('/privacy'), false);
   assert.equal(requiresLearnerProfile('/practice/grammar'), true);
+  assert.equal(requiresLearnerProfile('/profile/edit'), true);
   assert.equal(requiresLearnerProfile('/lesson/player/sample-lesson'), true);
 });
 
@@ -64,6 +65,7 @@ test('only known same-app learner destinations can be resumed after setup', () =
   assert.equal(normalizeLearnerReturnPath('/practice/grammar'), '/practice/grammar');
   assert.equal(normalizeLearnerReturnPath('/lesson/player/first-lesson'), '/lesson/player/first-lesson');
   assert.equal(normalizeLearnerReturnPath('/progress/skill/speaking'), '/progress/skill/speaking');
+  assert.equal(normalizeLearnerReturnPath('/profile/edit'), '/profile/edit');
   assert.equal(normalizeLearnerReturnPath('/practice'), '/(tabs)/practice');
   for (const unsafe of [
     'https://example.com',

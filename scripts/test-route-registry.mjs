@@ -31,6 +31,7 @@ const routeFiles = [
   ['/words/review', 'app/words/review.tsx', 'words/review'],
   ['/progress/skill/:skillId', 'app/progress/skill/[skillId].tsx', 'progress/skill/[skillId]'],
   ['/profile', 'app/profile.tsx', 'profile'],
+  ['/profile/edit', 'app/profile/edit.tsx', 'profile/edit'],
   ['/reminders', 'app/reminders.tsx', 'reminders'],
   ['/settings', 'app/settings/index.tsx', 'settings/index'],
   ['/settings/:section', 'app/settings/[section].tsx', 'settings/[section]'],

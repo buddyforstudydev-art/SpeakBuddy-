@@ -176,5 +176,5 @@ test('profile edit route uses the local update facade and states that plans/diag
   assert.match(screen, /Save preferences/);
   assert.match(screen, /Cancel editing preferences/);
   assert.match(screen, /do not change a diagnostic result/);
-  assert.match(screen, /new study plan/);
+  assert.match(screen, /new learning plan/);
 });

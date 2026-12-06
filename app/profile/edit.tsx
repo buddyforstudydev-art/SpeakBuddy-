@@ -322,17 +322,6 @@ export default function EditProfileScreen() {
                   </Pressable>
                 ) : null}
               </View>
-              {languageQuery.length > 0 ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel="Clear language search"
-                  hitSlop={8}
-                  onPress={() => setLanguageQuery('')}
-                  style={styles.clearSearch}
-                >
-                  <Ionicons name="close-circle" size={19} color={colors.tertiary} />
-                </Pressable>
-              ) : null}
               {filteredLanguages.length ? (
                 filteredLanguages.map((language) => renderChoice(
                   draft.nativeLanguage?.code === language.code,
