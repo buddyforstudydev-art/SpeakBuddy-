@@ -948,6 +948,6 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Added axe-core WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA scans to the standalone browser smoke suite.
 - Audited Welcome at 360/768/1280px and expanded Privacy at 390/1280px, alongside accessible-control, runtime-error and horizontal-overflow checks.
 - The first scan exposed a 4.44:1 gold-text contrast ratio on the nested Privacy card. Light-theme gold and tertiary tokens were darkened, and a focused contrast regression now checks both colours against the observed nested-card surface.
-- Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) completed SUCCESS; screenshot artifact 15981770555.
+- Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) completed SUCCESS; screenshot artifact 15980893471.
 - Android workflow 47635204338 has passed the design-token contrast regression and is completing the native build gate.
 - This is automated web-DOM coverage only. Android TalkBack, 200% text scale, focus/keyboard behavior and physical-device acceptance remain open.
