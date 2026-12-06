@@ -12,7 +12,7 @@ function getSchemaStatements() {
 
 test('all current SQLite table and index migrations execute in a real SQLite database', () => {
   const statements = getSchemaStatements();
-  assert.equal(statements.length, 8, 'expected six tables and two indexes');
+  assert.equal(statements.length, 9, 'expected seven tables and two indexes');
 
   const database = new DatabaseSync(':memory:');
   try {
@@ -29,6 +29,7 @@ test('all current SQLite table and index migrations execute in a real SQLite dat
       'learner_profile',
       'lesson_attempt_events',
       'lesson_attempts',
+      'local_appearance_settings',
       'local_reminder_settings',
       'streak_activity_events',
       'streak_rest_days',
