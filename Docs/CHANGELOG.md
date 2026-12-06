@@ -301,5 +301,5 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added axe-core browser scans to the DB-independent Welcome and expanded Privacy journeys at phone, tablet and desktop viewport sizes.
 - Corrected light-theme gold and tertiary text tokens after the browser audit found a contrast shortfall on the nested Privacy card surface.
 - Added a focused theme regression for the observed nested card background and the actual gold/tertiary colours used by the Privacy screen.
-- Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) completed SUCCESS; artifact speakbuddy-web-ui-smoke ID 15981770555.
+- Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) completed SUCCESS; artifact speakbuddy-web-ui-smoke ID 15980893471.
 - Automated browser coverage does not replace Android TalkBack, 200% font scale, keyboard/focus or physical-device accessibility acceptance.
