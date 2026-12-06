@@ -1724,3 +1724,13 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 ## Next-work selection
 - Do not invent a product feature to fill the queue. BL-28 requires an approved content schema/editorial policy; BL-31 requires product/curriculum/legal/device/runtime sign-off; BL-05–BL-08 require approved licensed model artifacts and benchmarks; physical tasks require Android hardware.
 - A bounded source-side frontend QA improvement may continue without product changes: expand responsive browser acceptance from the selected wide routes to all registered learner routes, at compact phone, tablet and desktop widths. Keep it test-only unless an actual defect is reproduced. Track it as FE-UX-21 / BL-52 and do not weaken axe rules.
+---
+
+# Responsive route matrix update — 6 December 2026
+
+- FE-UX-21 / BL-52 is TESTED at browser scope. Browser workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408 completed SUCCESS (12/12 steps) on commit bd2dfd4386aa246606cd4dfca7bac2013edd9284.
+- All 25 learner routes passed at 360×800, 390×844, 768×1024 and 1280×900: 100 route/viewport combinations. axe WCAG 2.2 A/AA, runtime and horizontal-overflow checks all passed. No axe rules were weakened.
+- Artifact speakbuddy-web-ui-smoke ID 15997474099, 2,756,600 bytes, SHA-256 6c523028329f6d022de0e8303c08cafc0cbea2c6da2c8618a9facd0e89ea4b86, expires 13 December 2026 16:31:36 UTC.
+- Android workflow 47673221449 first attempt failed only during Gradle resolution of com.google.code.gson:gson:2.9.1 because Maven Central and the Gradle plugin mirror returned HTTP 429. The preceding 72 steps passed. Failed Gradle job retry attempt 2 was started as job 146158030623; check its conclusion/artifact before stating the latest source commit has a successful APK build.
+- No application code was changed for the HTTP 429. Do not add dependency mirrors or pin unrelated dependency versions unless a repeatable source/configuration issue is demonstrated.
+- Physical device gates AND-01–AND-23 remain separate.
