@@ -546,19 +546,19 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       fileName: 'phase-two-group-discussion',
     });
 
-    const wideRoutes = [
-      '/path',
-      '/lesson/player/intro-basics',
-      '/practice/grammar',
-      '/practice/debate',
-      '/practice/group-discussion',
-      '/words',
-      '/progress',
-      '/settings/learning',
+    // Repeat the rendered route acceptance across every learner route, not only a
+    // hand-picked wide-screen subset. This catches layout regressions in Settings,
+    // lesson, conversation and availability states as navigation adapts to the window.
+    const responsiveMatrixViewports = [
+      { width: 360, height: 800, label: 'compact phone' },
+      { width: 768, height: 1024, label: 'tablet' },
+      { width: 1280, height: 900, label: 'desktop-width' },
     ];
-    for (const routePath of wideRoutes) {
-      await auditRoute({ path: routePath }, 768, 1024);
-      await auditRoute({ path: routePath }, 1280, 900);
+
+    for (const viewport of responsiveMatrixViewports) {
+      for (const route of learnerRoutes) {
+        await auditRoute(route, viewport.width, viewport.height);
+      }
     }
 
     assert.deepEqual(pageErrors, [], 'First-launch and learner journey runtime errors: ' + pageErrors.join('; '));
