@@ -16,12 +16,14 @@ on:
       - "src/data/localReminderRepository.ts"
       - "src/data/lessonAttemptRepository.ts"
       - "src/data/streakRepository.ts"
+      - "src/data/database.ts"
       - "scripts/test-learner-profile-transaction.mjs"
       - "scripts/test-profile-editing.mjs"
       - "scripts/test-profile-editing-ui.mjs"
       - "scripts/test-learner-profile-validation.mjs"
       - "scripts/test-appearance-settings.mjs"
       - "scripts/test-database-migrations.mjs"
+      - "scripts/test-database-lifecycle.mjs"
       - "scripts/test-local-learner-data.mjs"
       - "scripts/test-local-reminders.mjs"
       - "scripts/test-streaks.mjs"
@@ -80,6 +82,9 @@ jobs:
 
       - name: SQLite schema migration regression tests
         run: npm run test:database-migrations
+
+      - name: SQLite initialization and close/reopen lifecycle tests
+        run: npm run test:database-lifecycle
 
       - name: Appearance preference persistence and corruption tests
         run: npm run test:appearance-settings
