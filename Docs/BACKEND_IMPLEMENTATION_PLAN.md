@@ -115,3 +115,12 @@ Task 05 is TESTED. Learner-data writes have rollback/failure-path evidence for o
 Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) completed SUCCESS with all 22 job steps, including Expo Doctor, TypeScript, ESLint, profile/onboarding rollback tests, reminder reconciliation, streak/lesson-attempt regression and SQLite deletion rollback. Audit finding R-05 is resolved.
 
 **Next: Task 06 — database initialization/concurrency/close lifecycle.** Inspect `src/data/database.ts` and the migration tests for concurrent initialization, failure at each PRAGMA/migration stage, handle cleanup on rejection, resetting the cached initialization promise and a subsequent successful retry. Preserve the original failure if closing the handle also fails; ensure close/reopen does not reuse a stale connection.
+
+
+## 11. Task 06 verified; Task 07 active — 7 December 2026
+
+Task 06 is TESTED. Database initialization now closes every acquired handle on any initialization failure (open-stage failures have no handle to close); close errors do not mask the original initialization exception. The cache reset is identity-checked to avoid stale rejected promises clearing a newer retry. Concurrent `getDatabase()` callers share a single initialization promise. Explicit close/reopen functions are provided for the learner DB and isolated dev QA DB, and new open requests wait while close is in progress.
+
+Regression suite `scripts/test-database-lifecycle.mjs` covers concurrent initialization, PRAGMA/version/migration failure cleanup, cleanup error precedence, retry after failed initialization, explicit close/reopen, in-flight close and QA DB separation. Focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500) completed SUCCESS (23/23 steps) with TypeScript, ESLint, migration tests and all local-data regressions. Audit finding R-06 is resolved.
+
+**Next: Task 07 — application/domain/data dependency boundaries and storage error mapping.** Audit all UI → application → domain/data dependencies and safe error mapping. Specifically address R-03 bounded history/export semantics without silent truncation and R-04 strict ISO timestamp validation for streak claims/rows. Retain the offline-first local architecture.
