@@ -1138,3 +1138,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Added tests for strict/invalid timestamps, real persisted rest-day corruption, oversized streak/attempt history, direct cursor streaming, no-partial export on cursor failure, 2M-character export budget and safe UI error copy.
 - Focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) completed SUCCESS: 26/26 steps, including Expo Doctor, TypeScript, ESLint, all local profile/migration/transaction/reminder/streak/lesson-history tests, application/presentation/domain boundaries, profile mapper and async-resource error policy.
 - Audit findings R-03 and R-04 are resolved. Tracker: 6/50 (12%), Page 1 6/8. Next: Task 08 — publish the current SQLite schema/data dictionary and migration policy.
+
+
+## Backend Task 08 — SQLite schema/data dictionary and migration policy — TESTED, 7 December 2026
+
+- Added `Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md` as an implementation-derived reference for the current schema version 5. It documents all seven tables, each DDL column definition, both named indexes, primary/foreign/unique/check constraints, owner repositories, and current create/read/update/export/delete lifecycle.
+- Recorded cross-table and application behaviour: singleton local learner/reminder/appearance rows; event-to-attempt cascade; qualifying lesson activity/streak/rest-day ownership; reminder scheduler compensation (not cross-system atomicity); learner-data deletion transaction order; appearance preference intentionally excluded/preserved; export data allowlist and complete-or-error size handling.
+- Documented WAL and foreign-key pragmas, v1–v5 additive migration sequence, per-version transaction and user_version write, invalid/future schema rejection, in-memory upgrade/preservation/rollback tests, and database initialization cleanup/retry behaviour.
+- The document explicitly distinguishes observed implementation facts from unresolved retention, encryption, backup, future multi-account, cloud-sync and policy decisions. It does not represent proposed API/data documents as approved.
+- Added `scripts/test-schema-data-dictionary.mjs` and `npm run test:schema-data-dictionary`. The parity test extracts current DDL from source and verifies table/column definitions, named indexes, migration versions/transaction wrappers and documented ownership/lifecycle/policy boundaries.
+- Focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) completed SUCCESS: **27/27 steps**, including Expo Doctor, TypeScript, ESLint, schema/data dictionary parity, SQLite migration/lifecycle and complete local-data regressions.
+- Tracker: **7/50 (14%)**, Page 1 **7/8**. Next: Task 09 — reconcile content requirements across curriculum, learning-system and content-library specifications.
