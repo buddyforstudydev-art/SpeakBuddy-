@@ -109,3 +109,8 @@
 ## Persistent backend completion tracker — 6 December 2026
 
 - `tasks/50-task-backend-completion-tracker.md` — canonical six-page, 50-task progress counter. Read this first when resuming backend work in a new chat. Current verified progress: 1/50; next executable task is Task 03. Task 02 remains a deferred physical Android SQLite acceptance gate.
+
+
+## Local repository audit — 6 December 2026
+
+- `LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md` — source-level inventory and audit of the six current local learner repositories, existing CI coverage, approval gaps and remediation findings R-01–R-06. Task 03 is complete; next executable task is Task 04.
