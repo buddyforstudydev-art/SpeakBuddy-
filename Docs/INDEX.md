@@ -104,3 +104,8 @@
 
 - BACKEND_IMPLEMENTATION_PLAN.md — local-first backend scope, current implementation baseline, backend workstream sequencing and the explicit curriculum/content/licensing/AI gates.
 - API_AND_DATA_CONTRACTS.md and Technical_Architecture_and_Database_Specification.md remain authoritative for the no-conventional-MVP-backend boundary.
+
+
+## Persistent backend completion tracker — 6 December 2026
+
+- `tasks/50-task-backend-completion-tracker.md` — canonical six-page, 50-task progress counter. Read this first when resuming backend work in a new chat. Current verified progress: 1/50; next executable task is Task 03. Task 02 remains a deferred physical Android SQLite acceptance gate.
