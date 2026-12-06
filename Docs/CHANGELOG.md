@@ -473,3 +473,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Updated progress and privacy screens to present storage-limit failures safely and avoid offering retries when a limit is not retryable.
 - Focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) passed all 26 steps, including Expo Doctor, TypeScript, ESLint, history/export/timestamp/boundary and existing local data regressions.
 - Task 07 is TESTED; R-03 and R-04 resolved. Progress advanced to 6/50.
+
+
+## 2026-12-07 — Task 08 verified: schema dictionary and migration policy
+
+- Published `Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md`, an implementation-derived schema v5 reference covering seven tables, all DDL columns, two named indexes, table/column constraints, repository ownership and current data lifecycle.
+- Documented learner-data export/deletion coverage, appearance preference separation/preservation, notification scheduler boundary, WAL/FK pragmas and migration v1–v5 transaction/rollback/forward-version behaviour.
+- Explicitly separated current implementation facts from unapproved retention, backup, encryption, multi-account and future-cloud decisions.
+- Added `scripts/test-schema-data-dictionary.mjs` and CI command `npm run test:schema-data-dictionary` to check that the documentation remains aligned with actual migrations and repositories.
+- Focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) completed SUCCESS, all 27 steps including TypeScript, ESLint, schema parity, migration/lifecycle and local-data regression coverage.
+- Task 08 is TESTED; progress advanced to **7/50 (14%)**.
