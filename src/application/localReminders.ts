@@ -1,3 +1,4 @@
+import { createApplicationError } from '@/domain/applicationError';
 import { isValidReminderTime, type LocalReminderSettings, type LocalReminderTime } from '@/domain/localReminder';
 import { getLocalReminderSettings, saveLocalReminderSettings } from '@/data/localReminderRepository';
 import { localNotificationScheduler } from '@/data/localNotificationScheduler';
@@ -62,8 +63,53 @@ export function createLocalReminderService(repository: Repository, scheduler: Sc
 
   async function disable() {
     const current = await repository.getSettings();
-    if (current.notificationId) await scheduler.cancel(current.notificationId);
-    await repository.saveSettings({ enabled: false, hour: current.hour, minute: current.minute, notificationId: null });
+    try {
+      if (current.notificationId) await scheduler.cancel(current.notificationId);
+      await repository.saveSettings({
+        enabled: false,
+        hour: current.hour,
+        minute: current.minute,
+        notificationId: null,
+      });
+    } catch (originalError) {
+      // Cancellation and SQLite persistence cannot share a transaction. If
+      // the OS schedule was removed but the local save failed, restore a new
+      // schedule ID and persist it so the enabled row remains truthful.
+      if (current.enabled) {
+        try {
+          const stillScheduled = current.notificationId
+            ? await scheduler.isScheduled(current.notificationId)
+            : false;
+          if (!stillScheduled) {
+            const replacementId = await scheduler.schedule(current.hour, current.minute);
+            try {
+              await repository.saveSettings({
+                enabled: true,
+                hour: current.hour,
+                minute: current.minute,
+                notificationId: replacementId,
+              });
+            } catch (restoreError) {
+              try { await scheduler.cancel(replacementId); } catch {
+                // Keep the persistence/recovery failure as the surfaced error.
+              }
+              throw restoreError;
+            }
+          }
+        } catch {
+          throw createApplicationError({
+            code: 'DATABASE_WRITE_FAILED',
+            category: 'database',
+            recoverability: 'retry',
+            retryable: true,
+            correlationId: 'local-reminder-disable-reconciliation',
+            safeMessageKey: 'storage.localReminderReconciliationFailed',
+            context: { feature: 'settings', route: '/reminders' },
+          });
+        }
+      }
+      throw originalError;
+    }
     return { status: 'disabled' as const };
   }
 
