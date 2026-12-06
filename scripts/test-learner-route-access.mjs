@@ -63,6 +63,8 @@ test('completed learners are sent through diagnostic before opening protected ro
 
 test('only known same-app learner destinations can be resumed after setup', () => {
   assert.equal(normalizeLearnerReturnPath('/practice/grammar'), '/practice/grammar');
+  assert.equal(normalizeLearnerReturnPath('/practice/debate'), '/practice/debate');
+  assert.equal(normalizeLearnerReturnPath('/practice/group-discussion'), '/practice/group-discussion');
   assert.equal(normalizeLearnerReturnPath('/lesson/player/first-lesson'), '/lesson/player/first-lesson');
   assert.equal(normalizeLearnerReturnPath('/progress/skill/speaking'), '/progress/skill/speaking');
   assert.equal(normalizeLearnerReturnPath('/profile/edit'), '/profile/edit');
