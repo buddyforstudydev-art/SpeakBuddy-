@@ -223,3 +223,12 @@ The current frontend branch implements Settings → Appearance as a device-local
 [IN PROGRESS — ANDROID CI] Workflow 47660609731 must complete the Gradle debug APK and artifact upload before source/automated-CI closeout.
 
 [DEFERRED — DEVICE] OS theme-change behavior, explicit override behavior, process-restart persistence and TalkBack/large-font acceptance remain open under AND-23. This implementation does not introduce cloud sync or remote preferences.
+
+
+## 18. Phase 2 Debate and Group Discussion UI prototype — 6 December 2026
+
+The Practice area now exposes two explicitly labelled Phase 2 interface previews at /practice/debate and /practice/group-discussion. They demonstrate the planned screen journey only: overview, briefing, sequential text turns, pause/resume and a sample summary. Debate uses one scripted simulated opponent; Group Discussion uses three scripted simulated discussion roles. The topics and turns are illustrative examples pending content review.
+
+Both prototypes are text-only. They do not call an AI model, open the microphone, play audio, create captions, save or upload responses, update progress, assign scores or change CEFR placement. Typed responses remain in screen memory and are cleared when submitted. Their summary screens show where future feedback may be separated into English communication and task performance, but no result is calculated.
+
+The Phase 2 product gates remain open in PHASE_2_DECISION_REGISTER.md. The prototypes are not evidence that the production Debate/GD feature or its curriculum, topic licensing, speech runtime, assessment rubric, privacy policy or release approvals are complete.
