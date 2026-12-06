@@ -78,6 +78,36 @@ test('validates calendar dates and ISO week boundaries', () => {
   assert.equal(domain.getIsoWeekKey('2021-01-01'), '2020-W53');
 });
 
+
+test('strict ISO timestamp validation rejects ambiguous and impossible date/time values', () => {
+  for (const valid of [
+    '2024-02-29T23:59:59Z',
+    '2026-12-06T10:00:00.000Z',
+    '2026-12-06T15:30:00+05:30',
+    '2026-12-06T10:00:00-14:00',
+  ]) {
+    assert.equal(domain.isValidIsoTimestamp(valid), true, valid);
+  }
+
+  for (const invalid of [
+    '2025-02-29T10:00:00Z',
+    '2026-02-31T10:00:00Z',
+    '2026-12-06T25:00:00Z',
+    '2026-12-06T10:60:00Z',
+    '2026-12-06T10:00:60Z',
+    '2026-12-06T10:00:00',
+    '2026-12-06',
+    '2026-12-06T10:00:00+15:00',
+    '2026-12-06T10:00:00+14:01',
+    '2026-12-06T10:00:00+05:99',
+    'not-a-date',
+    null,
+    123,
+  ]) {
+    assert.equal(domain.isValidIsoTimestamp(invalid), false, String(invalid));
+  }
+});
+
 test('does not start a streak or award days when there is no approved learning activity', () => {
   const summary = domain.buildStreakSummary({
     activities: [],
@@ -254,6 +284,82 @@ test('validates locally persisted event and rest-day records before use', async 
     },
   }));
   await assert.rejects(corrupt.getRecords(), (error) => error.code === 'DATABASE_CORRUPT');
+
+  const corruptClaimedAt = repository.createStreakRepository(async () => ({
+    async getAllAsync(sql) {
+      return sql.includes('streak_activity_events')
+        ? []
+        : [{ local_date: '2026-12-05', iso_week: '2026-W49', time_zone: 'Asia/Kolkata', claimed_at: '2026-02-31T10:00:00Z' }];
+    },
+  }));
+  await assert.rejects(corruptClaimedAt.getRecords(), (error) =>
+    error.code === 'DATABASE_CORRUPT' &&
+    error.safeMessageKey === 'storage.streakRecordCorrupt');
+});
+
+test('streak history reads fail closed instead of silently truncating oversized tables', async () => {
+  const repository = compile('src/data/streakRepository.ts', {
+    './database': { getDatabase: async () => { throw new Error('Unexpected database open.'); } },
+    '../domain/applicationError': { createApplicationError: (descriptor) => Object.assign(new Error(descriptor.safeMessageKey), descriptor) },
+    '../domain/streaks': domain,
+  });
+  let calls = 0;
+  const oversizedActivities = repository.createStreakRepository(async () => ({
+    async getAllAsync(sql, limit) {
+      calls += 1;
+      assert.match(sql, /LIMIT \?/);
+      assert.equal(limit, 20001);
+      return Array.from({ length: 20001 }, () => ({}));
+    },
+  }));
+  await assert.rejects(oversizedActivities.getRecords(), (error) =>
+    error.code === 'DATABASE_READ_FAILED' &&
+    error.safeMessageKey === 'storage.streakHistoryLimitExceeded');
+  assert.equal(calls, 1);
+
+  const oversizedRestDays = repository.createStreakRepository(async () => ({
+    async getAllAsync(sql, limit) {
+      if (sql.includes('streak_activity_events')) return [];
+      assert.match(sql, /LIMIT \?/);
+      assert.equal(limit, 5201);
+      return Array.from({ length: 5201 }, () => ({}));
+    },
+  }));
+  await assert.rejects(oversizedRestDays.getRecords(), (error) =>
+    error.code === 'DATABASE_READ_FAILED' &&
+    error.safeMessageKey === 'storage.streakHistoryLimitExceeded');
+});
+
+test('invalid rest-day claim timestamps are rejected before opening SQLite', async () => {
+  const repository = compile('src/data/streakRepository.ts', {
+    './database': { getDatabase: async () => { throw new Error('Unexpected database open.'); } },
+    '../domain/applicationError': { createApplicationError: (descriptor) => Object.assign(new Error(descriptor.safeMessageKey), descriptor) },
+    '../domain/streaks': domain,
+  });
+  let connections = 0;
+  const service = repository.createStreakRepository(async () => {
+    connections += 1;
+    throw new Error('Database should not open for invalid input.');
+  });
+
+  for (const claimedAt of [
+    '2026-02-31T10:00:00Z',
+    '2026-12-06T10:00:00',
+    '2026-12-06T10:00:00+15:00',
+  ]) {
+    await assert.rejects(
+      service.claimRestDay({
+        localDate: '2026-12-05',
+        isoWeek: '2026-W49',
+        timeZone: 'Asia/Kolkata',
+        claimedAt,
+      }),
+      (error) => error.code === 'VALIDATION_FAILED' &&
+        error.safeMessageKey === 'validation.streakRestDayClaimInvalid' &&
+        error.context.feature === 'progress',
+    );
+  }
+  assert.equal(connections, 0);
 });
 
 test('claims a rest day transactionally and does not duplicate a weekly allowance', async () => {
