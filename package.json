@@ -64,6 +64,7 @@
     "test:database-migrations": "node scripts/test-database-migrations.mjs",
     "test:database-lifecycle": "node scripts/test-database-lifecycle.mjs",
     "test:schema-data-dictionary": "node scripts/test-schema-data-dictionary.mjs",
+    "test:content-requirements-reconciliation": "node scripts/test-content-requirements-reconciliation.mjs",
     "test:appearance-settings": "node scripts/test-appearance-settings.mjs",
     "test:responsive-layout": "node scripts/test-responsive-layout.mjs",
     "test:profile-editing": "node scripts/test-profile-editing.mjs",
