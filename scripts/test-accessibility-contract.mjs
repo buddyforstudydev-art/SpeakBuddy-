@@ -56,7 +56,7 @@ runInNewContext(tokenCompiled.outputText, { exports: tokenModule.exports, module
 const { buttonSizes } = tokenModule.exports;
 
 test('shared text component keeps scalable text and semantic heading roles', () => {
-  assert.match(componentSources.appText, /maxFontSizeMultiplier={2}/);
+  assert.ok(componentSources.appText.includes('maxFontSizeMultiplier={2}'));
   assert.match(componentSources.appText, /accessibilityRole={resolvedRole}/);
   assert.match(componentSources.appText, /resolveTextAccessibilityRole\(variant, accessibilityRole\)/);
 });
