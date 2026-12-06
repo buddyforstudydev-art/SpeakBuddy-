@@ -295,7 +295,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
     await page.getByRole('button', { name: 'View full profile' }).click();
     await page.getByText('Your learning preferences.', { exact: true }).waitFor();
-    await page.getByText('Speak confidently in everyday situations', { exact: true }).waitFor();
+    await page.getByText('Speak confidently in everyday situations', { exact: true }).last().waitFor();
 
     await page.getByRole('button', { name: 'Edit learning preferences' }).click();
     await page.getByRole('radio', { name: 'Prepare for interviews and job opportunities', exact: true }).click();
@@ -303,12 +303,12 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       await continueButton().click();
     }
     await page.getByRole('button', { name: 'Save preferences' }).click();
-    await page.getByText('Prepare for interviews and job opportunities', { exact: true }).waitFor({ timeout: 20000 });
+    await page.getByText('Prepare for interviews and job opportunities', { exact: true }).last().waitFor({ timeout: 20000 });
 
     await page.getByRole('button', { name: 'Edit learning preferences' }).click();
     await page.getByRole('radio', { name: 'Improve communication at work', exact: true }).click();
     await page.getByRole('button', { name: 'Cancel editing preferences' }).click();
-    await page.getByText('Prepare for interviews and job opportunities', { exact: true }).waitFor();
+    await page.getByText('Prepare for interviews and job opportunities', { exact: true }).last().waitFor();
 
     for (const viewport of [
       { width: 768, height: 1024 },
