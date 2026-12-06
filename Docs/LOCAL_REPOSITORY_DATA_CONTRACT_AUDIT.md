@@ -8,7 +8,7 @@
 
 ## 1. Contract authority and limitations
 
-The repository's `Docs/API_AND_DATA_CONTRACTS.md` is explicitly marked **[PROPOSED]** and states that no learner REST API is defined for the MVP. `Docs/ENGINEERING_MODULES.md` is also marked **[PROPOSED]` and warns that its module map is not itself an implementation audit. The parent technical architecture says proposals do not become product requirements without approval.
+The repository's `Docs/API_AND_DATA_CONTRACTS.md` is explicitly marked **[PROPOSED]** and states that no learner REST API is defined for the MVP. `Docs/ENGINEERING_MODULES.md` is also marked **[PROPOSED]** and warns that its module map is not itself an implementation audit. The parent technical architecture says proposals do not become product requirements without approval.
 
 Accordingly, this audit compares current source against the written local-first constraints and documented data shapes. It does **not** certify that the proposed contracts have received product, curriculum, privacy or legal approval.
 
