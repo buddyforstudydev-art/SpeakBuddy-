@@ -1734,3 +1734,11 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 - Android workflow 47673221449 first attempt failed only during Gradle resolution of com.google.code.gson:gson:2.9.1 because Maven Central and the Gradle plugin mirror returned HTTP 429. The preceding 72 steps passed. Failed Gradle job retry attempt 2 was started as job 146158030623; check its conclusion/artifact before stating the latest source commit has a successful APK build.
 - No application code was changed for the HTTP 429. Do not add dependency mirrors or pin unrelated dependency versions unless a repeatable source/configuration issue is demonstrated.
 - Physical device gates AND-01–AND-23 remain separate.
+---
+
+# Latest continuation state — 6 December 2026
+
+- FE-UX-21 / BL-52 is TESTED. Browser workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408 passed all 25 learner routes at 360×800, 390×844, 768×1024 and 1280×900 (100 route/viewport combinations). Axe WCAG 2.2 A/AA, runtime and overflow checks were green; artifact 15997474099.
+- The FE-UX-21 change is test-only in scripts/test-ui-smoke.mjs; it does not change the learner application bundle. Android app source remains identical to the app/test commit 52a1351d, for which APK artifact 15996204278 was already built successfully.
+- Android workflow 47673221449 was retried after attempt 1 hit a transient Maven Central 429 while resolving Gson 2.9.1. Attempt 2 passed 72 steps and is at Gradle debug APK assembly with no failure recorded at the latest check. Check for the actual conclusion/artifact before making a new APK claim.
+- Current app source feature scope and browser QA backlog are closed through FE-UX-21; physical Android AND-01–AND-23 remain deferred. No new learner-facing product feature should be invented while curriculum, content rights, assessment, legal/privacy and model/runtime approval gates remain open.
