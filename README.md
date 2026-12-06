@@ -129,4 +129,4 @@ The current feature branch passed Android workflow [47629933249](https://github.
 
 ## Automated accessibility checks — 6 December 2026
 
-The standalone browser smoke suite now runs axe-core checks against WCAG 2.0/2.1 A/AA and WCAG 2.2 AA for the Welcome and expanded Privacy journeys. The audit caught and corrected light-theme contrast on the nested Privacy card; browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) passed and uploaded screenshot artifact 15981770555. This does not replace Android TalkBack, large-font, keyboard/focus or physical-device acceptance.
+The standalone browser smoke suite now runs axe-core checks against WCAG 2.0/2.1 A/AA and WCAG 2.2 AA for the Welcome and expanded Privacy journeys. The audit caught and corrected light-theme contrast on the nested Privacy card; browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) passed and uploaded screenshot artifact 15980893471. This does not replace Android TalkBack, large-font, keyboard/focus or physical-device acceptance.
