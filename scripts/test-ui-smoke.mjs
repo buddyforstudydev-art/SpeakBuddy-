@@ -135,6 +135,8 @@ async function captureWelcome(browser, baseUrl, width, height) {
   await howItWorks.click();
   await page.getByText('A simple start', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Hide how it works' }).waitFor();
+  await assertNoHorizontalOverflow(page, 'Expanded Welcome at ' + width + 'px');
+  await assertAccessible(page, 'Expanded Welcome at ' + width + 'px');
 
   await page.screenshot({
     path: join(output, 'welcome-' + width + 'x' + height + '.png'),
