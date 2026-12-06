@@ -283,7 +283,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
     for (const tab of tabs) {
       await page.locator('[aria-label="' + tab.label + '"]').click();
-      await page.getByText(tab.title, { exact: true }).waitFor({ timeout: 15000 });
+      await page.getByRole('heading', { name: tab.title, exact: true }).waitFor({ timeout: 15000 });
       await assertNoHorizontalOverflow(page, tab.file + ' tab at 390px');
       await assertAccessible(page, tab.file + ' tab at 390px');
       await page.screenshot({
