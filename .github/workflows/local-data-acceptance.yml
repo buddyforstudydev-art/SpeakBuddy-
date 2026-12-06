@@ -1,0 +1,78 @@
+name: Local data boundary acceptance
+
+on:
+  push:
+    branches:
+      - feat/android-frontend-foundation
+    paths:
+      - "src/data/learnerProfileRepository.ts"
+      - "src/data/learnerProfileValidator.ts"
+      - "src/data/appearanceSettingsRepository.ts"
+      - "src/data/onboarding.ts"
+      - "src/domain/applicationError.ts"
+      - "scripts/test-learner-profile-transaction.mjs"
+      - "scripts/test-profile-editing.mjs"
+      - "scripts/test-profile-editing-ui.mjs"
+      - "scripts/test-learner-profile-validation.mjs"
+      - "scripts/test-appearance-settings.mjs"
+      - "scripts/test-database-migrations.mjs"
+      - "scripts/test-local-learner-data.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/local-data-acceptance.yml"
+
+concurrency:
+  group: speakbuddy-local-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Validate local learner-data boundaries
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Check Expo configuration and dependencies
+        run: npx expo-doctor
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Onboarding domain regression tests
+        run: npm run test:onboarding
+
+      - name: Atomic learner-profile onboarding transaction tests
+        run: npm run test:learner-profile-transaction
+
+      - name: Learner preference editing transaction and validation tests
+        run: npm run test:profile-editing
+
+      - name: Learner preference editor UI contract tests
+        run: npm run test:profile-editing-ui
+
+      - name: Persisted learner profile and write-boundary validation tests
+        run: npm run test:learner-profile-validation
+
+      - name: SQLite schema migration regression tests
+        run: npm run test:database-migrations
+
+      - name: Appearance preference persistence and corruption tests
+        run: npm run test:appearance-settings
+
+      - name: Local learner data export and deletion regression tests
+        run: npm run test:local-learner-data
