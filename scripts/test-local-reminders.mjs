@@ -68,6 +68,7 @@ function harness({ initial = { enabled: false, hour: 19, minute: 0, notification
     async cancel(id) { operations.push('cancel:' + id); scheduledIds.delete(id); },
   };
   const module = compileModule('src/application/localReminders.ts', {
+    '@/domain/applicationError': { createApplicationError: (descriptor) => ({ ...descriptor }) },
     '@/domain/localReminder': domain,
     '@/data/localReminderRepository': {
       getLocalReminderSettings: async () => ({ ...saved }),
