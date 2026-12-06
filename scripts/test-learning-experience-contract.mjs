@@ -99,6 +99,7 @@ test('Progress history refreshes on tab re-entry without duplicating the first l
   assert.match(progress, /useFocusEffect/);
   assert.match(progress, /useRef\(false\)/);
   assert.match(progress, /hasFocusedOnce\.current/);
-  assert.match(progress, /history\.retry\(\)/);
+  assert.match(progress, /retryHistory\(\)/);
+  assert.match(progress, /retryStreak\(\)/);
   assert.match(progress, /if \(!hasFocusedOnce\.current\)/);
 });
