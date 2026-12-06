@@ -1,10 +1,16 @@
 import { createApplicationError } from '../domain/applicationError';
-import type {
-  DailyMinutes,
-  LearningDeadline,
-  LearningGoal,
-  OnboardingDraft,
-  SpeakingComfort,
+import {
+  comfortOptions,
+  dailyMinutesOptions,
+  deadlines,
+  isOnboardingDraftComplete,
+  learningGoals,
+  nativeLanguages,
+  type DailyMinutes,
+  type LearningDeadline,
+  type LearningGoal,
+  type OnboardingDraft,
+  type SpeakingComfort,
 } from './onboarding';
 
 export type PersistedLearnerProfileRow = Readonly<{
@@ -34,6 +40,50 @@ const COMFORT: readonly SpeakingComfort[] = [
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+const DRAFT_KEYS = [
+  'goal', 'goalDetail', 'deadline', 'dailyMinutes', 'nativeLanguage', 'speakingComfort',
+] as const;
+
+function isNativeLanguageSelection(value: unknown): value is OnboardingDraft['nativeLanguage'] {
+  if (value === null) return true;
+  if (!isRecord(value)) return false;
+  const keys = Object.keys(value);
+  if (keys.length !== 2 || !keys.includes('code') || !keys.includes('name')) return false;
+  if (typeof value.code !== 'string' || typeof value.name !== 'string') return false;
+  if (value.name.trim().length < 2 || value.name.length > 100) return false;
+  if (value.code === 'other') return true;
+
+  const option = nativeLanguages.find((language) => language.code === value.code);
+  return Boolean(
+    option &&
+    (option.name === value.name || option.name.split(' · ')[0] === value.name),
+  );
+}
+
+/**
+ * Runtime guard for onboarding values crossing the repository boundary.
+ * Partial drafts are supported, but every supplied value must be allowlisted.
+ */
+export function isValidOnboardingDraft(value: unknown): value is OnboardingDraft {
+  if (!isRecord(value)) return false;
+  const keys = Object.keys(value);
+  if (keys.length !== DRAFT_KEYS.length || keys.some((key) => !DRAFT_KEYS.includes(key as typeof DRAFT_KEYS[number]))) {
+    return false;
+  }
+  if (!isNullableEnum(value.goal, GOALS)) return false;
+  if (typeof value.goalDetail !== 'string' || value.goalDetail.length > 500) return false;
+  if (!isNullableEnum(value.deadline, DEADLINES)) return false;
+  if (value.dailyMinutes !== null && !DAILY_MINUTES.includes(value.dailyMinutes as DailyMinutes)) return false;
+  if (!isNativeLanguageSelection(value.nativeLanguage)) return false;
+  if (!isNullableEnum(value.speakingComfort, COMFORT)) return false;
+  return true;
+}
+
+/** Runtime guard for operations that require all five onboarding answers. */
+export function isCompleteOnboardingDraft(value: unknown): value is OnboardingDraft {
+  return isValidOnboardingDraft(value) && isOnboardingDraftComplete(value);
 }
 
 function isNullableEnum<T extends string>(value: unknown, values: readonly T[]): value is T | null {
