@@ -62,7 +62,14 @@ class MemoryDatabase {
   }
 
   async *getEachAsync(sql, ...params) {
-    for (const row of await this.getAllAsync(sql, ...params)) yield row;
+    if (!sql.includes('FROM lesson_attempts')) throw new Error('Unexpected cursor SELECT: ' + sql);
+    let rows = [...this.attempts.values()];
+    if (sql.includes('WHERE status IN')) {
+      rows = rows.filter((row) => row.status === 'in_progress' || row.status === 'interrupted');
+    }
+    rows.sort((a, b) => b.last_event_at.localeCompare(a.last_event_at));
+    if (sql.includes('LIMIT ?')) rows = rows.slice(0, Number(params[0]));
+    for (const row of rows) yield { snapshot_json: row.snapshot_json };
   }
 
   async runAsync(sql, ...values) {
