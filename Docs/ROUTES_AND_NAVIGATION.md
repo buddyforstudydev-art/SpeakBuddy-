@@ -43,6 +43,7 @@
 | `reminders.settings` | Reminders and streak repair | M | Local learner initialized | Local reminder schedule and repair controls |
 | `profile.home` | Me / learner profile | M | Local learner initialized | Preferences and local identity |
 | `settings.home` | Settings | M | Any learner | App, audio, accessibility and privacy preferences |
+| `settings.appearance` | Appearance settings | M | Any learner | Select System, Dark or Light locally |
 | `settings.audio` | Audio settings | M | Any learner | Speech rate, captions and voice configuration |
 | `settings.accessibility` | Accessibility | M | Any learner | Text size, reduced motion and assistive options |
 | `settings.privacy` | Privacy controls | M | Any learner | Telemetry choices, data explanation and deletion |
@@ -257,3 +258,12 @@ The current Words tab supports two layouts based on live window width:
 
 No content schema, review schedule or learning evidence is added by the two-pane view. Device accessibility and foldable acceptance remains AND-21d–AND-21e.
 
+
+
+## 16. Device-local Appearance settings — 6 December 2026
+
+- `/settings/appearance` is exposed by the grouped Settings route `/settings/[section]`.
+- The three allowed choices are System, Dark and Light. The selected preference is stored in SQLite v5 in the app-level local_appearance_settings table, separate from learner profile/progress records.
+- Settings applies changes immediately through NativeWind and restores the saved choice on app startup. First install defaults to System.
+- The selected radio is exposed with both native checked state and an explicit web aria-checked value.
+- See ADR-007, FE-UX-18 and BL-49. Android OS theme changes, app restart and TalkBack acceptance remains AND-23.
