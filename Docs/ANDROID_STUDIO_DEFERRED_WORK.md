@@ -139,3 +139,15 @@ Do not mark AND-22 TESTED from source, JavaScript regression suites or APK packa
 | AND-21d | At 1023dp the Words tab remains route-based; at 1024dp and wider it switches to master/detail. Select several words and verify meaning/example/hint update, filtered selection remains valid and full detail route opens | Android tablet/foldable emulator or device; controlled window width | DEFERRED | Window width in dp, selected IDs, visible detail text, route navigation and screenshots |
 | AND-21e | Verify vocabulary master/detail across split-screen resize/fold/unfold; TalkBack announces word selected state and selected detail; 200% font scale has no clipped content | Android tablet/foldable + TalkBack | DEFERRED | Window/posture, accessibility announcements, focus order, clipping and before/after selection |
 
+## AND-23 — FE-UX-18 appearance preference acceptance
+
+| ID | Task | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-23a | With System selected, change Android OS appearance from Light to Dark and back; confirm the app follows without corrupting the saved preference | Android device/emulator; Android display/theme settings | DEFERRED | OS setting before/after, app appearance, selected radio option and tested commit |
+| AND-23b | Select explicit Light and Dark overrides; change the OS appearance and confirm the app remains on the selected override | Android device/emulator | DEFERRED | OS appearance, saved preference and observed app palette for each case |
+| AND-23c | Force-stop and relaunch after each of System, Light and Dark; confirm SQLite v5 restores the exact selected option and applied palette | Android development build + ADB | DEFERRED | Preference selected, schema version, before/after app restart and redacted logs |
+| AND-23d | Navigate Settings → Appearance with TalkBack; verify the radio group name, option names, exactly-one checked state, state changes and focus order | Android + TalkBack | DEFERRED | Spoken group/option/state, focus order and any repeated/missing announcements |
+| AND-23e | Verify the three choices and Settings route at 200% font scale and large display size; confirm no clipped option title, helper text or selected indicator | Android + system font/display settings | DEFERRED | Font/display scale, screenshots and clipping/overlap defects |
+| AND-23f | Compare dark/light surfaces, borders, icon contrast and focus/selected states on actual Android; confirm no flash of the wrong theme after startup | Android device/emulator | DEFERRED | Device/API, selected preference, startup observation and screenshots |
+
+Do not mark AND-23 items TESTED from browser axe, source assertions, SQLite Node tests, JavaScript exports or APK packaging alone. Record device/API and exact tested commit for every completed case.
