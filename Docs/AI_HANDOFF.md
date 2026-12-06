@@ -1974,3 +1974,27 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Call out conflicts between specifications rather than resolving them silently. Distinguish approved product intent from proposed field names and editorial assumptions.
 - Do not create or approve a canonical content schema in Task 09. Task 10 remains blocked until product owner and curriculum/editorial review approve it.
 - Keep working on `feat/android-frontend-foundation`; no merge/deploy/branch change or cloud learner backend.
+
+
+---
+
+# Superseding checkpoint — Task 09 reconciliation drafted; CI pending — 7 December 2026
+
+## Canonical tracker
+- `Docs/tasks/50-task-backend-completion-tracker.md` remains authoritative.
+- Verified completion is still **7/50 (14%)**, Page 1 **7/8**; Pages 2–6 **0 completed**.
+- Task08 is TESTED. Task09 is IN PROGRESS. Do not increment the counter yet.
+- Task02 physical Android SQLite restart acceptance remains DEFERRED.
+
+## Task09 artifact and scope
+- Matrix: `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md`.
+- Test: `scripts/test-content-requirements-reconciliation.mjs`, `npm run test:content-requirements-reconciliation`.
+- Source set: Product & Engineering Documentation Pack; Learning System; Learning Methodology/Curriculum; Diagnostic Assessment/Learner Placement; Educational Content Library; AI Learning/Intelligence; Personalization/Progress Tracking; Phase 2 Decision Register.
+- Matrix records source authority/status and 29 requirement rows, implementation/validator evidence, demo/production distinctions, conflicts and approval gates.
+- Key reconciliations: full Pre-A1–C2 long-term curriculum vs A1–B2 MVP diagnostic range; 3,000-word parent requirement vs proposed level distribution; lesson completion vs OPEN mastery thresholds; multidimensional competencies vs OPEN aggregate CEFR formula; proposed Content Library MUST/SHOULD fields vs not-yet-approved schema; on-device architecture vs unapproved model artifacts; source attribution vs actual commercial/redistribution rights; scripted Debate/GD preview vs Phase 2 approval.
+- No canonical content schema, curriculum numeric target, rubric threshold, AI model, licensing or release policy is approved by this matrix. Task10 remains BLOCKED on product-owner and curriculum/editorial approval.
+
+## CI checkpoint
+- Workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) is running on the latest Task09 test revision after correcting the requirement-row parser.
+- Latest changes fix the matrix table parser to match literal pipe delimiters and count IDs only inside Section 3. Poll this workflow and inspect the named traceability test. If it passes all source inventory, ID uniqueness/family, implementation evidence and approval-gate checks plus the rest of the workflow, reconcile Task09 to TESTED, increment to **8/50**, and update the tracker, status, changelog, backend plan, index and this handoff. If it fails, fix the exact assertion and rerun.
+- Continue only on `feat/android-frontend-foundation`; do not implement Task10 schema without approval.
