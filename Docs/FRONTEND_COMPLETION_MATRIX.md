@@ -422,7 +422,7 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 
 - Role-play: a small light-violet label failed axe contrast at 4.29:1 on #DFDCD8. The shared light-violet token is now #5F4CC8, yielding 4.58:1 on the observed surface; the theme contrast contract includes the nested surface.
 - Grammar: answer options rendered through OptionCard exposed radio/selected semantics but lacked explicit aria-checked. OptionCard now exposes aria-checked and checked + selected + disabled accessibility state; the source contract requires both.
-- Browser workflow 47662487019 validates the route audit after these corrections. Android workflow 47662490934 includes the theme and accessibility contract regressions and full APK packaging. Await final results before closing FE-UX-19.
+- Subsequent scans also found Daily Reminder switch `aria-checked` missing and Pack Manager success text at 4.19:1 on the nested light surface. Added the explicit switch state and changed light success from #117547 to #0F6B41 (approximately 4.80:1). Browser workflow 47663160930 then passed the full 23-route and selected wide-route matrix; workflow 47664391334 additionally passed the Grammar radio state interaction.
 
 - Pack Manager success-label contrast and Daily Reminder switch checked-state defects were corrected after earlier route runs. The final route-matrix run is green; no axe rule was disabled.
 
