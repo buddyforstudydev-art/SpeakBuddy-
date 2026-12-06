@@ -219,3 +219,18 @@ All dates use the project team's local working date. This file records material 
 - TypeScript, ESLint, focused async-resource tests, all configured regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload passed.
 - Artifact `speakbuddy-android-debug`, ID `15935213691`, 58,903,664 bytes; SHA-256 `aaa0c7439d461b1dcc5c63ffafd33fe46ce074d9583f0ec689b76aefb7de9ea2`; expires 12 December 2026.
 - FE-25 is TESTED at source/automated-CI level; physical-device validation remains deferred.
+
+
+## FE-UX-10 — local daily practice reminder verification closeout (6 December 2026)
+
+**Status:** TESTED — source and automated CI acceptance. Physical Android notification acceptance remains DEFERRED.
+
+- [TESTED] Local reminder domain rules, strict SQLite row validation, non-destructive corrupt-row handling, enable/disable/time-update scheduling and rollback behaviour are implemented and covered by `scripts/test-local-reminders.mjs`.
+- [TESTED] Protected `/reminders` route, Settings → Learning entry, default-off 7:00 PM setting, 15-minute adjustments, permission-on-enable, local repeating notifications and notification tap routing to Learn are present in source.
+- [TESTED] Workflow [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986) completed SUCCESS on source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`. All 65 numbered steps passed: dependency install, Expo configuration, TypeScript, ESLint, 49 focused/regression/contract checks, Android and web exports, Expo Prebuild, local native speech-module autolinking, Gradle debug APK assembly and artifact upload. Uploaded artifact `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; archive SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
+- [DEFERRED] Android notification permission prompts, actual wall-clock delivery/timezone behaviour, cancellation, restart/reboot/Doze, notification tap across foreground/background/cold launch, TalkBack and large-font acceptance remain AND-18a–AND-18g. APK compilation is not device acceptance.
+- [NOT STARTED] Practice streak calculation and missed-day repair remain BL-23; reminders do not imply or award practice completion or streak credit.
+
+### Active continuation boundary
+
+FE-UX-10 is the last feature task recorded in this branch checklist. The repository does not currently name a subsequent source-development task. Do not invent or silently promote a backlog item. After this documentation closeout, select the next feature with the product owner. Keep working on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without approval.
