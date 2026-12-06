@@ -78,6 +78,8 @@ export default function ProgressScreen() {
   const historyError = history.state.status === 'error' ? history.state.error : undefined;
   const historyIsCorrupt = historyError?.code === 'DATABASE_CORRUPT';
   const historyCanRetry = shouldOfferAsyncResourceRetry(historyError);
+  const streakError = streak.state.status === 'error' ? streak.state.error : undefined;
+  const streakCanRetry = shouldOfferAsyncResourceRetry(streakError);
 
   useFocusEffect(useCallback(() => {
     if (!hasFocusedOnce.current) {
@@ -116,9 +118,12 @@ export default function ProgressScreen() {
           <StatePanel
             state="error"
             title="Practice streak is unavailable"
-            description="Your learning history has not been changed. Retry to read local streak data."
-            actionLabel="Retry"
-            onAction={streak.retry}
+            description={
+              streakError?.safeMessageKey === 'storage.streakHistoryLimitExceeded'
+                ? 'Your complete practice history exceeds the supported summary window. SpeakBuddy has not changed or truncated any stored records.'
+                : 'Your learning history has not been changed. Retry to read local streak data.'
+            }
+            {...(streakCanRetry ? { actionLabel: 'Retry', onAction: streak.retry } : {})}
           />
         ) : null}
         {streak.state.status === 'success' && !streak.state.value.hasAnyActivity ? (
