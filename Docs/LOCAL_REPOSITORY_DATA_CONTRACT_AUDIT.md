@@ -80,7 +80,7 @@ No production learner content-pack repository is treated as complete by this aud
 
 **Required action:** Define explicit pagination or bounded-query contracts for UI history and export. Preserve an intentional full export only if it is streamed or otherwise bounded safely; do not silently truncate learner data.
 
-**Assigned:** Task 07 — application/domain/data boundary and storage mapping audit; add an implementation subtask before export scale is expanded.
+**Resolution:** Task 07 TESTED on 7 December 2026. lessonAttemptRepository now fails closed above 100 resumable / 5,000 materialized history rows and exposes iterateAllAttempts() over Expo SQLite getEachAsync(). Export consumes the complete cursor row-by-row into a 2,000,000-character-bounded output buffer; overflow or cursor failure returns no partial JSON. Streak activity/rest-day reads use explicit 20,000/5,200 caps and typed overflow errors. UI history does not silently truncate. Workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) passed streaming, limit and export regressions.
 
 ### R-04 — Streak claim timestamp validation is permissive
 
@@ -92,7 +92,7 @@ No production learner content-pack repository is treated as complete by this aud
 
 **Required action:** Reuse a strict ISO timestamp validator and add invalid/ambiguous timestamp fixtures. Keep event time and local-date/timezone semantics unchanged.
 
-**Assigned:** Task 07.
+**Resolution:** Task 07 TESTED on 7 December 2026. src/domain/streaks.ts exports isValidIsoTimestamp(), which requires an explicit timezone and validates calendar date, time fields and offsets; both streakRepository.claimRestDay() and persisted claimed_at parsing use it. Invalid caller values produce typed VALIDATION_FAILED; malformed persisted timestamps produce DATABASE_CORRUPT. Regression fixtures cover leap dates, impossible month days, invalid time fields, missing timezone and offsets beyond ±14:00. Workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) passed.
 
 ### R-05 — Notification cancellation and database deletion are separate side effects
 
