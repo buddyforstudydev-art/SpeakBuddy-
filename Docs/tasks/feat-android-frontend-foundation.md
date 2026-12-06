@@ -1547,9 +1547,9 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 2. [IMPLEMENTED] Verify repository defaults, all three allowed writes, readback and rejection of an unsupported value.
 3. [IMPLEMENTED] Verify the provider is mounted at the root, applies the saved preference and uses System as the load-error fallback.
 4. [IMPLEMENTED] Verify the three Settings choices expose radio semantics and explicit checked state.
-5. [IN PROGRESS] Complete browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725), including axe, choice changes, checked-state updates and reload persistence after the explicit `aria-checked` correction.
+5. [TESTED — BROWSER] Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725), including axe, choice changes, checked-state updates and reload persistence after the explicit `aria-checked` correction.
 6. [IN PROGRESS] Complete Android foundation workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731), including TypeScript, ESLint, registered regression suites, Android/web exports, Prebuild, native module autolinking, Gradle APK assembly and artifact upload.
-7. [NOT STARTED] Record exact successful workflow conclusions and artifact metadata; update this status only from the final results of the current-head runs.
+7. [NOT STARTED] Record the Android workflow conclusion and APK artifact metadata, then mark FE-UX-18 TESTED at automated-CI scope only if the full run succeeds.
 8. [DEFERRED] Validate on Android hardware/emulator: System follows OS theme changes, Light and Dark override System, selection survives app restart, and TalkBack announces the group and checked option.
 
 ### Acceptance criteria
@@ -1561,7 +1561,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - A failed save leaves the previously saved choice in place and reports that the change did not complete.
 - The choice is stored separately from learner data and is not removed by the learner-data deletion flow.
 - The three choices are exposed as one radio group with a single checked option, accessible names and visible focus/selected feedback.
-- Browser automation covers choice changes and reload behavior; repository tests cover persistence for all three allowed enum values.
+- [TESTED — BROWSER] Workflow 47660590725 passed the learner journey, axe check, Dark/Light/System selection, checked-state updates, System reload persistence and overflow checks. Repository automation covers persistence for all three allowed enum values.
 - No backend, account, sync, telemetry or cloud preference service is introduced.
 - CI/APK success does not count as Android hardware, TalkBack or OS-theme lifecycle acceptance.
 
