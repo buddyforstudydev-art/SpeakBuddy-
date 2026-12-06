@@ -409,3 +409,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) completed SUCCESS with all 74 steps passed, including the in-memory SQLite migration suite and Android debug APK artifact upload.
 - Marked BE-01 TESTED in the backend implementation plan and roadmap backlog. Physical Android migration/restart validation remains a separate deferred device gate.
 - Added the persistent six-page/50-task tracker at `Docs/tasks/50-task-backend-completion-tracker.md`; current progress is 1/50.
+
+
+## 2026-12-06 — Backend Task 03 local repository audit
+
+- Added `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md`, inventorying six local SQLite repositories and their contract, validation, privacy and transaction boundaries.
+- Recorded six remediation findings (profile write validation, appearance error mapping, unbounded history reads, streak timestamp validation, notification/database reconciliation and database-handle cleanup) and assigned them to Tasks 04–07.
+- Confirmed API/data contracts and engineering module map remain PROPOSED; no unapproved backend/API/cloud scope was introduced.
+- Marked Task 03 TESTED as an audit deliverable. Six-page/50-task tracker now records **2/50** complete; Task 04 is next.
