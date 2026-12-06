@@ -25,7 +25,7 @@ export const colors = {
     border: 'rgba(20,22,28,0.10)',
     text: '#14161C',
     secondary: '#4A4D57',
-    tertiary: '#5E626C',
+    tertiary: '#5A5E68',
     gold: '#7B570E',
     goldSurface: '#B8902F',
     goldPressed: '#9C7822',
