@@ -453,3 +453,12 @@ The two routes are text-only UI prototypes. No AI generation, microphone/audio, 
 - APK artifact `speakbuddy-android-debug`: ID `15996204278`, 59,667,029 bytes, SHA-256 `70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd`, expiry 13 December 2026 16:04:09 UTC.
 - Browser workflow [47668615698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668615698) completed SUCCESS for both Debate and Group Discussion route journeys, accessibility, runtime and overflow. Artifact `speakbuddy-web-ui-smoke`, ID `15995532854`, 2,756,555 bytes.
 - FE-UX-16–FE-UX-20 and BL-47–BL-51 are TESTED at browser/source/CI scope. Android device acceptance AND-01–AND-23 and production content/model/assessment/legal gates remain separate and open.
+
+
+## FE-UX-21 — Full responsive route matrix — 6 December 2026
+
+- [TESTED — BROWSER] Workflow [47673221408](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408) completed SUCCESS (12/12 workflow steps) on source/test commit `bd2dfd4386aa246606cd4dfca7bac2013edd9284`.
+- All 25 registered learner routes passed at four viewport sizes: 360×800, 390×844, 768×1024 and 1280×900 — 100 route/viewport combinations.
+- Each route/viewport check ran axe WCAG 2.2 A/AA, horizontal document/body overflow checks and runtime-error detection. Existing onboarding/profile/appearance/Grammar/Debate/GD interactive tests remain in the same workflow. No axe rules were disabled and no UI defect was reproduced in this matrix.
+- Screenshot artifact `speakbuddy-web-ui-smoke`, ID `15997474099`, 2,756,600 bytes, SHA-256 `6c523028329f6d022de0e8303c08cafc0cbea2c6da2c8618a9facd0e89ea4b86`, expires 13 December 2026 16:31:36 UTC.
+- [DEFERRED — DEVICE] This remains browser viewport coverage only. AND-01–AND-23 physical Android, TalkBack, 200% font scale, split-screen/foldable, keyboard and lifecycle acceptance remain open.
