@@ -307,3 +307,12 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [TESTED] Workflow `47547477986` has passed TypeScript and the focused reminder test suite; full CI/APK verification remains in progress.
 - [DEFERRED] Device permission/delivery, wall-clock accuracy, reboot/Doze, process restart, cancellation, tap routing and TalkBack.
 - Streak tracking and missed-day repair remain NOT STARTED under BL-23.
+
+
+## FE-UX-10 — Local daily practice reminder (verified 6 December 2026)
+
+- [TESTED] Reminder domain/time rules, strict schema-v3 local settings validation, non-destructive corruption handling, schedule/permission orchestration, update rollback and disable cancellation have focused regression coverage.
+- [TESTED] Settings → Learning exposes the protected reminder experience. Permission is requested only on explicit enable; default state is off; notifications are local only; notification taps navigate to Learn.
+- [TESTED] Workflow 47547477986 on `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` passed all 65 numbered CI steps, including full configured regressions, TypeScript, ESLint, Android/web exports, Prebuild, native autolinking, APK assembly and upload.
+- [TESTED] Artifact `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
+- [DEFERRED] Physical Android permission, delivery/timezone, cancellation, reboot/Doze, restart, notification tap and accessibility checks remain AND-18a–AND-18g.
