@@ -1,18 +1,23 @@
 # SpeakBuddy — Android Device Acceptance Runbook
 
 **Branch:** `feat/android-frontend-foundation`  
-**Current code head:** `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` (FE-UX-10 reminder implementation)  
-**Latest automated workflow:** [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986)  
+**Current branch head:** `bd2dfd4386aa246606cd4dfca7bac2013edd9284` (FE-UX-21 browser route-matrix test update)  
+**Latest completed app-source commit:** `52a1351d516fd9136776598681da24a7f68c4824`  
+**Latest completed Android APK workflow:** [47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021)  
+**Latest browser route-matrix workflow:** [47673221408](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408)  
+**Pending Android retry:** [47673221449](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221449), attempt 2; Gradle APK assembly was still running at the last check.  
 **Status:** Manual/device acceptance not yet performed.
 
 This runbook is the execution record for FE-11 release readiness and the remaining FE-UX visual gates. Do not mark a check as passed from a source inspection, JavaScript export or CI compile. Record the actual Android device, OS version and observed outcome.
 
 ## 1. Get and install the debug APK
 
-The latest workflow completed SUCCESS on source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`, including all 65 numbered source, regression, export, Prebuild, native autolinking, Gradle APK assembly and artifact-upload steps. Artifact `speakbuddy-android-debug` (ID `15945285473`, 59,667,020 bytes) is available until 12 December 2026 at 17:43:13 UTC. Artifact archive SHA-256: `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`. This is CI packaging evidence, not device acceptance.
+The latest completed Android package was built by workflow [47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021) on app/test commit `52a1351d516fd9136776598681da24a7f68c4824`. All 78 workflow steps passed, including TypeScript, ESLint, registered regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug` (ID `15996204278`, 59,667,029 bytes) expires 13 December 2026 at 16:04:09 UTC; archive SHA-256: `70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd`.
 
-1. Open [workflow 47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464).
-2. Confirm the workflow conclusion is SUCCESS and the `speakbuddy-android-debug` artifact (ID `15943411074`) is listed.
+The current branch tip `bd2dfd4386aa246606cd4dfca7bac2013edd9284` only extends `scripts/test-ui-smoke.mjs`; no app source changed after the APK's app/test commit. Therefore artifact `15996204278` contains the current learner app. Android workflow `47673221449` is a rerun for that test-only commit: attempt 1 hit Maven Central HTTP 429 while resolving Gson 2.9.1; attempt 2 passed steps 1–72 and was still assembling the APK at the last check, with no new artifact yet. Prefer a newer artifact from that run only after it completes successfully. APK packaging is not device acceptance.
+
+1. Open [workflow 47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021).
+2. Confirm the workflow conclusion is SUCCESS and the `speakbuddy-android-debug` artifact (ID `15996204278`) is listed.
 3. Download the artifact ZIP from the Actions run and extract `app-debug.apk`.
 4. On Windows, connect an Android device with USB debugging enabled, accept its authorization prompt, and open PowerShell in the directory containing the APK.
 
