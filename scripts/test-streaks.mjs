@@ -263,16 +263,30 @@ test('claims a rest day transactionally and does not duplicate a weekly allowanc
   });
   const writes = [];
   let hasRest = false;
+  let inTransaction = false;
   const database = {
     async getFirstAsync(sql) {
+      assert.equal(inTransaction, true, 'claim checks must be inside the SQLite transaction');
       if (sql.includes('streak_activity_events')) return null;
       return hasRest ? { local_date: '2026-12-03' } : null;
     },
     async runAsync(sql, ...params) {
+      assert.equal(inTransaction, true, 'the claim write must be inside the SQLite transaction');
       writes.push({ sql, params });
       hasRest = true;
     },
-    async withTransactionAsync(callback) { return callback(); },
+    async withTransactionAsync(callback) {
+      const before = hasRest;
+      inTransaction = true;
+      try {
+        return await callback();
+      } catch (error) {
+        hasRest = before;
+        throw error;
+      } finally {
+        inTransaction = false;
+      }
+    },
   };
   const service = repository.createStreakRepository(async () => database);
   const input = {
@@ -285,6 +299,37 @@ test('claims a rest day transactionally and does not duplicate a weekly allowanc
   assert.equal(await service.claimRestDay(input), 'already-used');
   assert.equal(writes.length, 1);
   assert.match(writes[0].sql, /INSERT INTO streak_rest_days/);
+
+  let rollbackHasRest = false;
+  let failAfterInsert = true;
+  const rollbackDatabase = {
+    async getFirstAsync(sql) {
+      if (sql.includes('streak_activity_events')) return null;
+      return rollbackHasRest ? { local_date: '2026-12-03' } : null;
+    },
+    async runAsync() {
+      // Simulate an insert with a side effect that fails before the enclosing
+      // transaction can commit. The transaction wrapper must restore the state.
+      rollbackHasRest = true;
+      if (failAfterInsert) throw new Error('Injected rest-day persistence failure');
+    },
+    async withTransactionAsync(callback) {
+      const before = rollbackHasRest;
+      try {
+        return await callback();
+      } catch (error) {
+        rollbackHasRest = before;
+        throw error;
+      }
+    },
+  };
+  const rollbackService = repository.createStreakRepository(async () => rollbackDatabase);
+  await assert.rejects(rollbackService.claimRestDay(input), /Injected rest-day persistence failure/);
+  assert.equal(rollbackHasRest, false, 'failed rest-day claim must roll back local state');
+
+  failAfterInsert = false;
+  assert.equal(await rollbackService.claimRestDay(input), 'claimed');
+  assert.equal(rollbackHasRest, true, 'the weekly allowance remains available after rollback');
 });
 
 test('application service applies recovery only after the domain policy allows it', async () => {
