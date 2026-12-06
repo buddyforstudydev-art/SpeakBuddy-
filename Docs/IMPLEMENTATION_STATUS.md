@@ -942,3 +942,12 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Android debug artifact `15979602894` (`speakbuddy-android-debug`, 59,667,029 bytes; expires 13 December 2026 09:10:39 UTC).
 - Browser workflow [47629933155](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47629933155) passed web export, DB-independent Welcome/Privacy interactions at phone/tablet/desktop widths, overflow/runtime checks and screenshot upload. UI artifact `15979287647` (`speakbuddy-web-ui-smoke`, 441,017 bytes; expires 13 December 2026 08:51:44 UTC).
 - FE-UX-11–FE-UX-15 / BL-23–BL-26 are TESTED at automated CI level. Physical Android acceptance AND-19–AND-22 remains DEFERRED. No live AI/STT/TTS, approved curriculum or Phase 2 behavior is claimed.
+
+## Automated browser accessibility verification — 6 December 2026
+
+- Added axe-core WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA scans to the standalone browser smoke suite.
+- Audited Welcome at 360/768/1280px and expanded Privacy at 390/1280px, alongside accessible-control, runtime-error and horizontal-overflow checks.
+- The first scan exposed a 4.44:1 gold-text contrast ratio on the nested Privacy card. Light-theme gold and tertiary tokens were darkened, and a focused contrast regression now checks both colours against the observed nested-card surface.
+- Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) completed SUCCESS; screenshot artifact 15981770555.
+- Android workflow 47635204338 has passed the design-token contrast regression and is completing the native build gate.
+- This is automated web-DOM coverage only. Android TalkBack, 200% text scale, focus/keyboard behavior and physical-device acceptance remain open.
