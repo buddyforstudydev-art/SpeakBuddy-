@@ -391,3 +391,11 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [IN PROGRESS — CI] The Android workflow's native APK assembly/upload is the remaining gate at the time of this update.
 - [LIMITED SCOPE] Browser axe coverage is Welcome/Privacy only; shared-component source contracts are not an app-wide screen audit.
 - [DEFERRED — DEVICE] Android TalkBack, focus order, 200% font scale, keyboard interaction, reduced motion and physical-device acceptance remain open.
+
+## FE-UX-17 — First-launch, route continuity and profile refresh — 6 December 2026
+
+- [TESTED — BROWSER] Workflow 47658076938 passed Expo web export and the Playwright learner E2E journey: Welcome, Privacy, five onboarding answers, diagnostic deferral, Learn, all five tabs, Profile read, preference save/return and cancel-without-save. Screenshot artifact 15991590588.
+- [TESTED — CI STEPS] NativeWind class dark-mode contract and executable SQLite schema migration test passed in Android workflow 47658089787. TypeScript, ESLint, registered regressions, Android/web exports, Prebuild and native-module autolinking also passed.
+- [IN PROGRESS — ANDROID] Gradle debug APK assembly in workflow 47658089787 is the remaining native CI gate at this update.
+- [DEFERRED — DEVICE] Android persisted database migration/restart, hardware Back, TalkBack, 200% font scaling, keyboard/focus and device lifecycle acceptance remain open under AND-18–AND-22.
+- [LIMITED SCOPE] Browser E2E is one browser session. It does not replace native Android process-restart validation. Axe screen scans remain bounded to Welcome/Privacy and learner-tab states checked in the smoke workflow; this is not an app-wide WCAG certification.
