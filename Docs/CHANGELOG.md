@@ -442,3 +442,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Focused CI [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) passed all steps, including Expo Doctor, TypeScript, ESLint, all targeted profile/appearance/migration tests and local learner-data export/deletion tests.
 - Tracker advanced from **2/50 to 3/50**. Task 05 now covers rollback and cross-system reminder/database reconciliation (audit finding R-05).
 - The broad Android packaging workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is separately stalled at Gradle APK assembly; no APK is claimed from that run.
+
+
+## 2026-12-07 — Task 05 verified: transaction recovery and rollback
+
+- Added reminder shutdown compensation: if cancellation is followed by a failed settings write, the old schedule is checked and a replacement is scheduled/persisted where possible; failed recovery emits a typed error and removes an unpersisted replacement schedule.
+- Learner-data deletion now snapshots the prior reminder preference and restores an enabled reminder if OS cancellation or the subsequent SQLite deletion fails. Recovery failure is explicit and typed.
+- Added injected failure tests for scheduler cancellation, reminder settings persistence and failed reminder restoration; added restoration tests after failed learner-data deletion.
+- Added real in-memory SQLite rollback tests for six-table learner-data deletion and weekly rest-day claims after a post-insert failure.
+- Existing onboarding/profile/lesson-attempt rollback suites remain part of the acceptance suite.
+- Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) passed all 22 steps. Task 05 is TESTED; counter advanced to **4/50**.
