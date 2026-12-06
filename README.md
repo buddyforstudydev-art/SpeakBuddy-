@@ -134,3 +134,9 @@ The standalone browser smoke suite now runs axe-core checks against WCAG 2.0/2.1
 ## Shared accessibility regression coverage — 6 December 2026
 
 The frontend now has source-level contracts for the shared text, button, choice, progress, state and screen components, all five tab labels and the minimum button target size. Browser axe scans also cover the expanded Welcome explainer at phone, tablet and desktop widths. Browser workflow 47637106329 passed; Android workflow 47637173411 passed the focused accessibility test and is completing its APK build. Native TalkBack and physical-device accessibility remain separate acceptance gates.
+
+## First-launch and profile verification — 6 December 2026
+
+The feature branch now uses class-based NativeWind dark mode, a corrected SQLite v3 reminder migration, structured first-launch route parameters and a mounted router stack during protected-route checks. The Profile screen reloads saved preferences when returning from the editor.
+
+Browser workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47658076938) passed the complete browser-session learner journey, including onboarding, diagnostic deferral, the five tabs and profile save/cancel; screenshot artifact 15991590588. This is not a substitute for native Android SQLite restart, TalkBack, notifications, hardware Back or physical-device acceptance. Android workflow 47658089787 passed its registered checks and is at the final APK assembly gate.
