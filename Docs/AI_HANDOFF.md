@@ -1946,3 +1946,31 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Document migration ordering, transactional guarantees, supported upgrade path, rollback behavior, unsupported future schema handling and initialization failure cleanup.
 - Distinguish observed implementation facts from proposed retention/compatibility policy. Do not imply unapproved product/legal retention decisions.
 - Keep working on feat/android-frontend-foundation; no merge/deploy/branch change or cloud learner backend.
+
+
+---
+
+# Superseding handoff — Task 08 TESTED; Task 09 active — 7 December 2026
+
+## Canonical six-page counter
+- Read `Docs/tasks/50-task-backend-completion-tracker.md` first.
+- Overall: **7/50 (14%)**.
+- Page 1 — Local data foundation: **7/8**.
+- Pages 2–6: **0 completed** each.
+- Completed: Tasks 01, 03, 04, 05, 06, 07 and 08. Task 02 remains DEFERRED pending physical Android SQLite migration/restart acceptance.
+- Active task: **Task 09 — reconcile content requirements across curriculum, learning-system and content-library specifications**.
+
+## Task 08 evidence
+- New reference: `Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md`.
+- Test: `scripts/test-schema-data-dictionary.mjs`, command `npm run test:schema-data-dictionary`.
+- Focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) completed SUCCESS, **27/27 steps**.
+- The dictionary covers all seven schema v5 tables, every DDL column definition, both named indexes, constraints, row ownership, create/read/update/export/delete lifecycle, appearance preference separation, migration sequence v1–v5, WAL/FK pragmas, transactional migration/rollback and unsupported future-version handling.
+- The source-parity test reads `src/data/database.ts` and checks the schema documentation against actual table/column/index/migration statements. TypeScript, ESLint and all local-data suites also passed.
+- Facts are distinguished from unresolved retention, backup, encryption, multi-account, cloud and future-compatibility policy decisions; proposed API/data documents remain proposed.
+
+## Task 09 — next work
+- Reconcile source requirements in the Product & Engineering Documentation Pack, curriculum specification, Learning System specification, Diagnostic specification and Educational Content Library specification.
+- Create a traceability matrix recording: source document/section, verbatim or faithfully paraphrased requirement, requirement category, affected content/model fields, current implementation/validator, implementation gap/conflict, and status (approved/proposed/open).
+- Call out conflicts between specifications rather than resolving them silently. Distinguish approved product intent from proposed field names and editorial assumptions.
+- Do not create or approve a canonical content schema in Task 09. Task 10 remains blocked until product owner and curriculum/editorial review approve it.
+- Keep working on `feat/android-frontend-foundation`; no merge/deploy/branch change or cloud learner backend.
