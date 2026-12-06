@@ -1149,3 +1149,13 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Added `scripts/test-schema-data-dictionary.mjs` and `npm run test:schema-data-dictionary`. The parity test extracts current DDL from source and verifies table/column definitions, named indexes, migration versions/transaction wrappers and documented ownership/lifecycle/policy boundaries.
 - Focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) completed SUCCESS: **27/27 steps**, including Expo Doctor, TypeScript, ESLint, schema/data dictionary parity, SQLite migration/lifecycle and complete local-data regressions.
 - Tracker: **7/50 (14%)**, Page 1 **7/8**. Next: Task 09 — reconcile content requirements across curriculum, learning-system and content-library specifications.
+
+
+## Backend Task 09 — content requirements reconciliation — IN PROGRESS, 7 December 2026
+
+- Drafted `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` (SB-TRACE-001 v0.1). It records source authority/status for the parent product pack, Learning System, curriculum, diagnostic, content library, AI and personalization specifications, plus the Phase 2 decision register.
+- The matrix contains 29 requirement rows across parent product, curriculum, learning model, diagnostic, content metadata/governance, AI and personalization. Each row maps its source section, affected records/capabilities, current implementation/test evidence, gap/conflict and approval status.
+- Reconciliation distinguishes parent-pack draft requirements, conceptual learning-system baseline, proposed companion schemas and OPEN scoring/legal/runtime decisions. It does not canonize the proposed content schema or approve a CEFR allocation/rubric/model/license.
+- Existing code evidence is structural validators/preflight only. Demo curriculum/plan, sample vocabulary, diagnostic deferral and scripted conversation prototypes are explicitly distinguished from production content, placement or AI.
+- Added `scripts/test-content-requirements-reconciliation.mjs`, npm command and CI step. The focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) is pending final verification after corrections to the Markdown table parser. Do not count Task09 yet.
+- Current tracker remains **7/50 (14%)**, Page 1 **7/8**. Task10 canonical content schema approval remains BLOCKED until product-owner and curriculum/editorial review.
