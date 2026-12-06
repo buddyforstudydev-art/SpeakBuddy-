@@ -29,7 +29,7 @@ export const colors = {
     gold: '#7B570E',
     goldSurface: '#B8902F',
     goldPressed: '#9C7822',
-    violet: '#6250D0',
+    violet: '#5F4CC8',
     success: '#117547',
     warning: '#8A5300',
     error: '#B42335',
