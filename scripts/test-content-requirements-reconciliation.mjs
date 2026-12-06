@@ -1,0 +1,102 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const matrixPath = '../Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md';
+const matrix = readFileSync(new URL(matrixPath, import.meta.url), 'utf8');
+
+const sourceDocuments = [
+  '../Docs/Product & Engineering Documentation Pack.md',
+  '../Docs/Learning_System_Specification.md',
+  '../Docs/Learning_Methodology_and_Curriculum_Specification.md',
+  '../Docs/Diagnostic_Assessment_and_Learner_Placement_Specification.md',
+  '../Docs/Educational_Content_Library_Specification (1).md',
+  '../Docs/AI_Learning_and_Intelligence_System_Specification.md',
+  '../Docs/Personalization_and_Progress_Tracking_Specification.md',
+  '../Docs/PHASE_2_DECISION_REGISTER.md',
+];
+
+const implementationEvidence = [
+  '../Docs/BACKEND_IMPLEMENTATION_PLAN.md',
+  '../src/domain/vocabularyContentValidator.ts',
+  '../src/domain/grammarContentValidator.ts',
+  '../src/domain/lessonContentValidator.ts',
+  '../src/domain/exerciseContentValidator.ts',
+  '../src/domain/speakingTaskValidator.ts',
+  '../src/domain/phraseContentValidator.ts',
+  '../src/domain/assessmentDefinitionValidator.ts',
+  '../src/domain/conversationScenarioValidator.ts',
+  '../src/domain/dialogueContentValidator.ts',
+  '../src/domain/contentSourceRightsValidator.ts',
+  '../src/domain/contentPackManifestValidator.ts',
+  '../src/domain/contentPackPreflight.ts',
+  '../src/data/lessonAttemptRepository.ts',
+  '../src/application/learnerProfile.ts',
+];
+
+function read(relativePath) {
+  return readFileSync(new URL(relativePath, import.meta.url), 'utf8');
+}
+
+test('all declared source specifications and implementation evidence files exist', () => {
+  for (const path of [...sourceDocuments, ...implementationEvidence]) {
+    assert.doesNotThrow(() => read(path), 'Missing reconciliation source/evidence file: ' + path);
+    assert.match(matrix, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/^\.\.\//, '')));
+  }
+});
+
+test('requirement traceability IDs are unique and the matrix has adequate cross-source coverage', () => {
+  const ids = [...matrix.matchAll(/^\| ((?:P|CURR|LS|D|CL|AI|PG|P2)-\d{2}) \|/gm)]
+    .map((match) => match[1]);
+  assert.ok(ids.length >= 25, 'Expected at least 25 traceable content/learning requirements');
+  assert.equal(new Set(ids).size, ids.length, 'Requirement IDs must be unique');
+
+  for (const prefix of ['P-', 'CURR-', 'LS-', 'D-', 'CL-', 'AI-', 'PG-', 'P2-']) {
+    assert.ok(ids.some((id) => id.startsWith(prefix)), 'Missing requirement family ' + prefix);
+  }
+});
+
+test('authority, implementation evidence and unresolved decisions remain explicit', () => {
+  for (const phrase of [
+    'Draft v0.1',
+    'conceptually established',
+    'proposed baseline for product-owner approval',
+    'proposed for review and approval',
+    'PARENT-SOURCE',
+    'BASELINE-CONCEPT',
+    'PROPOSED',
+    'OPEN',
+    'CODE-STRUCTURAL',
+    'DEMO',
+    'NOT-CONNECTED',
+    'GATED',
+    'validator',
+    'does not prove',
+    'Task 10 remains BLOCKED',
+    'does not approve a canonical content schema',
+  ]) {
+    assert.ok(matrix.toLowerCase().includes(phrase.toLowerCase()), 'Missing authority/gap distinction: ' + phrase);
+  }
+  assert.match(matrix, /3,000-word/i);
+  assert.match(matrix, /A1--B2/);
+  assert.match(matrix, /Pre-A1--C2/);
+  assert.match(matrix, /teacher calibration/);
+  assert.match(matrix, /commercial-use permission/);
+  assert.match(matrix, /scripted text-only prototypes/);
+});
+
+test('implementation evidence distinguishes validators from approved production content', () => {
+  assert.match(matrix, /structural validators/i);
+  assert.match(matrix, /not evidence that the canonical content model is approved/i);
+  assert.match(matrix, /No production adaptive plan/i);
+  assert.match(matrix, /No spoken diagnostic task pipeline/i);
+  assert.match(matrix, /No approved\/linguistically reviewed Core-3000 corpus/i);
+  assert.match(matrix, /no production VAD\/STT\/LLM\/TTS/i);
+});
+
+test('Task10 remains an explicit product and curriculum approval gate', () => {
+  assert.match(matrix, /Task 10 remains the approval gate/i);
+  assert.match(matrix, /product-owner and curriculum\/editorial review/i);
+  assert.match(matrix, /Do not implement the proposed schema as canonical/i);
+  assert.match(matrix, /Task10 canonical schema\/content approval/i);
+});
