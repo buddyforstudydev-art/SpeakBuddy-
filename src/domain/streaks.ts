@@ -33,7 +33,7 @@ export type StreakRecords = Readonly<{
 
 const DATE_KEY_PATTERN = /^(\d{4})-(\d{2})-(\d{2})$/;
 const IDENTIFIER_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$/;
-const TIMESTAMP_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/;
+const TIMESTAMP_PATTERN = /^(\\d{4})-(\\d{2})-(\\d{2})T(\\d{2}):(\\d{2}):(\\d{2})(?:\\.(\\d{1,3}))?(Z|([+-])(\\d{2}):(\\d{2}))$/;
 const ACTIVITY_KINDS: readonly StreakActivityKind[] = [
   'lesson_activity',
   'vocabulary_review',
@@ -63,9 +63,45 @@ export function isValidTimeZone(value: unknown): value is string {
   }
 }
 
+/**
+ * Strict ISO-8601 timestamp validation for persisted and incoming learner data.
+ * Requires a real calendar date, valid clock time and explicit bounded UTC offset.
+ */
+export function isValidIsoTimestamp(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const match = TIMESTAMP_PATTERN.exec(value);
+  if (!match) return false;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = Number(match[4]);
+  const minute = Number(match[5]);
+  const second = Number(match[6]);
+  const offset = match[8];
+
+  if (month < 1 || month > 12 || hour > 23 || minute > 59 || second > 59) return false;
+
+  const leapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+  const daysInMonth = [31, leapYear ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (day < 1 || day > daysInMonth[month - 1]) return false;
+
+  if (offset !== 'Z') {
+    const offsetHours = Number(match[10]);
+    const offsetMinutes = Number(match[11]);
+    if (
+      offsetHours > 14 ||
+      offsetMinutes > 59 ||
+      (offsetHours === 14 && offsetMinutes !== 0)
+    ) return false;
+  }
+
+  return Number.isFinite(Date.parse(value));
+}
+
 function assertTimestamp(value: string, label: string): void {
-  if (typeof value !== 'string' || !TIMESTAMP_PATTERN.test(value) || !Number.isFinite(Date.parse(value))) {
-    throw new Error(label + ' must be an ISO 8601 timestamp with an explicit time zone.');
+  if (!isValidIsoTimestamp(value)) {
+    throw new Error(label + ' must be a valid ISO 8601 timestamp with an explicit time zone.');
   }
 }
 
