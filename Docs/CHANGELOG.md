@@ -344,3 +344,9 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - The next run passed Role-play and found Grammar's answer choices missing the required aria-checked attribute. Updated shared OptionCard to expose aria-checked and accessibilityState.checked while preserving selected and disabled state.
 - Strengthened the shared accessibility contract test so radio controls must expose both checked and selected state. This applies to onboarding, profile editing, Grammar and lesson-choice activities.
 - Web workflow 47662487019 is re-running the expanded route matrix. Android workflow 47662490934 is running the full regression and native build on the current branch. Neither result is recorded as passed yet.
+
+## 2026-12-06 — Daily Reminder switch semantics
+
+- The route audit found the Daily Reminder switch lacked explicit `aria-checked`, despite exposing its native checked accessibility state. Added `aria-checked={active}` to the switch.
+- Added a source accessibility regression requiring role=switch, aria-checked and the checked/disabled state. Android/web verification is pending.
+- Latest browser workflow 47662899453 is running the reminder fix and remaining route matrix. The previous Android failure 47662490934 was a stale layout-contract assertion; `scripts/test-layout-contract.mjs` is now aligned with OptionCard's checked/selected state.
