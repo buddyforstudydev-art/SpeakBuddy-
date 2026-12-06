@@ -303,3 +303,9 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added a focused theme regression for the observed nested card background and the actual gold/tertiary colours used by the Privacy screen.
 - Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) completed SUCCESS; artifact speakbuddy-web-ui-smoke ID 15980893471.
 - Automated browser coverage does not replace Android TalkBack, 200% font scale, keyboard/focus or physical-device accessibility acceptance.
+## 2026-12-06 — Shared accessibility contract expansion
+
+- Extended shared accessibility regression coverage to the actual AppText, PrimaryButton, OptionCard, ProgressBar, StatePanel and Screen components, all five learner tab labels, and the shared 48dp button target contract.
+- Expanded the Playwright axe/overflow scan to include the expanded Welcome explainer state at phone, tablet and desktop widths.
+- Browser workflow 47637106329 passed. The new shared accessibility contract step passed in Android workflow 47637173411; the final Android APK gate was still running at this update.
+- Native TalkBack, focus order, large text, keyboard and physical-device acceptance remain deferred.
