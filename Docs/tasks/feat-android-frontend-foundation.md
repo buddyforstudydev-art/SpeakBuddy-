@@ -1292,9 +1292,9 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - Verification boundary: this closeout confirms source contracts and native packaging. It does not claim physical-device runtime or accessibility acceptance, production speech/AI, content or assessment readiness.
 
 
-## FE-UX-10 — Local daily practice reminder settings (source implemented; full CI pending)
+## FE-UX-10 — Local daily practice reminder settings (verified 6 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED
+**Status:** TESTED — source and automated CI acceptance; physical-device acceptance remains deferred.
 **Route:** `/reminders`, linked from Settings → Learning
 
 ### Implemented scope
@@ -1308,14 +1308,14 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 
 ### Ordered checklist
 1. [TESTED] Audited the parent experience specification §5.13 for local enable/disable, time selection, permission status and no-remote-push boundaries.
-2. [IMPLEMENTED — NOT VERIFIED] Added reminder domain/time rules, strict persisted-row validation and non-destructive SQLite schema v3 migration.
+2. [TESTED] Added reminder domain/time rules, strict persisted-row validation and non-destructive SQLite schema v3 migration.
 3. [IMPLEMENTED — NOT VERIFIED] Added the notification scheduler adapter for repeating local notifications, Android channel setup and permission-on-enable.
 4. [IMPLEMENTED — NOT VERIFIED] Added the application service for enable/disable/time updates, replacement ordering and rollback on persistence failure.
 5. [IMPLEMENTED — NOT VERIFIED] Added protected Reminder screen, Settings link, status/error states and explicit non-implementation of streak repair.
 6. [IMPLEMENTED — NOT VERIFIED] Added notification tap routing to Learn, route registry coverage and focused repository/service/schema CI regressions.
-7. [TESTED] Corrected two TypeScript errors in commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`; workflow `47547477986` passed TypeScript and the focused local-reminder test suite at the last recorded check.
-8. [IN PROGRESS] Finish the full configured regression suite, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload before marking the task TESTED.
-9. [DEFERRED] Real Android permission, delivery timing, cancellation, reboot/Doze, tap and accessibility acceptance remains separate in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+7. [TESTED] Corrected two TypeScript errors in commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`; the successful full workflow verifies the correction.
+8. [TESTED] Full Android foundation CI and debug APK artifact upload passed; see the exact workflow and artifact evidence below.
+9. [DEFERRED] Real Android permission, delivery timing, cancellation, reboot/Doze, tap and accessibility acceptance remains separate in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md` (AND-18a–AND-18g).
 
 ### Acceptance boundary
 - No permission prompt occurs before the learner enables the reminder.
@@ -1323,3 +1323,10 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 - Active time changes replace the previous schedule only after successful persistence.
 - The reminder does not create streaks, practice completion, assessment evidence or learner progress.
 - CI does not establish actual notification delivery or device UX; those require Android acceptance.
+
+### Verification evidence
+
+Workflow [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986) completed SUCCESS on source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`. All 65 numbered steps passed: dependency install, Expo configuration, TypeScript, ESLint, 49 focused/regression/contract checks, Android and web exports, Expo Prebuild, local native speech-module autolinking, Gradle debug APK assembly and artifact upload. Uploaded artifact `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; archive SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
+### Active continuation boundary
+
+FE-UX-10 is the last feature task recorded in this branch checklist. The repository does not currently name a subsequent source-development task. Do not invent or silently promote a backlog item. After this documentation closeout, select the next feature with the product owner. Keep working on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without approval.
