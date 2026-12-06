@@ -996,17 +996,14 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - [IMPLEMENTED — NOT VERIFIED] Added 768×1024 and 1280×900 route checks for Learning Path, Lesson Player, Grammar, Words, Progress and Learning Settings. A per-route screenshot is saved; failures include the route URL, visible text, runtime error detail and screenshot.
 - [TESTED — BROWSER] Workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) completed SUCCESS (12/12 steps) on source commit `8e5dcb12806f8772744ebc1691c58f190b8236af`. It covered 23 secondary routes at 390×844 plus Path, Lesson Player, Grammar, Words, Progress and Learning Settings at 768×1024 and 1280×900; axe WCAG 2.2 A/AA and overflow checks passed. Artifact `15992952661`.
 - [IN PROGRESS — ANDROID CI] Workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is the current-head Android validation run. The earlier run 47663164954 was cancelled before the APK gate completed.
-- [IMPLEMENTED — NOT VERIFIED] The first route scan exposed two defects: small violet text on a nested Role-play surface failed contrast at 4.29:1, and shared Grammar/lesson answer radio options lacked explicit checked state. Light violet was adjusted to #5F4CC8 with a nested-surface regression; OptionCard now exposes aria-checked and checked state with a strengthened accessibility contract.
-- [TESTED — BROWSER] Three reproduced issues were corrected: Role-play violet contrast, shared OptionCard radio checked state, and Daily Reminder switch aria-checked; a fourth Pack Manager success-contrast issue was corrected through the shared light success token. The final route audit is green with axe unchanged.
+- [TESTED — BROWSER] Four defects were corrected from route-audit evidence: Role-play nested-card violet contrast (4.29:1 → 4.58:1), shared OptionCard radio checked state, Daily Reminder switch aria-checked and Pack Manager success-label contrast (4.19:1 → 4.80:1). The final route audit and follow-up Grammar selection interaction passed with axe rules unchanged.
 - [IN PROGRESS — ANDROID] Await full Android foundation workflow and APK artifact; no device acceptance inferred.
 - [DEFERRED — DEVICE] TalkBack, hardware Back, keyboard, tablet/foldable and 200% font-scale acceptance stays in AND-01–AND-23.
 
 ## FE-UX-19 interactive radio-state verification — 6 December 2026
 
-- Added to `scripts/test-ui-smoke.mjs` a browser interaction after the Grammar route passes its base audit. It asserts three radio options initially expose `aria-checked=false`, clicks the second option, then asserts `false/true/false` and exactly one checked radio.
-- This is an interaction-level assertion; the prior full route matrix remains verified by browser workflow 47663160930.
-- Current browser workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) is running the expanded route matrix with this additional interaction.
-- Current Android foundation workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is pending/running on the same commit.
+- [TESTED — BROWSER] Added to `scripts/test-ui-smoke.mjs` a real Grammar radio interaction: three options initially expose `aria-checked=false`; clicking option two changes state to `false/true/false`, with exactly one checked radio. Workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) completed SUCCESS (12/12 steps) on commit `eaa2927443227e57978df932e56d412cf6d5406b`; artifact 15994166968.
+- [IN PROGRESS — ANDROID CI] Current foundation workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) has passed the registered suite, Android/web exports, Prebuild and speech-module autolinking; Gradle debug APK assembly is in progress and artifact upload is pending.
 
 ## FE-UX-19 Grammar radio interaction verification — 6 December 2026
 
