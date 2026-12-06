@@ -60,7 +60,12 @@ test('profile presentation mapping belongs to the application layer', () => {
 
 test('domain modules remain independent of presentation, application, data and platform frameworks', () => {
   const domainRoot = fileURLToPath(new URL('../src/domain/', import.meta.url));
-  const files = collectFiles(domainRoot).map((file) => file.absolute);
+  const collectDomainFiles = (directory) => readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const absolute = join(directory, entry.name);
+    if (entry.isDirectory()) return collectDomainFiles(absolute);
+    return entry.isFile() && entry.name.endsWith('.ts') ? [absolute] : [];
+  });
+  const files = collectDomainFiles(domainRoot);
   const forbiddenImport = /(?:\\bfrom\\s*|\\bimport\\s*\\(\\s*)['"](?:react(?:-native)?|expo(?:-[^'"]*)?|@\\/(?:data|application)\\/|(?:\\.\\.?\\/)+(?:data|application)\\/)/;
   const violations = [];
 
