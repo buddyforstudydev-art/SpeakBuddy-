@@ -408,3 +408,12 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [TESTED — BROWSER] Workflow 47660590725 passed the integrated learner journey with Dark/Light/System selection, checked-state updates, System reload persistence, axe checks and overflow checks. Screenshot artifact 15992193885.
 - [IN PROGRESS — ANDROID CI] Workflow 47660609731 is still completing Gradle APK assembly and artifact upload; record only its final result.
 - [DEFERRED — DEVICE] System theme changes, override behavior, force-stop/restart, TalkBack and 200% font-scale validation remain AND-23.
+
+## FE-UX-19 — Rendered route-level accessibility coverage — 6 December 2026
+
+- Existing route inventory/source review identified secondary routes that did not all receive rendered axe and overflow checks even though they were represented in route definitions and local component contracts.
+- [IMPLEMENTED — NOT VERIFIED] The browser smoke now iterates 23 existing learner routes at 390×844 after local onboarding, runs axe WCAG 2.2 A/AA and checks horizontal overflow. Wide checks at 768×1024 and 1280×900 cover Path, Lesson Player, Grammar, Words, Progress and Learning Settings.
+- [IN PROGRESS — WEB CI] Workflow 47661891053 is executing the expanded matrix on commit b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0.
+- [QUEUED — ANDROID CI] Workflow 47661891043 is the full native build for the same source/test commit.
+- Route-level results are not available until the browser workflow finishes. No claim of app-wide WCAG conformance is made.
+- Physical Android TalkBack, hardware Back, keyboard, 200% font scale, tablet/foldable and device lifecycle checks remain separate.
