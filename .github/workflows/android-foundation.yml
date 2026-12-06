@@ -230,6 +230,9 @@ jobs:
       - name: NativeWind web color-scheme configuration regression tests
         run: npm run test:nativewind-theme-config
 
+      - name: Execute SQLite schema migrations against an in-memory database
+        run: npm run test:database-migrations
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 
