@@ -269,7 +269,7 @@ jobs:
           grep -q "SpeakBuddyAudioModule" "$RUNNER_TEMP/android-modules.json"
 
       - name: Assemble Android debug APK
-        run: cd android && ./gradlew assembleDebug --no-daemon
+        run: cd android && ./gradlew assembleDebug --no-daemon --console=plain --stacktrace
 
       - name: Upload Android debug APK
         if: success()
