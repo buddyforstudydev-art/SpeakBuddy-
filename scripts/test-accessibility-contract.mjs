@@ -45,6 +45,7 @@ const componentSources = {
   statePanel: readFileSync(new URL('../src/components/StatePanel.tsx', import.meta.url), 'utf8'),
   screen: readFileSync(new URL('../src/components/Screen.tsx', import.meta.url), 'utf8'),
   tabs: readFileSync(new URL('../app/(tabs)/_layout.tsx', import.meta.url), 'utf8'),
+  reminders: readFileSync(new URL('../app/reminders.tsx', import.meta.url), 'utf8'),
 };
 
 const tokenSource = readFileSync(new URL('../src/design-system/tokens.ts', import.meta.url), 'utf8');
@@ -78,6 +79,12 @@ test('choice cards expose radio semantics and selection state while hiding decor
   assert.match(componentSources.optionCard, /accessibilityState=\{\{ checked: selected, selected, disabled \}\}/);
   assert.match(componentSources.optionCard, /accessibilityElementsHidden/);
   assert.match(componentSources.optionCard, /importantForAccessibility="no-hide-descendants"/);
+});
+
+test('daily reminder switch exposes checked state to web and native assistive technology', () => {
+  assert.match(componentSources.reminders, /accessibilityRole="switch"/);
+  assert.match(componentSources.reminders, /aria-checked=\{active\}/);
+  assert.match(componentSources.reminders, /accessibilityState=\{\{ checked: active, disabled: busy \|\| !snapshot\.supported \}\}/);
 });
 
 test('progress indicator exposes a bounded, labelled progress value', () => {
