@@ -144,6 +144,15 @@ test('uses ISO week allowance and permits Sunday recovery on Monday', () => {
   assert.equal(domain.getIsoWeekKey(summary.recoveryDate), '2026-W49');
 });
 
+test('does not allow a protected rest day to anchor another recovery', () => {
+  const summary = domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [restDay('2026-12-05')],
+    today: '2026-12-07',
+  });
+  assert.equal(summary.recoveryDate, null);
+});
+
 test('does not offer a second recovery in the same ISO week', () => {
   const summary = domain.buildStreakSummary({
     activities: [activity('event-1', '2026-12-04')],
