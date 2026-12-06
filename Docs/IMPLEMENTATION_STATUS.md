@@ -1,6 +1,6 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
 Current scope: Milestones 0–3 and Android speech input feasibility spike.
@@ -825,3 +825,16 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - No remote push token, backend, cloud sync, analytics or learner activity upload was added. Streak tracking/repair remains NOT STARTED under BL-23.
 - Workflow `47547477986` on corrected source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` passed TypeScript and focused local-reminder regressions; all remaining workflow/APK steps are pending.
 - [DEFERRED] Real Android permission, delivery timing, reboot/Doze, app restart, cancellation, notification tap and TalkBack acceptance remains separate.
+
+
+## FE-UX-10 verification closeout — 6 December 2026
+
+**Status:** TESTED — source and automated CI acceptance; device acceptance remains deferred.
+
+- Reminder source implementation includes schema v3 local settings, strict persisted-row validation, permission-on-enable, local repeating schedule, safe schedule replacement/rollback, disable cancellation and Learn notification-tap routing.
+- Workflow 47547477986 on source commit 46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6 completed SUCCESS. All 65 numbered workflow steps passed, including TypeScript, ESLint, all configured regression tests (including `test:local-reminders`), Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and upload.
+- Artifact: `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
+- [DEFERRED] Actual Android notification permissions/delivery, timezone accuracy, cancellation, reboot/Doze, process restart, notification-tap launch paths, TalkBack and large-font behaviour remain AND-18a–AND-18g. Build success is not device acceptance.
+- [NOT STARTED] Streak calculation and missed-day repair remain BL-23. Reminder state does not award practice or streak credit.
+
+**Next source task:** not yet specified in the branch checklist. Do not promote a backlog item without product-owner selection. Continue on `feat/android-frontend-foundation`; no merge, deployment or branch deletion is authorized.
