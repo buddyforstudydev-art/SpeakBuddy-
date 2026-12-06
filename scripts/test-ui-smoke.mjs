@@ -379,6 +379,92 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await assertNoHorizontalOverflow(page, 'Persisted Appearance settings at 390px');
     await assertAccessible(page, 'Persisted Appearance settings at 390px');
 
+    // Exercise learner sub-routes in the same initialized local browser profile.
+    // These checks inspect the actual rendered routes, not only source-level contracts.
+    const auditRoute = async (route, width = 390, height = 844) => {
+      const label = route.path + ' at ' + width + 'x' + height;
+      const previousErrorCount = pageErrors.length;
+      await page.setViewportSize({ width, height });
+      await page.goto(baseUrl + route.path, { waitUntil: 'networkidle', timeout: 45000 });
+      await page.getByRole('heading').first().waitFor({ timeout: 20000 });
+
+      try {
+        await assertNoHorizontalOverflow(page, label);
+        await assertAccessible(page, label);
+        assert.deepEqual(
+          pageErrors.slice(previousErrorCount),
+          [],
+          label + ' runtime errors: ' + pageErrors.slice(previousErrorCount).join('; '),
+        );
+      } catch (error) {
+        const visibleText = await page.locator('body').innerText().catch(() => 'Unable to read page text');
+        const fileName = route.path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'route';
+        await page.screenshot({
+          path: join(output, 'route-audit-failure-' + fileName + '-' + width + '.png'),
+          fullPage: true,
+          animations: 'disabled',
+        });
+        throw new Error(
+          label + ' failed. URL: ' + page.url() +
+          '\\nVisible text: ' + visibleText.slice(0, 1600) +
+          '\\nRuntime errors: ' + pageErrors.slice(previousErrorCount).join(' | ') +
+          '\\nOriginal failure: ' + String(error),
+        );
+      }
+
+      if (width === 390) {
+        const fileName = route.path.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '') || 'route';
+        await page.screenshot({
+          path: join(output, 'route-audit-' + fileName + '-390.png'),
+          fullPage: true,
+          animations: 'disabled',
+        });
+      }
+    };
+
+    const learnerRoutes = [
+      { path: '/path', name: 'Learning path' },
+      { path: '/plan', name: 'Plan overview' },
+      { path: '/lesson/intro-basics', name: 'Lesson detail' },
+      { path: '/lesson/player/intro-basics', name: 'Lesson player' },
+      { path: '/lesson/summary/intro-basics', name: 'Lesson summary' },
+      { path: '/practice/free-talk', name: 'Free Talk' },
+      { path: '/practice/role-play', name: 'Role-play' },
+      { path: '/practice/session?mode=free-talk&scenarioId=daily-reflection', name: 'Conversation session' },
+      { path: '/practice/summary?mode=free-talk', name: 'Conversation summary' },
+      { path: '/practice/grammar', name: 'Grammar' },
+      { path: '/practice/listening', name: 'Listening availability' },
+      { path: '/practice/pronunciation', name: 'Pronunciation readiness' },
+      { path: '/word/introduce', name: 'Word detail' },
+      { path: '/words/review', name: 'Vocabulary review' },
+      { path: '/progress/skill/speaking', name: 'Skill detail' },
+      { path: '/reminders', name: 'Daily reminder' },
+      { path: '/packs', name: 'Pack Manager' },
+      { path: '/settings/learning', name: 'Learning settings' },
+      { path: '/settings/audio', name: 'Audio settings' },
+      { path: '/settings/accessibility', name: 'Accessibility settings' },
+      { path: '/settings/privacy', name: 'Privacy settings' },
+      { path: '/settings/storage', name: 'Storage settings' },
+      { path: '/settings/about', name: 'About settings' },
+    ];
+
+    for (const route of learnerRoutes) {
+      await auditRoute(route);
+    }
+
+    const wideRoutes = [
+      '/path',
+      '/lesson/player/intro-basics',
+      '/practice/grammar',
+      '/words',
+      '/progress',
+      '/settings/learning',
+    ];
+    for (const routePath of wideRoutes) {
+      await auditRoute({ path: routePath }, 768, 1024);
+      await auditRoute({ path: routePath }, 1280, 900);
+    }
+
     assert.deepEqual(pageErrors, [], 'First-launch and learner journey runtime errors: ' + pageErrors.join('; '));
     console.log('Learner E2E passed: onboarding, diagnostic deferral, five tabs, profile save/cancel, appearance System/Dark/Light changes and reload persistence, responsive overflow and accessibility checks.');
   } finally {
