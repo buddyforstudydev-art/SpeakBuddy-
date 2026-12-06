@@ -1916,3 +1916,33 @@ After each task, update the canonical tracker, implementation status, changelog 
 - R-04: replace permissive `Date.parse` for streak `claimedAt` values with the domain's strict ISO-8601-with-timezone contract, with fixtures for ambiguous and malformed timestamps.
 - Preserve safe `ApplicationError` contracts, redaction and retry policy. Do not leak SQL or private learner values into UI messages.
 - Work only on `feat/android-frontend-foundation`; no merge/deploy/branch change or cloud learner backend.
+
+
+---
+
+# Superseding handoff — Task 07 TESTED; Task 08 active — 7 December 2026
+
+## Canonical six-page counter
+- Read Docs/tasks/50-task-backend-completion-tracker.md first; it is the cross-chat source of truth.
+- Overall: 6/50 (12%).
+- Page 1 — Local data foundation: 6/8.
+- Pages 2–6: 0 completed each.
+- Completed: Tasks 01, 03, 04, 05, 06 and 07. Task 02 remains DEFERRED pending physical Android SQLite migration/restart acceptance.
+- Active task: Task 08 — SQLite schema/data dictionary and migration policy.
+
+## Task 07 evidence
+- Latest source/test checkpoint: a5687eccd26358f9e98f707bf717428a62d02a9e.
+- Focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) completed SUCCESS, 26/26 steps.
+- R-03: resumable/materialized lesson attempt reads have explicit limits and typed overflow errors; full history uses an Expo SQLite getEachAsync() cursor; local learner export is complete-or-error with a 2,000,000-character cap and never returns a silently truncated/partial export; streak record reads have explicit limits and typed overflow handling.
+- R-04: strict ISO-8601-with-timezone date/time validation is shared by incoming and persisted streak rest-day timestamps. Invalid caller input and corrupt stored rows map to distinct typed safe errors.
+- Profile presentation mapping moved into src/application/profilePresentation.ts. Boundary tests prevent data repository imports in learner presentation screens and keep domain modules independent of app/data/framework layers. Progress/privacy UIs map storage limit errors to safe copy.
+- Workflow passed Expo Doctor, TypeScript, ESLint, onboarding/profile/migration/database lifecycle, appearance, learner export/deletion, reminder reconciliation, strict streak timestamp/history, lesson attempt streaming, presentation/domain boundaries, profile mapper and async-resource error policy tests.
+- R-03 and R-04 are resolved.
+
+## Task 08 — next work
+- Audit actual SQL migrations in src/data/database.ts (schema version 5) and the repository SQL statements.
+- Publish an implementation-derived data dictionary: table names/columns/types/nullability/defaults/primary keys/foreign keys/check constraints/unique constraints/indexes.
+- Map each table to owning repository/service and lifecycle (create/update/read/export/delete). Explain why app appearance preference is preserved across learner-data deletion.
+- Document migration ordering, transactional guarantees, supported upgrade path, rollback behavior, unsupported future schema handling and initialization failure cleanup.
+- Distinguish observed implementation facts from proposed retention/compatibility policy. Do not imply unapproved product/legal retention decisions.
+- Keep working on feat/android-frontend-foundation; no merge/deploy/branch change or cloud learner backend.
