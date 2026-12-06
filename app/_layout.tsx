@@ -8,6 +8,7 @@ import * as Notifications from 'expo-notifications';
 
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { AppearancePreferenceProvider } from '@/design-system/AppearancePreferenceProvider';
 import { getLearnerProfile } from '@/application/learnerProfile';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { getSafeAsyncResourceError } from '@/domain/asyncResourceErrorPolicy';
@@ -208,5 +209,11 @@ function RootStack({
 }
 
 export default function RootLayout() {
-  return <SafeAreaProvider><RootNavigator /></SafeAreaProvider>;
+  return (
+    <SafeAreaProvider>
+      <AppearancePreferenceProvider>
+        <RootNavigator />
+      </AppearancePreferenceProvider>
+    </SafeAreaProvider>
+  );
 }
