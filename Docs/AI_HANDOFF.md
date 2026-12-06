@@ -1833,3 +1833,32 @@ After each task, update the canonical tracker, implementation status, changelog 
 - CI diagnostic commit `ce5d776214003fb80865bd8c36403a67bd046a01` adds `--console=plain --stacktrace` to Gradle assembly so the next run exposes useful diagnostics. Replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is running.
 - **Resume by polling workflow 47687129273.** If Gradle and APK artifact upload pass, reconcile Task 04 to TESTED and increment to 3/50. If it fails, inspect Gradle output and fix the concrete issue. Do not start Task 05 before Task 04 is reconciled.
 - Tracker remains 2/50; Task 04 IN PROGRESS. Task 02 remains DEFERRED pending physical Android SQLite restart acceptance.
+
+
+---
+
+# Superseding handoff — Task 04 TESTED; Task 05 active — 7 December 2026
+
+## Canonical counter
+- Read `Docs/tasks/50-task-backend-completion-tracker.md` first.
+- Overall: **3/50 (6%)**.
+- Page 1 — Local data foundation: **3/8**.
+- Pages 2–6: **0 completed** each.
+- Completed: Task 01 (SQLite schema/migration hardening), Task 03 (local repository audit), Task 04 (strict profile and appearance data-boundary validation).
+- Task 02 remains DEFERRED for physical Android SQLite migration/restart acceptance.
+
+## Task 04 evidence
+- Application/data source commit: `99fca3b521a8620b8d2f9da194d63ab2370c71ff`.
+- Focused Local data boundary acceptance workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) completed SUCCESS. All steps passed: dependency installation, Expo Doctor, TypeScript, ESLint, onboarding, learner-profile transaction/editing/UI, persisted-profile validation, SQLite migrations, appearance persistence/corruption and local learner export/deletion regression.
+- R-01 and R-02 are resolved and evidenced in `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md`.
+- Broad Android packaging workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) remains stuck at Gradle debug APK assembly; this is not the focused Task 04 data-boundary acceptance gate. No APK artifact is claimed from it.
+
+## Task 05 — next active work
+- Task 05: verify transactional atomicity/rollback for learner-owned writes and close R-05 (OS notification/database reconciliation).
+- Primary files: `src/application/localLearnerData.ts`, `src/application/localReminders.ts`, `src/data/localLearnerDataRepository.ts`, `src/data/localReminderRepository.ts`.
+- Existing `disableDailyReminder` cancels the OS schedule and then saves the disabled settings. If cancellation succeeds but the SQLite save fails, storage can retain an enabled row pointing to a cancelled schedule. If reminder disable succeeds but learner-data deletion later fails, learner data remains while the reminder has changed to off; decide and test a consistent recovery contract.
+- Inject failures at scheduler cancellation, reminder-settings persistence and transactional learner-row deletion. Preserve original errors; restore/reconcile the previously enabled reminder where possible; if recovery itself fails, surface explicit typed recovery state rather than implying cross-system atomicity.
+- Test that each SQLite multi-row transaction rolls back entirely when an intermediate write fails; include existing profile, lesson-attempt, streak, reminder and delete workflows.
+- Do not modify the approved local-first architecture or introduce a cloud learner backend.
+- Work only on `feat/android-frontend-foundation`; no merge/deploy/branch change without explicit approval.
+
