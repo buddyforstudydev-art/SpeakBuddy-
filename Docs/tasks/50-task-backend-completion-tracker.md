@@ -8,15 +8,15 @@
 
 ## Progress snapshot
 
-- **Overall:** 3/50 tasks completed (6%)
-- **Page 1 — Local data foundation:** 3/8 completed
+- **Overall:** 4/50 tasks completed (8%)
+- **Page 1 — Local data foundation:** 4/8 completed
 - **Page 2 — Content model and pipeline:** 0/8 completed
 - **Page 3 — Learning domain services:** 0/9 completed
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
 - **Page 5 — Pack delivery and application integration:** 0/8 completed
 - **Page 6 — Verification and release acceptance:** 0/8 completed
-- **Last completed task:** Task 04 — safe validation and error handling for local database boundaries
-- **Current task:** Task 05 — transaction atomicity, rollback and notification/database reconciliation
+- **Last completed task:** Task 05 — transaction atomicity, rollback and notification/database reconciliation
+- **Current task:** Task 06 — database initialization, concurrent callers and close/reopen lifecycle
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
@@ -29,8 +29,8 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 02 | Validate SQLite migration, persistence and process-restart behaviour on Android | **DEFERRED** | Install current development build; test fresh install, upgrade paths, force-stop/relaunch and retained learner data on emulator/physical device |
 | 03 | Audit every local repository against current documented data contracts and record approval gaps | **TESTED** | `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md` inventories six local repositories, their persisted tables, validation, transaction/privacy boundaries, existing CI coverage and six remediation findings. The API/data contract document remains PROPOSED, not approved. |
 | 04 | Complete safe handling for corrupt, unreadable and unsupported local databases | **TESTED** | Source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff`: shared strict runtime guards for partial/completed onboarding and preference updates; allowlisted persisted language pairs; typed `VALIDATION_FAILED`/`DATABASE_CORRUPT` appearance errors; invalid inputs rejected before DB access; corrupt settings are not rewritten. Focused CI workflow [47687460842](https://github.com/buddyforstudydev-art/actions/runs/47687460842) completed SUCCESS, including Expo Doctor, TypeScript, ESLint, onboarding and profile transaction/editing/UI tests, persisted-profile boundary tests, SQLite migrations, appearance corruption/persistence and learner-data export/deletion regressions. The separate full Android packaging workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) remains stuck at Gradle APK assembly; that is not a Task 04 data-boundary test failure and no APK artifact is claimed. |
-| 05 | Verify transaction atomicity and rollback for learner-owned write workflows | **IN PROGRESS** | Inspect and failure-test onboarding, profile edits, lesson attempts, reminders, streaks and deletion. Remediate audit R-05: restore/reconcile the device reminder when reminder disable or learner-data deletion fails after OS notification cancellation; preserve the original failure and do not claim cross-system atomicity |
-| 06 | Verify database initialization, concurrent callers and close/reopen lifecycle | **NOT STARTED** | No duplicate initialization, leaked handles or stale rejected promises; test retry after failure and address audit R-06 close-on-initialization-failure |
+| 05 | Verify transaction atomicity and rollback for learner-owned write workflows | **TESTED** | Failure injection covers onboarding completion rollback, preference-edit rollback, lesson-attempt event/snapshot rollback, streak-claim rollback against real in-memory SQLite, transactional learner-data deletion rollback against real in-memory SQLite, reminder cancellation/save compensation, and restoration of a previously enabled reminder after deletion failure. Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) completed SUCCESS (22/22 job steps). Reminder and SQLite side effects are reconciled with explicit typed recovery errors; no cross-system atomicity is claimed. R-05 resolved. |
+| 06 | Verify database initialization, concurrent callers and close/reopen lifecycle | **IN PROGRESS** | Exercise concurrent getDatabase callers, PRAGMA and migration failures, handle closure on every failed initialization stage, promise reset/retry, and explicit close/reopen. Address audit R-06 without masking the original error with a close failure |
 | 07 | Audit application/domain/data dependency boundaries and storage error mapping | **NOT STARTED** | UI calls application use cases; domain remains framework-independent; safe typed errors reach screens; address audit R-03 bounded history/export and R-04 strict streak timestamps |
 | 08 | Publish the current SQLite schema/data dictionary and migration policy | **NOT STARTED** | Document tables, constraints, indexes, ownership, migration rules and compatibility policy |
 
@@ -119,4 +119,5 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 2026-12-06 | 01 — BE-01 SQLite schema-version and migration hardening | TESTED | Commit `736a029c06fdc7d48fef2ec19dabded96b1202da`; workflow `47676326590` passed all 74 steps, including the in-memory SQLite migration suite and Android debug APK artifact upload |
 | 2026-12-06 | 03 — Local repository and data-contract audit | TESTED | Audit `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md`; six repository modules inspected; relevant existing repository, validation, privacy, transaction and migration test steps passed in workflow `47676326590`; findings R-01–R-06 assigned to Tasks 04–07 |
 | 2026-12-07 | 04 — Safe profile write and appearance data validation | TESTED | Source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff`; focused Local data boundary acceptance workflow `47687460842` completed SUCCESS with all 18 job steps passed, including Expo Doctor, TypeScript, ESLint, targeted repository regressions, SQLite migrations and appearance corruption tests |
+| 2026-12-07 | 05 — Transaction rollback and reminder/database reconciliation | TESTED | Commits `a0b9911bb519fd24df505bb4bd16dbe2cfa58b7f`, `05cc139a4911ba196ed3facc02f7bcb2a9a34a11`, `bb2edd0356755155bc9de1865e04c19ea894a866`; focused workflow `47688294698` passed all 22 job steps, including failure injection across profile, attempt, streak, reminder and learner-data deletion flows |
 
