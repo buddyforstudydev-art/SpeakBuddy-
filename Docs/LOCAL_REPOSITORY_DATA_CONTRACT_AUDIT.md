@@ -119,7 +119,7 @@ No production learner content-pack repository is treated as complete by this aud
 
 **Required action:** Verify close-on-failure for every initialization stage and retry behavior after failure; preserve the original error and do not mask it with a close error.
 
-**Assigned:** Task 06 — database initialization/concurrency/close lifecycle.
+**Resolution:** Task 06 TESTED on 7 December 2026. `src/data/database.ts` now uses centralized failure cleanup for every initialization stage after acquiring a handle, preserves the original initialization error if close also fails, and clears only the failed initializer's own cached promise. Added explicit cached close/reopen operations for the learner DB and isolated development QA DB; concurrent opens wait while a close is active. `scripts/test-database-lifecycle.mjs` injects PRAGMA, version-read and migration failures, close failures, retry, concurrent callers, in-flight close, and isolated DB lifecycle. Focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500) passed all 23 steps. R-06 resolved.
 
 ## 4. Existing automated coverage inspected
 
