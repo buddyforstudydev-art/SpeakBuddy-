@@ -41,7 +41,7 @@ export function createStreakService(
     });
   }
 
-  async function useWeeklyRestDay(): Promise<
+  async function claimWeeklyRestDay(): Promise<
     { status: 'claimed' } |
     { status: 'unavailable' | 'already-used' | 'activity-exists' }
   > {
@@ -62,7 +62,7 @@ export function createStreakService(
     return { status };
   }
 
-  return { getSnapshot, useWeeklyRestDay };
+  return { getSnapshot, claimWeeklyRestDay };
 }
 
 const service = createStreakService({
@@ -71,4 +71,4 @@ const service = createStreakService({
 });
 
 export const getPracticeStreakSnapshot = service.getSnapshot;
-export const useWeeklyStreakRestDay = service.useWeeklyRestDay;
+export const claimWeeklyStreakRestDay = service.claimWeeklyRestDay;
