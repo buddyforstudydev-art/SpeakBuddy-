@@ -42,7 +42,10 @@ function read(relativePath) {
 test('all declared source specifications and implementation evidence files exist', () => {
   for (const path of [...sourceDocuments, ...implementationEvidence]) {
     assert.doesNotThrow(() => read(path), 'Missing reconciliation source/evidence file: ' + path);
-    assert.ok(matrix.includes(path.replace(/^\.\.\//, '')), 'Matrix must reference ' + path);
+    const reference = path.startsWith('../src/')
+      ? path.split('/').at(-1)
+      : path.replace(/^\.\.\//, '');
+    assert.ok(matrix.includes(reference), 'Matrix must reference ' + reference);
   }
 });
 
