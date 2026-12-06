@@ -1079,3 +1079,13 @@ Physical Android acceptance remains deferred under AND-01–AND-23. The next sou
 - Important governance qualification: `Docs/API_AND_DATA_CONTRACTS.md` and `Docs/ENGINEERING_MODULES.md` are explicitly PROPOSED. The audit evaluates current implementation against documented local-first constraints and records that formal approval is still outstanding; it does not call proposed contracts approved.
 - Task 03 completion means the inventory and audit are delivered. R-01/R-02 are assigned to Task 04, R-05 to Task 05, R-06 to Task 06, and R-03/R-04 to Task 07. They are not represented as fixed.
 - Canonical tracker progress: **2/50 (4%)**; Page 1 **2/8**. Task 02 remains deferred for physical Android acceptance. Next executable task: Task 04.
+
+
+## Backend Task 04 — safe local profile/appearance validation — verification checkpoint, 6 December 2026
+
+- Source commit: `99fca3b521a8620b8d2f9da194d63ab2370c71ff`.
+- Implemented a strict runtime guard for exact-shape partial onboarding drafts and complete drafts; all supplied enum, minute, text-length and nested language values are allowlisted. `saveOnboardingDraft`, `completeOnboarding` and `updateLearnerPreferences` validate before opening SQLite.
+- Persisted learner profile language values now require a known native-language code/label pair, or a non-empty custom `other` language. Valid legacy English labels for supported languages remain accepted.
+- Appearance preference writes now return `VALIDATION_FAILED` for invalid input. Malformed or extended persisted projections return `DATABASE_CORRUPT` with settings-safe context. Corrupt values are not overwritten.
+- Latest Android workflow [47686545781](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47686545781): TypeScript, ESLint, all registered regression suites through appearance persistence/corruption, Android and web exports, Expo Prebuild, and native speech-module autolinking have passed. **Gradle debug APK assembly remains in progress; do not mark Task 04 TESTED until the workflow's final conclusion and artifact step are confirmed.**
+- Tracker remains **2/50**; Task 04 is IN PROGRESS. Task 02 remains DEFERRED for physical Android SQLite restart acceptance.
