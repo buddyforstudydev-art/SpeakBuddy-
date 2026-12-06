@@ -1548,8 +1548,8 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 3. [IMPLEMENTED] Verify the provider is mounted at the root, applies the saved preference and uses System as the load-error fallback.
 4. [IMPLEMENTED] Verify the three Settings choices expose radio semantics and explicit checked state.
 5. [TESTED — BROWSER] Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725), including axe, choice changes, checked-state updates and reload persistence after the explicit `aria-checked` correction.
-6. [IN PROGRESS — ANDROID] Android foundation workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) has passed TypeScript, ESLint, the full registered regression suite including `test:appearance-settings`, Android/web exports, Prebuild and native module autolinking. Gradle APK assembly/upload remain in progress.
-7. [NOT STARTED] Record the Android workflow conclusion and APK artifact metadata, then mark FE-UX-18 TESTED at automated-CI scope only if the full run succeeds.
+6. [IN PROGRESS — ANDROID] Current-head Android foundation workflow [47661313360](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661313360) must pass TypeScript, ESLint, the full registered regression suite including test:appearance-settings, Android/web exports, Prebuild, native module autolinking, Gradle APK assembly and artifact upload. Previous run 47660609731 used an earlier source head.
+7. [NOT STARTED] Record the latest Android workflow conclusion and APK artifact metadata; mark FE-UX-18 TESTED at automated-CI scope only if the current-head run succeeds.
 8. [DEFERRED] Validate on Android hardware/emulator: System follows OS theme changes, Light and Dark override System, selection survives a force-stop/restart and TalkBack announces the group and checked option.
 
 ### Acceptance criteria
@@ -1578,3 +1578,51 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - `scripts/test-appearance-settings.mjs`
 - `scripts/test-ui-smoke.mjs`
 - `.github/workflows/android-foundation.yml`
+---
+
+## FE-UX-19 — Route-level browser accessibility and responsive acceptance (6 December 2026)
+
+**Status:** IN PROGRESS.  
+**Tracking:** BL-50.  
+**Scope:** Audit existing learner routes that are not yet covered by the main Playwright accessibility journey. Add reusable browser checks and fix verified route-level accessibility or layout defects found by those checks. This is not a visual redesign or feature expansion.
+
+### Source audit and coverage gap
+
+- [TESTED — SOURCE AUDIT] The current browser journey covers Welcome/Privacy, the five learner tabs, first-launch onboarding and diagnostic deferral, Profile edit/save/cancel, and Settings → Appearance.
+- [TESTED — SOURCE AUDIT] The route inventory also includes Learning Path and Plan, Lesson detail/player/summary, Free Talk and Role-play session flows, Grammar, Listening and Pronunciation availability states, Word detail and Review, Progress skill detail, Daily reminder, Pack Manager, and the six other Settings sections.
+- [OPEN] These secondary routes do not yet all receive an independent Playwright axe and horizontal-overflow audit. Existing source contracts do not replace rendered route checks.
+
+### Ordered implementation checklist
+
+1. [IMPLEMENTED] Inspect the approved route inventory, route registry, frontend completion matrix and relevant page components; select valid deterministic preview IDs.
+2. [IN PROGRESS] Add a reusable route-audit helper to the existing DB-independent Playwright UI smoke journey. It must navigate only after the local learner has completed onboarding, wait for the rendered screen, assert no runtime error, check axe WCAG 2.2 A/AA and horizontal overflow, and capture actionable failure context.
+3. [NOT STARTED] Audit /path, /plan, /lesson/intro-basics, /lesson/player/intro-basics, /lesson/summary/intro-basics.
+4. [NOT STARTED] Audit /practice/free-talk, /practice/role-play, /practice/session?mode=free-talk&scenarioId=daily-reflection, /practice/summary?mode=free-talk, /practice/grammar, /practice/listening, /practice/pronunciation.
+5. [NOT STARTED] Audit /word/introduce, /words/review, /progress/skill/speaking, /reminders and /packs.
+6. [NOT STARTED] Audit Settings → Learning, Audio, Accessibility, Privacy, Storage and About in addition to the Appearance page already covered by FE-UX-18.
+7. [NOT STARTED] Run representative wide-window checks (768dp and 1280dp) for Path, Lesson Player, Grammar, Words, Progress, and Settings; keep all route checks at the 390dp phone baseline.
+8. [NOT STARTED] Fix only reproduced accessibility/layout defects in the affected routes and add targeted regression assertions. Do not weaken axe rules or hide inaccessible elements to make tests pass.
+9. [NOT STARTED] Run the browser smoke workflow and the full Android foundation workflow on the resulting branch head. Record browser and native results separately.
+10. [DEFERRED] Physical Android TalkBack, keyboard, 200% font scale, tablet/foldable and hardware Back acceptance remains in the existing AND-01–AND-23 gates.
+
+### Acceptance criteria
+
+- Every listed route renders its intended screen or an intentional truthful unavailable state; no unexplained redirect, blank screen or runtime exception is accepted.
+- Each route passes the configured axe WCAG 2.2 A/AA checks at the 390dp phone baseline.
+- No route in scope has horizontal page overflow at its tested viewport.
+- The selected wide-window screens pass the same checks at 768dp and 1280dp.
+- Route failures report the failing path, viewport, visible heading/body text, runtime errors and axe violation details.
+- All existing learner journeys and appearance preference tests remain intact.
+- Sample/scripted/unavailable features stay clearly labelled; no mock speech, scoring, content rights or production learning capability is fabricated.
+- Browser CI does not imply native TalkBack or device acceptance.
+
+### Files expected in scope
+
+- scripts/test-ui-smoke.mjs
+- Docs/tasks/feat-android-frontend-foundation.md
+- Docs/ROADMAP_BACKLOG.md
+- Docs/IMPLEMENTATION_STATUS.md
+- Docs/FRONTEND_COMPLETION_MATRIX.md
+- Docs/CHANGELOG.md
+- Docs/AI_HANDOFF.md
+
