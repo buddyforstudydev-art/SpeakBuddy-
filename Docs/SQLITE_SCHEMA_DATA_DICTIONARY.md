@@ -103,7 +103,7 @@ The repository parses and validates persisted snapshot JSON before returning it.
 | `occurred_at` | `TEXT NOT NULL` | Event timestamp |
 | `payload_json` | `TEXT NOT NULL` | Allowlisted event payload, not free-form learner response text |
 
-**Constraints:** Composite primary key `(attempt_id, event_id)`. Foreign key `attempt_id` references `lesson_attempts(attempt_id)` with `ON DELETE CASCADE`.
+**Constraints:** `PRIMARY KEY (attempt_id, event_id)` is a composite key. Foreign key `attempt_id` references `lesson_attempts(attempt_id)` with `ON DELETE CASCADE`.
 
 **Atomic write:** An accepted event, its event row, any qualifying streak activity row and the updated parent snapshot are committed through one SQLite transaction. Duplicate event delivery is idempotent at the repository/domain boundary.
 
