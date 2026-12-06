@@ -1671,3 +1671,14 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 - Artifact: `speakbuddy-web-ui-smoke`, ID `15994166968`, size 2,327,002 bytes, expires 13 December 2026 at 15:04:19 UTC.
 - Current Android foundation workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is validating the same source/test head. It has passed 68 steps and is preparing the Android SDK/native toolchain; Prebuild, native autolinking, Gradle APK assembly and artifact upload still need final confirmation. The prior run 47663164954 was cancelled before APK upload.
 - Next exact task: verify workflow 47664391305 through APK artifact upload. If it fails, inspect and fix the specific failing gate. Update BL-49 and BL-50 only when the current Android run and artifact are confirmed. Keep AND-23 native device acceptance deferred until actual device evidence exists.
+
+---
+
+# Latest verification update — 6 December 2026
+
+- FE-UX-19 route matrix and Grammar radio interaction: [workflow 47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) SUCCESS, 12/12 steps, on source/test commit `eaa2927443227e57978df932e56d412cf6d5406b`.
+- Interaction proof: Grammar's three options start unchecked; choosing the second yields `false / true / false`; exactly one radio is checked. Full route matrix and wide-view checks remain green.
+- Artifact: `speakbuddy-web-ui-smoke` ID `15994166968`, 2,327,002 bytes, expires 13 December 2026 15:04:19 UTC.
+- Current Android workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) has passed all registered regressions, TypeScript/ESLint, both Expo exports, Prebuild and native speech-module autolinking. Gradle debug APK assembly is in progress (71 of 76 steps successful at last check); no artifact uploaded yet.
+- Previous Android run 47663164954 was cancelled when the new run started; do not cite it as a successful APK build.
+- Next task remains the current APK build gate. Only after its conclusion and artifact are verified should CI portions of BL-49/BL-50 be marked complete. AND-23 TalkBack, OS-theme, restart and font-scale checks remain device-gated.
