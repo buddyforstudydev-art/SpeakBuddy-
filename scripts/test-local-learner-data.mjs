@@ -14,6 +14,9 @@ function compile(path, dependencies = {}) {
     exports: module.exports, module,
     require: (specifier) => {
       if (Object.hasOwn(dependencies, specifier)) return dependencies[specifier];
+      if (specifier === '../domain/applicationError') {
+        return { createApplicationError: (descriptor) => ({ ...descriptor }) };
+      }
       throw new Error('Unexpected import: ' + specifier);
     },
     Date, Map, Set, String, JSON, Error, RangeError,
@@ -52,7 +55,10 @@ test('exports every local learner category as versioned JSON', async () => {
     '../data/lessonAttemptRepository': { listAllLessonAttempts: async () => [] },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => streaks },
-    './localReminders': { disableDailyReminder: async () => undefined },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
     '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
   });
   const service = app.createLocalLearnerDataService({
@@ -61,6 +67,7 @@ test('exports every local learner category as versioned JSON', async () => {
     getReminderSettings: async () => reminder,
     getStreakRecords: async () => streaks,
     disableReminder: async () => undefined,
+    enableReminder: async () => ({ status: 'enabled' }),
     deleteLearnerRecords: async () => undefined,
     now: () => new Date('2026-12-06T10:00:00.000Z'),
   });
@@ -82,7 +89,10 @@ test('export allowlists fields and excludes internal IDs, audio references and r
     '../data/lessonAttemptRepository': { listAllLessonAttempts: async () => [attempt] },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => streaks },
-    './localReminders': { disableDailyReminder: async () => undefined },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
     '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
   });
   const service = app.createLocalLearnerDataService({
@@ -105,13 +115,17 @@ test('cancels the local reminder before deleting learner records', async () => {
     '../data/lessonAttemptRepository': { listAllLessonAttempts: async () => [] },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
-    './localReminders': { disableDailyReminder: async () => undefined },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
     '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
   });
   const service = app.createLocalLearnerDataService({
     getProfile: async () => null, listAttempts: async () => [],
     getReminderSettings: async () => reminder, getStreakRecords: async () => ({ activities: [], restDays: [] }),
     disableReminder: async () => { calls.push('cancel-reminder'); },
+    enableReminder: async () => ({ status: 'enabled' }),
     deleteLearnerRecords: async () => { calls.push('delete-records'); },
     now: () => new Date('2026-12-06T10:00:00.000Z'),
   });
@@ -126,18 +140,102 @@ test('does not clear data when notification cancellation fails', async () => {
     '../data/lessonAttemptRepository': { listAllLessonAttempts: async () => [] },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
-    './localReminders': { disableDailyReminder: async () => undefined },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
     '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
   });
   const service = app.createLocalLearnerDataService({
     getProfile: async () => null, listAttempts: async () => [],
     getReminderSettings: async () => reminder, getStreakRecords: async () => ({ activities: [], restDays: [] }),
     disableReminder: async () => { throw new Error('Notification cancellation failed'); },
+    enableReminder: async () => { calls.push('restore-reminder'); return { status: 'enabled' }; },
     deleteLearnerRecords: async () => { calls.push('delete-records'); },
     now: () => new Date('2026-12-06T10:00:00.000Z'),
   });
   await assert.rejects(service.deleteLearnerData(), /Notification cancellation failed/);
-  assert.deepEqual(calls, []);
+  assert.deepEqual(calls, ['restore-reminder']);
+});
+
+
+test('restores a previously enabled reminder when the learner-data delete transaction fails', async () => {
+  const calls = [];
+  let savedReminder = { ...reminder };
+  const app = compile('src/application/localLearnerData.ts', {
+    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/lessonAttemptRepository': { listAllLessonAttempts: async () => [] },
+    '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
+    '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
+    '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
+  });
+  const service = app.createLocalLearnerDataService({
+    getProfile: async () => null,
+    listAttempts: async () => [],
+    getReminderSettings: async () => ({ ...savedReminder }),
+    getStreakRecords: async () => ({ activities: [], restDays: [] }),
+    disableReminder: async () => {
+      calls.push('disable-reminder');
+      savedReminder = { ...savedReminder, enabled: false, notificationId: null };
+    },
+    enableReminder: async () => {
+      calls.push('restore-reminder');
+      savedReminder = { ...savedReminder, enabled: true, notificationId: 'restored-notification' };
+      return { status: 'enabled' };
+    },
+    deleteLearnerRecords: async () => {
+      calls.push('delete-records');
+      throw new Error('Synthetic SQLite delete failure');
+    },
+    now: () => new Date('2026-12-06T10:00:00.000Z'),
+  });
+
+  await assert.rejects(service.deleteLearnerData(), /Synthetic SQLite delete failure/);
+  assert.deepEqual(calls, ['disable-reminder', 'delete-records', 'restore-reminder']);
+  assert.equal(savedReminder.enabled, true);
+  assert.equal(savedReminder.notificationId, 'restored-notification');
+});
+
+test('surfaces a typed recovery error when a previously enabled reminder cannot be restored after deletion failure', async () => {
+  const calls = [];
+  const app = compile('src/application/localLearnerData.ts', {
+    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/lessonAttemptRepository': { listAllLessonAttempts: async () => [] },
+    '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
+    '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'permission-denied', canAskAgain: false }),
+    },
+    '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
+  });
+  const service = app.createLocalLearnerDataService({
+    getProfile: async () => null,
+    listAttempts: async () => [],
+    getReminderSettings: async () => reminder,
+    getStreakRecords: async () => ({ activities: [], restDays: [] }),
+    disableReminder: async () => { calls.push('disable-reminder'); },
+    enableReminder: async () => {
+      calls.push('restore-reminder');
+      return { status: 'permission-denied', canAskAgain: false };
+    },
+    deleteLearnerRecords: async () => {
+      calls.push('delete-records');
+      throw new Error('Synthetic SQLite delete failure');
+    },
+    now: () => new Date('2026-12-06T10:00:00.000Z'),
+  });
+
+  await assert.rejects(service.deleteLearnerData(), (error) =>
+    error.code === 'DATABASE_WRITE_FAILED' &&
+    error.category === 'database' &&
+    error.retryable === true &&
+    error.safeMessageKey === 'storage.learnerDataDeleteReminderReconciliationFailed');
+  assert.deepEqual(calls, ['disable-reminder', 'delete-records', 'restore-reminder']);
 });
 
 test('rejects local exports larger than the native share-sheet payload limit', async () => {
@@ -146,7 +244,10 @@ test('rejects local exports larger than the native share-sheet payload limit', a
     '../data/lessonAttemptRepository': { listAllLessonAttempts: async () => [] },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
-    './localReminders': { disableDailyReminder: async () => undefined },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
     '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
   });
   const service = app.createLocalLearnerDataService({
@@ -155,6 +256,7 @@ test('rejects local exports larger than the native share-sheet payload limit', a
     getReminderSettings: async () => reminder,
     getStreakRecords: async () => ({ activities: [], restDays: [] }),
     disableReminder: async () => undefined,
+    enableReminder: async () => ({ status: 'enabled' }),
     deleteLearnerRecords: async () => undefined,
     now: () => new Date('2026-12-06T10:00:00.000Z'),
   });
