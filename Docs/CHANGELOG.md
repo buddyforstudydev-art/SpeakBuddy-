@@ -329,3 +329,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - The first browser axe run identified missing `aria-checked` on the three options; explicit checked-state exposure corrected the issue before the successful rerun.
 - Android workflow 47660609731 is still at Gradle APK assembly; no full Android CI success or APK artifact is recorded yet.
 - Native Android OS-theme, restart, TalkBack and large-font acceptance remains deferred under AND-23.
+
+## 2026-12-06 — FE-UX-19 rendered route acceptance
+
+- Added a route-level Playwright audit for existing learner pages not all covered by the first-launch/tab smoke. The matrix includes Learning Path/Plan, Lesson detail/player/summary, Free Talk/Role-play/session/summary, Grammar/Listening/Pronunciation, Word detail/Review, skill detail, Reminders, Pack Manager and six Settings sections.
+- Each secondary route is checked after the browser learner profile is initialized, using the configured axe WCAG 2.2 A/AA scan and horizontal-overflow assertion at 390×844. Representative routes also run at 768×1024 and 1280×900.
+- Per-route screenshots are emitted; failures include route, viewport, visible text and runtime/axe details.
+- Web workflow 47661891053 and Android workflow 47661891043 are running/queued on source/test commit b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0. No result has yet been inferred.
+- FE-UX-18's rendered theme-surface checks passed in browser workflow 47661313286 (artifact 15993355811). Native Android build and AND-23 device validation remain separate gates.
