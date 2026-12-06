@@ -324,8 +324,38 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       });
     }
 
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.getByRole('button', { name: 'Back to Me' }).click();
+    await page.getByRole('heading', { name: 'Me', exact: true }).waitFor({ timeout: 15000 });
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Appearance settings' }).click();
+    await page.getByRole('heading', { name: 'Appearance', exact: true }).waitFor({ timeout: 15000 });
+    await assertNoHorizontalOverflow(page, 'Appearance settings at 390px');
+    await assertAccessible(page, 'Appearance settings at 390px');
+
+    for (const choice of ['Dark', 'Light', 'System']) {
+      const radio = page.getByRole('radio', { name: choice + ' theme' });
+      await radio.click();
+      await page.waitForFunction((label) => (
+        document.querySelector('[aria-label="' + label + '"]')?.getAttribute('aria-checked') === 'true'
+      ), choice + ' theme', { timeout: 10000 });
+    }
+
+    await page.screenshot({
+      path: join(output, 'learner-appearance-system-390x844.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
+    await page.reload({ waitUntil: 'networkidle', timeout: 45000 });
+    await page.getByRole('heading', { name: 'Appearance', exact: true }).waitFor({ timeout: 15000 });
+    await page.waitForFunction(() => (
+      document.querySelector('[aria-label="System theme"]')?.getAttribute('aria-checked') === 'true'
+    ), undefined, { timeout: 15000 });
+    await assertNoHorizontalOverflow(page, 'Persisted Appearance settings at 390px');
+    await assertAccessible(page, 'Persisted Appearance settings at 390px');
+
     assert.deepEqual(pageErrors, [], 'First-launch and learner journey runtime errors: ' + pageErrors.join('; '));
-    console.log('Learner E2E passed: five-question onboarding, local profile persistence, diagnostic deferral, five tabs, profile save/cancel and responsive overflow/accessibility checks.');
+    console.log('Learner E2E passed: onboarding, diagnostic deferral, five tabs, profile save/cancel, appearance System/Dark/Light changes and reload persistence, responsive overflow and accessibility checks.');
   } finally {
     await context.close();
   }
