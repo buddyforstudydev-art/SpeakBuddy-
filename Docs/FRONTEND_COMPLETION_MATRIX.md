@@ -413,8 +413,8 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 
 - Existing route inventory/source review identified secondary routes that did not all receive rendered axe and overflow checks even though they were represented in route definitions and local component contracts.
 - [IMPLEMENTED — NOT VERIFIED] The browser smoke now iterates 23 existing learner routes at 390×844 after local onboarding, runs axe WCAG 2.2 A/AA and checks horizontal overflow. Wide checks at 768×1024 and 1280×900 cover Path, Lesson Player, Grammar, Words, Progress and Learning Settings.
-- [IN PROGRESS — WEB CI] Workflow 47661891053 is executing the expanded matrix on commit b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0.
-- [QUEUED — ANDROID CI] Workflow 47661891043 is the full native build for the same source/test commit.
+- [TESTED — BROWSER] Workflow 47663160930 completed SUCCESS on commit 8e5dcb12806f8772744ebc1691c58f190b8236af. All 23 phone routes and selected wide routes passed axe WCAG 2.2 A/AA, runtime-error and horizontal-overflow checks; artifact 15992952661.
+- [IN PROGRESS — ANDROID CI] Workflow 47663164954 passed registered regression tests and bundle exports and is at Gradle debug APK assembly on source/test commit 6721be76acaa3602e619a1b83de497656a797a22.
 - Route-level results are not available until the browser workflow finishes. No claim of app-wide WCAG conformance is made.
 - Physical Android TalkBack, hardware Back, keyboard, 200% font scale, tablet/foldable and device lifecycle checks remain separate.
 
@@ -423,3 +423,5 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - Role-play: a small light-violet label failed axe contrast at 4.29:1 on #DFDCD8. The shared light-violet token is now #5F4CC8, yielding 4.58:1 on the observed surface; the theme contrast contract includes the nested surface.
 - Grammar: answer options rendered through OptionCard exposed radio/selected semantics but lacked explicit aria-checked. OptionCard now exposes aria-checked and checked + selected + disabled accessibility state; the source contract requires both.
 - Browser workflow 47662487019 validates the route audit after these corrections. Android workflow 47662490934 includes the theme and accessibility contract regressions and full APK packaging. Await final results before closing FE-UX-19.
+
+- Pack Manager success-label contrast and Daily Reminder switch checked-state defects were corrected after earlier route runs. The final route-matrix run is green; no axe rule was disabled.
