@@ -97,3 +97,12 @@ Task 03 is complete. `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md` inventories 
 ## 8. Superseding Task 04 checkpoint — 7 December 2026
 
 Task 04 implementation and targeted regression suites are complete at source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff`. Workflow 47686545781 passed TypeScript, ESLint, related regression tests, migrations, Android/web exports, Prebuild and autolinking, but Gradle APK assembly did not finish. The Gradle command now emits plain console and stacktrace output (CI-only commit `ce5d776214003fb80865bd8c36403a67bd046a01`); replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is running. Do not close Task 04 or begin Task 05 until this run is resolved and the tracker is reconciled.
+
+
+## 9. Task 04 verified; Task 05 active — 7 December 2026
+
+Task 04 is TESTED at the local data-boundary scope. Source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff` adds strict shared learner-profile input validation, supported persisted language-pair validation, and typed/non-destructive appearance-setting validation. Focused workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) completed SUCCESS with Expo Doctor, TypeScript, ESLint, onboarding/profile regression suites, SQLite migration tests, appearance corruption/persistence tests and learner-data export/deletion tests all passing.
+
+**Current next task: Task 05 — transaction atomicity and rollback verification.** Existing onboarding, profile-editing, lesson-attempt, reminder and deletion suites are to be checked for injected failure and no-partial-write coverage. Specifically close audit finding R-05: when an OS notification has been cancelled but reminder persistence or the subsequent learner-data deletion fails, verify the system restores/reconciles reminder state safely. Do not claim a SQLite transaction can make OS scheduler operations atomic.
+
+The broad Android packaging workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) remains stuck at Gradle APK assembly; this is recorded separately from Task 04's successful focused acceptance run. No artifact is claimed.
