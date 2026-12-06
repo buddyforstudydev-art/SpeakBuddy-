@@ -462,3 +462,14 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added `scripts/test-database-lifecycle.mjs` and `npm run test:database-lifecycle` for concurrency, injected failures, close-error precedence, retry, close/reopen and isolated QA DB lifecycle.
 - Focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500) passed all 23 steps, including TypeScript, ESLint, SQLite migration, lifecycle and all local-data regression tests.
 - Task 06 is TESTED; R-06 resolved. Progress advanced to **5/50**.
+
+
+## 2026-12-07 — Task 07 verified: bounded history, streaming export and strict timestamps
+
+- Added explicit overflow-safe read limits for resumable lesson attempts (100), materialized all-attempt history (5,000), streak activity rows (20,000) and rest-day rows (5,200). Overflow is a typed storage-read failure, never silent truncation.
+- Added complete iterateAllAttempts() streaming through Expo SQLite getEachAsync(). Local data export now processes the complete cursor incrementally within a 2,000,000-character output budget and fails without returning partial JSON if the limit or cursor read fails.
+- Added strict ISO-8601-with-timezone validation for rest-day claims and persisted claim timestamps, including calendar/leap-year/time/offset validation. Input errors and corrupt-row errors use typed safe messages.
+- Moved profile presentation mapping from the data folder into the application layer and added automated boundary checks that domain code remains platform/application/data independent.
+- Updated progress and privacy screens to present storage-limit failures safely and avoid offering retries when a limit is not retryable.
+- Focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) passed all 26 steps, including Expo Doctor, TypeScript, ESLint, history/export/timestamp/boundary and existing local data regressions.
+- Task 07 is TESTED; R-03 and R-04 resolved. Progress advanced to 6/50.
