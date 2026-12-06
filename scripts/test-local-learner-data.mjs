@@ -280,6 +280,45 @@ test('rejects over-limit local exports without reading or returning a partial hi
   assert.ok(visitedAttemptCount < 10000, 'streaming must stop at the size budget rather than read the entire history');
 });
 
+
+test('a cursor failure never returns a partial local export', async () => {
+  const originalError = new Error('Injected cursor read failure');
+  const app = compile('src/application/localLearnerData.ts', {
+    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () { throw originalError; } },
+    '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
+    '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
+    '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
+  });
+  const service = app.createLocalLearnerDataService({
+    getProfile: async () => null,
+    iterateAttempts: async function* () {
+      yield attempt;
+      throw originalError;
+    },
+    getReminderSettings: async () => reminder,
+    getStreakRecords: async () => ({ activities: [], restDays: [] }),
+    disableReminder: async () => undefined,
+    enableReminder: async () => ({ status: 'enabled' }),
+    deleteLearnerRecords: async () => undefined,
+    now: () => new Date('2026-12-06T10:00:00.000Z'),
+  });
+
+  await assert.rejects(service.createExport(), (error) => error === originalError);
+});
+
+test('settings UI explains the typed export-size failure and avoids raw storage errors', () => {
+  const screen = readFileSync(new URL('../app/settings/[section].tsx', import.meta.url), 'utf8');
+  assert.match(screen, /isApplicationError\(error\)/);
+  assert.match(screen, /storage\.localExportTooLarge/);
+  assert.match(screen, /No records were omitted or changed/);
+  assert.match(screen, /storage\/lesson/i.test(screen) ? /storage\/lesson/i : /local export could not be prepared/);
+});
+
 test('deletes only learner-owned rows in a single SQLite transaction', async () => {
   const calls = [];
   let inTransaction = false;
