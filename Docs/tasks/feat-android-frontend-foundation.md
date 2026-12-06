@@ -1527,8 +1527,8 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-18 — Device-local System / Dark / Light appearance preference (6 December 2026)
 
-**Status:** IMPLEMENTED — NOT VERIFIED.  
-**Tracking:** BL-49.  
+**Status:** BROWSER E2E PASSED; ANDROID APK GATE IN PROGRESS.  
+**Tracking:** BL-49; ADR-007.  
 **Scope:** Complete the appearance preference already added to Settings and close its automated acceptance. Do not expand this task into a broader visual redesign.
 
 ### Implementation present in source
@@ -1548,9 +1548,9 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 3. [IMPLEMENTED] Verify the provider is mounted at the root, applies the saved preference and uses System as the load-error fallback.
 4. [IMPLEMENTED] Verify the three Settings choices expose radio semantics and explicit checked state.
 5. [TESTED — BROWSER] Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725), including axe, choice changes, checked-state updates and reload persistence after the explicit `aria-checked` correction.
-6. [IN PROGRESS] Complete Android foundation workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731), including TypeScript, ESLint, registered regression suites, Android/web exports, Prebuild, native module autolinking, Gradle APK assembly and artifact upload.
+6. [IN PROGRESS — ANDROID] Android foundation workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) has passed TypeScript, ESLint, the full registered regression suite including `test:appearance-settings`, Android/web exports, Prebuild and native module autolinking. Gradle APK assembly/upload remain in progress.
 7. [NOT STARTED] Record the Android workflow conclusion and APK artifact metadata, then mark FE-UX-18 TESTED at automated-CI scope only if the full run succeeds.
-8. [DEFERRED] Validate on Android hardware/emulator: System follows OS theme changes, Light and Dark override System, selection survives app restart, and TalkBack announces the group and checked option.
+8. [DEFERRED] Validate on Android hardware/emulator: System follows OS theme changes, Light and Dark override System, selection survives a force-stop/restart and TalkBack announces the group and checked option.
 
 ### Acceptance criteria
 
