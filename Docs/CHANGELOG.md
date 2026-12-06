@@ -432,3 +432,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 
 - Added Gradle `--console=plain --stacktrace` to the Android foundation workflow to expose actionable build diagnostics.
 - Replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is running after prior run 47686545781 stalled at APK assembly. No change to application behavior. Task 04 remains in progress pending successful APK artifact upload.
+
+
+## 2026-12-07 — Task 04 verified; Task 05 started
+
+- Task 04 closed as TESTED at application-data boundary scope. Learner-profile write validation is now consistent across draft save, onboarding completion and preference edits; partial draft semantics remain supported.
+- Persisted learner language validation rejects unsupported codes and mismatched labels while retaining valid legacy language labels and custom `other` values.
+- Appearance persistence now returns the shared typed validation/corruption errors and never silently overwrites an invalid stored setting.
+- Focused CI [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) passed all steps, including Expo Doctor, TypeScript, ESLint, all targeted profile/appearance/migration tests and local learner-data export/deletion tests.
+- Tracker advanced from **2/50 to 3/50**. Task 05 now covers rollback and cross-system reminder/database reconciliation (audit finding R-05).
+- The broad Android packaging workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is separately stalled at Gradle APK assembly; no APK is claimed from that run.
