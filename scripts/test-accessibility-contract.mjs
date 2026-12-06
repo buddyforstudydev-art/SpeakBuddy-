@@ -74,7 +74,8 @@ test('shared action button exposes its name, role, disabled and busy states', ()
 test('choice cards expose radio semantics and selection state while hiding decorative indicators', () => {
   assert.match(componentSources.optionCard, /accessibilityRole="radio"/);
   assert.match(componentSources.optionCard, /accessibilityLabel=\{description \? \x60\$\{label\}\. \$\{description\}\x60 : label\}/);
-  assert.match(componentSources.optionCard, /accessibilityState=\{\{ selected, disabled \}\}/);
+  assert.match(componentSources.optionCard, /aria-checked=\{selected\}/);
+  assert.match(componentSources.optionCard, /accessibilityState=\{\{ checked: selected, selected, disabled \}\}/);
   assert.match(componentSources.optionCard, /accessibilityElementsHidden/);
   assert.match(componentSources.optionCard, /importantForAccessibility="no-hide-descendants"/);
 });
