@@ -205,3 +205,17 @@ Use the FE-UX-10 APK from workflow [47547477986](https://github.com/buddyforstud
 - [ ] Verify TalkBack labels/focus order and large-font layout on the reminder screen.
 
 Record device model, Android/API, timezone, selected reminder time, actual delivery observations and tested commit. Do not record personal profile data or spoken content. CI does not close AND-18.
+
+## 11. FE-UX-18 appearance preference acceptance (AND-23)
+
+- [ ] On first install or with the app preference row absent, confirm System is selected and the app follows the current Android OS theme.
+- [ ] With System selected, change Android's system appearance Light → Dark → Light; confirm the app follows each change without another selection tap.
+- [ ] Select Light. Change the Android OS setting to Dark and confirm the app remains Light. Repeat for Dark override while the OS is Light.
+- [ ] Force-stop and relaunch for each of System, Light and Dark; confirm the same saved option remains selected and the expected theme is applied.
+- [ ] Open Settings → Appearance using TalkBack. Verify the group and all option labels, the single checked option, announcement after selection and predictable focus order.
+- [ ] Repeat the Appearance screen at 200% font scale and increased display size; verify all three options, descriptions, selected indicators and save/loading/error copy remain visible and usable.
+- [ ] Inspect theme contrast and focus/selected appearance on real Android surfaces in both themes. Check for an incorrect-theme flash during cold start.
+- [ ] Verify learner-data deletion does not remove the app-level appearance preference; complete this only with synthetic QA data and the approved isolated setup.
+- [ ] Record device model/API, system theme, selected preference, startup/restart behavior, TalkBack result, font scale, tested commit and redacted screenshots. Do not record personal learner data.
+
+CI and browser checks do not close AND-23; mark each item TESTED only after observed Android device/emulator evidence.
