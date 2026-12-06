@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const source = readFileSync(new URL('../src/data/database.ts', import.meta.url), 'utf8');
 
 function getSchemaStatements() {
-  return [...source.matchAll(/(["'])(CREATE (?:TABLE|INDEX) IF NOT EXISTS[\\s\\S]*?;)\\1/g)]
+  return [...source.matchAll(/(["'])(CREATE (?:TABLE|INDEX) IF NOT EXISTS[\s\S]*?;)\1/g)]
     .map((match) => match[2]);
 }
 
