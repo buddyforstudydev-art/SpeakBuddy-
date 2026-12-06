@@ -31,6 +31,18 @@ function loadRepository(getDatabaseConnection) {
         ),
       };
     }
+    if (specifier === './learnerProfileValidator') {
+      const complete = (draft) => Boolean(
+        draft && draft.goal && draft.deadline && draft.dailyMinutes &&
+        draft.nativeLanguage?.code && draft.nativeLanguage.name?.trim() &&
+        draft.speakingComfort,
+      );
+      return { isValidOnboardingDraft: (draft) => Boolean(draft && typeof draft === 'object'),
+        isCompleteOnboardingDraft: complete };
+    }
+    if (specifier === '../domain/applicationError') {
+      return { createApplicationError: (descriptor) => ({ ...descriptor }) };
+    }
     throw new Error(`Unexpected module import: ${specifier}`);
   };
   runInNewContext(compiled.outputText, { exports: module.exports, module, require: mockedRequire });
@@ -127,7 +139,8 @@ test('invalid onboarding is rejected before opening the database', async () => {
 
   await assert.rejects(
     repository.completeOnboarding({ ...completeDraft, nativeLanguage: null }),
-    /Complete all five onboarding answers/,
+    (error) => error.code === 'VALIDATION_FAILED' &&
+      error.safeMessageKey === 'validation.onboardingDraftIncomplete',
   );
   assert.equal(connectionRequests, 0);
 });
