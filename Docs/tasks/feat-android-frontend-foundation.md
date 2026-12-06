@@ -1707,3 +1707,38 @@ This section supersedes older in-progress Android/APK notes above for FE-UX-16 t
 
 ### Next eligible work decision
 The current frontend UI backlog items BL-47 through BL-51 are closed at automated browser/CI scope. The remaining roadmap items that may alter the learner-facing UI require external product, curriculum, content-rights, policy, speech-model or physical-device decisions. Do not invent a new product feature to fill the queue. The next source-side task must be selected from a backlog item whose acceptance dependencies have actually been approved or completed.
+
+---
+
+## FE-UX-21 — Complete responsive learner route matrix (6 December 2026)
+
+**Status:** IN PROGRESS — browser workflow pending.  
+**Tracking:** BL-52.  
+**Scope:** Extend the existing rendered browser audit so every registered learner route receives the same axe WCAG 2.2 A/AA, runtime-error and horizontal-overflow checks at compact-phone, tablet and desktop-width viewports. This is test coverage only unless a reproducible UI defect is found.
+
+### Ordered checklist
+1. [TESTED — BASELINE] Keep all 25 learner routes at the 390×844 baseline, including the Debate and Group Discussion prototypes.
+2. [IMPLEMENTED] Add compact-phone checks at 360×800 for every learner route.
+3. [IMPLEMENTED] Expand tablet checks at 768×1024 from selected routes to all 25 learner routes.
+4. [IMPLEMENTED] Expand desktop-width checks at 1280×900 from selected routes to all 25 learner routes.
+5. [IN PROGRESS] Run browser workflow with unchanged axe WCAG 2.2 A/AA rules, runtime-error detection and overflow checks; fix only verified UI defects.
+6. [NOT STARTED] Record actual route count, viewport count, test conclusion and artifact metadata. Do not claim coverage before workflow completion.
+7. [DEFERRED — DEVICE] Keep native Android TalkBack, 200% font-scale, split-screen/foldable, keyboard and hardware acceptance under AND-01–AND-23.
+
+### Acceptance criteria
+- All 25 registered learner routes render at 360×800, 390×844, 768×1024 and 1280×900.
+- Every route/viewport pair passes axe WCAG 2.2 A/AA with no disabled or weakened rules.
+- Every route/viewport pair has no horizontal document/body overflow.
+- No route introduces a browser runtime error.
+- Existing end-to-end interactions (onboarding/profile/appearance/Grammar radio/Debate/GD) remain covered.
+- Screenshots and actionable failure context remain available from the browser workflow.
+- Browser viewport coverage is not presented as physical Android, TalkBack, foldable or full WCAG certification.
+
+### Files
+- scripts/test-ui-smoke.mjs
+- Docs/tasks/feat-android-frontend-foundation.md
+- Docs/ROADMAP_BACKLOG.md
+- Docs/FRONTEND_COMPLETION_MATRIX.md
+- Docs/IMPLEMENTATION_STATUS.md
+- Docs/CHANGELOG.md
+- Docs/AI_HANDOFF.md
