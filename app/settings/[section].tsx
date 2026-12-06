@@ -215,6 +215,7 @@ export default function SettingsSectionScreen() {
                     key={option.value}
                     accessibilityRole="radio"
                     accessibilityLabel={option.title + ' theme'}
+                    aria-checked={appearance.preference === option.value}
                     accessibilityState={{
                       checked: appearance.preference === option.value,
                       selected: appearance.preference === option.value,
