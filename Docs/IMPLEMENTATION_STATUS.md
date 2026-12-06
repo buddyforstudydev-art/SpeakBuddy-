@@ -1106,3 +1106,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Focused acceptance workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) completed SUCCESS. Passed: Expo Doctor, TypeScript, ESLint, onboarding, profile transaction/editing/UI, persisted-profile validation, SQLite migrations, appearance persistence/corruption and local learner data export/deletion regressions.
 - The separate broad Android workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) remains stuck at Gradle APK assembly; Task 04 is verified at its defined data-boundary scope and no APK artifact is claimed.
 - Six-page tracker: **3/50**, Page 1 **3/8**. Next task: **Task 05 — transaction atomicity and rollback, including R-05 notification/database reconciliation**.
+
+
+## Backend Task 05 — transaction rollback and reminder reconciliation — TESTED, 7 December 2026
+
+- `src/application/localReminders.ts`: when notification cancellation succeeds but saving the disabled local settings fails, the service checks whether the prior OS schedule still exists. If missing, it recreates the schedule and persists the replacement ID before rethrowing the original failure. If restoration/persistence also fails, it throws a typed `DATABASE_WRITE_FAILED` recovery error and cancels any unpersisted replacement schedule where possible.
+- `src/application/localLearnerData.ts`: captures the prior local reminder state before destructive deletion. If reminder shutdown or the SQLite learner-data deletion fails while the reminder was previously enabled, it re-enables/reconciles the reminder before rethrowing the original error. If restoration is denied/fails, it surfaces a typed recovery failure instead of claiming cross-system atomicity.
+- Added failure-path coverage for reminder cancellation/save failure, recovery success/failure, and restoring an enabled reminder after failed learner-data deletion.
+- Added a real in-memory SQLite rollback test for the six-table learner-data delete and a real SQLite rest-day claim failure-after-insert rollback test.
+- Existing onboarding completion, profile preference-edit, lesson-attempt event/snapshot and streak recovery suites were included in the focused regression run.
+- Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) completed SUCCESS: **22/22 job steps**, including Expo Doctor, TypeScript, ESLint, and all nine registered learner-data/transaction regression suites.
+- Finding R-05 is resolved. Tracker: **4/50**, Page 1 **4/8**. Next: Task 06 — SQLite initialization concurrency and close/reopen lifecycle.
