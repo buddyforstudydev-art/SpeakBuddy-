@@ -124,3 +124,16 @@ Task 06 is TESTED. Database initialization now closes every acquired handle on a
 Regression suite `scripts/test-database-lifecycle.mjs` covers concurrent initialization, PRAGMA/version/migration failure cleanup, cleanup error precedence, retry after failed initialization, explicit close/reopen, in-flight close and QA DB separation. Focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500) completed SUCCESS (23/23 steps) with TypeScript, ESLint, migration tests and all local-data regressions. Audit finding R-06 is resolved.
 
 **Next: Task 07 — application/domain/data dependency boundaries and storage error mapping.** Audit all UI → application → domain/data dependencies and safe error mapping. Specifically address R-03 bounded history/export semantics without silent truncation and R-04 strict ISO timestamp validation for streak claims/rows. Retain the offline-first local architecture.
+
+
+## 12. Task 07 verified; Task 08 active — 7 December 2026
+
+Task 07 is TESTED. History materialization is bounded (100 resumable attempts and 5,000 general-history array entries) and over-limit reads fail with typed errors. Full export uses iterateAllAttempts() over Expo SQLite getEachAsync() and builds the complete JSON incrementally in a bounded 2,000,000-character buffer; if the limit is exceeded or the cursor fails, no partial export is returned. Streak reads are bounded at 20,000 activity and 5,200 rest-day rows and fail closed on overflow. R-03 is resolved without silent truncation.
+
+Rest-day claim timestamps now use a shared strict ISO-8601-with-timezone validator that verifies real calendar days, time fields and bounded offsets for both incoming claims and persisted rows. Input validation and corrupt persisted data map to different typed errors. R-04 is resolved.
+
+Presentation profile mapping now resides in the application layer rather than the data layer. Regression tests enforce presentation/data separation, domain independence from platform/application/data modules, safe storage-error normalization and non-retryable history-limit UI handling.
+
+Focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) completed SUCCESS, 26/26 steps, including Expo Doctor, TypeScript, ESLint, database migration/lifecycle, transaction/reminder/streak/lesson/export, profile mapper and architecture boundary tests.
+
+**Next: Task 08 — publish the current SQLite schema/data dictionary and migration policy.** Inspect actual migrations and repositories, document tables, indexes, constraints, foreign keys, ownership, learner-data deletion/export coverage, appearance preference retention, versioning and rollback policy. Keep the document implementation-derived; clearly label any proposed policy decisions that do not yet have product approval.
