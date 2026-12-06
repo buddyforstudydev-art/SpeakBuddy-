@@ -99,7 +99,7 @@ test('Welcome, Privacy, Onboarding and Diagnostic safely preserve a valid intern
   assert.match(welcome, /normalizeLearnerReturnPath/);
   assert.match(welcome, /router\.push\(privacyHref\)/);
   assert.match(privacy, /normalizeLearnerReturnPath/);
-  assert.match(privacy, /noticeSeen=1/);
+  assert.match(privacy, /pathname: '\/onboarding'/);\n  assert.match(privacy, /noticeSeen: '1'/);
   assert.match(onboarding, /normalizeLearnerReturnPath/);
   assert.match(onboarding, /diagnostic\?next=/);
   assert.match(diagnostic, /normalizeLearnerReturnPath/);
