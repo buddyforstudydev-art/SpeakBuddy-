@@ -388,3 +388,9 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Uploaded Android artifact speakbuddy-android-debug, ID 15996204278, 59,667,029 bytes, SHA-256 70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd.
 - Browser workflow 47668615698 passed both Debate and Group Discussion end-to-end text-only preview flows, route-level axe WCAG 2.2 A/AA, runtime and overflow checks. Screenshot artifact 15995532854.
 - Updated BL-47–BL-51 and FE-UX-16–FE-UX-20 as TESTED at automated browser/source/CI scope. Physical Android acceptance remains DEFERRED; production AI, diagnostic, reviewed curriculum and Phase 2 approval gates remain open.
+## 2026-12-06 — Full responsive learner route matrix
+
+- Extended the browser audit to all 25 learner routes at 360×800, 390×844, 768×1024 and 1280×900.
+- Browser workflow 47673221408 passed 100 route/viewport combinations with unchanged axe WCAG 2.2 A/AA, runtime-error and horizontal-overflow checks (12/12 workflow steps).
+- Screenshot artifact speakbuddy-web-ui-smoke ID 15997474099, 2,756,600 bytes.
+- Android workflow 47673221449 had a transient Maven Central HTTP 429 for Gson 2.9.1 during Gradle dependency resolution; rerun attempt 2 started without changing app code.
