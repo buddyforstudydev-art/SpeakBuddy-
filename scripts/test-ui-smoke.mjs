@@ -5,6 +5,7 @@ import { extname, join, resolve, sep } from 'node:path';
 // Playwright is installed only in the isolated UI-smoke workflow, not shipped with the app.
 // eslint-disable-next-line import/no-unresolved
 import { chromium } from 'playwright';
+// eslint-disable-next-line import/no-unresolved
 import AxeBuilder from '@axe-core/playwright';
 
 const root = resolve(process.cwd(), 'dist/web');
@@ -92,7 +93,10 @@ function close(target) {
 }
 
 async function assertAccessible(page, label) {
+  // These learner screens contain no embedded frames; legacy mode avoids Axe's helper-page
+  // requirement while applying the same WCAG rules to the active document.
   const results = await new AxeBuilder({ page })
+    .setLegacyMode(true)
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
     .analyze();
   const details = results.violations.map((violation) => ({
@@ -117,7 +121,8 @@ async function assertNoHorizontalOverflow(page, label) {
 }
 
 async function captureWelcome(browser, baseUrl, width, height) {
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto(baseUrl + '/welcome', { waitUntil: 'networkidle', timeout: 45000 });
@@ -137,11 +142,12 @@ async function captureWelcome(browser, baseUrl, width, height) {
     animations: 'disabled',
   });
   assert.deepEqual(pageErrors, [], 'Welcome page runtime errors: ' + pageErrors.join('; '));
-  await page.close();
+  await context.close();
 }
 
 async function testPrivacyJourney(browser, baseUrl, width, height) {
-  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+  const page = await context.newPage();
   const pageErrors = [];
   page.on('pageerror', (error) => pageErrors.push(error.message));
   await page.goto(baseUrl + '/welcome', { waitUntil: 'networkidle', timeout: 45000 });
@@ -163,7 +169,7 @@ async function testPrivacyJourney(browser, baseUrl, width, height) {
 
   await page.getByRole('button', { name: 'Continue to questions' }).waitFor();
   assert.deepEqual(pageErrors, [], 'Privacy journey runtime errors: ' + pageErrors.join('; '));
-  await page.close();
+  await context.close();
 }
 
 async function main() {
