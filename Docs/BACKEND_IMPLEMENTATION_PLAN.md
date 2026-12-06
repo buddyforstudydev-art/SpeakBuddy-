@@ -106,3 +106,12 @@ Task 04 is TESTED at the local data-boundary scope. Source commit `99fca3b521a86
 **Current next task: Task 05 — transaction atomicity and rollback verification.** Existing onboarding, profile-editing, lesson-attempt, reminder and deletion suites are to be checked for injected failure and no-partial-write coverage. Specifically close audit finding R-05: when an OS notification has been cancelled but reminder persistence or the subsequent learner-data deletion fails, verify the system restores/reconciles reminder state safely. Do not claim a SQLite transaction can make OS scheduler operations atomic.
 
 The broad Android packaging workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) remains stuck at Gradle APK assembly; this is recorded separately from Task 04's successful focused acceptance run. No artifact is claimed.
+
+
+## 10. Task 05 verified; Task 06 active — 7 December 2026
+
+Task 05 is TESTED. Learner-data writes have rollback/failure-path evidence for onboarding, profile preference updates, lesson attempts, weekly rest-day claims and multi-table deletion. The reminder scheduler/SQLite boundary is explicitly reconciled: a failed reminder-settings write after OS cancellation attempts to restore a replacement notification and persist its new identifier; a failed learner-data deletion restores the prior enabled reminder. Unsuccessful restoration is surfaced through a typed recovery error. The design does not claim that an OS scheduler operation and a SQLite transaction can commit atomically.
+
+Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) completed SUCCESS with all 22 job steps, including Expo Doctor, TypeScript, ESLint, profile/onboarding rollback tests, reminder reconciliation, streak/lesson-attempt regression and SQLite deletion rollback. Audit finding R-05 is resolved.
+
+**Next: Task 06 — database initialization/concurrency/close lifecycle.** Inspect `src/data/database.ts` and the migration tests for concurrent initialization, failure at each PRAGMA/migration stage, handle cleanup on rejection, resetting the cached initialization promise and a subsequent successful retry. Preserve the original failure if closing the handle also fails; ensure close/reopen does not reuse a stale connection.
