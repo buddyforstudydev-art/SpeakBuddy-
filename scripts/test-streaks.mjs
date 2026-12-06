@@ -1,0 +1,320 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
+import { test } from 'node:test';
+import ts from 'typescript';
+
+function compile(path, dependencies = {}) {
+  const source = readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const module = { exports: {} };
+  runInNewContext(compiled.outputText, {
+    exports: module.exports,
+    module,
+    require: (specifier) => {
+      if (Object.hasOwn(dependencies, specifier)) return dependencies[specifier];
+      throw new Error('Unexpected import: ' + specifier);
+    },
+    Intl,
+    Date,
+    Map,
+    Set,
+    Array,
+    Object,
+    Number,
+    String,
+    RegExp,
+    Error,
+    RangeError,
+  });
+  return module.exports;
+}
+
+const domain = compile('src/domain/streaks.ts');
+
+function activity(eventId, localDate, sourceId = 'lesson-1') {
+  return {
+    eventId,
+    localDate,
+    timeZone: 'Asia/Kolkata',
+    kind: 'lesson_activity',
+    sourceId,
+  };
+}
+
+function restDay(localDate) {
+  return {
+    localDate,
+    isoWeek: domain.getIsoWeekKey(localDate),
+    timeZone: 'Asia/Kolkata',
+    claimedAt: '2026-12-06T10:00:00.000Z',
+  };
+}
+
+test('approved lesson versions are explicitly distinguished from sample previews', () => {
+  assert.equal(domain.isApprovedLessonVersion('preview-v1'), false);
+  assert.equal(domain.isApprovedLessonVersion('approved:lesson-a1-v1'), true);
+  assert.equal(domain.isApprovedLessonVersion('approved:'), false);
+  assert.equal(domain.isApprovedLessonVersion('approved:lesson a1'), false);
+});
+
+test('converts an event timestamp using the time zone captured at completion', () => {
+  const timestamp = '2026-12-06T20:30:00.000Z';
+  assert.equal(domain.getLocalDateKey(timestamp, 'Asia/Kolkata'), '2026-12-07');
+  assert.equal(domain.getLocalDateKey(timestamp, 'America/Los_Angeles'), '2026-12-06');
+  assert.equal(domain.getLocalDateKey(timestamp, 'UTC'), '2026-12-06');
+  assert.throws(() => domain.getLocalDateKey(timestamp, 'Not/A-Time-Zone'));
+});
+
+test('validates calendar dates and ISO week boundaries', () => {
+  assert.equal(domain.isValidDateKey('2024-02-29'), true);
+  assert.equal(domain.isValidDateKey('2025-02-29'), false);
+  assert.equal(domain.isValidDateKey('2026-13-01'), false);
+  assert.equal(domain.getIsoWeekKey('2026-12-07'), '2026-W50');
+  assert.equal(domain.getIsoWeekKey('2026-01-01'), '2026-W01');
+  assert.equal(domain.getIsoWeekKey('2021-01-01'), '2020-W53');
+});
+
+test('does not start a streak or award days when there is no approved learning activity', () => {
+  const summary = domain.buildStreakSummary({
+    activities: [],
+    restDays: [],
+    today: '2026-12-06',
+  });
+  assert.equal(summary.hasAnyActivity, false);
+  assert.equal(summary.currentStreakDays, 0);
+  assert.equal(summary.longestStreakDays, 0);
+  assert.equal(summary.totalPracticeDays, 0);
+  assert.equal(summary.recoveryDate, null);
+});
+
+test('counts distinct consecutive active dates without treating an app open as activity', () => {
+  const summary = domain.buildStreakSummary({
+    activities: [
+      activity('event-1', '2026-12-04'),
+      activity('event-2', '2026-12-05'),
+      activity('event-3', '2026-12-05', 'lesson-2'),
+    ],
+    restDays: [],
+    today: '2026-12-06',
+  });
+  assert.equal(summary.currentStreakDays, 2);
+  assert.equal(summary.currentPracticeDays, 2);
+  assert.equal(summary.currentRestDays, 0);
+  assert.equal(summary.totalPracticeDays, 2);
+  assert.equal(summary.longestStreakDays, 2);
+});
+
+test('counts a protected rest day separately and never as a practice day', () => {
+  const summary = domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [restDay('2026-12-05')],
+    today: '2026-12-06',
+  });
+  assert.equal(summary.currentStreakDays, 2);
+  assert.equal(summary.currentPracticeDays, 1);
+  assert.equal(summary.currentRestDays, 1);
+  assert.equal(summary.totalPracticeDays, 1);
+});
+
+test('offers one recovery only for yesterday after a preceding active/rest day', () => {
+  const summary = domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [],
+    today: '2026-12-06',
+  });
+  assert.equal(summary.recoveryDate, '2026-12-05');
+  const unavailable = domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-03')],
+    restDays: [],
+    today: '2026-12-06',
+  });
+  assert.equal(unavailable.recoveryDate, null);
+});
+
+test('uses ISO week allowance and permits Sunday recovery on Monday', () => {
+  const summary = domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-05')],
+    restDays: [],
+    today: '2026-12-07',
+  });
+  assert.equal(summary.recoveryDate, '2026-12-06');
+  assert.equal(domain.getIsoWeekKey(summary.recoveryDate), '2026-W49');
+});
+
+test('does not offer a second recovery in the same ISO week', () => {
+  const summary = domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [restDay('2026-12-03')],
+    today: '2026-12-06',
+  });
+  assert.equal(summary.recoveryDate, null);
+  assert.equal(summary.restDaysUsedThisWeek, 1);
+});
+
+test('rejects a rest-day record on a date that already has qualifying practice', () => {
+  assert.throws(() => domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-05')],
+    restDays: [restDay('2026-12-05')],
+    today: '2026-12-06',
+  }));
+});
+
+test('rejects duplicate events, duplicate weekly recovery and malformed records', () => {
+  assert.throws(() => domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-04'), activity('event-1', '2026-12-05')],
+    restDays: [],
+    today: '2026-12-06',
+  }));
+  assert.throws(() => domain.buildStreakSummary({
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [restDay('2026-12-05'), restDay('2026-12-06')],
+    today: '2026-12-06',
+  }));
+  assert.throws(() => domain.buildStreakSummary({
+    activities: [{ ...activity('event-1', '2026-12-04'), timeZone: 'Invalid/Zone' }],
+    restDays: [],
+    today: '2026-12-06',
+  }));
+});
+
+test('records only completed required activities from approved lessons', async () => {
+  const repository = compile('src/data/streakRepository.ts', {
+    './database': { getDatabase: async () => { throw new Error('Unexpected database open.'); } },
+    '../domain/applicationError': { createApplicationError: (value) => Object.assign(new Error(value.safeMessageKey), value) },
+    '../domain/streaks': domain,
+  });
+  const writes = [];
+  const db = { async runAsync(sql, ...params) { writes.push({ sql, params }); } };
+  const baseAttempt = {
+    attemptId: 'attempt-1',
+    lessonVersion: 'approved:lesson-a1-v1',
+    activities: [{ activityId: 'activity-1', required: true, status: 'completed' }],
+  };
+  const event = {
+    type: 'activity_completed',
+    eventId: 'event-approved',
+    occurredAt: '2026-12-06T20:30:00.000Z',
+    activityId: 'activity-1',
+  };
+  await repository.recordApprovedLessonActivity(db, baseAttempt, event);
+  assert.equal(writes.length, 1);
+  assert.match(writes[0].sql, /INSERT OR IGNORE INTO streak_activity_events/);
+  assert.equal(writes[0].params[0], 'event-approved');
+  assert.equal(writes[0].params[1], domain.getLocalDateKey(event.occurredAt, writes[0].params[2]));
+
+  await repository.recordApprovedLessonActivity(db, { ...baseAttempt, lessonVersion: 'preview-v1' }, { ...event, eventId: 'event-preview' });
+  await repository.recordApprovedLessonActivity(db, {
+    ...baseAttempt,
+    activities: [{ activityId: 'activity-1', required: false, status: 'completed' }],
+  }, { ...event, eventId: 'event-optional' });
+  await repository.recordApprovedLessonActivity(db, {
+    ...baseAttempt,
+    activities: [{ activityId: 'activity-1', required: true, status: 'in_progress' }],
+  }, { ...event, eventId: 'event-incomplete' });
+  await repository.recordApprovedLessonActivity(db, baseAttempt, { ...event, type: 'activity_started', eventId: 'event-started' });
+  assert.equal(writes.length, 1);
+});
+
+test('validates locally persisted event and rest-day records before use', async () => {
+  const repository = compile('src/data/streakRepository.ts', {
+    './database': { getDatabase: async () => { throw new Error('Unexpected database open.'); } },
+    '../domain/applicationError': { createApplicationError: (value) => Object.assign(new Error(value.safeMessageKey), value) },
+    '../domain/streaks': domain,
+  });
+  const database = {
+    async getAllAsync(sql) {
+      if (sql.includes('streak_activity_events')) {
+        return [{ event_id: 'event-1', activity_date: '2026-12-04', time_zone: 'Asia/Kolkata', activity_kind: 'lesson_activity', source_id: 'attempt-1' }];
+      }
+      return [{ local_date: '2026-12-05', iso_week: '2026-W49', time_zone: 'Asia/Kolkata', claimed_at: '2026-12-06T10:00:00.000Z' }];
+    },
+  };
+  const service = repository.createStreakRepository(async () => database);
+  const records = await service.getRecords();
+  assert.equal(records.activities.length, 1);
+  assert.equal(records.restDays.length, 1);
+  const corrupt = repository.createStreakRepository(async () => ({
+    async getAllAsync(sql) {
+      return sql.includes('streak_activity_events')
+        ? [{ event_id: 'event-1', activity_date: 'not-a-date', time_zone: 'Asia/Kolkata', activity_kind: 'lesson_activity', source_id: 'attempt-1' }]
+        : [];
+    },
+  }));
+  await assert.rejects(corrupt.getRecords(), (error) => error.code === 'DATABASE_CORRUPT');
+});
+
+test('claims a rest day transactionally and does not duplicate a weekly allowance', async () => {
+  const repository = compile('src/data/streakRepository.ts', {
+    './database': { getDatabase: async () => { throw new Error('Unexpected database open.'); } },
+    '../domain/applicationError': { createApplicationError: (value) => Object.assign(new Error(value.safeMessageKey), value) },
+    '../domain/streaks': domain,
+  });
+  const writes = [];
+  let hasRest = false;
+  const database = {
+    async getFirstAsync(sql) {
+      if (sql.includes('streak_activity_events')) return null;
+      return hasRest ? { local_date: '2026-12-03' } : null;
+    },
+    async runAsync(sql, ...params) {
+      writes.push({ sql, params });
+      hasRest = true;
+    },
+    async withTransactionAsync(callback) { return callback(); },
+  };
+  const service = repository.createStreakRepository(async () => database);
+  const input = {
+    localDate: '2026-12-05',
+    isoWeek: '2026-W49',
+    timeZone: 'Asia/Kolkata',
+    claimedAt: '2026-12-06T10:00:00.000Z',
+  };
+  assert.equal(await service.claimRestDay(input), 'claimed');
+  assert.equal(await service.claimRestDay(input), 'already-used');
+  assert.equal(writes.length, 1);
+  assert.match(writes[0].sql, /INSERT INTO streak_rest_days/);
+});
+
+test('application service applies recovery only after the domain policy allows it', async () => {
+  const records = {
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [],
+  };
+  const calls = [];
+  const serviceModule = compile('src/application/streaks.ts', {
+    '../domain/streaks': domain,
+    '../data/streakRepository': {
+      getStreakRecords: async () => records,
+      claimStreakRestDay: async (input) => { calls.push(input); records.restDays.push(restDay(input.localDate)); return 'claimed'; },
+    },
+  });
+  const service = serviceModule.createStreakService({
+    async getRecords() { return records; },
+    async claimRestDay(input) { calls.push(input); records.restDays.push(restDay(input.localDate)); return 'claimed'; },
+  }, () => new Date('2026-12-06T10:00:00.000Z'), () => 'Asia/Kolkata');
+  assert.equal((await service.getSnapshot()).recoveryDate, '2026-12-05');
+  assert.deepEqual(await service.useWeeklyRestDay(), { status: 'claimed' });
+  assert.equal(calls.length, 1);
+  assert.equal(calls[0].localDate, '2026-12-05');
+});
+
+test('streak schema, application boundary and learner UI are registered', () => {
+  const database = readFileSync(new URL('../src/data/database.ts', import.meta.url), 'utf8');
+  const attemptRepository = readFileSync(new URL('../src/data/lessonAttemptRepository.ts', import.meta.url), 'utf8');
+  const application = readFileSync(new URL('../src/application/streaks.ts', import.meta.url), 'utf8');
+  const progress = readFileSync(new URL('../app/(tabs)/progress.tsx', import.meta.url), 'utf8');
+  const workflow = readFileSync(new URL('../.github/workflows/android-foundation.yml', import.meta.url), 'utf8');
+  const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
+  assert.match(database, /PRAGMA user_version = 4/);
+  assert.match(database, /CREATE TABLE IF NOT EXISTS streak_activity_events/);
+  assert.match(database, /CREATE TABLE IF NOT EXISTS streak_rest_days/);
+  assert.match(attemptRepository, /recordApprovedLessonActivity/);
+  assert.match(application, /buildStreakSummary/);
+  assert.match(progress, /getPracticeStreakSnapshot/);
+  assert.match(progress, /Sample previews, app opens and reminders are not counted/);
+  assert.equal(pkg.scripts['test:streaks'], 'node scripts/test-streaks.mjs');
+  assert.match(workflow, /npm run test:streaks/);
+});

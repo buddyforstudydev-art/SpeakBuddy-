@@ -73,5 +73,20 @@ async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase>
     });
   }
 
+  if (version < 4) {
+    await database.withTransactionAsync(async () => {
+      await database.execAsync(
+        "CREATE TABLE IF NOT EXISTS streak_activity_events (event_id TEXT PRIMARY KEY NOT NULL, activity_date TEXT NOT NULL, time_zone TEXT NOT NULL, activity_kind TEXT NOT NULL CHECK (activity_kind IN ('lesson_activity', 'vocabulary_review', 'speaking_session')), source_id TEXT NOT NULL, occurred_at TEXT NOT NULL);",
+      );
+      await database.execAsync(
+        'CREATE INDEX IF NOT EXISTS idx_streak_activity_events_date ON streak_activity_events(activity_date DESC);',
+      );
+      await database.execAsync(
+        'CREATE TABLE IF NOT EXISTS streak_rest_days (local_date TEXT PRIMARY KEY NOT NULL, iso_week TEXT NOT NULL UNIQUE, time_zone TEXT NOT NULL, claimed_at TEXT NOT NULL);',
+      );
+      await database.execAsync('PRAGMA user_version = 4;');
+    });
+  }
+
   return database;
 }

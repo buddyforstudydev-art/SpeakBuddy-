@@ -3,6 +3,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { getDatabase } from './database';
 import { createApplicationError } from '../domain/applicationError';
 import { isLessonAttemptSnapshot } from '../domain/lessonAttemptSnapshotValidator';
+import { recordApprovedLessonActivity } from './streakRepository';
 
 import {
   applyLessonAttemptEvent,
@@ -147,6 +148,7 @@ export function createLessonAttemptRepository(
         event.occurredAt,
         JSON.stringify(safeEvent(event)),
       );
+      await recordApprovedLessonActivity(database, result.attempt, event);
       await database.runAsync(
         'UPDATE lesson_attempts SET status = ?, last_event_at = ?, snapshot_json = ? WHERE attempt_id = ?',
         result.attempt.status,

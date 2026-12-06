@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,11 +11,18 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
+import { getPracticeStreakSnapshot, useWeeklyStreakRestDay } from '@/application/streaks';
 import { getLessonPreviewHistory, type LessonPreviewHistoryItem } from '@/application/lessonAttempt';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { shouldOfferAsyncResourceRetry } from '@/domain/asyncResourceErrorPolicy';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
+
+function formatStreakDate(value: string): string {
+  const parts = value.split('-').map(Number);
+  if (parts.length !== 3 || parts.some((part) => !Number.isSafeInteger(part))) return 'Date unavailable';
+  return new Date(parts[0], parts[1] - 1, parts[2]).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+}
 
 function formatHistoryDate(value: string): string {
   const date = new Date(value);
@@ -46,6 +53,25 @@ export default function ProgressScreen() {
   const overview = getProgressOverviewPreview();
   const loadHistory = useCallback(() => getLessonPreviewHistory(8), []);
   const history = useAsyncResource(loadHistory);
+  const loadStreak = useCallback(() => getPracticeStreakSnapshot(), []);
+  const streak = useAsyncResource(loadStreak);
+  const [restDayBusy, setRestDayBusy] = useState(false);
+  const [restDayError, setRestDayError] = useState<string | null>(null);
+  const handleUseRestDay = useCallback(async () => {
+    setRestDayBusy(true);
+    setRestDayError(null);
+    try {
+      const result = await useWeeklyStreakRestDay();
+      if (result.status !== 'claimed') {
+        setRestDayError('This rest day is no longer available. Refresh your progress and try again.');
+      }
+      streak.retry();
+    } catch {
+      setRestDayError('The rest day could not be saved. Your learning history has not been changed.');
+    } finally {
+      setRestDayBusy(false);
+    }
+  }, [streak.retry]);
   const hasFocusedOnce = useRef(false);
   const historyError = history.state.status === 'error' ? history.state.error : undefined;
   const historyIsCorrupt = historyError?.code === 'DATABASE_CORRUPT';
@@ -57,7 +83,8 @@ export default function ProgressScreen() {
       return;
     }
     history.retry();
-  }, [history.retry]));
+    streak.retry();
+  }, [history.retry, streak.retry]));
 
   return (
     <Screen>
@@ -73,6 +100,65 @@ export default function ProgressScreen() {
           <AppText variant="h3">Evidence before scores</AppText>
         </View>
         <AppText variant="bodySmall" muted>{overview.note}</AppText>
+      </GlassCard>
+
+      <GlassCard variant="soft" style={styles.streakCard}>
+        <View style={styles.noteHeader}>
+          <Ionicons name="flame-outline" size={19} color={colors.info} />
+          <AppText variant="h3">Practice consistency</AppText>
+        </View>
+        {streak.state.status === 'loading' ? (
+          <StatePanel state="loading" title="Loading your practice streak" description="Reading local learning activity and rest days." />
+        ) : null}
+        {streak.state.status === 'error' ? (
+          <StatePanel
+            state="error"
+            title="Practice streak is unavailable"
+            description="Your learning history has not been changed. Retry to read local streak data."
+            actionLabel="Retry"
+            onAction={streak.retry}
+          />
+        ) : null}
+        {streak.state.status === 'success' && !streak.state.value.hasAnyActivity ? (
+          <>
+            <AppText variant="h2">Your streak starts with real practice</AppText>
+            <AppText variant="bodySmall" muted>
+              Complete an activity in an approved lesson to begin. Sample previews, app opens and reminders are not counted.
+            </AppText>
+          </>
+        ) : null}
+        {streak.state.status === 'success' && streak.state.value.hasAnyActivity ? (
+          <>
+            <AppText variant="h1">
+              {streak.state.value.currentStreakDays} day{streak.state.value.currentStreakDays === 1 ? '' : 's'}
+            </AppText>
+            <AppText variant="bodySmall" muted>
+              {streak.state.value.currentPracticeDays} practice day{streak.state.value.currentPracticeDays === 1 ? '' : 's'} · {streak.state.value.currentRestDays} protected rest day{streak.state.value.currentRestDays === 1 ? '' : 's'}
+            </AppText>
+            <AppText variant="caption" muted>
+              Longest streak: {streak.state.value.longestStreakDays} days · Total practice days: {streak.state.value.totalPracticeDays}
+            </AppText>
+            {streak.state.value.recoveryDate ? (
+              <>
+                <AppText variant="bodySmall" muted>
+                  One free rest day is available for {formatStreakDate(streak.state.value.recoveryDate)}. It protects streak continuity but is never counted as practice.
+                </AppText>
+                <PrimaryButton
+                  label={'Use weekly rest day for ' + formatStreakDate(streak.state.value.recoveryDate)}
+                  variant="secondary"
+                  onPress={() => void handleUseRestDay()}
+                  loading={restDayBusy}
+                />
+              </>
+            ) : streak.state.value.restDaysUsedThisWeek > 0 ? (
+              <AppText variant="caption" muted>The free rest day for this week has been used.</AppText>
+            ) : null}
+            {restDayError ? (
+              <StatePanel state="error" title="Rest day not applied" description={restDayError} />
+            ) : null}
+            <AppText variant="caption" muted>Streaks measure consistency, not English ability or skill mastery.</AppText>
+          </>
+        ) : null}
       </GlassCard>
 
       <View style={styles.section}>
@@ -174,6 +260,7 @@ export default function ProgressScreen() {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.md },
+  streakCard: { gap: spacing.md },
   skillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   skillCopy: { flex: 1, gap: spacing.xs },
   evidenceNote: { gap: spacing.sm },
