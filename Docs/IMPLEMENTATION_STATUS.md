@@ -1011,3 +1011,14 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Playwright confirmed the Grammar preview exposes three radios initially unchecked, selecting option two updates the state to `false / true / false`, and exactly one radio is checked. The route scan and wide-screen checks remained green.
 - Screenshot artifact `speakbuddy-web-ui-smoke` ID `15994166968`, 2,327,002 bytes, expires 13 December 2026 at 15:04:19 UTC.
 - [IN PROGRESS — ANDROID CI] Workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is the current-head Android foundation run. It has passed 68 steps and is preparing the Android SDK/native toolchain; artifact upload is not yet available.
+
+
+## Phase 2 Debate and Group Discussion frontend prototype — 6 December 2026
+
+- Added Practice entry cards and two protected learner routes for Debate and Group Discussion.
+- Both route flows are complete as text-only UI previews: overview, briefing, sequential scripted session turns, pause/resume and sample summary.
+- Debate uses one simulated scripted opponent; Group Discussion uses three distinct simulated roles. Each shows one active speaker at a time.
+- Typed sample input is held in component state and cleared after submit. No transcript, audio, profile, learning attempt, score, progress or analytics is persisted or uploaded.
+- Browser workflow 47668615698 passed the two end-to-end prototype flows with axe WCAG 2.2 A/AA, runtime and overflow checks; artifact 15995532854.
+- Android workflow 47668675021 on code/test commit 52a1351d516fd9136776598681da24a7f68c4824 passed TypeScript, ESLint and registered regressions including Phase 2 preview state and route access tests. Android/web bundle exports passed; Gradle packaging/artifact upload are pending.
+- This is UI prototype completion only. Phase 2 product/curriculum/legal/safety/assessment approvals, licensed content, model/runtime selection, device speech benchmarks and Android device accessibility acceptance remain open.
