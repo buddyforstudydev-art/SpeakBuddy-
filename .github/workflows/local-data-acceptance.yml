@@ -10,6 +10,12 @@ on:
       - "src/data/appearanceSettingsRepository.ts"
       - "src/data/onboarding.ts"
       - "src/domain/applicationError.ts"
+      - "src/application/localReminders.ts"
+      - "src/application/localLearnerData.ts"
+      - "src/data/localLearnerDataRepository.ts"
+      - "src/data/localReminderRepository.ts"
+      - "src/data/lessonAttemptRepository.ts"
+      - "src/data/streakRepository.ts"
       - "scripts/test-learner-profile-transaction.mjs"
       - "scripts/test-profile-editing.mjs"
       - "scripts/test-profile-editing-ui.mjs"
@@ -17,6 +23,10 @@ on:
       - "scripts/test-appearance-settings.mjs"
       - "scripts/test-database-migrations.mjs"
       - "scripts/test-local-learner-data.mjs"
+      - "scripts/test-local-reminders.mjs"
+      - "scripts/test-streaks.mjs"
+      - "scripts/test-lesson-attempt-lifecycle.mjs"
+      - "scripts/test-lesson-attempt-repository.mjs"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/local-data-acceptance.yml"
@@ -76,3 +86,15 @@ jobs:
 
       - name: Local learner data export and deletion regression tests
         run: npm run test:local-learner-data
+
+      - name: Local reminder persistence and scheduler reconciliation tests
+        run: npm run test:local-reminders
+
+      - name: Streak and weekly recovery persistence tests
+        run: npm run test:streaks
+
+      - name: Lesson attempt lifecycle failure-path tests
+        run: npm run test:lesson-attempt-lifecycle
+
+      - name: Lesson attempt repository transaction tests
+        run: npm run test:lesson-attempt-repository
