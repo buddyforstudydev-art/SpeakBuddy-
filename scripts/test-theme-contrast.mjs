@@ -47,6 +47,7 @@ const surfaces = {
     raised: colors.light.raised,
     glass: '#F0EDEA',
     glassStrong: '#E9E6E0',
+    nestedGlassStrong: '#DFDCD8',
   },
 };
 
