@@ -452,3 +452,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added real in-memory SQLite rollback tests for six-table learner-data deletion and weekly rest-day claims after a post-insert failure.
 - Existing onboarding/profile/lesson-attempt rollback suites remain part of the acceptance suite.
 - Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) passed all 22 steps. Task 05 is TESTED; counter advanced to **4/50**.
+
+
+## 2026-12-07 — Task 06 verified: SQLite initialization and handle lifecycle
+
+- Centralized close-on-initialization-failure across DB open, PRAGMA configuration, schema-version inspection and migration transactions. If closing fails too, the original initialization error is preserved.
+- Hardened rejected-promise cleanup so only the failed initializer can clear its cached promise; later requests can retry.
+- Added explicit `closeDatabase()` and development-only `closeIsolatedDatabaseForTesting()`, plus wait-before-reopen behavior for concurrent opens.
+- Added `scripts/test-database-lifecycle.mjs` and `npm run test:database-lifecycle` for concurrency, injected failures, close-error precedence, retry, close/reopen and isolated QA DB lifecycle.
+- Focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500) passed all 23 steps, including TypeScript, ESLint, SQLite migration, lifecycle and all local-data regression tests.
+- Task 06 is TESTED; R-06 resolved. Progress advanced to **5/50**.
