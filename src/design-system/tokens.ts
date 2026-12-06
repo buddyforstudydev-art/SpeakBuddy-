@@ -30,7 +30,7 @@ export const colors = {
     goldSurface: '#B8902F',
     goldPressed: '#9C7822',
     violet: '#5F4CC8',
-    success: '#117547',
+    success: '#0F6B41',
     warning: '#8A5300',
     error: '#B42335',
     info: '#1A68A9',
