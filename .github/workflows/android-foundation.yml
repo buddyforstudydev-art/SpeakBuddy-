@@ -202,6 +202,9 @@ jobs:
       - name: Shared layout and interaction contract regression tests
         run: npm run test:layout-contract
 
+      - name: Responsive phone, tablet and foldable layout regression tests
+        run: npm run test:responsive-layout
+
       - name: Presentation/application dependency boundary regression tests
         run: npm run test:presentation-boundary
 

@@ -2,6 +2,7 @@ import type { PropsWithChildren } from 'react';
 import {
   ScrollView,
   StyleSheet,
+  useWindowDimensions,
   View,
   type StyleProp,
   type ViewStyle,
@@ -10,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { spacing } from '@/design-system/tokens';
 import { resolveScreenPadding } from '@/design-system/layout';
+import { resolveResponsiveScreenLayout } from '@/design-system/responsiveLayout';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 
 type Props = PropsWithChildren<{
@@ -29,8 +31,10 @@ export function Screen({
   testID,
 }: Props) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const { colors } = useSpeakBuddyTheme();
   const screenPadding = resolveScreenPadding(insets.top, insets.bottom, spacing.md, spacing.xl);
+  const responsiveLayout = resolveResponsiveScreenLayout(width);
 
   const content = (
     <View
@@ -38,6 +42,10 @@ export function Screen({
       style={[
         styles.content,
         {
+          width: '100%',
+          maxWidth: responsiveLayout.maxWidth,
+          alignSelf: 'center',
+          paddingHorizontal: responsiveLayout.horizontalPadding,
           paddingTop: screenPadding.paddingTop,
           paddingBottom: screenPadding.paddingBottom,
         },
@@ -78,7 +86,6 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   content: {
-    paddingHorizontal: spacing.screen,
     gap: spacing.section,
   },
 });

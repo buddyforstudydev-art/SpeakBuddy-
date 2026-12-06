@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BackHandler, Platform, StyleSheet, ToastAndroid, View } from 'react-native';
+import { BackHandler, Platform, StyleSheet, ToastAndroid, useWindowDimensions, View } from 'react-native';
 import { Tabs, router, useSegments } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { resolveResponsiveNavigation } from '@/design-system/responsiveLayout';
 import { hasCompletedOnboarding } from '@/application/learnerProfile';
 import { canEnterLearnerTabs } from '@/navigation/guards';
 import { resolveAndroidBackDecision } from '@/navigation/androidBackBehavior';
@@ -21,6 +22,9 @@ const tabIcons = {
 export default function TabLayout() {
   const { colors } = useSpeakBuddyTheme();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const navigationLayout = resolveResponsiveNavigation(width);
+  const wideLayout = navigationLayout.position === 'left';
   const [ready, setReady] = useState(false);
   const [loadError, setLoadError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
@@ -112,29 +116,60 @@ export default function TabLayout() {
 
         return {
           headerShown: false,
+          tabBarPosition: navigationLayout.position,
+          tabBarVariant: navigationLayout.variant,
+          tabBarLabelPosition: navigationLayout.labelPosition,
           tabBarActiveTintColor: colors.gold,
           tabBarInactiveTintColor: colors.tertiary,
           tabBarHideOnKeyboard: true,
-          tabBarStyle: {
-            height: 68 + insets.bottom,
-            paddingTop: 6,
-            paddingBottom: Math.max(insets.bottom, 8),
-            paddingHorizontal: 4,
-            backgroundColor: colors.raised,
-            borderTopColor: colors.border,
-            borderTopWidth: StyleSheet.hairlineWidth,
-            elevation: 0,
-          },
-          tabBarItemStyle: {
-            minHeight: 56,
-            paddingTop: 2,
-          },
-          tabBarLabelStyle: {
-            fontSize: 11,
-            lineHeight: 14,
-            fontWeight: '600',
-            marginTop: 2,
-          },
+          tabBarStyle: wideLayout
+            ? {
+                width: 216,
+                paddingTop: Math.max(insets.top, 16),
+                paddingBottom: Math.max(insets.bottom, 16),
+                paddingHorizontal: 12,
+                backgroundColor: colors.raised,
+                borderRightColor: colors.border,
+                borderRightWidth: StyleSheet.hairlineWidth,
+                borderTopWidth: 0,
+                elevation: 0,
+              }
+            : {
+                height: 68 + insets.bottom,
+                paddingTop: 6,
+                paddingBottom: Math.max(insets.bottom, 8),
+                paddingHorizontal: 4,
+                backgroundColor: colors.raised,
+                borderTopColor: colors.border,
+                borderTopWidth: StyleSheet.hairlineWidth,
+                borderRightWidth: 0,
+                elevation: 0,
+              },
+          tabBarItemStyle: wideLayout
+            ? {
+                minHeight: 56,
+                paddingVertical: 8,
+                paddingHorizontal: 8,
+                borderRadius: 16,
+              }
+            : {
+                minHeight: 56,
+                paddingTop: 2,
+              },
+          tabBarLabelStyle: wideLayout
+            ? {
+                fontSize: 14,
+                lineHeight: 20,
+                fontWeight: '600',
+                textAlign: 'left',
+                marginLeft: 8,
+              }
+            : {
+                fontSize: 11,
+                lineHeight: 14,
+                fontWeight: '600',
+                marginTop: 2,
+              },
           tabBarIcon: ({ focused, color, size }) => (
             <View
               style={[

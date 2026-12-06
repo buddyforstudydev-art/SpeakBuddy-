@@ -59,7 +59,8 @@
     "test:learner-profile-validation": "node scripts/test-learner-profile-validation.mjs",
     "test:local-reminders": "node scripts/test-local-reminders.mjs",
     "test:streaks": "node scripts/test-streaks.mjs",
-    "test:local-learner-data": "node scripts/test-local-learner-data.mjs"
+    "test:local-learner-data": "node scripts/test-local-learner-data.mjs",
+    "test:responsive-layout": "node scripts/test-responsive-layout.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
