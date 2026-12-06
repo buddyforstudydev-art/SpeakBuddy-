@@ -61,6 +61,7 @@
     "test:streaks": "node scripts/test-streaks.mjs",
     "test:local-learner-data": "node scripts/test-local-learner-data.mjs",
     "test:nativewind-theme-config": "node scripts/test-nativewind-theme-config.mjs",
+    "test:database-migrations": "node scripts/test-database-migrations.mjs",
     "test:responsive-layout": "node scripts/test-responsive-layout.mjs",
     "test:profile-editing": "node scripts/test-profile-editing.mjs",
     "test:profile-editing-ui": "node scripts/test-profile-editing-ui.mjs"
