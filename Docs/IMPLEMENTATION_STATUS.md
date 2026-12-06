@@ -983,6 +983,18 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - [IMPLEMENTED] Settings → Appearance exposes System, Dark and Light as a radio group with names, hints and explicit `aria-checked` state.
 - [TESTED — SOURCE SUITE] `test:appearance-settings` is registered in Android foundation CI and covers migration, default, all three persisted values, invalid-value rejection, provider wiring and Settings contracts.
 - [TESTED — BROWSER] Workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) completed SUCCESS on source commit `9958290cfc33c045c99d84b82069ae3dece891c8`. The Playwright journey selected Dark, Light and System, checked the exposed checked state, reloaded and verified System persistence, and passed the route accessibility/overflow checks. Screenshot artifact `speakbuddy-web-ui-smoke`, ID `15992193885`, 1,027,184 bytes; expires 13 December 2026 14:25:39 UTC.
-- [IN PROGRESS — ANDROID CI] Workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) is running on source commit `aed45408145c43a1796b295ea80d238a8b193352`. TypeScript, ESLint and the registered regressions have progressed to Gradle APK assembly; the run and artifact upload must succeed before marking the task TESTED.
+- [IN PROGRESS — ANDROID CI] Workflow [47661891043](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891043) is the current-head Android run for source/test commit `b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0`; it is queued/in progress and must complete Gradle APK assembly and artifact upload before automated native closeout.
 - [DEFERRED — DEVICE] AND-23 covers OS theme changes, explicit Light/Dark overrides, process-restart persistence, accessibility selection announcements, font scaling and real Android surface contrast. Browser and CI evidence do not close device acceptance.
 - No backend, mandatory account, synchronization, telemetry or cloud preference service was introduced.
+
+## FE-UX-19 — Route-level browser accessibility and responsive acceptance (6 December 2026)
+
+**Status:** IN PROGRESS. **Tracking:** BL-50.
+
+- [TESTED — SOURCE AUDIT] Confirmed the existing browser journey covers Welcome/Privacy, onboarding and diagnostic deferral, the five learner tab roots, Profile edit/save/cancel, and Settings → Appearance; detailed lesson, speaking, vocabulary review, skill-detail, reminder, Pack Manager and other Settings routes were not all included in rendered axe scans.
+- [IMPLEMENTED — NOT VERIFIED] Added a reusable route audit to `scripts/test-ui-smoke.mjs` after learner onboarding. It navigates 23 existing secondary learner routes and checks rendered heading availability, runtime exceptions, configured axe WCAG 2.2 A/AA rules and horizontal overflow at 390×844.
+- [IMPLEMENTED — NOT VERIFIED] Added 768×1024 and 1280×900 route checks for Learning Path, Lesson Player, Grammar, Words, Progress and Learning Settings. A per-route screenshot is saved; failures include the route URL, visible text, runtime error detail and screenshot.
+- [IN PROGRESS — WEB CI] Workflow [47661891053](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891053) is validating this expanded route matrix on commit `b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0`.
+- [QUEUED — ANDROID CI] Workflow [47661891043](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891043) is the current-head Android foundation build. CI is not device acceptance.
+- [OPEN] Fix only defects that the expanded browser checks reproduce. Keep all existing deterministic preview and unavailable-state boundaries.
+- [DEFERRED — DEVICE] TalkBack, hardware Back, keyboard, tablet/foldable and 200% font-scale acceptance stays in AND-01–AND-23.
