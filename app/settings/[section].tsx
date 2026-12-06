@@ -1,7 +1,8 @@
 import Constants from 'expo-constants';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { AccessibilityInfo, Alert, Platform, Share, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Alert, Platform, Pressable, Share, View, useWindowDimensions } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
@@ -12,10 +13,12 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { createLocalLearnerDataExport, deleteLocalLearnerData } from '@/application/localLearnerData';
+import { useAppearancePreference } from '@/design-system/AppearancePreferenceProvider';
 
-type Section = 'learning' | 'audio' | 'accessibility' | 'privacy' | 'storage' | 'about';
+type Section = 'appearance' | 'learning' | 'audio' | 'accessibility' | 'privacy' | 'storage' | 'about';
 
 const sectionTitles: Record<Section, string> = {
+  appearance: 'Appearance',
   learning: 'Learning',
   audio: 'Audio & Speech',
   accessibility: 'Accessibility',
@@ -25,7 +28,7 @@ const sectionTitles: Record<Section, string> = {
 };
 
 function isSection(value: string | undefined): value is Section {
-  return value === 'learning' || value === 'audio' || value === 'accessibility' ||
+  return value === 'appearance' || value === 'learning' || value === 'audio' || value === 'accessibility' ||
     value === 'privacy' || value === 'storage' || value === 'about';
 }
 
@@ -34,6 +37,7 @@ export default function SettingsSectionScreen() {
   const sectionValue = Array.isArray(params.section) ? params.section[0] : params.section;
   const section = isSection(sectionValue) ? sectionValue : null;
   const { fontScale } = useWindowDimensions();
+  const appearance = useAppearancePreference();
   const [profile, setProfile] = useState<Awaited<ReturnType<typeof getLearnerProfilePresentation>>>(null);
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileError, setProfileError] = useState(false);
@@ -177,6 +181,100 @@ export default function SettingsSectionScreen() {
         title={sectionTitles[section]}
         description="Current settings and capability availability for this area."
       />
+
+      {section === 'appearance' ? (
+        <>
+          <AppText muted>
+            Choose how SpeakBuddy looks on this device. System follows your Android or browser appearance setting.
+          </AppText>
+          {appearance.status === 'loading' ? (
+            <StatePanel
+              state="loading"
+              title="Loading appearance preference"
+              description="Reading your saved theme choice from this device."
+            />
+          ) : appearance.status === 'error' ? (
+            <StatePanel
+              state="error"
+              title="Appearance preference unavailable"
+              description={appearance.errorMessage ?? 'The saved appearance preference could not be read.'}
+              actionLabel="Try again"
+              onAction={() => { void appearance.reload(); }}
+            />
+          ) : (
+            <>
+              <View style={{ gap: 12 }} accessibilityRole="radiogroup">
+                {([
+                  { value: 'system', title: 'System', description: 'Follow the device appearance', icon: 'phone-portrait-outline' },
+                  { value: 'dark', title: 'Dark', description: 'Midnight Luxe theme', icon: 'moon-outline' },
+                  { value: 'light', title: 'Light', description: 'Ivory theme', icon: 'sunny-outline' },
+                ] as const).map((option) => (
+                  <Pressable
+                    key={option.value}
+                    accessibilityRole="radio"
+                    accessibilityLabel={option.title + ' theme'}
+                    accessibilityState={{
+                      selected: appearance.preference === option.value,
+                      disabled: appearance.saving,
+                    }}
+                    accessibilityHint="Applies and saves this appearance preference on this device."
+                    disabled={appearance.saving}
+                    onPress={() => { void appearance.updatePreference(option.value); }}
+                    style={({ pressed }) => ({
+                      opacity: pressed ? 0.84 : appearance.saving ? 0.65 : 1,
+                    })}
+                  >
+                    <GlassCard
+                      style={{
+                        minHeight: 72,
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        gap: 12,
+                        borderWidth: appearance.preference === option.value ? 2 : 1,
+                        borderColor: appearance.preference === option.value ? colors.gold : colors.border,
+                      }}
+                    >
+                      <View
+                        style={{
+                          width: 44,
+                          height: 44,
+                          borderRadius: 14,
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          backgroundColor: colors.glassStrong,
+                        }}
+                      >
+                        <Ionicons name={option.icon} size={22} color={colors.gold} />
+                      </View>
+                      <View style={{ flex: 1, gap: 4 }}>
+                        <AppText variant="h3">{option.title}</AppText>
+                        <AppText variant="bodySmall" muted>{option.description}</AppText>
+                      </View>
+                      <Ionicons
+                        name={appearance.preference === option.value ? 'radio-button-on' : 'radio-button-off'}
+                        size={22}
+                        color={appearance.preference === option.value ? colors.gold : colors.tertiary}
+                      />
+                    </GlassCard>
+                  </Pressable>
+                ))}
+              </View>
+              {appearance.errorMessage ? (
+                <StatePanel
+                  state="error"
+                  title="Appearance was not changed"
+                  description={appearance.errorMessage}
+                />
+              ) : null}
+              <StatePanel
+                state="notice"
+                title="Your choice is saved on this device"
+                description="The theme applies immediately and is restored the next time you open SpeakBuddy. System follows device changes automatically."
+              />
+            </>
+          )}
+        </>
+      ) : null}
 
       {section === 'learning' ? (
         <>
