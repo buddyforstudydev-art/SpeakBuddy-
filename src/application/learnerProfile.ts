@@ -6,7 +6,7 @@ import {
   updateLearnerPreferences as saveLearnerPreferences,
   deferDiagnostic as saveDiagnosticDeferral,
 } from '@/data/learnerProfileRepository';
-import { presentLearnerProfile } from '@/data/profilePresentation';
+import { presentLearnerProfile } from './profilePresentation';
 import type { LearnerProfileState } from '@/data/learnerProfileRepository';
 
 export type { LearnerProfileState };
