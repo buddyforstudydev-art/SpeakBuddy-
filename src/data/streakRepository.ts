@@ -1,7 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { getDatabase } from './database';
-import { createApplicationError } from '../domain/applicationError';
+import { createApplicationError, type ApplicationError } from '../domain/applicationError';
 import {
   getDeviceTimeZone,
   getIsoWeekKey,
@@ -39,7 +39,7 @@ type ClaimInput = Readonly<{
 
 type ClaimStatus = 'claimed' | 'already-used' | 'activity-exists';
 
-function corruptStreakData(): Error {
+function corruptStreakData(): ApplicationError {
   return createApplicationError({
     code: 'DATABASE_CORRUPT',
     category: 'database',
