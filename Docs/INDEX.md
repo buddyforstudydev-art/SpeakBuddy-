@@ -114,3 +114,9 @@
 ## Local repository audit — 6 December 2026
 
 - `LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md` — source-level inventory and audit of the six current local learner repositories, existing CI coverage, approval gaps and remediation findings R-01–R-06. Task 03 is complete; next executable task is Task 04.
+
+
+## Backend task tracker — 7 December 2026
+- `tasks/50-task-backend-completion-tracker.md` is the authoritative six-page/50-task counter. **3/50 (6%)** completed; Page 1 is **3/8**.
+- Task 04 is TESTED by focused data-boundary workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842). Tasks 01, 03 and 04 are closed.
+- Task 05 is the active task: transaction rollback/failure-injection and OS notification/database reconciliation (audit R-05). Task 02 physical Android persistence remains DEFERRED.
