@@ -64,7 +64,7 @@ test('light theme semantic text colours meet WCAG AA on base and composited card
 
 test('nested card accent text colours meet WCAG AA on the observed scenario-card surface', () => {
   const background = '#DFDCD8';
-  for (const key of ['gold', 'tertiary', 'violet']) {
+  for (const key of ['gold', 'tertiary', 'violet', 'success']) {
     const ratio = contrastRatio(colors.light[key], background);
     assert.ok(
       meetsWcagAaTextContrast(colors.light[key], background),
