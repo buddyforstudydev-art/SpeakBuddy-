@@ -88,7 +88,7 @@
 - FE-UX-18 / BL-49 remains IN PROGRESS until Android workflow completion. Native theme lifecycle, restart and TalkBack checks remain deferred under AND-23.
 
 
-## Latest frontend status — FE-UX-18 (6 December 2026)
-- Device-local System/Dark/Light appearance preference is implemented and browser-tested; see ADR-007 and BL-49.
-- Browser workflow 47660590725 passed theme switching, explicit radio checked-state accessibility, System reload persistence and the integrated learner journey (artifact 15992193885).
-- Android workflow 47660609731 passed the registered Appearance persistence/UI tests and is at the final Gradle APK gate. AND-23 device acceptance remains deferred.
+## Latest frontend status — FE-UX-18 / FE-UX-19 (6 December 2026)
+- Device-local System/Dark/Light appearance preference is implemented and browser-tested; see ADR-007 and BL-49. Browser workflow 47661313286 passed actual rendered theme-surface checks plus selection, persistence, axe and overflow (artifact 15993355811).
+- FE-UX-19 / BL-50 now adds route-level axe and overflow checks for the remaining learner screens. Web workflow 47661891053 is running; current-head Android workflow 47661891043 is queued.
+- AND-23 OS theme, restart, TalkBack and large-font device acceptance remains deferred.
