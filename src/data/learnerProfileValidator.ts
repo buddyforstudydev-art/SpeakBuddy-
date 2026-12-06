@@ -91,11 +91,26 @@ function isNullableText(value: unknown, maxLength: number): value is string | nu
 }
 
 function isLanguageCode(value: unknown): value is string | null {
-  return value === null || (typeof value === 'string' && (value === 'other' || /^[a-z]{2,3}$/.test(value)));
+  return value === null || (
+    typeof value === 'string' &&
+    (value === 'other' || nativeLanguages.some((language) => language.code === value))
+  );
 }
 
 function isLanguageName(value: unknown): value is string | null {
   return value === null || (typeof value === 'string' && value.trim().length > 0 && value.length <= 100);
+}
+
+function isValidPersistedLanguagePair(code: unknown, name: unknown): boolean {
+  if (code === null || name === null) return code === null && name === null;
+  if (!isLanguageCode(code) || !isLanguageName(name)) return false;
+  if (code === 'other') return name.trim().length >= 2;
+
+  const option = nativeLanguages.find((language) => language.code === code);
+  return Boolean(
+    option &&
+    (option.name === name || option.name.split(' · ')[0] === name),
+  );
 }
 
 export function isPersistedLearnerProfileRow(value: unknown): value is PersistedLearnerProfileRow {
@@ -108,8 +123,7 @@ export function isPersistedLearnerProfileRow(value: unknown): value is Persisted
   if (!isNullableText(value.goal_detail, 500)) return false;
   if (!isNullableEnum(value.deadline, DEADLINES)) return false;
   if (value.daily_minutes !== null && !DAILY_MINUTES.includes(value.daily_minutes as DailyMinutes)) return false;
-  if (!isLanguageCode(value.native_language_code) || !isLanguageName(value.native_language_name)) return false;
-  if ((value.native_language_code === null) !== (value.native_language_name === null)) return false;
+  if (!isValidPersistedLanguagePair(value.native_language_code, value.native_language_name)) return false;
   if (!isNullableEnum(value.speaking_comfort, COMFORT)) return false;
   if (value.onboarding_completed !== 0 && value.onboarding_completed !== 1) return false;
   if (value.diagnostic_status !== 'not_started' && value.diagnostic_status !== 'deferred') return false;
