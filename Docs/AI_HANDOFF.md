@@ -1503,3 +1503,13 @@ The user asked to continue frontend development and delegated product/engineerin
 - Browser viewports: 390×844 and 1280×900; horizontal overflow and JS page errors are checked; editor/profile screenshots are artifacts.
 - New script blob is ready at `scripts/test-ui-smoke.mjs` and should be committed with the documentation updates. The next browser workflow is the evidence source. Do not mark BL-26 TESTED until it succeeds; no pixel-diff baseline exists.
 - Android workflow `47627855173` is on the prior source checkpoint and was last observed with 68 checks passed, Gradle APK assembly running and artifact upload pending. New commits will run the latest combined workflow.
+
+
+---
+
+# Browser SQLite verification boundary — 6 December 2026
+
+- Playwright browser smoke is limited to DB-independent Welcome/Privacy interactions, accessible controls and responsive overflow/screenshots.
+- An attempted full onboarding/profile journey navigated to the app root storage-error screen because the current Expo web SQLite runtime could not open learner data. This does not establish failure on native Android, where the source of truth is Expo SQLite on the device.
+- Profile editor data correctness remains covered by `test:profile-editing`; route/UI by `test:profile-editing-ui` and learner route registry tests. Persisted Android profile save/cancel, keyboard, restart and TalkBack remain AND-22.
+- Do not reinstate a web profile persistence E2E unless the web SQLite runtime is explicitly implemented and verified.

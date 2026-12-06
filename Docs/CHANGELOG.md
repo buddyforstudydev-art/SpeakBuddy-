@@ -275,10 +275,8 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 
 
 
-## 2026-12-06 — Playwright profile preference end-to-end smoke (verification pending)
+## 2026-12-06 — Playwright browser smoke boundary
 
-- Extended the isolated Playwright workflow to exercise Welcome, Privacy, all five onboarding answers, explicit diagnostic deferral and the local Profile route.
-- Added end-to-end edits for goal, timeline, daily routine, native language and speaking comfort; verifies that save returns to Profile with new values and preserves the Deferred diagnostic status.
-- Added a second edit/cancel path and asserts the unsaved interview goal is not present in the persisted profile.
-- Runs at 390×844 and 1280×900; checks horizontal overflow and page errors, and captures profile editor and updated profile screenshots.
-- Browser workflow result is pending; Android device acceptance remains separate.
+- Playwright remains scoped to DB-independent Welcome/Privacy interactions, accessible control names and responsive horizontal-overflow checks at phone/tablet/desktop sizes, with screenshot artifacts.
+- An attempted web onboarding/profile E2E reached the app's local learner-data storage error when the web SQLite runtime opened the database. This runtime is not accepted as evidence for persisted profile editing.
+- Profile editing remains covered by SQLite repository transaction/rollback and UI contract suites in Android CI. Full persisted onboarding/profile edit save/cancel and accessibility behavior remains an Android device/emulator gate under AND-22.

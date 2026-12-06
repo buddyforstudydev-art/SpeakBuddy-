@@ -1444,12 +1444,12 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 
 
-### Browser end-to-end acceptance supplement
+### Browser smoke boundary
 
-- [IMPLEMENTED — NOT VERIFIED] The isolated Playwright workflow exercises first launch, all five onboarding answers, explicit diagnostic deferral, persisted profile read, editing all five preference fields, save-and-return, diagnostic-status preservation, and cancel-without-save.
-- [IMPLEMENTED — NOT VERIFIED] The journey runs at 390×844 and 1280×900, checks horizontal overflow and browser runtime errors, and stores profile-editor/profile-summary screenshots.
-- [IN PROGRESS] Verify the latest browser workflow on this branch; update BL-26 only after a successful run.
-- [DEFERRED] Android keyboard, SQLite restart, Back, TalkBack and 200% font acceptance remains AND-22a–AND-22f.
+- [IMPLEMENTED — NOT VERIFIED] The separate Playwright workflow covers DB-independent Welcome/Privacy interactions, accessible control labels, browser runtime errors and horizontal overflow at phone/tablet/desktop widths; screenshots are retained as an artifact.
+- [VERIFICATION LIMIT] The current Expo web SQLite runtime returns a learner-data storage-open error when first-launch onboarding attempts to open the local DB. The browser workflow therefore does not claim to test persisted onboarding/profile editing.
+- [IMPLEMENTED — NOT VERIFIED] Profile editing is covered by SQLite repository transaction/rollback tests and UI route/contract tests in Android CI.
+- [DEFERRED] Full onboarding/profile save/cancel, SQLite persistence, Back, TalkBack and 200% font behavior must be verified on Android under AND-22a–AND-22f. Do not substitute browser smoke for this device gate.
 
 ## FE-UX-15 — Responsive vocabulary master/detail workspace
 

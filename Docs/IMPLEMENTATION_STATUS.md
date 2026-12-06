@@ -919,3 +919,10 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - It reopens the editor, changes the goal and cancels; the test asserts the unsaved value is absent from the persisted profile.
 - Runs at 390×844 and 1280×900 with horizontal-overflow and browser runtime-error checks, and captures profile-editor/profile-summary screenshots.
 - The workflow result for this expanded journey is pending; BL-26 remains IN PROGRESS until the current run succeeds. Pixel-diff baselines are not implemented.
+
+
+## Web SQLite verification boundary — 6 December 2026
+
+- Browser smoke is intentionally limited to DB-independent Welcome/Privacy interactions and responsive overflow checks.
+- Attempting to open onboarding in the web runtime displayed the app's safe local learner-data storage error. The current Expo web SQLite runtime is therefore not accepted as a persisted profile test environment.
+- Profile preference persistence remains covered by repository/application transaction and rollback tests; route/UI contracts are in Android CI. End-to-end local persistence, save/cancel, Back and accessibility remain AND-22 physical/emulator checks.
