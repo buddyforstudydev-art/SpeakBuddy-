@@ -236,6 +236,9 @@ jobs:
       - name: Appearance preference persistence and UI contract tests
         run: npm run test:appearance-settings
 
+      - name: Phase 2 Debate and Group Discussion UI preview state tests
+        run: npm run test:phase-two-preview
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 
