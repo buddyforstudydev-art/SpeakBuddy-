@@ -483,3 +483,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added `scripts/test-schema-data-dictionary.mjs` and CI command `npm run test:schema-data-dictionary` to check that the documentation remains aligned with actual migrations and repositories.
 - Focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) completed SUCCESS, all 27 steps including TypeScript, ESLint, schema parity, migration/lifecycle and local-data regression coverage.
 - Task 08 is TESTED; progress advanced to **7/50 (14%)**.
+
+
+## 2026-12-07 — Task 09 requirements reconciliation draft
+
+- Added `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md`, an implementation-aware traceability matrix across the parent product pack, curriculum, Learning System, diagnostic, content library, AI and personalization specifications, plus Phase 2 decision gates.
+- Records source authority, 29 requirement IDs, current validator/test/demo coverage, unresolved conflicts, rights/review gates and exact dependencies for canonical schema approval.
+- Explicitly does not approve a schema, CEFR word allocation, rubric threshold, model, licensing rule or content publishing policy.
+- Added `scripts/test-content-requirements-reconciliation.mjs` and focused CI registration. Workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) has not yet returned final verification; Task09 remains IN PROGRESS and the 7/50 counter is unchanged.
