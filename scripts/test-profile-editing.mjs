@@ -36,32 +36,38 @@ function loadRepository(database) {
     module,
     require: (id) => {
       if (id === './database') return { getDatabase: async () => database };
-      if (id === './learnerProfileValidator') return {
-        parsePersistedLearnerProfileRow: () => { throw new Error('Unexpected profile read'); },
-        isValidOnboardingDraft: (draft) => Boolean(
+      if (id === './learnerProfileValidator') {
+        const allowedLanguages = {
+          hi: ['Hindi', 'Hindi · हिन्दी'],
+          mr: ['Marathi', 'Marathi · मराठी'],
+        };
+        const isLanguage = (language) => {
+          if (!language || typeof language !== 'object' || Array.isArray(language)) return false;
+          const keys = Object.keys(language);
+          if (keys.length !== 2 || !keys.includes('code') || !keys.includes('name')) return false;
+          if (typeof language.code !== 'string' || typeof language.name !== 'string') return false;
+          if (language.name.trim().length < 2 || language.name.length > 100) return false;
+          return language.code === 'other' || Boolean(allowedLanguages[language.code]?.includes(language.name));
+        };
+        const isValidDraft = (draft) => Boolean(
           draft && typeof draft === 'object' && !Array.isArray(draft) &&
           Object.keys(draft).length === 6 &&
           ['everyday', 'education', 'interviews', 'work', 'fluency', 'other'].includes(draft.goal) &&
           typeof draft.goalDetail === 'string' && draft.goalDetail.length <= 500 &&
           ['asap', 'one_month', 'three_months', 'six_months', 'none'].includes(draft.deadline) &&
           [5, 10, 15, 20, 30].includes(draft.dailyMinutes) &&
-          draft.nativeLanguage && ['hi', 'mr', 'other'].includes(draft.nativeLanguage.code) &&
-          typeof draft.nativeLanguage.name === 'string' && draft.nativeLanguage.name.trim().length >= 2 &&
-          draft.nativeLanguage.name.length <= 100 &&
+          isLanguage(draft.nativeLanguage) &&
           ['not_speaking', 'words_only', 'simple_sentences', 'short_conversation', 'hesitant', 'comfortable'].includes(draft.speakingComfort)
-        ),
-        isCompleteOnboardingDraft: (draft) => Boolean(
-          draft && typeof draft === 'object' &&
-          ['everyday', 'education', 'interviews', 'work', 'fluency', 'other'].includes(draft.goal) &&
-          typeof draft.goalDetail === 'string' && draft.goalDetail.length <= 500 &&
-          ['asap', 'one_month', 'three_months', 'six_months', 'none'].includes(draft.deadline) &&
-          [5, 10, 15, 20, 30].includes(draft.dailyMinutes) &&
-          draft.nativeLanguage && ['hi', 'mr', 'other'].includes(draft.nativeLanguage.code) &&
-          typeof draft.nativeLanguage.name === 'string' && draft.nativeLanguage.name.trim().length >= 2 &&
-          draft.nativeLanguage.name.length <= 100 &&
-          ['not_speaking', 'words_only', 'simple_sentences', 'short_conversation', 'hesitant', 'comfortable'].includes(draft.speakingComfort)
-        ),
-      };
+        );
+        return {
+          parsePersistedLearnerProfileRow: () => { throw new Error('Unexpected profile read'); },
+          isValidOnboardingDraft: isValidDraft,
+          isCompleteOnboardingDraft: (draft) => Boolean(
+            isValidDraft(draft) && draft.goal && draft.deadline && draft.dailyMinutes &&
+            draft.nativeLanguage && draft.speakingComfort
+          ),
+        };
+      }
       if (id === '../domain/applicationError') return { createApplicationError: (descriptor) => ({ ...descriptor }) };
       if (id === './onboarding') {
         return {
