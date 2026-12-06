@@ -951,3 +951,10 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Browser workflow [47635194308](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47635194308) completed SUCCESS; screenshot artifact 15980893471.
 - Android workflow 47635204338 has passed the design-token contrast regression and is completing the native build gate.
 - This is automated web-DOM coverage only. Android TalkBack, 200% text scale, focus/keyboard behavior and physical-device acceptance remain open.
+
+## FE-UX-16 shared accessibility contract expansion — 6 December 2026
+
+- Added source-level regression checks for scalable heading semantics, named buttons and disabled/busy states, 48dp minimum button heights, radio selection semantics, progressbar values, live/busy state announcements, keyboard-aware scrolling and explicit accessibility labels for the five learner tabs.
+- Expanded browser axe and overflow scans to the opened Welcome explainer state at 360/768/1280px. Browser workflow 47637106329 passed.
+- The shared accessibility contract step passed in Android workflow 47637173411. Final APK assembly was still in progress at the last status check.
+- FE-UX-16/BL-47 remain pending full Android workflow success. Native TalkBack, 200% text scale, keyboard/focus and device acceptance remain deferred.
