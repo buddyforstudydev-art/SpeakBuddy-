@@ -126,3 +126,9 @@
 - Canonical tracker `tasks/50-task-backend-completion-tracker.md`: **4/50 (8%)**, Page 1 **4/8**.
 - Task 05 transaction rollback and reminder/SQLite reconciliation passed focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698), 22/22 steps.
 - Task 06 is next: database initialization concurrency, failed-open cleanup and close/reopen lifecycle. Task 02 physical Android restart remains deferred.
+
+
+## Backend task tracker — Task 06 complete — 7 December 2026
+- Canonical six-page tracker: **5/50 (10%)**, Page 1 **5/8**.
+- Task 06 database initialization/close-reopen lifecycle tests passed focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500), 23/23 steps.
+- Task 07 is active: audit application/domain/data boundaries and storage error mapping, including bounded learner history/export (R-03) and strict streak timestamps (R-04).
