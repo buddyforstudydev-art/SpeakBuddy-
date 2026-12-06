@@ -60,7 +60,8 @@ test('shared primary and choice controls expose accessible semantics and practic
   assert.ok(buttonSizes.large.minHeight >= 48);
   assert.ok(buttonSizes.compact.minHeight >= 48);
   assert.match(optionSource, /accessibilityRole="radio"/);
-  assert.match(optionSource, /accessibilityState=\{\{ selected, disabled \}\}/);
+  assert.match(optionSource, /aria-checked=\{selected\}/);
+  assert.match(optionSource, /accessibilityState=\{\{ checked: selected, selected, disabled \}\}/);
   assert.match(optionSource, /minHeight: 64/);
   assert.match(sectionSource, /minHeight: 44/);
   assert.match(sectionSource, /minWidth: 44/);
