@@ -242,7 +242,7 @@ The entire SQL sequence runs in one `withTransactionAsync` transaction. An inter
 - `scripts/test-database-migrations.mjs` — schema/migration acceptance.
 - `scripts/test-database-lifecycle.mjs` — initialization failure, cleanup, cache retry and close/reopen acceptance.
 - `scripts/test-local-learner-data.mjs` — export allowlist and transactional deletion acceptance.
-- The current export is one complete JSON share action with a 2,000,000-character budget. The implementation consumes the full attempt cursor and fails without returning partial JSON if the limit is exceeded or cursor iteration fails. It does not silently omit records.
+- The current export is one complete JSON share action with a 2,000,000-character budget. The implementation consumes the full attempt cursor and fails without returning partial JSON if the limit is exceeded or cursor iteration fails. It does not silently omit records. No partial JSON is ever returned.
 - `Docs/DECISIONS/ADR-004-local-learner-data-export-and-deletion.md` — accepted current MVP data export/deletion scope.
 - `Docs/DECISIONS/ADR-007-device-local-appearance-preference.md` — accepted current MVP separation of appearance preference from learner progress.
 
