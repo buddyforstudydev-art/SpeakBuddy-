@@ -233,6 +233,9 @@ jobs:
       - name: Execute SQLite schema migrations against an in-memory database
         run: npm run test:database-migrations
 
+      - name: Appearance preference persistence and UI contract tests
+        run: npm run test:appearance-settings
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 
