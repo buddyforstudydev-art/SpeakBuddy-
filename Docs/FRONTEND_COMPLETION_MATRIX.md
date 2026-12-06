@@ -425,3 +425,9 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - Browser workflow 47662487019 validates the route audit after these corrections. Android workflow 47662490934 includes the theme and accessibility contract regressions and full APK packaging. Await final results before closing FE-UX-19.
 
 - Pack Manager success-label contrast and Daily Reminder switch checked-state defects were corrected after earlier route runs. The final route-matrix run is green; no axe rule was disabled.
+
+### FE-UX-19 interaction verification — Grammar radio group
+
+- [IMPLEMENTED — NOT VERIFIED] The browser smoke now checks actual selection behavior after the Grammar route passes axe/overflow: three options begin with `aria-checked=false`; selecting option two must yield `false/true/false` and exactly one checked radio.
+- Browser workflow 47664391334 is validating this new interaction alongside the full route matrix.
+- Android workflow 47664391305 is the current native build gate; the prior 47663164954 was cancelled before APK upload.
