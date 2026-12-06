@@ -113,7 +113,8 @@ function addDays(localDate: string, offset: number): string {
 }
 
 function assertActivityRecord(value: StreakActivityRecord): void {
-  if (!value || !IDENTIFIER_PATTERN.test(value.eventId) || !IDENTIFIER_PATTERN.test(value.sourceId)) {
+  if (!value || typeof value.eventId !== 'string' || !IDENTIFIER_PATTERN.test(value.eventId) ||
+      typeof value.sourceId !== 'string' || !IDENTIFIER_PATTERN.test(value.sourceId)) {
     throw new Error('Streak activity identifiers are invalid.');
   }
   if (!isValidDateKey(value.localDate) || !isValidTimeZone(value.timeZone)) {
@@ -176,6 +177,11 @@ export function buildStreakSummary(input: {
     }
     restDates.add(restDay.localDate);
     restWeeks.add(restDay.isoWeek);
+  }
+  for (const restDay of input.restDays) {
+    if (!activityDates.has(addDays(restDay.localDate, -1))) {
+      throw new Error('A protected rest day must immediately follow a real practice day.');
+    }
   }
 
   const coveredDates = new Set([...activityDates, ...restDates]);
