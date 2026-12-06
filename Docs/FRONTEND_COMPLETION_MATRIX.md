@@ -428,6 +428,5 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 
 ### FE-UX-19 interaction verification — Grammar radio group
 
-- [IMPLEMENTED — NOT VERIFIED] The browser smoke now checks actual selection behavior after the Grammar route passes axe/overflow: three options begin with `aria-checked=false`; selecting option two must yield `false/true/false` and exactly one checked radio.
-- Browser workflow 47664391334 is validating this new interaction alongside the full route matrix.
-- Android workflow 47664391305 is the current native build gate; the prior 47663164954 was cancelled before APK upload.
+- [TESTED — BROWSER] Workflow 47664391334 completed SUCCESS (12/12 steps) on commit `eaa2927443227e57978df932e56d412cf6d5406b`. All three Grammar radios began unchecked; selecting option two changed the state to `false/true/false`; exactly one checked radio was exposed. The full route matrix also passed. Artifact 15994166968.
+- [IN PROGRESS — ANDROID CI] Workflow 47664391305 is the current native build gate; the prior 47663164954 was cancelled before APK upload.
