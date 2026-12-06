@@ -29,7 +29,7 @@ function loadRepository(database) {
   });
   const moduleContext = { exports: {} };
   const fakeDatabase = {
-    getFirstAsync: async (sql, ...parameters) => database.prepare(sql).get(...parameters),
+    getFirstAsync: async (sql, ...parameters) => database.prepare(sql).get(...parameters) ?? null,
     withTransactionAsync: async (operation) => {
       database.exec('BEGIN IMMEDIATE;');
       try {
