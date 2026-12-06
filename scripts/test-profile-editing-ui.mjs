@@ -33,6 +33,6 @@ test('preference editor covers every saved onboarding dimension', () => {
   assert.match(edit, /Save preferences/);
   assert.match(edit, /Cancel editing preferences/);
   assert.match(edit, /Clear language search/);
-  assert.match(edit, /does not change a diagnostic result/);
+  assert.match(edit, /do not change a diagnostic result/);
   assert.match(edit, /generate a new learning plan/);
 });
