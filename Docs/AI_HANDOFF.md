@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-06 (latest verified CI: 47547477986)
+Updated: 2026-12-06 (latest browser E2E: 47658076938; Android APK gate: 47658089787)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -1547,3 +1547,17 @@ The user asked to continue frontend development and delegated product/engineerin
 - Android workflow 47637173411 passed the shared accessibility contract step (step 53). The native APK build gate is still running; verify its final result before marking FE-UX-16/BL-47 TESTED.
 - Accessibility coverage is still bounded: Welcome and Privacy browser states plus shared component source contracts. Do not claim app-wide WCAG conformance. Android TalkBack, focus, 200% text scale, keyboard and physical-device checks remain open.
 - Continue on feat/android-frontend-foundation only; do not merge, deploy or switch branches.
+
+---
+
+# Authoritative continuation update — NativeWind, SQLite and first-launch E2E (6 December 2026)
+
+- Continue on `feat/android-frontend-foundation`; no merge, deploy or branch switch is authorized.
+- NativeWind's web color-scheme error is fixed by class-based dark mode in `tailwind.config.js`. `test:nativewind-theme-config` is registered in Android foundation CI.
+- SQLite v3 reminder schema syntax is fixed. `test:database-migrations` executes the current table/index DDL against Node SQLite and validates the expected schema; the focused CI step passed.
+- Root navigation previously unmounted the Expo Router Stack while learner access was loading. The root now keeps the Stack mounted behind an opaque blocking overlay, avoiding route reset to Welcome during Privacy → Onboarding.
+- Privacy → Onboarding and Onboarding → Diagnostic use structured path/params objects. Profile refreshes when it regains focus after editing.
+- Browser workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47658076938) completed SUCCESS. It exercised the complete first-launch journey, five learner tabs, profile edit/save/return and cancel-without-save. Screenshot artifact: `speakbuddy-web-ui-smoke`, ID `15991590588`, expires 13 December 2026 14:00:08 UTC.
+- Android workflow 47658089787 has passed configuration/type/lint/regression and Android/web bundle gates, plus native Prebuild and speech-module autolinking. At this update, Gradle debug APK assembly is still in progress; verify run and artifact before marking native CI complete.
+- Browser E2E proves local persistence in one web browser session only. Android force-stop/restart, native migrations, TalkBack, hardware Back, keyboard/focus, notifications, share/delete and 200% text size still require Android device acceptance.
+- Next: verify Android workflow 47658089787 final conclusion and APK artifact; if successful, record exact artifact ID/size/expiry in task/backlog/status/README/handoff. Then continue the next major learner frontend acceptance slice without adding inactive speech/AI or unapproved curriculum.
