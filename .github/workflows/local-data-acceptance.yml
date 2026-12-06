@@ -10,6 +10,9 @@ on:
       - "src/data/appearanceSettingsRepository.ts"
       - "src/data/onboarding.ts"
       - "src/domain/applicationError.ts"
+      - "src/domain/streaks.ts"
+      - "src/application/learnerProfile.ts"
+      - "src/application/profilePresentation.ts"
       - "src/application/localReminders.ts"
       - "src/application/localLearnerData.ts"
       - "src/data/localLearnerDataRepository.ts"
@@ -29,6 +32,10 @@ on:
       - "scripts/test-streaks.mjs"
       - "scripts/test-lesson-attempt-lifecycle.mjs"
       - "scripts/test-lesson-attempt-repository.mjs"
+      - "scripts/test-presentation-boundary.mjs"
+      - "scripts/test-profile-presentation.mjs"
+      - "app/(tabs)/progress.tsx"
+      - "app/settings/[section].tsx"
       - "package.json"
       - "package-lock.json"
       - ".github/workflows/local-data-acceptance.yml"
@@ -103,3 +110,12 @@ jobs:
 
       - name: Lesson attempt repository transaction tests
         run: npm run test:lesson-attempt-repository
+
+      - name: Application/presentation/domain boundary tests
+        run: npm run test:presentation-boundary
+
+      - name: Profile presentation application mapper tests
+        run: npm run test:profile-presentation
+
+      - name: Async resource error normalization and retry policy tests
+        run: npm run test:async-resource-recovery
