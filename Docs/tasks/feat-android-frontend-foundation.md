@@ -1548,7 +1548,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 3. [IMPLEMENTED] Verify the provider is mounted at the root, applies the saved preference and uses System as the load-error fallback.
 4. [IMPLEMENTED] Verify the three Settings choices expose radio semantics and explicit checked state.
 5. [TESTED — BROWSER] Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725), including axe, choice changes, checked-state updates and reload persistence after the explicit `aria-checked` correction.
-6. [IN PROGRESS — ANDROID] Current-head Android foundation workflow [47661313360](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661313360) must pass TypeScript, ESLint, the full registered regression suite including test:appearance-settings, Android/web exports, Prebuild, native module autolinking, Gradle APK assembly and artifact upload. Previous run 47660609731 used an earlier source head.
+6. [IN PROGRESS — ANDROID] Current source/theme test foundation workflow [47662213790](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47662213790) is validating TypeScript, ESLint, all registered regressions including test:appearance-settings and the nested-violet theme contrast check, Android/web exports, Prebuild, native module autolinking, Gradle APK assembly and artifact upload.
 7. [NOT STARTED] Record the latest Android workflow conclusion and APK artifact metadata; mark FE-UX-18 TESTED at automated-CI scope only if the current-head run succeeds.
 8. [DEFERRED] Validate on Android hardware/emulator: System follows OS theme changes, Light and Dark override System, selection survives a force-stop/restart and TalkBack announces the group and checked option.
 
@@ -1561,7 +1561,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - A failed save leaves the previously saved choice in place and reports that the change did not complete.
 - The choice is stored separately from learner data and is not removed by the learner-data deletion flow.
 - The three choices are exposed as one radio group with a single checked option, accessible names and visible focus/selected feedback.
-- [TESTED — BROWSER] Workflow 47660590725 passed the learner journey, axe check, Dark/Light/System selection, checked-state updates, System reload persistence and overflow checks. Repository automation covers persistence for all three allowed enum values.
+- [TESTED — BROWSER] Workflow 47661313286 passed the learner journey, axe check, Dark/Light/System selection, checked-state updates, actual rendered theme-surface assertions, System reload persistence and overflow checks. Repository automation covers persistence for all three allowed enum values.
 - No backend, account, sync, telemetry or cloud preference service is introduced.
 - CI/APK success does not count as Android hardware, TalkBack or OS-theme lifecycle acceptance.
 
@@ -1603,7 +1603,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 6. [NOT STARTED] Audit Settings → Learning, Audio, Accessibility, Privacy, Storage and About in addition to the Appearance page already covered by FE-UX-18.
 7. [NOT STARTED] Run representative wide-window checks (768dp and 1280dp) for Path, Lesson Player, Grammar, Words, Progress, and Settings; keep all route checks at the 390dp phone baseline.
 8. [IMPLEMENTED — NOT VERIFIED] Correct the reproduced Role-play light-theme violet text contrast issue through the shared token; add a nested-card violet WCAG AA regression. Keep axe rules intact and inspect subsequent route findings before further changes.
-9. [IN PROGRESS] Browser workflow 47662206071 is re-running the full route matrix with the corrected token. Android workflow 47662213790 is running the focused theme contrast suite and full native build on the latest source/test head. Record browser and native results separately.
+9. [IN PROGRESS] Browser workflow [47662206071](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47662206071) is re-running the full route matrix with the corrected token. Android workflow [47662213790](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47662213790) is running the focused theme contrast suite and full native build on the latest source/test head. Record browser and native results separately.
 10. [DEFERRED] Physical Android TalkBack, keyboard, 200% font scale, tablet/foldable and hardware Back acceptance remains in the existing AND-01–AND-23 gates.
 
 ### Acceptance criteria
