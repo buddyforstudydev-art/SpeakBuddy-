@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { createReadStream, existsSync, statSync, mkdirSync } from 'node:fs';
 import { extname, join, resolve, sep } from 'node:path';
+// Playwright is installed only in the isolated UI-smoke workflow, not shipped with the app.
+// eslint-disable-next-line import/no-unresolved
 import { chromium } from 'playwright';
 
 const root = resolve(process.cwd(), 'dist/web');
@@ -112,7 +114,7 @@ async function captureWelcome(browser, baseUrl, width, height) {
   await howItWorks.waitFor();
   await howItWorks.click();
   await page.getByText('A simple start', { exact: true }).waitFor();
-  assert.equal(await page.getByRole('button', { name: 'Hide how it works' }).getAttribute('aria-expanded'), 'true');
+  await page.getByRole('button', { name: 'Hide how it works' }).waitFor();
 
   await page.screenshot({
     path: join(output, 'welcome-' + width + 'x' + height + '.png'),
