@@ -33,7 +33,11 @@ The learner tabs now contain deterministic frontend preview experiences for Toda
 
 Use an Expo development build for native AI modules. Expo Go is not the target runtime for native speech/model integration.
 
-## Current frontend implementation boundary\n\nThe learner UI is being implemented on `feat/android-frontend-foundation`. Sample lesson, vocabulary and conversation screens are deterministic demonstrations. They do not invoke the microphone, generate AI replies, calculate mastery or alter learner progress. See `Docs/IMPLEMENTATION_STATUS.md` and `Docs/tasks/feat-android-frontend-foundation.md` for the verified implementation and remaining device gates.\n\n## Native Android development
+## Current frontend implementation boundary
+
+The learner UI is being implemented on `feat/android-frontend-foundation`. Sample lesson, vocabulary and conversation screens are deterministic demonstrations. They do not invoke the microphone, generate AI replies, calculate mastery or alter learner progress. See `Docs/IMPLEMENTATION_STATUS.md` and `Docs/tasks/feat-android-frontend-foundation.md` for the verified implementation and remaining device gates.
+
+## Native Android development
 
 The repository uses Expo Continuous Native Generation. The `android/` and `ios/` folders are generated and ignored by Git; the tracked source of truth is `app.json`, Expo plugins and local native modules under `modules/`.
 
@@ -62,7 +66,7 @@ Read Docs/AI_HANDOFF.md and Docs/IMPLEMENTATION_STATUS.md first, then follow Doc
 - The MVP is local-first; SQLite is the intended source of truth.
 - No mandatory account, cloud AI or cloud sync is introduced by the current implementation.
 - SQLCipher/encryption-at-rest is not enabled or claimed.
-- Admin, iOS parity and Phase 2/3 experiences are outside the current MVP work.
+- Admin, iOS parity and production Phase 2/3 experiences are outside the current MVP. Debate and Group Discussion have text-only UI prototypes, but their live AI, reviewed content and assessment dependencies are not integrated.
 
 
 ## Isolated AI Runtime Lab
@@ -162,3 +166,10 @@ The Android foundation build [47663164954](https://github.com/buddyforstudydev-a
 Browser workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) passed 12/12 steps on commit `eaa2927443227e57978df932e56d412cf6d5406b`. It verified the Grammar radio group starts with all options unchecked, selecting option two makes it the only checked option, and the full 23-route plus six wide-route acceptance matrix remains green. Artifact: `speakbuddy-web-ui-smoke` ID `15994166968`.
 
 Current Android workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is passing the regression suite, exports, Prebuild and native module autolinking. Gradle APK assembly and upload are pending. The previous Android run 47663164954 was cancelled before upload.
+
+
+## Latest automated frontend verification — 6 December 2026
+
+The learner frontend through FE-UX-20 passed its browser and Android CI gates. Android workflow [47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021) completed 78 steps successfully and uploaded the `speakbuddy-android-debug` artifact (ID 15996204278; 59,667,029 bytes). Browser workflow [47668615698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668615698) passed the Debate and Group Discussion text-only UI journeys and accessibility/responsive checks (artifact 15995532854).
+
+The APK has not been accepted on a physical device. TalkBack, 200% font scale, SQLite restart, notification delivery, microphone hardware and privacy inspection remain device gates. The production speech/AI stack, diagnostic placement, reviewed learning content, adaptive plan and production Debate/GD remain unimplemented or gated by approvals. Current details: `Docs/FRONTEND_COMPLETION_MATRIX.md` and `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
