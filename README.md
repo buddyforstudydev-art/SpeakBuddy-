@@ -14,7 +14,7 @@ The active implementation branch is feat/android-frontend-foundation. The reposi
 
 The first-run welcome, privacy notice and five-answer onboarding are implemented with local SQLite draft persistence. A diagnostic briefing is present, but the offline speech engine and scoring pipeline are not connected; the app does not yet run the spoken assessment or assign a placement level.
 
-The learner tabs now contain deterministic frontend preview experiences for Today, Path, Plan, lesson detail and six activity types, Free Talk and Role-play, Grammar in Use, truthful Listening and Pronunciation readiness screens, a sample vocabulary review journey, sample vocabulary search/detail, evidence-aware Progress, local Profile and Settings, plus an availability-only Pack Manager. These screens are not equivalent to production learning engines: lesson attempts are not persisted, sample responses are not scored, vocabulary review is not scheduled, and no diagnostic placement or AI speech inference is connected.
+The learner tabs now contain deterministic frontend preview experiences for Today, Path, Plan, lesson detail and six activity types, Free Talk and Role-play, Grammar in Use, truthful Listening and Pronunciation readiness screens, a sample vocabulary review journey, sample vocabulary search/detail, evidence-aware Progress, local Profile and Settings, plus an availability-only Pack Manager. These screens are not equivalent to production learning engines: lesson preview attempts now persist local lifecycle/checkpoint state, but sample responses are not scored, vocabulary review is not scheduled, and no diagnostic placement or AI speech inference is connected.
 
 ## Requirements
 
@@ -84,7 +84,7 @@ Use an Android development build, not Expo Go. The current lab increment reads p
 
 ## Frontend implementation status — 4 December 2026
 
-The current learner UI implementation is on feat/android-frontend-foundation, not the default branch. It includes deterministic preview flows across the five learner tabs, a read-only local profile, grouped Settings and an availability-only Pack Manager. Sample lesson, vocabulary and conversation interactions are not real speech assessment or production learning progress.
+The current learner UI implementation is on feat/android-frontend-foundation, not the default branch. It includes deterministic preview flows across the five learner tabs, an editable device-local Profile, grouped Settings with persisted System/Dark/Light appearance choices and an availability-only Pack Manager. Sample lesson, vocabulary and conversation interactions are not real speech assessment or production learning progress.
 
 The latest combined automated workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47345313357 completed successfully. TypeScript, ESLint, FE-UX-01–05 contracts, regression suites, Android/web exports, Expo Prebuild, native autolinking and Gradle APK assembly passed. It uploaded speakbuddy-android-debug (58,903,665 bytes). Physical-device/TalkBack acceptance is deferred.
 
@@ -140,3 +140,7 @@ The frontend now has source-level contracts for the shared text, button, choice,
 The feature branch now uses class-based NativeWind dark mode, a corrected SQLite v3 reminder migration, structured first-launch route parameters and a mounted router stack during protected-route checks. The Profile screen reloads saved preferences when returning from the editor.
 
 Browser workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47658076938) passed the complete browser-session learner journey, including onboarding, diagnostic deferral, the five tabs and profile save/cancel; screenshot artifact 15991590588. This is not a substitute for native Android SQLite restart, TalkBack, notifications, hardware Back or physical-device acceptance. Android workflow 47658089787 passed its registered checks and is at the final APK assembly gate.
+
+## Device-local appearance preference — 6 December 2026
+
+Settings → Appearance now supports System, Dark and Light. The selected value is stored in a separate SQLite v5 app-preference row, applied through the root NativeWind provider and kept independent of learner progress/data deletion. Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) passed the integrated appearance journey and accessibility checks. Android workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) is still completing Gradle APK assembly; Android OS theme, restart, TalkBack and large-font checks remain deferred under AND-23.
