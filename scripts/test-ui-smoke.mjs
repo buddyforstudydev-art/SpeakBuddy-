@@ -5,6 +5,7 @@ import { extname, join, resolve, sep } from 'node:path';
 // Playwright is installed only in the isolated UI-smoke workflow, not shipped with the app.
 // eslint-disable-next-line import/no-unresolved
 import { chromium } from 'playwright';
+import AxeBuilder from '@axe-core/playwright';
 
 const root = resolve(process.cwd(), 'dist/web');
 const output = resolve(process.cwd(), 'artifacts/ui-smoke');
@@ -90,6 +91,19 @@ function close(target) {
   });
 }
 
+async function assertAccessible(page, label) {
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze();
+  const details = results.violations.map((violation) => ({
+    id: violation.id,
+    impact: violation.impact,
+    help: violation.help,
+    nodes: violation.nodes.map((node) => ({ target: node.target, summary: node.failureSummary })),
+  }));
+  assert.equal(details.length, 0, label + ' accessibility violations: ' + JSON.stringify(details));
+}
+
 async function assertNoHorizontalOverflow(page, label) {
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
@@ -109,6 +123,7 @@ async function captureWelcome(browser, baseUrl, width, height) {
   await page.goto(baseUrl + '/welcome', { waitUntil: 'networkidle', timeout: 45000 });
   await page.getByText('Build confidence, one conversation at a time.').waitFor({ timeout: 15000 });
   await assertNoHorizontalOverflow(page, 'Welcome at ' + width + 'px');
+  await assertAccessible(page, 'Welcome at ' + width + 'px');
 
   const howItWorks = page.getByRole('button', { name: 'How SpeakBuddy works' });
   await howItWorks.waitFor();
@@ -139,6 +154,7 @@ async function testPrivacyJourney(browser, baseUrl, width, height) {
   await review.click();
   await page.getByText('What this means in practice', { exact: true }).waitFor();
   await assertNoHorizontalOverflow(page, 'Expanded privacy notice at ' + width + 'px');
+  await assertAccessible(page, 'Expanded privacy notice at ' + width + 'px');
   await page.screenshot({
     path: join(output, 'privacy-' + width + 'x' + height + '.png'),
     fullPage: true,
@@ -160,7 +176,7 @@ async function main() {
     await captureWelcome(browser, baseUrl, 1280, 900);
     await testPrivacyJourney(browser, baseUrl, 390, 844);
     await testPrivacyJourney(browser, baseUrl, 1280, 900);
-    console.log('UI smoke passed: DB-independent Welcome/Privacy journeys, accessible controls and responsive overflow checks.');
+    console.log('UI smoke passed: DB-independent Welcome/Privacy journeys, axe WCAG 2.2 AA scans, accessible controls and responsive overflow checks.');
     console.log('Screenshots: ' + output);
   } finally {
     await browser.close();

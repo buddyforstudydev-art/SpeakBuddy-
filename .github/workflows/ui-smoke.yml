@@ -54,7 +54,7 @@ jobs:
         run: npx expo export --platform web --output-dir dist/web
 
       - name: Install pinned browser runner without modifying the project lockfile
-        run: npm install --no-save --package-lock=false playwright@1.65.2
+        run: npm install --no-save --package-lock=false playwright@1.65.2 @axe-core/playwright@4.11.0
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
