@@ -1576,3 +1576,47 @@ The user asked to continue frontend development and delegated product/engineerin
 - Android workflow 47660609731 has passed TypeScript, ESLint, configured regressions, Android/web bundle exports, Prebuild and speech native-module autolinking. Gradle debug APK assembly/upload is still the final automated gate; record exact artifact metadata after completion.
 - ADR-007 records the preference contract. Android OS-theme following, overrides across system setting changes, force-stop/restart persistence and TalkBack remain deferred under AND-23.
 - Next: confirm 47660609731 final conclusion/artifact, then proceed with the next coherent learner frontend task. Do not claim production speech AI/curriculum/diagnostic functionality.
+
+---
+
+# Authoritative continuation update — FE-UX-18 verification and FE-UX-19 route audit (6 December 2026)
+
+## Repository and branch
+
+- Repository: `buddyforstudydev-art/SpeakBuddy-`.
+- Continue only on `feat/android-frontend-foundation`; the default `main` branch remains untouched. Do not merge, deploy or switch branches without approval.
+- The latest application/test change before this handoff update is `b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0` (`test(a11y): audit remaining learner routes in browser`). It changes the browser smoke test; no application source behavior was changed by this commit.
+- Current stack remains Expo SDK 54, React Native 0.81.5, TypeScript, Expo Router, NativeWind class-based theming and local SQLite.
+
+## FE-UX-18 — System / Dark / Light preference
+
+- The feature is implemented: SQLite schema v5 stores `system`, `light` or `dark` in the separate app-level `local_appearance_settings` row. Missing row defaults to System. Learner-data deletion preserves this setting.
+- ADR-007 is accepted for the current local MVP. Root `AppearancePreferenceProvider` uses NativeWind's public color-scheme API. Settings exposes one labelled radio group with explicit `aria-checked`.
+- Browser workflow [47661313286](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661313286) completed SUCCESS on commit `220e9fbd3a868217e651edebf43f048811cf6233`. It verifies all three choices, selected state, rendered dark/light/System background surfaces, System reload persistence, axe and overflow. Screenshot artifact `speakbuddy-web-ui-smoke`, ID `15993355811`, 1,027,184 bytes, expires 13 December 2026 at 14:33:00 UTC.
+- Current-head Android workflow [47661891043](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891043) is required for the full native build/artifact gate. Do not mark FE-UX-18 fully TESTED until it succeeds.
+- Native Android System-theme changes, explicit overrides, force-stop/restart persistence, TalkBack and 200% font-scale acceptance remain DEFERRED under AND-23.
+
+## FE-UX-19 — Route-level browser accessibility and responsive acceptance
+
+- Task checklist: `Docs/tasks/feat-android-frontend-foundation.md`, section FE-UX-19. Backlog: BL-50.
+- Audit identified that the existing browser journey covers Welcome/Privacy, onboarding/diagnostic deferral, five tabs, Profile save/cancel and Appearance, but does not individually axe-scan every detailed learner route.
+- Commit `b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0` adds a route-audit helper to `scripts/test-ui-smoke.mjs`.
+- Phone baseline matrix: 23 routes spanning Path, Plan, Lesson detail/player/summary, Free Talk, Role-play, conversation session/summary, Grammar, Listening, Pronunciation, Word detail, Vocabulary review, skill detail, Reminders, Pack Manager and six Settings sections.
+- Wide-window matrix: Path, Lesson Player, Grammar, Words, Progress and Learning Settings at 768×1024 and 1280×900.
+- Each route asserts a rendered heading, no horizontal overflow, no runtime exception and axe WCAG 2.2 A/AA. Failure output includes route/viewport, visible text, runtime details and a screenshot. Do not weaken rules or hide inaccessible elements if a violation is found.
+- Browser workflow [47661891053](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891053) and Android workflow [47661891043](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891043) are running/queued on the current application/test head `b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0`. Their final results are not yet verified in this handoff.
+- Next exact task: inspect the result of browser run 47661891053. Fix only the reproducible route-level accessibility/layout failures reported by the run, add a focused regression assertion for each correction, and rerun CI. Then verify the full Android workflow and APK artifact.
+
+## Tracking snapshot
+
+- Roadmap backlog: 50 entries — 18 TESTED, 5 IN PROGRESS, 11 DEFERRED, 6 BLOCKED, 9 NOT STARTED, and 1 TESTED — BROWSER E2E SCOPE. Status counts do not turn device-only work into CI-complete work.
+- FE-UX-18 / BL-49: IN PROGRESS pending current-head Android CI; AND-23 remains DEFERRED.
+- FE-UX-19 / BL-50: IN PROGRESS; browser and Android workflows above are pending.
+- No test is marked passed without an executed workflow. No native device acceptance is inferred from web/CI success.
+
+## Product and architecture guardrails
+
+- Preserve deterministic local preview data and truthfully label scripted/unavailable capabilities.
+- Do not claim the diagnostic assigns CEFR placement, or that practice produces validated assessment evidence.
+- No production STT, VAD, LLM, TTS, pronunciation scoring, cloud backend, mandatory authentication, cloud sync, audio uploading or telemetry has been introduced.
+- Continue updating source ↔ tests ↔ docs ↔ task checklist ↔ commits. Do not restart completed onboarding, tab, profile or FE-UX-01–18 work.
