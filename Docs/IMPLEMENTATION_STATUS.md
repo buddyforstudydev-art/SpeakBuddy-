@@ -1089,3 +1089,8 @@ Physical Android acceptance remains deferred under AND-01–AND-23. The next sou
 - Appearance preference writes now return `VALIDATION_FAILED` for invalid input. Malformed or extended persisted projections return `DATABASE_CORRUPT` with settings-safe context. Corrupt values are not overwritten.
 - Latest Android workflow [47686545781](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47686545781): TypeScript, ESLint, all registered regression suites through appearance persistence/corruption, Android and web exports, Expo Prebuild, and native speech-module autolinking have passed. **Gradle debug APK assembly remains in progress; do not mark Task 04 TESTED until the workflow's final conclusion and artifact step are confirmed.**
 - Tracker remains **2/50**; Task 04 is IN PROGRESS. Task 02 remains DEFERRED for physical Android SQLite restart acceptance.
+
+
+### Task 04 verification refresh — 7 December 2026
+
+Workflow 47686545781 passed targeted tests and platform exports but remained stuck at Gradle APK assembly without artifact upload. CI command now includes `--console=plain --stacktrace` (commit `ce5d776214003fb80865bd8c36403a67bd046a01`); replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is running. Task 04 remains IN PROGRESS and is not included in the 2/50 counter until the replacement workflow and APK artifact are confirmed.
