@@ -33,12 +33,13 @@ function compileModule(path, dependencies = {}) {
   return module.exports;
 }
 
+const onboarding = compileModule('src/data/onboarding.ts');
 const applicationError = {
   createApplicationError: (descriptor) => ({ ...descriptor }),
 };
 const validator = compileModule('src/data/learnerProfileValidator.ts', {
   '../domain/applicationError': applicationError,
-  './onboarding': {},
+  './onboarding': onboarding,
 });
 
 function createDatabase(row) {
@@ -62,15 +63,131 @@ function createDatabase(row) {
 function createRepository(database) {
   const repositoryModule = compileModule('src/data/learnerProfileRepository.ts', {
     './database': { getDatabase: async () => database },
-    './onboarding': { isOnboardingDraftComplete: (draft) => Boolean(
-      draft.goal && draft.deadline && draft.dailyMinutes &&
-      draft.nativeLanguage?.code && draft.nativeLanguage.name.trim() &&
-      draft.speakingComfort,
-    ) },
     './learnerProfileValidator': validator,
+    '../domain/applicationError': applicationError,
   });
   return repositoryModule.createLearnerProfileRepository(async () => database);
 }
+
+
+test('runtime onboarding draft validator accepts safe partial drafts and complete allowlisted values', () => {
+  assert.equal(validator.isValidOnboardingDraft(onboarding.emptyOnboardingDraft), true);
+  assert.equal(validator.isCompleteOnboardingDraft(onboarding.emptyOnboardingDraft), false);
+
+  const partial = {
+    ...onboarding.emptyOnboardingDraft,
+    goal: 'interviews',
+    goalDetail: 'Prepare for technical interviews',
+  };
+  assert.equal(validator.isValidOnboardingDraft(partial), true);
+  assert.equal(validator.isCompleteOnboardingDraft(partial), false);
+
+  const complete = {
+    ...partial,
+    deadline: 'three_months',
+    dailyMinutes: 15,
+    nativeLanguage: { code: 'hi', name: 'Hindi' },
+    speakingComfort: 'simple_sentences',
+  };
+  assert.equal(validator.isValidOnboardingDraft(complete), true);
+  assert.equal(validator.isCompleteOnboardingDraft(complete), true);
+
+  const customLanguage = { ...complete, nativeLanguage: { code: 'other', name: 'Konkani' } };
+  assert.equal(validator.isCompleteOnboardingDraft(customLanguage), true);
+});
+
+test('runtime onboarding validator rejects unknown keys, invalid enums and malformed nested language values', () => {
+  const valid = {
+    goal: 'everyday',
+    goalDetail: '',
+    deadline: 'three_months',
+    dailyMinutes: 15,
+    nativeLanguage: { code: 'hi', name: 'Hindi · हिन्दी' },
+    speakingComfort: 'simple_sentences',
+  };
+  const invalidDrafts = [
+    { ...valid, extra: true },
+    { ...valid, goal: 'unknown' },
+    { ...valid, deadline: 'tomorrow' },
+    { ...valid, dailyMinutes: 12 },
+    { ...valid, speakingComfort: 'fluent' },
+    { ...valid, goalDetail: 'x'.repeat(501) },
+    { ...valid, nativeLanguage: { code: 'xx', name: 'Unknown' } },
+    { ...valid, nativeLanguage: { code: 'hi', name: 'Unrelated language' } },
+    { ...valid, nativeLanguage: { code: 'hi', name: 'Hindi', extra: 'field' } },
+    { ...valid, nativeLanguage: ['hi', 'Hindi'] },
+    { ...valid, nativeLanguage: { code: 'other', name: ' ' } },
+  ];
+
+  for (const invalid of invalidDrafts) {
+    assert.equal(validator.isValidOnboardingDraft(invalid), false);
+    assert.equal(validator.isCompleteOnboardingDraft(invalid), false);
+  }
+});
+
+test('saveOnboardingDraft rejects invalid values before opening SQLite and accepts valid partial drafts', async () => {
+  let connectionRequests = 0;
+  const writes = [];
+  const database = {
+    async runAsync(sql, ...params) { writes.push({ sql, params }); },
+  };
+  const repositoryModule = compileModule('src/data/learnerProfileRepository.ts', {
+    './database': { getDatabase: async () => database },
+    './learnerProfileValidator': validator,
+    '../domain/applicationError': applicationError,
+  });
+  const repository = repositoryModule.createLearnerProfileRepository(async () => {
+    connectionRequests += 1;
+    return database;
+  });
+
+  await assert.rejects(
+    repository.saveOnboardingDraft({ ...onboarding.emptyOnboardingDraft, goal: 'invalid' }),
+    (error) => error.code === 'VALIDATION_FAILED' &&
+      error.safeMessageKey === 'validation.onboardingDraftInvalid' &&
+      error.context.feature === 'onboarding',
+  );
+  assert.equal(connectionRequests, 0);
+  assert.equal(writes.length, 0);
+
+  await repository.saveOnboardingDraft({
+    ...onboarding.emptyOnboardingDraft,
+    goal: 'education',
+  });
+  assert.equal(connectionRequests, 1);
+  assert.equal(writes.length, 1);
+  assert.match(writes[0].sql, /INSERT INTO learner_profile/);
+});
+
+test('complete onboarding and preference editing reject malformed data before opening SQLite', async () => {
+  let connectionRequests = 0;
+  const database = {};
+  const repositoryModule = compileModule('src/data/learnerProfileRepository.ts', {
+    './database': { getDatabase: async () => database },
+    './learnerProfileValidator': validator,
+    '../domain/applicationError': applicationError,
+  });
+  const repository = repositoryModule.createLearnerProfileRepository(async () => {
+    connectionRequests += 1;
+    return database;
+  });
+  const invalidComplete = {
+    goal: 'invalid',
+    goalDetail: '',
+    deadline: 'three_months',
+    dailyMinutes: 15,
+    nativeLanguage: { code: 'hi', name: 'Hindi' },
+    speakingComfort: 'simple_sentences',
+  };
+
+  await assert.rejects(repository.completeOnboarding(invalidComplete), (error) =>
+    error.code === 'VALIDATION_FAILED' &&
+    error.safeMessageKey === 'validation.onboardingDraftIncomplete');
+  await assert.rejects(repository.updateLearnerPreferences(invalidComplete), (error) =>
+    error.code === 'VALIDATION_FAILED' &&
+    error.safeMessageKey === 'validation.learnerPreferencesInvalid');
+  assert.equal(connectionRequests, 0);
+});
 
 test('valid persisted profile maps nullable goal detail and saved values', () => {
   const parsed = validator.parsePersistedLearnerProfileRow(validRow());
