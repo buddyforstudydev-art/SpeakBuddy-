@@ -1767,3 +1767,29 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 Read Docs/BACKEND_IMPLEMENTATION_PLAN.md before selecting another backend slice. BE-02 content schema and BE-03 import/pack pipeline are blocked on approval of the proposed content schema/editorial states and provenance/rights requirements. BE-05 diagnostic/placement is blocked on an approved assessment rubric, teacher calibration and validated speech evidence. BE-06 plan/adaptation requires approved curriculum and assessment inputs. BE-07 requires an approved Core-3000 corpus. BE-08 requires pinned licensed native model artifacts and Tier L/Tier M measurements. BE-09 requires a final manifest contract and real pack artifacts.
 
 Do not create invented production content, scores, CEFR levels, schemas, licensing claims or model outputs to make the backend appear further along than it is. Replace demo-backed sources only when the real validated local source is ready.
+
+
+---
+
+# Cross-chat progress checkpoint — 6 December 2026 (authoritative latest update)
+
+## Canonical task counter
+
+Read `Docs/tasks/50-task-backend-completion-tracker.md` first for the 6-page/50-task sequence and exact statuses. It is the canonical counter across chats.
+
+- Overall completion: **1/50 (2%)**.
+- Page 1 — Local data foundation: **1/8**.
+- Pages 2–6: **0 completed** in each page.
+- Last completed: Task 01 / BE-01 — SQLite schema-version and migration hardening.
+- Next source-side task: Task 03 — audit local repositories against approved data contracts.
+- Task 02 — physical Android migration/restart acceptance — is DEFERRED until emulator/physical-device execution is available; do not substitute CI for device evidence.
+
+## BE-01 final verification
+
+Commit `736a029c06fdc7d48fef2ec19dabded96b1202da` is tested. Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) passed all 74 steps, including migration tests, TypeScript, ESLint, regression suite, Android/web exports, Prebuild, native autolinking, Gradle APK assembly and artifact upload. The test covers schema v0–v5 upgrades, row preservation, constraints, idempotence, rollback and newer-schema rejection.
+
+This supersedes the earlier BE-01 note in this file that said the migration step/workflow was still pending. Physical-device SQLite migration/restart, TalkBack, large fonts and native hardware acceptance remain open.
+
+## Working protocol for future chats
+
+After each task, update the canonical tracker, implementation status, changelog and this handoff; report overall X/50 and all six page counts. Only TESTED tasks count as completed. Resume the first incomplete task whose prerequisites are satisfied; never restart finished work, invent approvals or change branches/merge/deploy without authorization.
