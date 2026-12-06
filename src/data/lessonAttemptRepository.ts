@@ -21,6 +21,21 @@ type ResumableAttemptRow = {
   snapshot_json: string;
 };
 
+const MAX_RESUMABLE_ATTEMPTS = 100;
+const MAX_MATERIALIZED_HISTORY_ATTEMPTS = 5_000;
+
+function historyLimitExceeded() {
+  return createApplicationError({
+    code: 'DATABASE_READ_FAILED',
+    category: 'database',
+    recoverability: 'fallback',
+    retryable: false,
+    correlationId: 'lesson-attempt-history-limit',
+    safeMessageKey: 'storage.lessonAttemptHistoryLimitExceeded',
+    context: { feature: 'lesson' },
+  });
+}
+
 function safeDefinition(input: StartLessonAttemptInput): StartLessonAttemptInput {
   return {
     attemptId: input.attemptId,
@@ -165,18 +180,38 @@ export function createLessonAttemptRepository(
   async function listResumableAttempts(): Promise<readonly LessonAttemptSnapshot[]> {
     const database = await getDatabaseConnection();
     const rows = await database.getAllAsync<ResumableAttemptRow>(
-      "SELECT snapshot_json FROM lesson_attempts WHERE status IN ('in_progress', 'interrupted') ORDER BY last_event_at DESC",
+      "SELECT snapshot_json FROM lesson_attempts WHERE status IN ('in_progress', 'interrupted') ORDER BY last_event_at DESC LIMIT ?",
+      MAX_RESUMABLE_ATTEMPTS + 1,
     );
+    if (rows.length > MAX_RESUMABLE_ATTEMPTS) throw historyLimitExceeded();
     return rows.map((row) => parseSnapshot(row.snapshot_json));
   }
 
-  /** Read-only bounded history including terminal attempts. */
+  /**
+   * Bounded materialized history for callers that require an array.
+   * Use iterateAllAttempts for complete history processing and export.
+   */
   async function listAllAttempts(): Promise<readonly LessonAttemptSnapshot[]> {
     const database = await getDatabaseConnection();
     const rows = await database.getAllAsync<ResumableAttemptRow>(
-      'SELECT snapshot_json FROM lesson_attempts ORDER BY last_event_at DESC',
+      'SELECT snapshot_json FROM lesson_attempts ORDER BY last_event_at DESC LIMIT ?',
+      MAX_MATERIALIZED_HISTORY_ATTEMPTS + 1,
     );
+    if (rows.length > MAX_MATERIALIZED_HISTORY_ATTEMPTS) throw historyLimitExceeded();
     return rows.map((row) => parseSnapshot(row.snapshot_json));
+  }
+
+  /**
+   * Streams the complete history without collecting all rows in a JavaScript
+   * array. Callers must apply their own explicit output/processing budget.
+   */
+  async function* iterateAllAttempts(): AsyncGenerator<LessonAttemptSnapshot, void, unknown> {
+    const database = await getDatabaseConnection();
+    for await (const row of database.getEachAsync<ResumableAttemptRow>(
+      'SELECT snapshot_json FROM lesson_attempts ORDER BY last_event_at DESC',
+    )) {
+      yield parseSnapshot(row.snapshot_json);
+    }
   }
 
   async function listRecentAttempts(limit = 20): Promise<readonly LessonAttemptSnapshot[]> {
@@ -191,7 +226,7 @@ export function createLessonAttemptRepository(
     return rows.map((row) => parseSnapshot(row.snapshot_json));
   }
 
-  return { startAttempt, loadAttempt, appendEvent, listResumableAttempts, listRecentAttempts, listAllAttempts };
+  return { startAttempt, loadAttempt, appendEvent, listResumableAttempts, listRecentAttempts, listAllAttempts, iterateAllAttempts };
 }
 
 
@@ -203,3 +238,4 @@ export const appendLessonAttemptEvent = lessonAttemptRepository.appendEvent;
 export const listResumableLessonAttempts = lessonAttemptRepository.listResumableAttempts;
 export const listRecentLessonAttempts = lessonAttemptRepository.listRecentAttempts;
 export const listAllLessonAttempts = lessonAttemptRepository.listAllAttempts;
+export const iterateAllLessonAttempts = lessonAttemptRepository.iterateAllAttempts;
