@@ -93,10 +93,10 @@ export function createStreakRepository(getDatabaseConnection: () => Promise<SQLi
   }> {
     const database = await getDatabaseConnection();
     const activityRows = await database.getAllAsync<ActivityRow>(
-      'SELECT event_id, activity_date, time_zone, activity_kind, source_id FROM streak_activity_events ORDER BY activity_date DESC LIMIT 800',
+      'SELECT event_id, activity_date, time_zone, activity_kind, source_id FROM streak_activity_events ORDER BY activity_date DESC',
     );
     const restDayRows = await database.getAllAsync<RestDayRow>(
-      'SELECT local_date, iso_week, time_zone, claimed_at FROM streak_rest_days ORDER BY local_date DESC LIMIT 800',
+      'SELECT local_date, iso_week, time_zone, claimed_at FROM streak_rest_days ORDER BY local_date DESC',
     );
 
     const activities = activityRows.map((row) => {
