@@ -15,6 +15,9 @@ test('profile remains a read-only summary and links to the dedicated editor', ()
   assert.match(profile, /\/profile\/edit/);
   assert.doesNotMatch(profile, /TextInput|updateLearnerPreferences/);
   assert.match(profile, /does not assign a proficiency level/);
+  assert.match(profile, /useFocusEffect/);
+  assert.match(profile, /hasFocusedOnce\.current/);
+  assert.match(profile, /retry\(\)/);
 });
 
 test('settings Learning section exposes profile editing', () => {
