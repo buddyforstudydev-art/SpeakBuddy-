@@ -1591,6 +1591,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - [TESTED — SOURCE AUDIT] The current browser journey covers Welcome/Privacy, the five learner tabs, first-launch onboarding and diagnostic deferral, Profile edit/save/cancel, and Settings → Appearance.
 - [TESTED — SOURCE AUDIT] The route inventory also includes Learning Path and Plan, Lesson detail/player/summary, Free Talk and Role-play session flows, Grammar, Listening and Pronunciation availability states, Word detail and Review, Progress skill detail, Daily reminder, Pack Manager, and the six other Settings sections.
 - [OPEN] These secondary routes do not yet all receive an independent Playwright axe and horizontal-overflow audit. Existing source contracts do not replace rendered route checks.
+- [IMPLEMENTED — NOT VERIFIED] First route run 47661891053 reached Role-play and found its small TEXT PREVIEW label at 4.29:1 against the nested #DFDCD8 surface. Updated light-theme violet from #6250D0 to #5F4CC8 and extended test-theme-contrast.mjs to assert the violet accent on this exact nested surface (calculated contrast 4.58:1).
 
 ### Ordered implementation checklist
 
@@ -1601,8 +1602,8 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 5. [NOT STARTED] Audit /word/introduce, /words/review, /progress/skill/speaking, /reminders and /packs.
 6. [NOT STARTED] Audit Settings → Learning, Audio, Accessibility, Privacy, Storage and About in addition to the Appearance page already covered by FE-UX-18.
 7. [NOT STARTED] Run representative wide-window checks (768dp and 1280dp) for Path, Lesson Player, Grammar, Words, Progress, and Settings; keep all route checks at the 390dp phone baseline.
-8. [NOT STARTED] Fix only reproduced accessibility/layout defects in the affected routes and add targeted regression assertions. Do not weaken axe rules or hide inaccessible elements to make tests pass.
-9. [NOT STARTED] Run the browser smoke workflow and the full Android foundation workflow on the resulting branch head. Record browser and native results separately.
+8. [IMPLEMENTED — NOT VERIFIED] Correct the reproduced Role-play light-theme violet text contrast issue through the shared token; add a nested-card violet WCAG AA regression. Keep axe rules intact and inspect subsequent route findings before further changes.
+9. [IN PROGRESS] Browser workflow 47662206071 is re-running the full route matrix with the corrected token. Android workflow 47662213790 is running the focused theme contrast suite and full native build on the latest source/test head. Record browser and native results separately.
 10. [DEFERRED] Physical Android TalkBack, keyboard, 200% font scale, tablet/foldable and hardware Back acceptance remains in the existing AND-01–AND-23 gates.
 
 ### Acceptance criteria
