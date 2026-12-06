@@ -199,6 +199,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       });
       throw new Error(
         'Expected onboarding question "' + title + '". Visible page text: ' + body +
+        '\\nCurrent URL: ' + page.url() +
         '\\nPage errors: ' + pageErrors.join(' | ') +
         '\\nBrowser console errors: ' + browserErrors.join(' | ') +
         '\\nOriginal error: ' + String(error),
