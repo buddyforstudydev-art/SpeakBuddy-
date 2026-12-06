@@ -109,6 +109,7 @@ test('Settings exposes the three accessible appearance choices', () => {
   assert.match(settingsSection, /accessibilityRole="radiogroup"/);
   assert.match(settingsSection, /accessibilityRole="radio"/);
   assert.match(settingsSection, /accessibilityState=\{\{/);
+  assert.match(settingsSection, /aria-checked=\{appearance\.preference === option\.value\}/);
   assert.match(settingsSection, /title: 'System'/);
   assert.match(settingsSection, /title: 'Dark'/);
   assert.match(settingsSection, /title: 'Light'/);
