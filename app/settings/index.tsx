@@ -11,6 +11,7 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 const groups = [
+  { id: 'appearance', title: 'Appearance', detail: 'System, dark or light theme', icon: 'color-palette-outline' },
   { id: 'learning', title: 'Learning', detail: 'Goals, daily practice and local reminders', icon: 'school-outline' },
   { id: 'audio', title: 'Audio & Speech', detail: 'Voice and speaking availability', icon: 'volume-high-outline' },
   { id: 'accessibility', title: 'Accessibility', detail: 'System text scale and motion preferences', icon: 'accessibility-outline' },
