@@ -97,13 +97,13 @@ test('root navigation applies a route access guard before rendering protected sc
 
 test('Welcome, Privacy, Onboarding and Diagnostic safely preserve a valid internal destination', () => {
   assert.match(welcome, /normalizeLearnerReturnPath/);
-  assert.match(welcome, /router\\.push\\(privacyHref\\)/);
+  assert.match(welcome, /router\.push\(privacyHref\)/);
   assert.match(privacy, /normalizeLearnerReturnPath/);
-  assert.match(privacy, /pathname: '\\/onboarding'/);
+  assert.match(privacy, /pathname: '\/onboarding'/);
   assert.match(privacy, /noticeSeen: '1'/);
   assert.match(onboarding, /normalizeLearnerReturnPath/);
-  assert.match(onboarding, /pathname: '\\/diagnostic'/);
-  assert.match(onboarding, /params: \\{ next \\}/);
+  assert.match(onboarding, /pathname: '\/diagnostic'/);
+  assert.match(onboarding, /params: \{ next \}/);
   assert.match(diagnostic, /normalizeLearnerReturnPath/);
-  assert.match(diagnostic, /router\\.replace\\(next \\?\\? '\\/\\(tabs\\)\\/learn'\\)/);
+  assert.match(diagnostic, /router\.replace\(next \?\? '\/\(tabs\)\/learn'\)/);
 });
