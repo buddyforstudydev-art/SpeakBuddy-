@@ -417,3 +417,9 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [QUEUED — ANDROID CI] Workflow 47661891043 is the full native build for the same source/test commit.
 - Route-level results are not available until the browser workflow finishes. No claim of app-wide WCAG conformance is made.
 - Physical Android TalkBack, hardware Back, keyboard, 200% font scale, tablet/foldable and device lifecycle checks remain separate.
+
+### FE-UX-19 first audit findings — 6 December 2026
+
+- Role-play: a small light-violet label failed axe contrast at 4.29:1 on #DFDCD8. The shared light-violet token is now #5F4CC8, yielding 4.58:1 on the observed surface; the theme contrast contract includes the nested surface.
+- Grammar: answer options rendered through OptionCard exposed radio/selected semantics but lacked explicit aria-checked. OptionCard now exposes aria-checked and checked + selected + disabled accessibility state; the source contract requires both.
+- Browser workflow 47662487019 validates the route audit after these corrections. Android workflow 47662490934 includes the theme and accessibility contract regressions and full APK packaging. Await final results before closing FE-UX-19.
