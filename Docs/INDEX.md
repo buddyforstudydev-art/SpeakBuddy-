@@ -120,3 +120,9 @@
 - `tasks/50-task-backend-completion-tracker.md` is the authoritative six-page/50-task counter. **3/50 (6%)** completed; Page 1 is **3/8**.
 - Task 04 is TESTED by focused data-boundary workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842). Tasks 01, 03 and 04 are closed.
 - Task 05 is the active task: transaction rollback/failure-injection and OS notification/database reconciliation (audit R-05). Task 02 physical Android persistence remains DEFERRED.
+
+
+## Backend task tracker — Task 05 complete — 7 December 2026
+- Canonical tracker `tasks/50-task-backend-completion-tracker.md`: **4/50 (8%)**, Page 1 **4/8**.
+- Task 05 transaction rollback and reminder/SQLite reconciliation passed focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698), 22/22 steps.
+- Task 06 is next: database initialization concurrency, failed-open cleanup and close/reopen lifecycle. Task 02 physical Android restart remains deferred.
