@@ -5,6 +5,8 @@ Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
 ## Read first
+0. Docs/tasks/50-task-backend-completion-tracker.md — canonical six-page/50-task counter and next-task pointer; read this before continuing any implementation.
+0. Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md — completed local repository audit and open findings R-01–R-06.
 1. Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_PRODUCT_BRIEF.md — Phase 2 planning defaults, learner journeys, architecture, safety gates and unresolved decisions (planning only; implementation gated).
 2. Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_UX_FLOW_INVENTORY.md — proposed screens, session states, recovery, accessibility and open UX decisions (planning only).
 3. Docs/PHASE_2_DECISION_REGISTER.md — source/proposal separation, open decisions, review sign-offs and implementation gates for P2-01.
