@@ -47,99 +47,84 @@ function RootNavigator() {
     (Array.isArray(params.noticeSeen) && params.noticeSeen.includes('1'));
 
   const loadRouteAccess = useCallback(async (): Promise<RouteAccessSnapshot> => {
-    if (!shouldCheckLearner) {
-      return { pathname, profile: null, error: null };
-    }
-
-    try {
-      return { pathname, profile: await getLearnerProfile(), error: null };
-    } catch (error: unknown) {
-      const safeError = getSafeAsyncResourceError(error);
-      const terminal = safeError?.code === 'DATABASE_CORRUPT' ||
-        safeError?.recoverability === 'terminal_for_feature';
-      return { pathname, profile: null, error: terminal ? 'terminal' : 'retryable' };
-    }
-  }, [pathname, shouldCheckLearner]);
-
-  const { state, retry } = useAsyncResource(loadRouteAccess);
-  const snapshot = state.status === 'success' && state.value.pathname === pathname
-    ? state.value
+    const accessSnapshot = snapshot;
+  const accessBlocked = shouldCheckLearner && (
+    state.status !== 'success' ||
+    !accessSnapshot ||
+    Boolean(redirectDestination) ||
+    Boolean(accessSnapshot.error)
+  );
+  const accessError = shouldCheckLearner
+    ? state.status === 'error'
+      ? 'retryable'
+      : accessSnapshot?.error ?? null
     : null;
-  const decision = snapshot?.error === null && snapshot
-    ? resolveLearnerRouteAccess(snapshot.profile, pathname, noticeSeen)
-    : null;
-  const redirectDestination = decision?.kind === 'redirect'
-    ? decision.destination
-    : null;
-  const safeReturnPath = normalizeLearnerReturnPath(pathname);
+  const accessLoading = shouldCheckLearner && !accessError && accessBlocked;
 
-  useEffect(() => {
-    if (!redirectDestination) return;
-
-    if (safeReturnPath) {
-      router.replace({ pathname: redirectDestination, params: { next: safeReturnPath } });
-      return;
-    }
-    router.replace(redirectDestination);
-  }, [redirectDestination, safeReturnPath]);
-
-  if (!shouldCheckLearner) {
-    return <RootStack colors={colors} mode={mode} />;
-  }
-
-  if (state.status === 'error') {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
-        <StatePanel
-          state="error"
-          title="Your learner profile could not be checked"
-          description="Your saved answers have not been changed. Retry to check this route again."
-          actionLabel="Try again"
-          onAction={retry}
-        />
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <View
+        style={{ flex: 1 }}
+        pointerEvents={accessBlocked ? 'none' : 'auto'}
+        accessibilityElementsHidden={accessBlocked}
+        importantForAccessibility={accessBlocked ? 'no-hide-descendants' : 'auto'}
+      >
+        <RootStack colors={colors} mode={mode} />
       </View>
-    );
-  }
 
-  if (!snapshot || redirectDestination) {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
-        <StatePanel
-          state="loading"
-          title={redirectDestination ? 'Opening your learning setup' : 'Checking your learning access'}
-          description="SpeakBuddy is checking the learner profile saved on this device."
-        />
-      </View>
-    );
-  }
+      {accessLoading ? (
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 0,
+            justifyContent: 'center',
+            padding: 24,
+            backgroundColor: colors.background,
+          }}
+        >
+          <StatePanel
+            state="loading"
+            title={redirectDestination ? 'Opening your learning setup' : 'Checking your learning access'}
+            description="SpeakBuddy is checking the learner profile saved on this device."
+          />
+        </View>
+      ) : null}
 
-  if (snapshot.error === 'terminal') {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
-        <StatePanel
-          state="error"
-          title="Your saved learner profile could not be read"
-          description="SpeakBuddy has not changed or reset your saved data. This route is unavailable until the local profile can be read safely."
-        />
-      </View>
-    );
-  }
-
-  if (snapshot.error === 'retryable') {
-    return (
-      <View style={{ flex: 1, justifyContent: 'center', padding: 24, backgroundColor: colors.background }}>
-        <StatePanel
-          state="error"
-          title="Your learner profile could not be checked"
-          description="Your saved answers have not been changed. Retry to check this route again."
-          actionLabel="Try again"
-          onAction={retry}
-        />
-      </View>
-    );
-  }
-
-  return <RootStack colors={colors} mode={mode} />;
+      {accessError ? (
+        <View
+          style={{
+            position: 'absolute',
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 0,
+            justifyContent: 'center',
+            padding: 24,
+            backgroundColor: colors.background,
+          }}
+        >
+          {accessError === 'terminal' ? (
+            <StatePanel
+              state="error"
+              title="Your saved learner profile could not be read"
+              description="SpeakBuddy has not changed or reset your saved data. This route is unavailable until the local profile can be read safely."
+            />
+          ) : (
+            <StatePanel
+              state="error"
+              title="Your learner profile could not be checked"
+              description="Your saved answers have not been changed. Retry to check this route again."
+              actionLabel="Try again"
+              onAction={retry}
+            />
+          )}
+        </View>
+      ) : null}
+    </View>
+  );
 }
 
 function RootStack({
