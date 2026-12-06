@@ -244,3 +244,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added the Progress consistency card and a dedicated `test:streaks` regression suite to Android foundation CI.
 - Source implementation is committed on `feat/android-frontend-foundation`; full CI and Android artifact are not yet confirmed successful. Physical-device acceptance remains deferred under AND-19.
 - Sample lessons currently use `preview-v1`; no streak is awarded from sample/demo activity.
+
+## 2026-12-06 — FE-UX-12 local data controls and FE-UX-13 responsive shell (verification pending)
+
+- Added a versioned, allowlisted local JSON export, count preview and Android native share-sheet flow. Internal event/attempt/notification identifiers, response content, audio and transcript fields are excluded.
+- Added explicit destructive deletion with reminder cancellation first and a single SQLite transaction across the six learner-owned tables. App schema and separately managed packs remain installed.
+- Added regression coverage for export completeness/allowlisting, 2 MB payload bound, deletion order, failure safety and confirmation UX.
+- Added adaptive tab navigation: phone windows retain bottom tabs; 768dp+ windows use a left material rail. Shared screens are capped at 960dp with 20/32dp responsive gutters; orientation is no longer portrait-locked.
+- Added breakpoint, window-size, content-width and orientation tests to Android foundation CI.
+- Source commit: `7908cd71677efc01f4bb7dbb4d9b0921b8b56070`. Workflow `47624158725` is the current CI run; final conclusion is pending. Physical Android acceptance is tracked under AND-20 and AND-21.
+- Master-detail content panels, hinge-aware dual-pane UI, pack deletion and physical tablet/foldable acceptance remain incomplete.

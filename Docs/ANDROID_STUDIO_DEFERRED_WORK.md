@@ -94,3 +94,28 @@ Do not mark these checks TESTED from CI or successful APK packaging alone.
 | AND-19f | Verify Progress card, loading/error/empty/active states, recovery action and labels with TalkBack and 200% font scale | Android + TalkBack | DEFERRED | Focus order, announced labels/states, clipping/overlap and action confirmation |
 
 Do not mark AND-19 items TESTED from the JavaScript regression suite, successful exports or APK packaging alone.
+
+## AND-20 — FE-UX-12 local learner export and deletion acceptance
+
+**Status:** DEFERRED — source and automated tests do not establish Android share/deletion behavior.
+
+| ID | Check | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-20a | Review export preview/JSON fields; confirm profile, lesson, reminder and streak data are included and internal IDs, answers, audio/transcripts excluded | Android device/emulator; inspect generated share payload | DEFERRED | Device/API, export schema version, redacted field review and category counts |
+| AND-20b | Open/cancel/dismiss Android share sheet and verify export remains local until learner chooses a target | Android device/emulator with share target | DEFERRED | Selected action, cancel/dismiss behavior, destination result and network inspection |
+| AND-20c | Trigger deletion and verify reminder cancellation then SQLite transaction; confirm profile/attempt/reminder/streak rows are removed | Android device/emulator with populated v4 DB and scheduled reminder | DEFERRED | Pre/post table counts, scheduled notification list and DB version |
+| AND-20d | Inject deletion failure where possible; verify transaction rollback, successful wipe returns to Welcome and onboarding can recreate a profile | Android emulator | DEFERRED | Failure injection, rollback evidence, route and new profile creation |
+| AND-20e | Verify after restart that schema and separately managed content remain and no reminder fires after reboot | Android device/emulator | DEFERRED | File inventory, `user_version`, scheduler and relaunch logs |
+| AND-20f | Verify destructive confirmation, share labels, focus order and 200% font scale with TalkBack | Android + TalkBack | DEFERRED | Spoken labels, action states, focus order and clipping/overlap |
+
+## AND-21 — FE-UX-13 tablet/foldable responsive acceptance
+
+**Status:** DEFERRED — no tablet/foldable device evidence recorded.
+
+| ID | Check | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-21a | Verify compact phone retains bottom tabs and tablet landscape uses a left rail with all five routes accessible | Android phone and tablet/emulator | DEFERRED | Device/window dp width, route order, labels, safe areas and screenshots |
+| AND-21b | Fold/unfold, resize/split-screen and rotate; verify live layout change without route loss or clipping | Foldable emulator/physical device | DEFERRED | Posture, window size, route before/after and screenshot |
+| AND-21c | Verify rail focus order, large-font scale and TalkBack traversal | Android tablet/foldable + TalkBack | DEFERRED | Accessibility tree, focus order, label announcements and overlap |
+
+Do not mark AND-20 or AND-21 TESTED from JavaScript contracts or successful APK packaging alone.

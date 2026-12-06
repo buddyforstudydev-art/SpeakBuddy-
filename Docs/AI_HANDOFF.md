@@ -1427,3 +1427,38 @@ This section supersedes the earlier note to ask the product owner to select the 
 1. Verify the latest FE-UX-11 CI run and fix every type, lint, regression, export or APK failure until a complete successful run exists.
 2. Close out ADR-003, parent progress specification §17, BL-23, FE-UX-11 checklist, implementation status, completion matrix, changelog and device acceptance list with exact evidence.
 3. Continue the remaining MVP frontend backlog only where product rules, content rights, privacy and device/runtime constraints are sufficiently defined. Keep diagnostic placement, real speech/AI, Core-3000 vocabulary, adaptive planning, pack installation and data export/deletion gated; do not replace missing engines with fake functionality.
+
+---
+
+# Authoritative continuation update — 6 December 2026
+
+The user delegated engineering/product decisions and asked to continue the Android-first frontend autonomously. Continue on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without explicit approval.
+
+## Current implementation checkpoint
+
+- Source branch head: `7908cd71677efc01f4bb7dbb4d9b0921b8b56070`.
+- FE-UX-11: local practice streak and weekly recovery, ADR-003, SQLite v4 and Progress card. Only accepted required-activity completions in approved versioned lessons count; `preview-v1` and reminders are excluded. Weekly recovery is free, learner-initiated, one per ISO week, only yesterday after real practice and cannot chain.
+- FE-UX-12: privacy controls, allowlisted versioned JSON export and local data deletion. Export previews categories/counts then opens native Android Share; no network upload. Delete confirmation cancels the reminder first and clears six learner-owned SQLite tables in one transaction.
+- FE-UX-13: responsive tab shell uses bottom navigation below 768dp and a left material rail at/above 768dp; shared screens are bounded to 960dp with 20/32dp gutters; orientation is default to permit landscape and foldable postures.
+- Source commits: FE-UX-11/12 base source `c66ccbce9ed05a36d91398b162fba4977cdddf75`; responsive follow-up `7908cd71677efc01f4bb7dbb4d9b0921b8b56070`.
+- Workflow `47624158725` is the current combined verification run for this source head. Inspect its final conclusion and failure logs before marking any new task TESTED or recording an artifact.
+- FE-UX-10 remains previously TESTED at CI level in workflow `47547477986`, artifact `15945285473`; physical notification acceptance AND-18a–AND-18g remains deferred.
+- No physical Android device tests are claimed for FE-UX-11/12/13. AND-19, AND-20 and AND-21 remain deferred.
+- Current demo/sample learning flows are not production AI or assessed curriculum. Do not award progress from `preview-v1`; do not imply production speech recognition, tutor inference, pronunciation scoring or diagnostic placement.
+
+## Accepted product decisions
+
+- ADR-003: approved lesson activity and weekly recovery.
+- ADR-004: local export allowlist and transactional learner deletion.
+- P-04 is only partially decided: weekly recovery v1 exists; configurable active-day and recurring rest-day schedules remain open.
+- P-11 is decided for v1; P-13 is decided for the existing local data inventory.
+- Vocabulary and speaking do not yet feed practice streaks.
+- Pack deletion is separate and is not included in the current delete control.
+
+## Next engineering sequence
+
+1. Verify workflow `47624158725` from the current branch head. Fix type, lint, test, Android/web export or APK issues. Record exact full run and artifact only when successful.
+2. Update task checklist, BL-23/24/25, completion matrix, implementation status, changelog, README, security/privacy and handoff with final evidence.
+3. Complete responsive tablet/foldable master-detail behavior and add AND-20/21 hardware acceptance. Do not claim hinge-aware or two-pane UI from the current rail-only change.
+4. Continue the defined frontend flows while protecting boundaries: no fake model/curriculum/diagnostic content; real AI/STT/TTS/VAD and licensed curriculum remain gated by model/content selection, privacy/legal approval and device evaluation.
+5. Keep `main` unchanged until explicit merge approval.

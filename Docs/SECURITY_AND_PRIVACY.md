@@ -161,3 +161,17 @@ Phase 3 peer rooms require separate threat modelling for harassment, impersonati
 - [ ] Profile and pack deletion are tested independently.
 - [ ] All model/runtime/voice licenses are approved before distribution.
 - [ ] Account/admin security is not claimed until its architecture is implemented and tested.
+
+## 13. Current local learner export/deletion implementation note — 6 December 2026
+
+The active branch implements local export/delete controls for the existing Android-first MVP data inventory:
+
+- **Exported categories:** learner profile/preferences; full lesson-attempt metadata and activity lifecycle states; local reminder enabled/time; practice dates/time zones/activity kinds/counts; protected rest dates/week/timezone.
+- **Excluded:** credentials (none exist in this build), event/attempt/notification internal identifiers, response text, typed practice answers, audio, transcripts, cloud activity and separately managed application/content/model files.
+- **Transport:** versioned JSON is previewed and then passed to the Android native share sheet. SpeakBuddy does not upload the export; the learner chooses any destination and is responsible for the destination's privacy.
+- **Bound:** exports larger than 2 MB are rejected for this single share action; no automatic split, background transfer or partial wipe occurs.
+- **Deletion:** the learner must confirm a destructive native alert. The local scheduled reminder is disabled/cancelled first. One SQLite transaction then deletes the six learner-owned tables: lesson attempt events, attempts, streak activity events, protected rest days, reminder settings and learner profile. The database schema, app installation and separately managed content/pack files are retained.
+- **Failure behavior:** if reminder cancellation fails, deletion is not started. A database transaction failure preserves transactional table state; the reminder may already be disabled, and the UI explains this possible side effect.
+- **Not implemented:** downloaded pack deletion, filesystem asset cleanup, account/cloud deletion, backup restore and configurable retention policies.
+
+This is a local MVP data control, not a claim of completed legal retention policy or physical Android verification. Android share-sheet behavior, database failure/relaunch, notification cancellation and TalkBack acceptance remain AND-20a–AND-20f.

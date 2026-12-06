@@ -1363,3 +1363,52 @@ FE-UX-11 is the active source task. FE-UX-10 remains TESTED at source/automated-
 - No competency, mastery, assessment, CEFR or vocabulary-retention signal is created by the streak feature.
 - Corrupt records fail safely without silently repairing, resetting or deleting learner data.
 
+
+
+## FE-UX-12 — Local learner data export and deletion
+
+**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android device acceptance are pending.
+
+**Privacy decision:** `Docs/DECISIONS/ADR-004-local-learner-data-export-and-deletion.md`
+
+### Ordered implementation checklist
+1. [DECIDED] Export only the actual local MVP inventory: learner profile, lesson attempt/activity metadata, reminder enabled/time, practice dates/time zones and protected rest-day records. No cloud account, audio, transcripts, typed answers or credentials exist in this export.
+2. [IMPLEMENTED — NOT VERIFIED] Read all locally persisted lesson attempts, not just the recent-history limit.
+3. [IMPLEMENTED — NOT VERIFIED] Build a versioned JSON export with explicit field allowlisting, internal identifiers removed and a 2 MB share-payload bound.
+4. [IMPLEMENTED — NOT VERIFIED] Show included data categories/counts before opening Android's native share sheet. The app does not upload the export; the learner chooses a share destination.
+5. [IMPLEMENTED — NOT VERIFIED] Require destructive confirmation; cancel the local notification before deleting learner records; delete attempts/events, streaks/rest days, reminder settings and profile in one SQLite transaction. Preserve DB schema, app install and separately managed content.
+6. [IMPLEMENTED — NOT VERIFIED] Add regression coverage for export allowlisting/counts, internal-ID exclusion, size limit, cancellation-before-delete, failure safety, table ownership and UI confirmation.
+7. [IN PROGRESS] Pass full CI including typecheck, lint, all regressions, Android/web exports and native APK packaging.
+8. [DEFERRED] Run Android share-sheet, cancellation, transaction rollback, reminder cancellation/relaunch, TalkBack and large-font tests (AND-20a–AND-20f).
+
+### Acceptance criteria
+- The JSON export is user initiated and only leaves the app when the learner selects a share target.
+- Included fields match the on-screen inventory; secrets, internal event identifiers, response text, audio references and transcripts are excluded.
+- Oversized exports fail safely with no deletion or partial wipe.
+- Delete requires explicit destructive confirmation and cancels the notification before clearing local learner rows.
+- One SQLite transaction covers all learner-owned tables; DB schema and downloaded packs remain.
+- If notification cancellation fails, local records are not wiped.
+- Pack deletion is a separate control and is not represented as completed.
+- The feature does not add account, backend, cloud, telemetry, audio capture or new permissions.
+
+## FE-UX-13 — Responsive tablet/foldable navigation and reading width
+
+**Status:** IMPLEMENTED — NOT VERIFIED. CI and real device/window testing pending.
+
+### Ordered implementation checklist
+1. [DECIDED] Preserve bottom tabs for compact phone windows and use a left material navigation rail at 768dp and wider.
+2. [IMPLEMENTED — NOT VERIFIED] Use `useWindowDimensions` so the navigation position follows live window-size changes.
+3. [IMPLEMENTED — NOT VERIFIED] Use a 216dp rail with labels beside icons and maintain the five existing route names/order.
+4. [IMPLEMENTED — NOT VERIFIED] Constrain shared learner screen content to a 960dp maximum width; use 20dp phone gutters and 32dp wide-window gutters.
+5. [IMPLEMENTED — NOT VERIFIED] Allow default orientation so Android landscape and foldable postures can be represented.
+6. [IMPLEMENTED — NOT VERIFIED] Add responsive-layout unit/contract coverage and register it in Android foundation CI.
+7. [IN PROGRESS] Pass typecheck, lint, responsive and full regression suites, Android/web exports and native APK packaging.
+8. [DEFERRED] Validate actual tablet/foldable resizing, split-screen, fold/unfold, landscape, TalkBack and 200% font scale using Android hardware/emulator (AND-21a–AND-21c).
+
+### Acceptance criteria
+- Widths below 768dp retain the existing bottom navigation.
+- Widths at or above 768dp show the existing five tabs on a left rail without changing route names, deep-link behavior or hardware-Back policy.
+- Resizing/folding updates the layout without route loss or learner-data mutation.
+- Wide screens retain readable line length; phone layout remains full-width with existing safe-area and keyboard behavior.
+- No master-detail page interaction is claimed until separately implemented and device-tested.
+

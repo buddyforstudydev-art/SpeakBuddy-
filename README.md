@@ -106,3 +106,9 @@ See [Docs/FRONTEND_COMPLETION_MATRIX.md](Docs/FRONTEND_COMPLETION_MATRIX.md) for
 ## Local practice consistency — 6 December 2026
 
 The current feature branch adds an offline SQLite practice-streak ledger and a free learner-claimed weekly recovery day. Only completed required activities from an approved lesson version qualify; sample previews, app opens and reminders do not. Protected recovery is displayed separately and never counts as practice or competency evidence. See [ADR-003](Docs/DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md). Source implementation is awaiting full CI and Android device acceptance.
+
+## Local learner privacy and adaptive layouts — 6 December 2026
+
+The active Android feature branch includes a user-initiated, versioned JSON export of the current local learner data categories and a confirmation-gated local deletion flow. Export opens the Android share sheet; the app does not upload it. Deletion cancels the local reminder then transactionally removes learner-owned SQLite rows, preserving the app schema and separately managed content.
+
+The five learner tabs adapt from bottom navigation on compact windows to a left navigation rail at 768dp and wider. Shared content is centered with a 960dp maximum width. Full CI and Android device acceptance are pending. See [ADR-003](Docs/DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md), [ADR-004](Docs/DECISIONS/ADR-004-local-learner-data-export-and-deletion.md) and the branch task checklist.

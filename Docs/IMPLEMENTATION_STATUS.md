@@ -853,3 +853,33 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - [DEFERRED] Android SQLite migration/restart, timezone/DST, recovery date, TalkBack and large-font checks are tracked as AND-19a–AND-19f. No device acceptance is claimed.
 - [NOT IMPLEMENTED] Vocabulary review and speaking sessions do not yet emit eligible streak events. Configurable weekly practice schedules remain a separate P-04 decision.
 
+
+
+## FE-UX-11 — Local practice streak and weekly recovery
+
+**Status:** IMPLEMENTED — NOT VERIFIED; full CI and device acceptance pending.
+
+- ADR-003 defines the user-delegated v1 rule: one completed required activity in an approved lesson version qualifies the date; previews, app opens and reminders never qualify.
+- One free learner-claimed recovery is available per ISO week for yesterday only after a real practice day; it is a separate record and cannot chain.
+- SQLite v4, strict local streak repositories/domain rules, accepted lesson-attempt transaction integration and Progress UI are in source.
+- Practice and protected rest days are displayed separately; the streak is not competency or CEFR evidence.
+- Workflow 47623762514 is the CI run for the streak and local-data slice before the responsive pass; it was superseded by the newer responsive commit and did not complete full APK verification.
+
+## FE-UX-12 — Local learner data export and deletion
+
+**Status:** IMPLEMENTED — NOT VERIFIED; CI and Android device acceptance pending.
+
+- ADR-004 defines the local-only data inventory and deletion boundary.
+- Versioned JSON includes allowlisted profile, full attempt/activity metadata, reminder preference, practice dates/time zones and protected rest days. A 2 MB cap prevents oversized native share-sheet payloads.
+- Settings → Privacy & Data previews categories/counts before the native Android share sheet. The app does not upload the JSON.
+- Deletion requires destructive confirmation, cancels the local reminder first, then transactionally deletes six learner-owned SQLite tables while preserving schema and separate app/content assets.
+- Full regression tests cover privacy allowlist, internal identifiers, size cap, cancel-before-delete ordering and failure safety.
+
+## FE-UX-13 — Responsive tablet/foldable navigation and reading width
+
+**Status:** IMPLEMENTED — NOT VERIFIED; CI and real device/window acceptance pending.
+
+- At 768dp and wider, the five existing tabs move to a 216dp left material navigation rail; compact windows retain bottom navigation.
+- `useWindowDimensions` responds to runtime window-size changes. Shared screens use a 960dp maximum width and responsive 20/32dp gutters.
+- Expo orientation is no longer portrait-locked so landscape/tablet/foldable postures are possible.
+- Master-detail screen composition and physical foldable/hinge behavior remain outstanding; AND-21a–AND-21c track device acceptance.

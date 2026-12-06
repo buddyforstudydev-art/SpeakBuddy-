@@ -1269,16 +1269,16 @@ Do not implement promotion or stagnation thresholds by guessing. Build the inter
 | P-01 | Canonical competency taxonomy and IDs | All reports and adaptive logic must use one vocabulary | Reuse the approved Learning System Specification |
 | P-02 | Exact configurable goal options | Onboarding, planning and reports need shared enum values | Finalize controlled goal list |
 | P-03 | Multiple goals or one primary goal | Affects priority and plan ranking | Start with one primary goal; validate need for multiple |
-| P-04 | Active days and rest-day behavior | Affects daily plans and streaks | Approve simple learner-selected schedule |
+| P-04 | Active days and rest-day behavior | Affects daily plans and streaks | PARTIALLY DECIDED — ADR-003 defines a weekly missed-day recovery for v1; configurable active-day schedules and recurring planned rest days remain OPEN |
 | P-05 | Vocabulary interval schedule | Determines retention and workload | Pilot deterministic schedule and calibrate |
 | P-06 | Definition of vocabulary “retained” | Affects 3,000-word coverage metric | Teacher-review retrieval criteria |
 | P-07 | Error recurrence threshold | Avoids overreacting to one mistake | Define minimum independent observations |
 | P-08 | Competency mastery thresholds | Determines when a skill is marked mastered | Create teacher-reviewed rubric by competency |
 | P-09 | Level promotion criteria | Prevents false CEFR progression | Align with diagnostic and curriculum specs |
 | P-10 | Stagnation window and minimum evidence | Avoids false stagnation alerts | Calibrate with pilot learner data |
-| P-11 | Streak qualifying activity and repair | Parent pack says streak with repair but does not define rules | Approve transparent, non-punitive rule |
+| P-11 | Streak qualifying activity and repair | Parent pack says streak with repair but does not define rules | DECIDED — see ADR-003; only completed required activities in approved lessons qualify, with one free non-chained recovery per ISO week |
 | P-12 | Learner-facing history of transcripts/corrections | Privacy and usefulness trade-off | Align with privacy and speaking-experience specs |
-| P-13 | Progress export and profile deletion UX | User control and privacy | Define in privacy/settings specification |
+| P-13 | Progress export and profile deletion UX | User control and privacy | DECIDED FOR CURRENT LOCAL MVP — versioned JSON export via native share sheet and transactional deletion of learner-owned SQLite records; see ADR-004. Pack deletion remains separate and not implemented |
 | P-14 | Beyond-B2 progression | MVP placement is A1–B2 | Decide in later roadmap |
 
 ---
