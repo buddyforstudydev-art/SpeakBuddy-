@@ -1,7 +1,17 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
+import ts from 'typescript';
 
-import {
+const source = readFileSync(new URL('../src/domain/phaseTwoPreview.ts', import.meta.url), 'utf8');
+const compiled = ts.transpileModule(source, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+});
+const phaseModule = { exports: {} };
+runInNewContext(compiled.outputText, { exports: phaseModule.exports, module: phaseModule });
+
+const {
   canSubmitPhaseTwoPreviewResponse,
   createPhaseTwoPreviewState,
   openPhaseTwoPreviewBriefing,
@@ -11,7 +21,7 @@ import {
   startPhaseTwoPreview,
   submitPhaseTwoPreviewResponse,
   updatePhaseTwoPreviewResponse,
-} from '../src/domain/phaseTwoPreview.ts';
+} = phaseModule.exports;
 
 for (const mode of ['debate', 'group-discussion']) {
   test(mode + ' preview follows overview, briefing, sequential turns and summary', () => {
