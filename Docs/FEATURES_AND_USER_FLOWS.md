@@ -164,7 +164,7 @@ The flows in Sections 2–9 describe intended MVP product behaviour. The table b
 | Practice / AI Talk | Separate Free Talk and Role-play entries with fixed scripted scenarios and temporary text session | VAD/STT/LLM/TTS, microphone session, live AI reply and learner feedback |
 | Vocabulary | Searchable small sample catalogue and word detail | Approved Core-3000 catalogue, audio and spaced-review scheduling |
 | Progress | Skill areas and not-yet-measured states | Streaks, skill metrics, CEFR estimates and evidence-backed history |
-| Profile / Settings | Device-local profile summary and five-step preference editor; saved edits preserve onboarding/diagnostic state. Grouped Settings exposes system font/reduced-motion, local reminders and privacy controls. | Automatic plan regeneration is intentionally not performed; a future production planner needs an explicit rebuild action. Remote accounts remain out of scope. |
+| Profile / Settings | Device-local profile summary and five-step preference editor; saved edits preserve onboarding/diagnostic state. Grouped Settings exposes persisted System/Dark/Light appearance, system font/reduced-motion, local reminders and privacy controls. The appearance preference is a separate app setting, not learner progress. | Automatic plan regeneration is intentionally not performed; a future production planner needs an explicit rebuild action. Remote accounts remain out of scope. |
 | Packs | Learner-facing availability inventory | Production registry, verified lesson-pack installation and approved model downloads |
 
 ### Required copy and data rules
@@ -213,3 +213,13 @@ The flows in Sections 2–9 describe intended MVP product behaviour. The table b
 - The five learner tabs, profile edit route, local privacy controls, reminder, streak, vocabulary responsive master/detail and learner lesson/practice sample flows are source-complete at the current automated CI scope.
 - Physical Android tests remain open for SQLite migration/restart, notifications, export/delete, keyboard, resizing, fold/unfold, TalkBack and large fonts (AND-19–AND-22).
 - Production STT/TTS/VAD/LLM, pronunciation assessment, validated diagnostic/CEFR placement, approved curriculum/content packs, adaptive planning, Phase 2 Debate/Group Discussion and iOS remain gated or deferred. A debug APK build does not close those dependencies.
+
+## 17. Appearance preference implementation boundary — 6 December 2026
+
+The current frontend branch implements Settings → Appearance as a device-local app preference. The UI offers System, Dark and Light; the preference is stored separately from the learner profile in SQLite schema v5 and is restored through the root appearance provider. The default is System when no saved row exists. Invalid values are rejected, and the preference is not part of learner-data export/deletion.
+
+[TESTED — BROWSER] Workflow 47660590725 passed Dark/Light/System selection, selected-state exposure, reload persistence for the System choice, axe checks and responsive overflow checks. Repository regression coverage tests persistence of all three enum values.
+
+[IN PROGRESS — ANDROID CI] Workflow 47660609731 must complete the Gradle debug APK and artifact upload before source/automated-CI closeout.
+
+[DEFERRED — DEVICE] OS theme-change behavior, explicit override behavior, process-restart persistence and TalkBack/large-font acceptance remain open under AND-23. This implementation does not introduce cloud sync or remote preferences.
