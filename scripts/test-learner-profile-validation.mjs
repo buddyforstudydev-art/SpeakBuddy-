@@ -230,10 +230,28 @@ test('rejects unknown fields and invalid persisted enum/value types', () => {
   }
 });
 
-test('rejects inconsistent language pairs and incomplete completed profiles', () => {
+test('rejects inconsistent or unsupported language pairs and incomplete completed profiles', () => {
   const missingName = validRow();
   missingName.native_language_name = null;
   assert.equal(validator.isPersistedLearnerProfileRow(missingName), false);
+
+  const unsupportedCode = validRow();
+  unsupportedCode.native_language_code = 'xx';
+  unsupportedCode.native_language_name = 'Unknown';
+  assert.equal(validator.isPersistedLearnerProfileRow(unsupportedCode), false);
+
+  const mismatchedName = validRow();
+  mismatchedName.native_language_name = 'Marathi';
+  assert.equal(validator.isPersistedLearnerProfileRow(mismatchedName), false);
+
+  const legacyEnglishLabel = validRow();
+  legacyEnglishLabel.native_language_name = 'Hindi';
+  assert.equal(validator.isPersistedLearnerProfileRow(legacyEnglishLabel), true);
+
+  const customLanguage = validRow();
+  customLanguage.native_language_code = 'other';
+  customLanguage.native_language_name = 'Konkani';
+  assert.equal(validator.isPersistedLearnerProfileRow(customLanguage), true);
 
   const incomplete = validRow();
   incomplete.goal = null;
