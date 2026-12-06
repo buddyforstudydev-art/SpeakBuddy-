@@ -1661,3 +1661,13 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 - Current Android validation: [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305), same current branch head. The earlier Android run 47663164954 was cancelled by this new push before Gradle APK upload; it did not produce an APK.
 - Next exact task: inspect 47664391334 for the Grammar interaction and full browser matrix result; inspect 47664391305 through regression suite, Android bundle, Prebuild, speech-module autolinking, Gradle APK assembly and artifact upload. Update FE-UX-18/BL-49 and FE-UX-19/BL-50 only from current-run evidence.
 - Continue only on `feat/android-frontend-foundation`. Do not merge, deploy or claim Android device acceptance. AND-23 remains device-gated.
+
+---
+
+# Superseding update — Grammar radio interaction passed (6 December 2026)
+
+- Browser workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) completed SUCCESS, 12/12 steps, on test/source head `eaa2927443227e57978df932e56d412cf6d5406b`.
+- The Grammar interaction assertion passed: three answer radios start with `aria-checked=false`; clicking the second changes the values to `false / true / false`; exactly one option is exposed as checked. The full 23-route phone matrix and six wide-route checks also remained green.
+- Artifact: `speakbuddy-web-ui-smoke`, ID `15994166968`, size 2,327,002 bytes, expires 13 December 2026 at 15:04:19 UTC.
+- Current Android foundation workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is validating the same source/test head. It has passed 68 steps and is preparing the Android SDK/native toolchain; Prebuild, native autolinking, Gradle APK assembly and artifact upload still need final confirmation. The prior run 47663164954 was cancelled before APK upload.
+- Next exact task: verify workflow 47664391305 through APK artifact upload. If it fails, inspect and fix the specific failing gate. Update BL-49 and BL-50 only when the current Android run and artifact are confirmed. Keep AND-23 native device acceptance deferred until actual device evidence exists.
