@@ -1494,7 +1494,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-16 — Shared accessibility contracts and expanded first-launch browser audit
 
-**Status:** IMPLEMENTED — ANDROID FOUNDATION CI IN PROGRESS; browser audit passed.
+**Status:** TESTED — browser and Android foundation CI passed; physical-device accessibility acceptance remains DEFERRED.
 
 ### Scope
 - Extend the existing shared accessibility contract suite beyond pure resolver helpers to inspect the real reusable component contracts: scalable heading text, named action buttons, disabled/busy states, 48dp minimum button heights, radio choice semantics, progress values, state-panel announcements, keyboard-aware scroll layout and all five tab labels.
@@ -1509,7 +1509,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-17 — First-launch route continuity, local schema startup and profile refresh
 
-**Status:** IMPLEMENTED — BROWSER E2E PASSED; ANDROID APK GATE IN PROGRESS.
+**Status:** TESTED — browser E2E and Android foundation CI passed; physical-device acceptance remains DEFERRED.
 
 ### Scope and corrections
 - `tailwind.config.js` sets `darkMode: "class"`, matching NativeWind's runtime expectation and eliminating the web error about manually setting a media dark-mode color scheme.
@@ -1527,7 +1527,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-18 — Device-local System / Dark / Light appearance preference (6 December 2026)
 
-**Status:** BROWSER E2E PASSED; ANDROID APK GATE IN PROGRESS.  
+**Status:** TESTED — browser E2E and Android foundation CI passed; OS-theme lifecycle and TalkBack acceptance remain DEFERRED.  
 **Tracking:** BL-49; ADR-007.  
 **Scope:** Complete the appearance preference already added to Settings and close its automated acceptance. Do not expand this task into a broader visual redesign.
 
@@ -1582,7 +1582,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-19 — Route-level browser accessibility and responsive acceptance (6 December 2026)
 
-**Status:** IN PROGRESS — browser route matrix TESTED; Android/APK verification pending.  
+**Status:** TESTED — 25 rendered learner routes and selected wide layouts passed browser checks; Android foundation CI/APK passed; physical-device acceptance remains DEFERRED.  
 **Tracking:** BL-50.  
 **Scope:** Audit existing learner routes that are not yet covered by the main Playwright accessibility journey. Add reusable browser checks and fix verified route-level accessibility or layout defects found by those checks. This is not a visual redesign or feature expansion.
 
@@ -1633,7 +1633,7 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 ## FE-UX-20 — Phase 2 Debate and Group Discussion text-only UI prototypes (6 December 2026)
 
-**Status:** Browser journey TESTED; Android CI regression/export gates passed; native APK packaging is in progress at this update.  
+**Status:** TESTED — browser journey and Android foundation CI/APK passed; physical-device and production Phase 2 gates remain open.  
 **Scope:** Add presentational, text-only interface prototypes for the two documented Phase 2 formats. This is not Phase 2 product approval and not production AI implementation.
 
 ### Delivered
@@ -1675,3 +1675,35 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - scripts/test-ui-smoke.mjs
 - package.json
 - .github/workflows/android-foundation.yml
+
+---
+
+## Consolidated frontend CI closeout — 6 December 2026
+
+This section supersedes older in-progress Android/APK notes above for FE-UX-16 through FE-UX-20 and BL-47 through BL-51. It does not supersede physical-device acceptance checklists or production product/runtime gates.
+
+### Latest Android foundation workflow
+- [TESTED] Workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021 completed SUCCESS (78 steps) on app/test commit 52a1351d516fd9136776598681da24a7f68c4824.
+- Expo Doctor/configuration, TypeScript, ESLint, all registered regression tests (including Phase 2 preview, route registry and learner route access), Android/web JS exports, Expo Prebuild, native speech-module autolinking, Gradle debug APK assembly and artifact upload all passed.
+- APK artifact: speakbuddy-android-debug, ID 15996204278, 59,667,029 bytes, SHA-256 70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd, expires 13 December 2026 16:04:09 UTC.
+- The workflow source/test commit is earlier than the latest documentation-only branch head; app/test files were unchanged after the tested source commit.
+
+### Latest browser UI workflow
+- [TESTED] Workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668615698 completed SUCCESS on UI commit 217ba4a533381ad42a42767a229c63dc433c366f.
+- Both Debate and Group Discussion journeys passed route-level axe WCAG 2.2 A/AA, runtime and horizontal-overflow checks and interactive overview/briefing/turn/pause/resume/summary verification.
+- Screenshot artifact: speakbuddy-web-ui-smoke, ID 15995532854, 2,756,555 bytes, expires 13 December 2026 15:45:15 UTC.
+
+### Verified automated frontend task status
+- FE-UX-16 / BL-47: TESTED — shared accessibility component contracts, expanded Welcome scan and Android CI.
+- FE-UX-17 / BL-48: TESTED — NativeWind class theme, SQLite v3 schema startup test, route continuity and profile refresh.
+- FE-UX-18 / BL-49: TESTED — persisted System/Dark/Light appearance preference, browser interaction and Android CI.
+- FE-UX-19 / BL-50: TESTED — existing route matrix plus Grammar radio interaction and the two new preview routes. Coverage remains the specified route/viewport set, not an app-wide WCAG certification.
+- FE-UX-20 / BL-51: TESTED — text-only Debate and Group Discussion interface prototypes.
+
+### Still DEFERRED / not production-integrated
+- AND-01–AND-23 device checks: physical install/cold launch, SQLite migrations/restart, notification delivery, share/delete, TalkBack, 200% font scale, keyboard/safe-area, hardware Back, OS theme lifecycle, tablet/foldable, microphone capture and network privacy inspection.
+- BL-20 / BL-31: production Phase 2 Debate/GD approval, curriculum, age/privacy, topic licensing, assessment rubric, model/runtime selection, safety and measured Tier L/Tier M device gates remain unresolved.
+- The diagnostic remains a briefing/deferral. Production adaptive planning, Core-3000, reviewed listening audio, validated speech, live AI conversation and evidence-backed proficiency scoring are not complete.
+
+### Next eligible work decision
+The current frontend UI backlog items BL-47 through BL-51 are closed at automated browser/CI scope. The remaining roadmap items that may alter the learner-facing UI require external product, curriculum, content-rights, policy, speech-model or physical-device decisions. Do not invent a new product feature to fill the queue. The next source-side task must be selected from a backlog item whose acceptance dependencies have actually been approved or completed.
