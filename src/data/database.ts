@@ -1,5 +1,7 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
+const CURRENT_SCHEMA_VERSION = 5;
+
 let databasePromise: Promise<SQLiteDatabase> | null = null;
 let isolatedQaDatabasePromise: Promise<SQLiteDatabase> | null = null;
 
@@ -39,6 +41,15 @@ async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase>
 
   const versionRow = await database.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   const version = versionRow?.user_version ?? 0;
+
+  if (!Number.isSafeInteger(version) || version < 0) {
+    await database.closeAsync();
+    throw new Error('DATABASE_SCHEMA_VERSION_INVALID');
+  }
+  if (version > CURRENT_SCHEMA_VERSION) {
+    await database.closeAsync();
+    throw new Error('DATABASE_SCHEMA_VERSION_UNSUPPORTED');
+  }
 
   if (version < 1) {
     await database.withTransactionAsync(async () => {
