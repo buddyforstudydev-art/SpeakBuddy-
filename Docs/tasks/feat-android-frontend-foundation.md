@@ -1712,7 +1712,7 @@ The current frontend UI backlog items BL-47 through BL-51 are closed at automate
 
 ## FE-UX-21 — Complete responsive learner route matrix (6 December 2026)
 
-**Status:** IN PROGRESS — browser workflow pending.  
+**Status:** TESTED — all 100 route/viewport combinations passed browser accessibility, runtime and overflow checks; physical Android acceptance remains DEFERRED.  
 **Tracking:** BL-52.  
 **Scope:** Extend the existing rendered browser audit so every registered learner route receives the same axe WCAG 2.2 A/AA, runtime-error and horizontal-overflow checks at compact-phone, tablet and desktop-width viewports. This is test coverage only unless a reproducible UI defect is found.
 
@@ -1721,8 +1721,8 @@ The current frontend UI backlog items BL-47 through BL-51 are closed at automate
 2. [IMPLEMENTED] Add compact-phone checks at 360×800 for every learner route.
 3. [IMPLEMENTED] Expand tablet checks at 768×1024 from selected routes to all 25 learner routes.
 4. [IMPLEMENTED] Expand desktop-width checks at 1280×900 from selected routes to all 25 learner routes.
-5. [IN PROGRESS] Run browser workflow with unchanged axe WCAG 2.2 A/AA rules, runtime-error detection and overflow checks; fix only verified UI defects.
-6. [NOT STARTED] Record actual route count, viewport count, test conclusion and artifact metadata. Do not claim coverage before workflow completion.
+5. [TESTED — BROWSER] Workflow 47673221408 passed all 25 routes at all four viewport widths with unchanged axe WCAG 2.2 A/AA rules, runtime-error detection and overflow checks; no UI defects required changes.
+6. [TESTED — BROWSER] Recorded 25 routes × 4 viewport widths = 100 route/viewport combinations. Workflow 47673221408 completed 12/12 steps. Screenshot artifact speakbuddy-web-ui-smoke ID 15997474099, 2,756,600 bytes, expires 13 December 2026 16:31:36 UTC.
 7. [DEFERRED — DEVICE] Keep native Android TalkBack, 200% font-scale, split-screen/foldable, keyboard and hardware acceptance under AND-01–AND-23.
 
 ### Acceptance criteria
