@@ -1650,3 +1650,14 @@ This update supersedes earlier notes in this handoff that say FE-UX-19 browser w
 ## Current branch scope
 
 Continue on `feat/android-frontend-foundation`; default branch `main` remains untouched. No merge/deploy was requested or performed.
+
+---
+
+# Continuation update — Grammar radio interaction test (6 December 2026)
+
+- The prior FE-UX-19 browser matrix is green: workflow 47663160930 passed 23 learner routes at 390×844 plus six representative routes at 768×1024 and 1280×900, with 12/12 steps and artifact 15992952661.
+- New follow-up: `scripts/test-ui-smoke.mjs` now performs an actual Grammar radio interaction after route auditing. It asserts all three start unchecked, clicks the second option, asserts `false/true/false`, and requires exactly one checked radio.
+- Current browser validation: [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334), source/test commit `eaa2927443227e57978df932e56d412cf6d5406b`.
+- Current Android validation: [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305), same current branch head. The earlier Android run 47663164954 was cancelled by this new push before Gradle APK upload; it did not produce an APK.
+- Next exact task: inspect 47664391334 for the Grammar interaction and full browser matrix result; inspect 47664391305 through regression suite, Android bundle, Prebuild, speech-module autolinking, Gradle APK assembly and artifact upload. Update FE-UX-18/BL-49 and FE-UX-19/BL-50 only from current-run evidence.
+- Continue only on `feat/android-frontend-foundation`. Do not merge, deploy or claim Android device acceptance. AND-23 remains device-gated.
