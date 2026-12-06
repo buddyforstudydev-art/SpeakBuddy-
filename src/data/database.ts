@@ -88,5 +88,14 @@ async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase>
     });
   }
 
+  if (version < 5) {
+    await database.withTransactionAsync(async () => {
+      await database.execAsync(
+        "CREATE TABLE IF NOT EXISTS local_appearance_settings (setting_id INTEGER PRIMARY KEY NOT NULL CHECK (setting_id = 1), color_scheme TEXT NOT NULL CHECK (color_scheme IN ('system', 'light', 'dark')), updated_at TEXT NOT NULL);",
+      );
+      await database.execAsync('PRAGMA user_version = 5;');
+    });
+  }
+
   return database;
 }
