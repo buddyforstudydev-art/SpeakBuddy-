@@ -225,7 +225,7 @@ export function buildStreakSummary(input: {
     !activityDates.has(yesterday) &&
     !restDates.has(yesterday) &&
     !restWeeks.has(yesterdayWeek) &&
-    (activityDates.has(dayBeforeYesterday) || restDates.has(dayBeforeYesterday))
+    activityDates.has(dayBeforeYesterday)
       ? yesterday
       : null;
 
