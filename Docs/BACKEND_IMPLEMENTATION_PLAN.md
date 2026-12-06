@@ -45,7 +45,7 @@ Demo repositories and preview data must remain clearly labelled until a validate
 
 | ID | Work item | Status | Prerequisite / exit evidence |
 |---|---|---|---|
-| BE-01 | Harden SQLite schema-version handling and migration acceptance | IN PROGRESS | CI must pass fresh install, upgrades from schema v0–v5, row preservation, foreign keys, idempotence, rollback and newer-schema rejection |
+| BE-01 | Harden SQLite schema-version handling and migration acceptance | TESTED | Commit 736a029c06fdc7d48fef2ec19dabded96b1202da; Android workflow 47676326590 passed all 74 steps, including the migration suite, TypeScript, ESLint, regression tests, Android/web exports, Prebuild, native autolinking, APK assembly and artifact upload. Physical-device migration/restart acceptance is tracked separately as Task 02 in the 50-task tracker. |
 | BE-02 | Approve canonical content schema, editorial states and required metadata | BLOCKED | Owner + curriculum/editorial review of the proposed Educational Content Library Specification |
 | BE-03 | Build a deterministic content import, validation and pack-build pipeline | BLOCKED | BE-02 plus reviewed content records, source provenance and redistribution rights |
 | BE-04 | Implement local content repositories and connect Learn / lesson / Grammar / Practice views to approved pack data | BLOCKED | BE-02/BE-03 and a reviewed initial content corpus; no empty or placeholder catalogue presented as real content |
@@ -89,4 +89,6 @@ A backend slice is complete only when its source contracts, migrations (where ap
 
 ## 7. Current next task
 
-BE-01 is the active slice. The current source commit adds a single explicit schema-version constant, safely rejects invalid or newer-than-supported SQLite schema versions, and expands the migration suite to cover upgrades from every prior schema version, preserved rows, constraints, no-op reruns and rollback. Mark it TESTED only after the current Android foundation workflow completes successfully.
+**BE-01 is TESTED.** Commit `736a029c06fdc7d48fef2ec19dabded96b1202da` adds `CURRENT_SCHEMA_VERSION = 5`, rejects invalid/negative and newer-than-supported database versions, and expands the in-memory SQLite migration suite across schema v0–v5, preservation, constraints, idempotence, rollback and forward-schema rejection. Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) passed all 74 steps, including migration tests and APK upload.
+
+The next source-side task is the local repository/data-contract audit (Task 03 in `Docs/tasks/50-task-backend-completion-tracker.md`). Physical Android migration/restart validation remains a separate deferred device gate (Task 02); do not mark it complete from CI.
