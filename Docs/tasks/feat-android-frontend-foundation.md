@@ -1444,12 +1444,15 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 
 
-### Browser smoke boundary
+### Browser E2E verification — 6 December 2026
 
-- [TESTED — AUTOMATED CI] The separate Playwright workflow covers DB-independent Welcome/Privacy interactions, accessible control labels, browser runtime errors and horizontal overflow at phone/tablet/desktop widths; screenshots are retained as an artifact.
-- [VERIFICATION LIMIT] The current Expo web SQLite runtime returns a learner-data storage-open error when first-launch onboarding attempts to open the local DB. The browser workflow therefore does not claim to test persisted onboarding/profile editing.
-- [TESTED — AUTOMATED CI] Profile editing is covered by SQLite repository transaction/rollback tests and UI route/contract tests in Android CI.
-- [DEFERRED] Full onboarding/profile save/cancel, SQLite persistence, Back, TalkBack and 200% font behavior must be verified on Android under AND-22a–AND-22f. Do not substitute browser smoke for this device gate.
+- [TESTED — BROWSER] Workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47658076938) completed SUCCESS on source commit `e5d0e82951dc473041618416bae42a913ec25e27`.
+- The Playwright journey covers Welcome → Privacy → five-question Onboarding → diagnostic deferral → Learn, then navigates through all five learner tabs, opens Profile, edits all five saved preference dimensions, saves and verifies the updated Profile summary, then performs a second edit and cancels to verify the unsaved value does not replace the saved value.
+- The browser test confirms the web SQLite learner profile can be opened and persisted for this single browser session. It also checks accessibility/overflow on the five learner tabs at 390×844, and Profile layout overflow at 768×1024 and 1280×900; Welcome and Privacy axe scans remain enabled at their documented viewports.
+- Browser screenshot artifact: `speakbuddy-web-ui-smoke`, ID `15991590588`, 967,530 bytes; expires 13 December 2026 14:00:08 UTC.
+- [VERIFICATION LIMIT] This is a browser-session E2E result. It does not prove native Android SQLite migration, force-stop/restart persistence, native notification/share-sheet behavior, TalkBack, hardware Back, 200% font scaling or physical-device behavior.
+- [DEFERRED — DEVICE] Complete Android profile save/reopen, cancel/back, keyboard/safe-area, TalkBack and large-font acceptance under AND-22a–AND-22f.
+
 
 ## FE-UX-15 — Responsive vocabulary master/detail workspace
 
@@ -1503,3 +1506,20 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - [TESTED — SOURCE SUITE] The new component assertions passed in Android workflow 47637173411 at step 53, Shared accessibility contract regression tests.
 - [IN PROGRESS] Android workflow 47637173411 is completing the remaining export/native APK gate; do not mark FE-UX-16 fully TESTED until the workflow succeeds.
 - [DEFERRED — DEVICE] Android TalkBack, focus order, 200% font scale, keyboard interaction, reduced motion and physical-device accessibility remain separate device gates.
+
+## FE-UX-17 — First-launch route continuity, local schema startup and profile refresh
+
+**Status:** IMPLEMENTED — BROWSER E2E PASSED; ANDROID APK GATE IN PROGRESS.
+
+### Scope and corrections
+- `tailwind.config.js` sets `darkMode: "class"`, matching NativeWind's runtime expectation and eliminating the web error about manually setting a media dark-mode color scheme.
+- Corrected the SQLite v3 `local_reminder_settings` table CHECK constraint syntax. Added `scripts/test-database-migrations.mjs`, which executes the current six table/two index schema statements against Node's SQLite engine and asserts the resulting schema.
+- Changed Privacy → Onboarding and Onboarding → Diagnostic transitions to Expo Router structured pathname/params objects.
+- Kept the root `Stack` mounted while learner-route access is being checked. An opaque loading/error overlay blocks interaction and hides the underlying stack from accessibility while preserving the current navigation state.
+- Profile refreshes its local data when it regains focus after editing preferences, so a successful save is reflected on return without requiring a manual app restart.
+
+### Verification
+- [TESTED — BROWSER] Full learner E2E workflow [47658076938](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47658076938) completed SUCCESS, including onboarding persistence, diagnostic deferral, five-tab navigation, profile edit/save/return and edit/cancel behavior.
+- [TESTED — CI STEPS] NativeWind class-mode configuration and executable SQLite schema migration tests passed in Android workflow 47658089787, along with the Android and web JavaScript bundle exports. The workflow is completing the final Gradle APK gate; do not mark the full native workflow complete until that run succeeds.
+- [DEFERRED — DEVICE] Native SQLite migration on device, process restart, TalkBack, Back navigation, keyboard/focus, notifications, share/delete, 200% text scaling and physical-device acceptance remain separately tracked under AND-18 through AND-22.
+
