@@ -1068,3 +1068,14 @@ Physical Android acceptance remains deferred under AND-01–AND-23. The next sou
 - Migration coverage includes fresh install, upgrade from schema v0–v5, row preservation, schema/index/foreign-key and singleton constraints, idempotent rerun, transactional rollback and rejection of a newer schema.
 - **Not implied:** physical Android migration, process-restart persistence, TalkBack or device acceptance. These remain separate device gates under the Android runbook and Task 02 of `Docs/tasks/50-task-backend-completion-tracker.md`.
 - Canonical 6-page/50-task progress: **1/50 complete**. Next source-side task: Task 03, local repository/data-contract audit. Task 02 remains deferred pending device access.
+
+
+## Backend Task 03 — local repository/data-contract audit — 6 December 2026
+
+- **Status: TESTED as a source audit/documentation deliverable.** Audit report: `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md`.
+- Inspected six local SQLite repositories: learner profile, lesson attempts, streak ledger, local reminders, appearance settings and local learner-data deletion. Also reviewed database initialization, persisted-row validators, shared application errors, application orchestration and the registered repository regression scripts.
+- Existing workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) passed the related local reminder, streak, export/deletion, profile transaction/edit/validation, lesson-attempt repository, migration and appearance tests, plus TypeScript and ESLint.
+- Recorded six findings: R-01 profile write validation asymmetry; R-02 generic errors from appearance persistence; R-03 unbounded lesson/streak history reads; R-04 permissive streak claim timestamp parsing; R-05 notification cancellation/database deletion reconciliation; R-06 database-handle cleanup on initialization failure.
+- Important governance qualification: `Docs/API_AND_DATA_CONTRACTS.md` and `Docs/ENGINEERING_MODULES.md` are explicitly PROPOSED. The audit evaluates current implementation against documented local-first constraints and records that formal approval is still outstanding; it does not call proposed contracts approved.
+- Task 03 completion means the inventory and audit are delivered. R-01/R-02 are assigned to Task 04, R-05 to Task 05, R-06 to Task 06, and R-03/R-04 to Task 07. They are not represented as fixed.
+- Canonical tracker progress: **2/50 (4%)**; Page 1 **2/8**. Task 02 remains deferred for physical Android acceptance. Next executable task: Task 04.
