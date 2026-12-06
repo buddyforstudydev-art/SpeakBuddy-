@@ -3,16 +3,57 @@ import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 const CURRENT_SCHEMA_VERSION = 5;
 
 let databasePromise: Promise<SQLiteDatabase> | null = null;
+let databaseClosePromise: Promise<void> | null = null;
 let isolatedQaDatabasePromise: Promise<SQLiteDatabase> | null = null;
+let isolatedQaDatabaseClosePromise: Promise<void> | null = null;
+
+function createCachedDatabasePromise(
+  databaseName: string,
+  getCurrent: () => Promise<SQLiteDatabase> | null,
+  setCurrent: (promise: Promise<SQLiteDatabase> | null) => void,
+): Promise<SQLiteDatabase> {
+  let cachedPromise!: Promise<SQLiteDatabase>;
+  cachedPromise = initializeDatabase(databaseName).catch((error: unknown) => {
+    // A stale rejected initializer must never clear a newer retry promise.
+    if (getCurrent() === cachedPromise) setCurrent(null);
+    throw error;
+  });
+  setCurrent(cachedPromise);
+  return cachedPromise;
+}
 
 export function getDatabase(): Promise<SQLiteDatabase> {
-  if (!databasePromise) {
-    databasePromise = initializeDatabase('speakbuddy.db').catch((error: unknown) => {
-      databasePromise = null;
-      throw error;
-    });
+  if (databaseClosePromise) {
+    return databaseClosePromise.then(() => getDatabase());
   }
-  return databasePromise;
+  return databasePromise ?? createCachedDatabasePromise(
+    'speakbuddy.db',
+    () => databasePromise,
+    (promise) => { databasePromise = promise; },
+  );
+}
+
+/**
+ * Closes the cached learner database and clears the cache only after a
+ * successful close. Callers arriving during close wait and then get a fresh
+ * initialized handle; a failed close leaves the current handle available for
+ * a later retry instead of silently opening a second connection.
+ */
+export function closeDatabase(): Promise<void> {
+  if (databaseClosePromise) return databaseClosePromise;
+  const currentPromise = databasePromise;
+  if (!currentPromise) return Promise.resolve();
+
+  let closePromise!: Promise<void>;
+  closePromise = (async () => {
+    const database = await currentPromise;
+    await database.closeAsync();
+    if (databasePromise === currentPromise) databasePromise = null;
+  })().finally(() => {
+    if (databaseClosePromise === closePromise) databaseClosePromise = null;
+  });
+  databaseClosePromise = closePromise;
+  return closePromise;
 }
 
 /**
@@ -26,28 +67,50 @@ export function openIsolatedDatabaseForTesting(databaseName: string): Promise<SQ
   if (databaseName !== 'speakbuddy-native-qa.db') {
     throw new Error('Only the isolated SpeakBuddy native QA database can be opened here.');
   }
-  if (!isolatedQaDatabasePromise) {
-    isolatedQaDatabasePromise = initializeDatabase(databaseName).catch((error: unknown) => {
-      isolatedQaDatabasePromise = null;
-      throw error;
-    });
+  if (isolatedQaDatabaseClosePromise) {
+    return isolatedQaDatabaseClosePromise.then(() => openIsolatedDatabaseForTesting(databaseName));
   }
-  return isolatedQaDatabasePromise;
+  return isolatedQaDatabasePromise ?? createCachedDatabasePromise(
+    databaseName,
+    () => isolatedQaDatabasePromise,
+    (promise) => { isolatedQaDatabasePromise = promise; },
+  );
+}
+
+/** Closes the isolated development QA database without touching learner data. */
+export function closeIsolatedDatabaseForTesting(): Promise<void> {
+  if (!__DEV__) {
+    throw new Error('Test databases are available only in development builds.');
+  }
+  if (isolatedQaDatabaseClosePromise) return isolatedQaDatabaseClosePromise;
+  const currentPromise = isolatedQaDatabasePromise;
+  if (!currentPromise) return Promise.resolve();
+
+  let closePromise!: Promise<void>;
+  closePromise = (async () => {
+    const database = await currentPromise;
+    await database.closeAsync();
+    if (isolatedQaDatabasePromise === currentPromise) isolatedQaDatabasePromise = null;
+  })().finally(() => {
+    if (isolatedQaDatabaseClosePromise === closePromise) isolatedQaDatabaseClosePromise = null;
+  });
+  isolatedQaDatabaseClosePromise = closePromise;
+  return closePromise;
 }
 
 async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase> {
-  const database = await openDatabaseAsync(databaseName);
-  await database.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
+  let database: SQLiteDatabase | null = null;
+  try {
+    database = await openDatabaseAsync(databaseName);
+    await database.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
 
   const versionRow = await database.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   const version = versionRow?.user_version ?? 0;
 
   if (!Number.isSafeInteger(version) || version < 0) {
-    await database.closeAsync();
     throw new Error('DATABASE_SCHEMA_VERSION_INVALID');
   }
   if (version > CURRENT_SCHEMA_VERSION) {
-    await database.closeAsync();
     throw new Error('DATABASE_SCHEMA_VERSION_UNSUPPORTED');
   }
 
@@ -109,4 +172,14 @@ async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase>
   }
 
   return database;
+  } catch (initializationError) {
+    if (database) {
+      try {
+        await database.closeAsync();
+      } catch {
+        // Preserve the initialization failure; a close failure must not mask it.
+      }
+    }
+    throw initializationError;
+  }
 }
