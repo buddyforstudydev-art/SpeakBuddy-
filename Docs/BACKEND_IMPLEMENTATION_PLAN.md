@@ -137,3 +137,14 @@ Presentation profile mapping now resides in the application layer rather than th
 Focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388) completed SUCCESS, 26/26 steps, including Expo Doctor, TypeScript, ESLint, database migration/lifecycle, transaction/reminder/streak/lesson/export, profile mapper and architecture boundary tests.
 
 **Next: Task 08 — publish the current SQLite schema/data dictionary and migration policy.** Inspect actual migrations and repositories, document tables, indexes, constraints, foreign keys, ownership, learner-data deletion/export coverage, appearance preference retention, versioning and rollback policy. Keep the document implementation-derived; clearly label any proposed policy decisions that do not yet have product approval.
+
+
+## 13. Task 08 verified; Task 09 active — 7 December 2026
+
+Task 08 is TESTED. The implementation-derived schema/data dictionary is `Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md`. It records schema v5's seven tables, all source column definitions, both named indexes, PK/FK/UNIQUE/CHECK constraints, repository ownership, export/deletion lifecycle, appearance preference separation, reminder scheduler boundary and actual migration behaviour.
+
+The reference documents WAL and FK pragmas; contiguous migrations v1–v5; one transactional versioned block per schema version; preservation/rollback/idempotence/future-version tests; and initialization cleanup/retry behaviour. The reference explicitly separates facts from unresolved retention, encryption, backup, multi-account and cloud policy decisions. Proposed API/data specifications remain proposed.
+
+Parity is automated by `scripts/test-schema-data-dictionary.mjs` / `npm run test:schema-data-dictionary`, which reads the source migrations and checks every table/column and named index against the document. Focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) completed SUCCESS (27/27 steps), including Expo Doctor, TypeScript, ESLint, schema parity, migration/lifecycle and existing local-data suites.
+
+**Next: Task 09 — reconcile requirements across the Product & Engineering Pack, curriculum, learning-system, diagnostic and content-library specifications.** Produce a traceable matrix of source requirement, implementation/validator, conflict/gap, and approval status. Do not elevate a proposed content schema into a canonical contract; Task 10 remains an explicit product/curriculum/editorial approval gate.
