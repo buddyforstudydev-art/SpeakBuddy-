@@ -36,7 +36,33 @@ function loadRepository(database) {
     module,
     require: (id) => {
       if (id === './database') return { getDatabase: async () => database };
-      if (id === './learnerProfileValidator') return { parsePersistedLearnerProfileRow: () => { throw new Error('Unexpected profile read'); } };
+      if (id === './learnerProfileValidator') return {
+        parsePersistedLearnerProfileRow: () => { throw new Error('Unexpected profile read'); },
+        isValidOnboardingDraft: (draft) => Boolean(
+          draft && typeof draft === 'object' && !Array.isArray(draft) &&
+          Object.keys(draft).length === 6 &&
+          ['everyday', 'education', 'interviews', 'work', 'fluency', 'other'].includes(draft.goal) &&
+          typeof draft.goalDetail === 'string' && draft.goalDetail.length <= 500 &&
+          ['asap', 'one_month', 'three_months', 'six_months', 'none'].includes(draft.deadline) &&
+          [5, 10, 15, 20, 30].includes(draft.dailyMinutes) &&
+          draft.nativeLanguage && ['hi', 'mr', 'other'].includes(draft.nativeLanguage.code) &&
+          typeof draft.nativeLanguage.name === 'string' && draft.nativeLanguage.name.trim().length >= 2 &&
+          draft.nativeLanguage.name.length <= 100 &&
+          ['not_speaking', 'words_only', 'simple_sentences', 'short_conversation', 'hesitant', 'comfortable'].includes(draft.speakingComfort)
+        ),
+        isCompleteOnboardingDraft: (draft) => Boolean(
+          draft && typeof draft === 'object' &&
+          ['everyday', 'education', 'interviews', 'work', 'fluency', 'other'].includes(draft.goal) &&
+          typeof draft.goalDetail === 'string' && draft.goalDetail.length <= 500 &&
+          ['asap', 'one_month', 'three_months', 'six_months', 'none'].includes(draft.deadline) &&
+          [5, 10, 15, 20, 30].includes(draft.dailyMinutes) &&
+          draft.nativeLanguage && ['hi', 'mr', 'other'].includes(draft.nativeLanguage.code) &&
+          typeof draft.nativeLanguage.name === 'string' && draft.nativeLanguage.name.trim().length >= 2 &&
+          draft.nativeLanguage.name.length <= 100 &&
+          ['not_speaking', 'words_only', 'simple_sentences', 'short_conversation', 'hesitant', 'comfortable'].includes(draft.speakingComfort)
+        ),
+      };
+      if (id === '../domain/applicationError') return { createApplicationError: (descriptor) => ({ ...descriptor }) };
       if (id === './onboarding') {
         return {
           isOnboardingDraftComplete: (draft) => Boolean(
@@ -184,7 +210,10 @@ test('rejects invalid values before opening the database', async () => {
     { ...validDraft, goalDetail: 'x'.repeat(501) },
   ];
   for (const invalid of invalidDrafts) {
-    await assert.rejects(repository.updateLearnerPreferences(invalid), /Review your learning preferences/);
+    await assert.rejects(repository.updateLearnerPreferences(invalid), (error) =>
+      error.code === 'VALIDATION_FAILED' &&
+      error.safeMessageKey === 'validation.learnerPreferencesInvalid' &&
+      error.context.feature === 'profile');
   }
   assert.equal(connectionCount, 0);
 });
