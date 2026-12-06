@@ -62,7 +62,7 @@ Each workstream must have a branch checklist entry before implementation, focuse
 
 | Revision | Date | Change |
 |---|---|---|
-| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |\n| 0.3 | 4 December 2026 | Recorded FE-UX-01 automated verification and opened FE-UX-02 navigation/header refinement. |\n| 0.4 | 4 December 2026 | Recorded FE-UX-02 shared tab-header and navigation-shell source implementation; CI pending. |
+| 0.1 | 4 December 2026 | Initial staged visual-quality programme; FE-UX-01 selected as the first active workstream. |\n| 0.2 | 4 December 2026 | Recorded FE-UX-01 shared design-system source implementation; CI and device acceptance remain pending. |\n| 0.3 | 4 December 2026 | Recorded FE-UX-01 automated verification and opened FE-UX-02 navigation/header refinement. |\n| 0.4 | 4 December 2026 | Recorded FE-UX-02 shared tab-header and navigation-shell source implementation; CI pending. |\n| 0.5 | 6 December 2026 | Recorded the device-local appearance preference extension and its automated verification/device-acceptance boundary. |
 
 
 ## FE-UX-01 verification record — 4 December 2026
@@ -140,3 +140,12 @@ Each workstream must have a branch checklist entry before implementation, focuse
 - [IN PROGRESS] Gradle APK assembly and artifact upload remain the final automated native-build gate.
 - [BLOCKED] Physical Android visual review, TalkBack, 200% font scaling, keyboard/safe-area, SQLite process restart and Tier L/Tier M device validation remain open.
 - The step-by-step execution checklist is in `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
+
+## FE-UX-18 appearance preference implementation — 6 December 2026
+
+- [IMPLEMENTED] Settings → Appearance applies persisted System/Dark/Light through a root provider and NativeWind.
+- [IMPLEMENTED] SQLite v5 stores the app appearance setting separately from learner data; the first-run default is System.
+- [TESTED — BROWSER] Workflow 47660590725 passed Dark/Light/System selection, explicit checked-state assertions, System reload persistence, axe accessibility and responsive overflow.
+- [TESTED — SOURCE] Appearance repository, migration, provider and settings contracts are registered in Android foundation CI; their focused step passed in workflow 47660609731.
+- [IN PROGRESS — ANDROID CI] The same Android workflow is still completing Gradle APK assembly/upload.
+- [DEFERRED — DEVICE] Android OS theme-change, override, restart, TalkBack, contrast and large-font validation remain AND-23.
