@@ -358,3 +358,9 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Corrected defects discovered by earlier runs: light-theme violet contrast, shared OptionCard radio checked state, Daily Reminder switch aria-checked and light-theme Pack Manager success-label contrast. Regression tests were added or updated; axe rules were not relaxed.
 - Screenshot artifact `speakbuddy-web-ui-smoke` ID `15992952661`, 2,327,019 bytes, expires 13 December 2026 at 14:51:44 UTC.
 - Android workflow [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) passed regression suite and bundle exports and is assembling the debug APK. APK artifact is not yet uploaded.
+
+## 2026-12-06 — Grammar radio interaction acceptance
+
+- Extended the Playwright UI smoke with a real Grammar answer interaction. It asserts all three radio options start unchecked, selecting the second answer exposes exactly one checked option, and the remaining options stay unchecked.
+- The previous 23-route plus six wide-route browser matrix remains green in workflow 47663160930. The new current-head browser run is [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334); the current Android foundation run is [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305).
+- The prior Android build run 47663164954 was cancelled by the newer push before APK upload, so no APK artifact was published by that run.
