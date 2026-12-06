@@ -34,6 +34,7 @@
 - DECISIONS/ADR-004-local-learner-data-export-and-deletion.md — JSON export allowlist, native share-sheet handoff and learner-owned SQLite deletion boundary.
 - DECISIONS/ADR-005-learner-preference-editing.md — validated, transactional local preference changes without diagnostic or automatic plan recalculation.
 - DECISIONS/ADR-006-responsive-vocabulary-master-detail.md — tablet-width vocabulary list/detail layout, phone route fallback and accessibility boundary.
+- DECISIONS/ADR-007-device-local-appearance-preference.md — System/Dark/Light app appearance selection, SQLite v5 persistence and NativeWind integration.
 
 ## Project tracking
 - IMPLEMENTATION_STATUS.md — milestone status and verification evidence.
@@ -85,3 +86,9 @@
 - Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) completed SUCCESS on app source commit `9958290cfc33c045c99d84b82069ae3dece891c8`; screenshot artifact `15992193885`.
 - Android workflow [47660609731](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660609731) is on source commit `aed45408145c43a1796b295ea80d238a8b193352`; all steps through local speech autolinking and the appearance regression have passed, while Gradle APK assembly/upload remains in progress.
 - FE-UX-18 / BL-49 remains IN PROGRESS until Android workflow completion. Native theme lifecycle, restart and TalkBack checks remain deferred under AND-23.
+
+
+## Latest frontend status — FE-UX-18 (6 December 2026)
+- Device-local System/Dark/Light appearance preference is implemented and browser-tested; see ADR-007 and BL-49.
+- Browser workflow 47660590725 passed theme switching, explicit radio checked-state accessibility, System reload persistence and the integrated learner journey (artifact 15992193885).
+- Android workflow 47660609731 passed the registered Appearance persistence/UI tests and is at the final Gradle APK gate. AND-23 device acceptance remains deferred.
