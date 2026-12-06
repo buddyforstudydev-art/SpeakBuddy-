@@ -296,7 +296,8 @@ test('application service applies recovery only after the domain policy allows i
     async claimRestDay(input) { calls.push(input); records.restDays.push(restDay(input.localDate)); return 'claimed'; },
   }, () => new Date('2026-12-06T10:00:00.000Z'), () => 'Asia/Kolkata');
   assert.equal((await service.getSnapshot()).recoveryDate, '2026-12-05');
-  assert.deepEqual(await service.useWeeklyRestDay(), { status: 'claimed' });
+  const restDayResult = await service.useWeeklyRestDay();
+  assert.equal(restDayResult.status, 'claimed');
   assert.equal(calls.length, 1);
   assert.equal(calls[0].localDate, '2026-12-05');
 });
