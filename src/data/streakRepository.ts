@@ -8,6 +8,7 @@ import {
   getLocalDateKey,
   isApprovedLessonVersion,
   isValidDateKey,
+  isValidIsoTimestamp,
   isValidTimeZone,
   type StreakActivityKind,
   type StreakActivityRecord,
@@ -39,6 +40,9 @@ type ClaimInput = Readonly<{
 
 type ClaimStatus = 'claimed' | 'already-used' | 'activity-exists';
 
+const MAX_STREAK_ACTIVITY_RECORDS = 20_000;
+const MAX_STREAK_REST_DAY_RECORDS = 5_200;
+
 function corruptStreakData(): ApplicationError {
   return createApplicationError({
     code: 'DATABASE_CORRUPT',
@@ -47,6 +51,30 @@ function corruptStreakData(): ApplicationError {
     retryable: false,
     correlationId: 'local-streak-record',
     safeMessageKey: 'storage.streakRecordCorrupt',
+    context: { feature: 'progress' },
+  });
+}
+
+function streakHistoryLimitExceeded(): ApplicationError {
+  return createApplicationError({
+    code: 'DATABASE_READ_FAILED',
+    category: 'database',
+    recoverability: 'fallback',
+    retryable: false,
+    correlationId: 'local-streak-history-limit',
+    safeMessageKey: 'storage.streakHistoryLimitExceeded',
+    context: { feature: 'progress' },
+  });
+}
+
+function invalidRestDayClaim(): ApplicationError {
+  return createApplicationError({
+    code: 'VALIDATION_FAILED',
+    category: 'validation',
+    recoverability: 'user_action',
+    retryable: false,
+    correlationId: 'local-rest-day-claim-input',
+    safeMessageKey: 'validation.streakRestDayClaimInvalid',
     context: { feature: 'progress' },
   });
 }
@@ -93,11 +121,16 @@ export function createStreakRepository(getDatabaseConnection: () => Promise<SQLi
   }> {
     const database = await getDatabaseConnection();
     const activityRows = await database.getAllAsync<ActivityRow>(
-      'SELECT event_id, activity_date, time_zone, activity_kind, source_id FROM streak_activity_events ORDER BY activity_date DESC',
+      'SELECT event_id, activity_date, time_zone, activity_kind, source_id FROM streak_activity_events ORDER BY activity_date DESC LIMIT ?',
+      MAX_STREAK_ACTIVITY_RECORDS + 1,
     );
+    if (activityRows.length > MAX_STREAK_ACTIVITY_RECORDS) throw streakHistoryLimitExceeded();
+
     const restDayRows = await database.getAllAsync<RestDayRow>(
-      'SELECT local_date, iso_week, time_zone, claimed_at FROM streak_rest_days ORDER BY local_date DESC',
+      'SELECT local_date, iso_week, time_zone, claimed_at FROM streak_rest_days ORDER BY local_date DESC LIMIT ?',
+      MAX_STREAK_REST_DAY_RECORDS + 1,
     );
+    if (restDayRows.length > MAX_STREAK_REST_DAY_RECORDS) throw streakHistoryLimitExceeded();
 
     const activities = activityRows.map((row) => {
       if (
@@ -134,7 +167,7 @@ export function createStreakRepository(getDatabaseConnection: () => Promise<SQLi
         !isValidDateKey(row.local_date) ||
         !isValidTimeZone(row.time_zone) ||
         row.iso_week !== getIsoWeekKey(row.local_date) ||
-        !Number.isFinite(Date.parse(row.claimed_at))
+        !isValidIsoTimestamp(row.claimed_at)
       ) {
         throw corruptStreakData();
       }
@@ -154,9 +187,9 @@ export function createStreakRepository(getDatabaseConnection: () => Promise<SQLi
       !isValidDateKey(input.localDate) ||
       input.isoWeek !== getIsoWeekKey(input.localDate) ||
       !isValidTimeZone(input.timeZone) ||
-      !Number.isFinite(Date.parse(input.claimedAt))
+      !isValidIsoTimestamp(input.claimedAt)
     ) {
-      throw new RangeError('A valid local rest-day claim is required.');
+      throw invalidRestDayClaim();
     }
 
     const database = await getDatabaseConnection();
