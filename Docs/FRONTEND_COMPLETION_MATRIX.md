@@ -383,3 +383,11 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [TESTED — SOURCE] Light-theme gold and tertiary text tokens were corrected for the nested Privacy card composite; the design-token regression explicitly covers both colours against the observed #DFDCD8 surface.
 - [LIMITED SCOPE] This audit does not scan every learner route and does not test persisted web SQLite.
 - [DEFERRED — DEVICE] Android TalkBack, 200% font scale, keyboard/focus behavior, reduced motion and physical-device accessibility remain open acceptance gates.
+
+## FE-UX-16 shared accessibility regression coverage — 6 December 2026
+
+- [TESTED — BROWSER] Expanded Welcome explainer states are scanned by axe at 360/768/1280px; expanded Privacy remains scanned at 390/1280px. Workflow 47637106329 completed SUCCESS.
+- [TESTED — SOURCE SUITE] Component contract checks cover AppText, PrimaryButton, OptionCard, ProgressBar, StatePanel, Screen, 48dp shared button targets and all five learner tab accessibility labels. The focused step passed in Android workflow 47637173411.
+- [IN PROGRESS — CI] The Android workflow's native APK assembly/upload is the remaining gate at the time of this update.
+- [LIMITED SCOPE] Browser axe coverage is Welcome/Privacy only; shared-component source contracts are not an app-wide screen audit.
+- [DEFERRED — DEVICE] Android TalkBack, focus order, 200% font scale, keyboard interaction, reduced motion and physical-device acceptance remain open.
