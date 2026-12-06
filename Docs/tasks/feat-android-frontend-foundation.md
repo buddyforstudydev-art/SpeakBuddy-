@@ -17,6 +17,9 @@
 - [OPEN] Exact placement scoring, inference, model artifact/licence selection and under-18 policy remain gated by their source specifications and approval.
 - No main-branch merge, deployment or branch deletion without approval.
 
+> **Current tracking note — 6 December 2026:** FE-UX-10 is the latest feature task and is TESTED at source/automated-CI level. Earlier “Active task” headings have been relabelled as historical records; they are not the current queue. No subsequent source feature is specified. Physical Android acceptance remains deferred in the device runbook.
+
+
 ## Current verified continuation — 5 December 2026
 
 **Last verified frontend slice:** FE-UX-06 — Grammar, Listening, Pronunciation and Pack Manager visual completion. [TESTED] Workflow `47528920172` completed successfully, including the focused route contracts, TypeScript, ESLint, configured regressions, Android/web exports, Expo Prebuild, native-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug`, ID `15937061430`, 58,903,664 bytes; SHA-256 `7b0d1df57353f6768156b681be2bd190ce0a2bb7bb1952ef89d479dbd8d38a69`; expires 12 December 2026.
@@ -69,7 +72,7 @@
 | FE-UX-08 | Android hardware-Back and lesson pause/exit navigation | TESTED | Workflow 47543376464 SUCCESS; Back decisions and lesson pause/exit contracts passed automated CI; physical-device Back acceptance deferred |
 | FE-UX-09 | Protected learner routes and safe deep-link continuation | TESTED | Workflow 47543376464 SUCCESS; local-profile gating and allowlisted same-app deep-link continuation passed automated CI; device cold-start checks deferred |
 
-## Active task — FE-01 shared UI system and navigation shell
+## Historical task record — FE-01 shared UI system and navigation shell
 
 **Status:** IMPLEMENTED — NOT VERIFIED
 
@@ -171,7 +174,7 @@
 - 2026-12-04 — Created this branch-specific checklist after repository audit; frontend completion work begins with FE-01.
 
 
-## Active task — FE-02 Today, learning path and plan preview
+## Historical task record — FE-02 Today, learning path and plan preview
 
 **Status:** IN PROGRESS
 
@@ -215,7 +218,7 @@
 - [TESTED] TypeScript, ESLint, existing onboarding/navigation suites and Android/web JS exports passed in CI run 47305020597.
 - [OPEN] Full Android APK build/device behaviour and visual QA remain separate gates.
 
-## Active task — FE-04 Practice hub and scripted conversation preview
+## Historical task record — FE-04 Practice hub and scripted conversation preview
 
 **Status:** IN PROGRESS
 
@@ -308,7 +311,7 @@
 - Destructive deletion is not added without an approved data inventory and safe deletion contract.
 
 
-## Active task — FE-07 Profile and Settings
+## Historical task record — FE-07 Profile and Settings
 
 **Status:** IN PROGRESS
 
@@ -345,7 +348,7 @@
 - No destructive profile deletion/export UI was introduced because a safe deletion contract is not yet approved.
 
 
-## Active task — FE-08 Pack Manager and local storage experience
+## Historical task record — FE-08 Pack Manager and local storage experience
 
 **Status:** IN PROGRESS
 
@@ -369,7 +372,7 @@
 - All offline and empty states explain the next useful action without implying network is required for embedded content.
 
 
-## Active task — FE-09 First-launch and onboarding UX finalization
+## Historical task record — FE-09 First-launch and onboarding UX finalization
 
 **Status:** IN PROGRESS
 
@@ -407,7 +410,7 @@
 - [IMPLEMENTED] The approved five onboarding answers and SQLite persistence contract are unchanged.
 
 
-## Active task — FE-10 Cross-cutting accessibility and resilience
+## Historical task record — FE-10 Cross-cutting accessibility and resilience
 
 **Status:** IN PROGRESS
 
@@ -632,7 +635,7 @@ Device visual/accessibility gates remain separate from automated source checks.
 
 ---
 
-## Active task — FE-UX-03 Today, Learning Path, Plan and Lesson experience — 4 December 2026
+## Historical task record — FE-UX-03 Today, Learning Path, Plan and Lesson experience — 4 December 2026
 
 **Status:** IMPLEMENTED — NOT VERIFIED  
 **Priority:** P0  
@@ -692,7 +695,7 @@ Device visual/accessibility gates remain separate from automated source checks.
 FE-UX-03 remains IMPLEMENTED — NOT VERIFIED overall until native build and manual Android visual/accessibility acceptance are separately confirmed.
 
 
-## Active task — FE-UX-04 Practice, conversation previews and Buddy identity — 4 December 2026
+## Historical task record — FE-UX-04 Practice, conversation previews and Buddy identity — 4 December 2026
 
 **Status:** IN PROGRESS  
 **Priority:** P1  
@@ -769,7 +772,7 @@ FE-UX-04 remains IMPLEMENTED — NOT VERIFIED overall until CI and manual device
 - [TESTED] Android/web JS exports, Expo Prebuild and SpeakBuddyAudio autolinking passed.
 - [IN PROGRESS] Gradle debug APK assembly remains active in the combined workflow; no APK artifact is available until upload is confirmed.
 - [BLOCKED] Android visual/TalkBack/large-font/focus/safe-area/touch-target acceptance remains pending a real emulator/device review.
-## Active task — FE-UX-05 Vocabulary, Progress, Profile and Settings — 4 December 2026
+## Historical task record — FE-UX-05 Vocabulary, Progress, Profile and Settings — 4 December 2026
 
 **Status:** IMPLEMENTED — NOT VERIFIED  
 **Priority:** P1  
