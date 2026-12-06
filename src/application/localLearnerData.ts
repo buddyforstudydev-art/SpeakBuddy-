@@ -108,7 +108,7 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
     const suffix = '],"reminderPreferences":' + JSON.stringify(reminderPreferences) +
       ',"practiceConsistency":' + JSON.stringify(practiceConsistency) +
       ',"excludedData":' + JSON.stringify(excludedData) + '}';
-    const attemptFragments: string[] = [];
+    let lessonHistoryJson = '';
     let historyCharacters = 0;
     let attemptCount = 0;
 
@@ -130,12 +130,12 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
       if (prefix.length + historyCharacters + addedCharacters + suffix.length > MAX_EXPORT_CHARACTERS) {
         throw localExportTooLarge();
       }
-      attemptFragments.push(fragment);
+      lessonHistoryJson += (attemptCount > 0 ? ',' : '') + fragment;
       historyCharacters += addedCharacters;
       attemptCount += 1;
     }
 
-    const json = prefix + attemptFragments.join(',') + suffix;
+    const json = prefix + lessonHistoryJson + suffix;
     if (json.length > MAX_EXPORT_CHARACTERS) throw localExportTooLarge();
 
     return {
