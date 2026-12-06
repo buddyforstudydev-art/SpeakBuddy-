@@ -15,8 +15,8 @@
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
 - **Page 5 — Pack delivery and application integration:** 0/8 completed
 - **Page 6 — Verification and release acceptance:** 0/8 completed
-- **Current task just closed:** Task 03 — local repository and data-contract audit
-- **Next executable task:** Task 04 — safe validation and error handling for local database boundaries
+- **Last completed task:** Task 03 — local repository and data-contract audit
+- **Current task:** Task 04 — safe validation and error handling for local database boundaries (implementation complete; final Android APK CI gate pending)
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
@@ -28,7 +28,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 01 | Harden SQLite schema versioning and migration acceptance (BE-01) | **TESTED** | Commit `736a029c06fdc7d48fef2ec19dabded96b1202da`; Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) passed all 74 steps, including migration tests and APK upload |
 | 02 | Validate SQLite migration, persistence and process-restart behaviour on Android | **DEFERRED** | Install current development build; test fresh install, upgrade paths, force-stop/relaunch and retained learner data on emulator/physical device |
 | 03 | Audit every local repository against current documented data contracts and record approval gaps | **TESTED** | `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md` inventories six local repositories, their persisted tables, validation, transaction/privacy boundaries, existing CI coverage and six remediation findings. The API/data contract document remains PROPOSED, not approved. |
-| 04 | Complete safe handling for corrupt, unreadable and unsupported local databases | **NOT STARTED** | Address audit R-01/R-02: validate every profile write path and map malformed appearance preferences to typed safe errors; add recovery guidance and regression tests |
+| 04 | Complete safe handling for corrupt, unreadable and unsupported local databases | **IN PROGRESS** | Implemented at source commit `99fca3b521a8620b8d2f9da194d63ab2370c71ff`: shared strict onboarding/profile input validation, allowlisted persisted language validation and typed appearance validation/corruption errors. TypeScript, ESLint, related regression tests, SQLite migrations and platform bundle exports passed in workflow `47686545781`; Gradle debug APK assembly is still pending. Do not count until the workflow completes successfully. |
 | 05 | Verify transaction atomicity and rollback for learner-owned write workflows | **NOT STARTED** | Exercise onboarding, profile edits, lesson attempts, reminders, streaks and deletion with failure injection; address audit R-05 notification/database reconciliation |
 | 06 | Verify database initialization, concurrent callers and close/reopen lifecycle | **NOT STARTED** | No duplicate initialization, leaked handles or stale rejected promises; test retry after failure and address audit R-06 close-on-initialization-failure |
 | 07 | Audit application/domain/data dependency boundaries and storage error mapping | **NOT STARTED** | UI calls application use cases; domain remains framework-independent; safe typed errors reach screens; address audit R-03 bounded history/export and R-04 strict streak timestamps |
