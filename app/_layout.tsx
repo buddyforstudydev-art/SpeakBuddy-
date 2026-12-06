@@ -40,6 +40,7 @@ function RootNavigator() {
     }).catch(() => undefined);
     return () => { active = false; subscription.remove(); };
   }, [handleNotificationResponse]);
+
   const pathname = usePathname();
   const params = useGlobalSearchParams<{ noticeSeen?: string | string[] }>();
   const shouldCheckLearner = requiresLearnerProfile(pathname);
@@ -47,20 +48,54 @@ function RootNavigator() {
     (Array.isArray(params.noticeSeen) && params.noticeSeen.includes('1'));
 
   const loadRouteAccess = useCallback(async (): Promise<RouteAccessSnapshot> => {
-    const accessSnapshot = snapshot;
-  const accessBlocked = shouldCheckLearner && (
-    state.status !== 'success' ||
-    !accessSnapshot ||
-    Boolean(redirectDestination) ||
-    Boolean(accessSnapshot.error)
-  );
-  const accessError = shouldCheckLearner
-    ? state.status === 'error'
-      ? 'retryable'
-      : accessSnapshot?.error ?? null
-    : null;
-  const accessLoading = shouldCheckLearner && !accessError && accessBlocked;
+    if (!shouldCheckLearner) {
+      return { pathname, profile: null, error: null };
+    }
 
+    try {
+      return { pathname, profile: await getLearnerProfile(), error: null };
+    } catch (error: unknown) {
+      const safeError = getSafeAsyncResourceError(error);
+      const terminal = safeError?.code === 'DATABASE_CORRUPT' ||
+        safeError?.recoverability === 'terminal_for_feature';
+      return { pathname, profile: null, error: terminal ? 'terminal' : 'retryable' };
+    }
+  }, [pathname, shouldCheckLearner]);
+
+  const { state, retry } = useAsyncResource(loadRouteAccess);
+  const snapshot = state.status === 'success' && state.value.pathname === pathname
+    ? state.value
+    : null;
+  const decision = snapshot?.error === null && snapshot
+    ? resolveLearnerRouteAccess(snapshot.profile, pathname, noticeSeen)
+    : null;
+  const redirectDestination = decision?.kind === 'redirect'
+    ? decision.destination
+    : null;
+  const safeReturnPath = normalizeLearnerReturnPath(pathname);
+
+  useEffect(() => {
+    if (!redirectDestination) return;
+
+    if (safeReturnPath) {
+      router.replace({ pathname: redirectDestination, params: { next: safeReturnPath } });
+      return;
+    }
+    router.replace(redirectDestination);
+  }, [redirectDestination, safeReturnPath]);
+
+  const accessError: 'terminal' | 'retryable' | null = !shouldCheckLearner
+    ? null
+    : state.status === 'error'
+      ? 'retryable'
+      : snapshot?.error ?? null;
+  const accessBlocked = shouldCheckLearner && (
+    !snapshot || Boolean(redirectDestination) || Boolean(accessError)
+  );
+  const accessLoading = accessBlocked && accessError === null;
+
+  // Keep Expo Router mounted while the access check is pending. Unmounting the
+  // Stack here resets its navigation state when a public route enters onboarding.
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
       <View
