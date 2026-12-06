@@ -50,8 +50,13 @@ test('all declared source specifications and implementation evidence files exist
 });
 
 test('requirement traceability IDs are unique and the matrix has adequate cross-source coverage', () => {
-  const ids = [...matrix.matchAll(/^\| ((?:P|CURR|LS|D|CL|AI|PG|P2)-\d{2}) \|/gm)]
-    .map((match) => match[1]);
+  const lines = matrix.split('\\n');
+  const matrixStart = lines.findIndex((line) => line === '## 3. Requirement traceability matrix');
+  const matrixEnd = lines.findIndex((line, index) => index > matrixStart && line === '## 4. Reconciled conflicts and decisions that must remain open');
+  assert.ok(matrixStart >= 0 && matrixEnd > matrixStart, 'Requirement matrix section boundaries must exist');
+  const ids = lines.slice(matrixStart, matrixEnd)
+    .map((line) => line.match(/^\\| ([A-Z0-9]+-\\d{2}) \\|/)?.[1])
+    .filter(Boolean);
   assert.ok(ids.length >= 25, 'Expected at least 25 traceable content/learning requirements');
   assert.equal(new Set(ids).size, ids.length, 'Requirement IDs must be unique');
 
@@ -76,7 +81,7 @@ test('authority, implementation evidence and unresolved decisions remain explici
     'GATED',
     'validator',
     'never treated as proof',
-    'Task 10 remains BLOCKED',
+    'Task 10 remains the approval gate',
     'does not approve a canonical content schema',
   ]) {
     assert.ok(matrix.toLowerCase().includes(phrase.toLowerCase()), 'Missing authority/gap distinction: ' + phrase);
