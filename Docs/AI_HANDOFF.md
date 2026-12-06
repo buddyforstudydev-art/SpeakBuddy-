@@ -1492,3 +1492,14 @@ The user asked to continue frontend development and delegated product/engineerin
 - Android run 47626640655 validated the previous branch checkpoint through native Prebuild and speech autolink; Gradle APK assembly was active, so no artifact was uploaded/confirmed.
 - Browser UI smoke succeeded in 47626484027 for the prior profile-edit route checkpoint. The current combined run must verify FE-UX-15 and the latest code.
 
+
+
+---
+
+# Continuation update — browser E2E profile flow (6 December 2026)
+
+- Active branch remains `feat/android-frontend-foundation`; no merge/deploy authorized.
+- Playwright smoke expanded beyond Welcome/Privacy to a full local profile journey: onboarding, diagnostic deferral, profile read, edit all five preferences, save, verify display and diagnostic status, then cancel a second edit and verify the unsaved goal did not persist.
+- Browser viewports: 390×844 and 1280×900; horizontal overflow and JS page errors are checked; editor/profile screenshots are artifacts.
+- New script blob is ready at `scripts/test-ui-smoke.mjs` and should be committed with the documentation updates. The next browser workflow is the evidence source. Do not mark BL-26 TESTED until it succeeds; no pixel-diff baseline exists.
+- Android workflow `47627855173` is on the prior source checkpoint and was last observed with 68 checks passed, Gradle APK assembly running and artifact upload pending. New commits will run the latest combined workflow.

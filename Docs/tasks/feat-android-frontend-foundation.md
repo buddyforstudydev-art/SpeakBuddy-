@@ -1444,6 +1444,13 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 
 
 
+### Browser end-to-end acceptance supplement
+
+- [IMPLEMENTED — NOT VERIFIED] The isolated Playwright workflow exercises first launch, all five onboarding answers, explicit diagnostic deferral, persisted profile read, editing all five preference fields, save-and-return, diagnostic-status preservation, and cancel-without-save.
+- [IMPLEMENTED — NOT VERIFIED] The journey runs at 390×844 and 1280×900, checks horizontal overflow and browser runtime errors, and stores profile-editor/profile-summary screenshots.
+- [IN PROGRESS] Verify the latest browser workflow on this branch; update BL-26 only after a successful run.
+- [DEFERRED] Android keyboard, SQLite restart, Back, TalkBack and 200% font acceptance remains AND-22a–AND-22f.
+
 ## FE-UX-15 — Responsive vocabulary master/detail workspace
 
 **Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android tablet/device acceptance are pending.

@@ -910,3 +910,12 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - The 1024dp breakpoint and route integration are covered in the responsive layout regression suite.
 - Physical tablet/foldable, split-screen, TalkBack and 200% font acceptance remains deferred under AND-21d–AND-21e.
 
+
+
+## Browser end-to-end profile acceptance supplement — 6 December 2026
+
+- The standalone Playwright smoke workflow now exercises Welcome → Privacy → five-step onboarding → diagnostic deferral → persisted Profile → five preference edits → save → return to Profile.
+- It asserts the edited goal, target timeline, daily minutes, native language, speaking-comfort value and unchanged diagnostic status.
+- It reopens the editor, changes the goal and cancels; the test asserts the unsaved value is absent from the persisted profile.
+- Runs at 390×844 and 1280×900 with horizontal-overflow and browser runtime-error checks, and captures profile-editor/profile-summary screenshots.
+- The workflow result for this expanded journey is pending; BL-26 remains IN PROGRESS until the current run succeeds. Pixel-diff baselines are not implemented.

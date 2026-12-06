@@ -273,3 +273,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - The screen remains sample vocabulary only; no learning history, pronunciation, spaced-review or mastery signal is introduced.
 - Full CI and physical tablet/foldable acceptance remain pending under AND-21d–AND-21e.
 
+
+
+## 2026-12-06 — Playwright profile preference end-to-end smoke (verification pending)
+
+- Extended the isolated Playwright workflow to exercise Welcome, Privacy, all five onboarding answers, explicit diagnostic deferral and the local Profile route.
+- Added end-to-end edits for goal, timeline, daily routine, native language and speaking comfort; verifies that save returns to Profile with new values and preserves the Deferred diagnostic status.
+- Added a second edit/cancel path and asserts the unsaved interview goal is not present in the persisted profile.
+- Runs at 390×844 and 1280×900; checks horizontal overflow and page errors, and captures profile editor and updated profile screenshots.
+- Browser workflow result is pending; Android device acceptance remains separate.

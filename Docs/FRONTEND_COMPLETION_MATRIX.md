@@ -357,3 +357,10 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [IMPLEMENTED — NOT VERIFIED] The responsive-layout suite covers the 1023/1024dp boundary, invalid width and route integration.
 - [DEFERRED] Physical phone/tablet/foldable, split-screen, TalkBack and 200% font verification remains under AND-21d–AND-21e.
 
+
+
+## Profile preference browser E2E coverage — 6 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] A Playwright journey verifies onboarding persistence, diagnostic deferral, profile loading, edits to all five saved preferences, save/return, preserved diagnostic state and cancel-without-save.
+- [IMPLEMENTED — NOT VERIFIED] The browser journey runs at phone and wide-window sizes and captures profile editor/summary screenshots with overflow and runtime-error checks.
+- [DEFERRED] Physical Android persistence, keyboard, navigation, TalkBack and large-font acceptance remains AND-22a–AND-22f. The web flow does not replace device acceptance.
