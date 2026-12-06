@@ -227,6 +227,9 @@ jobs:
       - name: Design-system contract regression tests
         run: npm run test:design-system-contract
 
+      - name: NativeWind web color-scheme configuration regression tests
+        run: npm run test:nativewind-theme-config
+
       - name: Export Android JavaScript bundle
         run: npx expo export --platform android --output-dir dist/android
 
