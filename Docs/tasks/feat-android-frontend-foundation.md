@@ -1332,7 +1332,7 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 Workflow [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986) completed SUCCESS on source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`. All 65 numbered steps passed: dependency install, Expo configuration, TypeScript, ESLint, 49 focused/regression/contract checks, Android and web exports, Expo Prebuild, local native speech-module autolinking, Gradle debug APK assembly and artifact upload. Uploaded artifact `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; archive SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
 ### Active continuation boundary
 
-FE-UX-11 is the active source task. FE-UX-10 remains TESTED at source/automated-CI level; actual Android notification behavior remains deferred. Keep working on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without approval.
+FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recovery, local learner data export/deletion and responsive tablet/foldable navigation. FE-UX-10 remains TESTED at source/automated-CI level; actual Android notification behavior remains deferred. Keep working on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without approval.
 
 
 ## FE-UX-11 — Local practice streak and weekly recovery

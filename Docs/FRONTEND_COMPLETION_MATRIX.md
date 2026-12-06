@@ -95,7 +95,7 @@ The MVP does not require a conventional remote learner REST API. The next engine
 - Production diagnostic, AI Talk and word-level pronunciation: blocked by runtime/model selection, licensing, evaluation and hardware gates.
 - Core-3000 content, lesson library, listening audio and reviewed Hindi explanations: content-gated / not started.
 - Lesson attempts: local preview lifecycle persistence and a Learn-dashboard resume affordance are implemented but awaiting CI/device validation; production activity adapters, assessed evidence, review scheduling, evidence-backed progress and adaptive plans remain outstanding.
-- Local streak tracking and weekly recovery (BL-23 / FE-UX-11) are implemented in source with SQLite v4 and Progress UI; full CI/APK verification is pending. Sample previews remain ineligible until approved lesson content is connected. Learner export/deletion remains not started. Daily reminder (FE-UX-10 / BL-44) is TESTED in CI, with physical-device acceptance deferred.
+- Local streak tracking and weekly recovery (BL-23 / FE-UX-11), local JSON export/deletion (BL-24 / FE-UX-12) and responsive navigation (BL-25 / FE-UX-13) are implemented in source; combined CI/APK verification is pending. Sample previews remain ineligible until approved lesson content is connected. Daily reminder (FE-UX-10 / BL-44) is TESTED in CI, with physical-device acceptance deferred.
 - Remote auth, cloud sync, admin console, payments, learner web parity and human rooms: outside approved MVP.
 - Tablet/foldable and iOS parity: deferred until Android phone MVP is validated.
 
@@ -308,7 +308,7 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [IMPLEMENTED — NOT VERIFIED] App-generated notification taps route to Learn. No push token, cloud service, account, analytics or learner activity upload is included.
 - [TESTED] Workflow `47547477986` has passed TypeScript and the focused reminder test suite; full CI/APK verification remains in progress.
 - [DEFERRED] Device permission/delivery, wall-clock accuracy, reboot/Doze, process restart, cancellation, tap routing and TalkBack.
-- Streak tracking and missed-day repair remain NOT STARTED under BL-23.
+- Earlier 'streak not started' notes in this matrix are superseded by FE-UX-11/ADR-003 and the current integration checkpoint.
 
 
 ## FE-UX-10 — Local daily practice reminder (verified 6 December 2026)

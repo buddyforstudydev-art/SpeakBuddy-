@@ -1371,7 +1371,7 @@ This section supersedes older historical continuation notes above where they con
 - Change history: `Docs/CHANGELOG.md`.
 - Frontend matrix: `Docs/FRONTEND_COMPLETION_MATRIX.md`.
 - Android device gates: `Docs/ANDROID_STUDIO_DEFERRED_WORK.md` and `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
-- BL-44 / FE-UX-10 is TESTED at source/automated-CI level. BL-23 (streak tracking and missed-day repair) remains NOT STARTED.
+- BL-44 / FE-UX-10 is TESTED at source/automated-CI level. BL-23 / FE-UX-11 streak and recovery, BL-24 / FE-UX-12 local export/deletion and BL-25 / FE-UX-13 responsive layout are now implemented in source; their latest verification state is in the current continuation section below.
 - The branch checklist contains older append-only history with stale earlier “Active task” headings. Its final FE-UX-10 section and this handoff are the latest authoritative feature state.
 - The repository does not identify a subsequent source task after FE-UX-10. Do not select or silently promote a backlog item without product-owner direction.
 

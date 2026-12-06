@@ -835,9 +835,9 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Workflow 47547477986 on source commit 46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6 completed SUCCESS. All 65 numbered workflow steps passed, including TypeScript, ESLint, all configured regression tests (including `test:local-reminders`), Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and upload.
 - Artifact: `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
 - [DEFERRED] Actual Android notification permissions/delivery, timezone accuracy, cancellation, reboot/Doze, process restart, notification-tap launch paths, TalkBack and large-font behaviour remain AND-18a–AND-18g. Build success is not device acceptance.
-- [NOT STARTED] Streak calculation and missed-day repair remain BL-23. Reminder state does not award practice or streak credit.
+- [SUPERSEDED] Streak calculation and missed-day recovery are now tracked under FE-UX-11/BL-23 and ADR-003. Reminder state does not award practice or streak credit.
 
-**Next source task:** not yet specified in the branch checklist. Do not promote a backlog item without product-owner selection. Continue on `feat/android-frontend-foundation`; no merge, deployment or branch deletion is authorized.
+**Subsequent source tasks:** FE-UX-11 streak/recovery, FE-UX-12 privacy data controls and FE-UX-13 responsive navigation were selected under the user's delegated engineering decision authority. Their latest verification state is recorded in the appended task sections.
 
 
 ## FE-UX-11 — Local practice streak and weekly recovery (6 December 2026)
