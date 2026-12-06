@@ -1682,3 +1682,17 @@ Continue on `feat/android-frontend-foundation`; default branch `main` remains un
 - Current Android workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) has passed all registered regressions, TypeScript/ESLint, both Expo exports, Prebuild and native speech-module autolinking. Gradle debug APK assembly is in progress (71 of 76 steps successful at last check); no artifact uploaded yet.
 - Previous Android run 47663164954 was cancelled when the new run started; do not cite it as a successful APK build.
 - Next task remains the current APK build gate. Only after its conclusion and artifact are verified should CI portions of BL-49/BL-50 be marked complete. AND-23 TalkBack, OS-theme, restart and font-scale checks remain device-gated.
+
+
+---
+
+# Superseding continuation update — frontend Debate/GD preview slice (6 December 2026)
+
+- Continue on feat/android-frontend-foundation only. Do not merge to main, deploy or switch branches without explicit approval.
+- The current frontend implementation adds a shared text-only UI prototype for Phase 2 Debate and Group Discussion at /practice/debate and /practice/group-discussion, surfaced under the existing Practice tab.
+- The journeys include overview, briefing, three sequential scripted learner turns, pause/resume and a two-part sample summary. Debate has one scripted simulated opponent; Group Discussion has three scripted simulated roles. The topic statements are illustrative and explicitly pending content review.
+- Typed answers live only in component state, are capped at 600 characters and are cleared after each successful submission. No microphone, audio, AI, network, transcript storage, learning progress, scoring or CEFR update is connected.
+- Browser workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668615698 completed SUCCESS on UI commit 217ba4a533381ad42a42767a229c63dc433c366f; both flows, axe WCAG 2.2 A/AA, runtime and overflow checks passed. Screenshot artifact speakbuddy-web-ui-smoke, ID 15995532854, 2,756,555 bytes, expires 13 December 2026 15:45:15 UTC.
+- Latest Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021 is running on exact branch code/test head 52a1351d516fd9136776598681da24a7f68c4824. TypeScript, ESLint, all registered regressions including test:phase-two-preview, learner route access and route registry passed. Android/web JS exports passed; SDK/Gradle APK packaging and artifact upload remained pending at this update. Poll the run before claiming Android packaging success.
+- Phase 2 production gates remain open in Docs/PHASE_2_DECISION_REGISTER.md (MVP stability/sign-off, topic review/licensing, age/privacy/consent, evaluation rubric, speech runtime/model licenses, Tier L/Tier M performance and accessibility/device acceptance). Do not describe these preview routes as production Debate/GD.
+- After Android workflow completion, record actual APK artifact metadata in task/backlog/status/handoff. Then update BL-47–BL-50 CI statuses from the exact verified workflow evidence. Keep all physical-device acceptance entries deferred unless actual device results are obtained.
