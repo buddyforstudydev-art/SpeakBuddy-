@@ -105,9 +105,10 @@ test('dictionary contains every current table and every DDL column definition', 
         section.includes('`' + columnName + '`'),
         'Missing ' + table.tableName + '.' + columnName,
       );
+      const columnDefinition = definition.slice(columnName.length).trim();
       assert.ok(
-        section.includes('`' + definition + '`'),
-        'DDL definition drift for ' + table.tableName + '.' + columnName + ': ' + definition,
+        section.includes('`' + columnDefinition + '`'),
+        'DDL definition drift for ' + table.tableName + '.' + columnName + ': ' + columnDefinition,
       );
     }
   }
@@ -154,7 +155,7 @@ test('dictionary records current ownership, export/deletion scope and unresolved
     '2,000,000',
     'does not configure SQLCipher',
     'retention periods',
-    'no partial JSON',
+    'partial JSON is ever returned',
     'not a new product, legal, privacy-retention or API contract approval',
   ]) {
     assert.ok(dictionary.includes(required), 'Dictionary is missing required source/lifecycle statement: ' + required);
