@@ -1561,3 +1561,18 @@ The user asked to continue frontend development and delegated product/engineerin
 - Android workflow 47658089787 has passed configuration/type/lint/regression and Android/web bundle gates, plus native Prebuild and speech-module autolinking. At this update, Gradle debug APK assembly is still in progress; verify run and artifact before marking native CI complete.
 - Browser E2E proves local persistence in one web browser session only. Android force-stop/restart, native migrations, TalkBack, hardware Back, keyboard/focus, notifications, share/delete and 200% text size still require Android device acceptance.
 - Next: verify Android workflow 47658089787 final conclusion and APK artifact; if successful, record exact artifact ID/size/expiry in task/backlog/status/README/handoff. Then continue the next major learner frontend acceptance slice without adding inactive speech/AI or unapproved curriculum.
+
+
+---
+
+# Authoritative continuation update — FE-UX-18 Appearance preference (6 December 2026)
+
+- Continue on feat/android-frontend-foundation. No merge/deploy/branch switch without approval.
+- FE-UX-18 adds the Settings → Appearance experience from the parent UI/UX specification: System, Dark and Light.
+- SQLite schema v5 stores the app-level preference in local_appearance_settings, separate from learner data. Learner-data deletion preserves this row. Missing row means System.
+- Root provider uses NativeWind useColorScheme / setColorScheme; useSpeakBuddyTheme reads the same scheme. Tailwind is class-based.
+- test:appearance-settings passed in Android workflow 47660609731, including the v5 DDL, repository default/all allowed values/invalid-value rejection and provider/Settings contracts.
+- Browser workflow [47660590725](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47660590725) completed SUCCESS: it selected System → Dark → Light → System, verified aria-checked, passed axe/overflow and confirmed System persisted after reload. Screenshot artifact 15992193885 (1,027,184 bytes; expires 13 December 2026 14:25:39 UTC).
+- Android workflow 47660609731 has passed TypeScript, ESLint, configured regressions, Android/web bundle exports, Prebuild and speech native-module autolinking. Gradle debug APK assembly/upload is still the final automated gate; record exact artifact metadata after completion.
+- ADR-007 records the preference contract. Android OS-theme following, overrides across system setting changes, force-stop/restart persistence and TalkBack remain deferred under AND-23.
+- Next: confirm 47660609731 final conclusion/artifact, then proceed with the next coherent learner frontend task. Do not claim production speech AI/curriculum/diagnostic functionality.
