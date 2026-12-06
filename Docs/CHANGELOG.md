@@ -417,3 +417,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Recorded six remediation findings (profile write validation, appearance error mapping, unbounded history reads, streak timestamp validation, notification/database reconciliation and database-handle cleanup) and assigned them to Tasks 04–07.
 - Confirmed API/data contracts and engineering module map remain PROPOSED; no unapproved backend/API/cloud scope was introduced.
 - Marked Task 03 TESTED as an audit deliverable. Six-page/50-task tracker now records **2/50** complete; Task 04 is next.
+
+
+## 2026-12-06 — Backend Task 04 implementation and verification checkpoint
+
+- Added shared strict runtime onboarding draft validation for partial drafts and completed onboarding; all learner profile write paths validate before opening SQLite.
+- Tightened persisted learner language validation against supported language codes/labels while retaining valid legacy labels and custom `other` entries.
+- Replaced generic appearance-setting validation/storage errors with the shared typed error envelope; malformed persisted settings are surfaced as `DATABASE_CORRUPT` without repair.
+- Added regression coverage for invalid/partial/complete onboarding inputs, pre-database rejection, persisted language corruption, invalid appearance inputs, malformed appearance rows and non-destructive corruption handling.
+- Workflow [47686545781](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47686545781) has passed all relevant tests, typecheck/lint, both platform bundle exports, Prebuild and autolinking. Android Gradle APK assembly is still pending; Task 04 remains IN PROGRESS and is not yet included in the 50-task completion count.
