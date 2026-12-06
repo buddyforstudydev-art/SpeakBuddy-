@@ -82,5 +82,6 @@ test('vocabulary switches to a real list/detail workspace only at wide tablet wi
   assert.match(words, /masterDetail/);
   assert.match(words, /Selected word/);
   assert.match(words, /Open full word detail/);
-  assert.match(words, /router\.push\('\/word\/' \+ entry\.id\)/);
+  assert.ok(words.includes("router.push(`/word/${entry.id}`)"));
+  assert.ok(words.includes("router.push(`/word/${selectedWord.id}`)"));
 });

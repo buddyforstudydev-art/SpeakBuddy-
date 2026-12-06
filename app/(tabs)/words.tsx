@@ -142,7 +142,7 @@ export default function WordsScreen() {
                 <PrimaryButton
                   label="Open full word detail"
                   variant="secondary"
-                  onPress={() => router.push('/word/' + selectedWord.id)}
+                  onPress={() => router.push(`/word/${selectedWord.id}`)}
                 />
               </GlassCard>
             ) : null}
@@ -153,7 +153,7 @@ export default function WordsScreen() {
               key={entry.id}
               accessibilityRole="button"
               accessibilityLabel={'Open word ' + entry.word}
-              onPress={() => router.push('/word/' + entry.id)}
+              onPress={() => router.push(`/word/${entry.id}`)}
               style={({ pressed }) => ({ opacity: pressed ? 0.82 : 1 })}
             >
               <GlassCard>
