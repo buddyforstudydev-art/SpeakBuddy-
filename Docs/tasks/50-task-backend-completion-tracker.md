@@ -1,0 +1,120 @@
+# SpeakBuddy — 6-page / 50-task completion tracker
+
+**Repository:** `buddyforstudydev-art/SpeakBuddy-`  
+**Active branch:** `feat/android-frontend-foundation`  
+**Programme:** Approved MVP backend and integration completion  
+**Last reconciled:** 6 December 2026  
+**Source of truth:** This file is the canonical 50-task counter. The detailed sequencing and approval gates remain in `Docs/BACKEND_IMPLEMENTATION_PLAN.md`.
+
+## Progress snapshot
+
+- **Overall:** 1/50 tasks completed (2%)
+- **Page 1 — Local data foundation:** 1/8 completed
+- **Page 2 — Content model and pipeline:** 0/8 completed
+- **Page 3 — Learning domain services:** 0/9 completed
+- **Page 4 — Speech, assessment and AI:** 0/9 completed
+- **Page 5 — Pack delivery and application integration:** 0/8 completed
+- **Page 6 — Verification and release acceptance:** 0/8 completed
+- **Current task:** Task 02 — physical Android SQLite migration and persistence acceptance
+- **Last completed:** Task 01 — BE-01 SQLite schema-version and migration hardening
+- **Next task:** Task 02 — run the migration/persistence checks on a representative Android development build
+
+Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
+
+## Page 1 of 6 — Local data foundation (Tasks 01–08)
+
+| # | Task | Status | Completion evidence / gate |
+|---:|---|---|---|
+| 01 | Harden SQLite schema versioning and migration acceptance (BE-01) | **TESTED** | Commit `736a029c06fdc7d48fef2ec19dabded96b1202da`; Android workflow [47676326590](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47676326590) passed all 74 steps, including migration tests and APK upload |
+| 02 | Validate SQLite migration, persistence and process-restart behaviour on Android | **DEFERRED** | Install current development build; test fresh install, upgrade paths, force-stop/relaunch and retained learner data on emulator/physical device |
+| 03 | Audit every local repository against the approved data contracts | **NOT STARTED** | Inventory reads/writes, ownership, validation, transaction boundaries and screen dependencies |
+| 04 | Complete safe handling for corrupt, unreadable and unsupported local databases | **NOT STARTED** | Typed safe errors, no destructive auto-reset, recovery guidance and regression tests |
+| 05 | Verify transaction atomicity and rollback for learner-owned write workflows | **NOT STARTED** | Exercise onboarding, profile edits, lesson attempts, reminders, streaks and deletion with failure injection |
+| 06 | Verify database initialization, concurrent callers and close/reopen lifecycle | **NOT STARTED** | No duplicate initialization, leaked handles or stale rejected promises; tests cover retry after failure |
+| 07 | Audit application/domain/data dependency boundaries and storage error mapping | **NOT STARTED** | UI calls application use cases; domain remains framework-independent; safe typed errors reach screens |
+| 08 | Publish the current SQLite schema/data dictionary and migration policy | **NOT STARTED** | Document tables, constraints, indexes, ownership, migration rules and compatibility policy |
+
+## Page 2 of 6 — Content model and import pipeline (Tasks 09–16)
+
+| # | Task | Status | Completion evidence / gate |
+|---:|---|---|---|
+| 09 | Reconcile content requirements across curriculum, learning-system and content-library specifications | **NOT STARTED** | Produce a traceable field/requirement matrix; distinguish source requirements from proposals |
+| 10 | Approve the canonical content schema and editorial lifecycle (BE-02) | **BLOCKED** | Product owner and curriculum/editorial approval required; proposed schema is not canonical until signed off |
+| 11 | Approve content identity, versioning, CEFR/competency mapping and prerequisite rules | **BLOCKED** | Curriculum decision and stable identifiers; no invented CEFR mapping |
+| 12 | Define source provenance, attribution, redistribution rights and review metadata | **BLOCKED** | Legal/editorial approval and source-level evidence |
+| 13 | Align existing validators with the approved canonical schema | **BLOCKED** | Depends on Tasks 10–12; preserve fail-closed validation |
+| 14 | Build deterministic content import and normalization (BE-03) | **BLOCKED** | Depends on approved schema and real source records |
+| 15 | Add editorial, provenance, rights and structural validation to import | **BLOCKED** | Invalid/unreviewed content must fail the pipeline with actionable diagnostics |
+| 16 | Generate deterministic content-pack manifests and build-readiness reports | **BLOCKED** | Depends on approved schema, reviewed content and rights; readiness is not publishing approval |
+
+## Page 3 of 6 — Learning domain services (Tasks 17–25)
+
+| # | Task | Status | Completion evidence / gate |
+|---:|---|---|---|
+| 17 | Implement versioned local content repositories over validated installed packs (BE-04) | **BLOCKED** | Depends on approved content pack and initial reviewed corpus |
+| 18 | Connect Learn/Today and Path to real local curriculum data | **BLOCKED** | Replace fixed demo data only when approved content is installed |
+| 19 | Connect lesson detail and activity definitions to validated content | **BLOCKED** | Real versioned lesson definitions; preserve attempt compatibility |
+| 20 | Connect Grammar, Listening and Practice libraries to reviewed content | **BLOCKED** | Reviewed content/audio and rights; keep unavailable states honest |
+| 21 | Complete production lesson activity adapters and completion semantics | **NOT STARTED** | Deterministic validation, idempotency and evidence rules; do not treat demo responses as mastery |
+| 22 | Implement approved diagnostic evidence collection and placement evaluation (BE-05) | **BLOCKED** | Requires approved rubric, confidence policy, calibration evidence and validated speech recognition |
+| 23 | Implement explainable four-week plan generation (BE-06) | **BLOCKED** | Requires approved curriculum mapping and valid placement evidence |
+| 24 | Implement deterministic, evidence-based plan adaptation and replanning | **BLOCKED** | Requires approved adaptation rules, safeguards and regression fixtures |
+| 25 | Integrate approved learning evidence into progress summaries | **NOT STARTED** | Only verified activity/evidence may affect progress; sample/demo history stays explicitly separate |
+
+## Page 4 of 6 — Speech, assessment and AI runtime (Tasks 26–34)
+
+| # | Task | Status | Completion evidence / gate |
+|---:|---|---|---|
+| 26 | Approve and curate the Core-3000 vocabulary corpus and sense-level metadata | **BLOCKED** | Editorial review, provenance, licensing and curriculum approval |
+| 27 | Implement persistent vocabulary review history and the approved scheduler (BE-07) | **BLOCKED** | Depends on approved corpus and review policy |
+| 28 | Finalize speech-task evidence, confidence and assessment contracts | **BLOCKED** | Assessment rubric and calibration approval; self-reported comfort is not placement evidence |
+| 29 | Validate native capture lifecycle and audio adapter contracts on target Android tiers | **DEFERRED** | Tier L/Tier M physical-device capture, permission denial, background stop and privacy checks |
+| 30 | Evaluate and integrate on-device VAD (BE-08) | **BLOCKED** | Approved runtime/artifact, labeled evaluation clips and device benchmarks |
+| 31 | Evaluate and integrate offline STT with word timestamps/confidence | **BLOCKED** | Approved pinned model, licence, WER/recall/latency evidence and Tier L/Tier M measurements |
+| 32 | Integrate the approved on-device tutor LLM behind a typed adapter | **BLOCKED** | Model/license approval, prompt safety, memory/latency and offline tests |
+| 33 | Integrate approved on-device TTS and audio playback lifecycle | **BLOCKED** | Approved voice artifact, licence, playback interruption and resource-cleanup tests |
+| 34 | Implement pronunciation feedback and diagnostic scoring only from validated evidence | **BLOCKED** | Depends on Tasks 22, 28–33; no fabricated score, CEFR level or unsupported correction |
+
+## Page 5 of 6 — Pack delivery and application integration (Tasks 35–42)
+
+| # | Task | Status | Completion evidence / gate |
+|---:|---|---|---|
+| 35 | Approve exact model/content artifacts, versions, sizes, hashes and source URLs | **BLOCKED** | Per-artifact provenance, licence and redistribution approval |
+| 36 | Finalize static pack manifest contract and compatibility rules (BE-09) | **BLOCKED** | Approved schema, allowlisted HTTPS origin and compatibility policy |
+| 37 | Implement safe static manifest retrieval and validation | **BLOCKED** | Reject malformed, stale, incompatible or untrusted manifests |
+| 38 | Implement resumable foreground downloads with bounded retries | **DEFERRED** | Requires approved real host/artifacts; validate HTTP Range, redirects and process restart |
+| 39 | Verify SHA-256 integrity and atomic pack installation/recovery | **BLOCKED** | No asset becomes available before complete verification and atomic install |
+| 40 | Implement pack storage quotas, cleanup and safe uninstall semantics | **NOT STARTED** | Learner progress must remain separate from removable content assets |
+| 41 | Replace demo repositories one approved content source at a time | **BLOCKED** | Requires validated installed packs; preserve truthful preview/unavailable labels until then |
+| 42 | Integrate production local services into learner routes without direct SQL/native access | **NOT STARTED** | Typed application use cases, loading/error/offline states and no architectural boundary bypass |
+
+## Page 6 of 6 — Verification, privacy and release acceptance (Tasks 43–50)
+
+| # | Task | Status | Completion evidence / gate |
+|---:|---|---|---|
+| 43 | Complete Android database migration, restart and recovery acceptance | **DEFERRED** | Emulator/physical-device evidence; separate from CI migration tests |
+| 44 | Complete Android microphone, permission, interruption and audio privacy acceptance | **DEFERRED** | Tier L/Tier M device results; verify no raw audio/transcript upload or persistence |
+| 45 | Run full local-first offline and low-storage acceptance | **NOT STARTED** | App core flows remain usable offline; pack/runtime failure recovery is safe |
+| 46 | Run domain, repository, migration and application integration regression suites | **NOT STARTED** | Deterministic test data; idempotency, rollback and failure-path coverage |
+| 47 | Benchmark VAD/STT/LLM/TTS latency, memory, thermal and battery on target tiers | **BLOCKED** | Depends on approved runtime artifacts and representative hardware |
+| 48 | Complete TalkBack, 200% font, keyboard, Back and responsive Android acceptance | **DEFERRED** | Physical-device/emulator acceptance; browser/CI checks do not substitute |
+| 49 | Complete security, privacy, content-rights and model-license release review | **BLOCKED** | Product/legal sign-off and auditable evidence |
+| 50 | Produce release-readiness report and cross-chat handoff with all gates reconciled | **NOT STARTED** | No unresolved status ambiguity; no merge/deployment without explicit approval |
+
+## Rules for every task and every new chat
+
+1. Work only on `feat/android-frontend-foundation` unless the user explicitly approves a branch change.
+2. Before starting a task, inspect its source, acceptance criteria, dependencies and existing tests. Do not repeat completed work.
+3. Complete one task at a time. Implement, test, inspect failures, fix them and rerun relevant checks.
+4. Mark **TESTED** only when the task's stated automated acceptance evidence passes. Keep physical-device, legal, curriculum and licensing gates separate.
+5. After each task, update this file's status and progress snapshot, plus the relevant implementation status, changelog, backend plan and `Docs/AI_HANDOFF.md`.
+6. At the end of every task, report the overall count (X/50), each page count, current task, evidence, remaining blockers and next task.
+7. In a new chat, read this file and `Docs/AI_HANDOFF.md` first; resume from the first incomplete, unblocked task. Never reset the count.
+8. Never add a conventional remote learner backend, cloud AI, cloud sync, audio upload, unapproved curriculum, model or content licensing assumption.
+
+## Task completion record
+
+| Date | Task | Result | Evidence |
+|---|---|---|---|
+| 2026-12-06 | 01 — BE-01 SQLite schema-version and migration hardening | TESTED | Commit `736a029c06fdc7d48fef2ec19dabded96b1202da`; workflow `47676326590` passed all 74 steps, including the in-memory SQLite migration suite and Android debug APK artifact upload |
+
