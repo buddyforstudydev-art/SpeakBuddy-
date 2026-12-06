@@ -1,16 +1,13 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import {
-  type OnboardingDraft,
-  comfortOptions,
-  dailyMinutesOptions,
-  deadlines,
-  isOnboardingDraftComplete,
-  learningGoals,
-  nativeLanguages,
-} from './onboarding';
+import type { OnboardingDraft } from './onboarding';
 import { getDatabase } from './database';
-import { parsePersistedLearnerProfileRow } from './learnerProfileValidator';
+import {
+  isCompleteOnboardingDraft,
+  isValidOnboardingDraft,
+  parsePersistedLearnerProfileRow,
+} from './learnerProfileValidator';
+import { createApplicationError } from '../domain/applicationError';
 
 export type LearnerProfileState = {
   draft: OnboardingDraft;
@@ -27,26 +24,19 @@ const blankDraft: OnboardingDraft = {
   speakingComfort: null,
 };
 
-function isValidLearnerPreferences(draft: OnboardingDraft): boolean {
-  const language = draft.nativeLanguage;
-  return Boolean(
-    isOnboardingDraftComplete(draft) &&
-    learningGoals.some((option) => option.value === draft.goal) &&
-    deadlines.some((option) => option.value === draft.deadline) &&
-    dailyMinutesOptions.includes(draft.dailyMinutes as (typeof dailyMinutesOptions)[number]) &&
-    comfortOptions.some((option) => option.value === draft.speakingComfort) &&
-    typeof draft.goalDetail === 'string' &&
-    draft.goalDetail.length <= 500 &&
-    language &&
-    typeof language.code === 'string' &&
-    typeof language.name === 'string' &&
-    language.name.trim().length >= 2 &&
-    language.name.length <= 100 &&
-    (language.code === 'other' || nativeLanguages.some((option) =>
-      option.code === language.code &&
-      (option.name === language.name || option.name.split(' · ')[0] === language.name)
-    )),
-  );
+function invalidLearnerProfileInput(
+  feature: 'onboarding' | 'profile',
+  safeMessageKey: string,
+) {
+  return createApplicationError({
+    code: 'VALIDATION_FAILED',
+    category: 'validation',
+    recoverability: 'user_action',
+    retryable: false,
+    correlationId: feature === 'onboarding' ? 'learner-onboarding-input' : 'learner-profile-input',
+    safeMessageKey,
+    context: { feature },
+  });
 }
 
 export function createLearnerProfileRepository(
@@ -83,13 +73,17 @@ export function createLearnerProfileRepository(
   }
 
   async function saveOnboardingDraft(draft: OnboardingDraft): Promise<void> {
+    if (!isValidOnboardingDraft(draft)) {
+      throw invalidLearnerProfileInput('onboarding', 'validation.onboardingDraftInvalid');
+    }
+
     const database = await getDatabaseConnection();
     await upsertOnboardingDraft(database, draft, new Date().toISOString());
   }
 
   async function completeOnboarding(draft: OnboardingDraft): Promise<void> {
-    if (!isOnboardingDraftComplete(draft)) {
-      throw new Error('Complete all five onboarding answers before continuing.');
+    if (!isCompleteOnboardingDraft(draft)) {
+      throw invalidLearnerProfileInput('onboarding', 'validation.onboardingDraftIncomplete');
     }
 
     const database = await getDatabaseConnection();
@@ -111,8 +105,8 @@ export function createLearnerProfileRepository(
    * assessment is recalculated by this local profile edit.
    */
   async function updateLearnerPreferences(draft: OnboardingDraft): Promise<void> {
-    if (!isValidLearnerPreferences(draft)) {
-      throw new Error('Review your learning preferences and complete each required answer.');
+    if (!isCompleteOnboardingDraft(draft)) {
+      throw invalidLearnerProfileInput('profile', 'validation.learnerPreferencesInvalid');
     }
 
     const database = await getDatabaseConnection();
