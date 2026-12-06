@@ -132,3 +132,9 @@
 - Canonical six-page tracker: **5/50 (10%)**, Page 1 **5/8**.
 - Task 06 database initialization/close-reopen lifecycle tests passed focused workflow [47688840500](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688840500), 23/23 steps.
 - Task 07 is active: audit application/domain/data boundaries and storage error mapping, including bounded learner history/export (R-03) and strict streak timestamps (R-04).
+
+
+## Backend task tracker — Task 07 complete — 7 December 2026
+- Canonical six-page tracker: 6/50 (12%), Page 1 6/8.
+- Task 07 application/domain/data boundary, bounded history/export and strict streak timestamp tests passed focused workflow [47690362388](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47690362388), 26/26 steps.
+- Task 08 is next: publish the implementation-derived SQLite schema/data dictionary and migration policy. Physical Android restart acceptance (Task 02) remains deferred.
