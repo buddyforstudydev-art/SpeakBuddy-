@@ -156,3 +156,9 @@ Current browser workflow [47661891053](https://github.com/buddyforstudydev-art/S
 Workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) passed the expanded accessibility/responsive journey: 23 learner routes at 390×844 and six selected routes at 768×1024 and 1280×900. The run completed 12/12 steps with axe WCAG 2.2 A/AA and horizontal-overflow checks. Screenshot artifact: [speakbuddy-web-ui-smoke #15992952661](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930).
 
 The Android foundation build [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) has passed the regression suite and Expo bundle exports and is completing Gradle debug APK assembly; the APK artifact is pending.
+
+## Latest route and radio interaction verification — 6 December 2026
+
+Browser workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) passed 12/12 steps on commit `eaa2927443227e57978df932e56d412cf6d5406b`. It verified the Grammar radio group starts with all options unchecked, selecting option two makes it the only checked option, and the full 23-route plus six wide-route acceptance matrix remains green. Artifact: `speakbuddy-web-ui-smoke` ID `15994166968`.
+
+Current Android workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is passing the regression suite, exports, Prebuild and native module autolinking. Gradle APK assembly and upload are pending. The previous Android run 47663164954 was cancelled before upload.
