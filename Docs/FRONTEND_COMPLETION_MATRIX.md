@@ -374,3 +374,12 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [TESTED — CI] FE-UX-11 local streak/recovery, FE-UX-12 privacy export/deletion, FE-UX-13 responsive navigation, FE-UX-14 profile preference editing and FE-UX-15 vocabulary master/detail all pass their registered automated suites.
 - [DEFERRED — DEVICE] AND-19, AND-20, AND-21 and AND-22 remain open for real Android migration/restart, notifications, share/delete, resizing, keyboard, TalkBack and large-font acceptance.
 - [NOT IMPLEMENTED / GATED] Production curriculum, diagnostic placement, STT/TTS/VAD/LLM inference, phoneme scoring, production adaptive planning, Phase 2 Debate/Group Discussion and iOS are not included in this CI result.
+
+
+## Automated accessibility audit — 6 December 2026
+
+- [TESTED — BROWSER] axe-core scans cover WCAG 2.0 A/AA, WCAG 2.1 A/AA and WCAG 2.2 AA on Welcome at 360/768/1280px and expanded Privacy at 390/1280px.
+- [TESTED — BROWSER] Browser workflow 47635194308 passed, including responsive overflow/runtime checks and screenshot artifact 15981770555.
+- [TESTED — SOURCE] Light-theme gold and tertiary text tokens were corrected for the nested Privacy card composite; the design-token regression explicitly covers both colours against the observed #DFDCD8 surface.
+- [LIMITED SCOPE] This audit does not scan every learner route and does not test persisted web SQLite.
+- [DEFERRED — DEVICE] Android TalkBack, 200% font scale, keyboard/focus behavior, reduced motion and physical-device accessibility remain open acceptance gates.
