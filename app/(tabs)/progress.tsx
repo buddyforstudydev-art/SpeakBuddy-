@@ -158,7 +158,7 @@ export default function ProgressScreen() {
             {restDayError ? (
               <StatePanel state="error" title="Rest day not applied" description={restDayError} />
             ) : null}
-            <AppText variant="caption" muted>Streaks measure consistency, not English ability or skill mastery.</AppText>
+            <AppText variant="caption" muted>Streaks show practice consistency, not English proficiency.</AppText>
           </>
         ) : null}
       </GlassCard>
