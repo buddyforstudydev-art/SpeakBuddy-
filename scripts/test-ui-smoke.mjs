@@ -174,6 +174,115 @@ async function testPrivacyJourney(browser, baseUrl, width, height) {
   await context.close();
 }
 
+async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 1,
+  });
+  const page = await context.newPage();
+  const pageErrors = [];
+  page.on('pageerror', (error) => pageErrors.push(error.message));
+
+  const question = (title) => page.getByText(title, { exact: true }).waitFor({ timeout: 20000 });
+  const choose = async (name) => {
+    await page.getByRole('radio', { name, exact: true }).click();
+  };
+  const continueButton = () => page.getByRole('button', { name: 'Continue', exact: true });
+
+  try {
+    await page.goto(baseUrl + '/welcome', { waitUntil: 'networkidle', timeout: 45000 });
+    await page.getByRole('button', { name: 'Get started' }).click();
+    await page.getByRole('button', { name: 'Continue to questions' }).click();
+
+    await question('What do you want to speak English for?');
+    await choose('Speak confidently in everyday situations');
+    await continueButton().click();
+
+    await question('When would you like to work towards this goal?');
+    await choose('Within three months');
+    await continueButton().click();
+
+    await question('How much time can you practise most days?');
+    await choose('10 minutes a day');
+    await continueButton().click();
+
+    await question('Which language are you most comfortable using?');
+    await choose('Hindi · हिन्दी');
+    await continueButton().click();
+
+    await question('How comfortable do you feel speaking English today?');
+    await choose('I can speak simple sentences');
+    await page.getByRole('button', { name: 'Save my answers' }).click();
+
+    await page.getByRole('button', { name: 'Continue without speaking check' }).waitFor({ timeout: 20000 });
+    await page.getByRole('button', { name: 'Continue without speaking check' }).click();
+    await page.getByText('A little English, every day.', { exact: true }).waitFor({ timeout: 20000 });
+
+    await assertNoHorizontalOverflow(page, 'Learn tab at 390px');
+    await assertAccessible(page, 'Learn tab at 390px');
+    await page.screenshot({
+      path: join(output, 'learner-learn-390x844.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
+
+    const tabs = [
+      { label: 'Practice and speaking', title: 'Practice with purpose.', file: 'practice' },
+      { label: 'Vocabulary and review', title: 'Words for everyday conversations.', file: 'words' },
+      { label: 'Learning progress', title: 'Progress that means something.', file: 'progress' },
+      { label: 'Profile and settings', title: 'Me', file: 'me' },
+    ];
+
+    for (const tab of tabs) {
+      await page.locator('[aria-label="' + tab.label + '"]').click();
+      await page.getByText(tab.title, { exact: true }).waitFor({ timeout: 15000 });
+      await assertNoHorizontalOverflow(page, tab.file + ' tab at 390px');
+      await assertAccessible(page, tab.file + ' tab at 390px');
+      await page.screenshot({
+        path: join(output, 'learner-' + tab.file + '-390x844.png'),
+        fullPage: true,
+        animations: 'disabled',
+      });
+    }
+
+    await page.getByRole('button', { name: 'View full profile' }).click();
+    await page.getByText('Your learning preferences.', { exact: true }).waitFor();
+    await page.getByText('Speak confidently in everyday situations', { exact: true }).waitFor();
+
+    await page.getByRole('button', { name: 'Edit learning preferences' }).click();
+    await page.getByRole('radio', { name: 'Prepare for interviews and job opportunities', exact: true }).click();
+    for (let step = 0; step < 4; step += 1) {
+      await continueButton().click();
+    }
+    await page.getByRole('button', { name: 'Save preferences' }).click();
+    await page.getByText('Prepare for interviews and job opportunities', { exact: true }).waitFor({ timeout: 20000 });
+
+    await page.getByRole('button', { name: 'Edit learning preferences' }).click();
+    await page.getByRole('radio', { name: 'Improve communication at work', exact: true }).click();
+    await page.getByRole('button', { name: 'Cancel editing preferences' }).click();
+    await page.getByText('Prepare for interviews and job opportunities', { exact: true }).waitFor();
+
+    for (const viewport of [
+      { width: 768, height: 1024 },
+      { width: 1280, height: 900 },
+    ]) {
+      await page.setViewportSize(viewport);
+      await page.waitForTimeout(250);
+      await assertNoHorizontalOverflow(page, 'Profile at ' + viewport.width + 'px');
+      await page.screenshot({
+        path: join(output, 'learner-profile-' + viewport.width + 'x' + viewport.height + '.png'),
+        fullPage: true,
+        animations: 'disabled',
+      });
+    }
+
+    assert.deepEqual(pageErrors, [], 'First-launch and learner journey runtime errors: ' + pageErrors.join('; '));
+    console.log('Learner E2E passed: five-question onboarding, local profile persistence, diagnostic deferral, five tabs, profile save/cancel and responsive overflow/accessibility checks.');
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   const address = await listen(server);
   const baseUrl = 'http://127.0.0.1:' + address.port;
@@ -184,6 +293,7 @@ async function main() {
     await captureWelcome(browser, baseUrl, 1280, 900);
     await testPrivacyJourney(browser, baseUrl, 390, 844);
     await testPrivacyJourney(browser, baseUrl, 1280, 900);
+    await testFirstLaunchAndLearnerRoutes(browser, baseUrl);
     console.log('UI smoke passed: DB-independent Welcome/Privacy journeys, axe WCAG 2.2 AA scans, accessible controls and responsive overflow checks.');
     console.log('Screenshots: ' + output);
   } finally {
