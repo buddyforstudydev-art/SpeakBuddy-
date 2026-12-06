@@ -4,7 +4,7 @@ import {
 import { listAllLessonAttempts } from '../data/lessonAttemptRepository';
 import { getLocalReminderSettings } from '../data/localReminderRepository';
 import { getStreakRecords } from '../data/streakRepository';
-import { disableDailyReminder } from './localReminders';
+import { disableDailyReminder, enableDailyReminder } from './localReminders';
 import { deleteAllLocalLearnerRecords } from '../data/localLearnerDataRepository';
 
 const MAX_EXPORT_CHARACTERS = 2_000_000;
@@ -15,6 +15,7 @@ type Dependencies = {
   getReminderSettings: typeof getLocalReminderSettings;
   getStreakRecords: typeof getStreakRecords;
   disableReminder: typeof disableDailyReminder;
+  enableReminder: typeof enableDailyReminder;
   deleteLearnerRecords: typeof deleteAllLocalLearnerRecords;
   now: () => Date;
 };
@@ -121,10 +122,39 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
   }
 
   async function deleteLearnerData(): Promise<void> {
-    // Cancel the scheduled OS notification first. If cancellation fails,
-    // do not erase the learner's local records.
-    await dependencies.disableReminder();
-    await dependencies.deleteLearnerRecords();
+    // Keep the prior reminder state so cross-system work can be reconciled if
+    // cancellation or the subsequent SQLite delete transaction fails.
+    const reminderBeforeDeletion = await dependencies.getReminderSettings();
+
+    try {
+      // Do not delete learner data unless reminder shutdown has completed.
+      await dependencies.disableReminder();
+      await dependencies.deleteLearnerRecords();
+    } catch (originalError) {
+      if (reminderBeforeDeletion.enabled) {
+        try {
+          const restored = await dependencies.enableReminder();
+          if (restored.status !== 'enabled') {
+            throw new Error('The previous reminder could not be restored.');
+          }
+        } catch {
+          // A device scheduler and SQLite cannot participate in one atomic
+          // commit. Surface an explicit typed recovery failure instead of
+          // claiming that cross-system deletion was rolled back atomically.
+          throw createApplicationError({
+            code: 'DATABASE_WRITE_FAILED',
+            category: 'database',
+            recoverability: 'retry',
+            retryable: true,
+            correlationId: 'learner-data-delete-reminder-reconciliation',
+            safeMessageKey: 'storage.learnerDataDeleteReminderReconciliationFailed',
+            context: { feature: 'settings' },
+          });
+        }
+      }
+
+      throw originalError;
+    }
   }
 
   return { createExport, deleteLearnerData };
@@ -136,6 +166,7 @@ const service = createLocalLearnerDataService({
   getReminderSettings: getLocalReminderSettings,
   getStreakRecords,
   disableReminder: disableDailyReminder,
+  enableReminder: enableDailyReminder,
   deleteLearnerRecords: deleteAllLocalLearnerRecords,
   now: () => new Date(),
 });
