@@ -1,5 +1,5 @@
-import { useCallback } from 'react';
-import { router } from 'expo-router';
+import { useCallback, useRef } from 'react';
+import { router, useFocusEffect } from 'expo-router';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
@@ -15,6 +15,16 @@ import { spacing } from '@/design-system/tokens';
 export default function ProfileScreen() {
   const loadProfile = useCallback(() => getLearnerProfilePresentation(), []);
   const { state, retry } = useAsyncResource(loadProfile);
+  const hasFocusedOnce = useRef(false);
+
+  useFocusEffect(useCallback(() => {
+    if (hasFocusedOnce.current) {
+      retry();
+    } else {
+      hasFocusedOnce.current = true;
+    }
+  }, [retry]));
+
   const summary = state.status === 'success' ? state.value : null;
 
   return (
