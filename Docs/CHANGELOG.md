@@ -426,3 +426,9 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Replaced generic appearance-setting validation/storage errors with the shared typed error envelope; malformed persisted settings are surfaced as `DATABASE_CORRUPT` without repair.
 - Added regression coverage for invalid/partial/complete onboarding inputs, pre-database rejection, persisted language corruption, invalid appearance inputs, malformed appearance rows and non-destructive corruption handling.
 - Workflow [47686545781](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47686545781) has passed all relevant tests, typecheck/lint, both platform bundle exports, Prebuild and autolinking. Android Gradle APK assembly is still pending; Task 04 remains IN PROGRESS and is not yet included in the 50-task completion count.
+
+
+## 2026-12-07 — Android build diagnostics
+
+- Added Gradle `--console=plain --stacktrace` to the Android foundation workflow to expose actionable build diagnostics.
+- Replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is running after prior run 47686545781 stalled at APK assembly. No change to application behavior. Task 04 remains in progress pending successful APK artifact upload.
