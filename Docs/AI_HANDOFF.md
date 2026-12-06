@@ -1793,3 +1793,18 @@ This supersedes the earlier BE-01 note in this file that said the migration step
 ## Working protocol for future chats
 
 After each task, update the canonical tracker, implementation status, changelog and this handoff; report overall X/50 and all six page counts. Only TESTED tasks count as completed. Resume the first incomplete task whose prerequisites are satisfied; never restart finished work, invent approvals or change branches/merge/deploy without authorization.
+
+
+---
+
+# Cross-chat progress checkpoint — Task 03 complete — 6 December 2026
+
+- Canonical tracker: `Docs/tasks/50-task-backend-completion-tracker.md`.
+- Overall: **2/50 (4%)**. Page 1: **2/8**; Pages 2–6: **0 completed** each.
+- Completed tasks: Task 01 (BE-01 SQLite schema hardening) and Task 03 (local repository/data-contract audit).
+- Task 02 (physical Android SQLite migration/restart acceptance) remains DEFERRED and does not count as complete.
+- Audit report: `Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md`. Six repositories reviewed: `learnerProfileRepository.ts`, `lessonAttemptRepository.ts`, `streakRepository.ts`, `localReminderRepository.ts`, `appearanceSettingsRepository.ts`, `localLearnerDataRepository.ts`.
+- Open findings: R-01/R-02 → Task 04; R-05 → Task 05; R-06 → Task 06; R-03/R-04 → Task 07. Do not claim these findings are fixed.
+- Contract status: `API_AND_DATA_CONTRACTS.md` and `ENGINEERING_MODULES.md` remain PROPOSED. Audit compares implementation with documented local-first constraints; no formal product/curriculum/legal approval is implied.
+- Next executable task: **Task 04 — safe handling for corrupt, unreadable and unsupported local databases**, beginning with strict runtime validation across all learner-profile write paths and typed safe errors for malformed appearance preferences.
+- Preserve branch `feat/android-frontend-foundation`; do not merge/deploy or introduce remote learner APIs/cloud sync/audio upload.
