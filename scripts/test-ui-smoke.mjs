@@ -450,6 +450,29 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
     for (const route of learnerRoutes) {
       await auditRoute(route);
+
+      if (route.path === '/practice/grammar') {
+        const options = page.getByRole('radio');
+        assert.equal(await options.count(), 3, 'Grammar preview should expose three answer radios');
+        assert.deepEqual(
+          await Promise.all([0, 1, 2].map((index) => options.nth(index).getAttribute('aria-checked'))),
+          ['false', 'false', 'false'],
+          'Grammar answer radios should start with no option selected',
+        );
+
+        await options.nth(1).click();
+
+        assert.deepEqual(
+          await Promise.all([0, 1, 2].map((index) => options.nth(index).getAttribute('aria-checked'))),
+          ['false', 'true', 'false'],
+          'Selecting one Grammar answer should expose exactly one checked radio',
+        );
+        assert.equal(
+          await page.getByRole('radio', { checked: true }).count(),
+          1,
+          'Grammar selection must remain mutually exclusive',
+        );
+      }
     }
 
     const wideRoutes = [
