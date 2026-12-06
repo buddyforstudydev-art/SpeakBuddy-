@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
@@ -330,6 +331,82 @@ test('claims a rest day transactionally and does not duplicate a weekly allowanc
   failAfterInsert = false;
   assert.equal(await rollbackService.claimRestDay(input), 'claimed');
   assert.equal(rollbackHasRest, true, 'the weekly allowance remains available after rollback');
+});
+
+
+test('real SQLite transaction rolls back a rest-day insert when a later repository operation fails', async () => {
+  const database = new DatabaseSync(':memory:');
+  try {
+    database.exec(`
+      PRAGMA foreign_keys = ON;
+      CREATE TABLE streak_activity_events (
+        event_id TEXT PRIMARY KEY,
+        activity_date TEXT NOT NULL
+      );
+      CREATE TABLE streak_rest_days (
+        local_date TEXT PRIMARY KEY,
+        iso_week TEXT NOT NULL UNIQUE,
+        time_zone TEXT NOT NULL,
+        claimed_at TEXT NOT NULL
+      );
+    `);
+
+    let failAfterInsert = true;
+    const adapter = {
+      async getFirstAsync(sql, ...params) {
+        return database.prepare(sql).get(...params) ?? null;
+      },
+      async runAsync(sql, ...params) {
+        const result = database.prepare(sql).run(...params);
+        if (sql.startsWith('INSERT INTO streak_rest_days') && failAfterInsert) {
+          failAfterInsert = false;
+          throw new Error('Injected failure after SQLite insert');
+        }
+        return result;
+      },
+      async withTransactionAsync(callback) {
+        database.exec('BEGIN IMMEDIATE');
+        try {
+          const result = await callback();
+          database.exec('COMMIT');
+          return result;
+        } catch (error) {
+          database.exec('ROLLBACK');
+          throw error;
+        }
+      },
+    };
+    const repository = compile('src/data/streakRepository.ts', {
+      './database': { getDatabase: async () => adapter },
+      '../domain/applicationError': {
+        createApplicationError: (descriptor) => Object.assign(new Error(descriptor.safeMessageKey), descriptor),
+      },
+      '../domain/streaks': domain,
+    });
+    const service = repository.createStreakRepository(async () => adapter);
+    const input = {
+      localDate: '2026-12-05',
+      isoWeek: '2026-W49',
+      timeZone: 'Asia/Kolkata',
+      claimedAt: '2026-12-06T10:00:00.000Z',
+    };
+
+    await assert.rejects(service.claimRestDay(input), /Injected failure after SQLite insert/);
+    assert.equal(
+      database.prepare('SELECT COUNT(*) AS count FROM streak_rest_days').get().count,
+      0,
+      'the successful SQL insert must be rolled back with the enclosing transaction',
+    );
+
+    assert.equal(await service.claimRestDay(input), 'claimed');
+    assert.equal(
+      database.prepare('SELECT COUNT(*) AS count FROM streak_rest_days').get().count,
+      1,
+      'a failed claim must not consume the learner weekly recovery allowance',
+    );
+  } finally {
+    database.close();
+  }
 });
 
 test('application service applies recovery only after the domain policy allows it', async () => {
