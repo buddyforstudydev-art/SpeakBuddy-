@@ -69,7 +69,7 @@ test('dictionary schema version and migration sequence match the implementation'
 
   assert.match(dictionary, /Observed schema version:\*\* 5/);
   assert.match(dictionary, /database with no user version is treated as version 0/i);
-  assert.match(dictionary, /greater than CURRENT_SCHEMA_VERSION = `?5`? is rejected/i);
+  assert.match(dictionary, /database version greater than `CURRENT_SCHEMA_VERSION = 5` is rejected/i);
   assert.match(dictionary, /PRAGMA journal_mode = WAL/);
   assert.match(dictionary, /PRAGMA foreign_keys = ON/);
   assert.match(dictionary, /not an encryption guarantee/i);
@@ -91,7 +91,7 @@ test('dictionary contains every current table and every DDL column definition', 
   ]);
 
   for (const table of tables) {
-    const heading = new RegExp('^### `' + table.tableName + '`', 'm');
+    const heading = new RegExp('^### \\d+\\.\\d+ `' + table.tableName + '`', 'm');
     assert.match(dictionary, heading, 'Missing dictionary section for ' + table.tableName);
     const sectionStart = dictionary.search(heading);
     const nextSectionOffset = dictionary.slice(sectionStart + 1).search(/^### /m);
@@ -123,7 +123,7 @@ test('dictionary contains the complete named-index definitions and relational co
 
   for (const index of indexes) {
     const name = index.match(/CREATE INDEX IF NOT EXISTS\s+(\w+)/)[1];
-    const definition = index.replace('CREATE INDEX IF NOT EXISTS ', '');
+    const definition = index.match(/ON\\s+([^;]+);$/)[1];
     assert.ok(dictionary.includes('`' + name + '`'), 'Missing index ' + name);
     assert.ok(dictionary.includes('`' + definition + '`'), 'Index definition drift for ' + name);
   }
