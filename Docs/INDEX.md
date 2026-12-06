@@ -92,3 +92,10 @@
 - Device-local System/Dark/Light appearance preference is implemented and browser-tested; see ADR-007 and BL-49. Browser workflow 47661313286 passed actual rendered theme-surface checks plus selection, persistence, axe and overflow (artifact 15993355811).
 - FE-UX-19 / BL-50 now adds route-level axe and overflow checks for the remaining learner screens. Browser workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) passed 23 secondary routes at 390×844 plus six routes at 768×1024 and 1280×900 (12/12 steps, artifact 15992952661). Role-play contrast, OptionCard radio state, Daily Reminder switch state and Pack Manager success contrast fixes are included. Added a Grammar radio interaction check for initial unchecked state and single-choice selection. Browser workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) passed the Grammar radio interaction and full route matrix (12/12 steps, artifact 15994166968). Current Android workflow [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305) is validating the native build.
 - AND-23 OS theme, restart, TalkBack and large-font device acceptance remains deferred.
+
+## Latest frontend continuation — 6 December 2026
+
+- FE-UX-21 / BL-52 passed browser accessibility and responsive verification for all 25 learner routes at four viewports (100 combinations); workflow 47673221408, artifact 15997474099.
+- The current app source is represented by Android APK artifact 15996204278 from successful workflow 47668675021. Branch tip bd2dfd4386aa246606cd4dfca7bac2013edd9284 contains only the expanded browser test script.
+- Physical Android acceptance remains open under AND-01–AND-23. Start with ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md; CI and browser checks do not close native device gates.
+- No new production AI, curriculum or Phase 2 work is authorized by the UI prototypes. Follow ROADMAP_BACKLOG.md and PHASE_2_DECISION_REGISTER.md for gated work.
