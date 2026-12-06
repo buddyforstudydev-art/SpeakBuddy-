@@ -921,11 +921,12 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - The workflow result for this expanded journey is pending; BL-26 remains IN PROGRESS until the current run succeeds. Pixel-diff baselines are not implemented.
 
 
-## Web SQLite verification boundary — 6 December 2026
+## Browser learner E2E verification boundary — 6 December 2026
 
-- Browser smoke is intentionally limited to DB-independent Welcome/Privacy interactions and responsive overflow checks.
-- Attempting to open onboarding in the web runtime displayed the app's safe local learner-data storage error. The current Expo web SQLite runtime is therefore not accepted as a persisted profile test environment.
-- Profile preference persistence remains covered by repository/application transaction and rollback tests; route/UI contracts are in Android CI. End-to-end local persistence, save/cancel, Back and accessibility remain AND-22 physical/emulator checks.
+- [SUPERSEDED — HISTORICAL] An earlier browser attempt encountered a web SQLite open failure. The later full browser E2E run demonstrates that the current Expo web SQLite path can persist and read the learner profile within a single browser session.
+- [TESTED — BROWSER] Workflow 47658076938 completed SUCCESS. It exercised Welcome → Privacy → five-step Onboarding → diagnostic deferral → Learn, all five tabs, local Profile read, all five preference edits, save/return verification and a second edit cancelled without persistence.
+- Browser checks include axe WCAG 2.2 AA on Welcome/Privacy and learner-tab accessibility/overflow checks at the recorded viewports. Screenshots are artifact 15991590588.
+- [LIMIT] Browser-session persistence is not proof of native SQLite process-restart durability, Android migration behavior, native notifications/share sheet, TalkBack or hardware navigation. Those remain AND-18–AND-22 device gates.
 
 
 ## FE-UX-14 validation hardening — 6 December 2026
@@ -958,3 +959,14 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Expanded browser axe and overflow scans to the opened Welcome explainer state at 360/768/1280px. Browser workflow 47637106329 passed.
 - The shared accessibility contract step passed in Android workflow 47637173411. Final APK assembly was still in progress at the last status check.
 - FE-UX-16/BL-47 remain pending full Android workflow success. Native TalkBack, 200% text scale, keyboard/focus and device acceptance remain deferred.
+
+## FE-UX-17 — NativeWind, SQLite startup and learner route continuity — 6 December 2026
+
+- [IMPLEMENTED] NativeWind is configured with `darkMode: "class"` in `tailwind.config.js`; the configuration regression test is registered in Android foundation CI.
+- [IMPLEMENTED] SQLite v3 reminder table CHECK syntax was corrected. `scripts/test-database-migrations.mjs` executes the current schema statements against Node SQLite and asserts six tables and two indexes.
+- [IMPLEMENTED] Privacy → Onboarding and Onboarding → Diagnostic use structured Expo Router route/params objects.
+- [IMPLEMENTED] Root Expo Router Stack remains mounted while a protected-route access check runs. An opaque overlay blocks interaction and assistive-technology access until a decision is resolved, preserving navigation state.
+- [IMPLEMENTED] Profile refreshes its local presentation when returning from the preference editor.
+- [TESTED — BROWSER] Browser E2E workflow 47658076938 completed SUCCESS, with artifact 15991590588. It covers first-launch routing, profile read/edit/save/cancel and responsive learner navigation.
+- [TESTED — ANDROID CI STEPS] Workflow 47658089787 passed the NativeWind and SQLite migration regression steps, TypeScript/ESLint, registered test suites, Android/web JS exports, Prebuild and native autolinking. APK assembly is still in progress; do not mark the full native workflow complete until that run succeeds.
+- [DEFERRED — DEVICE] Native migration/restart, TalkBack, hardware Back, 200% font size, keyboard/focus, notifications, share/delete and physical-device acceptance remain open.
