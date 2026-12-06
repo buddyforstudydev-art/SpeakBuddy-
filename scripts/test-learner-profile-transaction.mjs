@@ -21,24 +21,39 @@ function loadRepository(getDatabaseConnection) {
   const module = { exports: {} };
   const mockedRequire = (specifier) => {
     if (specifier === './database') return { getDatabase: getDatabaseConnection };
-    if (specifier === './learnerProfileValidator') return { parsePersistedLearnerProfileRow: () => { throw new Error('Profile read was not expected in this transaction test.'); } };
-    if (specifier === './onboarding') {
-      return {
-        isOnboardingDraftComplete: (draft) => Boolean(
-          draft.goal && draft.deadline && draft.dailyMinutes &&
-          draft.nativeLanguage?.code && draft.nativeLanguage.name.trim() &&
-          draft.speakingComfort,
-        ),
-      };
-    }
     if (specifier === './learnerProfileValidator') {
-      const complete = (draft) => Boolean(
-        draft && draft.goal && draft.deadline && draft.dailyMinutes &&
-        draft.nativeLanguage?.code && draft.nativeLanguage.name?.trim() &&
-        draft.speakingComfort,
+      const goals = ['everyday', 'education', 'interviews', 'work', 'fluency', 'other'];
+      const deadlines = ['asap', 'one_month', 'three_months', 'six_months', 'none'];
+      const minutes = [5, 10, 15, 20, 30];
+      const comfort = ['not_speaking', 'words_only', 'simple_sentences', 'short_conversation', 'hesitant', 'comfortable'];
+      const valid = (draft) => Boolean(
+        draft && typeof draft === 'object' && !Array.isArray(draft) &&
+        Object.keys(draft).length === 6 &&
+        (draft.goal === null || goals.includes(draft.goal)) &&
+        typeof draft.goalDetail === 'string' && draft.goalDetail.length <= 500 &&
+        (draft.deadline === null || deadlines.includes(draft.deadline)) &&
+        (draft.dailyMinutes === null || minutes.includes(draft.dailyMinutes)) &&
+        (draft.nativeLanguage === null || (
+          typeof draft.nativeLanguage === 'object' &&
+          ['hi', 'other'].includes(draft.nativeLanguage.code) &&
+          typeof draft.nativeLanguage.name === 'string' &&
+          draft.nativeLanguage.name.trim().length >= 2 &&
+          draft.nativeLanguage.name.length <= 100
+        )) &&
+        (draft.speakingComfort === null || comfort.includes(draft.speakingComfort))
       );
-      return { isValidOnboardingDraft: (draft) => Boolean(draft && typeof draft === 'object'),
-        isCompleteOnboardingDraft: complete };
+      const complete = (draft) => Boolean(
+        valid(draft) && draft.goal && draft.deadline && draft.dailyMinutes &&
+        draft.nativeLanguage?.code && draft.nativeLanguage.name.trim() &&
+        draft.speakingComfort
+      );
+      return {
+        parsePersistedLearnerProfileRow: () => {
+          throw new Error('Profile read was not expected in this transaction test.');
+        },
+        isValidOnboardingDraft: valid,
+        isCompleteOnboardingDraft: complete,
+      };
     }
     if (specifier === '../domain/applicationError') {
       return { createApplicationError: (descriptor) => ({ ...descriptor }) };
