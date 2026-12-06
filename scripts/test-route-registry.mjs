@@ -27,6 +27,8 @@ const routeFiles = [
   ['/practice/grammar', 'app/practice/grammar.tsx', 'practice/grammar'],
   ['/practice/listening', 'app/practice/listening.tsx', 'practice/listening'],
   ['/practice/pronunciation', 'app/practice/pronunciation.tsx', 'practice/pronunciation'],
+  ['/practice/debate', 'app/practice/debate.tsx', 'practice/debate'],
+  ['/practice/group-discussion', 'app/practice/group-discussion.tsx', 'practice/group-discussion'],
   ['/word/:wordId', 'app/word/[wordId].tsx', 'word/[wordId]'],
   ['/words/review', 'app/words/review.tsx', 'words/review'],
   ['/progress/skill/:skillId', 'app/progress/skill/[skillId].tsx', 'progress/skill/[skillId]'],
