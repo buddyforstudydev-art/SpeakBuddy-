@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type PropsWithChildren,
 } from 'react';
@@ -30,6 +31,11 @@ const AppearancePreferenceContext = createContext<AppearancePreferenceContextVal
 
 export function AppearancePreferenceProvider({ children }: PropsWithChildren) {
   const { setColorScheme } = useColorScheme();
+  const setColorSchemeRef = useRef(setColorScheme);
+  setColorSchemeRef.current = setColorScheme;
+  const applyColorScheme = useCallback((value: AppearancePreference) => {
+    setColorSchemeRef.current(value);
+  }, []);
   const [preference, setPreference] = useState<AppearancePreference>('system');
   const [status, setStatus] = useState<AppearanceLoadStatus>('loading');
   const [saving, setSaving] = useState(false);
@@ -41,14 +47,14 @@ export function AppearancePreferenceProvider({ children }: PropsWithChildren) {
     try {
       const saved = await getAppearancePreference();
       setPreference(saved);
-      setColorScheme(saved);
+      applyColorScheme(saved);
       setStatus('ready');
     } catch {
       setStatus('error');
       setErrorMessage('Your saved appearance preference could not be loaded. SpeakBuddy is keeping the current system appearance.');
-      setColorScheme('system');
+      applyColorScheme('system');
     }
-  }, [setColorScheme]);
+  }, [applyColorScheme]);
 
   useEffect(() => {
     void reload();
@@ -63,7 +69,7 @@ export function AppearancePreferenceProvider({ children }: PropsWithChildren) {
     try {
       await saveAppearancePreference(nextPreference);
       setPreference(nextPreference);
-      setColorScheme(nextPreference);
+      applyColorScheme(nextPreference);
       setStatus('ready');
       return true;
     } catch {
@@ -72,7 +78,7 @@ export function AppearancePreferenceProvider({ children }: PropsWithChildren) {
     } finally {
       setSaving(false);
     }
-  }, [saving, setColorScheme]);
+  }, [saving, applyColorScheme]);
 
   const value = useMemo<AppearancePreferenceContextValue>(() => ({
     preference,
