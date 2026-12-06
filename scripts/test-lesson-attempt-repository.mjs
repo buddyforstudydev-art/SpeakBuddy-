@@ -61,6 +61,10 @@ class MemoryDatabase {
     return rows.map((row) => ({ snapshot_json: row.snapshot_json }));
   }
 
+  async *getEachAsync(sql, ...params) {
+    for (const row of await this.getAllAsync(sql, ...params)) yield row;
+  }
+
   async runAsync(sql, ...values) {
     this.writes += 1;
     if (sql.startsWith('INSERT INTO lesson_attempts')) {
@@ -251,6 +255,74 @@ test('lists recent history across active and terminal states with a bounded limi
   await assert.rejects(repository.listRecentAttempts(0), /limit must be an integer/);
 });
 
+
+
+test('streams complete lesson history from the SQLite cursor', async () => {
+  const snapshotA = domain.startLessonAttempt({
+    ...definition,
+    attemptId: 'stream-attempt-a',
+    startedAt: '2026-12-05T10:00:00Z',
+  });
+  const snapshotB = domain.startLessonAttempt({
+    ...definition,
+    attemptId: 'stream-attempt-b',
+    startedAt: '2026-12-05T10:01:00Z',
+  });
+  const yielded = [];
+  let getAllCalled = false;
+  const database = {
+    async getAllAsync() {
+      getAllCalled = true;
+      throw new Error('Streaming must not call getAllAsync.');
+    },
+    async *getEachAsync(sql) {
+      assert.match(sql, /ORDER BY last_event_at DESC/);
+      yield { snapshot_json: JSON.stringify(snapshotA) };
+      yielded.push(snapshotA.attemptId);
+      yield { snapshot_json: JSON.stringify(snapshotB) };
+      yielded.push(snapshotB.attemptId);
+    },
+  };
+  const repository = createLessonAttemptRepository(async () => database);
+  const streamed = [];
+  for await (const snapshot of repository.iterateAllAttempts()) {
+    streamed.push(snapshot.attemptId);
+  }
+  assert.deepEqual(streamed, ['stream-attempt-a', 'stream-attempt-b']);
+  assert.deepEqual(yielded, streamed);
+  assert.equal(getAllCalled, false);
+});
+
+test('resumable and materialized full-history reads reject overflow rather than truncating', async () => {
+  const validSnapshot = domain.startLessonAttempt(definition);
+  const snapshotRow = { snapshot_json: JSON.stringify(validSnapshot) };
+
+  const resumableDatabase = {
+    async getAllAsync(sql, limit) {
+      assert.match(sql, /WHERE status IN/);
+      assert.match(sql, /LIMIT \?/);
+      assert.equal(limit, 101);
+      return Array.from({ length: 101 }, () => snapshotRow);
+    },
+  };
+  const resumableRepository = createLessonAttemptRepository(async () => resumableDatabase);
+  await assert.rejects(resumableRepository.listResumableAttempts(), (error) =>
+    error.code === 'DATABASE_READ_FAILED' &&
+    error.safeMessageKey === 'storage.lessonAttemptHistoryLimitExceeded');
+
+  const allHistoryDatabase = {
+    async getAllAsync(sql, limit) {
+      assert.doesNotMatch(sql, /WHERE status IN/);
+      assert.match(sql, /LIMIT \?/);
+      assert.equal(limit, 5001);
+      return Array.from({ length: 5001 }, () => snapshotRow);
+    },
+  };
+  const allHistoryRepository = createLessonAttemptRepository(async () => allHistoryDatabase);
+  await assert.rejects(allHistoryRepository.listAllAttempts(), (error) =>
+    error.code === 'DATABASE_READ_FAILED' &&
+    error.safeMessageKey === 'storage.lessonAttemptHistoryLimitExceeded');
+});
 
 test('runtime snapshot validator accepts snapshots produced by the lifecycle reducer', () => {
   let snapshot = domain.startLessonAttempt(definition);
