@@ -50,7 +50,7 @@ test('all declared source specifications and implementation evidence files exist
 });
 
 test('requirement traceability IDs are unique and the matrix has adequate cross-source coverage', () => {
-  const lines = matrix.split('\\n');
+  const lines = matrix.split('\n');
   const matrixStart = lines.findIndex((line) => line === '## 3. Requirement traceability matrix');
   const matrixEnd = lines.findIndex((line, index) => index > matrixStart && line === '## 4. Reconciled conflicts and decisions that must remain open');
   assert.ok(matrixStart >= 0 && matrixEnd > matrixStart, 'Requirement matrix section boundaries must exist');
@@ -93,7 +93,7 @@ test('authority, implementation evidence and unresolved decisions remain explici
   assert.ok(matrix.includes('C2'));
   assert.match(matrix, /teacher calibration/);
   assert.match(matrix, /commercial\/redistribution\/modification permission/);
-  assert.match(matrix, /scripted text-only prototypes/);
+  assert.match(matrix, /Scripted text-only previews/);
 });
 
 test('implementation evidence distinguishes validators from approved production content', () => {
