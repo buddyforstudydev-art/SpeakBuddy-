@@ -1862,3 +1862,31 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Do not modify the approved local-first architecture or introduce a cloud learner backend.
 - Work only on `feat/android-frontend-foundation`; no merge/deploy/branch change without explicit approval.
 
+
+
+---
+
+# Superseding handoff — Task 05 TESTED; Task 06 active — 7 December 2026
+
+## Canonical six-page counter
+- `Docs/tasks/50-task-backend-completion-tracker.md` is authoritative.
+- Overall: **4/50 (8%)**.
+- Page 1: **4/8**; Pages 2–6: **0 completed** each.
+- Completed tasks: 01 SQLite schema/migration hardening; 03 local repository audit; 04 safe profile/appearance validation; 05 transaction rollback/reminder reconciliation.
+- Task 02 remains DEFERRED pending physical Android SQLite restart acceptance.
+- Active task: **Task 06 — database initialization, concurrent callers and close/reopen lifecycle**.
+
+## Task 05 evidence
+- Source commits include `a0b9911bb519fd24df505bb4bd16dbe2cfa58b7f` (reminder disable reconciliation), `05cc139a4911ba196ed3facc02f7bcb2a9a34a11` (restore reminder after failed learner-data deletion), and the real SQLite rest-day rollback test `bb2edd0356755155bc9de1865e04c19ea894a866`.
+- Focused workflow [47688294698](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47688294698) completed SUCCESS, 22/22 job steps. It passed TypeScript/ESLint, profile/onboarding, migration, appearance, local-data deletion, local reminder reconciliation, streak and lesson-attempt regression suites.
+- Real SQLite failure injection verifies that learner-data deletion rolls back all six learner tables on an intermediate delete failure and that a rest-day insert followed by a failure is rolled back before commit.
+- R-05 resolved. Reminder schedule reconciliation is compensating recovery, not cross-system atomicity; unresolved restoration emits a typed error.
+
+## Task 06 — next work
+- Audit `src/data/database.ts` and `scripts/test-database-migrations.mjs`.
+- Verify concurrent `getDatabase()` callers share exactly one open/init promise and receive the same connection.
+- Inject failures during open, PRAGMA setup and migrations. Every acquired handle must be closed on failed initialization; a close error must never mask the original initialization error.
+- Verify the cached promise is cleared after failure so a later caller can retry successfully, and explicit close/reopen does not reuse a stale handle/promise.
+- Add deterministic fake-database lifecycle tests and run focused TypeScript/ESLint/migration tests.
+- Keep working on `feat/android-frontend-foundation`; no merge/deploy/branch change or remote learner backend.
+
