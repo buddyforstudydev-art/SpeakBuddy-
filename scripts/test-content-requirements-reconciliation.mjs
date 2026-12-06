@@ -55,12 +55,12 @@ test('requirement traceability IDs are unique and the matrix has adequate cross-
   const matrixEnd = lines.findIndex((line, index) => index > matrixStart && line === '## 4. Reconciled conflicts and decisions that must remain open');
   assert.ok(matrixStart >= 0 && matrixEnd > matrixStart, 'Requirement matrix section boundaries must exist');
   const ids = lines.slice(matrixStart, matrixEnd)
-    .map((line) => line.match(/^\\| ([A-Z0-9]+-\\d{2}) \\|/)?.[1])
+    .map((line) => line.match(/^\| ([A-Z0-9]+-\d{2}) \|/)?.[1])
     .filter(Boolean);
   assert.ok(ids.length >= 25, 'Expected at least 25 traceable content/learning requirements');
   assert.equal(new Set(ids).size, ids.length, 'Requirement IDs must be unique');
 
-  for (const prefix of ['P-', 'CURR-', 'LS-', 'D-', 'CL-', 'AI-', 'PG-', 'P2-']) {
+  for (const prefix of ['P-', 'CUR-', 'LS-', 'D-', 'CL-', 'AI-', 'PG-', 'P2-']) {
     assert.ok(ids.some((id) => id.startsWith(prefix)), 'Missing requirement family ' + prefix);
   }
 });
