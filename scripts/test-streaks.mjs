@@ -552,6 +552,9 @@ test('streak schema, application boundary and learner UI are registered', () => 
   assert.match(attemptRepository, /recordApprovedLessonActivity/);
   assert.match(application, /buildStreakSummary/);
   assert.match(progress, /getPracticeStreakSnapshot/);
+  assert.match(progress, /streakError\?\.safeMessageKey === 'storage\.streakHistoryLimitExceeded'/);
+  assert.match(progress, /complete practice history exceeds the supported summary window/);
+  assert.match(progress, /shouldOfferAsyncResourceRetry\(streakError\)/);
   assert.match(progress, /Sample previews, app opens and reminders are not counted/);
   assert.equal(pkg.scripts['test:streaks'], 'node scripts/test-streaks.mjs');
   assert.match(workflow, /npm run test:streaks/);
