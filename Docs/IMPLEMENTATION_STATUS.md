@@ -17,12 +17,12 @@ Current scope: Milestones 0–3 and Android speech input feasibility spike.
 | Milestone | Status | Notes |
 |---|---|---|
 | 0 — Audit and architecture | Complete | Baseline audit and ADR-001 recorded |
-| 1 — App foundation and navigation | In progress — build checks passed | Expo Doctor, TypeScript, ESLint, Android/web exports and a native Android debug APK build have passed in their recorded CI runs. Emulator, physical device and accessibility validation remain open |
+| 1 — App foundation and navigation | Source/CI complete; device acceptance open | Latest Android foundation workflow 47668675021 completed all 78 steps and uploaded debug APK artifact 15996204278. Emulator, physical device and accessibility validation remain open |
 | 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
 | 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. Sample lesson activity position/completion is now persisted locally; no adaptive plan, production curriculum, assessed learning progress or learner scoring is implemented |
 | 4 — Vocabulary, AI Talk and pronunciation | In progress — preview UI only | Sample vocabulary and scripted Free Talk/Role-play UI exist. Spaced review and VAD/STT/tutor LLM/TTS/pronunciation inference are not integrated |
 | 5 — Progress, profile and settings | In progress — local preference and history slices implemented | Progress shows local sample activity history while skill areas remain NOT YET MEASURED; Profile reads and edits local onboarding answers; Settings includes a persisted System/Dark/Light app preference plus actual system readouts and availability notices |
-| 6 — Quality, accessibility and Android release readiness | In progress — automated checks added | CI includes new UI/data/accessibility regression suites. Physical-device, TalkBack, contrast and 200% font validation remain open |
+| 6 — Quality, accessibility and Android release readiness | Automated source/browser/Android CI passed; device acceptance open | Browser workflow 47668615698 and Android workflow 47668675021 passed. Physical-device install, TalkBack, visual contrast, 200% font, SQLite restart and hardware acceptance remain open |
 
 ## Verification evidence
 - [x] Locked dependencies installed, Expo Doctor (18/18), TypeScript and ESLint in recorded CI runs.
@@ -1022,3 +1022,12 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - Browser workflow 47668615698 passed the two end-to-end prototype flows with axe WCAG 2.2 A/AA, runtime and overflow checks; artifact 15995532854.
 - Android workflow 47668675021 on code/test commit 52a1351d516fd9136776598681da24a7f68c4824 passed TypeScript, ESLint and registered regressions including Phase 2 preview state and route access tests. Android/web bundle exports passed; Gradle packaging/artifact upload are pending.
 - This is UI prototype completion only. Phase 2 product/curriculum/legal/safety/assessment approvals, licensed content, model/runtime selection, device speech benchmarks and Android device accessibility acceptance remain open.
+
+
+## Latest frontend closeout — 6 December 2026
+
+The learner frontend work through FE-UX-20 is verified at automated source/browser/CI scope. Android workflow 47668675021 completed SUCCESS (78 steps) on source/test commit 52a1351d516fd9136776598681da24a7f68c4824 and uploaded speakbuddy-android-debug artifact 15996204278 (59,667,029 bytes; SHA-256 70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd). Browser workflow 47668615698 passed the Debate and Group Discussion UI journeys, route accessibility, runtime and responsive overflow (artifact 15995532854).
+
+Verified UI scope includes the five learner tabs, first-launch/profile/settings, local streak and privacy workflows, responsive vocabulary workspace, appearance choice, route-level browser audits and the text-only Debate/GD prototypes. This does not mean production diagnostic assessment, adaptive curriculum, Core-3000 vocabulary, listening audio, VAD/STT/LLM/TTS, scored pronunciation or production Phase 2 AI is complete.
+
+Physical Android acceptance remains deferred under AND-01–AND-23. The next source-side work must not invent a new learning feature: backlog items requiring product, curriculum, licensing, age/privacy, model/runtime or assessment approval remain gated. See ROADMAP_BACKLOG.md and PHASE_2_DECISION_REGISTER.md.
