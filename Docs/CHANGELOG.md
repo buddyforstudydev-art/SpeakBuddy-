@@ -364,3 +364,10 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Extended the Playwright UI smoke with a real Grammar answer interaction. It asserts all three radio options start unchecked, selecting the second answer exposes exactly one checked option, and the remaining options stay unchecked.
 - The previous 23-route plus six wide-route browser matrix remains green in workflow 47663160930. The new current-head browser run is [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334); the current Android foundation run is [47664391305](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391305).
 - The prior Android build run 47663164954 was cancelled by the newer push before APK upload, so no APK artifact was published by that run.
+
+## 2026-12-06 — Grammar radio interaction passed
+
+- Browser workflow [47664391334](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47664391334) completed SUCCESS with 12/12 steps on source/test commit `eaa2927443227e57978df932e56d412cf6d5406b`.
+- The new Playwright interaction selected the second Grammar answer and verified all three states changed from `false / false / false` to `false / true / false`; exactly one option was checked.
+- The full 23-route phone matrix and six wide-route checks still passed. Artifact `speakbuddy-web-ui-smoke` ID `15994166968`, 2,327,002 bytes.
+- Current Android run 47664391305 remains in progress; the previous Gradle build run was cancelled before APK upload.
