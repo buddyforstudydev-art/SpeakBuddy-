@@ -46,3 +46,5 @@ This index lists the product, architecture, engineering, QA and development-cont
 - Content validators and pack preflight provide structural/build readiness only. They do not author, approve, publish, download or install production content.
 - Android device, visual, accessibility and hardware validation must be supported by observed device evidence; CI compilation alone is not device acceptance.
 - Preserve [SOURCE], [APPROVED], [PROPOSED], [OPEN], [IMPLEMENTED], [TESTED], [M], [2] and [3] labels in specifications and tracking documents.
+
+- Latest browser responsive acceptance: FE-UX-21 / BL-52 passed workflow [47673221408](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408), covering all 25 learner routes at 360×800, 390×844, 768×1024 and 1280×900 (100 route/viewport combinations; axe WCAG 2.2 A/AA, runtime and overflow). Artifact 15997474099. The Android retry for the test-only commit is still assembling APK; the previous APK remains valid for unchanged application source.
