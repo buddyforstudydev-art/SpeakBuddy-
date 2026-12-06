@@ -112,3 +112,7 @@ The current feature branch adds an offline SQLite practice-streak ledger and a f
 The active Android feature branch includes a user-initiated, versioned JSON export of the current local learner data categories and a confirmation-gated local deletion flow. Export opens the Android share sheet; the app does not upload it. Deletion cancels the local reminder then transactionally removes learner-owned SQLite rows, preserving the app schema and separately managed content.
 
 The five learner tabs adapt from bottom navigation on compact windows to a left navigation rail at 768dp and wider. Shared content is centered with a 960dp maximum width. Full CI and Android device acceptance are pending. See [ADR-003](Docs/DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md), [ADR-004](Docs/DECISIONS/ADR-004-local-learner-data-export-and-deletion.md) and the branch task checklist.
+
+## Editable local learner preferences — 6 December 2026
+
+Learners can edit their saved goal, target timeline, daily practice minutes, native language and self-reported speaking comfort from Profile or Settings → Learning. The update is local and transactional and preserves diagnostic history. It does not automatically recalculate the sample learning plan or assign a proficiency level. See [ADR-005](Docs/DECISIONS/ADR-005-learner-preference-editing.md).

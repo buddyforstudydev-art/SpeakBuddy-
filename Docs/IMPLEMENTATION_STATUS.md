@@ -883,3 +883,17 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - `useWindowDimensions` responds to runtime window-size changes. Shared screens use a 960dp maximum width and responsive 20/32dp gutters.
 - Expo orientation is no longer portrait-locked so landscape/tablet/foldable postures are possible.
 - Master-detail screen composition and physical foldable/hinge behavior remain outstanding; AND-21a–AND-21c track device acceptance.
+
+
+## FE-UX-14 — Editable device-local learner preferences (6 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED; full CI and Android device acceptance pending.
+
+- Profile and Settings → Learning link to a five-step editor prefilled from the saved learner profile.
+- The editor covers goal/optional detail, target timeline, daily minutes, native language and self-reported comfort.
+- The repository validates allowed enum values, language constraints and goal-detail bounds before storage access. It updates the existing learner row inside one SQLite transaction.
+- The update preserves onboarding completion, original onboarding completion timestamp, diagnostic status and profile creation time.
+- Unsaved changes remain local to the editor; Cancel/back discards them. Successful save returns to the originating route.
+- ADR-005 explicitly prohibits automatic plan rebuild, diagnostic rerun or CEFR inference. The current four-week plan remains a sample outline.
+- New regression suites `test:profile-editing` and `test:profile-editing-ui` cover transaction, rollback, invalid input, route exposure and capability copy.
+- Full CI/APK and physical Android save/cancel/navigation/TalkBack/large-font checks remain pending.

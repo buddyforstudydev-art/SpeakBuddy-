@@ -3,6 +3,7 @@ import {
   hasCompletedOnboarding as checkOnboardingComplete,
   saveOnboardingDraft as saveDraft,
   completeOnboarding as finishOnboarding,
+  updateLearnerPreferences as saveLearnerPreferences,
   deferDiagnostic as saveDiagnosticDeferral,
 } from '@/data/learnerProfileRepository';
 import { presentLearnerProfile } from '@/data/profilePresentation';
@@ -24,6 +25,10 @@ export function saveOnboardingDraft(draft: Parameters<typeof saveDraft>[0]): Pro
 
 export function completeOnboarding(draft: Parameters<typeof finishOnboarding>[0]): Promise<void> {
   return finishOnboarding(draft);
+}
+
+export function updateLearnerPreferences(draft: Parameters<typeof saveLearnerPreferences>[0]): Promise<void> {
+  return saveLearnerPreferences(draft);
 }
 
 export function deferDiagnostic(): Promise<void> {

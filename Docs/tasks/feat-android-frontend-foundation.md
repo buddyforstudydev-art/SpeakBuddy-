@@ -1412,3 +1412,33 @@ FE-UX-11, FE-UX-12 and FE-UX-13 are the active source tasks: local streak/recove
 - Wide screens retain readable line length; phone layout remains full-width with existing safe-area and keyboard behavior.
 - No master-detail page interaction is claimed until separately implemented and device-tested.
 
+
+
+## FE-UX-14 — Editable device-local learner preferences
+
+**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android device acceptance are pending.
+
+**Decision record:** `Docs/DECISIONS/ADR-005-learner-preference-editing.md`
+
+### Ordered implementation checklist
+1. [DECIDED] Allow edits to the existing five saved onboarding dimensions: goal/optional detail, deadline, daily minutes, native language and self-reported speaking comfort.
+2. [IMPLEMENTED — NOT VERIFIED] Add a dedicated five-step editor, prefilled from the persisted local profile and reachable from Profile and Settings → Learning.
+3. [IMPLEMENTED — NOT VERIFIED] Validate all values against the current onboarding enums, language code/name constraints and bounded optional goal detail before opening SQLite.
+4. [IMPLEMENTED — NOT VERIFIED] Update the existing learner row in a single SQLite transaction. Preserve `onboarding_completed`, `onboarding_completed_at`, `diagnostic_status` and `created_at`.
+5. [IMPLEMENTED — NOT VERIFIED] Keep draft changes in screen-local state until Save; Cancel/back discards the draft. After save, return to the route that opened the editor.
+6. [DECIDED] Do not automatically rebuild a plan, rerun diagnostic or change CEFR/proficiency. The current plan is a sample; a future approved planner must expose a separate explicit rebuild action.
+7. [IMPLEMENTED — NOT VERIFIED] Add repository transaction/rollback, invalid value, incomplete profile, UI route and no-auto-recalculation regression coverage to Android CI.
+8. [IN PROGRESS] Pass Expo Doctor, TypeScript, ESLint, all configured regression tests, Android/web exports, Prebuild, native autolinking, APK assembly and artifact upload.
+9. [DEFERRED] Complete AND-22a–AND-22f on Android hardware/emulator, including save/cancel, Back navigation, profile preservation, TalkBack and large text.
+
+### Acceptance criteria
+- Existing values are shown before edit; no blank form or new profile is created.
+- Invalid goal/deadline/minutes/comfort/language/goal-detail values are rejected before storage access.
+- All profile fields update atomically; simulated DB failure leaves every prior value and diagnostic field unchanged.
+- Onboarding completion and its completion timestamp remain unchanged.
+- Diagnostic status remains unchanged and no assessment/CEFR score is generated.
+- Cancel or back before Save writes nothing.
+- Saved edits are reflected on Profile and Settings when the learner returns.
+- The existing plan remains unchanged. No production plan recalculation is claimed.
+- No account, backend, cloud sync, AI service, permission or telemetry is introduced.
+

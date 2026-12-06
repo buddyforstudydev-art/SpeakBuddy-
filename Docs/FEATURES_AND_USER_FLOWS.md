@@ -164,7 +164,7 @@ The flows in Sections 2–9 describe intended MVP product behaviour. The table b
 | Practice / AI Talk | Separate Free Talk and Role-play entries with fixed scripted scenarios and temporary text session | VAD/STT/LLM/TTS, microphone session, live AI reply and learner feedback |
 | Vocabulary | Searchable small sample catalogue and word detail | Approved Core-3000 catalogue, audio and spaced-review scheduling |
 | Progress | Skill areas and not-yet-measured states | Streaks, skill metrics, CEFR estimates and evidence-backed history |
-| Profile / Settings | Local read-only profile, grouped Settings and system font/reduced-motion readouts | Profile editing, reminder configuration, export/deletion and remote account features |
+| Profile / Settings | Device-local profile summary and five-step preference editor; saved edits preserve onboarding/diagnostic state. Grouped Settings exposes system font/reduced-motion, local reminders and privacy controls. | Automatic plan regeneration is intentionally not performed; a future production planner needs an explicit rebuild action. Remote accounts remain out of scope. |
 | Packs | Learner-facing availability inventory | Production registry, verified lesson-pack installation and approved model downloads |
 
 ### Required copy and data rules
@@ -184,3 +184,13 @@ The flows in Sections 2–9 describe intended MVP product behaviour. The table b
 - Listening and Pronunciation routes have truthful unavailable/readiness states until reviewed offline audio and the approved word-level speech runtime are integrated.
 - Vocabulary review now has a five-word sample flow with reveal, next and finish states. It is not a due-review queue and does not write mastery or dates.
 - These are UI/interaction previews where the real content/runtime service is absent. Production integrations and release gates are listed in `FRONTEND_COMPLETION_MATRIX.md`.
+
+
+## 14. Local learner profile preference editing — 6 December 2026
+
+- Profile and Settings → Learning open the same five-step editor for goal, optional goal detail, timeline, daily minutes, native language and self-reported speaking comfort.
+- Existing values are loaded into the form; navigation/back before Save discards only the draft in screen memory.
+- Save validates values against the current onboarding option sets and updates the existing learner row in one SQLite transaction.
+- The update does not write onboarding completion markers or diagnostic status. It does not assign a CEFR level or rerun placement.
+- The current four-week plan is a sample outline and does not change when profile preferences are edited. A future approved adaptive planner must offer an explicit, separate rebuild action.
+- The editor returns to the route from which it was opened. A failed write preserves the previous profile and keeps the learner on the editor with a retryable message.

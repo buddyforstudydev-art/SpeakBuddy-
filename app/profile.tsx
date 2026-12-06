@@ -2,7 +2,6 @@ import { useCallback } from 'react';
 import { router } from 'expo-router';
 
 import { AppText } from '@/components/AppText';
-
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
@@ -24,7 +23,7 @@ export default function ProfileScreen() {
       <ScreenHeader
         eyebrow="YOUR PROFILE · DEVICE LOCAL"
         title="Your learning preferences."
-        description="These are the answers saved during first-launch setup."
+        description="Review and update the answers saved during first-launch setup."
       />
 
       {state.status === 'loading' ? (
@@ -42,7 +41,7 @@ export default function ProfileScreen() {
           <GlassCard variant="soft" style={{ gap: spacing.xs }}>
             <AppText variant="caption" muted>DEVICE-LOCAL PROFILE</AppText>
             <AppText variant="bodySmall" muted>
-              This is stored on this device, not a cloud account. Editing and plan recalculation are not available in this build.
+              Your preferences are stored on this device. Updating them does not assign a proficiency level, repeat the diagnostic or automatically generate a new study plan.
             </AppText>
           </GlassCard>
           <GlassCard>
@@ -54,6 +53,7 @@ export default function ProfileScreen() {
             <ProfileValueRow label="Speaking comfort (self-reported)" value={summary.speakingComfort} />
             <ProfileValueRow label="Diagnostic status" value={summary.diagnosticStatus} />
           </GlassCard>
+          <PrimaryButton label="Edit learning preferences" onPress={() => router.push('/profile/edit')} />
         </>
       ) : (
         <StatePanel

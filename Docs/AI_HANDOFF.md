@@ -1462,3 +1462,19 @@ The user delegated engineering/product decisions and asked to continue the Andro
 3. Complete responsive tablet/foldable master-detail behavior and add AND-20/21 hardware acceptance. Do not claim hinge-aware or two-pane UI from the current rail-only change.
 4. Continue the defined frontend flows while protecting boundaries: no fake model/curriculum/diagnostic content; real AI/STT/TTS/VAD and licensed curriculum remain gated by model/content selection, privacy/legal approval and device evaluation.
 5. Keep `main` unchanged until explicit merge approval.
+
+---
+
+# Authoritative continuation update — FE-UX-14 (6 December 2026)
+
+The user asked to continue frontend development and delegated product/engineering choices. The active branch remains `feat/android-frontend-foundation`; do not merge or deploy without approval.
+
+- FE-UX-14 implements editable learner profile preferences at `/profile/edit`, accessible from Profile and Settings → Learning.
+- The editor covers saved goal/optional detail, deadline, daily minutes, native language and self-reported speaking comfort.
+- The repository validates allowed values and updates the existing learner row atomically. Onboarding completion/timestamp, diagnostic status and creation timestamp remain unchanged.
+- Cancel/back discards unsaved local form state; after save, the route returns to the origin.
+- ADR-005 defines that save does not rerun diagnostic, infer CEFR or rebuild the current four-week sample plan. Future plan regeneration requires an explicit operation in a separately approved planner.
+- New automated suites: `test:profile-editing`, `test:profile-editing-ui`.
+- Android workflow `47625577881` checks the preceding source state without FE-UX-14 and is superseded by the FE-UX-14 combined commit. Inspect the newest workflow attached to the resulting branch head for full verification and artifact evidence. Browser smoke workflow `47625577849` passed on source `30b42712d7656c8b3d1df26eae0288963ece71d8`.
+- Physical Android acceptance for the editor is tracked under AND-22a–AND-22f. No device verification is claimed.
+- FE-UX-11/12/13 automated acceptance remains pending until the full current source branch completes a successful Android workflow.

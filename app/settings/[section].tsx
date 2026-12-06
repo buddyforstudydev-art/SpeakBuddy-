@@ -195,7 +195,7 @@ export default function SettingsSectionScreen() {
           ) : (
             <StatePanel state="empty" title="No completed learner profile" description="Complete onboarding to save your learning preferences on this device." actionLabel="Start setup" onAction={() => router.replace('/welcome')} />
           )}
-          <StatePanel state="notice" title="Profile editing is not active" description="Changing learning preferences and recalculating a plan are not implemented in this build." />
+          <PrimaryButton label="Edit learning preferences" variant="secondary" onPress={() => router.push('/profile/edit')} />
           <PrimaryButton label="Manage daily reminder" variant="secondary" onPress={() => router.push('/reminders')} />
           <StatePanel state="notice" title="Practice consistency is available" description="Approved completed lesson activities are tracked locally. Sample previews and reminders do not count. Open Progress to review your practice days and weekly recovery." />
           <PrimaryButton label="View practice progress" variant="secondary" onPress={() => router.push('/(tabs)/progress')} />

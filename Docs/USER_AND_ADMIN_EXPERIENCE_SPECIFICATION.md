@@ -427,9 +427,12 @@ If evidence insufficient: state that SpeakBuddy could not estimate confidently; 
 
 ### 5.14 Me / profile — `profile.home`
 
-- Local learner preferences.
-- Goal, deadline, daily minutes, native language and comfort.
-- Edit controls only where plan re-computation semantics are defined.
+- Local learner preferences: goal, optional goal detail, target timeline, daily minutes, native language and self-reported speaking comfort.
+- A five-step, pre-populated preference editor is available from Profile and Settings → Learning.
+- Saving updates the learner-owned SQLite profile in one transaction. The operation preserves onboarding completion, its original completion timestamp and diagnostic status.
+- Profile edits do not rerun a diagnostic, assign a CEFR level or automatically recalculate an existing plan. The current four-week plan is an explicitly labelled sample, not a generated personalized plan.
+- When a production plan engine is approved, saved preferences become inputs to a separate, explicit plan-generation/rebuild action. Saving preferences alone must not trigger a rebuild or silently change a learner's current plan.
+- Cancel/back discards unsaved edits. A failed save keeps the previous local profile intact.
 - App version and links to settings.
 - Explicit note: local profile is not a remote account.
 

@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+function read(path) {
+  return readFileSync(new URL(path, import.meta.url), 'utf8');
+}
+
+const profile = read('../app/profile.tsx');
+const edit = read('../app/profile/edit.tsx');
+const settings = read("../app/settings/[section].tsx");
+
+test('profile remains a read-only summary and links to the dedicated editor', () => {
+  assert.match(profile, /Edit learning preferences/);
+  assert.match(profile, /\/profile\/edit/);
+  assert.doesNotMatch(profile, /TextInput|updateLearnerPreferences/);
+  assert.match(profile, /does not assign a proficiency level/);
+});
+
+test('settings Learning section exposes profile editing', () => {
+  assert.match(settings, /Edit learning preferences/);
+  assert.match(settings, /\/profile\/edit/);
+  assert.doesNotMatch(settings, /Profile editing is not active/);
+});
+
+test('preference editor covers every saved onboarding dimension', () => {
+  assert.match(edit, /learningGoals/);
+  assert.match(edit, /deadlines/);
+  assert.match(edit, /dailyMinutesOptions/);
+  assert.match(edit, /nativeLanguages/);
+  assert.match(edit, /comfortOptions/);
+  assert.match(edit, /goalDetail/);
+  assert.match(edit, /Save preferences/);
+  assert.match(edit, /Cancel editing preferences/);
+  assert.match(edit, /Clear language search/);
+  assert.match(edit, /does not change a diagnostic result/);
+  assert.match(edit, /generate a new study plan/);
+});

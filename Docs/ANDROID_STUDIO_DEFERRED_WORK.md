@@ -119,3 +119,18 @@ Do not mark AND-19 items TESTED from the JavaScript regression suite, successful
 | AND-21c | Verify rail focus order, large-font scale and TalkBack traversal | Android tablet/foldable + TalkBack | DEFERRED | Accessibility tree, focus order, label announcements and overlap |
 
 Do not mark AND-20 or AND-21 TESTED from JavaScript contracts or successful APK packaging alone.
+
+## AND-22 — FE-UX-14 editable learner preference acceptance
+
+**Status:** DEFERRED — source and automated tests do not establish Android keyboard, navigation or accessibility behavior.
+
+| ID | Check | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-22a | Open the editor from Profile and Settings → Learning; confirm all five values are prefilled from the same saved profile | Android device/emulator | DEFERRED | Opening route, redacted initial values and source screen |
+| AND-22b | Change each option, save and revisit Profile/Settings to confirm persistence and display values | Android device/emulator | DEFERRED | Redacted before/after fields, route return behavior and SQLite row check |
+| AND-22c | Change preferences then Cancel/Back; confirm no database field changes | Android device/emulator | DEFERRED | Before/after row snapshot and navigation destination |
+| AND-22d | Simulate or exercise storage failure; confirm atomic rollback and prior profile/diagnostic status preservation | Android emulator with test fixture | DEFERRED | Failure trigger, before/after row snapshot and surfaced error |
+| AND-22e | Verify keyboard, language search/clear, focus order, TalkBack option selected states and 200% font scale | Android + TalkBack | DEFERRED | Keyboard insets, spoken labels, radio selection announcements and clipping |
+| AND-22f | Verify Android Back from every edit step returns safely and does not discard a saved profile or leave incomplete onboarding state | Android device/emulator | DEFERRED | Route stack, step index and persisted profile state |
+
+Do not mark AND-22 TESTED from source, JavaScript regression suites or APK packaging alone.

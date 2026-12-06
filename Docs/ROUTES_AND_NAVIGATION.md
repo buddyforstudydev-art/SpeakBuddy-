@@ -1,6 +1,6 @@
 # SpeakBuddy — Routes and Navigation Specification
 
-**Status:** [PROPOSED] target contract · **Parent:** Product & Engineering Documentation Pack v0.1 (24 Nov 2026)  
+**Status:** Mixed specification with current-branch implementation notes · **Parent:** Product & Engineering Documentation Pack v0.1 (24 Nov 2026)  
 **Repository audit:** The default branch currently contains documentation only. No router, screens, navigation library, app entry point or route implementation was present in the audited tree. All route IDs below are proposed logical destinations, not observed code routes.
 
 ## 1. Rules and scope
@@ -223,3 +223,17 @@ The route specification began as a proposed logical contract. The current branch
 - Source and automated CI verification: workflow [47543376464](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47543376464), SUCCESS on commit `5630fd8ddbdfc78e91bf92e4a079a199ed7b5d38`; Android debug artifact ID `15943411074`.
 - [DEFERRED] Android cold-start links, physical Back/Alert, TalkBack, large font and device lifecycle acceptance are tracked separately in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
 
+
+
+## 13. Current active-branch profile route implementation — 6 December 2026
+
+The current implementation is in `feat/android-frontend-foundation`, using Expo Router 6 and the local SQLite learner profile:
+
+| Route | File | Current status | Behaviour |
+|---|---|---|---|
+| `/profile` | `app/profile.tsx` | IMPLEMENTED | Read-only summary of the saved local learner preferences and diagnostic status |
+| `/profile/edit` | `app/profile/edit.tsx` | IMPLEMENTED — CI pending | Five-step editor prefilled from the saved profile; save updates preferences transactionally and returns to the route that opened it |
+
+The editor validates the selected options and preserves `onboarding_completed`, `onboarding_completed_at` and `diagnostic_status`. It does not re-run the diagnostic, infer a CEFR level or automatically rebuild the current sample plan. Those behaviours remain explicitly outside this route's contract.
+
+Automated verification is tracked under FE-UX-14 and `test:profile-editing` / `test:profile-editing-ui`. Physical-device selection, back navigation, TalkBack and large-font checks remain AND-22.

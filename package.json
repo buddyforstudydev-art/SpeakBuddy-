@@ -60,7 +60,9 @@
     "test:local-reminders": "node scripts/test-local-reminders.mjs",
     "test:streaks": "node scripts/test-streaks.mjs",
     "test:local-learner-data": "node scripts/test-local-learner-data.mjs",
-    "test:responsive-layout": "node scripts/test-responsive-layout.mjs"
+    "test:responsive-layout": "node scripts/test-responsive-layout.mjs",
+    "test:profile-editing": "node scripts/test-profile-editing.mjs",
+    "test:profile-editing-ui": "node scripts/test-profile-editing-ui.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

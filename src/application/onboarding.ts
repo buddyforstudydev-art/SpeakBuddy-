@@ -13,4 +13,5 @@ export {
   completeOnboarding,
   getLearnerProfile,
   saveOnboardingDraft,
+  updateLearnerPreferences,
 } from '@/application/learnerProfile';

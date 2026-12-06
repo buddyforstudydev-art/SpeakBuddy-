@@ -89,6 +89,10 @@ jobs:
 
       - name: Atomic learner-profile onboarding transaction tests
         run: npm run test:learner-profile-transaction
+      - name: Learner preference editing transaction and validation tests
+        run: npm run test:profile-editing
+      - name: Learner preference editor UI contract tests
+        run: npm run test:profile-editing-ui
       - name: Test persisted learner profile validation
         run: npm run test:learner-profile-validation
 

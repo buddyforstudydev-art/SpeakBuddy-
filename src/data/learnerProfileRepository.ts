@@ -2,7 +2,11 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import {
   type OnboardingDraft,
+  comfortOptions,
+  dailyMinutesOptions,
+  deadlines,
   isOnboardingDraftComplete,
+  learningGoals,
 } from './onboarding';
 import { getDatabase } from './database';
 import { parsePersistedLearnerProfileRow } from './learnerProfileValidator';
@@ -21,6 +25,25 @@ const blankDraft: OnboardingDraft = {
   nativeLanguage: null,
   speakingComfort: null,
 };
+
+function isValidLearnerPreferences(draft: OnboardingDraft): boolean {
+  const language = draft.nativeLanguage;
+  return Boolean(
+    isOnboardingDraftComplete(draft) &&
+    learningGoals.some((option) => option.value === draft.goal) &&
+    deadlines.some((option) => option.value === draft.deadline) &&
+    dailyMinutesOptions.includes(draft.dailyMinutes as (typeof dailyMinutesOptions)[number]) &&
+    comfortOptions.some((option) => option.value === draft.speakingComfort) &&
+    typeof draft.goalDetail === 'string' &&
+    draft.goalDetail.length <= 500 &&
+    language &&
+    typeof language.code === 'string' &&
+    (language.code === 'other' || /^[a-z]{2,3}$/.test(language.code)) &&
+    typeof language.name === 'string' &&
+    language.name.trim().length >= 2 &&
+    language.name.length <= 100,
+  );
+}
 
 export function createLearnerProfileRepository(
   getDatabaseConnection: () => Promise<SQLiteDatabase>,
@@ -78,6 +101,45 @@ export function createLearnerProfileRepository(
     });
   }
 
+  /**
+   * Updates only learner preferences. Onboarding completion, diagnostic status
+   * and completion timestamp are intentionally preserved. No plan or
+   * assessment is recalculated by this local profile edit.
+   */
+  async function updateLearnerPreferences(draft: OnboardingDraft): Promise<void> {
+    if (!isValidLearnerPreferences(draft)) {
+      throw new Error('Review your learning preferences and complete each required answer.');
+    }
+
+    const database = await getDatabaseConnection();
+    const now = new Date().toISOString();
+
+    await database.withTransactionAsync(async () => {
+      const current = await database.getFirstAsync<{ onboarding_completed: number }>(
+        'SELECT onboarding_completed FROM learner_profile WHERE learner_id = 1',
+      );
+      if (!current || current.onboarding_completed !== 1) {
+        throw new Error('A completed learner profile is required before preferences can be edited.');
+      }
+
+      const result = await database.runAsync(
+        'UPDATE learner_profile SET goal = ?, goal_detail = ?, deadline = ?, daily_minutes = ?, native_language_code = ?, native_language_name = ?, speaking_comfort = ?, updated_at = ? WHERE learner_id = 1 AND onboarding_completed = 1',
+        draft.goal,
+        draft.goalDetail.trim() || null,
+        draft.deadline,
+        draft.dailyMinutes,
+        draft.nativeLanguage?.code ?? null,
+        draft.nativeLanguage?.name.trim() ?? null,
+        draft.speakingComfort,
+        now,
+      );
+
+      if (result.changes !== 1) {
+        throw new Error('Your learner preferences were not saved. Reload the profile and try again.');
+      }
+    });
+  }
+
   async function deferDiagnostic(): Promise<void> {
     const database = await getDatabaseConnection();
     await database.runAsync(
@@ -95,6 +157,7 @@ export function createLearnerProfileRepository(
     loadLearnerProfile,
     saveOnboardingDraft,
     completeOnboarding,
+    updateLearnerPreferences,
     deferDiagnostic,
     hasCompletedOnboarding,
   };
@@ -105,6 +168,7 @@ const learnerProfileRepository = createLearnerProfileRepository(getDatabase);
 export const loadLearnerProfile = learnerProfileRepository.loadLearnerProfile;
 export const saveOnboardingDraft = learnerProfileRepository.saveOnboardingDraft;
 export const completeOnboarding = learnerProfileRepository.completeOnboarding;
+export const updateLearnerPreferences = learnerProfileRepository.updateLearnerPreferences;
 export const deferDiagnostic = learnerProfileRepository.deferDiagnostic;
 export const hasCompletedOnboarding = learnerProfileRepository.hasCompletedOnboarding;
 export const emptyLearnerDraft = blankDraft;

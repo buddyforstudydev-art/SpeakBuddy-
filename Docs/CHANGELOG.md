@@ -254,3 +254,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added breakpoint, window-size, content-width and orientation tests to Android foundation CI.
 - Source commit: `7908cd71677efc01f4bb7dbb4d9b0921b8b56070`. Workflow `47624158725` is the current CI run; final conclusion is pending. Physical Android acceptance is tracked under AND-20 and AND-21.
 - Master-detail content panels, hinge-aware dual-pane UI, pack deletion and physical tablet/foldable acceptance remain incomplete.
+
+## 2026-12-06 — FE-UX-14 editable local learner preferences (verification pending)
+
+- Added a dedicated five-step profile editor reachable from Profile and Settings → Learning.
+- Added strict preference validation and a single-transaction SQLite update that preserves onboarding completion/timestamp and diagnostic status.
+- Unsaved changes remain in the editor; cancel/back discards them and successful save returns to the originating route.
+- Recorded ADR-005: saving preferences does not rerun diagnostic, infer proficiency or automatically rebuild the sample plan.
+- Added profile transaction/rollback and UI contract suites to Android CI.
+- CI and Android device acceptance remain pending; no plan recalculation is claimed.

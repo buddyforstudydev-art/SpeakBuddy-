@@ -70,7 +70,8 @@ test('Me and Profile read the local learner profile and remain read-only', () =>
   }
   assert.match(me, /View full profile/);
   assert.match(profile, /Open Settings/);
-  assert.match(profile, /Editing and plan recalculation are not available/);
+  assert.match(profile, /does not assign a proficiency level/);
+  assert.match(profile, /Edit learning preferences/);
 });
 
 test('Settings sections preserve real Android accessibility preferences and informational-only unavailable features', () => {

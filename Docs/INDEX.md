@@ -32,6 +32,7 @@
 - DECISIONS/ADR-002-android-speech-capture-spike.md — development-only Android AudioRecord feasibility spike; production speech runtime remains open.
 - DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md — local practice-day qualification, time-zone semantics and non-monetized weekly recovery decision.
 - DECISIONS/ADR-004-local-learner-data-export-and-deletion.md — JSON export allowlist, native share-sheet handoff and learner-owned SQLite deletion boundary.
+- DECISIONS/ADR-005-learner-preference-editing.md — validated, transactional local preference changes without diagnostic or automatic plan recalculation.
 
 ## Project tracking
 - IMPLEMENTATION_STATUS.md — milestone status and verification evidence.
@@ -59,3 +60,7 @@
 
 ## Additional acceptance runbook
 - `ANDROID_STUDIO_DEFERRED_WORK.md` — AND-20 local export/deletion and AND-21 responsive tablet/foldable acceptance remain DEFERRED until physical Android evidence is recorded.
+
+
+## Current active frontend task
+- `tasks/feat-android-frontend-foundation.md` — FE-UX-14 editable device-local learner preferences; full CI and physical Android acceptance pending.
