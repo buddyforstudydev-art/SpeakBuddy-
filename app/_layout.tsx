@@ -192,6 +192,8 @@ function RootStack({
         <Stack.Screen name="practice/grammar" />
         <Stack.Screen name="practice/listening" />
         <Stack.Screen name="practice/pronunciation" />
+        <Stack.Screen name="practice/debate" />
+        <Stack.Screen name="practice/group-discussion" />
         <Stack.Screen name="word/[wordId]" />
         <Stack.Screen name="words/review" />
         <Stack.Screen name="progress/skill/[skillId]" />
