@@ -381,3 +381,10 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added pure state-machine tests, route-access/registry tests, Android CI registration and Playwright end-to-end coverage.
 - Browser workflow 47668615698 passed both prototype routes, accessibility and responsive checks. Android workflow 47668675021 passed TypeScript, ESLint, regression suite and JS exports; APK build gate remained pending at this changelog update.
 - No production AI, microphone, audio, transcript, CEFR scoring, learning progress, network or persistence capability was added. Phase 2 remains subject to the separate approval register.
+
+## 2026-12-06 — Frontend CI closeout
+
+- Android foundation workflow 47668675021 completed SUCCESS (78 steps) on app/test commit 52a1351d516fd9136776598681da24a7f68c4824. It passed TypeScript, ESLint, all registered regression tests including the Debate/GD prototype state and navigation tests, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload.
+- Uploaded Android artifact speakbuddy-android-debug, ID 15996204278, 59,667,029 bytes, SHA-256 70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd.
+- Browser workflow 47668615698 passed both Debate and Group Discussion end-to-end text-only preview flows, route-level axe WCAG 2.2 A/AA, runtime and overflow checks. Screenshot artifact 15995532854.
+- Updated BL-47–BL-51 and FE-UX-16–FE-UX-20 as TESTED at automated browser/source/CI scope. Physical Android acceptance remains DEFERRED; production AI, diagnostic, reviewed curriculum and Phase 2 approval gates remain open.
