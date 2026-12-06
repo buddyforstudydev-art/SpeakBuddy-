@@ -430,3 +430,17 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 
 - [TESTED — BROWSER] Workflow 47664391334 completed SUCCESS (12/12 steps) on commit `eaa2927443227e57978df932e56d412cf6d5406b`. All three Grammar radios began unchecked; selecting option two changed the state to `false/true/false`; exactly one checked radio was exposed. The full route matrix also passed. Artifact 15994166968.
 - [IN PROGRESS — ANDROID CI] Workflow 47664391305 is the current native build gate; the prior 47663164954 was cancelled before APK upload.
+
+
+## 9. Phase 2 Debate and Group Discussion UI prototype — 6 December 2026
+
+| Journey | Current routes | Current implementation | Remaining production work |
+|---|---|---|---|
+| Debate preview | /practice/debate | Overview, briefing, three sequential scripted turns, pause/resume and summary; one simulated opponent. All learner responses are temporary and cleared between turns. | Separate Phase 2 authorization; approved B1 access policy, teacher-reviewed topics/content and licensing, on-device VAD/STT/LLM/TTS, safety, feedback rubric, session data/recovery policy and device acceptance. |
+| Group Discussion preview | /practice/group-discussion | Overview, briefing, three sequential scripted discussion roles, learner contributions, pause/resume and summary. Participants are explicitly simulated, never represented as real people. | Same Phase 2 gates; approved facilitator/turn policy, reviewed topics and content, measured on-device speech stack, text fallback parity, feedback rubric and device acceptance. |
+
+The two routes are text-only UI prototypes. No AI generation, microphone/audio, captions, transcript persistence, network upload, progress write, assessment score or CEFR change is connected. The visible topics and scripts are illustrative, not reviewed release content. Refer to PHASE_2_DECISION_REGISTER.md for the unresolved approvals and runtime gates.
+
+[TESTED — BROWSER] Workflow 47668615698 passed both journeys end-to-end with route accessibility, runtime and overflow checks. Artifact speakbuddy-web-ui-smoke, ID 15995532854.
+
+[IN PROGRESS — ANDROID CI] Workflow 47668675021 passed the Phase 2 state tests, learner route-access/return-path tests, route registry, all configured regression suites, TypeScript/ESLint and Android/web JS exports. Native SDK/Gradle APK assembly and artifact upload remain to be verified.
