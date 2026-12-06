@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-05 (latest verified CI: 47543376464)
+Updated: 2026-12-06 (latest verified CI: 47547477986)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -1338,3 +1338,59 @@ Earlier fast-run attempts 47396195690, 47396203605 and 47396227800 were cancelle
 - Focused local reminder tests and TypeScript passed in workflow `47547477986`; complete regressions/native packaging/APK artifact remain pending.
 - Streak calculation/repair remains NOT STARTED (BL-23). No remote push, backend, cloud sync, account or speech upload is allowed.
 - Device permission, delivery, time accuracy, reboot/Doze, process restart, cancellation, tap routing and accessibility checks are deferred in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+
+---
+
+# Authoritative session state — 6 December 2026
+
+This section supersedes older historical continuation notes above where they conflict. Earlier entries are retained as change history and must not be interpreted as the current queue.
+
+## Repository and Git state
+
+- Repository: `buddyforstudydev-art/SpeakBuddy-`.
+- Active development branch: `feat/android-frontend-foundation`.
+- Last inspected development head before this documentation closeout: `6147949e17451ab45dbfd5d57a7a510f40f93957` (documentation tracking reminder source work and device acceptance).
+- Latest source implementation commit: `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` (reminder TypeScript/result/settings guards).
+- Default branch `main` remains at `bd1a0b4128a0f42385513e1df8966b046b432f80`; no merge, deployment or branch deletion was performed.
+- Documentation-only closeout commits on the active branch: task checklist `731a352356a182011c97b8687ab770861f78f5bc`; backlog `109070e50e36f37319e37ce58e03124afa7f7324`; changelog `b7b5522ce1f233ee1c44ffa2e9c7ebeadf854209`; implementation status `87cfbd0a1cd96457c34d398c61fe88b72784afbc`; frontend matrix `d4af1f0ff2066184340254659cbf6cbcf12d7d1c`; Android deferred work `e9ff7c8018c6253157a6f77303190d8fc45c0eb6`; device runbook `ade4b27fe8b5254e7f64ed1e57fb7fe61f4e79ce`. Check live branch head before further writes.
+
+## Current verified feature and CI
+
+- FE-UX-10 — opt-in local daily practice reminder — is TESTED at source and automated-CI level.
+- Implementation source commit: `4bb3dd943fac7ba1cb53b73a5a240c447ed684dc`; TypeScript correction source commit: `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`.
+- Workflow [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986) completed SUCCESS on `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`. All 65 numbered steps passed: Expo config, TypeScript, ESLint, local reminder regressions, every configured root regression/contract suite, Android/web exports, Expo Prebuild, native speech module autolinking, Gradle debug APK build and artifact upload.
+- Artifact: `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; archive SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expiry 12 December 2026, 17:43:13 UTC.
+- Do not repeat FE-UX-10 implementation or leave it in IMPLEMENTED — NOT VERIFIED. Device behavior remains separate from CI.
+
+## Current work tracking
+
+- Active branch checklist: `Docs/tasks/feat-android-frontend-foundation.md`.
+- Overall status: `Docs/IMPLEMENTATION_STATUS.md`.
+- Future backlog: `Docs/ROADMAP_BACKLOG.md`.
+- Change history: `Docs/CHANGELOG.md`.
+- Frontend matrix: `Docs/FRONTEND_COMPLETION_MATRIX.md`.
+- Android device gates: `Docs/ANDROID_STUDIO_DEFERRED_WORK.md` and `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
+- BL-44 / FE-UX-10 is TESTED at source/automated-CI level. BL-23 (streak tracking and missed-day repair) remains NOT STARTED.
+- The branch checklist contains older append-only history with stale earlier “Active task” headings. Its final FE-UX-10 section and this handoff are the latest authoritative feature state.
+- The repository does not identify a subsequent source task after FE-UX-10. Do not select or silently promote a backlog item without product-owner direction.
+
+## Exact next action
+
+Documentation closeout is complete. Before starting another feature, ask the product owner which remaining Android-first frontend workflow to prioritize next. Continue only on `feat/android-frontend-foundation` and create/update a branch checklist with scope, ordered subtasks, acceptance criteria and tests before implementation.
+
+## Device acceptance still deferred
+
+- AND-01–AND-17: physical install/cold launch, routes, visuals, themes, 200% font scale, TalkBack, keyboard/safe areas, Back/deep links, local SQLite restart/corruption, lifecycle, microphone feasibility and privacy inspection.
+- AND-18a–AND-18g: notification permission-on-enable, actual delivery/local-time correctness, denial/settings recovery, time replacement/cancellation, restart/reboot/Doze, notification taps across app lifecycle states, and TalkBack/large-font validation.
+- Use the latest reminder artifact `15945285473` when testing FE-UX-10; earlier artifacts are for their corresponding earlier source commits only.
+- Never mark device gates TESTED without recorded device/API and observed evidence.
+
+## Product and architecture boundaries
+
+- Keep Android-first React Native + Expo SDK 54 + TypeScript + Expo Router.
+- SQLite remains the local source of truth; no mandatory account, backend, cloud sync, cloud AI, audio upload or remote push.
+- Sample lesson, practice, vocabulary, progress and reminders must not fabricate assessed progress or streaks.
+- Native AudioRecord is a development-only capture feasibility spike, not production STT, AI Talk, pronunciation scoring or diagnostic placement.
+- Phase 2 Debate/Group Discussion stays gated by BL-31/P2-01 approvals. Model artifact, licensing and diagnostic evidence decisions remain open/blocked as documented.
+- Do not merge into `main`, deploy, delete branches or switch branches without approval.
