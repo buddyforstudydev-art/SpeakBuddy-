@@ -34,7 +34,8 @@ test('Privacy notice distinguishes shipped local behaviour from planned speech c
   assert.match(privacy, /Review details/);
   assert.match(privacy, /returnTo === 'settings'/);
   assert.match(privacy, /normalizeLearnerReturnPath/);
-  assert.match(privacy, /pathname: '\/onboarding'/);\n  assert.match(privacy, /noticeSeen: '1'/);
+  assert.match(privacy, /pathname: '\/onboarding'/);
+  assert.match(privacy, /noticeSeen: '1'/);
   assert.doesNotMatch(privacy, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
 });
 
@@ -56,7 +57,7 @@ test('Onboarding captures exactly the approved five answers with progress and ac
   assert.match(onboarding, /not a test result or CEFR placement/);
   assert.match(onboarding, /Your answers are saved on this device as you continue/);
   assert.match(onboarding, /normalizeLearnerReturnPath/);
-  assert.match(onboarding, /diagnostic\?next=/);
+  assert.match(onboarding, /pathname: '\/diagnostic'/);
   assert.doesNotMatch(onboarding, /requestRecordingPermission|startRecording|uploadAudio|speechToText|analytics/i);
 });
 
