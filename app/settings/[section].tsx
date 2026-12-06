@@ -14,6 +14,7 @@ import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { createLocalLearnerDataExport, deleteLocalLearnerData } from '@/application/localLearnerData';
 import { useAppearancePreference } from '@/design-system/AppearancePreferenceProvider';
+import { useSpeakBuddyTheme } from '@/design-system/theme';
 
 type Section = 'appearance' | 'learning' | 'audio' | 'accessibility' | 'privacy' | 'storage' | 'about';
 
@@ -37,6 +38,7 @@ export default function SettingsSectionScreen() {
   const sectionValue = Array.isArray(params.section) ? params.section[0] : params.section;
   const section = isSection(sectionValue) ? sectionValue : null;
   const { fontScale } = useWindowDimensions();
+  const { colors } = useSpeakBuddyTheme();
   const appearance = useAppearancePreference();
   const [profile, setProfile] = useState<Awaited<ReturnType<typeof getLearnerProfilePresentation>>>(null);
   const [profileLoading, setProfileLoading] = useState(false);
