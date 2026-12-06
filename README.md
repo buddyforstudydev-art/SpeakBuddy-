@@ -150,3 +150,9 @@ Settings → Appearance now supports System, Dark and Light. The selected value 
 A rendered browser route-audit matrix is being added for the detailed learner screens not all individually covered by the first-launch and tab smoke. The 390×844 phone baseline covers Path/Plan, Lesson detail/player/summary, Free Talk/Role-play/session/summary, Grammar/Listening/Pronunciation, Word detail/Review, skill detail, Reminders, Pack Manager and Settings sections. Path, Lesson Player, Grammar, Words, Progress and Learning Settings also receive 768×1024 and 1280×900 checks.
 
 Current browser workflow [47661891053](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891053) and Android workflow [47661891043](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661891043) are pending on commit `b7cee7175e4b4aa0a75784ef13e6e5a86bd094c0`. The workflow checks axe WCAG 2.2 A/AA, horizontal overflow and runtime errors; CI evidence is not a substitute for Android TalkBack or hardware tests.
+
+## Browser route matrix passed — FE-UX-19 (6 December 2026)
+
+Workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) passed the expanded accessibility/responsive journey: 23 learner routes at 390×844 and six selected routes at 768×1024 and 1280×900. The run completed 12/12 steps with axe WCAG 2.2 A/AA and horizontal-overflow checks. Screenshot artifact: [speakbuddy-web-ui-smoke #15992952661](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930).
+
+The Android foundation build [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) has passed the regression suite and Expo bundle exports and is completing Gradle debug APK assembly; the APK artifact is pending.
