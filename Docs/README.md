@@ -32,7 +32,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 - [Android Studio and Device Deferred Work](ANDROID_STUDIO_DEFERRED_WORK.md) — tasks requiring Android Studio, SDK, emulator or physical hardware.
 - [Android Device Acceptance Runbook](ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md) — execution procedure for deferred device gates.
 - [AI Handoff](AI_HANDOFF.md) — exact new-chat continuation state.
-- Current appearance evidence: FE-UX-18 browser workflow [47661313286](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661313286) passed actual theme-surface, radio-state, reload, axe and overflow checks (artifact 15993355811). Active frontend task: FE-UX-19 / BL-50, rendered accessibility and responsive acceptance across the remaining learner routes; web workflow 47661891053 is running and Android workflow 47661891043 is queued on the current branch head. Android device acceptance remains separate under AND-01–AND-23.
+- Current appearance evidence: FE-UX-18 browser workflow [47661313286](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47661313286) passed actual theme-surface, radio-state, reload, axe and overflow checks (artifact 15993355811). Active frontend task: FE-UX-19 / BL-50, rendered accessibility and responsive acceptance across the remaining learner routes; browser workflow [47663160930](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663160930) is SUCCESS (23 phone routes plus six wide-route checks; artifact 15992952661). Android workflow [47663164954](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47663164954) is at Gradle debug APK assembly. Android device acceptance remains separate under AND-01–AND-23.
 
 ## Architecture decisions
 
