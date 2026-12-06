@@ -1094,3 +1094,15 @@ Physical Android acceptance remains deferred under AND-01–AND-23. The next sou
 ### Task 04 verification refresh — 7 December 2026
 
 Workflow 47686545781 passed targeted tests and platform exports but remained stuck at Gradle APK assembly without artifact upload. CI command now includes `--console=plain --stacktrace` (commit `ce5d776214003fb80865bd8c36403a67bd046a01`); replacement workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) is running. Task 04 remains IN PROGRESS and is not included in the 2/50 counter until the replacement workflow and APK artifact are confirmed.
+
+
+## Backend Task 04 — completed — 7 December 2026
+
+- Source commit: `99fca3b521a8620b8d2f9da194d63ab2370c71ff`.
+- Introduced one exact-shape runtime validator for partial and complete onboarding drafts. Partial fields may remain null, while every supplied enum, minute value, text length and nested language selection is validated.
+- All learner-profile repository write paths validate before opening SQLite: `saveOnboardingDraft`, `completeOnboarding` and `updateLearnerPreferences`.
+- Persisted learner language pairs now enforce supported code/label combinations, valid legacy English labels, or a non-empty custom `other` language.
+- Appearance invalid inputs use typed `VALIDATION_FAILED`; malformed persisted appearance projections use `DATABASE_CORRUPT`. Corrupt rows are surfaced without repair or overwrite.
+- Focused acceptance workflow [47687460842](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687460842) completed SUCCESS. Passed: Expo Doctor, TypeScript, ESLint, onboarding, profile transaction/editing/UI, persisted-profile validation, SQLite migrations, appearance persistence/corruption and local learner data export/deletion regressions.
+- The separate broad Android workflow [47687129273](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47687129273) remains stuck at Gradle APK assembly; Task 04 is verified at its defined data-boundary scope and no APK artifact is claimed.
+- Six-page tracker: **3/50**, Page 1 **3/8**. Next task: **Task 05 — transaction atomicity and rollback, including R-05 notification/database reconciliation**.
