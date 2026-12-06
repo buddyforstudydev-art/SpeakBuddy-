@@ -997,28 +997,33 @@ Avoid:
 - Streak/reminder behavior must work offline.
 - Leaderboards are an MVP non-goal. [SOURCE]
 
-### 17.2 Streak definition
+### 17.2 Streak definition — decided in ADR-003
 
-**[OPEN]** The parent pack does not define what qualifies as a streak day, the reset boundary, grace days or repair rules.
+A local calendar date qualifies as a practice day when at least one **required lesson activity** is completed through the accepted lesson-attempt lifecycle and the attempt uses an approved, versioned lesson release.
 
-**[PROPOSED]** A qualifying day should require a small amount of meaningful learning, not merely opening the app. Candidate qualifying actions:
-- Completing a speaking activity.
-- Completing a lesson activity with a valid attempt.
-- Completing a vocabulary retrieval session.
+- The completion event must be accepted by the local lesson-attempt state machine. In-progress, skipped, optional-only, abandoned and invalid events do not qualify.
+- One or more qualifying activities on a date count as one practice day.
+- The device IANA time zone is captured when the activity is completed and used to assign the local calendar date. Historical dates are not rewritten when the learner later travels or changes the device time zone.
+- Opening the app, viewing a lesson, completing a sample preview (including `preview-v1`), receiving/opening a reminder, and viewing Progress never qualify.
+- Vocabulary retrieval and speaking sessions are not counted until they have their own accepted, persisted completion event and regression coverage. They are not inferred from screen navigation or temporary demo interactions.
+- A streak measures consistency only. It is not a CEFR estimate, competency score, assessment result or proof of mastery.
 
-The exact minimum activity/time threshold needs product approval.
+The source implementation recognises the `approved:<version-id>` lesson-version convention. That marker may only be assigned by the content-release path after schema, source-rights and content approval checks; it is not a shortcut around those gates.
 
-### 17.3 Streak repair
+### 17.3 Streak repair — decided in ADR-003
 
-The repair mechanism must:
-- Be transparent about how it works.
-- Avoid monetization assumptions.
-- Work offline.
-- Not alter competency or mastery data.
-- Not fabricate learning activity.
-- Not penalize a learner for a scheduled rest day.
+The MVP uses one free, learner-initiated recovery day per ISO week (Monday–Sunday):
 
-**[OPEN]** Define whether repair means a grace day, a learner-controlled rest day or another mechanism. Do not implement an invented repair economy.
+- Recovery is offered only for the immediately preceding missed local calendar day.
+- The day before the missed day must contain actual qualifying practice. A prior recovery day cannot be used to chain another recovery.
+- A missed date with a recorded practice event cannot also be claimed as a recovery day.
+- The recovery must not already have been used in the ISO week containing the missed date. SQLite enforces one recovery record per ISO week.
+- Recovery is never automatic, monetized, purchased, ad-earned or supplied by a server.
+- A recovery day is stored separately from practice activity. It may preserve continuity in the displayed streak, but it never increments practice-day totals, creates a lesson event, changes competency/mastery or fabricates learning.
+- The learner explicitly presses the recovery action. If the date, existing activity or weekly allowance changed before the write, the action fails safely and the UI refreshes.
+- Historical event dates remain fixed to the time zone captured at completion. A time-zone change does not rewrite earlier activity or recovery records.
+
+This v1 policy does not yet provide a configurable weekly training schedule or recurring learner-defined rest-day calendar. Those preferences remain a separate P-04 decision. Keep achievements and leaderboards outside this MVP decision.
 
 ### 17.4 Achievements
 

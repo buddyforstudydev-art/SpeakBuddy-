@@ -1394,3 +1394,36 @@ Documentation closeout is complete. Before starting another feature, ask the pro
 - Native AudioRecord is a development-only capture feasibility spike, not production STT, AI Talk, pronunciation scoring or diagnostic placement.
 - Phase 2 Debate/Group Discussion stays gated by BL-31/P2-01 approvals. Model artifact, licensing and diagnostic evidence decisions remain open/blocked as documented.
 - Do not merge into `main`, deploy, delete branches or switch branches without approval.
+
+
+---
+
+# Authoritative continuation update — 6 December 2026
+
+This section supersedes the earlier note to ask the product owner to select the next task. The user delegated product/engineering decisions and asked to continue frontend development autonomously.
+
+## Latest source and task state
+
+- Repository: `buddyforstudydev-art/SpeakBuddy-`.
+- Active branch: `feat/android-frontend-foundation`; keep `main` unchanged. Do not merge, deploy, switch or delete branches without explicit approval.
+- FE-UX-10 / BL-44 local reminder remains TESTED at CI level on workflow 47547477986; physical Android acceptance AND-18a–AND-18g remains deferred.
+- FE-UX-11 / BL-23 is now the active source task. ADR-003 defines qualifying practice, local-timezone handling and a free non-chained weekly recovery. SQLite v4, application/domain service, lesson-attempt transaction integration, Progress card and automated regression tests are in source.
+- Latest source checkpoint at this update: `bde70590e9b6803fce5ed16ff83deff242300706`; later corrections are present on the branch.
+- Workflow `47622517669` is the CI run for the streak implementation checkpoint. Inspect its final conclusion and any later run before marking FE-UX-11 TESTED or recording an APK artifact. Earlier workflow attempts failed at TypeScript/lint; do not cite them as successful verification.
+- Sample lessons remain `preview-v1`; they do not create practice-day events. The streak UI must show no earned practice until approved lesson releases emit qualifying completion events.
+- Vocabulary and speaking event sources do not yet count toward streaks; only approved lesson activity is wired.
+- AND-19a–AND-19f cover Android date/time-zone, DST, SQLite migration/restart, recovery behavior and accessibility checks.
+
+## Approved implementation boundaries
+
+- One practice date requires at least one completed required activity in an approved versioned lesson.
+- Device IANA timezone and local date are captured at event completion; historical dates are not rebased.
+- One free, learner-initiated recovery is available per ISO week for yesterday only; yesterday must be preceded by an actual practice day. A rest day is not an activity, cannot itself anchor another recovery and does not alter skill evidence.
+- Recovery stays separate from practice activity. No purchase, ads, remote push, server, telemetry or cloud service is involved.
+- P-04 scheduled training/rest preferences and P-13 export/deletion remain open; do not silently treat them as implemented.
+
+## Next engineering sequence
+
+1. Verify the latest FE-UX-11 CI run and fix every type, lint, regression, export or APK failure until a complete successful run exists.
+2. Close out ADR-003, parent progress specification §17, BL-23, FE-UX-11 checklist, implementation status, completion matrix, changelog and device acceptance list with exact evidence.
+3. Continue the remaining MVP frontend backlog only where product rules, content rights, privacy and device/runtime constraints are sufficiently defined. Keep diagnostic placement, real speech/AI, Core-3000 vocabulary, adaptive planning, pack installation and data export/deletion gated; do not replace missing engines with fake functionality.

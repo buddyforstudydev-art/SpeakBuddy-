@@ -1,6 +1,6 @@
 # SpeakBuddy — Roadmap Backlog
 
-**Updated:** 2026-12-05  
+**Updated:** 2026-12-06  
 **Branch context:** `feat/android-frontend-foundation`  
 **Purpose:** Capture future engineering work and external gates without expanding an active UI task silently.
 
@@ -60,7 +60,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | ID | Work item | Status | Notes |
 |---|---|---|---|
 | BL-22 | Add analytics/telemetry UI and event pipeline | DEFERRED | Only after opt-in, privacy and event-minimization decisions; no transcript/audio |
-| BL-23 | Add streak tracking and missed-day repair | NOT STARTED | Local daily reminder settings are tracked separately as BL-44; streak events, repair semantics and product rules remain unimplemented. |
+| BL-23 | Add local practice streak tracking and weekly missed-day recovery | IN PROGRESS | ADR-003 defines required activity, device-local date/time-zone semantics and one free learner-claimed recovery per ISO week. Source implementation is on `+branch+` at `bde70590e9b6803fce5ed16ff83deff242300706`; full CI verification and Android device acceptance are pending. Sample preview activity is excluded. |
 | BL-24 | Add learner export and deletion workflows | NOT STARTED | Confirm data inventory, consequences and recovery before exposing destructive controls |
 | BL-25 | Tablet/foldable responsive navigation rail and master-detail layouts | NOT STARTED | Android-first mobile is first release target; tablet work follows core phone UX |
 | BL-26 | Visual regression and automated UI test harness | NOT STARTED | Select minimal test tooling only after route/screen foundation is stable |

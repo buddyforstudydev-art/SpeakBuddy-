@@ -28,7 +28,7 @@ Do not silently add mandatory sign-up/login, cloud sync, cloud AI, audio/transcr
 | Pronunciation | `/practice/pronunciation` | Readiness state for word-level checking; no mic request, capture or score. | Approved STT runtime, word timestamps/confidence, accepted Indian English variants, calibration and Tier L/Tier M device tests. Phoneme scoring is Phase 2. |
 | Vocabulary | `/(tabs)/words`, `/word/[wordId]` | Searchable eight-word sample catalogue and detail/meaning/example/hint. | Core-3000 catalogue, word senses/forms, level tags, reviewed Hindi explanations, provenance/licensing and local index. |
 | Vocabulary review | `/words/review` | Five-word sample journey: reveal meaning/example/hint and advance. No mastery or due dates are written. | Approved spaced-repetition algorithm, local review queue, outcomes, scheduling, interruption and deletion rules. |
-| Progress | `/(tabs)/progress`, `/progress/skill/[skillId]` | Progress shows a read-only local sample activity history (lesson, lifecycle state, completed/total preview count and last activity date). Six skill areas remain **NOT YET MEASURED**; preview completion is not assessment evidence. | Connect only validated local assessment evidence to competency reporting after approved rubrics and confidence rules; Android SQLite restart and TalkBack/large-font checks remain open. |
+| Progress | `/(tabs)/progress`, `/progress/skill/[skillId]` | Progress shows read-only local sample activity history and a local practice-consistency card. The streak ledger counts only required completed activities from approved versioned lessons; preview history, app opens and reminders are excluded. Weekly recovery is a separate, non-practice record. Six skill areas remain **NOT YET MEASURED**; streaks are not competency evidence. | Approved lesson-content registry must issue qualifying version IDs before practice days appear. Vocabulary/speaking event adapters are not yet wired. Android SQLite v4 migration/restart, timezone/DST and TalkBack/large-font acceptance remain open. |
 | Profile | `/(tabs)/me`, `/profile` | Read-only device-local onboarding profile; not a cloud account. | Approved preference-edit semantics and plan recomputation contract before edit controls are offered. |
 | Settings | `/settings`, `/settings/[section]` | Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, About & Licenses. System text scale and reduced-motion are read; unavailable capabilities are informational. | Real local audio/caption/rate preferences when engines exist, approved privacy controls/legal copy/licences, and safe export/deletion workflows. |
 | Daily reminder | `/reminders` | Opt-in local daily notification with saved time and permission status; app-generated taps open Learn. | Android/iOS permission, delivery/time accuracy, reboot/Doze, cancellation, tap routing and TalkBack acceptance on device. |
@@ -93,7 +93,7 @@ The MVP does not require a conventional remote learner REST API. The next engine
 - Production diagnostic, AI Talk and word-level pronunciation: blocked by runtime/model selection, licensing, evaluation and hardware gates.
 - Core-3000 content, lesson library, listening audio and reviewed Hindi explanations: content-gated / not started.
 - Lesson attempts: local preview lifecycle persistence and a Learn-dashboard resume affordance are implemented but awaiting CI/device validation; production activity adapters, assessed evidence, review scheduling, evidence-backed progress and adaptive plans remain outstanding.
-- Streak tracking/repair (BL-23) and learner export/deletion: not started. Daily local reminder source work (FE-UX-10, BL-44) is implemented but awaits full CI/APK and device acceptance.
+- Local streak tracking and weekly recovery (BL-23 / FE-UX-11) are implemented in source with SQLite v4 and Progress UI; full CI/APK verification is pending. Sample previews remain ineligible until approved lesson content is connected. Learner export/deletion remains not started. Daily reminder (FE-UX-10 / BL-44) is TESTED in CI, with physical-device acceptance deferred.
 - Remote auth, cloud sync, admin console, payments, learner web parity and human rooms: outside approved MVP.
 - Tablet/foldable and iOS parity: deferred until Android phone MVP is validated.
 
@@ -316,3 +316,13 @@ Required: focused route contract tests, TypeScript, ESLint, configured regressio
 - [TESTED] Workflow 47547477986 on `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` passed all 65 numbered CI steps, including full configured regressions, TypeScript, ESLint, Android/web exports, Prebuild, native autolinking, APK assembly and upload.
 - [TESTED] Artifact `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
 - [DEFERRED] Physical Android permission, delivery/timezone, cancellation, reboot/Doze, restart, notification tap and accessibility checks remain AND-18a–AND-18g.
+
+
+## FE-UX-11 local streak integration checkpoint — 6 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] SQLite v4 adds `streak_activity_events` and `streak_rest_days`; the repository validates persisted rows and uses an ISO-week unique constraint for recovery.
+- [IMPLEMENTED — NOT VERIFIED] The accepted lesson-attempt transaction records only completed required activities from lesson versions in the `approved:` namespace; `preview-v1` remains excluded.
+- [IMPLEMENTED — NOT VERIFIED] Progress shows current/longest consistency with practice days and protected recovery days separately. No skill competency or CEFR claims are generated.
+- [IMPLEMENTED — NOT VERIFIED] Local date/time-zone capture, idempotence, week boundaries, recovery eligibility, no-chaining and no-activity cases have dedicated tests registered in Android foundation CI.
+- Workflow [47622517669](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47622517669) is the verification run for source checkpoint `bde70590e9b6803fce5ed16ff83deff242300706`; check its final conclusion before marking this work TESTED.
+- [DEFERRED] Android migration/restart, timezone/DST, recovery claim, TalkBack and large-font checks are tracked under AND-19a–AND-19f. APK compilation does not replace device testing.

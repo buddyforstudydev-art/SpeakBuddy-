@@ -30,6 +30,7 @@
 - AI_HANDOFF.md — instructions and verified next task for the next development session.
 - DECISIONS/ADR-001-android-app-foundation.md — accepted Android framework, navigation and scope decision.
 - DECISIONS/ADR-002-android-speech-capture-spike.md — development-only Android AudioRecord feasibility spike; production speech runtime remains open.
+- DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md — local practice-day qualification, time-zone semantics and non-monetized weekly recovery decision.
 
 ## Project tracking
 - IMPLEMENTATION_STATUS.md — milestone status and verification evidence.
@@ -48,4 +49,8 @@
 
 
 ## Current active frontend task
-- tasks/feat-android-frontend-foundation.md — FE-UX-07 first-launch journey, FE-UX-08 Android Back/pause navigation and FE-UX-09 protected-route/deep-link access are TESTED by workflow 47543376464; next, continue the remaining frontend completion and cross-route QA while keeping device-only acceptance separate.
+- tasks/feat-android-frontend-foundation.md — FE-UX-10 local reminders are TESTED by workflow 47547477986. FE-UX-11 local practice streak and weekly recovery is implemented on the active branch; full CI verification is pending. Physical-device acceptance remains separately tracked.
+
+
+## Current active task
+- `tasks/feat-android-frontend-foundation.md` — FE-UX-11 local practice streak and weekly recovery; implementation checkpoint is pending full CI and device acceptance.

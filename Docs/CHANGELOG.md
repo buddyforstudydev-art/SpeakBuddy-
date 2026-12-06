@@ -234,3 +234,13 @@ All dates use the project team's local working date. This file records material 
 ### Active continuation boundary
 
 FE-UX-10 is the last feature task recorded in this branch checklist. The repository does not currently name a subsequent source-development task. Do not invent or silently promote a backlog item. After this documentation closeout, select the next feature with the product owner. Keep working on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without approval.
+
+
+## 2026-12-06 — FE-UX-11 local practice streak and weekly recovery (verification pending)
+
+- Recorded ADR-003 to resolve the MVP streak/repair policy with a non-punitive local rule: completed required activity in an approved lesson version; one learner-claimed free recovery per ISO week.
+- Added SQLite v4 activity/recovery ledgers with runtime validation, idempotent qualifying event capture in the existing attempt transaction and full local date history.
+- Added local date/time-zone semantics, separate practice/recovery accounting, recovery eligibility and no-chaining invariants.
+- Added the Progress consistency card and a dedicated `test:streaks` regression suite to Android foundation CI.
+- Source implementation is committed on `feat/android-frontend-foundation`; full CI and Android artifact are not yet confirmed successful. Physical-device acceptance remains deferred under AND-19.
+- Sample lessons currently use `preview-v1`; no streak is awarded from sample/demo activity.

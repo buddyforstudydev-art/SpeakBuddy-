@@ -838,3 +838,18 @@ The next source task hardens the existing schema-v2 local attempt repository. Cu
 - [NOT STARTED] Streak calculation and missed-day repair remain BL-23. Reminder state does not award practice or streak credit.
 
 **Next source task:** not yet specified in the branch checklist. Do not promote a backlog item without product-owner selection. Continue on `feat/android-frontend-foundation`; no merge, deployment or branch deletion is authorized.
+
+
+## FE-UX-11 — Local practice streak and weekly recovery (6 December 2026)
+
+**Status:** IMPLEMENTED — NOT VERIFIED; CI/device acceptance pending.
+
+- ADR-003 records the delegated MVP decision: one completed required activity in an approved versioned lesson qualifies the local date; sample previews, app opens and reminders never qualify.
+- One learner-claimed, free recovery day is available per ISO week, only for the preceding missed date after a real practice day. Recovery records never count as practice and cannot chain.
+- SQLite schema v4 adds local streak activity and recovery ledgers. A qualifying lesson activity is written in the same transaction as its accepted attempt event. Events are idempotent; persisted rows are validated before use.
+- Progress shows actual practice and recovery days separately, with an honest empty state until approved learning events exist. Existing sample preview lessons do not create a streak.
+- Source checkpoint: `bde70590e9b6803fce5ed16ff83deff242300706`; subsequent corrections include typed application-error handling, action naming/callback cleanup and weekly recovery edge-case tests.
+- Workflow `47622517669` is the current full Android foundation CI run for the source checkpoint at this documentation update. Its final conclusion has not yet been confirmed.
+- [DEFERRED] Android SQLite migration/restart, timezone/DST, recovery date, TalkBack and large-font checks are tracked as AND-19a–AND-19f. No device acceptance is claimed.
+- [NOT IMPLEMENTED] Vocabulary review and speaking sessions do not yet emit eligible streak events. Configurable weekly practice schedules remain a separate P-04 decision.
+

@@ -78,3 +78,19 @@ The active development queue must not pause for AND-01 through AND-14. Continue 
 | AND-18g | Verify TalkBack names/states, focus order and large-font layout | Android + TalkBack | DEFERRED | Announcements, focus order, 200% scale and clipping |
 
 Do not mark these checks TESTED from CI or successful APK packaging alone.
+
+
+## AND-19 — FE-UX-11 local streak and recovery acceptance
+
+**Status:** DEFERRED — source implementation is awaiting full CI verification; no Android device evidence is recorded.
+
+| ID | Check | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-19a | Confirm one completed required activity from an approved lesson creates one local practice day; preview/demo, optional, skipped, abandoned and incomplete activities do not | Android emulator or physical Android with approved lesson fixture | DEFERRED | Lesson/version, activity ID/status, event ID, resulting local date and ledger row |
+| AND-19b | Verify SQLite v3 → v4 migration preserves learner profile, attempts and reminder settings while adding streak tables | Android emulator or physical Android with an existing v3 database | DEFERRED | Pre/post schema version, row counts and migration logs |
+| AND-19c | Verify event idempotence and rest-day uniqueness after process restart, rapid taps and overlapping actions | Android emulator or physical Android | DEFERRED | Replayed event IDs, concurrent claims and final event/rest-day row counts |
+| AND-19d | Verify local-date boundaries, DST transition and travel/time-zone change; historical dates must remain unchanged | Android device/emulator with timezone/clock controls | DEFERRED | Event timestamp, IANA timezone, derived date, before/after timezone and displayed streak |
+| AND-19e | Verify recovery eligibility: yesterday only, preceded by a true practice day, no practice on recovery date, at most one per ISO week, and no recovery chaining | Android emulator or physical Android using controlled activity dates | DEFERRED | Practice dates, selected recovery date, week key, claim result and practice/rest totals |
+| AND-19f | Verify Progress card, loading/error/empty/active states, recovery action and labels with TalkBack and 200% font scale | Android + TalkBack | DEFERRED | Focus order, announced labels/states, clipping/overlap and action confirmation |
+
+Do not mark AND-19 items TESTED from the JavaScript regression suite, successful exports or APK packaging alone.

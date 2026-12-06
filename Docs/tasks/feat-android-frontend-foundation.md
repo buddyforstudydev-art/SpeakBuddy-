@@ -1312,10 +1312,10 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 ### Ordered checklist
 1. [TESTED] Audited the parent experience specification §5.13 for local enable/disable, time selection, permission status and no-remote-push boundaries.
 2. [TESTED] Added reminder domain/time rules, strict persisted-row validation and non-destructive SQLite schema v3 migration.
-3. [IMPLEMENTED — NOT VERIFIED] Added the notification scheduler adapter for repeating local notifications, Android channel setup and permission-on-enable.
-4. [IMPLEMENTED — NOT VERIFIED] Added the application service for enable/disable/time updates, replacement ordering and rollback on persistence failure.
-5. [IMPLEMENTED — NOT VERIFIED] Added protected Reminder screen, Settings link, status/error states and explicit non-implementation of streak repair.
-6. [IMPLEMENTED — NOT VERIFIED] Added notification tap routing to Learn, route registry coverage and focused repository/service/schema CI regressions.
+3. [TESTED] Added the notification scheduler adapter for repeating local notifications, Android channel setup and permission-on-enable.
+4. [TESTED] Added the application service for enable/disable/time updates, replacement ordering and rollback on persistence failure.
+5. [TESTED] Added protected Reminder screen, Settings link, status/error states and explicit non-implementation of streak repair.
+6. [TESTED] Added notification tap routing to Learn, route registry coverage and focused repository/service/schema CI regressions.
 7. [TESTED] Corrected two TypeScript errors in commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`; the successful full workflow verifies the correction.
 8. [TESTED] Full Android foundation CI and debug APK artifact upload passed; see the exact workflow and artifact evidence below.
 9. [DEFERRED] Real Android permission, delivery timing, cancellation, reboot/Doze, tap and accessibility acceptance remains separate in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md` (AND-18a–AND-18g).
@@ -1332,4 +1332,34 @@ Confirm workflow `47393256932` and its APK artifact. Then review CONTENT-01 vali
 Workflow [47547477986](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986) completed SUCCESS on source commit `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6`. All 65 numbered steps passed: dependency install, Expo configuration, TypeScript, ESLint, 49 focused/regression/contract checks, Android and web exports, Expo Prebuild, local native speech-module autolinking, Gradle debug APK assembly and artifact upload. Uploaded artifact `speakbuddy-android-debug`, ID `15945285473`, 59,667,020 bytes; archive SHA-256 `5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`; expires 12 December 2026 at 17:43:13 UTC.
 ### Active continuation boundary
 
-FE-UX-10 is the last feature task recorded in this branch checklist. The repository does not currently name a subsequent source-development task. Do not invent or silently promote a backlog item. After this documentation closeout, select the next feature with the product owner. Keep working on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without approval.
+FE-UX-11 is the active source task. FE-UX-10 remains TESTED at source/automated-CI level; actual Android notification behavior remains deferred. Keep working on `feat/android-frontend-foundation`; do not merge, deploy, delete or switch branches without approval.
+
+
+## FE-UX-11 — Local practice streak and weekly recovery
+
+**Status:** IMPLEMENTED — NOT VERIFIED. Full CI and Android device acceptance have not yet passed.
+
+**Decision record:** `Docs/DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md`
+
+### Ordered implementation checklist
+1. [DECIDED] Use one completed required activity in an approved, versioned lesson as a qualifying day. Exclude sample previews, app opens, reminders and unpersisted interactions.
+2. [IMPLEMENTED — NOT VERIFIED] Capture local calendar date and IANA time zone at activity completion; keep historical dates stable after later time-zone changes.
+3. [IMPLEMENTED — NOT VERIFIED] Add SQLite schema v4 for an idempotent activity ledger and one-recovery-per-ISO-week table, with runtime validation and non-destructive corrupt-row handling.
+4. [IMPLEMENTED — NOT VERIFIED] Record a qualifying activity in the same SQLite transaction as its accepted lesson-attempt event. Only required completed activities from the approved-version namespace qualify.
+5. [IMPLEMENTED — NOT VERIFIED] Derive current/longest continuity, actual practice days and recovery days separately. Read the full local date history so longest streak is not silently truncated.
+6. [IMPLEMENTED — NOT VERIFIED] Add the Progress consistency card, explicit no-qualifying-activity state and an on-demand weekly recovery action. Keep competency areas marked NOT YET MEASURED.
+7. [IMPLEMENTED — NOT VERIFIED] Add domain, timezone, week-boundary, eligibility, no-chaining, repository, service and UI-contract regression tests; register `test:streaks` in Android foundation CI.
+8. [IN PROGRESS] Pass Expo Doctor, TypeScript, ESLint, the full configured regression suite, Android/web exports, Expo Prebuild, native module autolinking, Gradle APK assembly and artifact upload. Record exact successful run and artifact before marking TESTED.
+9. [DEFERRED] Run AND-19a–AND-19f on representative Android hardware/emulator, including SQLite migration/restart, timezone/DST and accessibility. Do not mark device checks TESTED from CI.
+
+### Acceptance criteria
+- A `preview-v1` lesson attempt and all sample/demo activity remain excluded.
+- Only an accepted `activity_completed` event for a required activity in an approved lesson version can create one practice event.
+- Replayed event IDs cannot inflate practice days.
+- Local date and timezone are captured at completion; historical records are not rebased.
+- The rest-day record can be used once per ISO week, only for yesterday, only after a real practice day, and never on a date with recorded practice.
+- A rest day preserves display continuity only; it is not counted in practice-day totals and cannot anchor another recovery.
+- The local ledger is the source of truth; no account, backend, cloud sync, remote notification, telemetry or monetization is introduced.
+- No competency, mastery, assessment, CEFR or vocabulary-retention signal is created by the streak feature.
+- Corrupt records fail safely without silently repairing, resetting or deleting learner data.
+

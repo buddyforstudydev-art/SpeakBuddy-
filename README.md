@@ -101,3 +101,8 @@ See:
 ## Frontend completion and integration handoff
 
 See [Docs/FRONTEND_COMPLETION_MATRIX.md](Docs/FRONTEND_COMPLETION_MATRIX.md) for the screen inventory, implementation status, local application integration boundaries, automated test coverage and remaining device/content/runtime gates. The approved MVP is local-first; the architecture does not require a conventional remote learner REST backend.
+
+
+## Local practice consistency — 6 December 2026
+
+The current feature branch adds an offline SQLite practice-streak ledger and a free learner-claimed weekly recovery day. Only completed required activities from an approved lesson version qualify; sample previews, app opens and reminders do not. Protected recovery is displayed separately and never counts as practice or competency evidence. See [ADR-003](Docs/DECISIONS/ADR-003-local-practice-streak-and-rest-day-policy.md). Source implementation is awaiting full CI and Android device acceptance.
