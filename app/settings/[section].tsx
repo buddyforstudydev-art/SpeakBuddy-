@@ -13,6 +13,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
 import { createLocalLearnerDataExport, deleteLocalLearnerData } from '@/application/localLearnerData';
+import { isApplicationError } from '@/domain/applicationError';
 import { useAppearancePreference } from '@/design-system/AppearancePreferenceProvider';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 
@@ -123,9 +124,13 @@ export default function SettingsSectionScreen() {
           },
         },
       ], { cancelable: true, onDismiss: () => setDataBusy(false) });
-    } catch {
+    } catch (error: unknown) {
       setDataError(true);
-      setDataMessage('The local export could not be prepared. Your learner data has not been changed.');
+      setDataMessage(
+        isApplicationError(error) && error.safeMessageKey === 'storage.localExportTooLarge'
+          ? 'Your full local history exceeds the safe share-sheet size limit. No records were omitted or changed. Review your history on this device and try again only after reducing what is stored.'
+          : 'The local export could not be prepared. Your learner data has not been changed.',
+      );
       setDataBusy(false);
     }
   }, []);
@@ -147,7 +152,7 @@ export default function SettingsSectionScreen() {
               router.replace('/welcome');
             }).catch(() => {
               setDataError(true);
-              setDataMessage('Deletion did not complete. Your learner records were not intentionally cleared. The reminder may have been turned off before storage reported the error.');
+              setDataMessage('Deletion did not complete. Your learner records were not intentionally cleared. SpeakBuddy attempted to restore your previous reminder setting; check the reminder status in Settings.');
             }).finally(() => setDataBusy(false));
           },
         },
