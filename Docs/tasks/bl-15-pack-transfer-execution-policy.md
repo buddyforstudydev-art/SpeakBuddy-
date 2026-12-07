@@ -17,7 +17,7 @@
 ## Approved design direction
 
 1. API 34+ long-running, explicitly user-started pack transfers prefer Android UIDT JobScheduler jobs.
-2. Short/interruptible or deferrable work uses WorkManager. API 23–33 long user-started fallback uses WorkManager long-running work with foreground notification and target-SDK-correct service declarations.
+2. Short/interruptible or deferrable work uses WorkManager. below API 34 (within the app's declared minimum supported SDK) long user-started fallback uses WorkManager long-running work with foreground notification and target-SDK-correct service declarations.
 3. One large pack transfer is active at a time; other selected packs remain queued.
 4. Downloads are user-initiated only; no first-launch auto-download, background prefetch or automatic pack updates.
 5. Unmetered/Wi-Fi is the default network constraint. A metered/mobile-data override requires a visible one-transfer size confirmation.
