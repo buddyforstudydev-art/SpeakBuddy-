@@ -59,7 +59,7 @@ export function getDemoProgressOverview(): DemoProgressOverview {
   return {
     hasVerifiedEvidence: false,
     statusLabel: 'NOT YET MEASURED',
-    note: 'No completed lesson attempts or validated speaking assessments are available in this build. Progress will appear when real local learning evidence is recorded.',
+    note: 'No validated competency assessment results are available in this build. Approved lesson activity completion is shown separately and does not imply proficiency.',
     skills: skills.map(cloneSkill),
   };
 }
