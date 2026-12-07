@@ -207,7 +207,7 @@ export default function PlanOverviewScreen() {
           ) : null}
           {rescheduledPreview ? (
             <StatePanel
-              state="success"
+              state="notice"
               title="Reschedule preview updated"
               description="Thursday is selected in this screen preview. No reminder or saved schedule has been changed."
               actionLabel="Review schedule"
