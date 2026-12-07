@@ -2449,3 +2449,14 @@ Latest source commit: `a7cd237c1acd87fcde739647314977e5b5a15967`. The latest And
 
 ## Immediate next task — FE-UX-25
 Audit and complete the six lesson activity interfaces: Repeat, Read Aloud, Sentence Completion, Quick-fire Q&A, Listen-and-pick and Guided Dialogue. Include instructions, response states, progress, pause/resume, exit confirmation, feedback, retry/interruption recovery and lesson summary. Keep sample content/results visibly preview-only. Do not implement assessment scoring, speech engines, new backend/database work or production content pipelines in this frontend workstream.
+
+
+# FE-UX-25 continuation handoff — 7 December 2026
+
+- Branch: `feat/android-frontend-foundation`. Latest docs commit: `a79322c6f1ee8b34718e42e05b839238f155af8b`; source/CI fixes are in `f70e8ca7da0ab5ca2071b5d6b8f0005e2875b177` and `fdbaa052d26c5097a4504c22a741cf094a4a4da0`.
+- FE-UX-23 and FE-UX-24 remain COMPLETE (2/10). FE-UX-25 remains IN PROGRESS.
+- Lesson player now has Pause preview / Resume preview and a confirmation view for Exit preview (Keep learning / Save and exit). Position remains device-local; typed answers and selected choices are not persisted.
+- Browser run `47868206339` failed because the pause/exit Pressables had custom accessibility labels that differed from their visible labels. The screenshot artifact confirmed the controls rendered. The override labels were removed so accessible names match visible text. Browser retry run: `47873256236`, based on source commit `f70e8ca7da0ab5ca2071b5d6b8f0005e2875b177`.
+- Android run `47868206382` failed during Gradle dependency resolution because Maven Central returned HTTP 429 for Gson 2.9.1; TypeScript, ESLint and frontend regression checks passed. The Android workflow now retries Gradle APK assembly up to three times with increasing waits. Retry run: `47873265864`, based on workflow commit `fdbaa052d26c5097a4504c22a741cf094a4a4da0`.
+- At the last check, both retry workflows were still running. Poll runs `47873256236` (web) and `47873265864` (Android) before making further changes or marking FE-UX-25 complete.
+- Backend remains 11/50 (22%), paused. Do not start FE-UX-26 or resume backend until FE-UX-25 is verified and the user explicitly advances.
