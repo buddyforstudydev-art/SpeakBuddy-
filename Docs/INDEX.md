@@ -165,3 +165,32 @@
 - The product owner directed that the full original MVP UI/UX and frontend be completed before resuming remaining backend implementation. No MVP feature scope is removed.
 - Frontend implementation progress starts at **0/10**. Existing route/browser matrix evidence is a baseline, not proof that every MVP flow is finished.
 - Backend tracker remains **11/50 (22%)** and is preserved, but is paused as the active implementation queue.
+
+
+---
+
+# Superseding handoff — FE-UX-23 diagnostic UI implementation in progress — 7 December 2026
+
+## Active frontend programme
+- Continue only on `feat/android-frontend-foundation`.
+- Full original MVP UI/UX and frontend must be completed before remaining backend implementation resumes.
+- Frontend tracker: `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md` (FE-UX-23 through FE-UX-32; progress 0/10 completed).
+- Backend tracker remains 11/50 (22%) and is paused as the active implementation queue.
+
+## FE-UX-23 current source changes
+- Development-only route: `app/dev/diagnostic-preview.tsx`.
+- Development-only entry from `app/diagnostic.tsx`; normal learner behavior still clearly states that the speaking assessment is inactive and offers continue-without-assessment.
+- Preview includes intro, microphone-permission explanation/granted/denied, five diagnostic task screens, simulated recording, low-confidence retry, insufficient-evidence and illustrative-result states.
+- All preview state is local UI-only. No microphone permission, AudioRecord/PCM, real audio, STT, scoring, CEFR placement, learner data persistence or network requests are used. The page redirects to Welcome outside development builds.
+- New automated command: `npm run test:diagnostic-ui-preview`; registered in `.github/workflows/android-foundation.yml` and `scripts/test-route-registry.mjs`.
+
+## Verification
+- Commit `340f1d5b43363838805f3d56d35bc795dea11fe8` contains the current diagnostic UI preview and test assertion fix.
+- In Android workflow `47854841639`, Expo configuration, TypeScript, ESLint, first-launch UI contracts, diagnostic UI preview contracts, route registry and the other completed regression steps passed. Android JS/web exports, native project generation and speech-module autolinking passed; Gradle APK assembly was still in progress at the last check.
+- Browser UI smoke workflow `47854585526` completed SUCCESS, including existing responsive/accessibility route checks. It ran against app-source commit `b0f2b662df6b38fea1ee99b9292a2d8394e7c74a`; no app source changed after that commit before the current test-only commit.
+- Backend regression workflow `47854841771` completed SUCCESS; it is verification only, not backend feature work.
+
+## Exact status and next action
+- FE-UX-23 remains IN PROGRESS until Android packaging is verified; do not increase frontend progress from 0/10 yet.
+- Next: verify the conclusion and artifact for Android workflow `47854841639`. Fix any reproducible packaging/test issue, then close FE-UX-23 with synchronized tracker/status/changelog/matrix evidence. Only then start FE-UX-24 (Learn, Path, Plan and weekly review UI).
+- Do not begin backend development until FE-UX-32 and the frontend handoff gate are complete and the product owner explicitly authorizes the backend phase.
