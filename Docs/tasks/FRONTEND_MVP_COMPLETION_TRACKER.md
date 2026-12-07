@@ -1,0 +1,149 @@
+# SpeakBuddy — Full MVP Frontend Completion Tracker
+
+**Repository:** `buddyforstudydev-art/SpeakBuddy-`  
+**Active branch:** `feat/android-frontend-foundation`  
+**Product scope:** Complete original SpeakBuddy MVP; no feature reduction  
+**Execution order:** Finish all learner-facing UI/UX and frontend implementation before starting the remaining backend work  
+**Baseline date:** 7 December 2026  
+**Parent source:** `Docs/Product & Engineering Documentation Pack.md` (Draft v0.1, 24 November 2026)
+
+## 1. Execution decision
+
+The product owner has directed that the complete MVP frontend be finished first. The existing backend/content task programme is preserved but paused as the active implementation queue. Do not begin new backend, database, repository, model-runtime, content-pipeline, pack-delivery or native service implementation while this frontend programme is active.
+
+This is a sequencing change only. It does not remove, defer or downgrade any feature that belongs to the original MVP.
+
+## 2. Frontend-first implementation rules
+
+1. Work only on `feat/android-frontend-foundation`. Do not switch, merge, deploy or discard work without explicit approval.
+2. Preserve the existing Expo/React Native design system, route names, navigation guards and completed learner data boundaries unless a verified UI defect requires a change.
+3. Complete one frontend task at a time. Inspect the actual screen, shared components, route contract and tests before editing.
+4. Use typed, deterministic presentation fixtures/adapters where the real backend or AI capability is not yet available. Keep these fixtures separate from production services so they can be replaced without rebuilding screens.
+5. Never represent mock responses, sample lessons, illustrative diagnostic results, simulated microphone states, sample vocabulary totals or demo progress as real learner evidence.
+6. Frontend interaction previews may demonstrate every state, but must be clearly marked in development and must not silently write scores, CEFR placement, mastery, retained vocabulary, streaks or real progress.
+7. Do not add remote accounts, learner REST APIs, cloud AI, audio upload, cloud sync, admin CMS, payments, real-person rooms, Phase 2 Debate/GD production features or iOS parity.
+8. Keep all loading, empty, error, retry, permission-denied, offline, interrupted, success, confirmation and destructive-action states designed and reachable.
+9. Every learner-facing control must have a real frontend action. No decorative button, dead link, nonfunctional filter or unreachable state may be accepted.
+10. Run the focused UI tests after each task. Run typecheck, lint, route/accessibility checks and the relevant CI workflows at task boundaries. Do not claim a task is complete from source inspection alone.
+11. Keep Android-native verification separate. Browser coverage and Android CI do not replace real-device microphone, notification, TalkBack, font-scale, keyboard, Back, offline and lifecycle acceptance.
+
+## 3. Frontend completion progress
+
+**Implementation tasks completed: 0/10**
+
+The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
+
+| Task | Frontend workstream | Status | Completion target |
+|---|---|---|---|
+| FE-UX-23 | First-launch and diagnostic experience | NOT STARTED | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
+| FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | NOT STARTED | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
+| FE-UX-25 | Complete lesson player UI | NOT STARTED | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
+| FE-UX-26 | AI Talk and role-play UI | NOT STARTED | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
+| FE-UX-27 | Grammar, listening and pronunciation UI | NOT STARTED | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
+| FE-UX-28 | Core vocabulary and spaced-review UI | NOT STARTED | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
+| FE-UX-29 | Progress, streaks and weekly learning insights UI | NOT STARTED | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
+| FE-UX-30 | Content/model Pack Manager UI | NOT STARTED | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
+| FE-UX-31 | Profile, settings, privacy and reminder UX completion | NOT STARTED | Audit all existing screens; finish every setting interaction, permission/confirmation/error state, export/delete presentation and accessibility details |
+| FE-UX-32 | Frontend-wide design consistency and acceptance | NOT STARTED | Complete route/state E2E matrix, responsive verification, WCAG 2.2 A/AA browser checks, navigation/Back, keyboard, forms and visual regression baseline |
+
+## 4. Detailed task acceptance
+
+### FE-UX-23 — First launch and diagnostic
+
+- Keep the existing Welcome → Privacy → five-question Onboarding sequence and protected-route behavior.
+- Complete the diagnostic introduction, purpose, duration, privacy explanation and microphone-permission education.
+- Present the five task stages from the approved/proposed diagnostic UX without claiming that the assessment engine exists.
+- Design pre-permission, permission granted, denied, permanently denied, microphone unavailable, capture, repeat, low-confidence, interrupted, retry and completion states.
+- Build the placement-result layout with competency/evidence/confidence presentation, below/above-range and insufficient-evidence states. Use labelled fixtures only; no real placement or CEFR assignment in frontend-only mode.
+- Preserve an explicit route to continue without assessment.
+
+### FE-UX-24 — Learn, path and planning
+
+- Complete Today with next action, daily goal, learning path, continue-learning, progress summary and practice shortcuts.
+- Complete path navigation by week/unit/lesson with locked, available and completed presentation states.
+- Complete plan overview, lesson recommendation rationale, schedule/calendar presentation and a weekly review screen.
+- Design edit, reschedule, missed-session, changed-goal, no-plan and offline states.
+- Use fixtures for sample plans; do not claim live personalization or adaptive replanning.
+
+### FE-UX-25 — Lesson player
+
+- Implement dedicated visual/interaction patterns for Repeat, Read Aloud, Sentence Completion, Quick-fire Q&A, Listen-and-pick and Guided Dialogue.
+- Include activity instructions, prompt/content area, input/choice controls, hints, progress, previous/next, pause/resume and exit confirmation.
+- Include answer feedback, retry, skipped/not-assessable, interruption/recovery and final lesson-summary states.
+- Keep sample answers and illustrative result feedback visibly in preview mode until the learning services are integrated.
+
+### FE-UX-26 — AI Talk and role-play
+
+- Complete Free Talk and Role-play entry, scenario selection, goal/level guidance and session setup.
+- Design the conversation workspace for half-duplex microphone/tutor turn taking, captions, transcript, turn controls, stop/end and session summary.
+- Cover microphone permission, no input, listening, endpointing, transcription, tutor thinking, playback, user interruption, low confidence, model unavailable, low memory, thermal limit and scripted fallback states.
+- UI fixtures must not claim live AI or actual speech recognition. Audio and model adapters are a later integration phase.
+
+### FE-UX-27 — Grammar, listening and pronunciation
+
+- Grammar: exercise prompt, selectable answers, submit, correction explanation, retry, completed and unavailable states.
+- Listening: audio player surface, replay, playback speed, captions/transcript controls, completion, audio missing and interrupted playback states.
+- Pronunciation: expected phrase, word-level comparison layout, accepted-variant explanation, confidence/uncertain states and retry guidance. No invented pronunciation score.
+- Include accessible labels, focus/selection states and scalable content layouts.
+
+### FE-UX-28 — Vocabulary and review
+
+- Build a catalogue-oriented experience designed for the full Core-3000 library, while clearly identifying any fixture data.
+- Include search, filters, level/topic groupings, word detail, meaning, examples, forms, phrase links and available help-language presentation.
+- Complete review queue, recall prompt, reveal, learner response/confidence selection, feedback and review-session summary.
+- Design new, learning, due, provisional, retained and needs-relearning visuals without inventing interval policy, mastery or production coverage totals.
+
+### FE-UX-29 — Progress and weekly insights
+
+- Complete progress overview, seven separate competency cards, skill detail, timeline/history, practice minutes, streak, recovery and vocabulary coverage layouts.
+- Include first-use/no-evidence, partial-evidence, loading, unavailable, data-error and populated states.
+- Distinguish completed activity, assessment evidence, competency estimates and mastery.
+- Use fixtures only for layout/test interactions. Do not portray example values as actual learner performance.
+
+### FE-UX-30 — Pack Manager
+
+- Complete available/installed/required/optional pack catalogues and pack detail.
+- Design storage, compatibility, version, size, license/attribution and dependency information surfaces.
+- Include queued, preparing, downloading, progress, paused, resumed, verifying, installed, failed, retry, insufficient storage, offline, metered-network confirmation, cancellation and delete-confirmation states.
+- Simulate transfer states only through a frontend fixture adapter; do not implement downloader, installer or native scheduler in this programme.
+
+### FE-UX-31 — Profile, settings, privacy and reminders
+
+- Audit existing profile editing, appearance, learning preferences, accessibility, audio/speech, downloads/storage, reminders, privacy/data and About/Licenses screens.
+- Finish each control's selection, validation, save/cancel, permission and error presentation.
+- Complete learner-data export preview and destructive deletion confirmation/result presentation without changing the underlying data implementation.
+- Ensure settings disclose capabilities that are not yet integrated; no fake toggle for an unavailable capability.
+
+### FE-UX-32 — Frontend release acceptance
+
+- Verify every learner route and every new screen state at compact phone, standard phone, tablet and desktop-width browser viewports.
+- Exercise every primary action, navigation transition, form validation, back/close/exit action, retry and confirmation flow.
+- Run WCAG 2.2 A/AA browser automation without weakening rules; check focus order, names, roles, states, headings and announcements.
+- Check responsive overflow, long content, 200% text scaling where supported, keyboard visibility, safe areas and theme variants.
+- Verify frontend fixtures are isolated from production learner records and are visibly marked as preview data.
+- Produce a frontend completion report with screenshots/test evidence and a list of backend integration contracts required next.
+
+## 5. Frontend-to-backend handoff gate
+
+Backend implementation may resume only after FE-UX-23 through FE-UX-32 are completed and the following conditions are met:
+
+- Every MVP feature has its complete learner-facing screen and interaction flow.
+- No primary action is decorative or leads to an unexplained dead end.
+- Required screen states have been exercised through deterministic frontend fixtures.
+- Route, responsive, accessibility, typecheck and lint acceptance evidence is recorded.
+- UI contracts and required data shapes are documented for each feature.
+- Demo data, simulated speech/AI and illustrative assessment output cannot be mistaken for real learner results.
+- The product owner reviews the complete frontend journeys and explicitly authorizes the backend phase.
+
+The existing 50-task backend tracker remains authoritative for backend task counts and approval gates. It is paused as the active implementation queue; completed backend work is not reset or re-counted.
+
+## 6. Current baseline
+
+- Active branch: `feat/android-frontend-foundation`.
+- Branch head at tracker creation: `816f4f5981f3b76b7c1f44f0b973c313c8149d90`.
+- Backend completion tracker remains 11/50 (22%); it is not the frontend completion percentage.
+- Latest Local data boundary acceptance: workflow `47851952743` SUCCESS.
+- Latest Backend regression acceptance: workflow `47851952609` SUCCESS.
+- Android foundation workflow `47851952641` was still running at the last status check; do not claim its result until verified.
+- Prior browser route matrix: 25 routes × 4 viewports = 100 route/viewport combinations; this is a baseline, not full interaction completion.
+- This tracker is an execution plan. No new learner feature is claimed complete by creating it.
