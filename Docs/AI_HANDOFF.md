@@ -2086,7 +2086,7 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Page 4 — Speech, assessment and AI runtime: **0/9**.
 - Page 5 — Pack delivery and application integration: **1/8**.
 - Page 6 — Verification, privacy and release acceptance: **1/8**.
-- Completed tasks: 01, 03–10? No: Task 10 is still BLOCKED. The completed task set is 01, 03–09, 42 and 46. Task 02 remains DEFERRED pending physical Android migration/persistence/process-restart acceptance.
+- Completed tasks: 01, 03–09, 42 and 46. Task 10 remains BLOCKED; Task 02 remains DEFERRED pending physical Android migration/persistence/process-restart acceptance.
 - Current gate: **Task 10 — canonical content schema and editorial lifecycle approval**, pending explicit product-owner and curriculum/editorial sign-off.
 
 ## Task 42 — learner-route integration completed
