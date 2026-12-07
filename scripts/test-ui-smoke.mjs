@@ -425,6 +425,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     const learnerRoutes = [
       { path: '/path', name: 'Learning path' },
       { path: '/plan', name: 'Plan overview' },
+      { path: '/weekly-review', name: 'Weekly review' },
       { path: '/lesson/intro-basics', name: 'Lesson detail' },
       { path: '/lesson/player/intro-basics', name: 'Lesson player' },
       { path: '/lesson/summary/intro-basics', name: 'Lesson summary' },
@@ -452,6 +453,37 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
     for (const route of learnerRoutes) {
       await auditRoute(route);
+
+      if (route.path === '/path') {
+        await page.getByRole('tab', { name: 'Week 2: Everyday situations' }).click();
+        await page.getByRole('heading', { name: 'Everyday situations', exact: true }).waitFor();
+        await page.getByRole('tab', { name: 'Week 1: First conversations' }).click();
+        await page.getByRole('heading', { name: 'First conversations', exact: true }).waitFor();
+      }
+
+      if (route.path === '/plan') {
+        await page.getByRole('tab', { name: 'Week 3: Share experiences' }).click();
+        await page.getByText('Talk about yesterday', { exact: true }).waitFor();
+        const tuesday = page.getByRole('checkbox', { name: 'Tuesday' });
+        assert.equal(await tuesday.getAttribute('aria-checked'), 'false');
+        await tuesday.click();
+        assert.equal(await tuesday.getAttribute('aria-checked'), 'true');
+        await page.getByRole('button', { name: 'Preview a missed session' }).click();
+        await page.getByRole('button', { name: 'Preview reschedule to Thursday' }).click();
+        await page.getByRole('heading', { name: 'Reschedule preview updated', exact: true }).waitFor();
+        assert.equal(
+          await page.getByRole('checkbox', { name: 'Thursday' }).getAttribute('aria-checked'),
+          'true',
+          'reschedule preview should select Thursday',
+        );
+      }
+
+      if (route.path === '/weekly-review') {
+        const focus = page.getByRole('radio', { name: 'Vocabulary revision' });
+        await focus.click();
+        assert.equal(await focus.getAttribute('aria-checked'), 'true');
+        await page.getByText('Your choice is temporary in this frontend preview.', { exact: false }).waitFor();
+      }
 
       if (route.path === '/practice/grammar') {
         const options = page.getByRole('radio');
