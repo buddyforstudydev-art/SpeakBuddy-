@@ -464,16 +464,15 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       if (route.path === '/plan') {
         await page.getByRole('tab', { name: 'Week 3: Share experiences' }).click();
         await page.getByText('Talk about yesterday', { exact: true }).waitFor();
-        const tuesday = page.getByRole('checkbox', { name: 'Tuesday' });
-        assert.equal(await tuesday.getAttribute('aria-checked'), 'false');
+        const tuesday = page.getByRole('button', { name: 'Tuesday, not selected' });
         await tuesday.click();
-        assert.equal(await tuesday.getAttribute('aria-checked'), 'true');
+        await page.getByRole('button', { name: 'Tuesday, selected' }).waitFor();
         await page.getByRole('button', { name: 'Preview a missed session' }).click();
         await page.getByRole('button', { name: 'Preview reschedule to Thursday' }).click();
         await page.getByRole('heading', { name: 'Reschedule preview updated', exact: true }).waitFor();
         assert.equal(
-          await page.getByRole('checkbox', { name: 'Thursday' }).getAttribute('aria-checked'),
-          'true',
+          await page.getByRole('button', { name: 'Thursday, selected' }).count(),
+          1,
           'reschedule preview should select Thursday',
         );
       }
