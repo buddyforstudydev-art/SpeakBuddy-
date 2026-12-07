@@ -714,6 +714,22 @@ Do not implement Phase 3 communication as part of the MVP.
 
 ---
 
+
+### 11.4 BL-15 execution and network-policy refinement — 7 December 2026
+
+**[APPROVED — product-owner design direction]** Refine the original WorkManager/foreground-service source choice using current Android transfer guidance. Keep a single application-facing PackTransferScheduler contract and select the native execution adapter by runtime API level and transfer type:
+
+- Long-running, explicitly user-initiated downloads on Android 14/API 34+ SHOULD use JobScheduler User-Initiated Data Transfer (UIDT) jobs. Schedule while the app is visible; provide estimated transfer bytes where known and a user-visible progress notification.
+- Short/interruptible or deferrable background work SHOULD use WorkManager with explicit constraints and unique work identity.
+- Below API 34 (within the app's declared minimum supported SDK), long user-started transfers SHOULD use WorkManager long-running work with foreground notification and the correct target-SDK/service declarations.
+- On Android 16/API 36+, prefer UIDT for long user-started downloads rather than relying on long-running WorkManager workers, because Android documents job-quota exhaustion risk for the latter.
+- Hash verification, manifest checks, registration and cleanup are local work. They do not require a network scheduler.
+- Pack downloads are explicit learner actions, unmetered/Wi-Fi by default, one large active transfer at a time. A per-download mobile-data override requires size disclosure and confirmation.
+- Pause retains a validated partial checkpoint and requires explicit Resume. Cancel ends the attempt and removes partial staging bytes. Process-death recovery reconciles local and scheduler state; force-stop completion is never promised.
+- Keep learner data, audio and transcripts local. No server-side worker fleet, cloud queue or conventional learner backend is added.
+
+This is a scheduling-policy refinement, not downloader implementation. Exact minimum SDK, target-SDK service declarations, manifest compatibility, retry budget, Range/If-Range behavior and device support matrix must be verified when BL-14 and pack-delivery implementation begin. See ADR-015.
+
 ## 12. Caching strategy
 
 ### 12.1 Parent-defined caching
