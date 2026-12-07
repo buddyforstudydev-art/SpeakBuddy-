@@ -1253,3 +1253,13 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - BL-15 status: IMPLEMENTED — NOT VERIFIED at the policy/documentation level. No native scheduler, downloader, server worker or cloud service was added.
 - Native implementation and device verification remain gated by real pack artifacts/rights (BL-12/13), the resumable HTTPS downloader (BL-14) and the finalized manifest/pack contract.
 - The 50-task backend tracker remains 11/50 (22%). BL-15 is a separate roadmap decision and does not change that counter.
+
+
+## Frontend-first execution order — 7 December 2026
+
+- Product-owner direction: finish the complete original MVP UI/UX and frontend before resuming the remaining backend implementation. The MVP scope is unchanged.
+- Created `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md` with FE-UX-23 through FE-UX-32, detailed screen/interaction acceptance, preview-data guardrails and the frontend-to-backend handoff gate.
+- Frontend implementation progress is **0/10** at programme start. The existing 25-route/100-viewport browser matrix is retained as baseline evidence, not interpreted as full interaction completion.
+- Existing frontend screens that currently use sample data or unavailable states must be completed as full UI journeys. Typed deterministic preview fixtures may be used only where the eventual backend/AI service is absent; mock assessment, speech, progress or AI output must never be represented as real learner evidence.
+- No new backend, database, model-runtime, content-pipeline, downloader, native service or remote learner API work is authorized during this frontend programme.
+- The canonical backend tracker remains **11/50 (22%)** and is preserved without resetting prior completed tasks. Physical Android acceptance remains a separate gate.
