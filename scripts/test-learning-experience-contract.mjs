@@ -132,6 +132,7 @@ test('Lesson activity panel provides a dedicated interface for every activity ty
   assert.match(activityPanel, /PHRASE TO PRACTISE/);
   assert.match(activityPanel, /READ THIS PASSAGE/);
   assert.match(activityPanel, /Show hint/);
+  assert.match(activityPanel, /Clear response and try again/);
   assert.match(activityPanel, /Show example response/);
   assert.match(activityPanel, /SAMPLE TRANSCRIPT/);
   assert.match(activityPanel, /No AI reply is generated/);

@@ -204,6 +204,14 @@ export function LessonActivityPanel({
                   <AppText variant="bodySmall">{activity.sampleText}</AppText>
                 </View>
               ) : null}
+              {feedback?.kind === 'retry' ? (
+                <PrimaryButton
+                  size="compact"
+                  variant="secondary"
+                  label="Clear response and try again"
+                  onPress={() => onChangeResponse('')}
+                />
+              ) : null}
             </View>
           ) : null}
         </>
