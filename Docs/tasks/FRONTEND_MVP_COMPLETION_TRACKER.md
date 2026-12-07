@@ -30,14 +30,15 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 ## 3. Frontend completion progress
 
 **Implementation tasks completed: 0/10**  
-**Current task:** FE-UX-23 — First-launch and diagnostic experience (IN PROGRESS)
+**Current task:** FE-UX-24 — Learn, learning path, personalized plan and weekly review UI (IN PROGRESS)  
+**Carry-over verification:** FE-UX-23 source and browser checks passed; Android APK assembly remains pending in workflow `47854841639` and will be rechecked in the next combined Android build.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
 
 | Task | Frontend workstream | Status | Completion target |
 |---|---|---|---|
 | FE-UX-23 | First-launch and diagnostic experience | IN PROGRESS | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
-| FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | NOT STARTED | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
+| FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | IN PROGRESS | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
 | FE-UX-25 | Complete lesson player UI | NOT STARTED | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
 | FE-UX-26 | AI Talk and role-play UI | NOT STARTED | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
 | FE-UX-27 | Grammar, listening and pronunciation UI | NOT STARTED | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
@@ -158,3 +159,16 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - Added `test:diagnostic-ui-preview` and registered its contract suite in Android foundation CI. The diagnostic UI contract test, route registry, TypeScript, ESLint and previous registered tests passed on source commit `340f1d5b43363838805f3d56d35bc795dea11fe8` (workflow `47854841639`; Android Gradle APK assembly still in progress at this checkpoint).
 - Browser UI smoke and responsive workflow `47854585526` passed on app-source commit `b0f2b662df6b38fea1ee99b9292a2d8394e7c74a`; the preview source is unchanged after that commit.
 - FE-UX-23 remains **IN PROGRESS** until Android packaging finishes. Frontend completion remains **0/10**; no backend work was started.
+
+
+
+## FE-UX-24 — Learn, path, plan and weekly review implementation checkpoint — 7 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Today dashboard now exposes the weekly check-in entry while preserving the saved daily-goal preference, resumable sample lesson and explicit sample recommendation labels.
+- [IMPLEMENTED — NOT VERIFIED] Learning Path now has interactive week selection across the four sample weeks, lesson rationale labels, accurate content-availability states and navigation to plan/weekly review.
+- [IMPLEMENTED — NOT VERIFIED] Plan overview now supports four-week selection, reads the saved daily practice goal, links to its Learning settings editor, and includes an interactive seven-day schedule preview with missed-session/reschedule states. All schedule edits remain temporary UI state and are not persisted.
+- [IMPLEMENTED — NOT VERIFIED] Added `/weekly-review`, which reads verified local activity and streak summaries, distinguishes no approved evidence from measured activity, and provides temporary reflection-focus selection without claiming adaptive replanning.
+- [IMPLEMENTED — NOT VERIFIED] Added route registration, `test:learning-plan-ui`, and Android CI execution.
+- [IN PROGRESS — CI] Android workflow `47856736091` is queued at the time of this checkpoint. Browser smoke and responsive workflow `47856691419` is running against the previous source checkpoint; final results must be checked before closing FE-UX-24.
+- FE-UX-23 Android packaging remains pending from workflow `47854841639`; the new Android run includes both FE-UX-23 and FE-UX-24 source changes. Do not mark either task complete until its verification gates are satisfied.
+- No backend, adaptive-plan engine, schedule persistence, remote service or new database work was added.
