@@ -2031,3 +2031,44 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Continue only on `feat/android-frontend-foundation`.
 - No merge, deployment or branch switch without explicit approval.
 - No learner cloud backend, audio/transcript upload, unapproved AI model, unlicensed content or fabricated CEFR/mastery thresholds.
+
+---
+
+# Superseding handoff — Task 46 TESTED; Task 10 remains approval-gated — 7 December 2026
+
+## Canonical tracker state
+- Source of truth: `Docs/tasks/50-task-backend-completion-tracker.md`.
+- Overall: **9/50 (18%)**.
+- Page 1 — Local data foundation: **7/8**.
+- Page 2 — Content model and import pipeline: **1/8**.
+- Page 3 — Learning domain services: **0/9**.
+- Page 4 — Speech, assessment and AI runtime: **0/9**.
+- Page 5 — Pack delivery and application integration: **0/8**.
+- Page 6 — Verification and release acceptance: **1/8**.
+- Completed tasks: 01, 03–09 and 46. Task 02 remains DEFERRED pending physical Android migration/persistence/process-restart acceptance.
+- Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial sign-off. Do not create the canonical content schema without that approval.
+
+## Task 46 — regression acceptance completed
+- Added `scripts/test-backend-regression.mjs`, registered as `npm run test:backend-regression`.
+- Added `.github/workflows/backend-regression-acceptance.yml`, running Expo Doctor, TypeScript, ESLint and the consolidated regression matrix on Node 22.13.0.
+- The runner registers **38 existing suites** across domain rules, structural content validators, repository/persistence, SQLite migration/lifecycle and application integration. It checks for missing and duplicate suite registrations and runs each suite independently so a failing suite does not hide later results.
+- Workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014) completed SUCCESS. The job passed all eight workflow steps; the aggregate regression runner exited successfully with all 38 suites passing.
+- Key verified behaviors include duplicate lesson-event idempotency, conflicting event-ID rejection, repository transaction rollback, SQLite migration idempotence/rollback, profile write rollback, reminder reconciliation after persistence failure, streak-claim rollback, multi-table learner-data deletion rollback, cursor/export failure handling, corrupted persisted-row rejection and typed application error/retry behavior.
+- Content-validator suites test existing structural validators and fail-closed behavior only. They do **not** approve the content schema, editorial lifecycle, curriculum, production corpus, redistribution rights or model artifacts.
+- CI evidence does not substitute for physical Android acceptance.
+
+## Next independent task to audit
+**Task 42 — integrate production local services into learner routes without direct SQL/native access.**
+- First audit all learner-facing route imports and application use-case coverage.
+- Identify routes that still reach into data repositories, SQLite/native modules, or demo-only repositories where an approved local service already exists.
+- Integrate only already implemented local services through typed application use cases; retain truthful demo/unavailable states for content, speech, assessment and AI that remain gated.
+- Verify loading, empty, offline and typed-error states, route boundary tests, TypeScript, ESLint and relevant regression suites.
+- Do not treat Task 42 as permission to replace demo content with unapproved production curriculum or speech services.
+
+## Outstanding gates
+- Task 10–20 remain blocked where canonical content, curriculum, rights, assessment or production corpus decisions are prerequisites.
+- Task 22–24 remain gated by approved assessment/curriculum/adaptation policies.
+- Tasks 26–35 remain gated by curated content, speech evidence and approved runtime artifacts.
+- Pack delivery tasks remain gated by approved manifest/asset contracts and real artifact metadata.
+- Tasks 02, 29, 43, 44 and 48 remain device-acceptance gates; successful CI/APK packaging is not equivalent to device testing.
+- No branch switch, merge or deployment without explicit approval.
