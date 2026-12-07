@@ -141,10 +141,10 @@ test('Lesson activity panel provides a dedicated interface for every activity ty
 
 test('Lesson player supports safe read-only review without moving the saved activity pointer', () => {
   assert.match(player, /reviewingActivityIndex/);
-  assert.match(player, /Reviewing an earlier activity/);
+  assert.match(activityPanel, /Reviewing an earlier activity/);
   assert.match(player, /reviewPreviousActivity/);
   assert.match(player, /reviewNextActivity/);
   assert.match(player, /readOnly={isReviewingPrevious}/);
   assert.match(player, /Return to current activity/);
-  assert.match(player, /advanceLessonPreviewActivity\\(activeSession, activeActivity/);
+  assert.ok(player.includes('advanceLessonPreviewActivity(activeSession, activeActivity'), 'review mode must not replace the active attempt transition');
 });
