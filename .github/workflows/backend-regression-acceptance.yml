@@ -1,0 +1,60 @@
+name: Backend regression acceptance
+
+on:
+  push:
+    branches:
+      - feat/android-frontend-foundation
+    paths:
+      - "src/**"
+      - "scripts/test-*.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md"
+      - "Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md"
+      - ".github/workflows/backend-regression-acceptance.yml"
+  pull_request:
+    branches:
+      - feat/android-frontend-foundation
+    paths:
+      - "src/**"
+      - "scripts/test-*.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md"
+      - "Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md"
+      - ".github/workflows/backend-regression-acceptance.yml"
+
+concurrency:
+  group: speakbuddy-backend-regression-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Domain, repository, migration and application regressions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Check Expo configuration and dependencies
+        run: npx expo-doctor
+
+      - name: TypeScript
+        run: npm run typecheck
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Run complete backend regression matrix
+        run: npm run test:backend-regression
