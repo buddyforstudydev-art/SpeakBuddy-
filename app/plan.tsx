@@ -162,9 +162,10 @@ export default function PlanOverviewScreen() {
               return (
                 <Pressable
                   key={day.id}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: selected }}
-                  accessibilityLabel={day.full}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected }}
+                  accessibilityLabel={`${day.full}, ${selected ? 'selected' : 'not selected'}`}
+                  accessibilityHint={selected ? 'Selected. Activate to remove this practice day.' : 'Not selected. Activate to add this practice day.'}
                   onPress={() => toggleDay(day.id)}
                   style={({ pressed }) => [
                     styles.dayChip,
