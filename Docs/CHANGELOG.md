@@ -555,3 +555,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Clarified that CEFR descriptors are a reference framework to adapt to SpeakBuddy's learner context, while the seven SpeakBuddy competencies remain a separate product taxonomy.
 - Preserved the distinction between product-owner design approval and independent curriculum/English editorial review.
 - Task 10 remains BLOCKED. Packet status is IMPLEMENTED — NOT VERIFIED; no specialist sign-off or application implementation is claimed.
+
+
+## 2026-12-07 — BL-15 Android pack-transfer execution policy
+
+- Added ADR-015 and a dedicated BL-15 checklist.
+- Selected an API-aware native policy: UIDT for long user-initiated transfers on API 34+, WorkManager for short/interruptible tasks and the older-Android compatibility path.
+- Approved learner-started downloads only, one active large transfer, unmetered-by-default networking, per-transfer metered-data confirmation, explicit pause/resume/cancel and bounded retry.
+- Kept transfer metadata local and pack bytes in app-private storage; verification and atomic installation remain separate from download completion.
+- No native scheduler, downloader, remote worker, learner backend or network upload capability was added. Native implementation remains gated by BL-12/13/14 and the final pack contract.
+- BL-15 is IMPLEMENTED — NOT VERIFIED at policy/documentation scope; the 50-task counter remains 11/50 (22%).
