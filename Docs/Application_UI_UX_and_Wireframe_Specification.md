@@ -1453,3 +1453,14 @@ The workflow's route-registry and theme-contrast tests are source-level checks. 
 | Version | Date | Change |
 |---|---|---|
 | 0.5 | 4 December 2026 | Recorded FE-UX-05 vocabulary, evidence-progress, local profile and Settings presentation updates and their non-production boundaries. |
+
+
+### 9.5 Player controls, interruption and preview boundaries [MVP UI ACCEPTANCE]
+
+- Keep the activity count and progress indicator visible while an activity is active. Progress represents the current activity position, not a proficiency score.
+- Provide an explicit Pause and Resume path. Pausing preserves the current activity position; text responses and selected answers remain temporary unless a separately approved persistence contract says otherwise.
+- Exiting an active preview requires a clear confirmation with a safe return to learning and a save-position-and-exit action. Ending/abandoning an attempt is a separate destructive action and must remain clearly distinguished.
+- Support Android hardware Back with the same pause/exit decision; do not silently discard the active attempt.
+- Each of the six activity types must identify its own learner action and available input. If audio, microphone capture, transcription, AI dialogue or scoring is unavailable, explain that limitation in context and do not present a text substitute as equivalent evidence.
+- Submission feedback must be specific to the sample activity. Retry feedback must not imply an assessment score; text-only choices must not be described as listening evidence.
+- The lesson summary must distinguish activities explored, saved activity-position history and actual learner evidence. A preview completion is not an assessed lesson completion and must not produce proficiency, mastery or a percentage score.
