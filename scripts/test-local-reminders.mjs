@@ -66,6 +66,7 @@ function harness({ initial = { enabled: false, hour: 19, minute: 0, notification
     },
     async isScheduled(id) { return scheduledIds.has(id); },
     async cancel(id) { operations.push('cancel:' + id); scheduledIds.delete(id); },
+    async openAppSettings() { operations.push('open-app-settings'); },
   };
   const module = compileModule('src/application/localReminders.ts', {
     '@/domain/applicationError': { createApplicationError: (descriptor) => ({ ...descriptor }) },
@@ -77,7 +78,9 @@ function harness({ initial = { enabled: false, hour: 19, minute: 0, notification
     '@/data/localNotificationScheduler': { localNotificationScheduler: scheduler },
   });
   return {
-    service: module.createLocalReminderService(repository, scheduler), operations,
+    service: module.createLocalReminderService(repository, scheduler),
+    openSettings: module.openLocalReminderSettings,
+    operations,
     getSaved: () => ({ ...saved }), getScheduled: () => [...scheduledIds],
     allowSave: () => { saveFailuresRemaining = 0; },
   };
@@ -264,17 +267,24 @@ test('unsupported platforms do not request permission or schedule notifications'
   assert.equal(app.getScheduled().length, 0);
 });
 
-test('database v3, route entry and CI regression registration are present', () => {
+test('database v3, application-owned route handling and CI regression registration are present', () => {
   const database = readFileSync(new URL('../src/data/database.ts', import.meta.url), 'utf8');
   const root = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
+  const navigation = readFileSync(new URL('../src/application/localNotificationNavigation.ts', import.meta.url), 'utf8');
+  const reminderScreen = readFileSync(new URL('../app/reminders.tsx', import.meta.url), 'utf8');
   const scheduler = readFileSync(new URL('../src/data/localNotificationScheduler.ts', import.meta.url), 'utf8');
   const workflow = readFileSync(new URL('../.github/workflows/android-foundation.yml', import.meta.url), 'utf8');
   const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'));
   assert.match(database, /CREATE TABLE IF NOT EXISTS local_reminder_settings/);
   assert.match(database, /PRAGMA user_version = 3/);
   assert.match(root, /name="reminders"/);
-  assert.match(root, /destination === 'learn'/);
+  assert.match(root, /subscribeToLocalNotificationNavigation/);
+  assert.doesNotMatch(root, /expo-notifications|Notifications\./);
+  assert.match(navigation, /destination !== 'learn'/);
+  assert.match(reminderScreen, /openLocalReminderSettings/);
+  assert.doesNotMatch(reminderScreen, /Linking\.openSettings/);
   assert.match(scheduler, /SchedulableTriggerInputTypes\.DAILY/);
+  assert.match(scheduler, /addNotificationResponseReceivedListener/);
   assert.doesNotMatch(scheduler, /getExpoPushTokenAsync|pushToken|FCM/);
   assert.equal(pkg.scripts['test:local-reminders'], 'node scripts/test-local-reminders.mjs');
   assert.match(workflow, /npm run test:local-reminders/);
