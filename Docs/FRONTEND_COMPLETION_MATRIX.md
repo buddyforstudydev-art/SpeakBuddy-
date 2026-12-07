@@ -472,3 +472,13 @@ The two routes are text-only UI prototypes. No AI generation, microphone/audio, 
 - The preview uses component state and fixed example strings only. It does not invoke Android permission APIs, PCM capture, SQLite, learner-profile services, speech recognition, scoring, or network calls.
 - [TESTED] New `test:diagnostic-ui-preview` contract suite, route registry, TypeScript and ESLint passed on commit `340f1d5b43363838805f3d56d35bc795dea11fe8` in Android workflow `47854841639`. Browser UI smoke workflow `47854585526` passed on the same app-source checkpoint.
 - [IN PROGRESS] Android Gradle debug APK assembly in workflow `47854841639`; FE-UX-23 remains open until packaging completes.
+
+
+## FE-UX-24 — Learn, Path, Plan and weekly review UI — 7 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] Learn dashboard adds a clear weekly check-in entry and retains the saved daily goal, resumable sample lesson and clearly labelled sample recommendation.
+- [IMPLEMENTED — NOT VERIFIED] Learning Path has accessible week tabs for all four sample weeks, lesson rationale, preview availability/locked states and links to plan and weekly review.
+- [IMPLEMENTED — NOT VERIFIED] Plan overview has four-week navigation, saved daily goal display/edit navigation, seven-day schedule preview, missed-session and reschedule preview states. The schedule is explicitly temporary and not saved.
+- [IMPLEMENTED — NOT VERIFIED] Weekly Review reads verified local activity and streak services, handles no-evidence/loading/error states, and offers a temporary reflection-focus choice. It does not fabricate weekly minutes, vocabulary totals, proficiency or adaptive recommendations.
+- Added route `/weekly-review`, route registry coverage, `test:learning-plan-ui` and Android CI step.
+- [IN PROGRESS — CI] Android workflow `47856736091` and browser workflow `47856691419` are pending/running at this checkpoint. FE-UX-23 Android packaging is also pending; the next Android build includes both tasks.
