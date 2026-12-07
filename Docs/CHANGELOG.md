@@ -528,3 +528,20 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) passed Expo Doctor, TypeScript, ESLint and **41/41 suites**.
 - Android workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract, Android/web bundle exports and native project generation. Gradle debug APK assembly was still running at the time of this entry.
 - Task 25 is TESTED at source/CI scope; physical-device acceptance is not implied. Tracker advanced to **11/50 (22%)**, Page 3 **1/9**.
+
+
+## 2026-12-07 — Product-owner content architecture decision closeout
+
+- Recorded the product owner's standing direction to apply production-grade recommendations to all remaining content architecture decisions.
+- Updated Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md to v0.2 and created Docs/DECISIONS/DECISION_LOG.md.
+- Added ADR-008–ADR-014 for UUIDv7 immutable identity/revisions, CEFR/competency/prerequisite modeling, editorial workflow/release gates, provenance and asset rights, assessment metadata boundaries, BCP 47 localization/variants, and SemVer/JSON Schema pack compatibility.
+- Resolved DEC-02's remaining Activity/Task hierarchy as ordered Activity instances under Lesson, with reusable task/exercise definitions referenced by those activities.
+- Product-owner design direction is recorded for DEC-01–DEC-10. Curriculum/English editorial sign-off remains pending; Hindi language review, assessment calibration, per-asset legal/licensing and engineering/security manifest gates are not implied.
+- Task 10 remains BLOCKED. No canonical schema, importer, publisher, pack installer, scoring policy or production AI capability was implemented. Backend completion remains 11/50 (22%).
+
+## 2026-12-07 — Task 25 Android build and artifact closeout correction
+
+- Verified Android workflow 47765528827 completed all 74 steps successfully, including debug APK assembly and artifact upload.
+- Artifact speakbuddy-android-debug ID 16036327732, 59,667,017 bytes; SHA-256 fb995e441f8eb8cfdc5db5f3f2653858260557a7ea080adfb05b82ce63e2b1f7.
+- Verified backend workflow 47765528865 completed Expo Doctor, TypeScript, ESLint and all 41/41 regression suites.
+- This correction supersedes the earlier Task 25 note that APK assembly was still pending. Physical Android acceptance remains deferred.
