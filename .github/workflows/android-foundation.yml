@@ -273,7 +273,19 @@ jobs:
           grep -q "SpeakBuddyAudioModule" "$RUNNER_TEMP/android-modules.json"
 
       - name: Assemble Android debug APK
-        run: cd android && ./gradlew assembleDebug --no-daemon --console=plain --stacktrace
+        run: |
+          cd android
+          # Retry transient Maven/Google Maven HTTP 429 and network failures.
+          for attempt in 1 2 3; do
+            echo "Gradle debug APK build attempt ${attempt}/3"
+            if ./gradlew assembleDebug --no-daemon --console=plain --stacktrace; then
+              exit 0
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              sleep "$((attempt * 20))"
+            fi
+          done
+          exit 1
 
       - name: Upload Android debug APK
         if: success()
