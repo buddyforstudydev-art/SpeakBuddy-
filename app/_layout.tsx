@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { Stack, router, useGlobalSearchParams, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
-import * as Notifications from 'expo-notifications';
+import { subscribeToLocalNotificationNavigation } from '@/application/localNotificationNavigation';
 
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
@@ -26,21 +26,9 @@ type RouteAccessSnapshot = {
 
 function RootNavigator() {
   const { mode, colors } = useSpeakBuddyTheme();
-  const handleNotificationResponse = useCallback((response: Notifications.NotificationResponse | null) => {
-    const destination = response?.notification.request.content.data.destination;
+  useEffect(() => subscribeToLocalNotificationNavigation((destination) => {
     if (destination === 'learn') router.replace('/(tabs)/learn');
-  }, []);
-
-  useEffect(() => {
-    let active = true;
-    const subscription = Notifications.addNotificationResponseReceivedListener(handleNotificationResponse);
-    void Notifications.getLastNotificationResponseAsync().then((response) => {
-      if (!active || !response) return;
-      handleNotificationResponse(response);
-      void Notifications.clearLastNotificationResponseAsync();
-    }).catch(() => undefined);
-    return () => { active = false; subscription.remove(); };
-  }, [handleNotificationResponse]);
+  }), []);
 
   const pathname = usePathname();
   const params = useGlobalSearchParams<{ noticeSeen?: string | string[] }>();
