@@ -34,7 +34,8 @@ test('Path derives lesson availability and rationale from the preview applicatio
   assert.match(pathScreen, /const available = lesson.availability === 'preview-available'/);
   assert.match(pathScreen, /lesson\.recommendationReason/);
   assert.match(pathScreen, /CONTENT NOT INCLUDED IN THIS PREVIEW/);
-  assert.doesNotMatch(pathScreen, /completed lessons|mastery|CEFR level/i);
+  assert.match(pathScreen, /No CEFR level or lesson completion is inferred here/);
+  assert.doesNotMatch(pathScreen, /CEFR placement|mastery level|completed lessons count/i);
 });
 
 test('Plan remains a fixed demonstration outline and displays its boundary note', () => {
