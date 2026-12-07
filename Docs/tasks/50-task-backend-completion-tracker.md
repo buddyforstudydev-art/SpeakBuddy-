@@ -8,15 +8,15 @@
 
 ## Progress snapshot
 
-- **Overall:** 9/50 tasks completed (18%)
+- **Overall:** 10/50 tasks completed (20%)
 - **Page 1 — Local data foundation:** 7/8 completed
 - **Page 2 — Content model and pipeline:** 1/8 completed
 - **Page 3 — Learning domain services:** 0/9 completed
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
-- **Page 5 — Pack delivery and application integration:** 0/8 completed
+- **Page 5 — Pack delivery and application integration:** 1/8 completed
 - **Page 6 — Verification and release acceptance:** 1/8 completed
-- **Last completed task:** Task 46 — domain, repository, migration and application integration regression suites
-- **Current task:** Task 42 — integrate existing production local services into learner routes without direct SQL/native access (next independently actionable task; audit before implementation). Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial sign-off.
+- **Last completed task:** Task 42 — learner-route application-service integration and native boundary enforcement
+- **Current task:** Task 10 — approve the canonical content schema and editorial lifecycle (BLOCKED pending explicit product-owner and curriculum/editorial sign-off). No unapproved content, assessment, speech or AI runtime may be wired as production while this gate is open.
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
@@ -86,7 +86,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 39 | Verify SHA-256 integrity and atomic pack installation/recovery | **BLOCKED** | No asset becomes available before complete verification and atomic install |
 | 40 | Implement pack storage quotas, cleanup and safe uninstall semantics | **NOT STARTED** | Learner progress must remain separate from removable content assets |
 | 41 | Replace demo repositories one approved content source at a time | **BLOCKED** | Requires validated installed packs; preserve truthful preview/unavailable labels until then |
-| 42 | Integrate production local services into learner routes without direct SQL/native access | **NOT STARTED** | Typed application use cases, loading/error/offline states and no architectural boundary bypass |
+| 42 | Integrate production local services into learner routes without direct SQL/native access | **TESTED** | Learner route audit `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`; root notification response handling and reminder system-settings access moved behind application use cases; recursive learner-route boundary scan; notification lifecycle tests. Backend acceptance workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) passed Expo Doctor, TypeScript, ESLint and 40/40 suites; local-data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) SUCCESS. |
 
 ## Page 6 of 6 — Verification, privacy and release acceptance (Tasks 43–50)
 
@@ -125,3 +125,4 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 2026-12-07 | 08 — SQLite schema/data dictionary and migration policy | TESTED | `Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md`; parity suite `scripts/test-schema-data-dictionary.mjs`; focused workflow `47691539897` completed SUCCESS, 27/27 steps including Expo Doctor, TypeScript, ESLint, migration/lifecycle and all local-data regression suites |
 | 2026-12-07 | 09 — Content requirements reconciliation | TESTED | `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md`; traceability test `scripts/test-content-requirements-reconciliation.mjs`; focused workflow `47692959398` SUCCESS, 28/28 steps; broader Android workflow `47692959375` SUCCESS, 78/78 including debug APK assembly/upload |
 | 2026-12-07 | 46 — Domain, repository, migration and application integration regression matrix | TESTED | `scripts/test-backend-regression.mjs` / `npm run test:backend-regression`; 38/38 registered suites passed in workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014), including Expo Doctor, TypeScript and ESLint |
+| 2026-12-07 | 42 — Learner-route application-service integration and native boundary enforcement | TESTED | `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`; route-boundary and notification-navigation regression suites; workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) SUCCESS, 40/40 suites with Expo Doctor, TypeScript and ESLint; local-data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) SUCCESS |
