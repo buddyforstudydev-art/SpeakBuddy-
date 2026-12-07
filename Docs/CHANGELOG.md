@@ -616,3 +616,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Uploaded debug APK artifact: `speakbuddy-android-debug`, ID `16080743379`, 59,667,030 bytes; SHA-256 `5e2b536f333d574b612f1f6a7431cb5a3b3819178d120d5bb005a920d1ca00b9`; expires 14 December 2026 16:30:28 UTC.
 - FE-UX-23 and FE-UX-24 are marked COMPLETE; frontend progress is now **2/10**. Next workstream: FE-UX-25, complete lesson player UI.
 - Backend remains **11/50 (22%)** and paused. CI/debug APK success does not close physical Android device acceptance or authorize backend resumption.
+
+## FE-UX-25 verification iteration — 7 December 2026
+
+- Current FE-UX-25 implementation includes pause/resume and confirmed exit. It remains **IN PROGRESS**; frontend completion stays **2/10**.
+- The browser smoke failure on run [47868206339](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47868206339) was traced to custom accessibility labels that overrode the visible button names. The screenshot showed the controls rendered; the smoke test could not resolve their accessible names. The overrides were removed so accessible names match visible labels.
+- The Android debug build on run [47868206382](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47868206382) reached Gradle packaging but Maven Central returned HTTP 429 while resolving `com.google.code.gson:gson:2.9.1`. The Android workflow now retries the Gradle debug build up to three times with increasing waits for transient repository/network failures.
+- No lesson-player feature or backend scope was removed. Re-run browser, Android and backend regression gates against the updated branch head before accepting FE-UX-25.
+- The previous Android attempt did not upload an APK. The browser attempt uploaded diagnostic screenshots artifact `speakbuddy-web-ui-smoke` (artifact ID `16083165643`).
