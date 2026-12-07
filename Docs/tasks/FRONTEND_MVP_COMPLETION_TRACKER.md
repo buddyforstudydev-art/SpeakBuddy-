@@ -29,16 +29,16 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 0/10**  
-**Current task:** FE-UX-24 — Learn, learning path, personalized plan and weekly review UI (IN PROGRESS)  
-**Carry-over verification:** FE-UX-23 source and browser checks passed; Android APK assembly remains pending in workflow `47854841639` and will be rechecked in the next combined Android build.
+**Implementation tasks completed: 2/10**  
+**Current task:** FE-UX-25 — Complete lesson player UI (NEXT)  
+**Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
 
 | Task | Frontend workstream | Status | Completion target |
 |---|---|---|---|
-| FE-UX-23 | First-launch and diagnostic experience | IN PROGRESS | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
-| FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | IN PROGRESS | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
+| FE-UX-23 | First-launch and diagnostic experience | COMPLETE | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
+| FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | COMPLETE | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
 | FE-UX-25 | Complete lesson player UI | NOT STARTED | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
 | FE-UX-26 | AI Talk and role-play UI | NOT STARTED | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
 | FE-UX-27 | Grammar, listening and pronunciation UI | NOT STARTED | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
@@ -186,3 +186,19 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - Latest Android foundation workflow: `47858631787` (run #486, source `3c43d7c74dd3f2bdcd08be5c6709d47ade755681`) — IN PROGRESS at checkpoint.
 - Latest browser UI smoke workflow: `47858631719` (run #124, same source) — IN PROGRESS at checkpoint.
 - Do not close FE-UX-23 or FE-UX-24 until the latest Android and browser workflows pass. FE-UX-24 remains IN PROGRESS; frontend progress remains 0/10 completed. Backend implementation remains paused at 11/50.
+
+
+## FE-UX-23 and FE-UX-24 verification closeout — 7 December 2026
+
+**Status: COMPLETE — automated and Android debug-build gates passed.**
+
+- FE-UX-23 — First-launch and diagnostic experience: **COMPLETE**.
+- FE-UX-24 — Learn, learning path, plan and weekly review UI: **COMPLETE**.
+- Frontend workstreams completed: **2/10**. Next active workstream: **FE-UX-25 — Complete lesson player UI**.
+- Android foundation workflow [47863002782](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002782) completed **SUCCESS** on source commit `471fecb8084e9078bb55c1107f2f967070b2a55d`. TypeScript, ESLint, registered regression suites, Android/web bundle exports, Expo native project generation, local speech-module autolinking, Gradle debug APK assembly and artifact upload all passed.
+- Uploaded debug artifact: `speakbuddy-android-debug`, artifact ID `16080743379`, 59,667,030 bytes; SHA-256 `5e2b536f333d574b612f1f6a7431cb5a3b3819178d120d5bb005a920d1ca00b9`. Artifact expires 14 December 2026 16:30:28 UTC.
+- Browser UI smoke/responsive workflow [47863002784](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002784) completed **SUCCESS**.
+- Backend regression acceptance workflow [47863002987](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002987) completed **SUCCESS**; backend implementation itself remains paused.
+- This verifies CI and a debug APK build, not physical-device acceptance. Install/restart, TalkBack, 200% font scale, real microphone privacy, notifications, offline lifecycle and other Android device gates remain separately open.
+- No backend, database, model runtime, real diagnostic/assessment, adaptive planning, schedule persistence or remote service was added. Sample and simulated UI states remain explicitly non-production.
+- Backend completion remains **11/50 (22%)**, unchanged and paused. Do not resume backend work until all ten frontend workstreams and the product-owner handoff gate are complete.
