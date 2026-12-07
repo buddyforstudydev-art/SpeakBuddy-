@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+function read(path) {
+  return readFileSync(new URL(path, import.meta.url), 'utf8');
+}
+
+const learn = read('../app/(tabs)/learn.tsx');
+const pathScreen = read('../app/path.tsx');
+const plan = read('../app/plan.tsx');
+const weekly = read('../app/weekly-review.tsx');
+const root = read('../app/_layout.tsx');
+const routes = read('./test-route-registry.mjs');
+
+test('Today exposes the saved daily goal, resumable lesson, sample recommendation and weekly review', () => {
+  assert.match(learn, /getDailyPracticeMinutes/);
+  assert.match(learn, /getResumableLessonPreview/);
+  assert.match(learn, /TODAY'S SAMPLE STEP/);
+  assert.match(learn, /recommendationReason/);
+  assert.match(learn, /Open weekly review/);
+  assert.match(learn, /router\.push\('\/weekly-review'\)/);
+});
+
+test('learning path supports selecting all four weeks and explains each lesson recommendation', () => {
+  assert.match(pathScreen, /const \[selectedWeek, setSelectedWeek\] = useState\(1\)/);
+  assert.match(pathScreen, /accessibilityRole="tab"/);
+  assert.match(pathScreen, /accessibilityState=\{\{ selected \}\}/);
+  assert.match(pathScreen, /WHY THIS LESSON/);
+  assert.match(pathScreen, /CONTENT NOT INCLUDED IN THIS PREVIEW/);
+  assert.match(pathScreen, /View plan and schedule preview/);
+  assert.match(pathScreen, /Weekly review/);
+});
+
+test('plan supports week navigation, saved daily-goal display and interactive schedule preview', () => {
+  assert.match(plan, /getDailyPracticeMinutes/);
+  assert.match(plan, /Edit goal/);
+  assert.match(plan, /setSelectedWeek/);
+  assert.match(plan, /accessibilityRole="checkbox"/);
+  assert.match(plan, /toggleDay/);
+  assert.match(plan, /Preview a missed session/);
+  assert.match(plan, /Preview reschedule to Thursday/);
+  assert.match(plan, /No reminder or saved schedule has been changed/);
+  assert.match(plan, /temporary UI state only/);
+});
+
+test('weekly review reads verified local progress and streaks without inventing weekly metrics', () => {
+  assert.match(weekly, /getVerifiedProgressSummary/);
+  assert.match(weekly, /getPracticeStreakSnapshot/);
+  assert.match(weekly, /no_approved_activity/);
+  assert.match(weekly, /not an English proficiency score/);
+  assert.match(weekly, /setFocus/);
+  assert.match(weekly, /is not saved to your learning plan yet/);
+  assert.match(weekly, /adaptive planning service is not connected/);
+  assert.doesNotMatch(weekly, /\b30\s*minutes\b|\b42\s*words\b|\b620\s*\/\s*3,000\b/);
+});
+
+test('weekly review route is registered and discoverable from the learner navigation', () => {
+  assert.match(root, /name="weekly-review"/);
+  assert.match(routes, /'\/weekly-review', 'app\/weekly-review\.tsx', 'weekly-review'/);
+  assert.match(learn, /router\.push\('\/weekly-review'\)/);
+});
+
+test('plan and weekly review remain local-first and do not call remote services', () => {
+  assert.doesNotMatch(weekly, /fetch\s*\(|axios|WebSocket|http:\/\//);
+  assert.doesNotMatch(plan, /fetch\s*\(|axios|WebSocket|http:\/\//);
+  assert.doesNotMatch(pathScreen, /fetch\s*\(|axios|WebSocket|http:\/\//);
+});
