@@ -193,6 +193,7 @@ function RootStack({
         <Stack.Screen name="packs/index" />
         <Stack.Screen name="dev/native-storage-check" />
         <Stack.Screen name="dev/speech-capture-check" />
+        <Stack.Screen name="dev/diagnostic-preview" />
       </Stack>
     </>
   );
