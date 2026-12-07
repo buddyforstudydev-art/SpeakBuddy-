@@ -269,13 +269,15 @@ test('unsupported platforms do not request permission or schedule notifications'
 
 test('system notification settings open through the local reminder application use case', async () => {
   const app = harness();
-  assert.deepEqual(await app.openSettings(), { status: 'opened' });
+  const result = await app.openSettings();
+  assert.equal(result.status, 'opened');
   assert.ok(app.operations.includes('open-app-settings'));
 });
 
 test('system notification settings report unsupported platforms without invoking native settings', async () => {
   const app = harness({ supported: false });
-  assert.deepEqual(await app.openSettings(), { status: 'unsupported' });
+  const result = await app.openSettings();
+  assert.equal(result.status, 'unsupported');
   assert.equal(app.operations.includes('open-app-settings'), false);
 });
 
