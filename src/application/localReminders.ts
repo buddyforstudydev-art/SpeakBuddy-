@@ -150,3 +150,9 @@ export const getLocalReminderSnapshot = service.getSnapshot;
 export const enableDailyReminder = service.enable;
 export const disableDailyReminder = service.disable;
 export const updateDailyReminderTime = service.updateTime;
+
+export async function openLocalReminderSettings(): Promise<{ status: 'opened' | 'unsupported' }> {
+  if (!localNotificationScheduler.isSupported()) return { status: 'unsupported' };
+  await localNotificationScheduler.openAppSettings();
+  return { status: 'opened' };
+}
