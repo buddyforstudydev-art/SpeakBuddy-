@@ -2421,3 +2421,31 @@ Latest source commit: `a7cd237c1acd87fcde739647314977e5b5a15967`. The latest And
 - Latest Android foundation workflow: `47858631787` (run #486, source `3c43d7c74dd3f2bdcd08be5c6709d47ade755681`) — IN PROGRESS at checkpoint.
 - Latest browser UI smoke workflow: `47858631719` (run #124, same source) — IN PROGRESS at checkpoint.
 - Do not close FE-UX-23 or FE-UX-24 until the latest Android and browser workflows pass. FE-UX-24 remains IN PROGRESS; frontend progress remains 0/10 completed. Backend implementation remains paused at 11/50.
+
+
+# Superseding handoff — FE-UX-23 and FE-UX-24 verified complete — 7 December 2026
+
+## Repository and branch
+- Repository: `buddyforstudydev-art/SpeakBuddy-`.
+- Continue only on `feat/android-frontend-foundation`.
+- Verified source commit: `471fecb8084e9078bb55c1107f2f967070b2a55d`.
+- Do not switch branches, merge, deploy or change architecture without explicit approval.
+
+## Verified frontend progress
+- FE-UX-23 — First-launch and diagnostic experience: **COMPLETE**.
+- FE-UX-24 — Learn, learning path, plan and weekly review UI: **COMPLETE**.
+- Frontend progress: **2/10**. Next workstream: **FE-UX-25 — Complete lesson player UI**.
+- Android workflow [47863002782](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002782): SUCCESS. All 76 numbered steps passed, including TypeScript, ESLint, frontend regression suites, Android/web bundle exports, Expo native generation, speech-module autolinking, Gradle debug APK assembly and upload.
+- Browser UI smoke/responsive workflow [47863002784](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002784): SUCCESS.
+- Backend regression acceptance workflow [47863002987](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002987): SUCCESS; no backend feature work was resumed.
+- Debug APK artifact: `speakbuddy-android-debug`, ID `16080743379`, 59,667,030 bytes, SHA-256 `5e2b536f333d574b612f1f6a7431cb5a3b3819178d120d5bb005a920d1ca00b9`, expires 14 December 2026 16:30:28 UTC. Download through the Android workflow's Artifacts section.
+
+## Remaining verification boundary
+- The workflow proves a successful debug APK build and upload, not a physical-device test.
+- Still open: install/restart, TalkBack, 200% font scale, actual microphone privacy/permission behavior, notification behavior, offline lifecycle and broader device acceptance.
+- Diagnostic preview remains development-only and illustrative. No real microphone capture, speech recognition, assessment or CEFR placement was added.
+- Weekly schedule/reflection preview state remains temporary; no adaptive planning engine or schedule persistence was added.
+- Backend implementation remains **11/50 (22%)**, paused. Do not resume until FE-UX-23–FE-UX-32 are complete and the product owner explicitly authorizes the backend phase.
+
+## Immediate next task — FE-UX-25
+Audit and complete the six lesson activity interfaces: Repeat, Read Aloud, Sentence Completion, Quick-fire Q&A, Listen-and-pick and Guided Dialogue. Include instructions, response states, progress, pause/resume, exit confirmation, feedback, retry/interruption recovery and lesson summary. Keep sample content/results visibly preview-only. Do not implement assessment scoring, speech engines, new backend/database work or production content pipelines in this frontend workstream.
