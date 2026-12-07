@@ -465,6 +465,71 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Exit preview', exact: true }).click();
         await page.getByRole('button', { name: 'Save and exit', exact: true }).click();
         await page.getByRole('heading', { name: 'Your first introduction', exact: true }).waitFor();
+
+        // Walk every lesson activity interface and verify read-only history navigation.
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.getByRole('button', { name: 'Start sample lesson', exact: true }).click();
+        await page.getByRole('heading', { name: 'Repeat a useful phrase', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'lesson repeat panel at 390px');
+        await assertAccessible(page, 'lesson repeat panel at 390px');
+        await page.screenshot({ path: join(output, 'lesson-repeat-390.png'), fullPage: true, animations: 'disabled' });
+
+        await page.getByRole('button', { name: 'Continue text preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'Read a short introduction', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Previous step', exact: true }).click();
+        await page.getByText('READ-ONLY REVIEW', { exact: true }).waitFor();
+        assert.equal(await page.getByRole('textbox', { name: 'Your sample response' }).count(), 0, 'previous activity review must not expose an editable response');
+        await assertNoHorizontalOverflow(page, 'lesson read-only review at 390px');
+        await assertAccessible(page, 'lesson read-only review at 390px');
+        await page.getByRole('button', { name: 'Return to current activity', exact: true }).click();
+        await page.getByRole('heading', { name: 'Read a short introduction', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'lesson read-aloud panel at 390px');
+        await assertAccessible(page, 'lesson read-aloud panel at 390px');
+        await page.screenshot({ path: join(output, 'lesson-read-aloud-390.png'), fullPage: true, animations: 'disabled' });
+
+        await page.getByRole('button', { name: 'Continue text preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'Complete the sentence', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Show hint', exact: true }).click();
+        await page.getByText('Use “is” to connect the subject and the name.', { exact: true }).waitFor();
+        const sentenceResponse = page.getByRole('textbox', { name: 'Your sample response' });
+        await sentenceResponse.fill('are');
+        await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
+        await page.getByText('Try again', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Clear response and try again', exact: true }).click();
+        await sentenceResponse.fill('is');
+        await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
+        await page.getByRole('button', { name: 'Continue to next activity', exact: true }).click();
+
+        await page.getByRole('heading', { name: 'Answer a simple question', exact: true }).waitFor();
+        const quickResponse = page.getByRole('textbox', { name: 'Your sample response' });
+        await quickResponse.fill('I live in Mumbai.');
+        await page.getByRole('button', { name: 'Show example response', exact: true }).click();
+        await page.getByText('I live in Pune.', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Submit sample response', exact: true }).click();
+        await page.getByText('Preview note', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Continue to next activity', exact: true }).click();
+
+        await page.getByRole('heading', { name: 'Choose what you understood', exact: true }).waitFor();
+        await page.getByRole('radio', { name: 'The speaker lives in Jaipur now.', exact: true }).click();
+        await page.getByRole('button', { name: 'Check selected answer', exact: true }).click();
+        await page.getByText('Try again', { exact: true }).waitFor();
+        await page.getByRole('radio', { name: 'The speaker comes from Jaipur.', exact: true }).click();
+        await page.getByRole('button', { name: 'Check selected answer', exact: true }).click();
+        await page.getByText('Sample response checked', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Continue to next activity', exact: true }).click();
+
+        await page.getByRole('heading', { name: 'Try a short introduction', exact: true }).waitFor();
+        const dialogueResponse = page.getByRole('textbox', { name: 'Your sample response' });
+        await dialogueResponse.fill('You can call me Yash.');
+        await page.getByRole('button', { name: 'Show reply example', exact: true }).click();
+        await page.getByText('You can say: “You can call me Asha.”', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Preview my reply', exact: true }).click();
+        await page.getByText('No AI model is connected', { exact: false }).waitFor();
+        await page.getByRole('button', { name: 'Finish sample preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'You explored the sample lesson.', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'lesson summary after six activity previews at 390px');
+        await assertAccessible(page, 'lesson summary after six activity previews at 390px');
+        await page.screenshot({ path: join(output, 'lesson-summary-390.png'), fullPage: true, animations: 'disabled' });
       }
 
       if (route.path === '/path') {

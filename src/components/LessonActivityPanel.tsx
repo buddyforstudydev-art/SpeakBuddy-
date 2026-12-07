@@ -221,7 +221,7 @@ export function LessonActivityPanel({
               <PrimaryButton
                 size="compact"
                 variant="secondary"
-                label={showExampleResponse ? 'Hide sample response' : 'Show sample response'}
+                label={showExampleResponse ? 'Hide example response' : 'Show example response'}
                 onPress={onToggleExampleResponse}
               />
               {showExampleResponse ? (

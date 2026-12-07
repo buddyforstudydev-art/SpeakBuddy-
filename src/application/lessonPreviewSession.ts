@@ -126,7 +126,7 @@ export function submitLessonPreviewActivity(
           }
         : {
             kind: 'retry',
-            message: `Not quite. Choose another option. Sample explanation: ${correct.label} This text-only activity does not test listening ability.`,
+            message: 'Not quite. Try another option. This text-only interaction does not test listening ability.',
           },
       readyForNext: selected.id === correct.id,
     };
@@ -197,6 +197,6 @@ export function getLessonPreviewActionLabel(
   }
   if (activity.type === 'sentence-completion') return 'Check sample answer';
   if (activity.type === 'listen-and-pick') return 'Check selected answer';
-  if (activity.type === 'quick-fire-qa') return 'Show sample response';
+  if (activity.type === 'quick-fire-qa') return 'Submit sample response';
   return 'Preview my reply';
 }

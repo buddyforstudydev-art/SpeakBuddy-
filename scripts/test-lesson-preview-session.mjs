@@ -97,7 +97,8 @@ test('listen-and-pick validates the selected choice and explains either outcome'
   state = submitLessonPreviewActivity(state, activity, acceptSentence);
   assert.equal(state.readyForNext, false);
   assert.equal(state.feedback.kind, 'retry');
-  assert.match(state.feedback.message, /choose another option/i);
+  assert.match(state.feedback.message, /try another option/i);
+  assert.doesNotMatch(state.feedback.message, /Comes from Jaipur/i);
   assert.equal(advanceLessonPreviewActivity(state, activity, activities.length), state);
 
   state = selectLessonPreviewChoice(state, activity, 'b');
@@ -115,6 +116,7 @@ test('quick-fire and guided dialogue require text and remain temporary', () => {
     assert.equal(canSubmitLessonPreviewActivity(state, activity), false);
     state = updateLessonPreviewResponse(state, 'A short sample response.');
     assert.equal(canSubmitLessonPreviewActivity(state, activity), true);
+    assert.equal(getLessonPreviewActionLabel(state, activity, activities.length), index === 4 ? 'Submit sample response' : 'Preview my reply');
     state = submitLessonPreviewActivity(state, activity, acceptSentence);
     assert.equal(state.readyForNext, true);
     assert.equal(state.feedback.kind, 'info');
