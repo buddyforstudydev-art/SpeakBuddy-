@@ -2196,3 +2196,26 @@ No branch switch, merge or deployment without explicit approval.
 - Continue only on `feat/android-frontend-foundation`.
 - Do not implement the canonical content schema until the required approvals and curriculum/editorial sign-off are recorded.
 - No branch switch, merge or deployment without explicit approval.
+
+
+
+---
+
+# Superseding approval checkpoint — DEC-03 accepted — 7 December 2026
+
+## Recorded product-owner decisions
+- **DEC-01 ACCEPTED:** versioned JSON is the canonical structured interchange and pack-build input; CSV is optional for flat-table editing.
+- **DEC-02 PARTIALLY ACCEPTED:** hierarchy approved through Lesson: Learning Path → CEFR Level → Unit → optional Module → Lesson. Lesson → Activity/Task placement remains OPEN.
+- **DEC-03 ACCEPTED:** reusable content entities remain separate from lessons. MVP foundation includes vocabulary entries/senses/forms, example sentences/phrases, grammar topics, dialogues/conversation scenarios, speaking tasks, exercise definitions, listening items/assets, and mandatory content-source/revision governance records. Advanced pronunciation entities are optional initially; detailed assessment definitions and scoring rubrics are deferred until assessment policy approval.
+- **DEC-04 through DEC-10 remain OPEN.** Curriculum/English editorial sign-off remains pending. Accepted decisions do not by themselves approve the full canonical schema, any vocabulary corpus, scoring rubric, content asset or production release.
+
+## Canonical tracker
+- Overall remains **11/50 (22%)**.
+- Page totals remain: Page 1 **7/8**; Page 2 **1/8**; Page 3 **1/9**; Page 4 **0/9**; Page 5 **1/8**; Page 6 **1/8**.
+- Task 10 remains **BLOCKED**. This decision-log update does not change the task completion count.
+- Next decision: **DEC-04 — stable identity and revision/version strategy**. Present one decision only, with recommendation, concrete example, benefits and trade-offs. Continue to preserve the approval gates.
+
+## Branch and implementation constraints
+- Continue only on `feat/android-frontend-foundation`.
+- Do not implement the canonical schema until required approvals and curriculum/editorial sign-off are recorded.
+- No branch switch, merge or deployment without explicit approval.
