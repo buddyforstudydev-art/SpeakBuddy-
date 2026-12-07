@@ -491,3 +491,10 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Records source authority, 29 requirement IDs, current validator/test/demo coverage, unresolved conflicts, rights/review gates and exact dependencies for canonical schema approval.
 - Explicitly does not approve a schema, CEFR word allocation, rubric threshold, model, licensing rule or content publishing policy.
 - Added `scripts/test-content-requirements-reconciliation.mjs` and focused CI registration. Workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) has not yet returned final verification; Task09 remains IN PROGRESS and the 7/50 counter is unchanged.
+
+
+## 2026-12-07 — Task 09 verified; Task 10 approval brief prepared
+
+- Task09 requirements reconciliation passed: focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398), 28/28 steps. Broader Android foundation workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) passed 78/78, including debug APK assembly and upload.
+- Closed Task09 as TESTED; tracker advanced from **7/50 to 8/50 (16%)**, Page 2 is **1/8**.
+- Prepared `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` with 10 proposed decisions, source conflicts, MVP schema boundaries and required reviewer sign-off. Task10 remains BLOCKED; no canonical schema or editorial lifecycle has been approved or implemented.
