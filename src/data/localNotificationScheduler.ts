@@ -66,6 +66,41 @@ async function openAppSettings(): Promise<void> {
   await Linking.openSettings();
 }
 
+export type LocalNotificationInteraction = Readonly<{
+  destination: 'learn';
+  interactionId: string;
+}>;
+
+function parseNotificationInteraction(
+  response: Notifications.NotificationResponse | null,
+): LocalNotificationInteraction | null {
+  if (!response || response.notification.request.content.data?.destination !== 'learn') return null;
+  const requestId = response.notification.request.identifier;
+  const responseDate = response.notification.date;
+  return {
+    destination: 'learn',
+    interactionId: requestId + ':' + String(responseDate) + ':' + response.actionIdentifier,
+  };
+}
+
+function addResponseListener(
+  listener: (interaction: LocalNotificationInteraction | null) => void,
+): { remove(): void } {
+  const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
+    listener(parseNotificationInteraction(response));
+  });
+  return { remove: () => subscription.remove() };
+}
+
+async function getLastResponse(): Promise<LocalNotificationInteraction | null> {
+  return parseNotificationInteraction(await Notifications.getLastNotificationResponseAsync());
+}
+
+async function clearLastResponse(): Promise<void> {
+  await Notifications.clearLastNotificationResponseAsync();
+}
+
 export const localNotificationScheduler = {
-  isSupported, getPermission: readPermission, requestPermission, schedule, isScheduled, cancel, openAppSettings,
+  isSupported, getPermission: readPermission, requestPermission, schedule, isScheduled, cancel,
+  openAppSettings, addResponseListener, getLastResponse, clearLastResponse,
 };
