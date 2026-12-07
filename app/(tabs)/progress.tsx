@@ -143,7 +143,7 @@ export default function ProgressScreen() {
               {Math.round(verifiedProgress.state.value.activityCompletionPercentage ?? 0) + '% activity completion · ' + verifiedProgress.state.value.completedLessonAttemptCount + ' completed lesson attempts'}
             </AppText>
             <AppText variant="caption" muted>
-              This measures lesson activity only. Skill proficiency, CEFR level and mastery remain not measured.
+              This is an activity-completion metric only; it does not estimate English ability.
             </AppText>
           </>
         ) : null}
