@@ -121,7 +121,7 @@ export default function WeeklyReviewScreen() {
         <AppText variant="bodySmall" muted>
           Choose a reflection focus. This selection is a screen preview and is not saved to your learning plan yet.
         </AppText>
-        <View accessibilityRole="group" accessibilityLabel="Next practice focus" style={styles.focusOptions}>
+        <View style={styles.focusOptions}>
           {focusOptions.map((option) => {
           const selected = focus === option.id;
           return (
