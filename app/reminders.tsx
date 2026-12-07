@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Linking, StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, Switch, View } from 'react-native';
 import { router } from 'expo-router';
 
 import { AppText } from '@/components/AppText';
@@ -9,8 +9,8 @@ import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import {
-  disableDailyReminder, enableDailyReminder, getLocalReminderSnapshot, updateDailyReminderTime,
-  type LocalReminderSnapshot,
+  disableDailyReminder, enableDailyReminder, getLocalReminderSnapshot, openLocalReminderSettings,
+  updateDailyReminderTime, type LocalReminderSnapshot,
 } from '@/application/localReminders';
 import { formatReminderTime } from '@/domain/localReminder';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
@@ -90,8 +90,14 @@ export default function RemindersScreen() {
   }, [refresh, snapshot]);
 
   const openSystemSettings = useCallback(async () => {
-    try { await Linking.openSettings(); }
-    catch { setMessage('Open Android Settings, find SpeakBuddy, then allow notifications.'); }
+    try {
+      const result = await openLocalReminderSettings();
+      if (result.status === 'unsupported') {
+        setMessage('System notification settings are unavailable on this platform.');
+      }
+    } catch {
+      setMessage('Open Android Settings, find SpeakBuddy, then allow notifications.');
+    }
   }, []);
 
   const active = snapshot?.active ?? false;
