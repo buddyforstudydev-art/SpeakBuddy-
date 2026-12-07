@@ -1,0 +1,105 @@
+# SpeakBuddy canonical content schema — approval brief
+
+**Document ID:** SB-DEC-CONTENT-001  
+**Version:** 0.1 — for product-owner and curriculum/editorial review  
+**Prepared:** 7 December 2026  
+**Related tasks:** Task 09 (requirements reconciliation — TESTED); Task 10 (canonical schema/editorial lifecycle — BLOCKED pending approval)  
+**Decision status:** NOT APPROVED — no canonical schema is established by this brief
+
+## 1. Decision requested
+
+Approve, reject or revise the proposed baseline for the MVP content schema and editorial lifecycle so engineering can implement one consistent contract. This decision must be made with product-owner and curriculum/editorial review. Legal/licensing review remains a separate required gate for externally sourced records/assets.
+
+This brief is a decision aid. It does not itself approve schema fields, CEFR mappings, assessment rules, content licenses or a production curriculum.
+
+## 2. Current constraints that must be preserved
+
+The parent `Docs/Product & Engineering Documentation Pack.md` is Draft v0.1 / for review, and remains the parent source document. Companion specifications contain useful proposals, but their own authority labels still apply.
+
+The reconciled baseline preserves these constraints:
+
+- Android-first, offline-first spoken-English product for false beginners, with regional-medium learners as the secondary early segment.
+- MVP diagnostic target range A1–B2; the longer-term curriculum direction spans Pre-A1–C2. These are different scope horizons, not a single placement guarantee.
+- Seven competencies remain separate: listening comprehension, speaking fluency, pronunciation/intelligibility, grammar in use, vocabulary, interaction, and discourse/coherence.
+- Lesson completion is distinct from mastery and CEFR progression. No activity count, streak, single quiz or single AI conversation can promote a learner.
+- Core MVP activities: Repeat, Read aloud, Sentence completion, Quick-fire Q&A, Listen-and-pick and Guided dialogue.
+- Parent requires a 3,000-word vocabulary system. The proposed 200/400/600/800/1,000 level distribution is not an official CEFR standard and is not approved by this brief.
+- Audio remains on-device; content/model packs must support offline use after installation. Third-party content, audio, datasets, voices and models require asset-specific rights review.
+
+## 3. Proposed decisions for review
+
+The following are review recommendations grounded in the existing specifications. Each remains **PROPOSED** until accepted by the required reviewers.
+
+| Decision ID | Area | Proposed baseline to accept, reject or revise | Consequence if left open |
+|---|---|---|---|
+| DEC-01 | Canonical authoring/interchange | Use versioned JSON records as the canonical structured interchange and pack-build input. CSV may be an optional flat-table editing aid. The application may use validated runtime types/normalized local representations, but these must preserve the same record contract. | Importers, validators, pack builders and admin tools can diverge into incompatible models. |
+| DEC-02 | Curriculum hierarchy | Adopt the Learning System ordering: Learning Path → CEFR Level → Unit → optional Module → Lesson → Activity/Task. Treat the Content Library's Curriculum → CEFR Level → Module → Unit → Lesson diagram as an alternative presentation hierarchy, not a competing progression model. | Module/unit ordering and stable parent references remain inconsistent across sources. |
+| DEC-03 | Reusable entity scope | Keep reusable entities separate from lessons: vocabulary entry, word sense, word form, example sentence, phrase, grammar topic, pronunciation item, listening item/asset, conversation scenario, dialogue, speaking task, exercise, assessment definition, content source and content revision. Confirm which are required in the first MVP pack and which may be optional/Phase 2. | Validators may hard-require fields or entities that are not needed for the approved MVP. |
+| DEC-04 | Stable identity and revision | Give each reusable record a stable unique ID; represent content corrections as explicit revisions/versions. A lesson/attempt must retain the exact content version used so later edits cannot silently rewrite historical learner results. Decide the ID character set/namespace and version format during schema design. | Duplicate identity, broken references and non-reproducible historical attempts. |
+| DEC-05 | CEFR and competencies | Support CEFR labels Pre-A1, A1, A2, B1, B2, C1 and C2 as curriculum metadata; support the seven competency IDs as separate many-to-many mappings from objectives/tasks/assessment definitions. Keep MVP diagnostic range A1–B2 distinct from long-term curriculum coverage. | Lessons, tasks and evidence cannot be compared consistently; accidental overall scores may be invented. |
+| DEC-06 | Editorial lifecycle | Use the review sequence proposed in the Content Library: Proposed → Drafted → Linguistically reviewed → Level/pedagogy reviewed → Hindi reviewed where applicable → Licensing cleared → Schema/automated QA passed → Approved for release → Published in a content pack. Any non-applicable review stage must have a recorded reason; external-content licensing review cannot be skipped. Approve or revise exact state identifiers and role permissions. | A record may appear production-ready without complete language, level, translation, rights or QA review. |
+| DEC-07 | Provenance and rights | Each external source/asset must identify its exact resource, provider/creator, license/version, license evidence, commercial-use, modification and redistribution status, attribution and share-alike obligations, model/voice/dataset restrictions where applicable, review date, reviewer and affected record IDs. Unclear commercial or redistribution rights block release. | Attribution may be mistaken for permission; unlicensed assets could enter commercial packs. |
+| DEC-08 | Assessment metadata boundary | Allow assessment records to reference task IDs, competency IDs, rubric ID/version, evidence requirements and retry policy. Do not encode CEFR cut scores, confidence thresholds, mastery thresholds or competency weights until the separate assessment/teacher-calibration decision is approved. | A content schema could accidentally hard-code unvalidated scoring rules. |
+| DEC-09 | Localization and accepted variants | Store authored Hindi explanations and other approved localized fields as explicitly localized content; preserve accepted language/pronunciation variants as structured reviewed values. Do not treat a single “native accent” as the target. | Localization, accepted variants and intelligibility guidance become inconsistent or culturally narrow. |
+| DEC-10 | Pack compatibility | A pack must declare schema version, content version, compatibility range, stable IDs/references, source/rights status, asset hashes and release status. Exact manifest field names, signing policy, origin and compatibility algorithm remain subject to the pack-delivery approval task. | Schema and delivery contracts become coupled without compatibility guarantees. |
+
+## 4. Source conflicts requiring an explicit resolution
+
+| Conflict | What the source documents currently say | Proposed resolution for approval |
+|---|---|---|
+| Hierarchy | Learning System places Unit before optional Module; Content Library diagram places Module before Unit. | Use Unit as the curriculum/progression grouping and Module as optional organizational grouping. |
+| Curriculum range | Curriculum proposal covers Pre-A1–C2; MVP diagnostic estimates A1–B2. | Support all seven levels in the model; initially target reviewed MVP content/placement within the approved MVP scope. Do not force out-of-range learners into A1 or B2. |
+| Vocabulary allocation | Parent calls for a 3,000-word system; curriculum proposes level allocation 200/400/600/800/1,000. | Approve the 3,000-entry system direction separately from the proposed allocation. The allocation needs linguistic/corpus review before use. |
+| Completion and mastery | Lesson lifecycle can record completion; Learning System says mastery needs sufficient defined competency evidence. | Keep separate fields/states and do not derive mastery from completion. Leave thresholds configurable and unset until assessment approval. |
+| Content field authority | Content Library specifies many SHOULD/MUST fields but is itself proposed for approval. | Accept/revise the record contract here; until signed off, current validators remain structural safeguards, not canonical schema approval. |
+| JSON and pack contract | Content Library recommends JSON; pack granularity/origin/compatibility are still proposals/open decisions. | Decide JSON authoring interchange here; keep manifest delivery fields and static origin as a separate decision. |
+
+## 5. MVP schema boundary recommendation
+
+For review, separate the schema into four logical groups:
+
+1. **Curriculum records:** learning path, CEFR level, unit, optional module, lesson, measurable objective, competency reference, prerequisite and supplemental/required classification.
+2. **Reusable learning content:** vocabulary entry/sense/form, example, phrase, grammar topic, pronunciation item, listening asset, dialogue, scenario, speaking task, exercise and assessment definition.
+3. **Governance records:** content source, asset rights/provenance, revision/version, review state, reviewer/approval evidence and correction/withdrawal history.
+4. **Pack/build records:** schema and content version, record references, asset IDs/hashes, compatibility metadata and release state.
+
+This grouping is a conceptual recommendation, not a final table or JSON schema. Task 10 should approve required/optional fields and relationships; Task 11 must separately approve stable identifiers, CEFR/competency mappings and prerequisite rules; Task 12 must separately approve provenance/rights metadata and review evidence.
+
+## 6. Explicitly out of scope for this approval
+
+This decision must not silently approve:
+
+- A final Core-3000 list, word-sense inventory or CEFR distribution.
+- Numerical lesson, unit, mastery, confidence, diagnostic or CEFR promotion thresholds.
+- The diagnostic rubric's calibration or the parent 80%-within-one-band provisional target as achieved.
+- A VAD, STT, LLM, TTS, pronunciation model, vendor, voice or device performance target.
+- Commercial use of any dictionary, corpus, audio, dataset, model or voice without resource-specific rights evidence.
+- A cloud learner backend, audio/transcript upload, cloud AI or mandatory account/sync system.
+- Production Debate or Group Discussion; current routes remain scripted text-only previews and Phase 2 approval is separate.
+- An admin editor implementation or a released content pack.
+
+## 7. Review outcome and sign-off record
+
+Record one outcome for each decision ID in Section 3: **ACCEPT**, **REVISE** (with replacement wording), or **REJECT**. Unanswered decisions remain OPEN; silence does not count as approval.
+
+| Reviewer | Required confirmation | Outcome |
+|---|---|---|
+| Product owner | Product scope, canonical interchange choice, MVP entity scope, pack compatibility boundary and release decision ownership | Pending |
+| Curriculum / English editorial lead | Hierarchy, objective/competency mapping, CEFR metadata, lesson/content entities and review stages | Pending |
+| Hindi language reviewer (where localization fields are included) | Hindi explanation and localization review requirements | Pending |
+| Legal/licensing reviewer | Source/asset rights evidence and commercial redistribution release gate | Pending |
+| Engineering owner | Feasibility, versioning, schema migration, validation and historical-attempt compatibility | Pending |
+
+**Task 10 status remains BLOCKED** until the product owner and curriculum/editorial lead explicitly approve or revise the canonical schema and editorial lifecycle. Legal/licensing clearance remains mandatory for individual externally sourced content and assets before release.
+
+## 8. Related source and traceability documents
+
+- `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` — SB-TRACE-001 v0.1.
+- `Docs/Product & Engineering Documentation Pack.md` — parent product source, Draft v0.1 / for review.
+- `Docs/Learning_System_Specification.md` — conceptual learning model; assessment/mastery thresholds OPEN.
+- `Docs/Learning_Methodology_and_Curriculum_Specification.md` — proposed curriculum hierarchy and counts.
+- `Docs/Diagnostic_Assessment_and_Learner_Placement_Specification.md` — proposed diagnostic and placement rules.
+- `Docs/Educational_Content_Library_Specification (1).md` — proposed content entities, JSON, rights and editorial workflow.
+- `Docs/AI_Learning_and_Intelligence_System_Specification.md` — proposed on-device AI runtime.
+- `Docs/Personalization_and_Progress_Tracking_Specification.md` — draft personalization and progress rules.
+- `Docs/PHASE_2_DECISION_REGISTER.md` — separate Debate/Group Discussion and Phase 2 approval gates.
