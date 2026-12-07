@@ -8,14 +8,14 @@
 
 ## Progress snapshot
 
-- **Overall:** 10/50 tasks completed (20%)
+- **Overall:** 11/50 tasks completed (22%)
 - **Page 1 — Local data foundation:** 7/8 completed
 - **Page 2 — Content model and pipeline:** 1/8 completed
-- **Page 3 — Learning domain services:** 0/9 completed
+- **Page 3 — Learning domain services:** 1/9 completed
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
 - **Page 5 — Pack delivery and application integration:** 1/8 completed
 - **Page 6 — Verification and release acceptance:** 1/8 completed
-- **Last completed task:** Task 42 — learner-route application-service integration and native boundary enforcement
+- **Last completed task:** Task 25 — integrate approved lesson activity into local progress summaries
 - **Current task:** Task 10 — approve the canonical content schema and editorial lifecycle (BLOCKED pending explicit product-owner and curriculum/editorial sign-off). No unapproved content, assessment, speech or AI runtime may be wired as production while this gate is open.
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
@@ -59,7 +59,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 22 | Implement approved diagnostic evidence collection and placement evaluation (BE-05) | **BLOCKED** | Requires approved rubric, confidence policy, calibration evidence and validated speech recognition |
 | 23 | Implement explainable four-week plan generation (BE-06) | **BLOCKED** | Requires approved curriculum mapping and valid placement evidence |
 | 24 | Implement deterministic, evidence-based plan adaptation and replanning | **BLOCKED** | Requires approved adaptation rules, safeguards and regression fixtures |
-| 25 | Integrate approved learning evidence into progress summaries | **NOT STARTED** | Only verified activity/evidence may affect progress; sample/demo history stays explicitly separate |
+| 25 | Integrate approved learning evidence into progress summaries | **TESTED** | `src/application/progressSummary.ts` reads the complete local attempt cursor, includes only `approved:<version>` lessons and counts required activities using the existing domain completion rule. Preview/demo/draft attempts are excluded; competency status remains `not_measured`. Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) passed 41/41 suites, Expo Doctor, TypeScript and ESLint. Android workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract and Android/web bundle exports; APK assembly was still running at tracker update. |
 
 ## Page 4 of 6 — Speech, assessment and AI runtime (Tasks 26–34)
 
