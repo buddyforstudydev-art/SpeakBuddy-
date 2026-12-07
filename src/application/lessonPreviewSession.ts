@@ -106,7 +106,7 @@ export function submitLessonPreviewActivity(
           }
         : {
             kind: 'retry',
-            message: `Try “${activity.acceptedAnswers?.[0] ?? 'the example word'}” in the blank. This is only a sample exercise.`,
+            message: 'That does not match the sample answer yet. You can try another response or reveal the optional hint.',
           },
       readyForNext: accepted,
     };
@@ -125,10 +125,10 @@ export function submitLessonPreviewActivity(
             message: 'That matches the meaning of the sample transcript. This is not a listening assessment.',
           }
         : {
-            kind: 'info',
-            message: `Sample explanation: ${correct.label} This text-only activity does not test listening ability.`,
+            kind: 'retry',
+            message: `Not quite. Choose another option. Sample explanation: ${correct.label} This text-only activity does not test listening ability.`,
           },
-      readyForNext: true,
+      readyForNext: selected.id === correct.id,
     };
   }
 
