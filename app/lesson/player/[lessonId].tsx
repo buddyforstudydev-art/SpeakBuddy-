@@ -53,6 +53,8 @@ export default function LessonPlayerScreen() {
   const [attemptId, setAttemptId] = useState<string | null>(null);
   const [loadingAttempt, setLoadingAttempt] = useState(true);
   const [persistenceError, setPersistenceError] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [exitConfirmation, setExitConfirmation] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const actionLocked = useRef(false);
 
@@ -62,6 +64,8 @@ export default function LessonPlayerScreen() {
     setAttemptId(null);
     setLoadingAttempt(true);
     setPersistenceError(false);
+    setIsPaused(false);
+    setExitConfirmation(false);
     actionLocked.current = false;
 
     if (!lessonKey || lessonActivityCount === 0) {
@@ -250,6 +254,45 @@ export default function LessonPlayerScreen() {
 
   const activeActivity = activity;
 
+  if (isPaused || exitConfirmation) {
+    return (
+      <Screen testID="lesson-preview-paused">
+        <ScreenHeader
+          eyebrow="SAMPLE LESSON · PREVIEW"
+          title={exitConfirmation ? 'Leave this sample lesson?' : 'Preview paused'}
+          description={exitConfirmation
+            ? 'Your current activity position is saved on this device. Your typed response and selected answer are not saved.'
+            : 'Take a break. Your current activity position is saved on this device. Your response remains temporary.'}
+        />
+        <GlassCard variant="raised" style={styles.pauseCard}>
+          <View style={[styles.pauseIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name={exitConfirmation ? 'exit-outline' : 'pause-circle-outline'} size={26} color={colors.gold} />
+          </View>
+          <View style={styles.pauseCopy}>
+            <AppText variant="h3">{activeActivity.title}</AppText>
+            <AppText variant="bodySmall" muted>
+              Activity {activeSession.activityIndex + 1} of {activeLesson.activities.length}
+            </AppText>
+          </View>
+        </GlassCard>
+        {exitConfirmation ? (
+          <View style={styles.pauseActions}>
+            <PrimaryButton size="large" label="Keep learning" onPress={() => setExitConfirmation(false)} />
+            <PrimaryButton size="large" variant="secondary" label="Save and exit" onPress={() => router.replace(`/lesson/${activeLesson.id}`)} />
+          </View>
+        ) : (
+          <View style={styles.pauseActions}>
+            <PrimaryButton size="large" label="Resume preview" onPress={() => setIsPaused(false)} />
+            <PrimaryButton size="large" variant="secondary" label="Exit preview" onPress={() => setExitConfirmation(true)} />
+          </View>
+        )}
+        <AppText variant="caption" muted style={styles.disclaimer}>
+          Preview only. No assessment, speech recording or learner result is produced.
+        </AppText>
+      </Screen>
+    );
+  }
+
   function handlePrimaryAction() {
     if (actionLocked.current || activeSession.status !== 'active') return;
     actionLocked.current = true;
@@ -330,13 +373,22 @@ export default function LessonPlayerScreen() {
         <StatePanel state="error" title="Progress was not saved" description="Your sample answer remains temporary. Try the activity action again to save the lesson position." />
       ) : null}
 
-      <PrimaryButton
-        size="compact"
-        label="Exit preview"
-        variant="ghost"
-        onPress={() => router.replace(`/lesson/${activeLesson.id}`)}
-        accessibilityLabel="Exit sample lesson preview"
-      />
+      <View style={styles.topActions}>
+        <PrimaryButton
+          size="compact"
+          label="Pause preview"
+          variant="ghost"
+          onPress={() => setIsPaused(true)}
+          accessibilityLabel="Pause sample lesson preview"
+        />
+        <PrimaryButton
+          size="compact"
+          label="Exit preview"
+          variant="ghost"
+          onPress={() => setExitConfirmation(true)}
+          accessibilityLabel="Exit sample lesson preview"
+        />
+      </View>
 
       <PrimaryButton
         size="compact"
@@ -448,7 +500,12 @@ export default function LessonPlayerScreen() {
 }
 
 const styles = StyleSheet.create({
+  topActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.xs },
   previewPill: { minHeight: 30, borderRadius: radius.pill, paddingHorizontal: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  pauseCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.xl },
+  pauseIcon: { width: 48, height: 48, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  pauseCopy: { flex: 1, gap: spacing.xs },
+  pauseActions: { gap: spacing.sm },
   activityCard: { gap: spacing.section, padding: spacing.xl },
   sampleText: { gap: spacing.xs },
   inlineNotice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, borderRadius: radius.md, padding: spacing.md },
