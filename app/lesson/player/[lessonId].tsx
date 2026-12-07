@@ -55,6 +55,7 @@ export default function LessonPlayerScreen() {
   const [persistenceError, setPersistenceError] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
   const [exitConfirmation, setExitConfirmation] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const actionLocked = useRef(false);
 
@@ -314,6 +315,7 @@ export default function LessonPlayerScreen() {
             return;
           }
           setSession(next);
+          setShowHint(false);
           setPersistenceError(false);
         })
         .catch(() => {
@@ -418,7 +420,21 @@ export default function LessonPlayerScreen() {
       <GlassCard variant="raised" style={styles.activityCard}>
         <AppText variant="caption" muted>SAMPLE PROMPT</AppText>
         <AppText variant="h2">{activeActivity.prompt}</AppText>
-        {activeActivity.sampleText && activeActivity.sampleText !== activeActivity.prompt ? (
+        {activeActivity.type === 'sentence-completion' && activeActivity.sampleText ? (
+          <View style={styles.hintGroup}>
+            <PrimaryButton
+              size="compact"
+              variant="secondary"
+              label={showHint ? 'Hide hint' : 'Show hint'}
+              onPress={() => setShowHint((visible) => !visible)}
+            />
+            {showHint ? (
+              <GlassCard variant="soft" style={styles.sampleText}>
+                <AppText variant="bodyLarge">{activeActivity.sampleText}</AppText>
+              </GlassCard>
+            ) : null}
+          </View>
+        ) : activeActivity.sampleText && activeActivity.sampleText !== activeActivity.prompt ? (
           <GlassCard variant="soft" style={styles.sampleText}>
             <AppText variant="bodyLarge">{activeActivity.sampleText}</AppText>
           </GlassCard>
@@ -473,11 +489,21 @@ export default function LessonPlayerScreen() {
         ) : null}
 
         {activeSession.feedback ? (
-          <View accessible accessibilityRole="text" accessibilityLiveRegion="polite">
-            <GlassCard variant="soft" style={styles.feedback}>
-              <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.gold} />
-              <AppText variant="bodySmall">{activeSession.feedback.message}</AppText>
-            </GlassCard>
+          <View style={styles.feedbackGroup}>
+            <View accessible accessibilityRole="text" accessibilityLiveRegion="polite">
+              <GlassCard variant="soft" style={styles.feedback}>
+                <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.gold} />
+                <AppText variant="bodySmall">{activeSession.feedback.message}</AppText>
+              </GlassCard>
+            </View>
+            {activeSession.feedback.kind === 'retry' && activeActivity.type === 'sentence-completion' ? (
+              <PrimaryButton
+                size="compact"
+                variant="secondary"
+                label="Clear response and try again"
+                onPress={() => updateResponse('')}
+              />
+            ) : null}
           </View>
         ) : null}
       </GlassCard>
