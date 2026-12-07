@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
@@ -15,111 +16,141 @@ import { radius, spacing } from '@/design-system/tokens';
 export default function LearningPathScreen() {
   const { colors } = useSpeakBuddyTheme();
   const weeks = getLearningPathPreview();
+  const [selectedWeek, setSelectedWeek] = useState(1);
+  const week = weeks.find((item) => item.number === selectedWeek) ?? weeks[0];
 
   return (
     <Screen>
-      <PrimaryButton label="Back" size="compact" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back" />
+      <PrimaryButton label="Back to Today" size="compact" variant="ghost" onPress={() => router.replace('/(tabs)/learn')} />
       <ScreenHeader
-        eyebrow="YOUR LEARNING PATH · PREVIEW"
+        eyebrow="YOUR LEARNING PATH · SAMPLE"
         title="Build confidence step by step."
-        description="Explore a sample sequence of everyday English topics."
+        description="Explore the four-week starter outline. A personalized plan will use reviewed curriculum and valid learning evidence when those services are available."
       />
 
       <StatePanel
         state="notice"
-        title="A fixed sample outline"
-        description="This four-week journey is demonstration content, not a plan generated from your speaking assessment. Lesson availability reflects the included preview content."
+        title="Sample curriculum outline"
+        description="This is demonstration content, not a plan generated from your speaking assessment. No CEFR level or lesson completion is inferred here."
       />
 
-      {weeks.map((week) => (
-        <View key={week.number} style={styles.weekSection}>
-          <View style={styles.weekHeading}>
-            <View style={[styles.weekNumber, { backgroundColor: colors.glassStrong, borderColor: colors.border }]}>
-              <AppText variant="caption" style={{ color: colors.gold, fontWeight: '700' }}>
-                {String(week.number).padStart(2, '0')}
+      <View style={styles.weekPicker}>
+        {weeks.map((item) => {
+          const selected = item.number === selectedWeek;
+          return (
+            <Pressable
+              key={item.number}
+              accessibilityRole="tab"
+              accessibilityState={{ selected }}
+              accessibilityLabel={`Week ${item.number}: ${item.title}`}
+              onPress={() => setSelectedWeek(item.number)}
+              style={({ pressed }) => [
+                styles.weekTab,
+                {
+                  backgroundColor: selected ? colors.glassStrong : colors.glass,
+                  borderColor: selected ? colors.violet : colors.border,
+                  opacity: pressed ? 0.82 : 1,
+                },
+              ]}
+            >
+              <AppText variant="caption" style={{ color: selected ? colors.violet : colors.secondary, fontWeight: '700' }}>
+                WEEK {item.number}
               </AppText>
-            </View>
-            <View style={styles.weekCopy}>
-              <AppText variant="caption" muted>WEEK {week.number} · {week.lessons.length} SAMPLE TOPICS</AppText>
-              <AppText variant="h2">{week.title}</AppText>
-              <AppText muted>{week.focus}</AppText>
-            </View>
+              <AppText variant="bodySmall">{item.title}</AppText>
+            </Pressable>
+          );
+        })}
+      </View>
+
+      <GlassCard variant="raised" style={styles.weekCard}>
+        <View style={styles.weekHeading}>
+          <View style={[styles.weekNumber, { backgroundColor: colors.glassStrong, borderColor: colors.border }]}>
+            <AppText variant="caption" style={{ color: colors.gold, fontWeight: '700' }}>
+              {String(week.number).padStart(2, '0')}
+            </AppText>
           </View>
-
-          <GlassCard variant={week.number === 1 ? 'raised' : 'default'} style={styles.weekCard}>
-            <AppText variant="bodySmall" muted>{week.rationale}</AppText>
-            <View style={styles.lessonList}>
-              {week.lessons.map((lesson, index) => {
-                const available = lesson.availability === 'preview-available';
-                const last = index === week.lessons.length - 1;
-                return (
-                  <View key={lesson.id} style={styles.lessonRow}>
-                    <View style={styles.timelineRail}>
-                      {!last ? <View style={[styles.connector, { backgroundColor: colors.border }]} /> : null}
-                      <View style={[
-                        styles.lessonNode,
-                        {
-                          backgroundColor: colors.glassStrong,
-                          borderColor: available ? colors.gold : colors.border,
-                        },
-                      ]}>
-                        {available ? (
-                          <Ionicons name="play" size={12} color={colors.gold} />
-                        ) : (
-                          <AppText variant="caption" muted>{index + 1}</AppText>
-                        )}
-                      </View>
-                    </View>
-
-                    <View style={[styles.lessonCopy, { borderBottomColor: colors.border }]}>
-                      <AppText variant="h3">{lesson.title}</AppText>
-                      <View style={styles.metaRow}>
-                        <AppText variant="bodySmall" muted>{lesson.skill}</AppText>
-                        <View style={[styles.metaDot, { backgroundColor: colors.tertiary }]} />
-                        <AppText variant="bodySmall" muted>{lesson.durationMinutes} min</AppText>
-                      </View>
-                      <AppText variant="bodySmall" muted>{lesson.recommendationReason}</AppText>
-
-                      {available ? (
-                        <View style={styles.availability}>
-                          <View style={[styles.availabilityDot, { backgroundColor: colors.success }]} />
-                          <AppText variant="caption" style={{ color: colors.success, fontWeight: '600' }}>PREVIEW AVAILABLE</AppText>
-                        </View>
-                      ) : (
-                        <View style={styles.availability}>
-                          <Ionicons name="lock-closed-outline" size={13} color={colors.tertiary} />
-                          <AppText variant="caption" muted>CONTENT NOT INCLUDED IN PREVIEW</AppText>
-                        </View>
-                      )}
-
-                      {available ? (
-                        <PrimaryButton
-                          size="compact"
-                          variant="secondary"
-                          label="Open sample lesson"
-                          onPress={() => router.push(`/lesson/${lesson.id}`)}
-                        />
-                      ) : null}
-                    </View>
-                  </View>
-                );
-              })}
-            </View>
-          </GlassCard>
+          <View style={styles.weekCopy}>
+            <AppText variant="caption" muted>WEEK {week.number} · {week.lessons.length} SAMPLE TOPICS</AppText>
+            <AppText variant="h2">{week.title}</AppText>
+            <AppText muted>{week.focus}</AppText>
+          </View>
         </View>
-      ))}
+        <AppText variant="bodySmall" muted>{week.rationale}</AppText>
+        <View style={styles.lessonList}>
+          {week.lessons.map((lesson, index) => {
+            const available = lesson.availability === 'preview-available';
+            const last = index === week.lessons.length - 1;
+            return (
+              <View key={lesson.id} style={styles.lessonRow}>
+                <View style={styles.timelineRail}>
+                  {!last ? <View style={[styles.connector, { backgroundColor: colors.border }]} /> : null}
+                  <View style={[
+                    styles.lessonNode,
+                    {
+                      backgroundColor: colors.glassStrong,
+                      borderColor: available ? colors.gold : colors.border,
+                    },
+                  ]}>
+                    {available ? (
+                      <Ionicons name="play" size={12} color={colors.gold} />
+                    ) : (
+                      <AppText variant="caption" muted>{index + 1}</AppText>
+                    )}
+                  </View>
+                </View>
 
-      <PrimaryButton label="View plan overview" onPress={() => router.push('/plan')} />
+                <View style={[styles.lessonCopy, { borderBottomColor: colors.border }]}>
+                  <AppText variant="h3">{lesson.title}</AppText>
+                  <View style={styles.metaRow}>
+                    <AppText variant="bodySmall" muted>{lesson.skill}</AppText>
+                    <View style={[styles.metaDot, { backgroundColor: colors.tertiary }]} />
+                    <AppText variant="bodySmall" muted>{lesson.durationMinutes} min</AppText>
+                  </View>
+                  <AppText variant="caption" muted>WHY THIS LESSON</AppText>
+                  <AppText variant="bodySmall" muted>{lesson.recommendationReason}</AppText>
+
+                  {available ? (
+                    <View style={styles.availability}>
+                      <View style={[styles.availabilityDot, { backgroundColor: colors.success }]} />
+                      <AppText variant="caption" style={{ color: colors.success, fontWeight: '600' }}>SAMPLE CONTENT AVAILABLE</AppText>
+                    </View>
+                  ) : (
+                    <View style={styles.availability}>
+                      <Ionicons name="lock-closed-outline" size={13} color={colors.tertiary} />
+                      <AppText variant="caption" muted>CONTENT NOT INCLUDED IN THIS PREVIEW</AppText>
+                    </View>
+                  )}
+
+                  {available ? (
+                    <PrimaryButton
+                      size="compact"
+                      variant="secondary"
+                      label="Open sample lesson"
+                      onPress={() => router.push(`/lesson/${lesson.id}`)}
+                    />
+                  ) : null}
+                </View>
+              </View>
+            );
+          })}
+        </View>
+      </GlassCard>
+
+      <View style={styles.footerActions}>
+        <PrimaryButton label="View plan and schedule preview" onPress={() => router.push('/plan')} />
+        <PrimaryButton label="Weekly review" variant="secondary" onPress={() => router.push('/weekly-review')} />
+      </View>
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  weekSection: { gap: spacing.md },
+  weekPicker: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  weekTab: { flexGrow: 1, flexBasis: '44%', minWidth: 132, borderWidth: 1, borderRadius: radius.md, padding: spacing.md, gap: spacing.xs },
+  weekCard: { gap: spacing.section },
   weekHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   weekNumber: { width: 44, height: 44, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   weekCopy: { flex: 1, gap: spacing.xs },
-  weekCard: { gap: spacing.section },
   lessonList: { gap: spacing.md },
   lessonRow: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.md },
   timelineRail: { width: 30, alignItems: 'center', position: 'relative' },
@@ -130,4 +161,5 @@ const styles = StyleSheet.create({
   metaDot: { width: 3, height: 3, borderRadius: radius.pill },
   availabilityDot: { width: 6, height: 6, borderRadius: radius.pill },
   availability: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  footerActions: { gap: spacing.sm },
 });
