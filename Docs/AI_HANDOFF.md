@@ -2295,3 +2295,39 @@ Obtain a qualified curriculum/English editorial review against Docs/CURRICULUM_E
 
 ## Verification boundary
 The current session added documentation only. No application source or test was changed/run. Packet status is IMPLEMENTED — NOT VERIFIED; external reviewer approval remains BLOCKED. Previously verified Task 25 Android and backend CI results remain as recorded in the canonical tracker.
+
+
+---
+
+# Superseding handoff — BL-15 pack-transfer policy recorded — 7 December 2026
+
+## Current branch and repository
+- Branch: feat/android-frontend-foundation.
+- New decision: ADR-015 — Docs/DECISIONS/ADR-015-pack-transfer-execution-policy.md.
+- Dedicated checklist: Docs/tasks/bl-15-pack-transfer-execution-policy.md.
+- BL-15 status: IMPLEMENTED — NOT VERIFIED at decision/documentation scope.
+
+## BL-15 accepted design
+- Android API 34+ long user-initiated pack transfers prefer JobScheduler UIDT jobs.
+- WorkManager remains for shorter/interruptible work and the below-API-34 compatibility path (within the app's minimum supported SDK).
+- Transfers are user-initiated only; no first-launch auto-download, background prefetch or automatic updates.
+- One large active transfer at a time.
+- Unmetered/Wi-Fi by default; one-transfer mobile-data override requires size disclosure and confirmation.
+- Pause retains a validated partial checkpoint and requires explicit Resume; Cancel terminates the job and removes partial staging data.
+- Persist transfer metadata locally; pack bytes remain in app-private filesystem staging.
+- Bounded retries; one integrity retry; no install until hash, schema, dependency, rights and compatibility checks pass.
+- This is a device-local scheduler; no paid server worker fleet or cloud queue was introduced.
+
+## Exact development state
+- 50-task backend tracker remains 11/50 (22%). BL-15 is a separate roadmap decision and does not affect that count.
+- Task 10 remains BLOCKED pending curriculum/English editorial sign-off; review packet R1–R8 still requires a qualified reviewer.
+- BL-15 native implementation is not started. It depends on BL-12/13 (actual artifacts and rights), BL-14 (resumable downloader with controlled HTTPS host) and a finalized pack/manifest contract.
+- No application source was modified, no native WorkManager/UIDT module was added and no new test was run in this checkpoint.
+
+## Next eligible action
+Complete BL-14 against a controlled HTTPS host and real test artifact once approved pack metadata is available; then implement the API-aware native scheduler defined by ADR-015. In parallel, obtain the curriculum/English editorial review for Task 10. Do not build automatic downloads or add remote learner services.
+
+## Android platform references
+- UIDT jobs/API 34+: https://developer.android.com/develop/background-work/background-tasks/uidt
+- WorkManager and Android 16 quota guidance: https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/long-running
+- Android data-transfer API selection: https://developer.android.com/develop/background-work/background-tasks/data-transfer-options
