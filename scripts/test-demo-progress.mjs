@@ -26,7 +26,8 @@ test('progress overview never fabricates progress evidence or numeric scores', (
   const progress = getDemoProgressOverview();
   assert.equal(progress.hasVerifiedEvidence, false);
   assert.equal(progress.statusLabel, 'NOT YET MEASURED');
-  assert.match(progress.note, /No completed lesson attempts/);
+  assert.match(progress.note, /No validated competency assessment results/);
+  assert.match(progress.note, /shown separately/);
   assert.equal(progress.skills.every((skill) => skill.evidenceState === 'not-yet-measured'), true);
 });
 
