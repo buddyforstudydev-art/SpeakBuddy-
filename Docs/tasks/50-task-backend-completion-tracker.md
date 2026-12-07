@@ -16,7 +16,7 @@
 - **Page 5 — Pack delivery and application integration:** 1/8 completed
 - **Page 6 — Verification and release acceptance:** 1/8 completed
 - **Last completed task:** Task 25 — integrate approved lesson activity into local progress summaries
-- **Current task:** Task 10 — approve the canonical content schema and editorial lifecycle (BLOCKED pending curriculum/English editorial sign-off). Product-owner design direction for DEC-01–DEC-10 is recorded in the approval brief and decision log; specialist review remains outstanding. No unapproved content, assessment, speech or AI runtime may be wired as production while this gate is open.
+- **Current task:** Task 10 — approve the canonical content schema and editorial lifecycle (BLOCKED pending curriculum/English editorial sign-off). Product-owner design direction for DEC-01–DEC-10 is recorded in the approval brief and decision log. Reviewer package: Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md (R1–R8); curriculum/English editorial response remains outstanding. No unapproved content, assessment, speech or AI runtime may be wired as production while this gate is open.
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
@@ -39,7 +39,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | # | Task | Status | Completion evidence / gate |
 |---:|---|---|---|
 | 09 | Reconcile content requirements across curriculum, learning-system and content-library specifications | **TESTED** | `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` (SB-TRACE-001 v0.1): eight source-authority entries, 29 requirement rows, 10 conflicts, implementation/validator/demo-vs-production evidence and approval gates. Traceability suite `scripts/test-content-requirements-reconciliation.mjs` passed. Focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) SUCCESS, 28/28 steps; broader Android workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) SUCCESS, 78/78 steps, including Android debug APK assembly and upload (`speakbuddy-android-debug`). No proposal was elevated into approved product policy. |
-| 10 | Approve the canonical content schema and editorial lifecycle (BE-02) | **BLOCKED** | The content approval brief v0.2 and decision log record product-owner acceptance of the recommended baselines for DEC-01–DEC-10. DEC-02 now resolves the hierarchy through ordered Activity instances under Lesson. ADR-008–ADR-014 document immutable UUIDv7 identity/revisions, CEFR/competency/prerequisite metadata, auditable editorial lifecycle, W3C PROV-style provenance/rights, assessment metadata boundaries, BCP 47 localization/variants and SemVer/JSON Schema pack compatibility. Task 10 remains BLOCKED pending curriculum/English editorial sign-off; Hindi review, assessment calibration, legal rights per asset and engineering/security implementation details remain separate gates. No canonical schema is implemented or approved for production. |
+| 10 | Approve the canonical content schema and editorial lifecycle (BE-02) | **BLOCKED** | The content approval brief v0.2 and decision log record product-owner acceptance of the recommended baselines for DEC-01–DEC-10. DEC-02 now resolves the hierarchy through ordered Activity instances under Lesson. ADR-008–ADR-014 document immutable UUIDv7 identity/revisions, CEFR/competency/prerequisite metadata, auditable editorial lifecycle, W3C PROV-style provenance/rights, assessment metadata boundaries, BCP 47 localization/variants and SemVer/JSON Schema pack compatibility. Task 10 remains BLOCKED pending curriculum/English editorial sign-off; Hindi review, assessment calibration, legal rights per asset and engineering/security implementation details remain separate gates. No canonical schema is implemented or approved for production. Reviewer packet Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md is prepared; reviewer name, qualifications, R1–R8 outcomes and traceable approval remain PENDING. |
 | 11 | Approve content identity, versioning, CEFR/competency mapping and prerequisite rules | **BLOCKED** | Curriculum decision and stable identifiers; no invented CEFR mapping |
 | 12 | Define source provenance, attribution, redistribution rights and review metadata | **BLOCKED** | Legal/editorial approval and source-level evidence |
 | 13 | Align existing validators with the approved canonical schema | **BLOCKED** | Depends on Tasks 10–12; preserve fail-closed validation |
@@ -151,3 +151,13 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 - Added ADR-008 through ADR-014. Recommendations reference RFC 9562 UUIDv7, the Council of Europe CEFR descriptor framework, W3C PROV-DM, BCP 47, SPDX, Creative Commons license conditions, SemVer 2.0.0, JSON Schema 2020-12 and RFC 3339.
 - Product-owner decision is not curriculum/editorial, language, assessment-calibration, legal/licensing or engineering/security sign-off. Those reviewers remain pending as listed in the brief.
 - No canonical schema code, production importer, publishing workflow, pack installer or scoring policy was introduced. Task 10 remains BLOCKED; Tasks 11–16 remain dependency-gated. Overall completion remains 11/50 (22%).
+
+
+## Task 10 reviewer packet preparation — 7 December 2026
+
+- Added Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md (SB-REV-CURRICULUM-001 v0.1).
+- The packet defines R1–R8 for hierarchy/Activity-Task boundary, CEFR descriptor mapping, seven competencies, prerequisites, MVP entity scope, editorial lifecycle, target-learner suitability and explicit exclusions.
+- It traces relevant sections of the existing Product & Engineering Pack, Learning System, Curriculum, Diagnostic and Educational Content Library specifications.
+- It records the Module/Unit source conflict and preserves the warning that the proposed 3,000-word distribution is not a CEFR standard.
+- Packet status: IMPLEMENTED — NOT VERIFIED; review itself remains pending.
+- Task 10 remains BLOCKED. Overall remains 11/50 (22%); no task completion count changes.
