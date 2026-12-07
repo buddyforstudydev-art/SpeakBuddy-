@@ -1,6 +1,6 @@
 # SpeakBuddy — Roadmap Backlog
 
-**Updated:** 2026-12-06 (latest CI closeout)  
+**Updated:** 2026-12-07 (BL-15 execution policy recorded)  
 **Branch context:** `feat/android-frontend-foundation`  
 **Purpose:** Capture future engineering work and external gates without expanding an active UI task silently.
 
@@ -36,7 +36,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-12 | Pin exact model artifacts, version, filename, byte size, SHA-256 and HTTPS source | BLOCKED | Artifact selection must precede downloads |
 | BL-13 | Complete artifact/voice license and redistribution review | BLOCKED | Per-artifact legal approval required; Runtime Lab install gate must remain closed until approved |
 | BL-14 | Validate resumable foreground downloader on Android and real host | DEFERRED | Native HTTP Range, redirect, process-restart and checksum checks are listed under AND-12 in Docs/ANDROID_STUDIO_DEFERRED_WORK.md |
-| BL-15 | Decide background WorkManager transfer, pause/cancel and network preferences | NOT STARTED | Separate technical/product decision; not currently implemented |
+| BL-15 | Decide background WorkManager transfer, pause/cancel and network preferences | IMPLEMENTED — NOT VERIFIED | ADR-015 records the API-aware policy: UIDT for long user-initiated transfers on API 34+, WorkManager for short/interruptible work and below-API-34 fallback, Wi-Fi/unmetered default, per-transfer mobile-data consent, one active transfer and explicit pause/resume/cancel. Native adapter/device verification is gated by BL-12/13/14 and the final pack contract. |
 | BL-16 | Build reviewed curriculum/content pack and Hindi help content | NOT STARTED | Content IDs, editorial review and license/attribution |
 
 ## Platform expansion and non-MVP proposals
