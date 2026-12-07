@@ -194,3 +194,10 @@
 - FE-UX-23 remains IN PROGRESS until Android packaging is verified; do not increase frontend progress from 0/10 yet.
 - Next: verify the conclusion and artifact for Android workflow `47854841639`. Fix any reproducible packaging/test issue, then close FE-UX-23 with synchronized tracker/status/changelog/matrix evidence. Only then start FE-UX-24 (Learn, Path, Plan and weekly review UI).
 - Do not begin backend development until FE-UX-32 and the frontend handoff gate are complete and the product owner explicitly authorizes the backend phase.
+
+
+## Active frontend task — FE-UX-24
+- Current implementation workstream: Learn dashboard, learning path, personalized plan and weekly review UI.
+- Tracker: `tasks/FRONTEND_MVP_COMPLETION_TRACKER.md`.
+- New route: `/weekly-review`; automated command: `npm run test:learning-plan-ui`.
+- No backend implementation is authorized until all FE-UX-23–FE-UX-32 tasks and the frontend handoff gate are complete.
