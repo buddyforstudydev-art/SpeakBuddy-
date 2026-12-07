@@ -2,7 +2,7 @@
 
 **ID:** SB-PROGRESS-001  
 **Version:** 1.0  
-**Status:** Implemented; CI verification pending  
+**Status:** TESTED — backend regression and Progress UI contract verified  
 **Scope:** MVP local progress summary; 7 December 2026
 
 ## Purpose
@@ -36,3 +36,14 @@ competencyStatus remains not_measured. No CEFR level, mastery, skill score or re
 ## Verification
 
 npm run test:verified-progress-summary tests approval filtering, required-vs-optional activity counting, incomplete/interrupted/abandoned attempts, empty and preview-only histories, missing proficiency claims, complete-cursor failure handling and production repository wiring. The backend regression workflow also runs this suite with Expo Doctor, TypeScript and ESLint.
+
+
+## CI evidence — 7 December 2026
+
+- Backend regression workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) completed SUCCESS. Expo Doctor, TypeScript, ESLint and all **41/41** registered regression suites passed, including the verified-progress-summary cases.
+- Android foundation workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract, Android JavaScript bundle export, web bundle export and native project generation. At the time of tracker reconciliation, debug APK assembly was still in progress; no APK success is claimed here.
+- These are CI/source checks only. Physical Android install/restart, TalkBack and device-level acceptance remain separate.
+
+## Metric interpretation
+
+Required activity counts represent required activity instances across approved lesson attempts. Repeating a lesson creates another attempt-level observation; this is not unique curriculum coverage or a learner mastery percentage. The percentage describes completion of required activities across the included attempts only.
