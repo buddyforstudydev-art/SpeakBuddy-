@@ -103,6 +103,7 @@
 ## Backend implementation
 
 - BACKEND_IMPLEMENTATION_PLAN.md — local-first backend scope, current implementation baseline, backend workstream sequencing and the explicit curriculum/content/licensing/AI gates.
+- LEARNER_ROUTE_APPLICATION_AUDIT.md — Task 42 route-to-application-service audit, native/data boundary corrections and CI acceptance evidence.
 - API_AND_DATA_CONTRACTS.md and Technical_Architecture_and_Database_Specification.md remain authoritative for the no-conventional-MVP-backend boundary.
 
 
