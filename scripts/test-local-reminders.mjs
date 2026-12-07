@@ -267,6 +267,18 @@ test('unsupported platforms do not request permission or schedule notifications'
   assert.equal(app.getScheduled().length, 0);
 });
 
+test('system notification settings open through the local reminder application use case', async () => {
+  const app = harness();
+  assert.deepEqual(await app.openSettings(), { status: 'opened' });
+  assert.ok(app.operations.includes('open-app-settings'));
+});
+
+test('system notification settings report unsupported platforms without invoking native settings', async () => {
+  const app = harness({ supported: false });
+  assert.deepEqual(await app.openSettings(), { status: 'unsupported' });
+  assert.equal(app.operations.includes('open-app-settings'), false);
+});
+
 test('database v3, application-owned route handling and CI regression registration are present', () => {
   const database = readFileSync(new URL('../src/data/database.ts', import.meta.url), 'utf8');
   const root = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
