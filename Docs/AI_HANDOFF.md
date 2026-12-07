@@ -2263,3 +2263,34 @@ Obtain and record the curriculum/English editorial lead's review of the complete
 
 ## Verification boundary for this session
 This session created/updated documentation and ADRs only. No application source code or tests were modified, and no new test run is claimed. The previously verified CI evidence above remains valid for the source commit stated.
+
+
+---
+
+# Superseding handoff — Task 10 curriculum/editorial review packet prepared — 7 December 2026
+
+## Current repository state
+- Branch: feat/android-frontend-foundation.
+- Product-owner design baseline DEC-01–DEC-10 is recorded in Docs/DECISIONS/DECISION_LOG.md and Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2.
+- ADR-008–ADR-014 describe the accepted design direction.
+- Reviewer-ready packet: Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md (SB-REV-CURRICULUM-001 v0.1).
+
+## Exact progress
+- Overall backend: 11/50 (22%); Page 1 7/8; Page 2 1/8; Page 3 1/9; Page 4 0/9; Page 5 1/8; Page 6 1/8.
+- Last verified completed backend task: Task 25 — approved learning progress summary.
+- Active task: Task 10 — canonical content schema and editorial lifecycle.
+- Product-owner decision status: DEC-01–DEC-10 design direction accepted.
+- Task 10 status: BLOCKED pending curriculum/English editorial sign-off. Reviewer identity, responses and evidence are pending.
+- Separate gates: Hindi reviewer for localized content; assessment/teacher calibration before scoring/placement; legal/licensing per external asset; engineering/security pack manifest and signature design.
+
+## Exact next action
+Obtain a qualified curriculum/English editorial review against Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md. Collect R1–R8 outcomes, reviewer identity/qualifications/date, rationale, source evidence and traceable confirmation. Incorporate revisions into appropriate source specifications/ADRs. Do not begin canonical schema implementation or mark Task 10 TESTED before the required specialist review is complete.
+
+## Source conflicts to keep visible
+- Curriculum and Content Library diagrams place Module before Unit; Learning System places Unit before optional Module. Product-owner design direction selects Unit → optional Module → Lesson, pending editorial confirmation.
+- Seven SpeakBuddy competencies are a separate product taxonomy, not the CEFR's official taxonomy. Map them to reviewed CEFR descriptors without creating numeric overall scores or weights.
+- Proposed 3,000-word allocation and module/unit/lesson counts remain unapproved planning proposals.
+- CEFR is not a ready-made syllabus or calibrated diagnostic; the curriculum reviewer must select/adapt relevant descriptors for SpeakBuddy's population.
+
+## Verification boundary
+The current session added documentation only. No application source or test was changed/run. Packet status is IMPLEMENTED — NOT VERIFIED; external reviewer approval remains BLOCKED. Previously verified Task 25 Android and backend CI results remain as recorded in the canonical tracker.
