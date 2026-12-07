@@ -4,7 +4,7 @@
 **Baseline:** `a53ddc8e83622789e0883c609ac86be26e1cb76a`  
 **Scope:** Complete the Android-first learner UI/UX and frontend, preserving the approved local-first architecture.  
 **Owner:** Product owner + development assistant  
-**Updated:** 2026-12-05
+**Updated:** 2026-12-07
 
 ## Scope and guardrails
 
