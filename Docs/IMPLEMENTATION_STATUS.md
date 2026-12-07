@@ -1,6 +1,6 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-12-06
+Last updated: 2026-12-07
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
 Current scope: Milestones 0–3 and Android speech input feasibility spike.
@@ -21,7 +21,7 @@ Current scope: Milestones 0–3 and Android speech input feasibility spike.
 | 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
 | 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. Sample lesson activity position/completion is now persisted locally; no adaptive plan, production curriculum, assessed learning progress or learner scoring is implemented |
 | 4 — Vocabulary, AI Talk and pronunciation | In progress — preview UI only | Sample vocabulary and scripted Free Talk/Role-play UI exist. Spaced review and VAD/STT/tutor LLM/TTS/pronunciation inference are not integrated |
-| 5 — Progress, profile and settings | In progress — local preference and history slices implemented | Progress shows local sample activity history while skill areas remain NOT YET MEASURED; Profile reads and edits local onboarding answers; Settings includes a persisted System/Dark/Light app preference plus actual system readouts and availability notices |
+| 5 — Progress, profile and settings | In progress — local preference and history slices implemented | Progress now shows a read-only summary of required activity completion in approved lesson attempts, with sample preview history kept separate and competency skills still NOT YET MEASURED; Profile reads and edits local onboarding answers; Settings includes a persisted System/Dark/Light app preference plus actual system readouts and availability notices |
 | 6 — Quality, accessibility and Android release readiness | Automated source/browser/Android CI passed; device acceptance open | Browser workflow 47668615698 and Android workflow 47668675021 passed. Physical-device install, TalkBack, visual contrast, 200% font, SQLite restart and hardware acceptance remain open |
 
 ## Verification evidence
@@ -1195,3 +1195,16 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Audit: `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`. This establishes source/CI acceptance; it does not close physical Android acceptance or convert sample content and speech previews into production capabilities.
 - Tracker advanced from **9/50 (18%) to 10/50 (20%)**. Page 5 advanced from **0/8 to 1/8**; other page totals remain unchanged.
 - Next gate: **Task 10 — explicit product-owner and curriculum/editorial approval of canonical content schema/editorial lifecycle**. Do not implement the canonical contract until this approval is recorded.
+
+
+## Backend Task 25 — approved lesson progress summary — TESTED, 7 December 2026
+
+- Added `src/application/progressSummary.ts` as a read-only application service over the complete local lesson-attempt iterator. It uses the existing `approved:<version>` lesson marker and existing required-activity completion rule; preview, demo, draft and unknown versions are excluded.
+- Added a versioned progress summary for approved attempt lifecycle counts, required activity instances assigned/completed/pending, completion rate and latest approved attempt event time. No derived learner rows are persisted; SQLite remains the source of truth.
+- Connected the Progress screen to the application service with loading/error/empty/measured states. Sample activity history remains explicitly separate. Competency status stays NOT MEASURED; no skill score, CEFR level, mastery or recommendation is inferred.
+- Added `scripts/test-verified-progress-summary.mjs`, the `test:verified-progress-summary` package command and a consolidated backend regression registration. Updated the Progress UI contract and the demo-progress copy test.
+- Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) completed SUCCESS: Expo Doctor, TypeScript, ESLint and **41/41 regression suites** passed.
+- Android foundation workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract, Android and web JavaScript bundle exports and native project generation. Debug APK assembly was still in progress at the time of this status update; no APK upload is claimed.
+- Task 25 is TESTED at source/CI scope. Physical Android installation, process-restart and accessibility acceptance remain separate.
+- Tracker advanced from **10/50 (20%) to 11/50 (22%)**. Page 3 advanced from **0/9 to 1/9**.
+
