@@ -1227,3 +1227,16 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Artifact speakbuddy-android-debug: ID 16036327732, 59,667,017 bytes, SHA-256 fb995e441f8eb8cfdc5db5f3f2653858260557a7ea080adfb05b82ce63e2b1f7.
 - Backend regression workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) completed SUCCESS with Expo Doctor, TypeScript, ESLint and 41/41 regression suites.
 - This closes the CI packaging evidence gap only; physical Android device acceptance remains separate.
+
+
+---
+
+## Task 10 — curriculum/editorial review preparation — 7 December 2026
+
+- Prepared Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md (SB-REV-CURRICULUM-001 v0.1) from the current repository source set.
+- The packet requests eight explicit reviewer outcomes (R1–R8) covering hierarchy and Activity/Task semantics, CEFR descriptor selection, the seven SpeakBuddy competencies, prerequisites, MVP entity scope, editorial lifecycle, target-learner suitability and exclusions.
+- It records the current source conflict: Curriculum and Content Library diagrams place Module before Unit, while Learning System places Unit before optional Module. Product-owner direction selects Unit before optional Module; editorial confirmation remains required.
+- It keeps the proposed 3,000-word allocation, lesson counts, assessment rubrics and score thresholds unapproved.
+- Packet status: IMPLEMENTED — NOT VERIFIED. It is ready for external review; no reviewer response or sign-off has been received.
+- Task 10 remains BLOCKED pending curriculum/English editorial sign-off. Hindi-language, assessment-calibration, per-asset legal/licensing and engineering/security gates remain separate.
+- Backend progress remains 11/50 (22%). No implementation task was counted complete.
