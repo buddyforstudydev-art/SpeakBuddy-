@@ -2149,3 +2149,28 @@ No branch switch, merge or deployment without explicit approval.
 - Task 40 is now BLOCKED pending pack manifest, verified installation and storage lifecycle (Tasks 36–39). No production pack store currently exists for meaningful quota/uninstall acceptance.
 - Task 45 is now BLOCKED pending approved runtime assets and installable packs (Tasks 30–39). Demo and CI checks do not prove physical-device offline/low-storage behavior.
 - Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial approval. No canonical schema or production assessment policy may be inferred.
+
+
+
+---
+
+# Superseding approval checkpoint — DEC-02 hierarchy partially accepted — 7 December 2026
+
+## Recorded user decision
+- On the active branch `feat/android-frontend-foundation`, the user approved the recommended hierarchy shown in the decision walkthrough: **Learning Path → CEFR Level → Unit → optional Module → Lesson**.
+- Recorded in `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` as a **partial product-owner acceptance of DEC-02**.
+- The approval did not explicitly cover the proposed Lesson → Activity/Task relationship; keep that detail OPEN rather than infer approval.
+- DEC-01 and DEC-03 through DEC-10 remain OPEN. The curriculum/editorial lead has not yet signed off.
+- This is a decision-log update only. It does not authorize canonical schema implementation or count Task 10 as complete.
+
+## Canonical tracker
+- Overall remains **11/50 (22%)**.
+- Page totals remain: Page 1 **7/8**; Page 2 **1/8**; Page 3 **1/9**; Page 4 **0/9**; Page 5 **1/8**; Page 6 **1/8**.
+- Task 10 remains **BLOCKED** pending the remaining product-owner decisions and curriculum/editorial sign-off.
+- Continue one decision at a time. The next decision to present is DEC-01: versioned JSON as the canonical structured interchange and pack-build input, with CSV only as an optional flat-table editing aid.
+- Include the engineering recommendation and explain its impact before asking for the user's decision. Do not bundle multiple decisions into one question.
+
+## Branch and implementation constraints
+- Continue only on `feat/android-frontend-foundation`.
+- Do not implement the canonical content schema until the required approvals are complete.
+- No branch switch, merge or deployment without explicit approval.
