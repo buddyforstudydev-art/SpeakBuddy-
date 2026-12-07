@@ -545,3 +545,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Artifact speakbuddy-android-debug ID 16036327732, 59,667,017 bytes; SHA-256 fb995e441f8eb8cfdc5db5f3f2653858260557a7ea080adfb05b82ce63e2b1f7.
 - Verified backend workflow 47765528865 completed Expo Doctor, TypeScript, ESLint and all 41/41 regression suites.
 - This correction supersedes the earlier Task 25 note that APK assembly was still pending. Physical Android acceptance remains deferred.
+
+
+## 2026-12-07 — Task 10 curriculum and English editorial review preparation
+
+- Added Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md (SB-REV-CURRICULUM-001 v0.1).
+- The packet contains eight review outcomes with source traceability, explicit reviewer questions, exclusions and a sign-off record.
+- Documented the Module/Unit hierarchy discrepancy between the Curriculum, Learning System and Content Library specifications.
+- Clarified that CEFR descriptors are a reference framework to adapt to SpeakBuddy's learner context, while the seven SpeakBuddy competencies remain a separate product taxonomy.
+- Preserved the distinction between product-owner design approval and independent curriculum/English editorial review.
+- Task 10 remains BLOCKED. Packet status is IMPLEMENTED — NOT VERIFIED; no specialist sign-off or application implementation is claimed.
