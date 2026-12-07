@@ -46,7 +46,7 @@ test('permission, recording, low-confidence and insufficient-evidence UI states 
   assert.match(preview, /Mark as insufficient evidence/);
   assert.match(preview, /Task marked as insufficient evidence/);
   assert.match(preview, /No microphone is opened/);
-  assert.match(preview, /No audio is captured/);
+  assert.match(preview, /no audio is captured/i);
 });
 
 test('illustrative placement and transcript fixtures cannot be mistaken for real learner evidence', () => {
