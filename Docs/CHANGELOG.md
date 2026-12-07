@@ -508,3 +508,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Coverage includes event idempotency, transaction rollback, injected failure/recovery paths, migration upgrade/rollback, bounded export/read behavior, corrupt-row handling and application error/boundary checks.
 - The content validator tests remain implementation-contract tests only; no canonical schema, production curriculum, content rights or AI model was approved.
 - Task 46 is TESTED. Tracker advanced to **9/50 (18%)**; Page 6 is **1/8**.
+
+## 2026-12-07 — Task 42 verified: learner routes use application-service boundaries
+
+- Audited learner-facing routes against the local-first architecture and documented the results in `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`.
+- Moved notification live/cold-start response orchestration behind `src/application/localNotificationNavigation.ts`; the data adapter remains the sole owner of Expo Notifications. Added allowlisted Learn routing, duplicate-response suppression, response clearing and unsubscribe handling.
+- Moved reminder system-settings access behind the `openLocalReminderSettings()` application use case; the screen no longer calls React Native Linking directly.
+- Added route-boundary, notification-navigation lifecycle and reminder settings use-case tests. Expanded `npm run test:backend-regression` to 40 suites.
+- Backend workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) passed Expo Doctor, TypeScript, ESLint and 40/40 suites. Local data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) also passed.
+- Preview/sample content and unavailable speech/AI features remain unchanged. Task 42 is TESTED; progress advanced to **10/50 (20%)**, Page 5 **1/8**.
