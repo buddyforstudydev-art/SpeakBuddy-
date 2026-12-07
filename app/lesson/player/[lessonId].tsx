@@ -379,14 +379,12 @@ export default function LessonPlayerScreen() {
           label="Pause preview"
           variant="ghost"
           onPress={() => setIsPaused(true)}
-          accessibilityLabel="Pause sample lesson preview"
         />
         <PrimaryButton
           size="compact"
           label="Exit preview"
           variant="ghost"
           onPress={() => setExitConfirmation(true)}
-          accessibilityLabel="Exit sample lesson preview"
         />
       </View>
 
