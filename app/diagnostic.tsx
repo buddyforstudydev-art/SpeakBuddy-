@@ -103,6 +103,14 @@ export default function DiagnosticScreen() {
         />
       ) : null}
 
+      {__DEV__ ? (
+        <PrimaryButton
+          label="Preview full diagnostic interface"
+          variant="secondary"
+          onPress={() => router.push('/dev/diagnostic-preview')}
+        />
+      ) : null}
+
       <View style={styles.footer}>
         <PrimaryButton
           label="Continue without speaking check"
