@@ -828,6 +828,21 @@ All values are illustrative placeholders.
 - Make the basis of each progress indicator understandable.
 - Use consistent definitions across Today, Progress, and lesson summaries.
 
+### 16.4 Weekly Review screen
+
+The learner may open a weekly check-in from Today/Learn, the Learning Path or the Plan overview.
+
+The screen should:
+- Summarize only verified, approved local learning activity and the existing practice-streak definition.
+- Distinguish no approved evidence from measured activity. Do not substitute sample lesson previews, app opens or reminders for learning evidence.
+- Avoid inventing weekly speaking minutes, vocabulary totals, CEFR movement, skill scores or mastery values when the local evidence model does not provide them.
+- Offer a short reflection prompt and a next-practice focus choice.
+- Clearly label a focus choice as a preview until the approved plan service and persistence contract are connected.
+- Provide navigation to Learning Path and Progress.
+- Include loading, retryable error, no-evidence and measured-evidence states.
+
+Current frontend route: `/weekly-review`. The first implementation reads the existing verified-progress and streak services. Reflection focus selection is temporary UI state; it does not save or adapt the learner's plan.
+
 ---
 
 ## 17. Learner profile and settings
