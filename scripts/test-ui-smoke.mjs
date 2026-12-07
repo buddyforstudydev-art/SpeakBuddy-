@@ -478,7 +478,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
 
       if (route.path === '/weekly-review') {
-        const focus = page.getByRole('radio', { name: 'Vocabulary revision' });
+        const focus = page.getByRole('button', { name: 'Vocabulary revision, not selected' });
         await focus.click();
         assert.equal(await focus.getAttribute('aria-checked'), 'true');
         await page.getByText('Your choice is temporary in this frontend preview.', { exact: false }).waitFor();
