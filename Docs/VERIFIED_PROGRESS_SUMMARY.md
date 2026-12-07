@@ -20,7 +20,7 @@ Expose a truthful summary of completed learning activity without turning lesson 
 
 ## Output contract
 
-The versioned read model reports approved attempt counts by lifecycle state, assigned/completed/pending required-activity counts, activity completion rate/percentage, and the latest approved attempt event timestamp.
+The versioned read model reports approved attempt counts by lifecycle state, assigned/completed/pending required-activity instances across attempts, activity completion rate/percentage, and the latest event timestamp across approved attempts.
 
 When no approved required activities exist, status is no_approved_activity and rate/percentage/timestamp are null; the implementation does not invent a zero proficiency score.
 
