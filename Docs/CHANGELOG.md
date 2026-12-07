@@ -590,3 +590,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added route registry coverage and automated `test:learning-plan-ui` checks to Android CI.
 - The schedule and reflection controls are preview-only and not persisted. No adaptive plan engine or backend work was added.
 - Android workflow `47856736091` and browser workflow `47856691419` are awaiting verification. FE-UX-23 APK packaging is also still pending and will be covered by the combined Android build.
+
+
+## 2026-12-07 — FE-UX-24 accessibility and E2E hardening
+
+
+- Follow-up hardening: week selectors are grouped as accessible tablists, reflection choices as a radiogroup, and `/weekly-review` is included in the safe learner return-path allowlist.
+- Browser E2E smoke now includes `/weekly-review` in the full learner route matrix and exercises week selection, schedule toggles, missed-session rescheduling and weekly reflection selection.
+- Latest Android verification workflow `47857705633` is pending; latest browser smoke workflow `47857698012` is running. FE-UX-24 remains IN PROGRESS until both are checked. The earlier Android run `47856736091` exposed two TypeScript issues; both were corrected in subsequent commits.
