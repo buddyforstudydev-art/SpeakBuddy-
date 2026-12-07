@@ -122,6 +122,7 @@ Record one outcome for each decision ID in Section 3: **ACCEPT**, **REVISE** (wi
 - `Docs/Personalization_and_Progress_Tracking_Specification.md` — draft personalization and progress rules.
 - `Docs/PHASE_2_DECISION_REGISTER.md` — separate Debate/Group Discussion and Phase 2 approval gates.
 - `Docs/DECISIONS/DECISION_LOG.md` — superseding product-owner decisions DEC-01–DEC-10.
+- `Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md` — required R1–R8 curriculum/English editorial review and sign-off record (pending).
 - ADR-008 through ADR-014 — identity, curriculum metadata, editorial lifecycle, provenance, assessment boundary, localization and pack compatibility.
 
 
