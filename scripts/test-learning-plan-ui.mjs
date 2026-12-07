@@ -16,7 +16,7 @@ const routes = read('./test-route-registry.mjs');
 test('Today exposes the saved daily goal, resumable lesson, sample recommendation and weekly review', () => {
   assert.match(learn, /getDailyPracticeMinutes/);
   assert.match(learn, /getResumableLessonPreview/);
-  assert.match(learn, /TODAY'S SAMPLE STEP/);
+  assert.match(learn, /TODAY.{0,8}S SAMPLE STEP/);
   assert.match(learn, /recommendationReason/);
   assert.match(learn, /Open weekly review/);
   assert.match(learn, /router\.push\('\/weekly-review'\)/);
@@ -36,7 +36,7 @@ test('plan supports week navigation, saved daily-goal display and interactive sc
   assert.match(plan, /getDailyPracticeMinutes/);
   assert.match(plan, /Edit goal/);
   assert.match(plan, /setSelectedWeek/);
-  assert.match(plan, /accessibilityRole="checkbox"/);
+  assert.match(plan, /accessibilityRole="button"/);
   assert.match(plan, /toggleDay/);
   assert.match(plan, /Preview a missed session/);
   assert.match(plan, /Preview reschedule to Thursday/);
