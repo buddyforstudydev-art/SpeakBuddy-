@@ -95,9 +95,10 @@ test('listen-and-pick validates the selected choice and explains either outcome'
   let state = selectLessonPreviewChoice(initial, activity, 'a');
   assert.equal(canSubmitLessonPreviewActivity(state, activity), true);
   state = submitLessonPreviewActivity(state, activity, acceptSentence);
-  assert.equal(state.readyForNext, true);
-  assert.equal(state.feedback.kind, 'info');
-  assert.match(state.feedback.message, /Comes from Jaipur/);
+  assert.equal(state.readyForNext, false);
+  assert.equal(state.feedback.kind, 'retry');
+  assert.match(state.feedback.message, /choose another option/i);
+  assert.equal(advanceLessonPreviewActivity(state, activity, activities.length), state);
 
   state = selectLessonPreviewChoice(state, activity, 'b');
   assert.equal(state.feedback, null);
