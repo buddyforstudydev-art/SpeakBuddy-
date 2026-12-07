@@ -1742,3 +1742,40 @@ The current frontend UI backlog items BL-47 through BL-51 are closed at automate
 - Docs/IMPLEMENTATION_STATUS.md
 - Docs/CHANGELOG.md
 - Docs/AI_HANDOFF.md
+
+
+---
+
+## Backend/content architecture decision checkpoint — 7 December 2026
+
+**Active branch:** feat/android-frontend-foundation  
+**Canonical backend tracker:** Docs/tasks/50-task-backend-completion-tracker.md  
+**Status:** Task 10 remains BLOCKED; overall backend completion remains 11/50 (22%).
+
+### Product-owner decisions
+
+The product owner directed that the recommended production-grade baseline be used for all remaining decisions. DEC-01–DEC-10 are recorded in Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2 and Docs/DECISIONS/DECISION_LOG.md. DEC-02 is fully resolved as ordered Activity instances under Lesson; reusable task/exercise/speaking-task definitions remain separate reusable entities referenced from activities.
+
+### New architecture records
+
+- ADR-008: UUIDv7 stable identity and immutable record revisions.
+- ADR-009: CEFR descriptor references, separate competency mappings and acyclic hard/recommended prerequisite graph.
+- ADR-010: auditable editorial lifecycle and fail-closed release gates.
+- ADR-011: W3C PROV-style provenance, per-asset rights and distribution evidence.
+- ADR-012: assessment references only; no unapproved scoring thresholds or automatic placement.
+- ADR-013: BCP 47 localization and reviewed language variants; no single accent target.
+- ADR-014: separate SemVer schema/manifest/pack versions, tested compatibility, JSON Schema 2020-12 and authenticated signed manifests with asset SHA-256 integrity.
+
+### Remaining acceptance gates
+
+- [BLOCKED] Curriculum/English editorial lead sign-off on hierarchy, competency mapping, CEFR metadata, prerequisites, required/optional MVP entities and editorial states.
+- [BLOCKED] Hindi language review for actual localized content and accepted variants, where used.
+- [BLOCKED] Assessment/teacher-calibration approval before rubric, scoring, CEFR placement or mastery logic.
+- [BLOCKED] Legal/licensing review per external source, model, voice, dataset, audio file or other asset.
+- [BLOCKED] Engineering/security definition of exact pack manifest, origin allowlist, signature/key lifecycle and compatibility matrix.
+
+No canonical schema implementation, production content import, publishing, downloader/installer or assessment/scoring implementation was authorized or added. Tasks 11–16 remain gated behind Task 10 and specialist approvals.
+
+### Corrected Task 25 CI evidence
+
+Android workflow 47765528827 later completed SUCCESS (74/74 steps), including Gradle APK assembly and upload. Artifact speakbuddy-android-debug, ID 16036327732, size 59,667,017 bytes, SHA-256 fb995e441f8eb8cfdc5db5f3f2653858260557a7ea080adfb05b82ce63e2b1f7. Backend workflow 47765528865 passed 41/41 regression suites, Expo Doctor, TypeScript and ESLint. Physical Android acceptance remains deferred.
