@@ -1998,3 +1998,36 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) is running on the latest Task09 test revision after correcting the requirement-row parser.
 - Latest changes fix the matrix table parser to match literal pipe delimiters and count IDs only inside Section 3. Poll this workflow and inspect the named traceability test. If it passes all source inventory, ID uniqueness/family, implementation evidence and approval-gate checks plus the rest of the workflow, reconcile Task09 to TESTED, increment to **8/50**, and update the tracker, status, changelog, backend plan, index and this handoff. If it fails, fix the exact assertion and rerun.
 - Continue only on `feat/android-frontend-foundation`; do not implement Task10 schema without approval.
+
+
+---
+
+# Superseding handoff — Task 09 TESTED; Task 10 BLOCKED for approval — 7 December 2026
+
+## Canonical six-page tracker
+- Source of truth: `Docs/tasks/50-task-backend-completion-tracker.md`.
+- Overall: **8/50 (16%)**.
+- Page 1 — Local data foundation: **7/8**.
+- Page 2 — Content model and import pipeline: **1/8**.
+- Pages 3–6: **0 completed** each.
+- Completed: Tasks 01, 03, 04, 05, 06, 07, 08 and 09. Task02 physical Android SQLite migration/restart acceptance remains DEFERRED.
+- Current task: **Task10 — approve canonical content schema/editorial lifecycle; BLOCKED awaiting explicit product-owner and curriculum/editorial sign-off.**
+
+## Task09 evidence
+- Matrix: `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` (SB-TRACE-001 v0.1).
+- Test: `scripts/test-content-requirements-reconciliation.mjs`, npm command `test:content-requirements-reconciliation`.
+- Focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) SUCCESS, **28/28 steps**; source inventory, unique ID/family, authority/gap and Task10-gate tests passed.
+- Broad Android foundation workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) SUCCESS, **78/78 steps**, including Gradle debug APK assembly and upload. Artifact name: `speakbuddy-android-debug` (GitHub Actions artifact; expires 13 Dec 2026, not a physical-device result).
+- 29 requirement rows, eight source authority entries, 10 reconciled conflicts. No proposal became approved product policy.
+
+## Task10 approval package
+- Read `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` (SB-DEC-CONTENT-001 v0.1).
+- It presents 10 proposed decisions with accept/revise/reject outcomes and reviewer sign-off: JSON interchange, hierarchy, MVP entity scope, IDs/revisions, CEFR/competencies, editorial lifecycle, provenance/rights, assessment metadata, localization/variants and pack compatibility.
+- Required reviewers: product owner and curriculum/editorial lead. Hindi reviewer applies if localized fields are in scope. Legal/licensing clearance remains item/asset-specific.
+- No canonical schema implementation until the required approval is recorded. If decisions are revised, update the brief and source specs/decision register before coding.
+- Once Task10 is explicitly approved, proceed with Task11 identity/versioning/mapping and Task12 provenance/rights before Task13–16 implementation work.
+
+## Branch and safety constraints
+- Continue only on `feat/android-frontend-foundation`.
+- No merge, deployment or branch switch without explicit approval.
+- No learner cloud backend, audio/transcript upload, unapproved AI model, unlicensed content or fabricated CEFR/mastery thresholds.
