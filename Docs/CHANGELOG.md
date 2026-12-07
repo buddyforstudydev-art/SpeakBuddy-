@@ -581,3 +581,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Current task FE-UX-23: first-launch and diagnostic frontend. Its development-only diagnostic preview and contract test are implemented; Android packaging is not yet complete.
 - TypeScript, ESLint, the diagnostic UI contract test, route registry and Browser UI smoke workflow `47854585526` passed. Android workflow `47854841639` had reached Gradle APK assembly at last check.
 - Frontend implementation progress remains **0/10 completed** until FE-UX-23 passes its remaining acceptance. Backend tracker remains 11/50 and paused as the active work queue.
+
+
+## 2026-12-07 — FE-UX-24 Learn, Path, Plan and weekly review
+
+- Added a weekly review entry to Today/Learn, interactive four-week navigation in Learning Path and Plan, daily-goal display/edit navigation, seven-day schedule preview, and missed-session/reschedule UI states.
+- Added the evidence-aware Weekly Review screen with verified local progress/streak reads, no-evidence state and temporary reflection selection.
+- Added route registry coverage and automated `test:learning-plan-ui` checks to Android CI.
+- The schedule and reflection controls are preview-only and not persisted. No adaptive plan engine or backend work was added.
+- Android workflow `47856736091` and browser workflow `47856691419` are awaiting verification. FE-UX-23 APK packaging is also still pending and will be covered by the combined Android build.
