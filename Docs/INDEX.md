@@ -144,3 +144,9 @@
 - `SQLITE_SCHEMA_DATA_DICTIONARY.md` — implementation-derived schema v5 data dictionary, table/column constraints, repository ownership, data lifecycle, export/deletion boundaries, and v1–v5 migration behaviour.
 - Source parity is verified by `scripts/test-schema-data-dictionary.mjs`; focused workflow [47691539897](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47691539897) passed all 27 steps.
 - Canonical backend tracker is now **7/50 (14%)**, Page 1 **7/8**. Task 09 is active; Task 02 physical Android persistence remains deferred.
+
+
+## Content requirements and schema approvals — 7 December 2026
+- `CONTENT_REQUIREMENTS_RECONCILIATION.md` — SB-TRACE-001 v0.1; 29 requirement rows, eight source authorities and 10 conflict/approval entries. Task09 passed focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398), 28/28.
+- `CONTENT_SCHEMA_APPROVAL_BRIEF.md` — SB-DEC-CONTENT-001 v0.1; 10 proposed schema/editorial decisions prepared for product-owner and curriculum/editorial review. It is NOT an approval record.
+- Tracker: **8/50 (16%)**, Page 1 **7/8**, Page 2 **1/8**. Task10 remains BLOCKED pending explicit sign-off. Broad Android workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) passed 78/78 including APK assembly/upload; physical-device acceptance is still separate.
