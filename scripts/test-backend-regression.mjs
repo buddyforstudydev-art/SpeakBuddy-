@@ -46,6 +46,8 @@ const suites = [
   { layer: 'application-integration', script: 'scripts/test-presentation-boundary.mjs' },
   { layer: 'application-integration', script: 'scripts/test-profile-presentation.mjs' },
   { layer: 'application-integration', script: 'scripts/test-learner-pack-availability.mjs' },
+  { layer: 'application-integration', script: 'scripts/test-local-notification-navigation.mjs' },
+  { layer: 'application-integration', script: 'scripts/test-learner-route-application-boundary.mjs' },
 ];
 
 const identifiers = suites.map(({ script }) => script);
