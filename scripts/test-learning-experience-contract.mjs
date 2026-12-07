@@ -78,7 +78,7 @@ test('Lesson player retains temporary deterministic interactions and no real spe
   assert.match(player, /displayedActivityIndex \+ 1/);
   assert.match(player, /Preview/);
   assert.match(player, /temporary and are not saved, uploaded/);
-  assert.match(player, /Text-only activity/);
+  assert.match(activityPanel, /Transcript-only interaction/);
   assert.match(player, /End this attempt/);
   assert.match(player, /abandonLessonPreviewAttempt/);
   assert.doesNotMatch(player, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
