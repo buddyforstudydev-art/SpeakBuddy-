@@ -1827,3 +1827,15 @@ Android workflow 47765528827 later completed SUCCESS (74/74 steps), including Gr
 ### Verification boundary
 
 This checkpoint is documentation-only. No application source, validators, production content corpus or automated tests were changed or run. Packet preparation is IMPLEMENTED — NOT VERIFIED; external review has not been verified.
+
+
+---
+
+## BL-15 — Android pack-transfer execution policy — 7 December 2026
+
+- [IMPLEMENTED — NOT VERIFIED] ADR-015 records the current Android API-aware scheduler policy.
+- [IMPLEMENTED — NOT VERIFIED] Dedicated checklist: Docs/tasks/bl-15-pack-transfer-execution-policy.md.
+- [IMPLEMENTED — NOT VERIFIED] Backlog, technical architecture, API/data contract, decision log, implementation status, changelog and documentation index synchronized.
+- [NOT STARTED] Native scheduler implementation after BL-12/13/14 and final pack contract.
+- [DEFERRED] Android device validation of API-level scheduler selection, progress notification, cancellation, metered network, interruption/restart, battery and accessibility.
+- This is a separate roadmap decision, not a 50-task completion. Overall backend progress remains 11/50 (22%).
