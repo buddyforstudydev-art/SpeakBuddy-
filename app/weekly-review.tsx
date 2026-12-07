@@ -121,15 +121,16 @@ export default function WeeklyReviewScreen() {
         <AppText variant="bodySmall" muted>
           Choose a reflection focus. This selection is a screen preview and is not saved to your learning plan yet.
         </AppText>
-        <View accessibilityRole="radiogroup" accessibilityLabel="Next practice focus" style={styles.focusOptions}>
+        <View accessibilityRole="group" accessibilityLabel="Next practice focus" style={styles.focusOptions}>
           {focusOptions.map((option) => {
           const selected = focus === option.id;
           return (
             <Pressable
               key={option.id}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: selected }}
-              accessibilityLabel={option.title}
+              accessibilityRole="button"
+              accessibilityState={{ selected }}
+              accessibilityLabel={`${option.title}, ${selected ? 'selected' : 'not selected'}`}
+              accessibilityHint={selected ? 'Selected focus. Activate to keep this choice.' : 'Not selected. Activate to preview this focus.'}
               onPress={() => setFocus(option.id)}
               style={({ pressed }) => [
                 styles.focusPressable,
