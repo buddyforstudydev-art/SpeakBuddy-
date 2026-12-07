@@ -166,3 +166,13 @@ Task09 is TESTED. `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` records eight so
 **Task10 remains BLOCKED pending explicit approval.** The approval package is `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` (SB-DEC-CONTENT-001 v0.1). It presents 10 proposed decisions: JSON interchange, curriculum hierarchy, MVP entity scope, stable identity/revision, CEFR/competency mapping, editorial lifecycle, provenance/rights, assessment metadata boundary, localization/accepted variants, and pack compatibility. It also identifies source conflicts, recommended schema boundaries and out-of-scope policy decisions.
 
 Do not create or call a canonical schema until the product owner and curriculum/editorial lead explicitly accept or revise the proposed baseline. Legal/licensing approval remains resource-specific. Once approved, Task11 can finalize identity/versioning/CEFR mappings and prerequisites; Task12 finalizes provenance/rights requirements; only then should Tasks13–16 align validators and build deterministic import/pack generation.
+
+## 16. Superseding execution checkpoint — Task 46 TESTED; Task 42 next to audit — 7 December 2026
+
+Task 46 is TESTED. Added `scripts/test-backend-regression.mjs` with `npm run test:backend-regression`, consolidating 38 deterministic domain, validator, repository/persistence, migration/lifecycle and application-integration suites. Added `.github/workflows/backend-regression-acceptance.yml`; workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014) passed Expo Doctor, TypeScript, ESLint and all 38 suites (all eight workflow steps succeeded).
+
+The matrix confirms existing regression behavior including idempotent event replay, transactional rollback, failure injection/recovery, bounded history/export, safe handling of corrupted rows and migration idempotence/rollback. Structural content-validator tests do not mean the canonical content schema, editorial policy, curriculum, corpus, licence or AI runtime is approved.
+
+The tracker is now **9/50 (18%)**: Page 1 7/8, Page 2 1/8, Page 3 0/9, Page 4 0/9, Page 5 0/8 and Page 6 1/8. Task 10 remains BLOCKED pending product-owner and curriculum/editorial approval; physical-device gates remain separate.
+
+**Next independent task to audit: Task 42 — integrate already implemented local services into learner routes through typed application use cases, with no direct SQL/native access.** Audit route imports and service coverage before implementation. Do not replace demo content, speech, assessment or AI features with unapproved production services. Continue only on `feat/android-frontend-foundation`; no merge or deployment without explicit approval.
