@@ -499,3 +499,15 @@ The two routes are text-only UI prototypes. No AI generation, microphone/audio, 
 - Latest Android foundation workflow: `47858631787` (run #486, source `3c43d7c74dd3f2bdcd08be5c6709d47ade755681`) — IN PROGRESS at checkpoint.
 - Latest browser UI smoke workflow: `47858631719` (run #124, same source) — IN PROGRESS at checkpoint.
 - Do not close FE-UX-23 or FE-UX-24 until the latest Android and browser workflows pass. FE-UX-24 remains IN PROGRESS; frontend progress remains 0/10 completed. Backend implementation remains paused at 11/50.
+
+
+## FE-UX-23 and FE-UX-24 — verified closeout — 7 December 2026
+
+- **FE-UX-23 COMPLETE** and **FE-UX-24 COMPLETE** for the automated frontend and Android debug-build acceptance scope.
+- Android foundation workflow [47863002782](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002782) completed SUCCESS on commit `471fecb8084e9078bb55c1107f2f967070b2a55d`; all 76 numbered workflow steps passed, including TypeScript, ESLint, frontend regression suites, bundle exports, Expo native generation, speech-module autolinking, Gradle debug APK assembly and upload.
+- Browser UI smoke/responsive workflow [47863002784](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002784) completed SUCCESS.
+- Debug APK artifact `speakbuddy-android-debug` (ID `16080743379`, 59,667,030 bytes; SHA-256 `5e2b536f333d574b612f1f6a7431cb5a3b3819178d120d5bb005a920d1ca00b9`) is available from the Android workflow until 14 December 2026 16:30:28 UTC.
+- Backend regression acceptance [47863002987](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002987) completed SUCCESS. This is regression verification only; backend feature implementation remains paused at 11/50.
+- Frontend workstream counter is now **2/10**. Next: **FE-UX-25 — Complete lesson player UI**.
+- Physical-device acceptance remains deferred: install/restart, TalkBack, 200% font scale, microphone privacy, notification behavior, offline lifecycle and other device-specific checks have not been inferred from CI.
+- No real diagnostic, speech, assessment, adaptive-planning or backend capability was activated by these UI previews.
