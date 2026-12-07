@@ -38,6 +38,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 
 - [Architecture Decision Records](DECISIONS/) — accepted architecture decisions, including Android app foundation and native speech-capture feasibility.
 - [Decision Log](DECISIONS/DECISION_LOG.md) — product-owner decisions DEC-01–DEC-10 and outstanding specialist-review gates.
+- [Curriculum and English Editorial Review Packet](CURRICULUM_EDITORIAL_REVIEW_PACKET.md) — R1–R8 reviewer sign-off package for Task 10; specialist response pending.
 - ADR-008–ADR-014 — immutable content identity/revisions, CEFR/competencies/prerequisites, editorial lifecycle, provenance/rights, assessment metadata, BCP 47 localization and pack compatibility.
 
 ## Development boundaries
@@ -54,3 +55,8 @@ This index lists the product, architecture, engineering, QA and development-cont
 ## Content schema decision closeout — 7 December 2026
 
 The product owner has accepted the recommended design direction for DEC-01–DEC-10. This does not close Task 10: curriculum/English editorial sign-off remains pending, as do applicable Hindi language, assessment-calibration, per-asset legal/licensing and engineering/security reviews. No canonical content schema or production pack pipeline is implemented by the decision records alone. See CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2 and DECISIONS/DECISION_LOG.md.
+
+
+## Task 10 review preparation — 7 December 2026
+
+The curriculum/English editorial review packet is prepared from existing product, learning-system, curriculum, diagnostic and content-library documents. It identifies the Unit/Module hierarchy conflict, CEFR descriptor mapping questions, competency and prerequisite questions, MVP entity scope, editorial-state review and explicit exclusions. Reviewer identity and sign-off remain pending. Task 10 remains BLOCKED.
