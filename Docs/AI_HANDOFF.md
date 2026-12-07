@@ -2219,3 +2219,47 @@ No branch switch, merge or deployment without explicit approval.
 - Continue only on `feat/android-frontend-foundation`.
 - Do not implement the canonical schema until required approvals and curriculum/editorial sign-off are recorded.
 - No branch switch, merge or deployment without explicit approval.
+
+
+---
+
+# Superseding handoff — product-owner content decisions recorded — 7 December 2026
+
+## Repository and branch
+- Repository: buddyforstudydev-art/SpeakBuddy-
+- Continue only on feat/android-frontend-foundation.
+- Do not switch branch, merge, deploy or discard local work without explicit approval.
+- Latest verified application/test source commit for Task 25: ea3108142aad2a2e13d1864b24c8708295dd0ed7. Changes in this checkpoint are documentation/ADR changes only; application source was not changed.
+- Read the current branch tip for the latest documentation commit; the source/test SHA is not the branch tip after these documentation commits.
+
+## Product-owner direction and recorded decisions
+The product owner gave standing direction to use the assistant's production-grade recommendation for all remaining content decisions. DEC-01–DEC-10 are recorded in DECISIONS/DECISION_LOG.md and CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2. DEC-02's remaining Activity/Task hierarchy question is resolved as ordered Activity instances under Lesson, while reusable task/exercise/speaking-task definitions remain separate entities referenced by activities.
+
+New ADRs:
+- ADR-008 — immutable UUIDv7 identity and append-only positive integer revisions; history pins exact (id, revision).
+- ADR-009 — Council of Europe CEFR descriptor metadata, separate seven-competency mappings, explicit acyclic hard/recommended prerequisites.
+- ADR-010 — auditable editorial state machine with per-gate evidence, independent review and fail-closed publication.
+- ADR-011 — W3C PROV-style provenance and per-source/per-asset rights; SPDX where applicable; unknown rights block release.
+- ADR-012 — assessment records reference versioned tasks, competencies, rubrics/evidence and policies only; no thresholds/weights/automatic placement.
+- ADR-013 — BCP 47 localization, deterministic reviewed fallback and separately reviewed language variants.
+- ADR-014 — separate SemVer dimensions, tested app/schema compatibility, JSON Schema 2020-12, signed release manifest and asset SHA-256 integrity.
+
+## Exact current development state
+- Backend completion: **11/50 (22%)**. Page 1 7/8; Page 2 1/8; Page 3 1/9; Page 4 0/9; Page 5 1/8; Page 6 1/8.
+- Last verified completed task remains **Task 25** — approved activity progress summary.
+- Active gate remains **Task 10** — canonical content schema/editorial lifecycle.
+- Task 10 is **BLOCKED** because product-owner direction is recorded but curriculum/English editorial sign-off is still pending. Hindi language review, assessment/teacher-calibration review, legal/licensing per asset and engineering/security pack-manifest review remain separate gates.
+- Do not implement the canonical schema, production import/publish/pack pipeline, diagnostic scoring, CEFR placement, production speech/AI or production Debate/GD on the basis of the product-owner decisions alone.
+- Tasks 11–16 remain dependent on Task 10 and its specialist gates. No task count increased during the decision-recording work.
+
+## CI evidence correction — Task 25
+- Android workflow 47765528827 completed SUCCESS, 74/74 steps, including Gradle debug APK assembly and upload.
+- Artifact speakbuddy-android-debug, ID 16036327732, 59,667,017 bytes, SHA-256 fb995e441f8eb8cfdc5db5f3f2653858260557a7ea080adfb05b82ce63e2b1f7.
+- Backend workflow 47765528865 completed SUCCESS with 41/41 regression suites, Expo Doctor, TypeScript and ESLint.
+- Physical Android install, process restart, TalkBack, 200% font scale, microphone privacy and other device gates remain open.
+
+## Exact next step
+Obtain and record the curriculum/English editorial lead's review of the complete Task 10 decision set. Request focused reviewer feedback on hierarchy, CEFR descriptors, the seven competency mappings, prerequisite relationships, required/optional MVP entities and lifecycle gates. Do not mark the review passed until reviewer identity and evidence are recorded. Then re-evaluate Task 10 and only proceed to Task 11/12 when their dependency and reviewer gates are genuinely closed.
+
+## Verification boundary for this session
+This session created/updated documentation and ADRs only. No application source code or tests were modified, and no new test run is claimed. The previously verified CI evidence above remains valid for the source commit stated.
