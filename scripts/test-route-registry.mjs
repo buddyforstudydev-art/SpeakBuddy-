@@ -17,6 +17,7 @@ const routeFiles = [
   ['/(tabs)/me', 'app/(tabs)/me.tsx', null],
   ['/path', 'app/path.tsx', 'path'],
   ['/plan', 'app/plan.tsx', 'plan'],
+  ['/weekly-review', 'app/weekly-review.tsx', 'weekly-review'],
   ['/lesson/:lessonId', 'app/lesson/[lessonId].tsx', 'lesson/[lessonId]'],
   ['/lesson/player/:lessonId', 'app/lesson/player/[lessonId].tsx', 'lesson/player/[lessonId]'],
   ['/lesson/summary/:lessonId', 'app/lesson/summary/[lessonId].tsx', 'lesson/summary/[lessonId]'],
