@@ -2174,3 +2174,25 @@ No branch switch, merge or deployment without explicit approval.
 - Continue only on `feat/android-frontend-foundation`.
 - Do not implement the canonical content schema until the required approvals are complete.
 - No branch switch, merge or deployment without explicit approval.
+
+
+
+---
+
+# Superseding approval checkpoint — DEC-01 accepted; DEC-02 partially accepted — 7 December 2026
+
+## Recorded user decisions
+- On `feat/android-frontend-foundation`, the product owner explicitly approved **DEC-01**: versioned JSON is the canonical structured interchange and pack-build input; CSV remains an optional flat-table editing aid.
+- DEC-02 remains **PARTIALLY ACCEPTED**: approved hierarchy is Learning Path → CEFR Level → Unit → optional Module → Lesson. Lesson → Activity/Task placement remains OPEN.
+- DEC-03 through DEC-10 remain OPEN. Curriculum/English editorial sign-off remains pending. Do not claim that the canonical content schema is approved.
+
+## Canonical tracker
+- Overall remains **11/50 (22%)**.
+- Page totals remain: Page 1 **7/8**; Page 2 **1/8**; Page 3 **1/9**; Page 4 **0/9**; Page 5 **1/8**; Page 6 **1/8**.
+- Task 10 remains **BLOCKED**. This is a decision-log update only; no task completion count changes.
+- Next, present **DEC-03 — reusable content entity scope** only. Explain the proposed entity groups, recommend an MVP-minimum/optional distinction, and ask one decision question. Continue to include a clear engineering recommendation with each question.
+
+## Branch and implementation constraints
+- Continue only on `feat/android-frontend-foundation`.
+- Do not implement the canonical content schema until the required approvals and curriculum/editorial sign-off are recorded.
+- No branch switch, merge or deployment without explicit approval.
