@@ -186,3 +186,16 @@ The recursive learner-route boundary test checks every non-developer `app/` rout
 The tracker is now **10/50 (20%)**: Page 1 7/8, Page 2 1/8, Page 3 0/9, Page 4 0/9, Page 5 1/8 and Page 6 1/8. Sample learning/vocabulary/practice routes remain previews; speech, assessment, production curriculum, installed content and AI remain gated. Physical device acceptance is still separate.
 
 **Next gate: Task 10 — canonical content schema/editorial lifecycle approval.** Obtain explicit product-owner and curriculum/editorial approval or revisions using `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` before implementation. Continue only on `feat/android-frontend-foundation`; no merge or deployment without explicit approval.
+
+
+## 18. Superseding execution checkpoint — Task 25 TESTED; Task 10 remains approval-gated — 7 December 2026
+
+Task 25 is TESTED at source/CI scope. Added `src/application/progressSummary.ts` to derive a read-only progress summary from the complete local lesson-attempt iterator. It accepts only lesson versions recognised by the existing `isApprovedLessonVersion()` predicate and applies the existing `summarizeLessonActivityCompletion()` rule to required activities. Preview/demo/draft/unknown records do not contribute. Each attempt's required activity instances are counted independently; the metric is not unique content coverage.
+
+The Progress route now displays the approved-activity summary separately from sample preview history. The read model reports attempt lifecycle counts and required activity completion counts/rate; it does not assign skill scores, CEFR levels or mastery. Competency status remains not measured because assessment-quality evidence persistence and approved calibration rules are not yet connected. The projection stores no derived rows and sends no learner data over a network.
+
+Focused suite: `scripts/test-verified-progress-summary.mjs`, registered as `npm run test:verified-progress-summary` and included in the 41-suite consolidated matrix. Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) completed SUCCESS with Expo Doctor, TypeScript, ESLint and **41/41 suites**. Android foundation workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract, Android/web bundle exports and native project generation; debug APK assembly was still in progress when the checkpoint was written.
+
+The tracker is now **11/50 (22%)**: Page 1 7/8, Page 2 1/8, Page 3 1/9, Page 4 0/9, Page 5 1/8 and Page 6 1/8. Physical Android validation remains separate. Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial sign-off; the user's direction to prefer established industry standards is implementation guidance, not an acceptance record for the ten proposed content-schema decisions.
+
+No branch switch, merge or deployment without explicit approval.
