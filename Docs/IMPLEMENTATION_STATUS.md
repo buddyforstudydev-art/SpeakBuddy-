@@ -1298,3 +1298,12 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Latest Android foundation workflow: `47858631787` (run #486, source `3c43d7c74dd3f2bdcd08be5c6709d47ade755681`) — IN PROGRESS at checkpoint.
 - Latest browser UI smoke workflow: `47858631719` (run #124, same source) — IN PROGRESS at checkpoint.
 - Do not close FE-UX-23 or FE-UX-24 until the latest Android and browser workflows pass. FE-UX-24 remains IN PROGRESS; frontend progress remains 0/10 completed. Backend implementation remains paused at 11/50.
+
+
+## FE-UX-23 / FE-UX-24 verified closeout — 7 December 2026
+
+- Marked FE-UX-23 and FE-UX-24 complete after the current Android foundation workflow [47863002782](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002782) completed SUCCESS on commit `471fecb8084e9078bb55c1107f2f967070b2a55d`.
+- Android CI passed TypeScript, ESLint, all registered frontend regression suites, Android/web exports, native project generation, speech-module autolinking, Gradle debug APK assembly and artifact upload.
+- Browser UI smoke/responsive workflow [47863002784](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002784) and backend regression acceptance [47863002987](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47863002987) both completed SUCCESS.
+- APK artifact: `speakbuddy-android-debug` (ID `16080743379`); this is a debug build, not a production release or evidence of physical-device acceptance.
+- Frontend completion is **2/10**; next active workstream is FE-UX-25. Backend remains **11/50 (22%)**, paused. Physical-device checks remain open.
