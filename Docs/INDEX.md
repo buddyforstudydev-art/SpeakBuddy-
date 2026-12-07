@@ -27,6 +27,7 @@
 
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
+- VERIFIED_PROGRESS_SUMMARY.md — versioned local read model for approved lesson activity completion, explicit preview separation and non-proficiency interpretation.
 - AI_HANDOFF.md — instructions and verified next task for the next development session.
 - DECISIONS/ADR-001-android-app-foundation.md — accepted Android framework, navigation and scope decision.
 - DECISIONS/ADR-002-android-speech-capture-spike.md — development-only Android AudioRecord feasibility spike; production speech runtime remains open.
@@ -151,3 +152,9 @@
 - `CONTENT_REQUIREMENTS_RECONCILIATION.md` — SB-TRACE-001 v0.1; 29 requirement rows, eight source authorities and 10 conflict/approval entries. Task09 passed focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398), 28/28.
 - `CONTENT_SCHEMA_APPROVAL_BRIEF.md` — SB-DEC-CONTENT-001 v0.1; 10 proposed schema/editorial decisions prepared for product-owner and curriculum/editorial review. It is NOT an approval record.
 - Tracker: **8/50 (16%)**, Page 1 **7/8**, Page 2 **1/8**. Task10 remains BLOCKED pending explicit sign-off. Broad Android workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) passed 78/78 including APK assembly/upload; physical-device acceptance is still separate.
+
+
+## Backend progress summary — 7 December 2026
+- `VERIFIED_PROGRESS_SUMMARY.md` documents the Task 25 read model and its evidence/approval boundary.
+- Task 25 is TESTED. Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) passed 41/41 suites; Android workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract and bundle exports, with APK assembly still in progress when recorded.
+- Canonical tracker: **11/50 (22%)**; Page 3 **1/9**. Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial sign-off. Physical Android acceptance remains separate.
