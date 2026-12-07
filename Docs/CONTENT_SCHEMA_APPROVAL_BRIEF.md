@@ -86,13 +86,14 @@ Record one outcome for each decision ID in Section 3: **ACCEPT**, **REVISE** (wi
 
 | Decision ID | Status | Recorded outcome | Remaining boundary |
 |---|---|---|---|
+| DEC-01 | **ACCEPTED** | The product owner approved versioned JSON as the canonical structured interchange and pack-build input; CSV may be used as an optional flat-table editing aid. | Engineering design must still define the exact schema/version contract after the remaining approvals. This decision alone does not approve specific record fields or a released pack. |
 | DEC-02 | **PARTIALLY ACCEPTED** | The product owner approved the displayed hierarchy: Learning Path → CEFR Level → Unit → optional Module → Lesson. | The approval did not explicitly confirm whether Activity/Task is a child of Lesson. That relationship remains OPEN. Curriculum/editorial lead sign-off is still pending. |
 
-All other decisions remain OPEN. This partial acceptance does not establish the canonical schema and does not close Task 10.
+DEC-03 through DEC-10 remain OPEN. These partial/individual acceptances do not establish the canonical schema and do not close Task 10.
 
 | Reviewer | Required confirmation | Outcome |
 |---|---|---|
-| Product owner | Product scope, canonical interchange choice, MVP entity scope, pack compatibility boundary and release decision ownership | Partial — DEC-02 hierarchy only; remaining product-owner decisions pending |
+| Product owner | Product scope, canonical interchange choice, MVP entity scope, pack compatibility boundary and release decision ownership | Partial — DEC-01 accepted; DEC-02 hierarchy partially accepted; remaining product-owner decisions pending |
 | Curriculum / English editorial lead | Hierarchy, objective/competency mapping, CEFR metadata, lesson/content entities and review stages | Pending |
 | Hindi language reviewer (where localization fields are included) | Hindi explanation and localization review requirements | Pending |
 | Legal/licensing reviewer | Source/asset rights evidence and commercial redistribution release gate | Pending |
