@@ -31,9 +31,9 @@ test('Today uses local goal data and a preview recommendation without fabricated
 
 test('Path derives lesson availability and rationale from the preview application facade', () => {
   assert.match(pathScreen, /getLearningPathPreview/);
-  assert.match(pathScreen, /lesson\.availability === 'preview-available'/);
+  assert.match(pathScreen, /const available = lesson.availability === 'preview-available'/);
   assert.match(pathScreen, /lesson\.recommendationReason/);
-  assert.match(pathScreen, /CONTENT NOT INCLUDED IN PREVIEW/);
+  assert.match(pathScreen, /CONTENT NOT INCLUDED IN THIS PREVIEW/);
   assert.doesNotMatch(pathScreen, /completed lessons|mastery|CEFR level/i);
 });
 
@@ -41,7 +41,7 @@ test('Plan remains a fixed demonstration outline and displays its boundary note'
   assert.match(plan, /getLearningPlanPreview/);
   assert.match(plan, /plan\.note/);
   assert.match(plan, /FIXED SAMPLE OUTLINE/);
-  assert.match(plan, /Explore all weeks/);
+  assert.match(plan, /Explore your four weeks/);
 });
 
 test('Lesson detail is driven by authored objective, skill and activity metadata', () => {
