@@ -482,3 +482,11 @@ The two routes are text-only UI prototypes. No AI generation, microphone/audio, 
 - [IMPLEMENTED — NOT VERIFIED] Weekly Review reads verified local activity and streak services, handles no-evidence/loading/error states, and offers a temporary reflection-focus choice. It does not fabricate weekly minutes, vocabulary totals, proficiency or adaptive recommendations.
 - Added route `/weekly-review`, route registry coverage, `test:learning-plan-ui` and Android CI step.
 - [IN PROGRESS — CI] Android workflow `47856736091` and browser workflow `47856691419` are pending/running at this checkpoint. FE-UX-23 Android packaging is also pending; the next Android build includes both tasks.
+
+
+## FE-UX-24 verification hardening
+
+
+- Follow-up hardening: week selectors are grouped as accessible tablists, reflection choices as a radiogroup, and `/weekly-review` is included in the safe learner return-path allowlist.
+- Browser E2E smoke now includes `/weekly-review` in the full learner route matrix and exercises week selection, schedule toggles, missed-session rescheduling and weekly reflection selection.
+- Latest Android verification workflow `47857705633` is pending; latest browser smoke workflow `47857698012` is running. FE-UX-24 remains IN PROGRESS until both are checked. The earlier Android run `47856736091` exposed two TypeScript issues; both were corrected in subsequent commits.
