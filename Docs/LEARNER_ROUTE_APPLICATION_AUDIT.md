@@ -3,7 +3,7 @@
 **Date:** 7 December 2026  
 **Branch:** `feat/android-frontend-foundation`  
 **Task:** Task 42 — integrate production local services into learner routes without direct SQL/native access  
-**Status:** Implemented and awaiting CI acceptance
+**Status:** TESTED — CI acceptance passed 7 December 2026
 
 ## 1. Scope and method
 
@@ -64,3 +64,9 @@ The developer storage QA route is intentionally exempt from learner-route restri
 ## 7. Acceptance conclusion
 
 The already implemented learner-owned local services are integrated through application facades in learner routes. The two remaining production-route direct native service calls identified in the audit have been moved behind application services. The only data/native route exceptions are isolated developer QA screens. This does not certify production learning content, assessment, speech/AI, actual pack delivery or physical Android-device behavior.
+
+## 8. Final automated acceptance evidence
+
+- Backend regression workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) completed SUCCESS. Expo Doctor, TypeScript and ESLint passed, and the consolidated backend regression runner reported **40/40 suites passed**.
+- Dedicated local-data boundary workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) completed SUCCESS.
+- The acceptance evidence is source/CI level. It does not replace physical Android-device testing or approve production content, speech, assessment, model or pack assets.
