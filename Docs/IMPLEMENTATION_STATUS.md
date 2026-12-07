@@ -1272,3 +1272,12 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Added `scripts/test-diagnostic-ui-preview.mjs`, `npm run test:diagnostic-ui-preview`, route registration and Android CI execution. The test, Expo configuration, TypeScript and ESLint passed on commit `340f1d5b43363838805f3d56d35bc795dea11fe8` in workflow `47854841639`.
 - Browser UI smoke workflow `47854585526` passed. Android Gradle APK assembly remained in progress at this checkpoint.
 - No backend, database, microphone, audio, speech, assessment or network capability was implemented. FE-UX-23 remains IN PROGRESS; frontend programme remains 0/10 completed.
+
+
+## FE-UX-24 — Learn, Path, Plan and weekly review UI (7 December 2026)
+
+- Reworked the Path and Plan screens for accessible four-week selection and interactive preview states.
+- Added an evidence-aware Weekly Review route that reads the existing verified progress and streak services; reflection selection is temporary presentation state only.
+- Added a weekly check-in entry to the Learn dashboard and a new automated contract test/Android CI step.
+- No backend service, adaptive plan engine, schedule persistence or database change was introduced. FE-UX-24 remains IN PROGRESS pending CI verification.
+- FE-UX-23 remains source/browser verified with Android packaging pending; the next Android build covers both frontend tasks.
