@@ -76,6 +76,24 @@ Persist: task ID, pack ID/version, expected size/hash, byte ranges, last update 
 
 Install only after full digest and schema validation; use a temp location and atomic rename. Preserve a previously installed compatible version until the new version is ready where disk constraints permit.
 
+
+## 3.1 Pack-transfer execution policy — BL-15
+
+**[APPROVED — product-owner design direction; implementation pending]**
+
+- A learner explicitly starts each pack download. No first-launch auto-download, background prefetch or automatic pack updates.
+- Long user-initiated transfers use Android UIDT JobScheduler on API 34+; WorkManager remains for shorter/interruptible work and the below-API-34 compatibility path, subject to the app's minimum SDK and target-SDK service declarations.
+- Require an unmetered network by default. A one-transfer metered-data override requires explicit confirmation of the pack's estimated size.
+- Serialize large pack transfers: one active transfer, remaining items queued.
+- The durable state contract must distinguish QUEUED, DOWNLOADING, PAUSED, VERIFYING, INSTALLING, INSTALLED, FAILED and terminal CANCELLED. Pause preserves only a validated partial file; Cancel removes the partial file and stops the native scheduler job.
+- A transfer record stores pack ID/version, manifest identity, expected bytes/hash, byte offset, ETag/Last-Modified validator when available, scheduler ID, retry count, network mode, state and last safe error category. Pack bytes remain in app-private filesystem staging, not SQLite.
+- Retry only transient faults with a bounded exponential-backoff budget and jitter. Existing one-time integrity retry remains the maximum retry for a completed file with a hash/size mismatch.
+- A transfer is not installed when bytes finish downloading. Verification, compatibility, dependency, rights/release eligibility and atomic installation must all pass first.
+- System interruption/process death is reconciled on next launch. Do not promise completion after force-stop, uninstall, clear-data or OS refusal to run a task.
+- No learner profile, progress, microphone audio or transcript is sent to a pack host.
+
+This section defines execution policy only. It does not freeze the full pack manifest, database schema, HTTP downloader, installer or native Kotlin API. Those remain subject to BL-12–BL-14 and the pack-delivery implementation tasks. See ADR-015.
+
 ## 4. Local domain contracts
 
 The full SQL schema is a separate approved artifact. The following conceptual shapes are proposed; they are not approved DDL.
