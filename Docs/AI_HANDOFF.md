@@ -2371,3 +2371,35 @@ Start with **FE-UX-23 — First-launch and diagnostic experience**. Preserve exi
 ## Verification boundary
 This checkpoint established the frontend-first programme and synchronized documentation. It did not implement a new learner-facing feature. Frontend implementation progress remains 0/10; backend tracker remains 11/50 (22%).
 undefined
+
+---
+
+# Superseding handoff — FE-UX-24 implementation in progress — 7 December 2026
+
+## Active programme
+- Repository: `buddyforstudydev-art/SpeakBuddy-`; continue only on `feat/android-frontend-foundation`.
+- Product-owner direction remains: finish the complete original MVP UI/UX and frontend before resuming remaining backend implementation.
+- Frontend tracker: `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md`; progress remains 0/10 completed.
+- Backend tracker remains 11/50 (22%) and is paused as the active queue.
+
+## FE-UX-23 carry-over
+- Development-only diagnostic UI route `/dev/diagnostic-preview` and contract test are implemented.
+- TypeScript, ESLint, route registry and diagnostic UI contract test passed on source commit `340f1d5b43363838805f3d56d35bc795dea11fe8`.
+- Browser UI smoke `47854585526` passed. Android APK assembly in workflow `47854841639` was still running at last check; the latest Android workflow should verify this task together with FE-UX-24.
+
+## FE-UX-24 current implementation
+- Learn dashboard includes weekly review entry and retains daily goal, resumable sample lesson and sample recommendation labels.
+- Learning Path has accessible four-week tabs, per-lesson rationale and content-availability states.
+- Plan overview has four-week navigation, saved daily-goal read/edit navigation, seven-day schedule preview and missed-session/reschedule states. All schedule changes are temporary UI state and are not persisted.
+- Added `app/weekly-review.tsx`: reads verified local activity and streak summaries; shows no-approved-evidence/measured states; allows temporary reflection focus selection. No fabricated weekly minutes, vocabulary totals, proficiency score or adaptive plan claim.
+- Added root stack and route-registry entry, `scripts/test-learning-plan-ui.mjs`, package script `test:learning-plan-ui` and Android CI step.
+
+## CI at checkpoint
+- Android workflow `47856736091` was queued/pending at the time of documentation update.
+- Browser UI smoke workflow `47856691419` was in progress against the previous app-source checkpoint.
+- Check both workflow results and correct any test/type/accessibility issues before closing FE-UX-24. Android run `47856736091` should include FE-UX-23 and FE-UX-24 source changes.
+
+## Guardrails and next action
+- Keep all sample curriculum, plan, schedule and reflection states explicitly preview-only until the approved learning-plan service and persistence contracts are connected later.
+- Do not implement backend, adaptive planning, reminder scheduling, remote APIs or database changes during this phase.
+- Next: inspect Android and browser CI for the latest source commit, fix failures, synchronize all trackers, then move to FE-UX-25 (complete lesson player UI).
