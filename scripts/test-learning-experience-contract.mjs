@@ -53,6 +53,18 @@ test('Lesson detail is driven by authored objective, skill and activity metadata
   assert.match(detail, /No microphone, audio playback, speech scoring or AI responses/);
 });
 
+test('Lesson player exposes explicit pause, resume and confirmed exit states', () => {
+  assert.match(player, /Pause preview/);
+  assert.match(player, /setIsPaused\(true\)/);
+  assert.match(player, /Preview paused/);
+  assert.match(player, /Resume preview/);
+  assert.match(player, /setIsPaused\(false\)/);
+  assert.match(player, /Leave this sample lesson\?/);
+  assert.match(player, /Keep learning/);
+  assert.match(player, /Save and exit/);
+  assert.match(player, /Your typed response and selected answer are not saved/);
+});
+
 test('Lesson player retains temporary deterministic interactions and no real speech controls', () => {
   assert.match(player, /openLessonPreviewAttempt/);
   assert.match(player, /completeLessonPreviewActivity/);
