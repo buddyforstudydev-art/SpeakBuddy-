@@ -1281,3 +1281,11 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Added a weekly check-in entry to the Learn dashboard and a new automated contract test/Android CI step.
 - No backend service, adaptive plan engine, schedule persistence or database change was introduced. FE-UX-24 remains IN PROGRESS pending CI verification.
 - FE-UX-23 remains source/browser verified with Android packaging pending; the next Android build covers both frontend tasks.
+
+
+## FE-UX-24 verification hardening
+
+
+- Follow-up hardening: week selectors are grouped as accessible tablists, reflection choices as a radiogroup, and `/weekly-review` is included in the safe learner return-path allowlist.
+- Browser E2E smoke now includes `/weekly-review` in the full learner route matrix and exercises week selection, schedule toggles, missed-session rescheduling and weekly reflection selection.
+- Latest Android verification workflow `47857705633` is pending; latest browser smoke workflow `47857698012` is running. FE-UX-24 remains IN PROGRESS until both are checked. The earlier Android run `47856736091` exposed two TypeScript issues; both were corrected in subsequent commits.
