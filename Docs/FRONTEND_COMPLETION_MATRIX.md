@@ -462,3 +462,13 @@ The two routes are text-only UI prototypes. No AI generation, microphone/audio, 
 - Each route/viewport check ran axe WCAG 2.2 A/AA, horizontal document/body overflow checks and runtime-error detection. Existing onboarding/profile/appearance/Grammar/Debate/GD interactive tests remain in the same workflow. No axe rules were disabled and no UI defect was reproduced in this matrix.
 - Screenshot artifact `speakbuddy-web-ui-smoke`, ID `15997474099`, 2,756,600 bytes, SHA-256 `6c523028329f6d022de0e8303c08cafc0cbea2c6da2c8618a9facd0e89ea4b86`, expires 13 December 2026 16:31:36 UTC.
 - [DEFERRED — DEVICE] This remains browser viewport coverage only. AND-01–AND-23 physical Android, TalkBack, 200% font scale, split-screen/foldable, keyboard and lifecycle acceptance remain open.
+
+
+## FE-UX-23 — Diagnostic UI state preview — 7 December 2026
+
+- Added the development-only route `/dev/diagnostic-preview` for the complete diagnostic interface states. It is hidden outside development builds and redirects to Welcome if opened in a non-development build.
+- Main diagnostic page exposes a development-only link to the preview and retains the current learner-facing unavailable/continue-without-assessment behavior.
+- Preview states: intro, permission explanation/granted/denied, five task screens (personal response, read aloud, listening response, description and follow-up), simulated recording, unclear recognition/retry, insufficient evidence and illustrative result.
+- The preview uses component state and fixed example strings only. It does not invoke Android permission APIs, PCM capture, SQLite, learner-profile services, speech recognition, scoring, or network calls.
+- [TESTED] New `test:diagnostic-ui-preview` contract suite, route registry, TypeScript and ESLint passed on commit `340f1d5b43363838805f3d56d35bc795dea11fe8` in Android workflow `47854841639`. Browser UI smoke workflow `47854585526` passed on the same app-source checkpoint.
+- [IN PROGRESS] Android Gradle debug APK assembly in workflow `47854841639`; FE-UX-23 remains open until packaging completes.
