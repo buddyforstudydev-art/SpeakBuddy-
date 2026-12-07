@@ -126,3 +126,11 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 2026-12-07 | 09 — Content requirements reconciliation | TESTED | `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md`; traceability test `scripts/test-content-requirements-reconciliation.mjs`; focused workflow `47692959398` SUCCESS, 28/28 steps; broader Android workflow `47692959375` SUCCESS, 78/78 including debug APK assembly/upload |
 | 2026-12-07 | 46 — Domain, repository, migration and application integration regression matrix | TESTED | `scripts/test-backend-regression.mjs` / `npm run test:backend-regression`; 38/38 registered suites passed in workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014), including Expo Doctor, TypeScript and ESLint |
 | 2026-12-07 | 42 — Learner-route application-service integration and native boundary enforcement | TESTED | `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`; route-boundary and notification-navigation regression suites; workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) SUCCESS, 40/40 suites with Expo Doctor, TypeScript and ESLint; local-data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) SUCCESS |
+
+
+## Latest completion record — Task 25 — 7 December 2026
+
+- Task 25 is **TESTED**. The versioned local progress summary is documented in `Docs/VERIFIED_PROGRESS_SUMMARY.md`.
+- Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) passed Expo Doctor, TypeScript, ESLint and **41/41 regression suites**.
+- Android foundation workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract and Android/web JavaScript bundle exports. APK assembly was still running when this record was written; no APK artifact or physical-device result is claimed.
+- Overall progress is **11/50 (22%)**; Page 3 is **1/9**. Task 10 remains BLOCKED pending product-owner and curriculum/editorial approval. Task 02 remains DEFERRED pending Android device migration/restart validation.
