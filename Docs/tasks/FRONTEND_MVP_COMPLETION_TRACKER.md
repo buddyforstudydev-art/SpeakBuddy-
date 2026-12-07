@@ -172,3 +172,8 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - [IN PROGRESS — CI] Android workflow `47856736091` is queued at the time of this checkpoint. Browser smoke and responsive workflow `47856691419` is running against the previous source checkpoint; final results must be checked before closing FE-UX-24.
 - FE-UX-23 Android packaging remains pending from workflow `47854841639`; the new Android run includes both FE-UX-23 and FE-UX-24 source changes. Do not mark either task complete until its verification gates are satisfied.
 - No backend, adaptive-plan engine, schedule persistence, remote service or new database work was added.
+
+
+- Follow-up hardening: week selectors are grouped as accessible tablists, reflection choices as a radiogroup, and `/weekly-review` is included in the safe learner return-path allowlist.
+- Browser E2E smoke now includes `/weekly-review` in the full learner route matrix and exercises week selection, schedule toggles, missed-session rescheduling and weekly reflection selection.
+- Latest Android verification workflow `47857705633` is pending; latest browser smoke workflow `47857698012` is running. FE-UX-24 remains IN PROGRESS until both are checked. The earlier Android run `47856736091` exposed two TypeScript issues; both were corrected in subsequent commits.
