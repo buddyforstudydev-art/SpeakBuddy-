@@ -1,7 +1,7 @@
 # SpeakBuddy Documentation Index
 
 **Branch context:** `feat/android-frontend-foundation`  
-**Last updated:** 6 December 2026
+**Last updated:** 7 December 2026
 
 This index lists the product, architecture, engineering, QA and development-continuity documents currently used by the SpeakBuddy Android-first application.
 
@@ -37,6 +37,8 @@ This index lists the product, architecture, engineering, QA and development-cont
 ## Architecture decisions
 
 - [Architecture Decision Records](DECISIONS/) — accepted architecture decisions, including Android app foundation and native speech-capture feasibility.
+- [Decision Log](DECISIONS/DECISION_LOG.md) — product-owner decisions DEC-01–DEC-10 and outstanding specialist-review gates.
+- ADR-008–ADR-014 — immutable content identity/revisions, CEFR/competencies/prerequisites, editorial lifecycle, provenance/rights, assessment metadata, BCP 47 localization and pack compatibility.
 
 ## Development boundaries
 
@@ -48,3 +50,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 - Preserve [SOURCE], [APPROVED], [PROPOSED], [OPEN], [IMPLEMENTED], [TESTED], [M], [2] and [3] labels in specifications and tracking documents.
 
 - Latest browser responsive acceptance: FE-UX-21 / BL-52 passed workflow [47673221408](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408), covering all 25 learner routes at 360×800, 390×844, 768×1024 and 1280×900 (100 route/viewport combinations; axe WCAG 2.2 A/AA, runtime and overflow). Artifact 15997474099. The Android retry for the test-only commit is still assembling APK; the previous APK remains valid for unchanged application source.
+
+## Content schema decision closeout — 7 December 2026
+
+The product owner has accepted the recommended design direction for DEC-01–DEC-10. This does not close Task 10: curriculum/English editorial sign-off remains pending, as do applicable Hindi language, assessment-calibration, per-asset legal/licensing and engineering/security reviews. No canonical content schema or production pack pipeline is implemented by the decision records alone. See CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2 and DECISIONS/DECISION_LOG.md.
