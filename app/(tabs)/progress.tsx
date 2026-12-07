@@ -11,6 +11,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
+import { getVerifiedProgressSummary } from '@/application/progressSummary';
 import { getPracticeStreakSnapshot, claimWeeklyStreakRestDay } from '@/application/streaks';
 import { getLessonPreviewHistory, type LessonPreviewHistoryItem } from '@/application/lessonAttempt';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
@@ -52,11 +53,14 @@ export default function ProgressScreen() {
   const { colors } = useSpeakBuddyTheme();
   const overview = getProgressOverviewPreview();
   const loadHistory = useCallback(() => getLessonPreviewHistory(8), []);
+  const loadVerifiedProgress = useCallback(() => getVerifiedProgressSummary(), []);
+  const verifiedProgress = useAsyncResource(loadVerifiedProgress);
   const history = useAsyncResource(loadHistory);
   const loadStreak = useCallback(() => getPracticeStreakSnapshot(), []);
   const streak = useAsyncResource(loadStreak);
   const retryHistory = history.retry;
   const retryStreak = streak.retry;
+  const retryVerifiedProgress = verifiedProgress.retry;
   const [restDayBusy, setRestDayBusy] = useState(false);
   const [restDayError, setRestDayError] = useState<string | null>(null);
   const handleUseRestDay = useCallback(async () => {
@@ -78,6 +82,8 @@ export default function ProgressScreen() {
   const historyError = history.state.status === 'error' ? history.state.error : undefined;
   const historyIsCorrupt = historyError?.code === 'DATABASE_CORRUPT';
   const historyCanRetry = shouldOfferAsyncResourceRetry(historyError);
+  const verifiedProgressError = verifiedProgress.state.status === 'error' ? verifiedProgress.state.error : undefined;
+  const verifiedProgressCanRetry = shouldOfferAsyncResourceRetry(verifiedProgressError);
   const streakError = streak.state.status === 'error' ? streak.state.error : undefined;
   const streakCanRetry = shouldOfferAsyncResourceRetry(streakError);
 
@@ -88,7 +94,8 @@ export default function ProgressScreen() {
     }
     retryHistory();
     retryStreak();
-  }, [retryHistory, retryStreak]));
+    retryVerifiedProgress();
+  }, [retryHistory, retryStreak, retryVerifiedProgress]));
 
   return (
     <Screen>
@@ -104,6 +111,42 @@ export default function ProgressScreen() {
           <AppText variant="h3">Evidence before scores</AppText>
         </View>
         <AppText variant="bodySmall" muted>{overview.note}</AppText>
+      </GlassCard>
+
+      <GlassCard variant="soft" style={styles.streakCard}>
+        <View style={styles.noteHeader}>
+          <Ionicons name="checkmark-done-circle-outline" size={19} color={colors.info} />
+          <AppText variant="h3">Verified lesson activity</AppText>
+        </View>
+        {verifiedProgress.state.status === 'loading' ? (
+          <StatePanel state="loading" title="Loading verified activity" description="Reading approved lesson records stored on this device." />
+        ) : null}
+        {verifiedProgress.state.status === 'error' ? (
+          <StatePanel
+            state="error"
+            title="Verified activity is unavailable"
+            description="SpeakBuddy could not read the complete approved lesson history. No partial progress summary has been shown."
+            {...(verifiedProgressCanRetry ? { actionLabel: 'Retry', onAction: verifiedProgress.retry } : {})}
+          />
+        ) : null}
+        {verifiedProgress.state.status === 'success' && verifiedProgress.state.value.status === 'no_approved_activity' ? (
+          <AppText variant="bodySmall" muted>
+            No approved lesson activity has been recorded yet. Sample previews appear separately below and do not count as verified progress.
+          </AppText>
+        ) : null}
+        {verifiedProgress.state.status === 'success' && verifiedProgress.state.value.status === 'measured' ? (
+          <>
+            <AppText variant="h2">
+              {verifiedProgress.state.value.completedRequiredActivityCount + ' of ' + verifiedProgress.state.value.assignedRequiredActivityCount + ' required activities'}
+            </AppText>
+            <AppText variant="bodySmall" muted>
+              {Math.round(verifiedProgress.state.value.activityCompletionPercentage ?? 0) + '% activity completion · ' + verifiedProgress.state.value.completedLessonAttemptCount + ' completed lesson attempts'}
+            </AppText>
+            <AppText variant="caption" muted>
+              This measures lesson activity only. Skill proficiency, CEFR level and mastery remain not measured.
+            </AppText>
+          </>
+        ) : null}
       </GlassCard>
 
       <GlassCard variant="soft" style={styles.streakCard}>
