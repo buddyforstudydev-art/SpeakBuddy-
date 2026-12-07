@@ -21,7 +21,7 @@ Expose one application-facing transfer contract; select the native scheduler beh
 |---|---|
 | User starts a long-running pack download on API 34+ | Prefer a JobScheduler User-Initiated Data Transfer (UIDT) job. Start it while the app is visible, provide estimated payload bytes when known, and publish a user-visible progress notification. |
 | Short/interruptible or deferrable background work | Use WorkManager with explicit constraints and unique work identity. Do not use UIDT for routine short tasks. |
-| Long user-started transfer on API 23–33 | Use a WorkManager long-running worker with foreground notification and the correct foreground-service type/permissions for the app's target SDK. Keep interruption, cancellation and bounded recovery explicit. |
+| Long user-started transfer on below API 34 (within the app's declared minimum supported SDK) | Use a WorkManager long-running worker with foreground notification and the correct foreground-service type/permissions for the app's target SDK. Keep interruption, cancellation and bounded recovery explicit. |
 | Hashing, manifest validation, atomic registration and cleanup | Run locally, off the UI thread, with bounded resource usage. No network scheduler is needed. |
 
 The adapter must not select an API solely from a fixed Android version constant. It must check runtime SDK level, app target SDK, required permissions/service declarations, transfer size/duration and current platform restrictions. The exact minimum supported Android API and target-SDK compatibility matrix must be verified during implementation.
@@ -89,7 +89,7 @@ Never persist credentials in transfer metadata. Do not treat a byte offset alone
 
 ## Required implementation tests (future BL-14 / pack-delivery work)
 
-1. API-level adapter selection: API 23–33 WorkManager fallback; API 34+ UIDT for long user-initiated transfer; short/interruptible work uses WorkManager.
+1. API-level adapter selection: below API 34 (within the app's declared minimum supported SDK) WorkManager fallback; API 34+ UIDT for long user-initiated transfer; short/interruptible work uses WorkManager.
 2. UIDT is scheduled only from a visible/user-initiated flow and publishes a notification with progress and cancellation.
 3. WorkManager constraints enforce unmetered-by-default and unique-work/idempotent queue behavior.
 4. Explicit per-download metered-data override is persisted for only that transfer.
