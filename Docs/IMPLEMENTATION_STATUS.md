@@ -1208,3 +1208,22 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Task 25 is TESTED at source/CI scope. Physical Android installation, process-restart and accessibility acceptance remain separate.
 - Tracker advanced from **10/50 (20%) to 11/50 (22%)**. Page 3 advanced from **0/9 to 1/9**.
 
+
+
+---
+
+## Content architecture decision closeout — 7 December 2026
+
+- The product owner directed that the recommended production-grade baseline be applied to all remaining content decisions.
+- DEC-01–DEC-10 are recorded in Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2 and Docs/DECISIONS/DECISION_LOG.md. DEC-02's Activity/Task hierarchy is resolved as ordered Activity instances under Lesson, with reusable task definitions referenced by activities.
+- ADR-008–ADR-014 document UUIDv7 identity and immutable record revisions; Council of Europe CEFR descriptors, separate competencies and acyclic prerequisites; auditable editorial release gates; W3C PROV-style provenance and rights; assessment metadata boundaries; BCP 47 localization; and SemVer/JSON Schema/signed-manifest compatibility.
+- **Task 10 remains BLOCKED** pending curriculum/English editorial sign-off. Hindi language review, assessment calibration, per-asset legal/licensing and engineering/security manifest review remain separate gates.
+- No canonical content-schema implementation, production import/publish/pack-delivery code, assessment scoring, placement or speech AI was introduced. Overall backend tracker remains **11/50 (22%)**.
+
+## Task 25 Android artifact verification correction — 7 December 2026
+
+- The contemporaneous Task 25 note above reported Android APK assembly as still running. The workflow later completed successfully.
+- Android workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) completed SUCCESS across all 74 steps, including Gradle APK assembly and artifact upload.
+- Artifact speakbuddy-android-debug: ID 16036327732, 59,667,017 bytes, SHA-256 fb995e441f8eb8cfdc5db5f3f2653858260557a7ea080adfb05b82ce63e2b1f7.
+- Backend regression workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) completed SUCCESS with Expo Doctor, TypeScript, ESLint and 41/41 regression suites.
+- This closes the CI packaging evidence gap only; physical Android device acceptance remains separate.
