@@ -1779,3 +1779,51 @@ No canonical schema implementation, production content import, publishing, downl
 ### Corrected Task 25 CI evidence
 
 Android workflow 47765528827 later completed SUCCESS (74/74 steps), including Gradle APK assembly and upload. Artifact speakbuddy-android-debug, ID 16036327732, size 59,667,017 bytes, SHA-256 fb995e441f8eb8cfdc5db5f3f2653858260557a7ea080adfb05b82ce63e2b1f7. Backend workflow 47765528865 passed 41/41 regression suites, Expo Doctor, TypeScript and ESLint. Physical Android acceptance remains deferred.
+
+
+---
+
+## Task 10 — curriculum and English editorial review preparation — 7 December 2026
+
+**Task status:** BLOCKED — product-owner design decisions recorded; curriculum/English editorial sign-off pending.  
+**Review packet:** Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md  
+**Canonical counter:** Docs/tasks/50-task-backend-completion-tracker.md  
+**Overall backend completion:** 11/50 (22%).
+
+### Ordered checklist
+
+1. [IMPLEMENTED — NOT VERIFIED] Inspect Learning System, Curriculum, Diagnostic and Educational Content Library specifications against the accepted decision baseline.
+2. [IMPLEMENTED — NOT VERIFIED] Identify the Module/Unit hierarchy conflict and document the approved direction: Unit → optional Module → Lesson.
+3. [IMPLEMENTED — NOT VERIFIED] Prepare CEFR descriptor, seven-competency, prerequisite and learner-population review questions.
+4. [IMPLEMENTED — NOT VERIFIED] Prepare MVP entity scope and distinguish word-level pronunciation needs from advanced/phoneme-level structures.
+5. [IMPLEMENTED — NOT VERIFIED] Prepare editorial lifecycle, independent review and reviewer-evidence questions.
+6. [IMPLEMENTED — NOT VERIFIED] Create the R1–R8 reviewer response table, exclusions and identity/sign-off record.
+7. [IMPLEMENTED — NOT VERIFIED] Synchronize approval brief, decision log, implementation status, changelog, documentation index, tracker and AI handoff.
+8. [NOT STARTED] Obtain a qualified curriculum/English editorial reviewer and record name, role/qualifications and review date.
+9. [NOT STARTED] Collect explicit ACCEPT / REVISE / REJECT / NOT APPLICABLE outcomes for R1–R8 with rationale and evidence.
+10. [NOT STARTED] Resolve reviewer revisions in relevant source specifications and ADRs; preserve unrelated OPEN/PROPOSED items.
+11. [NOT STARTED] Record traceable reviewer sign-off and re-evaluate Task 10 exit criteria.
+12. [BLOCKED] Only after specialist gates close, proceed to final canonical schema design/implementation and reconcile Tasks 11–16 dependencies.
+
+### Acceptance criteria
+
+- Reviewer identity and appropriate expertise are recorded.
+- All R1–R8 have outcomes and rationale/evidence.
+- Hierarchy and Activity/Task semantics are resolved consistently across source documents.
+- CEFR descriptor edition/scales and adaptation method are explicit.
+- Seven competency definitions are accepted or revised without claiming they are the official CEFR taxonomy.
+- Prerequisites distinguish recommended sequencing from enforced eligibility.
+- Required/optional/deferred MVP entities are confirmed.
+- Editorial gate definitions, evidence and independent review responsibilities are accepted or revised.
+- Assessment calibration, Hindi-language and per-asset legal/licensing remain separate gates.
+- No canonical schema or production content pipeline is implemented before required approvals.
+
+### Blockers and next exact action
+
+- [BLOCKED] No qualified curriculum/English editorial reviewer has supplied a response in the repository.
+- [BLOCKED] No reviewer identity, evidence, R1–R8 outcome or sign-off is recorded.
+- Next action: obtain reviewer response against Docs/CURRICULUM_EDITORIAL_REVIEW_PACKET.md. Do not mark specialist review TESTED or Task 10 complete before that evidence exists.
+
+### Verification boundary
+
+This checkpoint is documentation-only. No application source, validators, production content corpus or automated tests were changed or run. Packet preparation is IMPLEMENTED — NOT VERIFIED; external review has not been verified.
