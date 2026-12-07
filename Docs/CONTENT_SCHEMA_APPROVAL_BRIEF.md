@@ -82,9 +82,17 @@ This decision must not silently approve:
 
 Record one outcome for each decision ID in Section 3: **ACCEPT**, **REVISE** (with replacement wording), or **REJECT**. Unanswered decisions remain OPEN; silence does not count as approval.
 
+### Product-owner decision log (7 December 2026)
+
+| Decision ID | Status | Recorded outcome | Remaining boundary |
+|---|---|---|---|
+| DEC-02 | **PARTIALLY ACCEPTED** | The product owner approved the displayed hierarchy: Learning Path → CEFR Level → Unit → optional Module → Lesson. | The approval did not explicitly confirm whether Activity/Task is a child of Lesson. That relationship remains OPEN. Curriculum/editorial lead sign-off is still pending. |
+
+All other decisions remain OPEN. This partial acceptance does not establish the canonical schema and does not close Task 10.
+
 | Reviewer | Required confirmation | Outcome |
 |---|---|---|
-| Product owner | Product scope, canonical interchange choice, MVP entity scope, pack compatibility boundary and release decision ownership | Pending |
+| Product owner | Product scope, canonical interchange choice, MVP entity scope, pack compatibility boundary and release decision ownership | Partial — DEC-02 hierarchy only; remaining product-owner decisions pending |
 | Curriculum / English editorial lead | Hierarchy, objective/competency mapping, CEFR metadata, lesson/content entities and review stages | Pending |
 | Hindi language reviewer (where localization fields are included) | Hindi explanation and localization review requirements | Pending |
 | Legal/licensing reviewer | Source/asset rights evidence and commercial redistribution release gate | Pending |
