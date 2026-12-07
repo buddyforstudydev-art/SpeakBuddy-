@@ -101,6 +101,8 @@ jobs:
 
       - name: First-launch and onboarding UI contract regression tests
         run: npm run test:first-launch-experience-contract
+      - name: Diagnostic UI preview state contract tests
+        run: npm run test:diagnostic-ui-preview
 
       - name: Android hardware-Back navigation contract tests
         run: npm run test:android-back-navigation
