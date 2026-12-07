@@ -16,7 +16,7 @@ export type VerifiedProgressSummary = Readonly<{
   pendingRequiredActivityCount: number;
   activityCompletionRate: number | null;
   activityCompletionPercentage: number | null;
-  latestApprovedActivityAt: string | null;
+  latestApprovedAttemptEventAt: string | null;
   competencyStatus: 'not_measured';
   explanation: string;
 }>;
@@ -40,7 +40,7 @@ export async function buildVerifiedProgressSummary(
   let assignedRequiredActivityCount = 0;
   let completedRequiredActivityCount = 0;
   let pendingRequiredActivityCount = 0;
-  let latestApprovedActivityAt: string | null = null;
+  let latestApprovedAttemptEventAt: string | null = null;
 
   for await (const attempt of attempts) {
     if (!isApprovedLessonVersion(attempt.lessonVersion)) continue;
@@ -84,10 +84,10 @@ export async function buildVerifiedProgressSummary(
       throw new Error('Approved lesson activity contains an invalid event timestamp.');
     }
     if (
-      latestApprovedActivityAt === null ||
-      lastEventTimestamp > Date.parse(latestApprovedActivityAt)
+      latestApprovedAttemptEventAt === null ||
+      lastEventTimestamp > Date.parse(latestApprovedAttemptEventAt)
     ) {
-      latestApprovedActivityAt = new Date(lastEventTimestamp).toISOString();
+      latestApprovedAttemptEventAt = new Date(lastEventTimestamp).toISOString();
     }
   }
 
@@ -111,7 +111,7 @@ export async function buildVerifiedProgressSummary(
     activityCompletionPercentage: activityCompletionRate === null
       ? null
       : activityCompletionRate * 100,
-    latestApprovedActivityAt,
+    latestApprovedAttemptEventAt,
     competencyStatus: 'not_measured',
     explanation: 'Activity completion reflects required activities in approved lessons only. It is not a skill score, CEFR estimate or proof of mastery.',
   };
