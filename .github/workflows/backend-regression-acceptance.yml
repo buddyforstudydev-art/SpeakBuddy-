@@ -6,6 +6,7 @@ on:
       - feat/android-frontend-foundation
     paths:
       - "src/**"
+      - "app/(tabs)/progress.tsx"
       - "scripts/test-*.mjs"
       - "package.json"
       - "package-lock.json"
