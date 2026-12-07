@@ -40,6 +40,7 @@ const routeFiles = [
   ['/packs', 'app/packs/index.tsx', 'packs/index'],
   ['/dev/native-storage-check', 'app/dev/native-storage-check.tsx', 'dev/native-storage-check'],
   ['/dev/speech-capture-check', 'app/dev/speech-capture-check.tsx', 'dev/speech-capture-check'],
+  ['/dev/diagnostic-preview', 'app/dev/diagnostic-preview.tsx', 'dev/diagnostic-preview'],
 ];
 
 const rootLayout = readFileSync(new URL('../app/_layout.tsx', import.meta.url), 'utf8');
