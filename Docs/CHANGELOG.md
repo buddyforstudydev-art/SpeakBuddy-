@@ -498,3 +498,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Task09 requirements reconciliation passed: focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398), 28/28 steps. Broader Android foundation workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) passed 78/78, including debug APK assembly and upload.
 - Closed Task09 as TESTED; tracker advanced from **7/50 to 8/50 (16%)**, Page 2 is **1/8**.
 - Prepared `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` with 10 proposed decisions, source conflicts, MVP schema boundaries and required reviewer sign-off. Task10 remains BLOCKED; no canonical schema or editorial lifecycle has been approved or implemented.
+
+## 2026-12-07 — Task 46 verified: consolidated backend regression acceptance
+
+- Added `scripts/test-backend-regression.mjs` and `npm run test:backend-regression`, consolidating 38 deterministic suites across domain rules, structural content validators, repositories, SQLite migrations/lifecycle and application integration.
+- The runner validates its suite registration (no missing or duplicate files), executes suites independently, records every failure and returns a failing process status if any suite fails.
+- Added `.github/workflows/backend-regression-acceptance.yml` with Expo Doctor, TypeScript, ESLint and the full regression matrix.
+- Workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014) completed SUCCESS; all 38 registered suites passed.
+- Coverage includes event idempotency, transaction rollback, injected failure/recovery paths, migration upgrade/rollback, bounded export/read behavior, corrupt-row handling and application error/boundary checks.
+- The content validator tests remain implementation-contract tests only; no canonical schema, production curriculum, content rights or AI model was approved.
+- Task 46 is TESTED. Tracker advanced to **9/50 (18%)**; Page 6 is **1/8**.
