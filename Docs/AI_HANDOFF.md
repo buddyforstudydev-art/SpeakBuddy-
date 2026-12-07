@@ -2370,3 +2370,4 @@ Start with **FE-UX-23 — First-launch and diagnostic experience**. Preserve exi
 
 ## Verification boundary
 This checkpoint established the frontend-first programme and synchronized documentation. It did not implement a new learner-facing feature. Frontend implementation progress remains 0/10; backend tracker remains 11/50 (22%).
+undefined
