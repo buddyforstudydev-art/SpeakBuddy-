@@ -34,7 +34,7 @@ export default function LearningPathScreen() {
         description="This is demonstration content, not a plan generated from your speaking assessment. No CEFR level or lesson completion is inferred here."
       />
 
-      <View style={styles.weekPicker}>
+      <View accessibilityRole="tablist" accessibilityLabel="Learning path weeks" style={styles.weekPicker}>
         {weeks.map((item) => {
           const selected = item.number === selectedWeek;
           return (
