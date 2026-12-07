@@ -68,6 +68,7 @@ test('only known same-app learner destinations can be resumed after setup', () =
   assert.equal(normalizeLearnerReturnPath('/lesson/player/first-lesson'), '/lesson/player/first-lesson');
   assert.equal(normalizeLearnerReturnPath('/progress/skill/speaking'), '/progress/skill/speaking');
   assert.equal(normalizeLearnerReturnPath('/profile/edit'), '/profile/edit');
+  assert.equal(normalizeLearnerReturnPath('/weekly-review'), '/weekly-review');
   assert.equal(normalizeLearnerReturnPath('/practice'), '/(tabs)/practice');
   for (const unsafe of [
     'https://example.com',
