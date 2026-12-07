@@ -55,7 +55,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 18 | Connect Learn/Today and Path to real local curriculum data | **BLOCKED** | Replace fixed demo data only when approved content is installed |
 | 19 | Connect lesson detail and activity definitions to validated content | **BLOCKED** | Real versioned lesson definitions; preserve attempt compatibility |
 | 20 | Connect Grammar, Listening and Practice libraries to reviewed content | **BLOCKED** | Reviewed content/audio and rights; keep unavailable states honest |
-| 21 | Complete production lesson activity adapters and completion semantics | **NOT STARTED** | Deterministic validation, idempotency and evidence rules; do not treat demo responses as mastery |
+| 21 | Complete production lesson activity adapters and completion semantics | **BLOCKED** | Depends on approved activity/content definitions and evidence contracts (Tasks 10–13, 19 and 28). Current `lessonAttempt.ts` and `lessonPreviewSession.ts` are explicitly preview/demo adapters; do not promote sample answer checks into production or infer mastery. Existing generic lifecycle idempotency is already tested. |
 | 22 | Implement approved diagnostic evidence collection and placement evaluation (BE-05) | **BLOCKED** | Requires approved rubric, confidence policy, calibration evidence and validated speech recognition |
 | 23 | Implement explainable four-week plan generation (BE-06) | **BLOCKED** | Requires approved curriculum mapping and valid placement evidence |
 | 24 | Implement deterministic, evidence-based plan adaptation and replanning | **BLOCKED** | Requires approved adaptation rules, safeguards and regression fixtures |
@@ -84,7 +84,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 37 | Implement safe static manifest retrieval and validation | **BLOCKED** | Reject malformed, stale, incompatible or untrusted manifests |
 | 38 | Implement resumable foreground downloads with bounded retries | **DEFERRED** | Requires approved real host/artifacts; validate HTTP Range, redirects and process restart |
 | 39 | Verify SHA-256 integrity and atomic pack installation/recovery | **BLOCKED** | No asset becomes available before complete verification and atomic install |
-| 40 | Implement pack storage quotas, cleanup and safe uninstall semantics | **NOT STARTED** | Learner progress must remain separate from removable content assets |
+| 40 | Implement pack storage quotas, cleanup and safe uninstall semantics | **BLOCKED** | Depends on the pack manifest, verified installation and storage model (Tasks 36–39). No production pack installation/storage lifecycle exists to apply quota or uninstall rules against yet; learner progress must remain separate from removable assets. |
 | 41 | Replace demo repositories one approved content source at a time | **BLOCKED** | Requires validated installed packs; preserve truthful preview/unavailable labels until then |
 | 42 | Integrate production local services into learner routes without direct SQL/native access | **TESTED** | Learner route audit `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`; root notification response handling and reminder system-settings access moved behind application use cases; recursive learner-route boundary scan; notification lifecycle tests. Backend acceptance workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) passed Expo Doctor, TypeScript, ESLint and 40/40 suites; local-data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) SUCCESS. |
 
@@ -94,7 +94,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 |---:|---|---|---|
 | 43 | Complete Android database migration, restart and recovery acceptance | **DEFERRED** | Emulator/physical-device evidence; separate from CI migration tests |
 | 44 | Complete Android microphone, permission, interruption and audio privacy acceptance | **DEFERRED** | Tier L/Tier M device results; verify no raw audio/transcript upload or persistence |
-| 45 | Run full local-first offline and low-storage acceptance | **NOT STARTED** | App core flows remain usable offline; pack/runtime failure recovery is safe |
+| 45 | Run full local-first offline and low-storage acceptance | **BLOCKED** | Depends on installable content packs and approved on-device runtime assets (Tasks 30–39). CI-only or demo-preview checks cannot establish real offline/low-storage acceptance. |
 | 46 | Run domain, repository, migration and application integration regression suites | **TESTED** | Added `scripts/test-backend-regression.mjs` and `npm run test:backend-regression`; 38 deterministic suites passed. Workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014) SUCCESS, including Expo Doctor, TypeScript, ESLint and all regression suites. Coverage includes event idempotency, transactional rollback, injected failure/recovery paths, bounded/corrupt-data handling, migration upgrade/rollback and application-boundary integration. |
 | 47 | Benchmark VAD/STT/LLM/TTS latency, memory, thermal and battery on target tiers | **BLOCKED** | Depends on approved runtime artifacts and representative hardware |
 | 48 | Complete TalkBack, 200% font, keyboard, Back and responsive Android acceptance | **DEFERRED** | Physical-device/emulator acceptance; browser/CI checks do not substitute |
@@ -134,3 +134,11 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 - Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) passed Expo Doctor, TypeScript, ESLint and **41/41 regression suites**.
 - Android foundation workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract and Android/web JavaScript bundle exports. APK assembly was still running when this record was written; no APK artifact or physical-device result is claimed.
 - Overall progress is **11/50 (22%)**; Page 3 is **1/9**. Task 10 remains BLOCKED pending product-owner and curriculum/editorial approval. Task 02 remains DEFERRED pending Android device migration/restart validation.
+
+
+## Dependency-gate reconciliation — 7 December 2026
+
+- Task 21 is BLOCKED: existing lesson-attempt lifecycle idempotency and generic completion conditions are already tested, but production activity adapters require approved activity definitions and evidence contracts. Current `lessonAttempt.ts` and `lessonPreviewSession.ts` are preview-specific and must not be relabelled as production.
+- Task 40 is BLOCKED until pack manifest, verified installation and storage lifecycle work (Tasks 36–39) exists. Quota/uninstall behavior cannot be safely validated against a non-existent production pack store.
+- Task 45 is BLOCKED until approved runtime assets and installable packs exist (Tasks 30–39). CI/demo previews cannot prove device-level offline and low-storage behavior.
+- These status changes do not increase completion count. Overall remains 11/50 (22%). Task 10 remains the upstream product-owner and curriculum/editorial approval gate.
