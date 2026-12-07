@@ -28,6 +28,7 @@ const staticReturnPaths = new Set([
   '/(tabs)/me',
   '/path',
   '/plan',
+  '/weekly-review',
   '/practice/free-talk',
   '/practice/role-play',
   '/practice/session',
