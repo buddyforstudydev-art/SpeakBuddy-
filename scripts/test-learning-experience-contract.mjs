@@ -88,6 +88,10 @@ test('demo learning data declares all six activity patterns and both availabilit
 
 test('Progress exposes local sample history without turning previews into proficiency evidence', () => {
   assert.match(progress, /getLessonPreviewHistory/);
+  assert.match(progress, /getVerifiedProgressSummary/);
+  assert.match(progress, /Verified lesson activity/);
+  assert.match(progress, /No approved lesson activity/);
+  assert.match(progress, /activityCompletionPercentage/);
   assert.match(progress, /Sample activity history/);
   assert.match(progress, /Preview completion is not an English assessment/);
   assert.match(progress, /completedActivityCount/);
