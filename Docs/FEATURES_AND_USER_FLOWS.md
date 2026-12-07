@@ -232,3 +232,16 @@ The Practice area now exposes two explicitly labelled Phase 2 interface previews
 Both prototypes are text-only. They do not call an AI model, open the microphone, play audio, create captions, save or upload responses, update progress, assign scores or change CEFR placement. Typed responses remain in screen memory and are cleared when submitted. Their summary screens show where future feedback may be separated into English communication and task performance, but no result is calculated.
 
 The Phase 2 product gates remain open in PHASE_2_DECISION_REGISTER.md. The prototypes are not evidence that the production Debate/GD feature or its curriculum, topic licensing, speech runtime, assessment rubric, privacy policy or release approvals are complete.
+
+
+---
+
+## FE-UX-25 frontend preview behavior — 7 December 2026
+
+The current lesson route renders a dedicated interface for each of the six activity patterns listed in the lesson journey. The visual UI provides text entry, choice selection, optional hints/examples, retry feedback, read-only review of earlier steps, pause/resume, save-and-exit confirmation and a sample summary.
+
+[IMPLEMENTED] The frontend-only prototype uses deterministic authored sample content and local component/session state. Typed responses and answer selections are not recorded as assessment evidence. The local lesson attempt retains the activity position and lifecycle events for resume; it does not persist the learner's sample answers.
+
+[IMPLEMENTED] Repeat and Read Aloud present text-only demonstrations and explain that microphone/audio assessment is not active. Listen-and-pick presents a sample transcript and labels the interaction as transcript-only, not a listening test. Quick-fire Q&A and Guided Dialogue show authored examples on demand and do not generate an AI answer.
+
+[OPEN] Complete final acceptance for interrupted/restarted attempts, skip/not-assessable handling and summary semantics. A required activity must not be marked complete just because it is skipped. Production audio, speech recognition, AI feedback, scoring and content services remain separate integration work.

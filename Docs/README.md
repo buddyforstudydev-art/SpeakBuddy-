@@ -61,3 +61,8 @@ The product owner has accepted the recommended design direction for DEC-01–DEC
 ## Task 10 review preparation — 7 December 2026
 
 The curriculum/English editorial review packet is prepared from existing product, learning-system, curriculum, diagnostic and content-library documents. It identifies the Unit/Module hierarchy conflict, CEFR descriptor mapping questions, competency and prerequisite questions, MVP entity scope, editorial-state review and explicit exclusions. Reviewer identity and sign-off remain pending. Task 10 remains BLOCKED.
+
+
+## Current frontend implementation checkpoint — 7 December 2026
+
+Active branch \`feat/android-frontend-foundation\`; source checkpoint \`f67f7a4ba6ccff7561219544949f26ba2052fbe5\`. FE-UX-25 is IN PROGRESS (2/10 frontend workstreams complete). The lesson player now has activity-specific UI for all six authored patterns and read-only previous-step review. Current verification: backend [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) passed; Android [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) and browser [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) were running at the last check. Verify final results before treating the task as tested or closed.

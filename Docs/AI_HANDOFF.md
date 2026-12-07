@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-06 (latest browser E2E: 47658076938; Android APK gate: 47658089787)
+Updated: 2026-12-07 (source checkpoint: f67f7a4ba6ccff7561219544949f26ba2052fbe5; docs checkpoint: aa8fb835b1db44d522a880b422621505b4701815)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -2460,3 +2460,57 @@ Audit and complete the six lesson activity interfaces: Repeat, Read Aloud, Sente
 - Android run `47868206382` failed during Gradle dependency resolution because Maven Central returned HTTP 429 for Gson 2.9.1; TypeScript, ESLint and frontend regression checks passed. The Android workflow now retries Gradle APK assembly up to three times with increasing waits. Retry run: `47873265864`, based on workflow commit `fdbaa052d26c5097a4504c22a741cf094a4a4da0`.
 - At the last check, both retry workflows were still running. Poll runs `47873256236` (web) and `47873265864` (Android) before making further changes or marking FE-UX-25 complete.
 - Backend remains 11/50 (22%), paused. Do not start FE-UX-26 or resume backend until FE-UX-25 is verified and the user explicitly advances.
+
+
+# Current development checkpoint — 7 December 2026
+
+Repository: \`buddyforstudydev-art/SpeakBuddy-\`  
+Active branch: \`feat/android-frontend-foundation\`  
+Current source checkpoint: \`f67f7a4ba6ccff7561219544949f26ba2052fbe5\`  
+Current documentation checkpoint: \`aa8fb835b1db44d522a880b422621505b4701815\`  
+Current frontend workstream: **FE-UX-25 — IN PROGRESS**  
+Frontend completed: **2/10**  
+Backend tracker: **11/50 (22%), paused**
+
+## Work completed in this session
+
+- Audited existing branches, commits, source tree, implementation tracker and UI/UX / feature-flow specifications. Continued the existing Android foundation branch; did not restart setup or touch \`main\`.
+- Added \`src/components/LessonActivityPanel.tsx\` with dedicated presentation for Repeat, Read Aloud, Sentence Completion, Quick-fire Q&A, Listen-and-pick and Guided Dialogue.
+- Updated \`app/lesson/player/[lessonId].tsx\` to render activity-specific panels and safely review previous activities without changing the current attempt pointer.
+- Updated \`src/application/lessonPreviewSession.ts\` action wording and wrong-answer feedback to avoid revealing the correct listening choice.
+- Added the sentence-completion clear/retry action.
+- Updated \`scripts/test-learning-experience-contract.mjs\`, \`scripts/test-lesson-preview-session.mjs\` and \`scripts/test-ui-smoke.mjs\` with UI, state-machine and browser-journey coverage.
+- Synchronized the frontend tracker, branch checklist, implementation status, changelog, UI/UX specification, feature-flow specification, README and AI handoff.
+- Responses remain temporary. No production microphone, audio, AI model, server, cloud sync or learner scoring was added.
+
+## Source files changed
+
+- \`src/components/LessonActivityPanel.tsx\` (new)
+- \`app/lesson/player/[lessonId].tsx\`
+- \`src/application/lessonPreviewSession.ts\`
+- \`scripts/test-learning-experience-contract.mjs\`
+- \`scripts/test-lesson-preview-session.mjs\`
+- \`scripts/test-ui-smoke.mjs\`
+
+## Current verification status at source checkpoint
+
+- Backend regression workflow [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) completed SUCCESS on source checkpoint \`f67f7a4...\`.
+- Android foundation workflow [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) was still running; TypeScript and ESLint had passed and native toolchain/Android packaging was in progress.
+- Browser E2E/responsive workflow [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) was still running; web export and Playwright installation had passed and the browser UI smoke journey was in progress.
+- These outcomes are recorded as a historical checkpoint. The documentation-only commit does not alter the application source; verify latest run state before further code changes.
+- Do not report any workflow as successful if it is still pending or if its latest run was cancelled.
+
+## Immediate next actions
+
+1. Poll Android run \`47885826349\` and browser run \`47885826307\`; inspect failure logs if either fails.
+2. Verify all six browser activity journeys, retry states, read-only review, summary, responsive overflow and WCAG 2.2 A/AA checks.
+3. Verify current-source TypeScript, ESLint, state-machine/UI contracts, Android JS/native build, APK artifact and regression matrix.
+4. Complete focused acceptance for interrupted/restarted attempts, final summary semantics and skip/not-assessable rules. Never count a skipped required activity as completed.
+5. Update this handoff and active checklist with final evidence; keep FE-UX-25 IN PROGRESS until all acceptance items are resolved.
+6. Continue the frontend-first FE-UX-26 through FE-UX-32 programme; backend remains paused until frontend release acceptance and product-owner review.
+
+## Unverified / deferred
+
+- CI/browser checks do not establish physical Android acceptance.
+- Device install/restart, TalkBack, 200% font scale, keyboard, system Back, offline and app lifecycle still require device evidence.
+- AI Talk, speech capture, transcription, TTS, pronunciation analysis, assessment scoring, real content packs and cloud functionality remain non-production/unimplemented or separately gated.

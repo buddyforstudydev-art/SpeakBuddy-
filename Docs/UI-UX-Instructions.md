@@ -581,3 +581,45 @@ Note: in Section 1.6 and the components above, P30 is referenced as Rewards and 
 **7. AI build prompt:**
 
 > Build the permission primer flow in React Native with three internal steps: microphone, notifications, privacy choices. Microphone step uses a full-screen primer (title, 3 reasons, privacy line, ‘Allow microphone’, ‘Not now’), requests the permission via expo-av or the native audio module, then shows a live waveform ‘Say hello’ check. Handle granted, denied-once (sheet with ‘Try again’ and ‘Continue without microphone’ enabling Text Mode) and permanently denied (‘Open Settings’ with a 3-step guide and automatic re-check on app resume). Notification step explains daily reminders and requests permission only on supported OS versions. Privacy step has two switches (anonymous usage default off, save transcripts default on) and a ‘How we use data’ link. Persist all outcomes to SQLite and route to /setup/models if packs are not ready, otherwise to /placement.
+
+
+---
+
+## FE-UX-25 — Lesson Activity UI implementation note (7 December 2026)
+
+**Status:** [IMPLEMENTED] frontend preview component; task acceptance remains IN PROGRESS. This section describes the current deterministic UI prototype, not production speech or tutoring capability.
+
+### Shared lesson activity frame
+
+The activity player uses one shared card frame for consistent hierarchy and spacing:
+- activity icon and labelled activity category;
+- short instruction, lesson title and current-step context;
+- lesson progress indicator and explicit Preview state;
+- previous-step / next-step navigation with earlier activities in read-only mode;
+- primary action in a consistent footer and a visible preview-data boundary;
+- pause/resume and confirmed exit controls outside the activity card.
+
+The review controls are for reading authored sample content. They do not change the persisted current activity pointer and do not recover unsaved learner response text.
+
+### Activity-specific presentation
+
+| Activity | Main content | Learner interaction in preview | Capability boundary |
+|---|---|---|---|
+| Repeat | Large phrase surface with clear reading hierarchy | Continue text preview | No audio playback, microphone or repetition assessment |
+| Read Aloud | Reading passage with comfortable line height | Continue text preview | No speech capture or pronunciation feedback |
+| Sentence Completion | Sentence prompt, text input, optional hint | Check sample answer; neutral retry; clear response and retry | Deterministic authored-answer check only; no proficiency score |
+| Quick-fire Q&A | Question prompt and multiline response field | Reveal/hide an illustrative example; submit temporary response | No tutor model or evaluation |
+| Listen-and-pick | Sample transcript plus mutually exclusive answer choices | Select and check; retry wrong choice | Transcript-only; it does not test listening ability |
+| Guided Dialogue | Buddy sample message and multiline learner response | Reveal/hide example reply; submit preview response | No AI reply, speech service or conversational evaluation |
+
+### State, accessibility and response rules
+
+- Hints and examples are opt-in disclosures. Sample wording is visually labelled as illustrative.
+- Answer feedback uses a polite live announcement region; retry feedback does not expose a hidden correct answer.
+- Text responses have a bounded input length and visible character count. Previous activities display read-only content instead of editable fields.
+- Choice selection is grouped as a radio-style interaction with an accessible group label.
+- Repeat, Read Aloud and transcript-only listening are explicitly marked not assessed in this preview.
+- Sample answers live only in the current component/session state. The local lesson-attempt store persists activity position/lifecycle events, not typed answers, selected choices or an English proficiency result.
+- The completion screen describes sample activities explored and explicitly states that no learner result was recorded.
+
+The prototype intentionally does not add a skip-completes-required-activity shortcut. Skip semantics must be reconciled with the domain attempt lifecycle and required-activity rules before a real skip action is exposed.
