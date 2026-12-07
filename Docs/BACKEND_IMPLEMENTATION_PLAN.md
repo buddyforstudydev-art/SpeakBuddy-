@@ -46,7 +46,7 @@ Demo repositories and preview data must remain clearly labelled until a validate
 | ID | Work item | Status | Prerequisite / exit evidence |
 |---|---|---|---|
 | BE-01 | Harden SQLite schema-version handling and migration acceptance | TESTED | Commit 736a029c06fdc7d48fef2ec19dabded96b1202da; Android workflow 47676326590 passed all 74 steps, including the migration suite, TypeScript, ESLint, regression tests, Android/web exports, Prebuild, native autolinking, APK assembly and artifact upload. Physical-device migration/restart acceptance is tracked separately as Task 02 in the 50-task tracker. |
-| BE-02 | Approve canonical content schema, editorial states and required metadata | BLOCKED | Owner + curriculum/editorial review of the proposed Educational Content Library Specification |
+| BE-02 | Approve canonical content schema, editorial states and required metadata | BLOCKED | Product-owner design baselines DEC-01–DEC-10 are recorded in CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2 and DECISIONS/DECISION_LOG.md. Curriculum/English editorial sign-off is pending; applicable language, assessment, legal/licensing and engineering/security reviews remain separate gates. |
 | BE-03 | Build a deterministic content import, validation and pack-build pipeline | BLOCKED | BE-02 plus reviewed content records, source provenance and redistribution rights |
 | BE-04 | Implement local content repositories and connect Learn / lesson / Grammar / Practice views to approved pack data | BLOCKED | BE-02/BE-03 and a reviewed initial content corpus; no empty or placeholder catalogue presented as real content |
 | BE-05 | Implement diagnostic evidence collection and placement evaluator | BLOCKED | Approved assessment rubric, confidence/evidence policy, teacher calibration data and validated on-device speech recognition |
@@ -204,3 +204,12 @@ No branch switch, merge or deployment without explicit approval.
 ## Dependency audit — 7 December 2026
 
 The Task 21, 40 and 45 rows have been changed from NOT STARTED to BLOCKED after source inspection. Task 21's existing generic lifecycle/idempotency behavior is tested, but its remaining production adapters depend on approved activity definitions and evidence contracts. The current lesson application/session adapters remain sample-preview only. Task 40 depends on a real pack installation/storage lifecycle (Tasks 36–39); Task 45 depends on approved runtime assets and installable packs (Tasks 30–39). These are dependency reconciliations, not task completions. Overall tracker remains 11/50 (22%).
+
+
+## 19. Superseding Task 10 product-owner decision checkpoint — 7 December 2026
+
+The product owner has given standing direction to apply the recommended production-grade baseline across the remaining content decisions. DEC-01–DEC-10 are now recorded as product-owner accepted design direction in Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md v0.2 and Docs/DECISIONS/DECISION_LOG.md. DEC-02 is fully resolved as Learning Path → CEFR Level → Unit → optional Module → Lesson → ordered Activity instances; reusable task/exercise definitions are referenced by activities.
+
+ADR-008–ADR-014 record UUIDv7 immutable record IDs and append-only revisions, CEFR/competency/prerequisite metadata, editorial release controls, W3C PROV-style provenance and asset rights, assessment metadata boundaries, BCP 47 localization and SemVer/JSON Schema/signed-pack compatibility.
+
+**BE-02 / Task 10 remains BLOCKED** until the curriculum/English editorial lead signs off. Hindi language review, assessment/teacher calibration, legal/licensing per external asset, and engineering/security manifest/signature design remain separate gates. No canonical content schema or production importer/publisher/installer is implemented by this checkpoint.
