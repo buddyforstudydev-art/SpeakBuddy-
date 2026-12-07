@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-07 (source checkpoint: f67f7a4ba6ccff7561219544949f26ba2052fbe5; docs checkpoint: aa8fb835b1db44d522a880b422621505b4701815)
+Updated: 2026-12-07 (latest source checkpoint: f279d9c491424fc5d8264936c1d815049f894f39)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -2514,3 +2514,14 @@ Backend tracker: **11/50 (22%), paused**
 - CI/browser checks do not establish physical Android acceptance.
 - Device install/restart, TalkBack, 200% font scale, keyboard, system Back, offline and app lifecycle still require device evidence.
 - AI Talk, speech capture, transcription, TTS, pronunciation analysis, assessment scoring, real content packs and cloud functionality remain non-production/unimplemented or separately gated.
+
+
+# Latest FE-UX-25 verification checkpoint — 7 December 2026
+
+- Latest source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`.
+- Latest documentation checkpoint before this handoff update: \`120f36a0bb5f411388cf61e761b988cb02d05a50\`.
+- Browser E2E/responsive workflow [47887106772](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106772) completed SUCCESS, including all six lesson activity interfaces, retry/review, mid-lesson page reload recovery, responsiveness and axe WCAG 2.2 AA. Artifact ID \`16088464244\`.
+- Backend regression workflow [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551) completed SUCCESS.
+- Android workflow [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576) passed TypeScript, ESLint, all registered regression tests, Android/web bundles, native project generation and local speech module autolinking. Gradle debug APK assembly was in progress at the last status check; do not assume an APK exists.
+- FE-UX-25 remains IN PROGRESS until native packaging and final acceptance checks complete. Frontend progress remains 2/10; backend remains 11/50 and paused.
+- The branch may have a newer docs-only HEAD; always inspect the actual branch head and latest run IDs before continuing.

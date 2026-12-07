@@ -66,3 +66,8 @@ The curriculum/English editorial review packet is prepared from existing product
 ## Current frontend implementation checkpoint — 7 December 2026
 
 Active branch \`feat/android-frontend-foundation\`; source checkpoint \`f67f7a4ba6ccff7561219544949f26ba2052fbe5\`. FE-UX-25 is IN PROGRESS (2/10 frontend workstreams complete). The lesson player now has activity-specific UI for all six authored patterns and read-only previous-step review. Current verification: backend [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) passed; Android [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) and browser [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) were running at the last check. Verify final results before treating the task as tested or closed.
+
+
+## FE-UX-25 verification update — 7 December 2026
+
+Latest lesson-player source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Browser journey/recovery and backend regressions passed in [47887106772](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106772) and [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551). Android source checks and native project generation passed in [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576); APK assembly was pending at the last check. FE-UX-25 is still IN PROGRESS; overall frontend completion remains 2/10.
