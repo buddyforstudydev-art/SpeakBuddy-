@@ -2072,3 +2072,36 @@ After each task, update the canonical tracker, implementation status, changelog 
 - Pack delivery tasks remain gated by approved manifest/asset contracts and real artifact metadata.
 - Tasks 02, 29, 43, 44 and 48 remain device-acceptance gates; successful CI/APK packaging is not equivalent to device testing.
 - No branch switch, merge or deployment without explicit approval.
+
+---
+
+# Superseding handoff — Task 42 TESTED; Task 10 approval gate — 7 December 2026
+
+## Canonical tracker state
+- Source of truth: `Docs/tasks/50-task-backend-completion-tracker.md`.
+- Overall: **10/50 (20%)**.
+- Page 1 — Local data foundation: **7/8**.
+- Page 2 — Content model and import pipeline: **1/8**.
+- Page 3 — Learning domain services: **0/9**.
+- Page 4 — Speech, assessment and AI runtime: **0/9**.
+- Page 5 — Pack delivery and application integration: **1/8**.
+- Page 6 — Verification, privacy and release acceptance: **1/8**.
+- Completed tasks: 01, 03–10? No: Task 10 is still BLOCKED. The completed task set is 01, 03–09, 42 and 46. Task 02 remains DEFERRED pending physical Android migration/persistence/process-restart acceptance.
+- Current gate: **Task 10 — canonical content schema and editorial lifecycle approval**, pending explicit product-owner and curriculum/editorial sign-off.
+
+## Task 42 — learner-route integration completed
+- Audit: `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`.
+- Moved root notification-response handling from direct `expo-notifications` route use to `src/application/localNotificationNavigation.ts`. The application use case allows only the Learn destination, de-duplicates live/cold-start duplicate delivery, clears consumed cold-start responses and removes the event listener on unmount. Expo Notifications stays inside `src/data/localNotificationScheduler.ts`.
+- Moved `Linking.openSettings()` out of `app/reminders.tsx` into `openLocalReminderSettings()` in `src/application/localReminders.ts`.
+- Added `scripts/test-local-notification-navigation.mjs` for allowlisted routing, cold-start handling, duplicate delivery, unsubscribe-before-resolution and lookup failure.
+- Added `scripts/test-learner-route-application-boundary.mjs` to recursively scan non-developer learner routes for direct data repository, SQLite, Expo Notifications or device app-settings access, and to verify persisted feature routes still call application facades. Only isolated developer QA routes are excluded.
+- Extended `scripts/test-local-reminders.mjs` with supported/unsupported system-settings use-case tests.
+- Expanded the consolidated backend runner to **40 suites**. A first run exposed a cross-VM strict-equality test-fixture issue; assertions were corrected to compare the returned status value. No application failure was found.
+- Final backend acceptance workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) completed SUCCESS: Expo Doctor, TypeScript, ESLint and **40/40 regression suites** passed.
+- Local data boundary workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) completed SUCCESS.
+- Demo learning, vocabulary, speaking and practice screens remain honest previews; this task did not create production content, diagnostic, STT, pronunciation scoring, AI tutor or installed-pack services. Physical Android device acceptance remains separate.
+
+## Next task / approval dependency
+Task 10 is the next product decision gate. Read `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` and record explicit product-owner and curriculum/editorial sign-off or requested changes before creating the canonical content schema. The existing validator tests do not imply content approval. Do not introduce unapproved curriculum, asset licences, CEFR/mastery thresholds, speech models or AI runtimes.
+
+No branch switch, merge or deployment without explicit approval.
