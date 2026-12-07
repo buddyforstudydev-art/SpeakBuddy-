@@ -2141,3 +2141,11 @@ No branch switch, merge or deployment without explicit approval.
 - Continue only on `feat/android-frontend-foundation`.
 - No merge, deployment or branch switch without explicit approval.
 - No learner cloud backend, audio/transcript upload, unapproved AI model, unlicensed content or fabricated CEFR/mastery thresholds.
+
+
+## Dependency-gate audit — 7 December 2026
+
+- Task 21 is now BLOCKED pending approved activity definitions and evidence contracts (Tasks 10–13, 19 and 28). Existing lesson-attempt lifecycle idempotency is already tested, but `src/application/lessonAttempt.ts` and `src/application/lessonPreviewSession.ts` are sample-preview adapters only. Do not promote demo text/choice checks into production scoring or mastery evidence.
+- Task 40 is now BLOCKED pending pack manifest, verified installation and storage lifecycle (Tasks 36–39). No production pack store currently exists for meaningful quota/uninstall acceptance.
+- Task 45 is now BLOCKED pending approved runtime assets and installable packs (Tasks 30–39). Demo and CI checks do not prove physical-device offline/low-storage behavior.
+- Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial approval. No canonical schema or production assessment policy may be inferred.
