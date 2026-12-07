@@ -517,3 +517,14 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Added route-boundary, notification-navigation lifecycle and reminder settings use-case tests. Expanded `npm run test:backend-regression` to 40 suites.
 - Backend workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) passed Expo Doctor, TypeScript, ESLint and 40/40 suites. Local data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) also passed.
 - Preview/sample content and unavailable speech/AI features remain unchanged. Task 42 is TESTED; progress advanced to **10/50 (20%)**, Page 5 **1/8**.
+
+
+## 2026-12-07 — Task 25 verified: approved lesson activity in Progress
+
+- Added `src/application/progressSummary.ts`, a read-only projection over the complete local lesson-attempt cursor. Only lessons accepted by the existing `approved:<version>` convention contribute; sample preview, demo, draft and unknown versions are excluded.
+- Required-activity counts reuse the existing completion domain rule. The summary distinguishes approved attempt lifecycle states and assigned/completed/pending required activity instances; it does not produce competency scores, CEFR estimates, mastery or recommendations.
+- Connected the Progress screen to the application service while keeping sample preview history separate and retaining loading, empty and safe error states.
+- Added five focused summary regression cases and registered the suite in the backend acceptance matrix (41 suites total). Updated the Progress UI contract and demo-progress copy test.
+- Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) passed Expo Doctor, TypeScript, ESLint and **41/41 suites**.
+- Android workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract, Android/web bundle exports and native project generation. Gradle debug APK assembly was still running at the time of this entry.
+- Task 25 is TESTED at source/CI scope; physical-device acceptance is not implied. Tracker advanced to **11/50 (22%)**, Page 3 **1/9**.
