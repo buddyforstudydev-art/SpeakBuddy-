@@ -1240,3 +1240,16 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Packet status: IMPLEMENTED — NOT VERIFIED. It is ready for external review; no reviewer response or sign-off has been received.
 - Task 10 remains BLOCKED pending curriculum/English editorial sign-off. Hindi-language, assessment-calibration, per-asset legal/licensing and engineering/security gates remain separate.
 - Backend progress remains 11/50 (22%). No implementation task was counted complete.
+
+
+---
+
+## BL-15 — Android pack-transfer execution policy — 7 December 2026
+
+- Reviewed current Android official guidance for WorkManager, long-running workers and User-Initiated Data Transfer (UIDT) jobs.
+- Created ADR-015 and Docs/tasks/bl-15-pack-transfer-execution-policy.md.
+- Accepted design direction: API 34+ long user-initiated pack downloads prefer UIDT; WorkManager handles short/interruptible work and the below-API-34 compatibility path. Large downloads are explicitly user-started, sequential, unmetered/Wi-Fi by default, with a one-transfer metered override.
+- Defined durable pause/resume/cancel semantics, bounded retry, local transfer metadata, app-private partial files, process-death reconciliation and integrity-before-install requirements.
+- BL-15 status: IMPLEMENTED — NOT VERIFIED at the policy/documentation level. No native scheduler, downloader, server worker or cloud service was added.
+- Native implementation and device verification remain gated by real pack artifacts/rights (BL-12/13), the resumable HTTPS downloader (BL-14) and the finalized manifest/pack contract.
+- The 50-task backend tracker remains 11/50 (22%). BL-15 is a separate roadmap decision and does not change that counter.
