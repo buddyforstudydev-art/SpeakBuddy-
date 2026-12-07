@@ -1184,3 +1184,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Structural content validator tests do not approve the canonical content schema, curriculum, production corpus, licensing or AI artifacts. Task 10 remains BLOCKED.
 - Tracker advanced from **8/50 (16%) to 9/50 (18%)**. Page 6 advanced from **0/8 to 1/8**; other page counts are unchanged.
 - Next independent task for audit: **Task 42 — integrate already implemented production local services into learner routes through typed application use cases, without direct SQL/native access**. Preserve demo/unavailable labels for content and runtime capabilities that remain approval-gated.
+
+## Backend Task 42 — learner-route application-service integration and native boundary enforcement — TESTED, 7 December 2026
+
+- Audited learner-facing Expo Router screens and confirmed persisted profile, onboarding, reminders, learner data export/deletion, streaks and pack availability use application-layer facades. Preview-only learning, lesson, vocabulary and practice routes remain backed by explicitly identified sample services. Developer QA routes are isolated and development-only.
+- Removed direct `expo-notifications` use from `app/_layout.tsx`. The new `src/application/localNotificationNavigation.ts` owns allowlisted Learn navigation, cold-start response handling, duplicate delivery suppression and listener cleanup; the Expo Notifications adapter remains in `src/data/localNotificationScheduler.ts`.
+- Removed direct `Linking.openSettings()` from `app/reminders.tsx`; `openLocalReminderSettings()` now provides a typed application use case and an explicit unsupported-platform result.
+- Added a recursive route-boundary regression test, notification navigation lifecycle tests, and supported/unsupported reminder-settings tests. The consolidated backend runner now executes 40 suites.
+- Backend workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) completed SUCCESS with Expo Doctor, TypeScript, ESLint and **40/40 suites passed**. The dedicated local-data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) also completed SUCCESS.
+- Audit: `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md`. This establishes source/CI acceptance; it does not close physical Android acceptance or convert sample content and speech previews into production capabilities.
+- Tracker advanced from **9/50 (18%) to 10/50 (20%)**. Page 5 advanced from **0/8 to 1/8**; other page totals remain unchanged.
+- Next gate: **Task 10 — explicit product-owner and curriculum/editorial approval of canonical content schema/editorial lifecycle**. Do not implement the canonical contract until this approval is recorded.
