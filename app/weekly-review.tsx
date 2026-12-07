@@ -121,7 +121,8 @@ export default function WeeklyReviewScreen() {
         <AppText variant="bodySmall" muted>
           Choose a reflection focus. This selection is a screen preview and is not saved to your learning plan yet.
         </AppText>
-        {focusOptions.map((option) => {
+        <View accessibilityRole="radiogroup" accessibilityLabel="Next practice focus" style={styles.focusOptions}>
+          {focusOptions.map((option) => {
           const selected = focus === option.id;
           return (
             <Pressable
@@ -157,7 +158,8 @@ export default function WeeklyReviewScreen() {
               </GlassCard>
             </Pressable>
           );
-        })}
+          })}
+        </View>
       </View>
 
       <GlassCard variant="soft" style={styles.nextStep}>
@@ -183,6 +185,7 @@ const styles = StyleSheet.create({
   emptyCopy: { gap: spacing.xs },
   streakCard: { gap: spacing.md },
   section: { gap: spacing.md },
+  focusOptions: { gap: spacing.sm },
   focusPressable: { borderRadius: radius.lg },
   focusCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, borderWidth: 1 },
   focusCopy: { flex: 1, gap: spacing.xs },
