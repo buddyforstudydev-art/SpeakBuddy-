@@ -77,7 +77,7 @@ export default function PlanOverviewScreen() {
 
       <View style={styles.section}>
         <AppText variant="h2">Explore your four weeks</AppText>
-        <View style={styles.weekPicker}>
+        <View accessibilityRole="tablist" accessibilityLabel="Plan weeks" style={styles.weekPicker}>
           {plan.weeks.map((item) => {
             const selected = item.number === selectedWeek;
             return (
