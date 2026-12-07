@@ -160,7 +160,7 @@ test('counts only approved required activities and keeps preview attempts separa
   assert.equal(summary.pendingRequiredActivityCount, 1);
   assert.ok(Math.abs(summary.activityCompletionRate - (2 / 3)) < 0.000001);
   assert.ok(Math.abs(summary.activityCompletionPercentage - (200 / 3)) < 0.000001);
-  assert.equal(summary.latestApprovedActivityAt, approvedComplete.lastEventAt);
+  assert.equal(summary.latestApprovedAttemptEventAt, approvedComplete.lastEventAt);
   assert.equal(summary.competencyStatus, 'not_measured');
   assert.equal(Object.hasOwn(summary, 'cefrLevel'), false);
   assert.equal(Object.hasOwn(summary, 'mastery'), false);
@@ -182,7 +182,7 @@ test('preview-only and empty histories return an explicit no-approved-activity s
     assert.equal(summary.completedRequiredActivityCount, 0);
     assert.equal(summary.activityCompletionRate, null);
     assert.equal(summary.activityCompletionPercentage, null);
-    assert.equal(summary.latestApprovedActivityAt, null);
+    assert.equal(summary.latestApprovedAttemptEventAt, null);
     assert.equal(summary.competencyStatus, 'not_measured');
   }
 });
