@@ -153,6 +153,25 @@ export default function LearnScreen() {
         />
       </View>
 
+      <GlassCard variant="soft" style={styles.weeklyReviewCard}>
+        <View style={styles.weeklyReviewHeading}>
+          <View style={[styles.weeklyReviewIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="calendar-outline" size={22} color={colors.gold} />
+          </View>
+          <View style={styles.pathCopy}>
+            <AppText variant="caption" muted>WEEKLY CHECK-IN</AppText>
+            <AppText variant="h3">Reflect on your learning</AppText>
+            <AppText variant="bodySmall" muted>Review approved activity and choose a focus for your next practice sessions.</AppText>
+          </View>
+        </View>
+        <PrimaryButton
+          size="large"
+          variant="secondary"
+          label="Open weekly review"
+          onPress={() => router.push('/weekly-review')}
+        />
+      </GlassCard>
+
       <View style={styles.section}>
         <SectionHeader title="Choose how to practise" description="Jump into another learning area." />
         <View style={styles.quickGrid}>
@@ -257,6 +276,9 @@ const styles = StyleSheet.create({
   quickGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
   quickCard: { flexGrow: 1, flexBasis: '45%', minWidth: 128, borderWidth: 1, borderRadius: radius.lg, padding: spacing.card, gap: spacing.sm },
   quickIcon: { width: 44, height: 44, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  weeklyReviewCard: { gap: spacing.md },
+  weeklyReviewHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  weeklyReviewIcon: { width: 48, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   buddyCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   buddyOrb: { width: 56, height: 56, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   buddyCopy: { flex: 1, gap: spacing.xs },
