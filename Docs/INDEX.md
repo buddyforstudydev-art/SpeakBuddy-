@@ -158,3 +158,10 @@
 - `VERIFIED_PROGRESS_SUMMARY.md` documents the Task 25 read model and its evidence/approval boundary.
 - Task 25 is TESTED. Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) passed 41/41 suites; Android workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract and bundle exports, with APK assembly still in progress when recorded.
 - Canonical tracker: **11/50 (22%)**; Page 3 **1/9**. Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial sign-off. Physical Android acceptance remains separate.
+
+
+## Full MVP frontend-first completion programme — 7 December 2026
+- `tasks/FRONTEND_MVP_COMPLETION_TRACKER.md` is the active learner-frontend completion plan for FE-UX-23 through FE-UX-32.
+- The product owner directed that the full original MVP UI/UX and frontend be completed before resuming remaining backend implementation. No MVP feature scope is removed.
+- Frontend implementation progress starts at **0/10**. Existing route/browser matrix evidence is a baseline, not proof that every MVP flow is finished.
+- Backend tracker remains **11/50 (22%)** and is preserved, but is paused as the active implementation queue.
