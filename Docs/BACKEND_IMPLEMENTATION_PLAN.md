@@ -176,3 +176,13 @@ The matrix confirms existing regression behavior including idempotent event repl
 The tracker is now **9/50 (18%)**: Page 1 7/8, Page 2 1/8, Page 3 0/9, Page 4 0/9, Page 5 0/8 and Page 6 1/8. Task 10 remains BLOCKED pending product-owner and curriculum/editorial approval; physical-device gates remain separate.
 
 **Next independent task to audit: Task 42 — integrate already implemented local services into learner routes through typed application use cases, with no direct SQL/native access.** Audit route imports and service coverage before implementation. Do not replace demo content, speech, assessment or AI features with unapproved production services. Continue only on `feat/android-frontend-foundation`; no merge or deployment without explicit approval.
+
+## 17. Superseding execution checkpoint — Task 42 TESTED; Task 10 approval gate — 7 December 2026
+
+Task 42 is TESTED. `Docs/LEARNER_ROUTE_APPLICATION_AUDIT.md` records the route audit and service boundaries. Root notification response routing now uses the application use case `src/application/localNotificationNavigation.ts`; the Expo Notifications data adapter owns native response listeners and cold-start retrieval. The reminder screen now opens app settings through the `openLocalReminderSettings()` application use case instead of calling React Native Linking directly.
+
+The recursive learner-route boundary test checks every non-developer `app/` route for direct data repository, SQLite, Expo Notifications and app-settings access. Dedicated notification-navigation tests cover allowlisted live taps, cold-start response, duplicate delivery, unmount cleanup and failure handling. Reminder tests cover supported and unsupported system settings. The backend acceptance workflow [47762589064](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589064) completed SUCCESS with Expo Doctor, TypeScript, ESLint and **40/40 regression suites**; local-data workflow [47762589055](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47762589055) also completed SUCCESS.
+
+The tracker is now **10/50 (20%)**: Page 1 7/8, Page 2 1/8, Page 3 0/9, Page 4 0/9, Page 5 1/8 and Page 6 1/8. Sample learning/vocabulary/practice routes remain previews; speech, assessment, production curriculum, installed content and AI remain gated. Physical device acceptance is still separate.
+
+**Next gate: Task 10 — canonical content schema/editorial lifecycle approval.** Obtain explicit product-owner and curriculum/editorial approval or revisions using `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` before implementation. Continue only on `feat/android-frontend-foundation`; no merge or deployment without explicit approval.
