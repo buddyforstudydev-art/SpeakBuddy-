@@ -199,3 +199,8 @@ Focused suite: `scripts/test-verified-progress-summary.mjs`, registered as `npm 
 The tracker is now **11/50 (22%)**: Page 1 7/8, Page 2 1/8, Page 3 1/9, Page 4 0/9, Page 5 1/8 and Page 6 1/8. Physical Android validation remains separate. Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial sign-off; the user's direction to prefer established industry standards is implementation guidance, not an acceptance record for the ten proposed content-schema decisions.
 
 No branch switch, merge or deployment without explicit approval.
+
+
+## Dependency audit — 7 December 2026
+
+The Task 21, 40 and 45 rows have been changed from NOT STARTED to BLOCKED after source inspection. Task 21's existing generic lifecycle/idempotency behavior is tested, but its remaining production adapters depend on approved activity definitions and evidence contracts. The current lesson application/session adapters remain sample-preview only. Task 40 depends on a real pack installation/storage lifecycle (Tasks 36–39); Task 45 depends on approved runtime assets and installable packs (Tasks 30–39). These are dependency reconciliations, not task completions. Overall tracker remains 11/50 (22%).
