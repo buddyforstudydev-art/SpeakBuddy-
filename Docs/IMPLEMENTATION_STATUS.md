@@ -1159,3 +1159,18 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Existing code evidence is structural validators/preflight only. Demo curriculum/plan, sample vocabulary, diagnostic deferral and scripted conversation prototypes are explicitly distinguished from production content, placement or AI.
 - Added `scripts/test-content-requirements-reconciliation.mjs`, npm command and CI step. The focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) is pending final verification after corrections to the Markdown table parser. Do not count Task09 yet.
 - Current tracker remains **7/50 (14%)**, Page 1 **7/8**. Task10 canonical content schema approval remains BLOCKED until product-owner and curriculum/editorial review.
+
+
+## Backend Task 09 — content requirements reconciliation — TESTED, 7 December 2026
+
+- `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` (SB-TRACE-001 v0.1) records eight source-authority entries and 29 requirement rows spanning the parent product pack, curriculum, Learning System, diagnostic, content library, AI, personalization and Phase 2.
+- The matrix reconciles 10 conflicts and maps each requirement to affected record/capability areas, current implementation/validator/test evidence, gaps and approval status. It distinguishes parent draft, conceptual baseline, proposal, open decision, structural validator, demo and not-connected production runtime.
+- The automated test `scripts/test-content-requirements-reconciliation.mjs` checks all source/evidence files, unique IDs and requirement families, authority labels, implementation/production distinctions and the Task10 approval gate.
+- Focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) completed SUCCESS: **28/28 steps**. Broader Android foundation workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) completed SUCCESS: **78/78 steps**, including Gradle debug APK assembly and upload. Artifact `speakbuddy-android-debug` was produced; this does not replace physical-device acceptance (Tasks 02/43/44/48 remain separate gates).
+- Task09 is TESTED. Tracker: **8/50 (16%)**; Page 1 **7/8**, Page 2 **1/8**.
+
+## Backend Task 10 — canonical content schema and editorial lifecycle — BLOCKED, 7 December 2026
+
+- Prepared `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` (SB-DEC-CONTENT-001 v0.1) with 10 proposed decisions, current source conflicts, recommended MVP schema boundaries, out-of-scope policies and reviewer sign-off record.
+- Awaiting explicit product-owner and curriculum/editorial approval or revisions for canonical JSON interchange, curriculum hierarchy, MVP entity scope, stable IDs/revisions, CEFR/competency metadata, editorial states, provenance/rights, assessment metadata boundaries, localization/accepted variants and pack compatibility.
+- No schema is being implemented or described as canonical before this sign-off. Content-specific legal/licensing clearance remains a separate mandatory release gate.
