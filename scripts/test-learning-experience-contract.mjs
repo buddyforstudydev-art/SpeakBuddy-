@@ -11,6 +11,7 @@ const pathScreen = read('../app/path.tsx');
 const plan = read('../app/plan.tsx');
 const detail = read('../app/lesson/[lessonId].tsx');
 const player = read('../app/lesson/player/[lessonId].tsx');
+const activityPanel = read('../src/components/LessonActivityPanel.tsx');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
 const progress = read('../app/(tabs)/progress.tsx');
 const previewRepository = read('../src/data/demoLearningRepository.ts');
@@ -119,4 +120,30 @@ test('Progress history refreshes on tab re-entry without duplicating the first l
   assert.match(progress, /retryHistory\(\)/);
   assert.match(progress, /retryStreak\(\)/);
   assert.match(progress, /if \(!hasFocusedOnce\.current\)/);
+});
+
+
+test('Lesson activity panel provides a dedicated interface for every activity type', () => {
+  for (const kind of ['repeat', 'read-aloud', 'sentence-completion', 'quick-fire-qa', 'listen-and-pick', 'guided-dialogue']) {
+    assert.match(activityPanel, new RegExp(\`activity.type === ['"]\${kind}['"]\`), \`missing dedicated \${kind} panel\`);
+  }
+  assert.match(activityPanel, /PHRASE TO PRACTISE/);
+  assert.match(activityPanel, /READ THIS PASSAGE/);
+  assert.match(activityPanel, /Show hint/);
+  assert.match(activityPanel, /Show sample response/);
+  assert.match(activityPanel, /SAMPLE TRANSCRIPT/);
+  assert.match(activityPanel, /No AI reply is generated/);
+  assert.match(activityPanel, /Not assessed in this preview/);
+  assert.match(activityPanel, /Read-only review/);
+  assert.match(activityPanel, /accessibilityLiveRegion="polite"/);
+});
+
+test('Lesson player supports safe read-only review without moving the saved activity pointer', () => {
+  assert.match(player, /reviewingActivityIndex/);
+  assert.match(player, /Reviewing earlier activity/);
+  assert.match(player, /reviewPreviousActivity/);
+  assert.match(player, /reviewNextActivity/);
+  assert.match(player, /readOnly={isReviewingPrevious}/);
+  assert.match(player, /Return to current activity/);
+  assert.match(player, /activityIndex: activeSession\\.activityIndex/);
 });

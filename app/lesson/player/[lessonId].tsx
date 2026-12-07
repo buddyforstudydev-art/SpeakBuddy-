@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, BackHandler, Platform, TextInput, StyleSheet, View } from 'react-native';
+import { Alert, BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -11,6 +11,7 @@ import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
+import { LessonActivityPanel } from '@/components/LessonActivityPanel';
 import {
   getLessonPreview,
   checkSampleSentenceAnswer,
@@ -56,6 +57,8 @@ export default function LessonPlayerScreen() {
   const [isPaused, setIsPaused] = useState(false);
   const [exitConfirmation, setExitConfirmation] = useState(false);
   const [showHint, setShowHint] = useState(false);
+  const [showExampleResponse, setShowExampleResponse] = useState(false);
+  const [reviewingActivityIndex, setReviewingActivityIndex] = useState<number | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const actionLocked = useRef(false);
 
@@ -67,6 +70,9 @@ export default function LessonPlayerScreen() {
     setPersistenceError(false);
     setIsPaused(false);
     setExitConfirmation(false);
+    setShowHint(false);
+    setShowExampleResponse(false);
+    setReviewingActivityIndex(null);
     actionLocked.current = false;
 
     if (!lessonKey || lessonActivityCount === 0) {
@@ -294,6 +300,39 @@ export default function LessonPlayerScreen() {
     );
   }
 
+  const displayedActivityIndex = reviewingActivityIndex ?? activeSession.activityIndex;
+  const displayedActivity = activeLesson.activities[displayedActivityIndex];
+  const isReviewingPrevious = reviewingActivityIndex !== null;
+
+  if (!displayedActivity) {
+    return (
+      <Screen>
+        <StatePanel
+          state="error"
+          title="This activity is unavailable"
+          description="The selected activity is no longer part of this sample lesson."
+          actionLabel="Return to current activity"
+          onAction={() => setReviewingActivityIndex(null)}
+        />
+      </Screen>
+    );
+  }
+
+  function reviewPreviousActivity() {
+    if (displayedActivityIndex <= 0) return;
+    setReviewingActivityIndex(displayedActivityIndex - 1);
+    setShowHint(false);
+    setShowExampleResponse(false);
+  }
+
+  function reviewNextActivity() {
+    if (!isReviewingPrevious) return;
+    const nextIndex = displayedActivityIndex + 1;
+    setReviewingActivityIndex(nextIndex >= activeSession.activityIndex ? null : nextIndex);
+    setShowHint(false);
+    setShowExampleResponse(false);
+  }
+
   function handlePrimaryAction() {
     if (actionLocked.current || activeSession.status !== 'active') return;
     actionLocked.current = true;
@@ -316,6 +355,8 @@ export default function LessonPlayerScreen() {
           }
           setSession(next);
           setShowHint(false);
+          setShowExampleResponse(false);
+          setReviewingActivityIndex(null);
           setPersistenceError(false);
         })
         .catch(() => {
@@ -395,13 +436,14 @@ export default function LessonPlayerScreen() {
         label="End this attempt"
         variant="ghost"
         onPress={confirmEndAttempt}
-        accessibilityLabel="End and abandon this sample lesson attempt"
       />
 
       <ScreenHeader
-        eyebrow={`ACTIVITY ${activeSession.activityIndex + 1} OF ${activeLesson.activities.length} · ${activeActivity.type.replaceAll('-', ' ').toUpperCase()}`}
-        title={activeActivity.title}
-        description={activeActivity.instruction}
+        eyebrow={isReviewingPrevious
+          ? \`REVIEWING ACTIVITY \${displayedActivityIndex + 1} OF \${activeLesson.activities.length}\`
+          : \`ACTIVITY \${activeSession.activityIndex + 1} OF \${activeLesson.activities.length} · \${activeActivity.type.replaceAll('-', ' ').toUpperCase()}\`}
+        title={displayedActivity.title}
+        description={displayedActivity.instruction}
         trailing={
           <View style={[styles.previewPill, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="eye-outline" size={14} color={colors.violet} />
@@ -411,109 +453,56 @@ export default function LessonPlayerScreen() {
       />
 
       <ProgressBar
-        value={((activeSession.activityIndex + 1) / activeLesson.activities.length) * 100}
-        label={`Preview step ${activeSession.activityIndex + 1} of ${activeLesson.activities.length}`}
+        value={((displayedActivityIndex + 1) / activeLesson.activities.length) * 100}
+        label={\`\${isReviewingPrevious ? 'Review' : 'Preview'} step \${displayedActivityIndex + 1} of \${activeLesson.activities.length}\`}
         showValue={false}
         height={6}
       />
 
-      <GlassCard variant="raised" style={styles.activityCard}>
-        <AppText variant="caption" muted>SAMPLE PROMPT</AppText>
-        <AppText variant="h2">{activeActivity.prompt}</AppText>
-        {activeActivity.type === 'sentence-completion' && activeActivity.sampleText ? (
-          <View style={styles.hintGroup}>
-            <PrimaryButton
-              size="compact"
-              variant="secondary"
-              label={showHint ? 'Hide hint' : 'Show hint'}
-              onPress={() => setShowHint((visible) => !visible)}
-            />
-            {showHint ? (
-              <GlassCard variant="soft" style={styles.sampleText}>
-                <AppText variant="bodyLarge">{activeActivity.sampleText}</AppText>
-              </GlassCard>
-            ) : null}
-          </View>
-        ) : activeActivity.sampleText && activeActivity.sampleText !== activeActivity.prompt ? (
-          <GlassCard variant="soft" style={styles.sampleText}>
-            <AppText variant="bodyLarge">{activeActivity.sampleText}</AppText>
-          </GlassCard>
-        ) : null}
+      <View style={styles.stepReviewActions}>
+        <PrimaryButton
+          size="compact"
+          variant="secondary"
+          label="Previous step"
+          onPress={reviewPreviousActivity}
+          disabled={displayedActivityIndex === 0}
+        />
+        <AppText variant="caption" muted style={styles.stepReviewLabel}>
+          {isReviewingPrevious ? 'READ-ONLY REVIEW' : 'CURRENT STEP'}
+        </AppText>
+        <PrimaryButton
+          size="compact"
+          variant="secondary"
+          label="Next step"
+          onPress={reviewNextActivity}
+          disabled={!isReviewingPrevious}
+        />
+      </View>
 
-        {activeActivity.type === 'repeat' || activeActivity.type === 'read-aloud' ? (
-          <View style={[styles.inlineNotice, { backgroundColor: colors.glassStrong }]}>
-            <Ionicons name="volume-mute-outline" size={17} color={colors.secondary} />
-            <AppText variant="bodySmall" muted>Text-only activity. Audio playback and microphone capture are not connected.</AppText>
-          </View>
-        ) : null}
-
-        {activeActivity.type === 'listen-and-pick' ? (
-          <View
-            style={styles.choices}
-            accessibilityRole="radiogroup"
-            accessibilityLabel="Choose the meaning of the sample transcript"
-          >
-            {activeActivity.choices?.map((choice) => (
-              <OptionCard
-                key={choice.id}
-                label={choice.label}
-                selected={activeSession.selectedChoiceId === choice.id}
-                onPress={() => selectChoice(choice.id)}
-              />
-            ))}
-          </View>
-        ) : null}
-
-        {activeActivity.type === 'sentence-completion' || activeActivity.type === 'quick-fire-qa' || activeActivity.type === 'guided-dialogue' ? (
-          <View style={styles.inputGroup}>
-            <AppText variant="bodySmall" style={{ fontWeight: '700' }}>YOUR SAMPLE RESPONSE</AppText>
-            <TextInput
-              value={activeSession.response}
-              onChangeText={updateResponse}
-              placeholder={activeActivity.type === 'sentence-completion' ? 'Type the missing word' : 'Write a short response'}
-              placeholderTextColor={colors.tertiary}
-              accessibilityLabel="Your sample response"
-              multiline={activeActivity.type !== 'sentence-completion'}
-              textAlignVertical={activeActivity.type === 'sentence-completion' ? 'center' : 'top'}
-              returnKeyType={activeActivity.type === 'sentence-completion' ? 'done' : 'default'}
-              maxLength={280}
-              style={[
-                styles.textInput,
-                { color: colors.text, backgroundColor: colors.raised, borderColor: colors.border },
-              ]}
-            />
-            {activeActivity.sampleResponse ? (
-              <AppText variant="caption" muted>Example: {activeActivity.sampleResponse}</AppText>
-            ) : null}
-          </View>
-        ) : null}
-
-        {activeSession.feedback ? (
-          <View style={styles.feedbackGroup}>
-            <View accessible accessibilityRole="text" accessibilityLiveRegion="polite">
-              <GlassCard variant="soft" style={styles.feedback}>
-                <Ionicons name="chatbubble-ellipses-outline" size={18} color={colors.gold} />
-                <AppText variant="bodySmall">{activeSession.feedback.message}</AppText>
-              </GlassCard>
-            </View>
-            {activeSession.feedback.kind === 'retry' && activeActivity.type === 'sentence-completion' ? (
-              <PrimaryButton
-                size="compact"
-                variant="secondary"
-                label="Clear response and try again"
-                onPress={() => updateResponse('')}
-              />
-            ) : null}
-          </View>
-        ) : null}
-      </GlassCard>
+      <LessonActivityPanel
+        activity={displayedActivity}
+        response={isReviewingPrevious ? '' : activeSession.response}
+        selectedChoiceId={isReviewingPrevious ? null : activeSession.selectedChoiceId}
+        feedback={isReviewingPrevious ? null : activeSession.feedback}
+        showHint={showHint}
+        showExampleResponse={showExampleResponse}
+        readOnly={isReviewingPrevious}
+        onChangeResponse={updateResponse}
+        onSelectChoice={selectChoice}
+        onToggleHint={() => setShowHint((visible) => !visible)}
+        onToggleExampleResponse={() => setShowExampleResponse((visible) => !visible)}
+      />
 
       <View style={styles.footer}>
         <PrimaryButton
           size="large"
-          label={getLessonPreviewActionLabel(activeSession, activeActivity, activeLesson.activities.length)}
-          onPress={handlePrimaryAction}
-          disabled={!shouldAdvanceLessonPreviewActivity(activeSession, activeActivity) && !canSubmitLessonPreviewActivity(activeSession, activeActivity)}
+          label={isReviewingPrevious
+            ? 'Return to current activity'
+            : getLessonPreviewActionLabel(activeSession, activeActivity, activeLesson.activities.length)}
+          onPress={isReviewingPrevious ? () => setReviewingActivityIndex(null) : handlePrimaryAction}
+          disabled={!isReviewingPrevious &&
+            !shouldAdvanceLessonPreviewActivity(activeSession, activeActivity) &&
+            !canSubmitLessonPreviewActivity(activeSession, activeActivity)}
         />
         <AppText variant="caption" muted style={styles.disclaimer}>
           Sample responses are temporary and are not saved, uploaded or used to estimate English proficiency. Activity position is saved locally so this preview can resume.
@@ -523,8 +512,10 @@ export default function LessonPlayerScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = StyleSheet.create({const styles = StyleSheet.create({
   topActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.xs },
+  stepReviewActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs },
+  stepReviewLabel: { flex: 1, textAlign: 'center' },
   previewPill: { minHeight: 30, borderRadius: radius.pill, paddingHorizontal: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   pauseCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.xl },
   pauseIcon: { width: 48, height: 48, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
