@@ -29,13 +29,14 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 0/10**
+**Implementation tasks completed: 0/10**  
+**Current task:** FE-UX-23 — First-launch and diagnostic experience (IN PROGRESS)
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
 
 | Task | Frontend workstream | Status | Completion target |
 |---|---|---|---|
-| FE-UX-23 | First-launch and diagnostic experience | NOT STARTED | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
+| FE-UX-23 | First-launch and diagnostic experience | IN PROGRESS | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
 | FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | NOT STARTED | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
 | FE-UX-25 | Complete lesson player UI | NOT STARTED | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
 | FE-UX-26 | AI Talk and role-play UI | NOT STARTED | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
