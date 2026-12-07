@@ -565,3 +565,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Kept transfer metadata local and pack bytes in app-private storage; verification and atomic installation remain separate from download completion.
 - No native scheduler, downloader, remote worker, learner backend or network upload capability was added. Native implementation remains gated by BL-12/13/14 and the final pack contract.
 - BL-15 is IMPLEMENTED — NOT VERIFIED at policy/documentation scope; the 50-task counter remains 11/50 (22%).
+
+
+## 2026-12-07 — Full MVP frontend-first programme established
+
+- Reconciled the original MVP feature list against the current learner routes and frontend completion matrix.
+- Added `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md` with ten frontend workstreams (FE-UX-23–FE-UX-32): first launch/diagnostic, Learn/planning, lesson player, AI Talk, grammar/listening/pronunciation, vocabulary/review, progress, Pack Manager, profile/settings/privacy/reminders and frontend-wide acceptance.
+- Preserved the complete MVP scope. Backend development is paused as the active queue until the frontend handoff gate is passed and the product owner authorizes backend resumption.
+- Established deterministic preview-fixture rules and explicit UI capability boundaries so simulated AI, speech, assessment and learner progress cannot be mistaken for production evidence.
+- Frontend implementation progress starts at 0/10; no new learner feature is claimed complete by this planning update. Backend tracker remains 11/50 (22%).
