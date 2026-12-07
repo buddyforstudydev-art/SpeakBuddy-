@@ -137,10 +137,10 @@ export default function WeeklyReviewScreen() {
             >
               <GlassCard
                 variant={selected ? 'raised' : 'default'}
-                style={[
-                  styles.focusCard,
-                  { borderColor: selected ? colors.violet : colors.border },
-                ]}
+                style={{
+                  ...styles.focusCard,
+                  borderColor: selected ? colors.violet : colors.border,
+                }}
               >
                 <View style={[styles.iconTile, { backgroundColor: colors.glassStrong }]}>
                   <Ionicons name={option.icon} size={21} color={selected ? colors.violet : colors.gold} />
