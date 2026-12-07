@@ -1871,3 +1871,16 @@ This checkpoint is documentation-only. No application source, validators, produc
 - [DEFERRED] Physical device validation: app install/restart, TalkBack, 200% text scaling, keyboard, Back, offline and lifecycle.
 
 Frontend progress stays **2/10**. FE-UX-25 is not complete; no backend work is unpaused.
+
+
+### FE-UX-25 — browser journey and interrupted-attempt recovery — 7 December 2026
+
+- [TESTED] Browser workflow \`47887106772\` passed the full learner browser journey, responsive checks and axe WCAG 2.2 AA scans; artifact \`16088464244\`.
+- [TESTED] The lesson journey covers all six activity interfaces, answer retry/clear, choice retry, optional examples and read-only previous-step navigation.
+- [TESTED] Mid-lesson browser reload restores the current activity position but clears temporary typed response text.
+- [TESTED] Backend regression workflow \`47887106551\` passed 11/11 steps.
+- [TESTED] Android TypeScript, ESLint, registered regressions, JS bundle exports, web bundle export, native project generation and speech-module autolinking passed in workflow \`47887106576\`.
+- [IN PROGRESS] Android debug APK assembly/upload is the only remaining CI step at this checkpoint.
+- [OPEN] Final skip/not-assessable review and FE-UX-25 closeout remain pending.
+
+Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Frontend progress stays 2/10.

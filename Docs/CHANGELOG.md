@@ -637,3 +637,12 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Backend regression workflow [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) passed; Android workflow [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) and browser workflow [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) were still running at the last check.
 - FE-UX-25 remains IN PROGRESS pending final Android/browser gates and remaining acceptance.
 - No production AI, microphone, audio, cloud, assessment or backend functionality was introduced.
+
+
+## 2026-12-07 — lesson player recovery verification
+
+- Extended browser E2E to reload during Quick-fire Q&A and verify the current activity index is restored while the temporary text response is not persisted.
+- Browser workflow [47887106772](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106772) passed learner journey, responsive and WCAG 2.2 AA checks; artifact \`16088464244\`.
+- Backend regression workflow [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551) passed.
+- Android workflow [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576) passed code-level checks and native generation/autolinking; Gradle APK assembly remained in progress.
+- Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. FE-UX-25 remains IN PROGRESS.

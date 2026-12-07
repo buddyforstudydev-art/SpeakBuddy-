@@ -285,3 +285,19 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - No backend, SQLite schema, speech engine, audio, tutor LLM, AI scoring or production curriculum implementation was added.
 
 FE-UX-25 remains **IN PROGRESS** and overall frontend completion remains **2/10**. Continue this task until its acceptance criteria are verified; then proceed through the remaining frontend-first workstreams before backend resumption.
+
+
+## FE-UX-25 browser journey and recovery verification — 7 December 2026
+
+**Source checkpoint:** \`f279d9c491424fc5d8264936c1d815049f894f39\`  
+**Task status:** IN PROGRESS — Android debug APK assembly remains outstanding.
+
+- [TESTED] Browser workflow [47887106772](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106772) completed SUCCESS and uploaded \`speakbuddy-web-ui-smoke\` artifact ID \`16088464244\`.
+- [TESTED] The browser journey exercises all six lesson activities, sentence retry and response reset, quick-answer and guided-dialogue examples, transcript choice retry, previous-step read-only review and the final sample summary.
+- [TESTED] Added a mid-lesson reload check: the learner returns to the same activity index after reload while the unsubmitted sample answer is empty. This verifies activity-position recovery without persisting typed text in the browser fixture.
+- [TESTED] Backend regression workflow [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551) completed SUCCESS (11/11 job steps).
+- [TESTED] The Android workflow [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576) passed TypeScript, ESLint, registered regression tests, Android/web bundle exports, native project generation and local speech-module autolinking. It reached \`Assemble Android debug APK\`; that step was still running at this checkpoint.
+- [IN PROGRESS] APK assembly and artifact upload remain pending. Do not report Android build as passed yet.
+- [OPEN] Final review of skip/not-assessable handling and close FE-UX-25 only after Android packaging and all acceptance criteria are reconciled.
+
+Frontend workstreams remain **2/10**; FE-UX-25 remains **IN PROGRESS**. Backend remains **11/50 (22%)**, paused.

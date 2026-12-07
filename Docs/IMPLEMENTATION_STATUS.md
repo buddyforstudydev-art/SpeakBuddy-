@@ -1326,3 +1326,12 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Backend regression workflow [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) completed SUCCESS. Android foundation [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) and browser UI [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) were still running.
 - FE-UX-25 remains **IN PROGRESS**. Frontend workstreams remain **2/10**. The backend tracker remains **11/50 (22%)** and paused.
 - Physical Android validation remains open; CI does not prove TalkBack, font scaling, device restart, keyboard, offline or native audio acceptance.
+
+
+## FE-UX-25 — browser journey and recovery check — 7 December 2026
+
+- Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`.
+- Browser workflow [47887106772](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106772) completed SUCCESS. It passed the learner journey, the six-activity lesson preview, retry/review interactions, mid-lesson page reload recovery, responsive checks and WCAG 2.2 AA scans. Screenshot artifact: \`speakbuddy-web-ui-smoke\`, ID \`16088464244\`.
+- Backend regression workflow [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551) completed SUCCESS (11/11).
+- Android workflow [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576) passed TypeScript, ESLint, regression suites, Android/web exports, native project generation and local speech-module autolinking. Gradle debug APK assembly was still running at this checkpoint.
+- FE-UX-25 remains **IN PROGRESS** until APK assembly is complete and remaining acceptance has been reconciled. Frontend progress is **2/10**; backend progress remains **11/50 (22%)**, paused.
