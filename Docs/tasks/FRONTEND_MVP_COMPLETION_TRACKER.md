@@ -39,7 +39,7 @@ The existing route and responsive test work remains valid baseline evidence, not
 |---|---|---|---|
 | FE-UX-23 | First-launch and diagnostic experience | COMPLETE | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
 | FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | COMPLETE | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
-| FE-UX-25 | Complete lesson player UI | NOT STARTED | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
+| FE-UX-25 | Complete lesson player UI | IN PROGRESS | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
 | FE-UX-26 | AI Talk and role-play UI | NOT STARTED | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
 | FE-UX-27 | Grammar, listening and pronunciation UI | NOT STARTED | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
 | FE-UX-28 | Core vocabulary and spaced-review UI | NOT STARTED | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
@@ -210,3 +210,14 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - The Android debug build on run [47868206382](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47868206382) reached Gradle packaging but Maven Central returned HTTP 429 while resolving `com.google.code.gson:gson:2.9.1`. The Android workflow now retries the Gradle debug build up to three times with increasing waits for transient repository/network failures.
 - No lesson-player feature or backend scope was removed. Re-run browser, Android and backend regression gates against the updated branch head before accepting FE-UX-25.
 - The previous Android attempt did not upload an APK. The browser attempt uploaded diagnostic screenshots artifact `speakbuddy-web-ui-smoke` (artifact ID `16083165643`).
+
+
+## FE-UX-25 CI verification closeout checkpoint — 7 December 2026
+
+- Android foundation workflow [47873265864](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47873265864) completed **SUCCESS** on source commit `fdbaa052d26c5097a4504c22a741cf094a4a4da0`. TypeScript, ESLint, all registered frontend regression suites, Android/web bundle exports, Expo native project generation, speech-module autolinking, Gradle debug APK assembly and artifact upload passed.
+- Android artifact: `speakbuddy-android-debug`, artifact ID `16085033836`, 59,667,017 bytes; SHA-256 `6d2db584e5ca258d41dade9f5e634698901228b32e9e4aa201f06a4ad96f96c3`. Expires 14 December 2026 17:16:21 UTC.
+- Browser UI smoke/responsive workflow [47873256236](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47873256236) completed **SUCCESS**. Expo web export, pinned Playwright installation, Chromium installation, learner journey/browser smoke checks and responsive screenshot upload passed. Artifact ID `16084607192`.
+- The accessibility-label correction and Gradle transient-dependency retry are verified by these successful workflows.
+- **FE-UX-25 remains IN PROGRESS.** CI is now green, but the full acceptance scope still requires a focused completion pass over activity-specific interactions, answer/retry/skip/not-assessable behavior, interruption/recovery, summary semantics and corresponding tests. Do not increment frontend completion until these requirements are implemented and verified.
+- This CI result is not physical-device acceptance. Android install/restart, TalkBack, 200% font scale, keyboard, Back, offline and lifecycle checks remain separate release gates.
+- Frontend workstreams remain **2/10**. Backend remains **11/50 (22%)**, paused.
