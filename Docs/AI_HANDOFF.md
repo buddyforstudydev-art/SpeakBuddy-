@@ -2105,3 +2105,39 @@ After each task, update the canonical tracker, implementation status, changelog 
 Task 10 is the next product decision gate. Read `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` and record explicit product-owner and curriculum/editorial sign-off or requested changes before creating the canonical content schema. The existing validator tests do not imply content approval. Do not introduce unapproved curriculum, asset licences, CEFR/mastery thresholds, speech models or AI runtimes.
 
 No branch switch, merge or deployment without explicit approval.
+
+
+---
+
+# Superseding handoff — Task 25 TESTED; Task 10 remains approval gate — 7 December 2026
+
+## Canonical tracker state
+- Source of truth: `Docs/tasks/50-task-backend-completion-tracker.md`.
+- Overall: **11/50 (22%)**.
+- Page 1 — Local data foundation: **7/8**.
+- Page 2 — Content model and import pipeline: **1/8**.
+- Page 3 — Learning domain services: **1/9**.
+- Page 4 — Speech, assessment and AI runtime: **0/9**.
+- Page 5 — Pack delivery and application integration: **1/8**.
+- Page 6 — Verification, privacy and release acceptance: **1/8**.
+- Completed tasks: 01, 03–09, 25, 42 and 46. Task 02 remains DEFERRED pending physical Android SQLite migration/persistence/restart acceptance.
+- Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial approval of the canonical content schema/editorial lifecycle.
+
+## Task 25 — verified progress summary
+- Application read model: `src/application/progressSummary.ts`.
+- Focused test: `scripts/test-verified-progress-summary.mjs`; command `npm run test:verified-progress-summary`.
+- Documentation: `Docs/VERIFIED_PROGRESS_SUMMARY.md`.
+- Only lessons accepted by the existing `approved:<version>` marker contribute. The summary streams the complete local lesson-attempt cursor and reuses the existing required-activity completion contract. Preview/demo/draft/unknown versions are excluded. Required activity instances are counted per attempt, not as unique curriculum coverage.
+- Progress route `app/(tabs)/progress.tsx` displays the approved-activity summary separately from the sample activity history. Skill/competency status remains NOT MEASURED; no proficiency, CEFR, mastery or recommendation is inferred. No extra learner data is persisted.
+- The five focused summary subtests cover approved-version filtering, optional/required activity counting, preview-only/no-evidence states, interrupted/abandoned attempt handling, repository cursor wiring and no-partial-summary failure behavior.
+- Backend workflow [47765528865](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528865) completed SUCCESS: Expo Doctor, TypeScript, ESLint and **41/41 suites** passed.
+- Android workflow [47765528827](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47765528827) passed the Progress UI contract, Android/web bundle exports and native project generation. At the time of this checkpoint, Gradle debug APK assembly was still in progress; do not claim APK upload or physical-device acceptance.
+
+## Next approval/development gate
+- Task 10 — use `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md`. User direction is to use provenance and industry-standard practices; this is guidance, not an explicit accept/revise record for all ten decisions. Product-owner and curriculum/editorial sign-off remain required before canonical schema implementation. Legal/licensing clearance remains resource-specific.
+- If Task 10 is still awaiting reviewer approval, do not bypass it. Continue only with a task independently eligible in the canonical tracker.
+
+## Branch and safety constraints
+- Continue only on `feat/android-frontend-foundation`.
+- No merge, deployment or branch switch without explicit approval.
+- No learner cloud backend, audio/transcript upload, unapproved AI model, unlicensed content or fabricated CEFR/mastery thresholds.
