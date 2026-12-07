@@ -403,7 +403,7 @@ const styles = StyleSheet.create({
   header: { gap: spacing.md, paddingTop: spacing.sm },
   previewNotice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, borderWidth: 1, borderRadius: radius.md, padding: spacing.md },
   previewNoticeCopy: { flex: 1, gap: spacing.xs },
-  infoCard: { gap: spacing.lg },
+  infoCard: { gap: spacing.section },
   taskRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   taskNumber: { width: 32, height: 32, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   taskCopy: { flex: 1, gap: spacing.xs },
