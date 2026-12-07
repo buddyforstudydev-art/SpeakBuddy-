@@ -454,6 +454,19 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     for (const route of learnerRoutes) {
       await auditRoute(route);
 
+      if (route.path === '/lesson/player/intro-basics') {
+        await page.getByRole('button', { name: 'Pause preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'Preview paused', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Resume preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'Repeat a useful phrase', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Exit preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'Leave this sample lesson?', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Keep learning', exact: true }).click();
+        await page.getByRole('button', { name: 'Exit preview', exact: true }).click();
+        await page.getByRole('button', { name: 'Save and exit', exact: true }).click();
+        await page.getByRole('heading', { name: 'Your first introduction', exact: true }).waitFor();
+      }
+
       if (route.path === '/path') {
         await page.getByRole('tab', { name: 'Week 2: Everyday situations' }).click();
         await page.getByRole('heading', { name: 'Everyday situations', exact: true }).waitFor();
