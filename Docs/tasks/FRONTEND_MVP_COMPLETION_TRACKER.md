@@ -221,3 +221,15 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - **FE-UX-25 remains IN PROGRESS.** CI is now green, but the full acceptance scope still requires a focused completion pass over activity-specific interactions, answer/retry/skip/not-assessable behavior, interruption/recovery, summary semantics and corresponding tests. Do not increment frontend completion until these requirements are implemented and verified.
 - This CI result is not physical-device acceptance. Android install/restart, TalkBack, 200% font scale, keyboard, Back, offline and lifecycle checks remain separate release gates.
 - Frontend workstreams remain **2/10**. Backend remains **11/50 (22%)**, paused.
+
+
+## FE-UX-25 activity feedback and retry refinement — 7 December 2026
+
+- Added an on-demand hint control to Sentence Completion so the learner can attempt the sample before revealing the authored clue.
+- Incorrect sentence answers now provide neutral retry guidance rather than exposing the accepted answer immediately. The learner can clear the response and retry.
+- Listen-and-pick now keeps an incorrect selection in the current activity, explains that the transcript-only interaction is not a listening assessment, and requires a new selection before advancing.
+- Added state-machine regression assertions for retry gating and choice recovery.
+- Source commits: `ccff7f082c72cdf90c88c7acca70682c3c5197c3`, `0c48cd9f6dc71374e1ad14f1e708ae840305dfed`, `c02b8d2d19d2db5f80b8235f65d12fc2dcabd64e`, and style correction `74b85f51e9ccabfcc88f896a64fc4a3dfc2d55e8`.
+- An intermediate backend regression run on commit `c02b8d2d19d2db5f80b8235f65d12fc2dcabd64e` failed at TypeScript because the layout-style correction had not yet landed. The missing styles were added in the subsequent commit; that intermediate failure is not a product regression and must not be reported as a passing run.
+- Latest Android foundation workflow [47880575358](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47880575358) and browser UI workflow [47880575428](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47880575428) are running against the corrected source commit. Verify both before marking this refinement validated.
+- FE-UX-25 remains **IN PROGRESS**; frontend completion remains **2/10**. Backend implementation remains paused at **11/50 (22%)**.
