@@ -88,12 +88,13 @@ Record one outcome for each decision ID in Section 3: **ACCEPT**, **REVISE** (wi
 |---|---|---|---|
 | DEC-01 | **ACCEPTED** | The product owner approved versioned JSON as the canonical structured interchange and pack-build input; CSV may be used as an optional flat-table editing aid. | Engineering design must still define the exact schema/version contract after the remaining approvals. This decision alone does not approve specific record fields or a released pack. |
 | DEC-02 | **PARTIALLY ACCEPTED** | The product owner approved the displayed hierarchy: Learning Path → CEFR Level → Unit → optional Module → Lesson. | The approval did not explicitly confirm whether Activity/Task is a child of Lesson. That relationship remains OPEN. Curriculum/editorial lead sign-off is still pending. |
+| DEC-03 | **ACCEPTED** | Keep reusable content entities separate from lessons. MVP foundation: vocabulary entries, senses and forms; example sentences and phrases; grammar topics; dialogues and conversation scenarios; speaking tasks; exercise definitions; listening items/assets. Content-source and revision records are mandatory governance foundations. Advanced pronunciation entities are optional initially. Detailed assessment definitions and scoring rubrics are deferred until assessment policy approval. | The exact required/optional fields and relationships must be finalized in the canonical schema after the remaining approvals. This does not approve any specific curriculum, source asset, rubric or score. |
 
-DEC-03 through DEC-10 remain OPEN. These partial/individual acceptances do not establish the canonical schema and do not close Task 10.
+DEC-04 through DEC-10 remain OPEN. DEC-01 and DEC-03 are accepted; DEC-02 is partially accepted. These decisions do not establish the canonical schema and do not close Task 10.
 
 | Reviewer | Required confirmation | Outcome |
 |---|---|---|
-| Product owner | Product scope, canonical interchange choice, MVP entity scope, pack compatibility boundary and release decision ownership | Partial — DEC-01 accepted; DEC-02 hierarchy partially accepted; remaining product-owner decisions pending |
+| Product owner | Product scope, canonical interchange choice, MVP entity scope, pack compatibility boundary and release decision ownership | Partial — DEC-01 and DEC-03 accepted; DEC-02 hierarchy partially accepted; remaining product-owner decisions pending |
 | Curriculum / English editorial lead | Hierarchy, objective/competency mapping, CEFR metadata, lesson/content entities and review stages | Pending |
 | Hindi language reviewer (where localization fields are included) | Hindi explanation and localization review requirements | Pending |
 | Legal/licensing reviewer | Source/asset rights evidence and commercial redistribution release gate | Pending |
