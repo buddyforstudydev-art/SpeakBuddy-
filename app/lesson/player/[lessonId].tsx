@@ -532,6 +532,8 @@ const styles = StyleSheet.create({
   pauseActions: { gap: spacing.sm },
   activityCard: { gap: spacing.section, padding: spacing.xl },
   sampleText: { gap: spacing.xs },
+  hintGroup: { gap: spacing.sm, alignItems: 'flex-start' },
+  feedbackGroup: { gap: spacing.sm },
   inlineNotice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, borderRadius: radius.md, padding: spacing.md },
   choices: { gap: spacing.sm },
   inputGroup: { gap: spacing.sm },
