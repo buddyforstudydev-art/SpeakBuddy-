@@ -574,3 +574,10 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Preserved the complete MVP scope. Backend development is paused as the active queue until the frontend handoff gate is passed and the product owner authorizes backend resumption.
 - Established deterministic preview-fixture rules and explicit UI capability boundaries so simulated AI, speech, assessment and learner progress cannot be mistaken for production evidence.
 - Frontend implementation progress starts at 0/10; no new learner feature is claimed complete by this planning update. Backend tracker remains 11/50 (22%).
+
+
+## Full MVP frontend programme — FE-UX-23 active — 7 December 2026
+- Active tracker: `tasks/FRONTEND_MVP_COMPLETION_TRACKER.md`; full original MVP scope retained and frontend-first order preserved.
+- Current task FE-UX-23: first-launch and diagnostic frontend. Its development-only diagnostic preview and contract test are implemented; Android packaging is not yet complete.
+- TypeScript, ESLint, the diagnostic UI contract test, route registry and Browser UI smoke workflow `47854585526` passed. Android workflow `47854841639` had reached Gradle APK assembly at last check.
+- Frontend implementation progress remains **0/10 completed** until FE-UX-23 passes its remaining acceptance. Backend tracker remains 11/50 and paused as the active work queue.
