@@ -2331,3 +2331,42 @@ Complete BL-14 against a controlled HTTPS host and real test artifact once appro
 - UIDT jobs/API 34+: https://developer.android.com/develop/background-work/background-tasks/uidt
 - WorkManager and Android 16 quota guidance: https://developer.android.com/develop/background-work/background-tasks/persistent/how-to/long-running
 - Android data-transfer API selection: https://developer.android.com/develop/background-work/background-tasks/data-transfer-options
+
+
+---
+
+# Superseding handoff — full MVP frontend-first execution — 7 December 2026
+
+## Repository and branch
+- Repository: buddyforstudydev-art/SpeakBuddy-.
+- Continue only on `feat/android-frontend-foundation`.
+- Branch head when this programme was created: `5c29928eac7ecd809ef71f717166fec8942c7ac6` (frontend completion tracker added).
+- Do not switch branch, merge, deploy or discard local work without explicit approval.
+
+## Product-owner execution order
+- Complete the entire original MVP UI/UX and frontend before resuming remaining backend implementation.
+- No MVP feature has been removed or reduced. This is a sequencing decision only.
+- Frontend tracker: `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md`.
+- Frontend tasks: FE-UX-23 through FE-UX-32; progress starts at **0/10**.
+- The original backend 50-task tracker remains **11/50 (22%)** and is preserved, but is paused as the active queue until the frontend handoff gate is passed and the product owner authorizes backend resumption.
+
+## Frontend work rules
+- Preserve current Expo/React Native architecture, route names, navigation guards and tested UI foundations.
+- Finish all learner-facing journeys, interactions, form states, permission/empty/loading/error/retry/success states, responsive layouts and accessibility behavior.
+- Use typed deterministic frontend fixtures/adapters where the eventual backend/AI is absent. Keep them isolated and replaceable.
+- Never present illustrative diagnostic results, CEFR placement, AI responses, speech recognition, pronunciation scores, vocabulary coverage, mastery, streaks or progress as real learner evidence.
+- No backend feature implementation, database/schema changes, model runtime integration, content import/publishing, downloader/installer, native scheduler or remote learner APIs during this frontend programme.
+- Complete one frontend task at a time, run focused UI tests, then update the tracker, implementation status, changelog and handoff.
+
+## Current verified baseline
+- Latest Local data boundary acceptance on commit `816f4f5981f3b76b7c1f44f0b973c313c8149d90`: workflow `47851952743` SUCCESS.
+- Latest Backend regression acceptance on that commit: workflow `47851952609` SUCCESS.
+- Android foundation workflow `47851952641` was still running at the last verified check; do not claim completion until rechecked.
+- Existing browser matrix: 25 learner routes × four viewports (100 route/viewport combinations) passed in workflow `47673221408`. This is a responsive/accessibility baseline, not proof that all MVP interactions or native states are complete.
+- Several existing routes remain sample/preview/unavailable experiences, including the diagnostic, adaptive plan, lesson content, AI Talk, pronunciation, listening, vocabulary corpus/review, progress evidence and pack-management functionality.
+
+## First implementation task
+Start with **FE-UX-23 — First-launch and diagnostic experience**. Preserve existing welcome/privacy/onboarding behavior, then complete the diagnostic interface states from the approved UI/diagnostic specifications. All diagnostic result examples must remain clearly illustrative until a validated assessment service is integrated later.
+
+## Verification boundary
+This checkpoint established the frontend-first programme and synchronized documentation. It did not implement a new learner-facing feature. Frontend implementation progress remains 0/10; backend tracker remains 11/50 (22%).
