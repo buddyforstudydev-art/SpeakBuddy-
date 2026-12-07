@@ -8,15 +8,15 @@
 
 ## Progress snapshot
 
-- **Overall:** 7/50 tasks completed (14%)
+- **Overall:** 8/50 tasks completed (16%)
 - **Page 1 — Local data foundation:** 7/8 completed
-- **Page 2 — Content model and pipeline:** 0/8 completed
+- **Page 2 — Content model and pipeline:** 1/8 completed
 - **Page 3 — Learning domain services:** 0/9 completed
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
 - **Page 5 — Pack delivery and application integration:** 0/8 completed
 - **Page 6 — Verification and release acceptance:** 0/8 completed
-- **Last completed task:** Task 08 — SQLite schema/data dictionary and migration policy
-- **Current task:** Task 09 — reconcile content requirements across curriculum, learning-system and content-library specifications
+- **Last completed task:** Task 09 — content requirements reconciliation
+- **Current task:** Task 10 — canonical content schema and editorial lifecycle approval (BLOCKED pending explicit product-owner and curriculum/editorial sign-off)
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
@@ -38,8 +38,8 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 
 | # | Task | Status | Completion evidence / gate |
 |---:|---|---|---|
-| 09 | Reconcile content requirements across curriculum, learning-system and content-library specifications | **IN PROGRESS** | Drafted `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` with eight source-authority entries and 29 requirement rows spanning parent product, curriculum, learning system, diagnostic, content library, AI, personalization and Phase 2; maps current validators/demo gaps, 10 conflicts and approval gates. Added `scripts/test-content-requirements-reconciliation.mjs`, package command and focused CI step. Workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) is pending final verification after test parser fixes. Do not mark TESTED until the source-inventory, unique-ID and authority/gate checks pass. Task 10 canonical-schema approval remains BLOCKED |
-| 10 | Approve the canonical content schema and editorial lifecycle (BE-02) | **BLOCKED** | Product owner and curriculum/editorial approval required; proposed schema is not canonical until signed off |
+| 09 | Reconcile content requirements across curriculum, learning-system and content-library specifications | **TESTED** | `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` (SB-TRACE-001 v0.1): eight source-authority entries, 29 requirement rows, 10 conflicts, implementation/validator/demo-vs-production evidence and approval gates. Traceability suite `scripts/test-content-requirements-reconciliation.mjs` passed. Focused workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) SUCCESS, 28/28 steps; broader Android workflow [47692959375](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959375) SUCCESS, 78/78 steps, including Android debug APK assembly and upload (`speakbuddy-android-debug`). No proposal was elevated into approved product policy. |
+| 10 | Approve the canonical content schema and editorial lifecycle (BE-02) | **BLOCKED** | Prepared `Docs/CONTENT_SCHEMA_APPROVAL_BRIEF.md` with 10 proposed decisions, source conflicts, MVP schema boundaries, out-of-scope matters and reviewer sign-off record. Awaiting explicit product-owner and curriculum/editorial acceptance or revisions. No canonical schema implemented or approved; legal/licensing review remains asset-specific. |
 | 11 | Approve content identity, versioning, CEFR/competency mapping and prerequisite rules | **BLOCKED** | Curriculum decision and stable identifiers; no invented CEFR mapping |
 | 12 | Define source provenance, attribution, redistribution rights and review metadata | **BLOCKED** | Legal/editorial approval and source-level evidence |
 | 13 | Align existing validators with the approved canonical schema | **BLOCKED** | Depends on Tasks 10–12; preserve fail-closed validation |
@@ -123,4 +123,5 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 2026-12-07 | 06 — Database initialization and close/reopen lifecycle | TESTED | Source commit `5ad239d0049cd341380856a0cbd56b5638989d08`; test suite `scripts/test-database-lifecycle.mjs`; focused workflow `47688840500` completed SUCCESS, 23/23 job steps, including Expo Doctor, TypeScript, ESLint, database migrations, database lifecycle tests and the complete existing local-data regression suite |
 | 2026-12-07 | 07 — Application/domain/data boundaries and storage error mapping | TESTED | Source/test checkpoint `a5687eccd26358f9e98f707bf717428a62d02a9e`; focused workflow `47690362388` completed SUCCESS, 26/26 job steps. Includes bounded history reads, streamed complete export/limit failure, strict streak timestamp fixtures, presentation/application/domain boundary checks and typed safe error/retry handling |
 | 2026-12-07 | 08 — SQLite schema/data dictionary and migration policy | TESTED | `Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md`; parity suite `scripts/test-schema-data-dictionary.mjs`; focused workflow `47691539897` completed SUCCESS, 27/27 steps including Expo Doctor, TypeScript, ESLint, migration/lifecycle and all local-data regression suites |
+| 2026-12-07 | 09 — Content requirements reconciliation | TESTED | `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md`; traceability test `scripts/test-content-requirements-reconciliation.mjs`; focused workflow `47692959398` SUCCESS, 28/28 steps; broader Android workflow `47692959375` SUCCESS, 78/78 including debug APK assembly/upload |
 
