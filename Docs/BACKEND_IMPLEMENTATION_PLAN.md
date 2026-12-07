@@ -150,13 +150,13 @@ Parity is automated by `scripts/test-schema-data-dictionary.mjs` / `npm run test
 **Next: Task 09 — reconcile requirements across the Product & Engineering Pack, curriculum, learning-system, diagnostic and content-library specifications.** Produce a traceable matrix of source requirement, implementation/validator, conflict/gap, and approval status. Do not elevate a proposed content schema into a canonical contract; Task 10 remains an explicit product/curriculum/editorial approval gate.
 
 
-## 14. Task 09 reconciliation draft — verification pending — 7 December 2026
+## 14. Historical checkpoint — superseded by Section 15 — 7 December 2026
 
 Drafted `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md` with eight source-authority records and 29 requirement rows across the parent product, curriculum, Learning System, diagnostic, content library, AI, personalization and Phase 2 decision register. The matrix maps each requirement to affected content/capabilities, actual repository/validator/test evidence, gaps/conflicts and approval status. It distinguishes structural validators from approved production content and demo previews from live services.
 
 Current unresolved conflicts include the proposed 3,000-word CEFR allocation, full Pre-A1–C2 curriculum vs A1–B2 MVP placement, lesson completion vs mastery, rubric/confidence/CEFR aggregation, the authority of proposed MUST/SHOULD content fields, JSON/pack format, model rights/performance and Phase 2 Debate/GD gates. No canonical schema or policy is approved by this reconciliation.
 
-New check: `scripts/test-content-requirements-reconciliation.mjs` / `npm run test:content-requirements-reconciliation`. Workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) awaits final validation after fixing the Markdown requirement-ID parser. Task09 is not TESTED yet; do not begin Task10 schema implementation until Task09 closes, and keep Task10 BLOCKED pending product-owner/curriculum/editorial approval.
+At this historical checkpoint, the traceability test still awaited its final parser fix. The later Section 15 supersedes this status: workflow [47692959398](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47692959398) passed 28/28, Task09 is TESTED and the tracker is 8/50. Task10 remains BLOCKED pending product-owner/curriculum/editorial approval.
 
 
 ## 15. Task 09 verified; Task 10 approval gate — 7 December 2026
