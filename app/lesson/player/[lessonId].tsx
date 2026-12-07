@@ -440,8 +440,8 @@ export default function LessonPlayerScreen() {
 
       <ScreenHeader
         eyebrow={isReviewingPrevious
-          ? \`REVIEWING ACTIVITY \${displayedActivityIndex + 1} OF \${activeLesson.activities.length}\`
-          : \`ACTIVITY \${activeSession.activityIndex + 1} OF \${activeLesson.activities.length} · \${activeActivity.type.replaceAll('-', ' ').toUpperCase()}\`}
+          ? `REVIEWING ACTIVITY ${displayedActivityIndex + 1} OF ${activeLesson.activities.length}`
+          : `ACTIVITY ${activeSession.activityIndex + 1} OF ${activeLesson.activities.length} · ${activeActivity.type.replaceAll('-', ' ').toUpperCase()}`}
         title={displayedActivity.title}
         description={displayedActivity.instruction}
         trailing={
@@ -454,7 +454,7 @@ export default function LessonPlayerScreen() {
 
       <ProgressBar
         value={((displayedActivityIndex + 1) / activeLesson.activities.length) * 100}
-        label={\`\${isReviewingPrevious ? 'Review' : 'Preview'} step \${displayedActivityIndex + 1} of \${activeLesson.activities.length}\`}
+        label={`${isReviewingPrevious ? 'Review' : 'Preview'} step ${displayedActivityIndex + 1} of ${activeLesson.activities.length}`}
         showValue={false}
         height={6}
       />
@@ -512,7 +512,7 @@ export default function LessonPlayerScreen() {
   );
 }
 
-const styles = StyleSheet.create({const styles = StyleSheet.create({
+const styles = StyleSheet.create({
   topActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.xs },
   stepReviewActions: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.xs },
   stepReviewLabel: { flex: 1, textAlign: 'center' },

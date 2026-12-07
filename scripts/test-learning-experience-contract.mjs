@@ -123,9 +123,10 @@ test('Progress history refreshes on tab re-entry without duplicating the first l
 });
 
 
+
 test('Lesson activity panel provides a dedicated interface for every activity type', () => {
   for (const kind of ['repeat', 'read-aloud', 'sentence-completion', 'quick-fire-qa', 'listen-and-pick', 'guided-dialogue']) {
-    assert.match(activityPanel, new RegExp(\`activity.type === ['"]\${kind}['"]\`), \`missing dedicated \${kind} panel\`);
+    assert.ok(activityPanel.includes("activity.type === '" + kind + "'"), 'missing dedicated ' + kind + ' panel');
   }
   assert.match(activityPanel, /PHRASE TO PRACTISE/);
   assert.match(activityPanel, /READ THIS PASSAGE/);
@@ -140,10 +141,10 @@ test('Lesson activity panel provides a dedicated interface for every activity ty
 
 test('Lesson player supports safe read-only review without moving the saved activity pointer', () => {
   assert.match(player, /reviewingActivityIndex/);
-  assert.match(player, /Reviewing earlier activity/);
+  assert.match(player, /Reviewing an earlier activity/);
   assert.match(player, /reviewPreviousActivity/);
   assert.match(player, /reviewNextActivity/);
   assert.match(player, /readOnly={isReviewingPrevious}/);
   assert.match(player, /Return to current activity/);
-  assert.match(player, /activityIndex: activeSession\\.activityIndex/);
+  assert.match(player, /advanceLessonPreviewActivity\\(activeSession, activeActivity/);
 });

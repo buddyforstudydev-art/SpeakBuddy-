@@ -133,7 +133,7 @@ export function LessonActivityPanel({
   }
 
   return (
-    <GlassCard variant="raised" style={styles.card} >
+    <GlassCard variant="raised" style={styles.card}>
       <View style={styles.panelHeader}>
         <View style={[styles.iconBadge, { backgroundColor: colors.glassStrong }]}>
           <Ionicons name={presentation.icon} size={20} color={colors.violet} />
@@ -352,18 +352,18 @@ const styles = StyleSheet.create({
   phraseText: { textAlign: 'center' },
   readingSurface: { borderWidth: 1, borderRadius: radius.lg, padding: spacing.xl, gap: spacing.md },
   readingText: { lineHeight: 34 },
-  promptSurface: { borderWidth: 1, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.sm },
+  promptSurface: { borderWidth: 1, borderRadius: radius.lg, padding: spacing.xl, gap: spacing.sm },
   inputGroup: { gap: spacing.sm },
   textInput: { minHeight: 56, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, paddingVertical: spacing.md, fontSize: 17, lineHeight: 25 },
   actionStack: { alignItems: 'flex-start', gap: spacing.sm },
   hintSurface: { borderWidth: 1, borderRadius: radius.md, padding: spacing.md, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   exampleSurface: { borderWidth: 1, borderRadius: radius.md, padding: spacing.md, gap: spacing.xs },
-  transcriptSurface: { borderWidth: 1, borderRadius: radius.lg, padding: spacing.lg, gap: spacing.md },
+  transcriptSurface: { borderWidth: 1, borderRadius: radius.lg, padding: spacing.xl, gap: spacing.md },
   transcriptHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   choices: { gap: spacing.sm },
   readOnlyChoices: { gap: spacing.sm },
   readOnlyChoice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, paddingVertical: spacing.xs },
-  dialogueSurface: { borderWidth: 1, borderRadius: radius.lg, borderTopLeftRadius: radius.xs, padding: spacing.lg, gap: spacing.md },
+  dialogueSurface: { borderWidth: 1, borderRadius: radius.lg, borderTopLeftRadius: radius.xs, padding: spacing.xl, gap: spacing.md },
   dialogueSpeaker: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   speakerAvatar: { width: 28, height: 28, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   notice: { borderWidth: 1, borderRadius: radius.md, padding: spacing.md, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
