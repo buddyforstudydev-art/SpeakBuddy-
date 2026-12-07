@@ -1839,3 +1839,15 @@ This checkpoint is documentation-only. No application source, validators, produc
 - [NOT STARTED] Native scheduler implementation after BL-12/13/14 and final pack contract.
 - [DEFERRED] Android device validation of API-level scheduler selection, progress notification, cancellation, metered network, interruption/restart, battery and accessibility.
 - This is a separate roadmap decision, not a 50-task completion. Overall backend progress remains 11/50 (22%).
+
+
+---
+
+## FE-UX-23 — First-launch and diagnostic frontend journey (7 December 2026)
+
+- [IMPLEMENTED — NOT VERIFIED] Added the development-only diagnostic preview route `app/dev/diagnostic-preview.tsx` and a development-only entry point from `app/diagnostic.tsx`.
+- [IMPLEMENTED — NOT VERIFIED] Added five task interfaces plus permission, recording, low-confidence retry, insufficient-evidence and illustrative-result states. All capture/result states are local presentation fixtures only.
+- [TESTED] Registered the route in Expo Router and the route registry. The new diagnostic UI preview contract test passed in Android foundation workflow `47854841639`; TypeScript, ESLint and existing first-launch/route regression tests also passed.
+- [TESTED — BROWSER] Browser workflow `47854585526` passed the existing responsive UI smoke matrix on the same app-source checkpoint.
+- [IN PROGRESS — ANDROID] Android workflow `47854841639` completed JS exports, native project generation and speech-module autolinking; Gradle debug APK assembly remained in progress at this update.
+- No real microphone, speech recognition, diagnostic scoring, database or network service was added. The learner-facing diagnostic still truthfully reports that assessment is not active.
