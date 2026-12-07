@@ -109,5 +109,5 @@ test('Task10 remains an explicit product and curriculum approval gate', () => {
   assert.match(matrix, /Task 10 remains the approval gate/i);
   assert.match(matrix, /curriculum\/English editorial sign-off/i);
   assert.match(matrix, /Canonical schema fields, validator alignment and implementation must remain gated/i);
-  assert.match(matrix, /Task10 canonical schema\/content approval/i);
+  assert.match(matrix, /Task 10 remains BLOCKED; Tasks 11–16 cannot proceed to production implementation/i);
 });
