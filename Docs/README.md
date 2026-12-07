@@ -39,7 +39,8 @@ This index lists the product, architecture, engineering, QA and development-cont
 - [Architecture Decision Records](DECISIONS/) — accepted architecture decisions, including Android app foundation and native speech-capture feasibility.
 - [Decision Log](DECISIONS/DECISION_LOG.md) — product-owner decisions DEC-01–DEC-10 and outstanding specialist-review gates.
 - [Curriculum and English Editorial Review Packet](CURRICULUM_EDITORIAL_REVIEW_PACKET.md) — R1–R8 reviewer sign-off package for Task 10; specialist response pending.
-- ADR-008–ADR-014 — immutable content identity/revisions, CEFR/competencies/prerequisites, editorial lifecycle, provenance/rights, assessment metadata, BCP 47 localization and pack compatibility.
+- ADR-008–ADR-015 — immutable content identity/revisions, CEFR/competencies/prerequisites, editorial lifecycle, provenance/rights, assessment metadata, BCP 47 localization, pack compatibility and Android pack-transfer policy.
+- [BL-15 Pack-transfer checklist](tasks/bl-15-pack-transfer-execution-policy.md) — scheduler selection, metered-data consent, pause/resume/cancel and verification gates.
 
 ## Development boundaries
 
