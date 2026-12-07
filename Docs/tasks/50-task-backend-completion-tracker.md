@@ -8,15 +8,15 @@
 
 ## Progress snapshot
 
-- **Overall:** 8/50 tasks completed (16%)
+- **Overall:** 9/50 tasks completed (18%)
 - **Page 1 — Local data foundation:** 7/8 completed
 - **Page 2 — Content model and pipeline:** 1/8 completed
 - **Page 3 — Learning domain services:** 0/9 completed
 - **Page 4 — Speech, assessment and AI:** 0/9 completed
 - **Page 5 — Pack delivery and application integration:** 0/8 completed
-- **Page 6 — Verification and release acceptance:** 0/8 completed
-- **Last completed task:** Task 09 — content requirements reconciliation
-- **Current task:** Task 10 — canonical content schema and editorial lifecycle approval (BLOCKED pending explicit product-owner and curriculum/editorial sign-off)
+- **Page 6 — Verification and release acceptance:** 1/8 completed
+- **Last completed task:** Task 46 — domain, repository, migration and application integration regression suites
+- **Current task:** Task 42 — integrate existing production local services into learner routes without direct SQL/native access (next independently actionable task; audit before implementation). Task 10 remains BLOCKED pending explicit product-owner and curriculum/editorial sign-off.
 - **Deferred device gate:** Task 02 — Android SQLite migration/persistence acceptance
 
 Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT VERIFIED`, `IN PROGRESS`, `BLOCKED`, and `DEFERRED` do not increase the completed count. A task may be closed only when its acceptance evidence and documentation are recorded.
@@ -95,7 +95,7 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 43 | Complete Android database migration, restart and recovery acceptance | **DEFERRED** | Emulator/physical-device evidence; separate from CI migration tests |
 | 44 | Complete Android microphone, permission, interruption and audio privacy acceptance | **DEFERRED** | Tier L/Tier M device results; verify no raw audio/transcript upload or persistence |
 | 45 | Run full local-first offline and low-storage acceptance | **NOT STARTED** | App core flows remain usable offline; pack/runtime failure recovery is safe |
-| 46 | Run domain, repository, migration and application integration regression suites | **NOT STARTED** | Deterministic test data; idempotency, rollback and failure-path coverage |
+| 46 | Run domain, repository, migration and application integration regression suites | **TESTED** | Added `scripts/test-backend-regression.mjs` and `npm run test:backend-regression`; 38 deterministic suites passed. Workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014) SUCCESS, including Expo Doctor, TypeScript, ESLint and all regression suites. Coverage includes event idempotency, transactional rollback, injected failure/recovery paths, bounded/corrupt-data handling, migration upgrade/rollback and application-boundary integration. |
 | 47 | Benchmark VAD/STT/LLM/TTS latency, memory, thermal and battery on target tiers | **BLOCKED** | Depends on approved runtime artifacts and representative hardware |
 | 48 | Complete TalkBack, 200% font, keyboard, Back and responsive Android acceptance | **DEFERRED** | Physical-device/emulator acceptance; browser/CI checks do not substitute |
 | 49 | Complete security, privacy, content-rights and model-license release review | **BLOCKED** | Product/legal sign-off and auditable evidence |
@@ -124,4 +124,4 @@ Only tasks explicitly marked **TESTED** count as completed. `IMPLEMENTED — NOT
 | 2026-12-07 | 07 — Application/domain/data boundaries and storage error mapping | TESTED | Source/test checkpoint `a5687eccd26358f9e98f707bf717428a62d02a9e`; focused workflow `47690362388` completed SUCCESS, 26/26 job steps. Includes bounded history reads, streamed complete export/limit failure, strict streak timestamp fixtures, presentation/application/domain boundary checks and typed safe error/retry handling |
 | 2026-12-07 | 08 — SQLite schema/data dictionary and migration policy | TESTED | `Docs/SQLITE_SCHEMA_DATA_DICTIONARY.md`; parity suite `scripts/test-schema-data-dictionary.mjs`; focused workflow `47691539897` completed SUCCESS, 27/27 steps including Expo Doctor, TypeScript, ESLint, migration/lifecycle and all local-data regression suites |
 | 2026-12-07 | 09 — Content requirements reconciliation | TESTED | `Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md`; traceability test `scripts/test-content-requirements-reconciliation.mjs`; focused workflow `47692959398` SUCCESS, 28/28 steps; broader Android workflow `47692959375` SUCCESS, 78/78 including debug APK assembly/upload |
-
+| 2026-12-07 | 46 — Domain, repository, migration and application integration regression matrix | TESTED | `scripts/test-backend-regression.mjs` / `npm run test:backend-regression`; 38/38 registered suites passed in workflow [47760988014](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47760988014), including Expo Doctor, TypeScript and ESLint |
