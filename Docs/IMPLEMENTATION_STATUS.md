@@ -1315,3 +1315,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - The Android debug build on run [47868206382](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47868206382) reached Gradle packaging but Maven Central returned HTTP 429 while resolving `com.google.code.gson:gson:2.9.1`. The Android workflow now retries the Gradle debug build up to three times with increasing waits for transient repository/network failures.
 - No lesson-player feature or backend scope was removed. Re-run browser, Android and backend regression gates against the updated branch head before accepting FE-UX-25.
 - The previous Android attempt did not upload an APK. The browser attempt uploaded diagnostic screenshots artifact `speakbuddy-web-ui-smoke` (artifact ID `16083165643`).
+
+
+## FE-UX-25 — dedicated lesson activity interfaces — 7 December 2026
+
+- Source checkpoint: \`f67f7a4ba6ccff7561219544949f26ba2052fbe5\`, branch \`feat/android-frontend-foundation\`.
+- Added a dedicated UI component for each of the six lesson activity types; response, hint, example, choice, retry and read-only review states are now rendered by the activity-specific component.
+- Preserved the local lesson attempt lifecycle, pause/resume, confirmed exit and local position recovery. Typed sample responses are transient and are not stored as learner evidence.
+- The browser E2E script now covers all six activity screens, sentence retry, choice retry, previous-step review and lesson summary.
+- Backend regression workflow [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) completed SUCCESS. Android foundation [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) and browser UI [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) were still running.
+- FE-UX-25 remains **IN PROGRESS**. Frontend workstreams remain **2/10**. The backend tracker remains **11/50 (22%)** and paused.
+- Physical Android validation remains open; CI does not prove TalkBack, font scaling, device restart, keyboard, offline or native audio acceptance.

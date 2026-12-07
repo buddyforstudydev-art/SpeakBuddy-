@@ -30,7 +30,7 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 ## 3. Frontend completion progress
 
 **Implementation tasks completed: 2/10**  
-**Current task:** FE-UX-25 — Complete lesson player UI (NEXT)  
+**Current task:** FE-UX-25 — Complete lesson player UI (IN PROGRESS)  
 **Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
@@ -233,3 +233,55 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - An intermediate backend regression run on commit `c02b8d2d19d2db5f80b8235f65d12fc2dcabd64e` failed at TypeScript because the layout-style correction had not yet landed. The missing styles were added in the subsequent commit; that intermediate failure is not a product regression and must not be reported as a passing run.
 - Latest Android foundation workflow [47880575358](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47880575358) and browser UI workflow [47880575428](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47880575428) are running against the corrected source commit. Verify both before marking this refinement validated.
 - FE-UX-25 remains **IN PROGRESS**; frontend completion remains **2/10**. Backend implementation remains paused at **11/50 (22%)**.
+
+
+## FE-UX-25 — dedicated activity interfaces and safe review — 7 December 2026
+
+**Task status:** IN PROGRESS  
+**Source checkpoint:** \`f67f7a4ba6ccff7561219544949f26ba2052fbe5\`  
+**Frontend programme:** 2/10 workstreams complete; FE-UX-25 is not yet closed.  
+**Backend programme:** 11/50 (22%), paused.
+
+### Implemented in source
+
+- [IMPLEMENTED] Added \`src/components/LessonActivityPanel.tsx\` with distinct presentation and interaction surfaces for Repeat, Read Aloud, Sentence Completion, Quick-fire Q&A, Listen-and-pick and Guided Dialogue.
+- [IMPLEMENTED] Sentence Completion presents the authored prompt, optional hint, response entry, neutral retry feedback and a clear-response/retry action. An incorrect attempt does not reveal the accepted sample answer.
+- [IMPLEMENTED] Quick-fire Q&A and Guided Dialogue provide temporary text fields and separately labelled illustrative examples. The primary action submits only to the local preview state; no remote tutor or evaluation is called.
+- [IMPLEMENTED] Listen-and-pick exposes a sample transcript and answer choices. Wrong selections remain retryable without revealing the correct option. It explicitly states that transcript-only choice is not a listening assessment.
+- [IMPLEMENTED] Repeat and Read Aloud are text-only visual demonstrations with clear not-assessed/speech-unavailable notices. No microphone, audio playback or recording service was added.
+- [IMPLEMENTED] Added Previous step / Next step review navigation. Earlier activities are read-only; review does not change the current locally persisted activity pointer or restore unsaved answer text.
+- [IMPLEMENTED] Preserved pause/resume, confirmed exit, local activity-position recovery and the existing preview summary. Responses remain transient; no learner score, CEFR level, skill estimate or proficiency result is inferred.
+- [IMPLEMENTED] Added component-level contract assertions, state-machine checks and a browser journey covering all six activity types, hint/example disclosure, answer retries, read-only review and the summary.
+
+### Ordered implementation and verification checklist
+
+| Item | Work | Status |
+|---|---|---|
+| 1 | Audit existing lesson route, authored activity data, application state machine and attempt lifecycle | TESTED — source and contracts reviewed |
+| 2 | Build dedicated visual panels for all six authored activity types | IMPLEMENTED — NOT VERIFIED |
+| 3 | Implement text-entry, choices, hints, examples, feedback, retry and clear-response actions | IMPLEMENTED — NOT VERIFIED |
+| 4 | Add safe previous-activity review without modifying the saved attempt pointer | IMPLEMENTED — NOT VERIFIED |
+| 5 | Preserve pause/resume, save-and-exit and local resume behavior | IMPLEMENTED — NOT VERIFIED |
+| 6 | Exercise all six activities and retry/review journeys in browser E2E | IMPLEMENTED — NOT VERIFIED; latest browser workflow pending |
+| 7 | Run component/UI contracts, state-machine tests, TypeScript and ESLint | IMPLEMENTED — NOT VERIFIED; latest Android workflow pending |
+| 8 | Run Android JS/native build and collect debug APK artifact | NOT STARTED on current source checkpoint |
+| 9 | Complete focused acceptance of interrupted/restarted attempts, summary semantics and remaining not-assessable/skip behavior | NOT STARTED |
+| 10 | Close FE-UX-25 only after all acceptance and CI evidence is recorded | NOT STARTED |
+
+### CI evidence at this checkpoint
+
+- Backend regression workflow [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) completed SUCCESS against the source checkpoint.
+- Android foundation workflow [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) is still running against this checkpoint; TypeScript and ESLint passed and the Android native toolchain stage was in progress at the last check.
+- Browser responsive/E2E workflow [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) is still running against this checkpoint; web export and Playwright installation passed and the browser UI smoke journey was in progress.
+- Previous backend workflow [47885356539](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885356539) also passed on the preceding checkpoint; the current run is the authoritative backend result here.
+- Do not mark pending Android/browser workflows as passed.
+
+### Remaining acceptance boundaries
+
+- [OPEN] Verify interrupted/restarted attempt recovery and that review never changes the attempt checkpoint.
+- [OPEN] Decide and test any skip affordance only when its semantics preserve required-activity completion rules; do not mark a required activity complete simply because it was skipped.
+- [OPEN] Complete current browser and Android CI gates.
+- [DEFERRED] Physical-device install/restart, TalkBack, 200% font scaling, keyboard, system Back, offline and lifecycle acceptance remain separate Android device gates.
+- No backend, SQLite schema, speech engine, audio, tutor LLM, AI scoring or production curriculum implementation was added.
+
+FE-UX-25 remains **IN PROGRESS** and overall frontend completion remains **2/10**. Continue this task until its acceptance criteria are verified; then proceed through the remaining frontend-first workstreams before backend resumption.

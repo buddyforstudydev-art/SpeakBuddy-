@@ -624,3 +624,16 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - The Android debug build on run [47868206382](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47868206382) reached Gradle packaging but Maven Central returned HTTP 429 while resolving `com.google.code.gson:gson:2.9.1`. The Android workflow now retries the Gradle debug build up to three times with increasing waits for transient repository/network failures.
 - No lesson-player feature or backend scope was removed. Re-run browser, Android and backend regression gates against the updated branch head before accepting FE-UX-25.
 - The previous Android attempt did not upload an APK. The browser attempt uploaded diagnostic screenshots artifact `speakbuddy-web-ui-smoke` (artifact ID `16083165643`).
+
+
+## 2026-12-07 — FE-UX-25 lesson activity UI prototype
+
+- Added \`src/components/LessonActivityPanel.tsx\` with purpose-built Repeat, Read Aloud, Sentence Completion, Quick-fire Q&A, Listen-and-pick and Guided Dialogue surfaces.
+- Added response entry, optional sample/hint disclosure, retry feedback, sentence-response reset, accessible live feedback and radio-choice interaction.
+- Added read-only previous-activity review in the lesson player while preserving the active local attempt pointer.
+- Preserved pause/resume, exit confirmation, local position recovery and a summary that explicitly does not claim learner performance.
+- Expanded UI contracts, lesson-session state-machine assertions and browser E2E coverage for all six activities and their principal interactions.
+- Source checkpoint: \`f67f7a4ba6ccff7561219544949f26ba2052fbe5\`.
+- Backend regression workflow [47885826616](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826616) passed; Android workflow [47885826349](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826349) and browser workflow [47885826307](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47885826307) were still running at the last check.
+- FE-UX-25 remains IN PROGRESS pending final Android/browser gates and remaining acceptance.
+- No production AI, microphone, audio, cloud, assessment or backend functionality was introduced.

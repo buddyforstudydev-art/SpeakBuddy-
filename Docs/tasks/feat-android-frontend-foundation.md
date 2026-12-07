@@ -1851,3 +1851,23 @@ This checkpoint is documentation-only. No application source, validators, produc
 - [TESTED — BROWSER] Browser workflow `47854585526` passed the existing responsive UI smoke matrix on the same app-source checkpoint.
 - [IN PROGRESS — ANDROID] Android workflow `47854841639` completed JS exports, native project generation and speech-module autolinking; Gradle debug APK assembly remained in progress at this update.
 - No real microphone, speech recognition, diagnostic scoring, database or network service was added. The learner-facing diagnostic still truthfully reports that assessment is not active.
+
+
+---
+
+## FE-UX-25 frontend continuation — 7 December 2026
+
+**Status:** IN PROGRESS  
+**Source head:** \`f67f7a4ba6ccff7561219544949f26ba2052fbe5\`
+
+- [TESTED] Audited the current lesson player, six authored demo activity definitions, local attempt persistence and session state machine.
+- [IMPLEMENTED — NOT VERIFIED] Added the dedicated \`LessonActivityPanel\` component and six activity-specific interfaces.
+- [IMPLEMENTED — NOT VERIFIED] Added optional hints/examples, retry feedback, temporary text entry, choice selection and a sentence-response clear/retry action.
+- [IMPLEMENTED — NOT VERIFIED] Added previous/next read-only activity review; review is presentation-only and does not advance or rewrite the saved attempt.
+- [IMPLEMENTED — NOT VERIFIED] Retained pause/resume, exit confirmation, position recovery and sample summary; no audio capture, AI generation, cloud call or score is claimed.
+- [IMPLEMENTED — NOT VERIFIED] Expanded learning experience contracts, lesson state-machine tests and browser E2E steps for the six activities.
+- [TESTED] Backend regression workflow \`47885826616\` passed. Android workflow \`47885826349\` and browser workflow \`47885826307\` were still running at the last check.
+- [OPEN] Confirm interrupted/restart recovery, final summary semantics and the handling of skipped/not-assessable activities against the required lesson-completion lifecycle.
+- [DEFERRED] Physical device validation: app install/restart, TalkBack, 200% text scaling, keyboard, Back, offline and lifecycle.
+
+Frontend progress stays **2/10**. FE-UX-25 is not complete; no backend work is unpaused.
