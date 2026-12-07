@@ -148,3 +148,13 @@ The existing 50-task backend tracker remains authoritative for backend task coun
 - Android foundation workflow `47851952641` was still running at the last status check; do not claim its result until verified.
 - Prior browser route matrix: 25 routes × 4 viewports = 100 route/viewport combinations; this is a baseline, not full interaction completion.
 - This tracker is an execution plan. No new learner feature is claimed complete by creating it.
+
+
+## FE-UX-23 implementation checkpoint — 7 December 2026
+
+- Added a development-only diagnostic UI route at `app/dev/diagnostic-preview.tsx`, reachable from the existing diagnostic page in development builds.
+- The preview covers the introduction, permission granted/denied, all five task types, simulated recording, unclear recognition/retry, insufficient evidence, and an explicitly illustrative A2 result layout.
+- The normal learner diagnostic remains inactive and still offers the existing continue-without-speaking-check path. No real microphone access, audio capture, transcript, assessment, CEFR result, persistence or network service was introduced.
+- Added `test:diagnostic-ui-preview` and registered its contract suite in Android foundation CI. The diagnostic UI contract test, route registry, TypeScript, ESLint and previous registered tests passed on source commit `340f1d5b43363838805f3d56d35bc795dea11fe8` (workflow `47854841639`; Android Gradle APK assembly still in progress at this checkpoint).
+- Browser UI smoke and responsive workflow `47854585526` passed on app-source commit `b0f2b662df6b38fea1ee99b9292a2d8394e7c74a`; the preview source is unchanged after that commit.
+- FE-UX-23 remains **IN PROGRESS** until Android packaging finishes. Frontend completion remains **0/10**; no backend work was started.
