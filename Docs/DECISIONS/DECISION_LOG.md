@@ -49,3 +49,15 @@ The earlier DEC-02 record was partial because Activity/Task placement had not be
 - SPDX License List: https://spdx.org/licenses/
 - Semantic Versioning 2.0.0: https://semver.org/spec/v2.0.0.html
 - JSON Schema Draft 2020-12: https://json-schema.org/draft/2020-12/
+
+
+## BL-15 — Android pack-transfer execution policy
+
+| Item | Product-owner status | Accepted direction | Implementation / verification boundary |
+|---|---|---|---|
+| BL-15 | ACCEPTED — policy direction | API 34+ long user-initiated downloads use UIDT; WorkManager remains for short/interruptible work and the below-API-34 compatibility path; one active pack transfer; user initiation only; unmetered by default with one-transfer metered override; explicit pause/resume/cancel; bounded retry; local durable state and atomic verified install. | ADR-015. Policy documentation is IMPLEMENTED — NOT VERIFIED. Native implementation is gated by BL-12/13/14 and the approved pack manifest/artifact contract. |
+
+The platform scheduler runs on the learner's device. This decision does not introduce a paid server worker, backend queue, cloud learner API or audio/transcript upload.
+
+## Architecture decision records — pack delivery
+- ADR-015 — Android pack-transfer execution, pause/cancel and network policy.
