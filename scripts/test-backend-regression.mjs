@@ -38,6 +38,7 @@ const suites = [
   { layer: 'repository-persistence', script: 'scripts/test-local-learner-data.mjs' },
   { layer: 'repository-persistence', script: 'scripts/test-appearance-settings.mjs' },
   { layer: 'repository-persistence', script: 'scripts/test-schema-data-dictionary.mjs' },
+  { layer: 'application-integration', script: 'scripts/test-verified-progress-summary.mjs' },
   { layer: 'application-integration', script: 'scripts/test-async-resource-recovery.mjs' },
   { layer: 'application-integration', script: 'scripts/test-onboarding.mjs' },
   { layer: 'application-integration', script: 'scripts/test-profile-editing.mjs' },
