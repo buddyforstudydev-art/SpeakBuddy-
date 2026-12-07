@@ -2403,3 +2403,13 @@ undefined
 - Keep all sample curriculum, plan, schedule and reflection states explicitly preview-only until the approved learning-plan service and persistence contracts are connected later.
 - Do not implement backend, adaptive planning, reminder scheduling, remote APIs or database changes during this phase.
 - Next: inspect Android and browser CI for the latest source commit, fix failures, synchronize all trackers, then move to FE-UX-25 (complete lesson player UI).
+
+
+## FE-UX-24 verification checkpoint
+
+
+- Follow-up hardening: week selectors are grouped as accessible tablists, reflection choices as a radiogroup, and `/weekly-review` is included in the safe learner return-path allowlist.
+- Browser E2E smoke now includes `/weekly-review` in the full learner route matrix and exercises week selection, schedule toggles, missed-session rescheduling and weekly reflection selection.
+- Latest Android verification workflow `47857705633` is pending; latest browser smoke workflow `47857698012` is running. FE-UX-24 remains IN PROGRESS until both are checked. The earlier Android run `47856736091` exposed two TypeScript issues; both were corrected in subsequent commits.
+
+Latest source commit: `a7cd237c1acd87fcde739647314977e5b5a15967`. The latest Android run is pending and browser run is in progress. Do not mark FE-UX-23 or FE-UX-24 complete until the current Android/browser outcomes are verified.
