@@ -170,6 +170,7 @@ function RootStack({
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="path" />
         <Stack.Screen name="plan" />
+        <Stack.Screen name="weekly-review" />
         <Stack.Screen name="lesson/[lessonId]" />
         <Stack.Screen name="lesson/player/[lessonId]" />
         <Stack.Screen name="lesson/summary/[lessonId]" />
