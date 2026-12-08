@@ -216,7 +216,7 @@ test('abandoned and interrupted approved attempts preserve completed activity co
   assert.equal(summary.approvedLessonAttemptCount, 2);
   assert.equal(summary.interruptedLessonAttemptCount, 1);
   assert.equal(summary.abandonedLessonAttemptCount, 1);
-  assert.deepEqual(summary.recentApprovedAttempts.map((item) => item.status), ['abandoned', 'interrupted']);
+  assert.deepEqual(JSON.parse(JSON.stringify(summary.recentApprovedAttempts.map((item) => item.status))), ['abandoned', 'interrupted']);
   assert.equal(summary.recentApprovedAttempts[0].assignedRequiredActivityCount, 1);
   assert.equal(summary.recentApprovedAttempts[1].completedRequiredActivityCount, 1);
   assert.equal(summary.assignedRequiredActivityCount, 3);
