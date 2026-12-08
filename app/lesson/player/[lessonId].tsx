@@ -405,20 +405,16 @@ export default function LessonPlayerScreen() {
         setShowHint(false); setShowExampleResponse(false); setReviewingActivityIndex(null); setPersistenceError(false);
       })
       .catch((error: unknown) => {
-        if (__DEV__) console.warn('[lesson-preview] Skip action failed:', error);
         if (error instanceof Error && error.message === 'No other unfinished activity is available. Complete this activity to finish the preview.') {
           setSession((current) => current ? { ...current, feedback: { kind: 'info', message: error.message } } : current);
           return;
         }
-        const recoveryMessage = __DEV__ && error instanceof Error
-          ? `Your saved lesson position was restored. Debug detail: ${error.message}`
-          : 'Your saved lesson position was restored. Continue this activity or try the skip action again.';
         void openLessonPreviewAttempt(activeLesson.id, activeLesson.activities.map((item) => item.id))
           .then((restored) => {
             if (restored.status === 'completed') { router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${restored.attemptId}`); return; }
             const index = restored.activities.findIndex((item) => item.activityId === restored.currentActivityId);
             setAttemptId(restored.attemptId);
-            setSession({ ...createActiveLessonSession(activeLesson.id, activeLesson.activities.length, Math.max(0, index)), feedback: { kind: 'info', message: recoveryMessage } });
+            setSession({ ...createActiveLessonSession(activeLesson.id, activeLesson.activities.length, Math.max(0, index)), feedback: { kind: 'info', message: 'Your saved lesson position was restored. Continue this activity or try the skip action again.' } });
             setPersistenceError(false);
           }).catch(() => setPersistenceError(true));
       })

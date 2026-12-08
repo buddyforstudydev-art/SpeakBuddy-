@@ -490,7 +490,6 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
           return body.includes('Speech capture is unavailable') || body.includes('Your saved lesson position was restored.') || body.includes('No other unfinished activity is available.');
         }, null, { timeout: 8000 }).catch(() => undefined);
         const postSkipText = await page.locator('body').innerText();
-        console.log('POST-SKIP LESSON STATE:', postSkipText.slice(-3500));
         await page.screenshot({ path: join(output, 'lesson-after-skip-390.png'), fullPage: true, animations: 'disabled' });
         assert.ok(postSkipText.includes('Speech capture is unavailable'), `Skip should open the Read Aloud activity. Current screen text:\n${postSkipText.slice(-3500)}`);
         await page.getByText('Skipped for now. This required activity remains incomplete and must be revisited before the sample preview can finish.', { exact: true }).waitFor();
@@ -503,7 +502,12 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await assertNoHorizontalOverflow(page, 'lesson read-only review at 390px');
         await assertAccessible(page, 'lesson read-only review at 390px');
         await page.getByRole('button', { name: 'Return to current activity', exact: true }).click();
-        await page.getByText('READ THIS PASSAGE', { exact: true }).last().waitFor();
+        await page.waitForFunction(() => {
+          const body = document.body.innerText;
+          return body.includes('CURRENT STEP') && body.includes('READ THIS PASSAGE') && body.includes('Speech capture is unavailable');
+        }, null, { timeout: 8000 });
+        const restoredReadAloudText = await page.locator('body').innerText();
+        assert.ok(restoredReadAloudText.includes('CURRENT STEP') && restoredReadAloudText.includes('READ THIS PASSAGE'), 'returning from read-only review must restore the active Read Aloud step');
         await assertNoHorizontalOverflow(page, 'lesson read-aloud panel at 390px');
         await assertAccessible(page, 'lesson read-aloud panel at 390px');
         await page.screenshot({ path: join(output, 'lesson-read-aloud-390.png'), fullPage: true, animations: 'disabled' });
