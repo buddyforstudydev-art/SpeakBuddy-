@@ -343,7 +343,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.getByRole('button', { name: 'Back to Me' }).click();
     await page.getByRole('heading', { name: 'Me', exact: true }).waitFor({ timeout: 15000 });
-    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Settings', exact: true }).click();
     await page.getByRole('button', { name: 'Open Appearance settings' }).click();
     await page.getByRole('heading', { name: 'Appearance', exact: true }).waitFor({ timeout: 15000 });
     await assertNoHorizontalOverflow(page, 'Appearance settings at 390px');
