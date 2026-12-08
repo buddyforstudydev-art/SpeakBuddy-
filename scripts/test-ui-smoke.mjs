@@ -489,7 +489,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('Skipped for now. This required activity remains incomplete and must be revisited before the sample preview can finish.', { exact: true }).waitFor();
 
         await page.getByRole('button', { name: 'Continue text preview', exact: true }).click();
-        await page.getByRole('heading', { name: 'Read a short introduction', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Complete the sentence', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Previous step', exact: true }).click();
         await page.getByText('READ-ONLY REVIEW', { exact: true }).waitFor();
         assert.equal(await page.getByRole('textbox', { name: 'Your sample response' }).count(), 0, 'previous activity review must not expose an editable response');
