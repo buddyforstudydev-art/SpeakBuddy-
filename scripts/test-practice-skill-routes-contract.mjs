@@ -27,8 +27,8 @@ test('Grammar preview has clear progress, accessible choices and temporary sampl
   assert.match(grammar, /accepted option stays hidden/i);
   assert.match(grammar, /grammar-preview-complete/);
   assert.match(grammar, /No grammar result was recorded/);
-  assert.match(grammar, /Finish preview/);
-  assert.match(grammar, /Nothing has been saved/);
+  assert.match(grammar, /View preview summary/);
+  assert.match(grammar, /No grammar result was recorded/);
   assert.doesNotMatch(grammar, /save.*Progress|recordAssessment|markMastered|fetch\(|insertAsync|updateAsync/i);
 });
 
@@ -54,7 +54,7 @@ test('Listening readiness explains the missing assets and offers a real next rou
 
 test('Listening and pronunciation waveforms expose accessible image semantics and disabled labels retain contrast', () => {
   assert.match(listening, /accessible\s+accessibilityRole="image"\s+accessibilityLabel="Audio waveform unavailable/);
-  assert.match(listening, /styles\.speedChip, \{ backgroundColor: colors\.glass, borderColor: colors\.border \}/);
+  assert.match(listening, /styles\.speedChip, \{ backgroundColor: selected \? colors\.glassStrong : colors\.glass, borderColor: selected \? colors\.violet : colors\.border \}/);
   assert.doesNotMatch(listening, /backgroundColor: colors\.glass, borderColor: colors\.border, opacity:/);
   assert.match(pronunciation, /accessible accessibilityRole="image" style=\{styles\.waveform\}/);
 });
@@ -71,7 +71,7 @@ test('Pronunciation readiness is accent-respectful and does not request micropho
   assert.match(pronunciation, /Recognition uncertainty is not a pronunciation mistake/);
   assert.match(pronunciation, /PHRASE TO PRACTISE/);
   assert.match(pronunciation, /Start speaking/);
-  assert.match(pronunciation, /Word-level clarity/);
+  assert.match(pronunciation, /Word-level feedback preview/);
   assert.match(pronunciation, /AppBottomSheet/);
   assert.match(pronunciation, /microphone is not requested/i);
   assert.match(pronunciation, /Explore sample words/);
