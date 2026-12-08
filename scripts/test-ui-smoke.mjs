@@ -336,11 +336,23 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.getByRole('button', { name: 'Save preferences' }).click();
     await page.getByText('Prepare for interviews and job opportunities', { exact: true }).last().waitFor({ timeout: 20000 });
 
+    // First verify the normal in-app return to Me before introducing a hard reload.
+    await page.getByRole('button', { name: 'Back to Me' }).click();
+    await page.getByRole('heading', { name: 'Me', exact: true }).waitFor({ timeout: 15000 });
+    await page.getByRole('button', { name: 'View full profile' }).click();
+    await page.getByText('Your learning preferences.', { exact: true }).waitFor();
+
     // Verify the saved profile survives a full app reload, not only an in-memory route transition.
     await page.reload({ waitUntil: 'networkidle', timeout: 45000 });
     await page.getByRole('heading', { name: 'Your learning preferences.', exact: true }).waitFor({ timeout: 20000 });
     await page.getByText('Prepare for interviews and job opportunities', { exact: true }).last().waitFor({ timeout: 20000 });
 
+    // A hard reload reinitializes Expo Router, so re-enter the Me tab before checking
+    // profile editing and subsequent Back navigation through the normal app stack.
+    await page.goto(baseUrl + '/me', { waitUntil: 'networkidle', timeout: 45000 });
+    await page.getByRole('heading', { name: 'Me', exact: true }).waitFor({ timeout: 15000 });
+    await page.getByRole('button', { name: 'View full profile' }).click();
+    await page.getByText('Your learning preferences.', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Edit learning preferences' }).click();
     await page.getByRole('radio', { name: 'Improve communication at work', exact: true }).click();
     await page.goBack();
