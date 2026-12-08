@@ -15,7 +15,7 @@ type Props = PropsWithChildren<{
 }>;
 
 const modalAccessibilityProps: Partial<ViewProps> = Platform.OS === 'web'
-  ? ({ role: 'dialog', 'aria-modal': true } as unknown as Partial<ViewProps>)
+  ? ({ accessibilityRole: 'dialog', 'aria-modal': true } as unknown as Partial<ViewProps>)
   : { accessibilityViewIsModal: true };
 
 export function AppBottomSheet({

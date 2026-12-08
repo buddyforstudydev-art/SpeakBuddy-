@@ -134,7 +134,7 @@ test('Shared bottom sheet exposes an accessible close action and scrollable cont
   assert.match(appBottomSheet, /animationType="slide"/);
   assert.match(appBottomSheet, /onRequestClose={onClose}/);
   assert.match(appBottomSheet, /Platform\.OS === 'web'/);
-  assert.match(appBottomSheet, /role: 'dialog'/);
+  assert.match(appBottomSheet, /accessibilityRole: 'dialog'/);
   assert.match(appBottomSheet, /'aria-modal': true/);
   assert.match(appBottomSheet, /accessibilityViewIsModal: true/);
   assert.match(appBottomSheet, /accessibilityLabel={title}/);
