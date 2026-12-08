@@ -23,6 +23,10 @@ test('Grammar preview has clear progress, accessible choices and temporary sampl
   assert.match(grammar, /checkGrammarSampleAnswer/);
   assert.match(grammar, /accessibilityRole="radiogroup"/);
   assert.match(grammar, /accessibilityLiveRegion="polite"/);
+  assert.match(grammar, /Try this question again/);
+  assert.match(grammar, /accepted option stays hidden/i);
+  assert.match(grammar, /grammar-preview-complete/);
+  assert.match(grammar, /No grammar result was recorded/);
   assert.match(grammar, /Finish preview/);
   assert.match(grammar, /Nothing has been saved/);
   assert.doesNotMatch(grammar, /save.*Progress|recordAssessment|markMastered|fetch\(|insertAsync|updateAsync/i);
@@ -33,6 +37,13 @@ test('Listening readiness explains the missing assets and offers a real next rou
   assert.match(listening, /What a lesson will include/);
   assert.match(listening, /playControl/);
   assert.match(listening, /Replay ten seconds/);
+  assert.match(listening, /Show transcript/);
+  assert.match(listening, /No verified transcript is installed/);
+  assert.match(listening, /accessibilityRole="radiogroup" accessibilityLabel="Preview playback speed"/);
+  assert.match(listening, /Selected preview speed/);
+  for (const state of ['Interrupted playback', 'Transcript unavailable', 'Playback finished', 'Audio file missing']) {
+    assert.ok(listening.includes(state), 'missing listening player state ' + state);
+  }
   assert.match(listening, /AppBottomSheet/);
   assert.match(listening, /Audio pack not installed/);
   assert.match(listening, /No listening audio is installed/);
@@ -52,6 +63,12 @@ test('Pronunciation readiness is accent-respectful and does not request micropho
   assert.match(pronunciation, /ScreenHeader/);
   assert.match(pronunciation, /not here to remove your natural accent/);
   assert.match(pronunciation, /Reliable word timing/);
+  assert.match(pronunciation, /EXPECTED WORD/);
+  assert.match(pronunciation, /RECOGNIZED WORD/);
+  assert.match(pronunciation, /Confidence unavailable/);
+  assert.match(pronunciation, /Preview word-level feedback states/);
+  assert.match(pronunciation, /Accepted pronunciation variant/);
+  assert.match(pronunciation, /Recognition uncertainty is not a pronunciation mistake/);
   assert.match(pronunciation, /PHRASE TO PRACTISE/);
   assert.match(pronunciation, /Start speaking/);
   assert.match(pronunciation, /Word-level clarity/);
@@ -125,6 +142,11 @@ test('Listening player walkthrough explains visual playback states without produ
 test('Pronunciation capture walkthrough is visual-only and never requests the microphone', () => {
   assert.match(pronunciation, /Preview speaking states/);
   assert.match(pronunciation, /Speaking attempt states/);
+  assert.match(pronunciation, /Permission denied/);
+  assert.match(pronunciation, /Recognition unclear/);
+  assert.match(pronunciation, /Retry this phrase/);
+  assert.match(pronunciation, /Word-level feedback states/);
+  assert.match(pronunciation, /teacher-reviewed, versioned variant list/);
   assert.match(pronunciation, /NO AUDIO CAPTURE/);
   assert.match(pronunciation, /microphone is not requested/);
   assert.match(pronunciation, /no recording buffer is created/i);
