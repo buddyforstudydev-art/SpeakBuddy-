@@ -442,7 +442,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       { path: '/lesson/summary/intro-basics', name: 'Lesson summary' },
       { path: '/practice/free-talk', name: 'Free Talk' },
       { path: '/practice/role-play', name: 'Role-play' },
-      { path: '/practice/session?mode=free-talk&scenarioId=daily-reflection', name: 'Conversation session' },
+      { path: '/practice/session?mode=free-talk&scenarioId=daily-reflection&level=A2', name: 'Conversation session' },
       { path: '/practice/summary?mode=free-talk', name: 'Conversation summary' },
       { path: '/practice/grammar', name: 'Grammar' },
       { path: '/practice/listening', name: 'Listening availability' },
@@ -605,6 +605,8 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Share a small goal', exact: true }).last().waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
+        await page.getByRole('radio', { name: 'A2', exact: true }).click();
+        await page.getByText('This is a session preview setting.', { exact: false }).waitFor();
         await assertNoHorizontalOverflow(page, 'Free Talk topic details at 390px');
         await assertAccessible(page, 'Free Talk topic details at 390px');
         await page.getByRole('button', { name: 'Start this topic', exact: true }).click();
@@ -612,6 +614,8 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'End conversation', exact: true }).click();
         await page.getByRole('button', { name: 'End preview', exact: true }).click();
         await page.getByRole('heading', { name: 'You explored Free Talk.', exact: true }).waitFor();
+        await page.getByText('A2', { exact: true }).waitFor();
+        await page.getByText('This is the setup you selected for the preview, not an assessed CEFR level.', { exact: true }).waitFor();
       }
 
       if (route.path === '/practice/role-play') {
@@ -628,6 +632,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await waitForActiveModalDialog(page);
         await page.getByText('Meeting someone new at college', { exact: true }).last().waitFor();
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
+        await page.getByRole('radio', { name: 'B1', exact: true }).click();
         await assertNoHorizontalOverflow(page, 'role-play scenario details sheet at 390px');
         await assertAccessible(page, 'role-play scenario details sheet at 390px');
         await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
@@ -641,6 +646,48 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
         await assertAccessible(page, 'conversation session guide sheet at 390px');
         await page.getByRole('button', { name: 'Got it', exact: true }).click();
+
+        await page.getByTestId('conversation-state-preview').waitFor();
+        await assertNoHorizontalOverflow(page, 'AI Talk voice state panel at 390px');
+        await assertAccessible(page, 'AI Talk voice state panel at 390px');
+        await page.getByRole('button', { name: 'Explore voice states', exact: true }).click();
+        await page.getByRole('heading', { name: 'Conversation state preview', exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
+        await page.getByRole('button', { name: 'Preview state: Microphone permission', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview permission denied', exact: true }).click();
+        await page.getByText('Microphone not allowed', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Review permission again', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview permission granted', exact: true }).click();
+        await page.getByRole('button', { name: 'Finish speaking', exact: true }).click();
+        await page.getByRole('button', { name: 'Show completed transcript', exact: true }).click();
+        await page.getByRole('button', { name: 'Continue to Buddy', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview Buddy reply', exact: true }).click();
+        await page.getByText('POST-UTTERANCE CAPTION · AUTHORED SAMPLE', { exact: true }).waitFor();
+        await page.getByText('This is fixed preview text, not live speech or generated audio.', { exact: true }).waitFor();
+        await page.getByText('Headset connected · Off', { exact: true }).click();
+        await page.getByRole('button', { name: 'Interrupt Buddy (headset preview)', exact: true }).click();
+        await page.getByRole('button', { name: 'Return to your turn', exact: true }).click();
+        await page.getByRole('button', { name: 'Explore voice states', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview state: No speech detected', exact: true }).click();
+        await page.getByRole('button', { name: 'Try speaking again', exact: true }).click();
+        await page.getByRole('button', { name: 'Explore voice states', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview state: Could you repeat that?', exact: true }).click();
+        await page.getByRole('button', { name: 'Repeat this turn', exact: true }).click();
+        await page.getByRole('button', { name: 'Explore voice states', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview state: Tutor model unavailable', exact: true }).click();
+        await page.getByRole('button', { name: 'Continue with scripted fallback', exact: true }).click();
+        await page.getByRole('button', { name: 'Play fixed example turn', exact: true }).click();
+        await page.getByRole('button', { name: 'Finish Buddy turn', exact: true }).click();
+        await page.getByRole('button', { name: 'Explore voice states', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview state: Memory is running low', exact: true }).click();
+        await page.getByRole('button', { name: 'Continue with scripted fallback', exact: true }).click();
+        await page.getByRole('button', { name: 'Play fixed example turn', exact: true }).click();
+        await page.getByRole('button', { name: 'Finish Buddy turn', exact: true }).click();
+        await page.getByRole('button', { name: 'Explore voice states', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview state: Device needs a short break', exact: true }).click();
+        await page.getByRole('button', { name: 'Continue with scripted fallback', exact: true }).click();
+        await page.getByRole('button', { name: 'Play fixed example turn', exact: true }).click();
+        await page.getByRole('button', { name: 'Finish Buddy turn', exact: true }).click();
 
         const response = page.getByRole('textbox', { name: 'Write a sample conversation reply' });
         await response.fill('I went to college today.');
