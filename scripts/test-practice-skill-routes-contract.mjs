@@ -63,6 +63,13 @@ test('Free Talk, Role-play and Pack Manager radio filters expose the required ch
   }
 });
 
+test('Free Talk and Role-play search include opening prompts and learner examples', () => {
+  for (const source of [freeTalk, rolePlay]) {
+    assert.match(source, /scenario\.openingLine/);
+    assert.match(source, /scenario\.sampleLearnerReply/);
+  }
+});
+
 test('Pack Manager reports source-backed pack states without fake installation actions', () => {
   assert.match(packs, /getPackAvailability/);
   assert.match(packs, /Content availability/);

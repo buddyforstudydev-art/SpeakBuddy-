@@ -33,7 +33,7 @@ export default function FreeTalkPreviewScreen() {
     const normalized = query.trim().toLocaleLowerCase();
     return scenarios.filter((scenario) => (
       matchesFilter(scenario, filter) &&
-      (!normalized || [scenario.title, scenario.setting, scenario.objective].some((value) => value.toLocaleLowerCase().includes(normalized)))
+      (!normalized || [scenario.title, scenario.setting, scenario.objective, scenario.openingLine, scenario.sampleLearnerReply].some((value) => value.toLocaleLowerCase().includes(normalized)))
     ));
   }, [filter, query, scenarios]);
 
