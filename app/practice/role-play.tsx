@@ -180,7 +180,7 @@ export default function RolePlayPreviewScreen() {
               <View style={styles.levelOptions} accessibilityRole="radiogroup" accessibilityLabel="Choose a preview practice level">
                 {(['A1', 'A2', 'B1', 'B2'] as const).map((level) => {
                   const selected = practiceLevel === level;
-                  return <Pressable key={level} accessibilityRole="radio" accessibilityState={{ checked: selected }} aria-checked={selected} accessibilityLabel={level} onPress={() => setPracticeLevel(level)} style={[styles.levelChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}><AppText variant="bodySmall" style={{ color: selected ? colors.violet : colors.text, fontWeight: selected ? '700' : '500' }}>{level}</AppText></Pressable>;
+                  return <Pressable key={level} accessibilityRole="radio" accessibilityState={{ checked: selected }} aria-checked={selected} accessibilityLabel={level} onPress={() => setPracticeLevel(level)} style={[styles.levelChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}><AppText variant="bodySmall" style={{ color: colors.text, fontWeight: selected ? '700' : '500' }}>{level}</AppText></Pressable>;
                 })}
               </View>
               <AppText variant="caption" muted>This is a session preview setting. It does not change your assessed level or learning plan.</AppText>
