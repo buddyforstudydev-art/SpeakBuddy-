@@ -218,6 +218,8 @@ const styles = StyleSheet.create({
   waveBar: { width: 4, borderRadius: radius.pill },
   timeRow: { flexDirection: 'row', justifyContent: 'space-between' },
   playerControls: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.xl },
+  roundControl: { width: 42, height: 42, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  playControl: { width: 62, height: 62, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   speedSection: { gap: spacing.sm },
   secondaryControls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   speedChip: { minHeight: 36, minWidth: 54, paddingHorizontal: spacing.md, borderWidth: 1, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
