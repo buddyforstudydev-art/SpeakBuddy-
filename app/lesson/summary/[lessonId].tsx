@@ -55,7 +55,7 @@ export default function LessonSummaryScreen() {
       <StatePanel
         state="notice"
         title="No learner result was recorded"
-        description="Your sample activity position was saved on this device so you can resume the preview. Your responses were held only while the preview was open; they were not saved, scored or used to estimate your English level."
+        description="The six sample activities were explored in this walkthrough. Your responses were held only while the preview was open; they were not saved, scored or used to estimate your English level."
       />
 
       <View style={styles.section}>
@@ -68,7 +68,7 @@ export default function LessonSummaryScreen() {
               </View>
               <View style={styles.activityCopy}>
                 <AppText>{activity.title}</AppText>
-                <AppText variant="caption" muted>{activity.type.replaceAll('-', ' ')}</AppText>
+                <AppText variant="caption" muted>{activity.type === 'repeat' || activity.type === 'read-aloud' ? 'Not assessed · Text-only preview' : 'Explored in this preview · ' + activity.type.replaceAll('-', ' ')}</AppText>
               </View>
               <Ionicons name="checkmark-circle-outline" size={18} color={colors.tertiary} />
             </View>

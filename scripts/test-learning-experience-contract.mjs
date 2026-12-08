@@ -226,6 +226,13 @@ test('Word detail has a full learning card and a truthful pronunciation availabi
 });
 
 
+test('Lesson summary distinguishes completed preview exploration from learner assessment', () => {
+  assert.match(summary, /The six sample activities were explored in this walkthrough/);
+  assert.match(summary, /Not assessed · Text-only preview/);
+  assert.match(summary, /No learner result was recorded/);
+  assert.doesNotMatch(summary, /so you can resume the preview/);
+});
+
 test('Progress history cards open attempt detail and offer the correct lesson action', () => {
   assert.match(progressHome, /View sample attempt:/);
   assert.match(progressHome, /AppBottomSheet/);
