@@ -336,6 +336,11 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.getByRole('button', { name: 'Save preferences' }).click();
     await page.getByText('Prepare for interviews and job opportunities', { exact: true }).last().waitFor({ timeout: 20000 });
 
+    // Verify the saved profile survives a full app reload, not only an in-memory route transition.
+    await page.reload({ waitUntil: 'networkidle', timeout: 45000 });
+    await page.getByRole('heading', { name: 'Your learning preferences.', exact: true }).waitFor({ timeout: 20000 });
+    await page.getByText('Prepare for interviews and job opportunities', { exact: true }).last().waitFor({ timeout: 20000 });
+
     await page.getByRole('button', { name: 'Edit learning preferences' }).click();
     await page.getByRole('radio', { name: 'Improve communication at work', exact: true }).click();
     await page.goBack();

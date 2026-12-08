@@ -91,3 +91,25 @@ test('Settings sections preserve real Android accessibility preferences and info
   assert.doesNotMatch(settingsSection, /<Switch\b|Switch\s*\(/);
   assert.doesNotMatch(settingsSection, /fetch\(|axios\.|https?:\/\//);
 });
+
+
+test('native privacy controls require a review step and explicit confirmation before sharing or deletion', () => {
+  assert.match(settingsSection, /Platform\.OS === 'web'/);
+  assert.match(settingsSection, /createLocalLearnerDataExport\(\)/);
+  assert.match(settingsSection, /setExportDialogVisible\(true\)/);
+  assert.match(settingsSection, /confirmLabel="Open share sheet"/);
+  assert.match(settingsSection, /cancelLabel="Cancel"/);
+  assert.match(settingsSection, /onCancel=\{\(\) => \{ setExportDialogVisible\(false\); setExportJson\(null\); \}\}/);
+  assert.match(settingsSection, /Share\.share\(\{/);
+  assert.match(settingsSection, /The JSON excludes microphone audio, transcripts, typed answers and secrets\./);
+  assert.match(settingsSection, /The share sheet could not be opened\. Your local data was not changed\./);
+
+  const deleteHandler = settingsSection.match(/const confirmDeleteLocalData = useCallback\(\(\) => \{([\s\S]*?)\n  \}, \[\]\);/);
+  assert.ok(deleteHandler, 'deletion must have a dedicated confirmation handler');
+  assert.match(deleteHandler[1], /deleteLocalLearnerData\(\)/);
+  assert.match(settingsSection, /confirmLabel="Delete local data"/);
+  assert.match(settingsSection, /cancelLabel="Keep my data"/);
+  assert.match(settingsSection, /onCancel=\{\(\) => setDeleteDialogVisible\(false\)\}/);
+  assert.match(settingsSection, /Deletion did not complete\. Your learner records were not intentionally cleared\./);
+  assert.match(settingsSection, /router\.replace\('\/welcome'\)/);
+});
