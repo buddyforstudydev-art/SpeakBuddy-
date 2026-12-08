@@ -30,7 +30,8 @@ test('system navigation backs through preference steps and protects unsaved edit
   assert.match(edit, /usePreventRemove/);
   assert.match(edit, /step > 0 \|\| isDirty/);
   assert.match(edit, /navigation\.dispatch\(data\.action\)/);
-  assert.match(edit, /allowPendingRemoval/);
+  assert.match(edit, /setSavedProfileDraft\(draft\)/);
+  assert.match(edit, /if \(isDirty\) return/);
   assert.match(edit, /Discard profile changes\?/);
   assert.match(edit, /Your preferences are being saved/);
 });

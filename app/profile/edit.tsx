@@ -138,7 +138,7 @@ export default function EditProfileScreen() {
   });
 
   useEffect(() => {
-    if (isDirty || step > 0) return;
+    if (isDirty) return;
     const performRemoval = pendingRemovalRef.current;
     pendingRemovalRef.current = null;
     performRemoval?.();
@@ -168,6 +168,7 @@ export default function EditProfileScreen() {
     try {
       await updateLearnerPreferences(draft);
       setSavedProfileDraft(draft);
+      setStep(0);
       pendingRemovalRef.current = () => {
         if (router.canGoBack()) router.back();
         else router.replace('/profile');
