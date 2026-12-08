@@ -776,7 +776,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Preparing', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Close walkthrough', exact: true }).click();
         await page.getByRole('button', { name: 'View details for Demonstration content', exact: true }).click();
-        await page.getByRole('heading', { name: 'Demonstration content', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Demonstration content', exact: true }).last().waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('AVAILABILITY', { exact: true }).waitFor();
         await waitForActiveModalDialog(page);
