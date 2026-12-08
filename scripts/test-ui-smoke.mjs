@@ -698,6 +698,16 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Close details', exact: true }).click();
       }
 
+      if (route.path === '/profile/edit') {
+        await page.getByRole('button', { name: 'Cancel editing preferences', exact: true }).click();
+        await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Continue editing', exact: true }).click();
+        await page.getByRole('heading', { name: 'What do you want to speak English for?', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Cancel editing preferences', exact: true }).click();
+        await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
+        await page.getByRole('heading', { name: 'Your learning preferences.', exact: true }).waitFor();
+      }
+
       if (route.path === '/settings/privacy') {
         await page.getByRole('button', { name: 'Delete all local learner data', exact: true }).click();
         await page.getByRole('heading', { name: 'Delete all local learner data?', exact: true }).waitFor();

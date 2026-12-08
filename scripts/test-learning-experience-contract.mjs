@@ -177,3 +177,12 @@ test('Skill detail explains evidence requirements and avoids fabricated metrics'
   assert.match(skillDetail, /does not prove English proficiency/);
   assert.doesNotMatch(skillDetail, /score\s*[:=]\s*\d+|mastery\s*[:=]\s*\d+%/i);
 });
+
+
+test('Profile preference editor confirms before discarding unsaved changes', () => {
+  assert.match(profileEditor, /discardDialogVisible/);
+  assert.match(profileEditor, /Discard profile changes/);
+  assert.match(profileEditor, /Continue editing/);
+  assert.match(profileEditor, /Discard changes/);
+  assert.match(profileEditor, /confirmDiscard/);
+});

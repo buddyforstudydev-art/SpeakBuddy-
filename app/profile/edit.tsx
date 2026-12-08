@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { AppDialog } from '@/components/AppDialog';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
 import { Screen } from '@/components/Screen';
@@ -64,6 +65,7 @@ export default function EditProfileScreen() {
   const [loading, setLoading] = useState(true);
   const [loadFailed, setLoadFailed] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [discardDialogVisible, setDiscardDialogVisible] = useState(false);
   const [error, setError] = useState('');
 
   const loadProfile = useCallback(async () => {
@@ -150,6 +152,11 @@ export default function EditProfileScreen() {
       setError('');
       return;
     }
+    setDiscardDialogVisible(true);
+  }
+
+  function confirmDiscard() {
+    setDiscardDialogVisible(false);
     router.back();
   }
 
@@ -407,6 +414,17 @@ export default function EditProfileScreen() {
           These changes update your device-local profile only. They do not change a diagnostic result, assign a CEFR level or generate a new learning plan.
         </AppText>
       </View>
+
+      <AppDialog
+        visible={discardDialogVisible}
+        title="Discard profile changes?"
+        description="Your edits have not been saved. Leave this form and discard the temporary changes?"
+        confirmLabel="Discard changes"
+        cancelLabel="Continue editing"
+        confirmVariant="danger"
+        onCancel={() => setDiscardDialogVisible(false)}
+        onConfirm={confirmDiscard}
+      />
     </Screen>
   );
 }
