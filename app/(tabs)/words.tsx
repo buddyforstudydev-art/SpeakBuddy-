@@ -24,6 +24,15 @@ const wordFilters = [
 
 type WordFilter = (typeof wordFilters)[number]['id'];
 
+const topicFilters = [
+  { id: 'all', label: 'All topics' },
+  { id: 'Everyday communication', label: 'Everyday communication' },
+  { id: 'Learning and growth', label: 'Learning and growth' },
+  { id: 'Confidence and comfort', label: 'Confidence and comfort' },
+] as const;
+
+type TopicFilter = (typeof topicFilters)[number]['id'];
+
 function matchesPartOfSpeech(partOfSpeech: string, filter: WordFilter): boolean {
   if (filter === 'all') return true;
   return partOfSpeech
@@ -39,10 +48,13 @@ export default function WordsScreen() {
   const masterDetail = shouldUseWordsMasterDetail(width);
   const [query, setQuery] = useState('');
   const [activeFilter, setActiveFilter] = useState<WordFilter>('all');
+  const [activeTopic, setActiveTopic] = useState<TopicFilter>('all');
   const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
   const words = useMemo(
-    () => searchVocabularyPreview(query).filter((entry) => matchesPartOfSpeech(entry.partOfSpeech, activeFilter)),
-    [activeFilter, query],
+    () => searchVocabularyPreview(query)
+      .filter((entry) => matchesPartOfSpeech(entry.partOfSpeech, activeFilter))
+      .filter((entry) => activeTopic === 'all' || entry.topic === activeTopic),
+    [activeFilter, activeTopic, query],
   );
   const selectedWord = useMemo(
     () => words.find((entry) => entry.id === selectedWordId) ?? words[0] ?? null,
@@ -64,6 +76,19 @@ export default function WordsScreen() {
         </View>
         <AppText variant="bodySmall" muted>
           This is a small demonstration catalogue, not the Core-3000. Production coverage, proficiency tags and spaced-review dates are not available yet.
+        </AppText>
+      </GlassCard>
+
+      <GlassCard style={styles.coverageCard}>
+        <View style={styles.coverageTop}>
+          <View style={styles.coverageCopy}>
+            <AppText variant="caption" muted>CORE-3000 COVERAGE</AppText>
+            <AppText variant="h2">Not measured yet</AppText>
+          </View>
+          <Ionicons name="analytics-outline" size={22} color={colors.violet} />
+        </View>
+        <AppText variant="bodySmall" muted>
+          The approved 3,000-word catalogue and retained-word evidence are not connected. These sample words do not count towards your coverage.
         </AppText>
       </GlassCard>
 
@@ -119,6 +144,37 @@ export default function WordsScreen() {
             );
           })}
         </View>
+      </View>
+
+      <View style={styles.filterSection}>
+        <AppText variant="caption" muted>EXPLORE BY TOPIC</AppText>
+        <View style={styles.filterRow} accessibilityRole="radiogroup" accessibilityLabel="Filter vocabulary by topic">
+          {topicFilters.map((filter) => {
+            const selected = activeTopic === filter.id;
+            return (
+              <Pressable
+                key={filter.id}
+                accessibilityRole="radio"
+                accessibilityLabel={filter.label}
+                accessibilityState={{ checked: selected }}
+                aria-checked={selected}
+                onPress={() => setActiveTopic(filter.id)}
+                style={[
+                  styles.filterChip,
+                  {
+                    backgroundColor: selected ? colors.glassStrong : colors.glass,
+                    borderColor: selected ? colors.violet : colors.border,
+                  },
+                ]}
+              >
+                <AppText variant="caption" style={{ color: colors.text, fontWeight: selected ? '700' : '500' }}>
+                  {filter.label}
+                </AppText>
+              </Pressable>
+            );
+          })}
+        </View>
+        <AppText variant="caption" muted>CEFR level groupings will appear when the reviewed vocabulary curriculum is approved; no level is inferred for sample words.</AppText>
       </View>
 
       <View style={styles.listHeader}>
@@ -189,7 +245,7 @@ export default function WordsScreen() {
                   <AppText variant="bodySmall" muted>{selectedWord.learningHint}</AppText>
                 </View>
                 <AppText variant="caption" muted>
-                  Audio, Core-3000 coverage and production review scheduling are not connected.
+                  {selectedWord.topic} · sample topic only. Audio, Core-3000 coverage and production review scheduling are not connected.
                 </AppText>
                 <PrimaryButton
                   label="Open full word detail"
@@ -232,6 +288,7 @@ export default function WordsScreen() {
           onAction={() => {
             setQuery('');
             setActiveFilter('all');
+            setActiveTopic('all');
           }}
         />
       )}
@@ -264,6 +321,9 @@ const styles = StyleSheet.create({
   clearSearchButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   noticeCard: { gap: spacing.sm },
   noticeHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  coverageCard: { gap: spacing.sm },
+  coverageTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  coverageCopy: { flex: 1, gap: spacing.xs },
   filterSection: { gap: spacing.sm },
   filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   filterChip: { minHeight: 40, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: spacing.md, alignItems: 'center', justifyContent: 'center' },
