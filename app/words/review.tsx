@@ -132,7 +132,7 @@ export default function VocabularyReviewScreen() {
             </View>
             <View style={styles.resultCopy}>
               <AppText variant="h3">Review again</AppText>
-              <AppText variant="caption" muted>{recallChoices.again} sample choices</AppText>
+              <AppText variant="caption" muted>{recallChoices.again} {recallChoices.again === 1 ? 'response' : 'responses'}</AppText>
             </View>
           </View>
           <View style={[styles.separator, { backgroundColor: colors.border }]} />
@@ -142,7 +142,7 @@ export default function VocabularyReviewScreen() {
             </View>
             <View style={styles.resultCopy}>
               <AppText variant="h3">Getting there</AppText>
-              <AppText variant="caption" muted>{recallChoices['getting-there']} sample choices</AppText>
+              <AppText variant="caption" muted>{recallChoices['getting-there']} {recallChoices['getting-there'] === 1 ? 'response' : 'responses'}</AppText>
             </View>
           </View>
           <View style={[styles.separator, { backgroundColor: colors.border }]} />
@@ -152,7 +152,7 @@ export default function VocabularyReviewScreen() {
             </View>
             <View style={styles.resultCopy}>
               <AppText variant="h3">I know it</AppText>
-              <AppText variant="caption" muted>{recallChoices.confident} sample choices</AppText>
+              <AppText variant="caption" muted>{recallChoices.confident} {recallChoices.confident === 1 ? 'response' : 'responses'}</AppText>
             </View>
           </View>
         </GlassCard>
@@ -351,6 +351,7 @@ const styles = StyleSheet.create({
   wordTitle: { textAlign: 'center' },
   audioNote: { borderRadius: radius.md, padding: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   reveal: { gap: spacing.md },
+  hintCopy: { flex: 1 },
   separator: { height: StyleSheet.hairlineWidth },
   hint: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, padding: spacing.md, borderRadius: radius.md },
   feedbackCard: { gap: spacing.md },
