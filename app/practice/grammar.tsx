@@ -13,7 +13,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getGrammarSampleQuestions, checkGrammarSampleAnswer } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
-import { spacing } from '@/design-system/tokens';
+import { radius, spacing } from '@/design-system/tokens';
 
 export default function GrammarPracticeScreen() {
   const { colors } = useSpeakBuddyTheme();
@@ -21,6 +21,7 @@ export default function GrammarPracticeScreen() {
   const [questionIndex, setQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
+  const [completed, setCompleted] = useState(false);
 
   if (questions.length === 0) {
     return (
@@ -41,15 +42,63 @@ export default function GrammarPracticeScreen() {
     );
   }
 
+  if (completed) {
+    return (
+      <Screen testID="grammar-preview-complete">
+        <ScreenHeader
+          eyebrow="GRAMMAR · PREVIEW COMPLETE"
+          title="You explored the sample questions."
+          description={questions.length + ' authored grammar examples reviewed at your own pace.'}
+        />
+        <GlassCard variant="raised" style={styles.completeCard}>
+          <View style={[styles.completeIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="checkmark-circle-outline" size={30} color={colors.success} />
+          </View>
+          <View style={styles.completeCopy}>
+            <AppText variant="h3">Grammar preview complete</AppText>
+            <AppText variant="bodySmall" muted>{questions.length} sample questions explored</AppText>
+          </View>
+          <View style={[styles.demoTag, { backgroundColor: colors.glassStrong }]}>
+            <AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>DEMO ONLY</AppText>
+          </View>
+        </GlassCard>
+        <StatePanel
+          state="notice"
+          title="No grammar result was recorded"
+          description="Your selections were temporary example interactions. No grammar mastery, learner score or learning-progress record was created."
+        />
+        <PrimaryButton
+          label="Try the grammar sample again"
+          onPress={() => {
+            setQuestionIndex(0);
+            setSelectedOption(null);
+            setChecked(false);
+            setCompleted(false);
+          }}
+        />
+        <PrimaryButton
+          label="Return to Practice"
+          variant="secondary"
+          onPress={() => router.replace('/(tabs)/practice')}
+        />
+      </Screen>
+    );
+  }
+
   const question = questions[questionIndex];
   const correct = checked && selectedOption
     ? checkGrammarSampleAnswer(question.id, selectedOption)
     : false;
   const progress = ((questionIndex + 1) / questions.length) * 100;
 
+  function retryQuestion() {
+    setSelectedOption(null);
+    setChecked(false);
+  }
+
   function continuePreview() {
     if (questionIndex === questions.length - 1) {
-      router.replace('/(tabs)/practice');
+      setCompleted(true);
       return;
     }
     setQuestionIndex((current) => current + 1);
@@ -58,7 +107,7 @@ export default function GrammarPracticeScreen() {
   }
 
   return (
-    <Screen>
+    <Screen testID="grammar-practice">
       <PrimaryButton
         size="compact"
         label="Back to Practice"
@@ -83,7 +132,7 @@ export default function GrammarPracticeScreen() {
             Small steps make sentences easier.
           </AppText>
           <AppText variant="bodySmall" muted>
-            Choose an answer, read the explanation and continue at your own pace.
+            Choose an answer, review the explanation and retry before moving on.
           </AppText>
         </View>
       </GlassCard>
@@ -97,14 +146,14 @@ export default function GrammarPracticeScreen() {
       <GlassCard style={styles.exerciseCard}>
         <View style={styles.questionMeta}>
           <AppText variant="caption" muted>QUESTION {questionIndex + 1}</AppText>
-          <AppText variant="caption" style={{ color: colors.gold, fontWeight: '700' }}>
-            {checked ? (correct ? 'ANSWER CHECKED' : 'REVIEW THE EXAMPLE') : 'CHOOSE ONE ANSWER'}
+          <AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>
+            {checked ? (correct ? 'ANSWER CHECKED' : 'TRY AGAIN') : 'CHOOSE ONE ANSWER'}
           </AppText>
         </View>
         <AppText variant="h2">{question.prompt}</AppText>
         <AppText muted>{question.instruction}</AppText>
 
-        <View style={styles.options} accessibilityRole="radiogroup">
+        <View style={styles.options} accessibilityRole="radiogroup" accessibilityLabel="Grammar answer choices">
           {question.options.map((option) => (
             <OptionCard
               key={option.id}
@@ -130,14 +179,14 @@ export default function GrammarPracticeScreen() {
           >
             <AppText
               variant="bodyLarge"
-              style={{ color: correct ? colors.success : colors.warning, fontWeight: '700' }}
+              style={{ color: correct ? colors.success : colors.text, fontWeight: '700' }}
             >
-              {correct ? 'That completes the sample sentence.' : 'Good try. Review the example below.'}
+              {correct ? 'That completes the sample sentence.' : 'Review the grammar pattern and try once more.'}
             </AppText>
             <AppText muted>{question.explanation}</AppText>
             {!correct ? (
-              <AppText variant="bodySmall">
-                Sample answer: {question.options.find((option) => option.id === question.correctOptionId)?.label}
+              <AppText variant="bodySmall" muted>
+                The accepted option stays hidden so you can make another attempt.
               </AppText>
             ) : null}
           </View>
@@ -151,16 +200,21 @@ export default function GrammarPracticeScreen() {
             onPress={() => setChecked(true)}
             disabled={!selectedOption}
           />
+        ) : correct ? (
+          <PrimaryButton
+            label={questionIndex === questions.length - 1 ? 'View preview summary' : 'Next sample question'}
+            onPress={continuePreview}
+          />
         ) : (
           <PrimaryButton
-            label={questionIndex === questions.length - 1 ? 'Finish preview' : 'Next sample question'}
-            onPress={continuePreview}
+            label="Try this question again"
+            onPress={retryQuestion}
           />
         )}
         <AppText variant="caption" muted style={styles.disclaimer}>
           {checked
-            ? 'This is feedback on an authored example only. Nothing has been saved.'
-            : 'Your answers stay on this screen and are not added to learner progress.'}
+            ? 'This feedback refers to an authored example only. Nothing is saved to learner progress.'
+            : 'Your answer stays on this screen and is not added to learner progress.'}
         </AppText>
       </View>
     </Screen>
@@ -169,13 +223,17 @@ export default function GrammarPracticeScreen() {
 
 const styles = StyleSheet.create({
   introCard: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
-  iconWrap: { width: 48, height: 48, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
+  iconWrap: { width: 48, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   introCopy: { flex: 1, gap: spacing.xs },
   introTitle: { fontWeight: '700' },
   exerciseCard: { gap: spacing.md },
   questionMeta: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: spacing.sm },
   options: { gap: spacing.sm },
-  feedback: { borderWidth: 1, borderRadius: 14, padding: spacing.md, gap: spacing.sm },
+  feedback: { borderWidth: 1, borderRadius: radius.md, padding: spacing.md, gap: spacing.sm },
   footer: { gap: spacing.sm },
   disclaimer: { textAlign: 'center' },
+  completeCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.xl },
+  completeIcon: { width: 52, height: 52, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  completeCopy: { flex: 1, gap: spacing.xs },
+  demoTag: { borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
 });
