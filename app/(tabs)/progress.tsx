@@ -58,6 +58,7 @@ function getVerifiedAttemptStatusLabel(status: VerifiedProgressTimelineItem['sta
     case 'interrupted': return 'PAUSED';
     case 'in_progress': return 'IN PROGRESS';
   }
+  return 'STATUS UNAVAILABLE';
 }
 
 function getVerifiedAttemptStatusIcon(status: VerifiedProgressTimelineItem['status']) {
@@ -67,6 +68,7 @@ function getVerifiedAttemptStatusIcon(status: VerifiedProgressTimelineItem['stat
     case 'interrupted': return 'pause-circle-outline';
     case 'in_progress': return 'time-outline';
   }
+  return 'help-circle-outline';
 }
 
 export default function ProgressScreen() {
