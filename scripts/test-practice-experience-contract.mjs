@@ -30,7 +30,7 @@ test('Practice hub keeps the five approved destinations and truthful capability 
   assert.match(hub, /availability="preview"/);
   assert.match(hub, /availability="not-connected"/);
   assert.match(hub, /does not open the microphone/);
-  assert.doesNotMatch(hub, /requestRecordingPermission|startRecording|playAudio|speechToText/);
+  assert.ok(!['requestRecordingPermission', 'startRecording', 'uploadAudio', 'speechToText', 'fetch('].some((token) => session.includes(token)), 'conversation preview must not call production audio or remote services');
 });
 
 test('Free Talk clearly presents a topic and keeps its existing stable scenario route', () => {

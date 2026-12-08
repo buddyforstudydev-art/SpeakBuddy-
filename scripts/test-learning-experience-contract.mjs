@@ -15,6 +15,7 @@ const activityPanel = read('../src/components/LessonActivityPanel.tsx');
 const vocabularyReview = read('../app/words/review.tsx');
 const skillDetail = read('../app/progress/skill/[skillId].tsx');
 const profileEditor = read('../app/profile/edit.tsx');
+const settings = read('../app/settings/[section].tsx');
 const wordDetail = read('../app/word/[wordId].tsx');
 const progressHome = read('../app/(tabs)/progress.tsx');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
