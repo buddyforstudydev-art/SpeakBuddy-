@@ -734,6 +734,18 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('2 sample words', { exact: true }).waitFor();
         await page.getByRole('radio', { name: 'All words', exact: true }).click();
 
+        await page.getByRole('radio', { name: 'Everyday communication', exact: true }).click();
+        await page.getByText('4 sample words', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'vocabulary everyday communication topic at 390px');
+        await assertAccessible(page, 'vocabulary everyday communication topic at 390px');
+        await page.getByRole('radio', { name: 'Learning and growth', exact: true }).click();
+        await page.getByText('2 sample words', { exact: true }).waitFor();
+        await page.getByRole('radio', { name: 'All topics', exact: true }).click();
+        await page.getByText('8 sample words', { exact: true }).waitFor();
+        await page.getByText('CORE-3000 COVERAGE', { exact: true }).waitFor();
+        await page.getByText('Not measured yet', { exact: true }).waitFor();
+        await page.getByText('CEFR level groupings will appear when the reviewed vocabulary curriculum is approved; no level is inferred for sample words.', { exact: true }).waitFor();
+
         const search = page.getByRole('textbox', { name: 'Search sample vocabulary' });
         await search.fill('confident');
         await page.getByText('1 sample word', { exact: true }).waitFor();
