@@ -356,6 +356,6 @@ No backend implementation was resumed. Backend tracker remains 11/50 (22%), paus
 
 - Android foundation: [48047652552](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48047652552) — pending/in progress.
 - Local data boundary: [48047652599](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48047652599) — in progress.
-- Browser UI smoke/responsive: [48047652744](https://github.com/buddyforstudydev/SpeakBuddy-/actions/runs/48047652744) — in progress.
+- Browser UI smoke/responsive: [48047652744](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48047652744) — in progress.
 
 Frontend completion remains **4/10** until FE-UX-28 is fully verified and closed. Backend remains **11/50 (22%)**, paused. No backend implementation was resumed.
