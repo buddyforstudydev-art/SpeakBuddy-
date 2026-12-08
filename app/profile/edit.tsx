@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useNavigation, usePreventRemove } from '@react-navigation/native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, TextInput, View } from 'react-native';
@@ -60,6 +61,7 @@ const comfortDescriptions: Record<string, string> = {
 export default function EditProfileScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [draft, setDraft] = useState<OnboardingDraft | null>(null);
+  const [savedProfileDraft, setSavedProfileDraft] = useState<OnboardingDraft | null>(null);
   const [step, setStep] = useState(0);
   const [languageQuery, setLanguageQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -67,6 +69,9 @@ export default function EditProfileScreen() {
   const [saving, setSaving] = useState(false);
   const [discardDialogVisible, setDiscardDialogVisible] = useState(false);
   const [error, setError] = useState('');
+  const [allowPendingRemoval, setAllowPendingRemoval] = useState(false);
+  const pendingRemovalRef = useRef<(() => void) | null>(null);
+  const navigation = useNavigation();
 
   const loadProfile = useCallback(async () => {
     setLoading(true);
@@ -79,6 +84,7 @@ export default function EditProfileScreen() {
         return;
       }
       setDraft(profile.draft);
+      setSavedProfileDraft(profile.draft);
       setStep(0);
     } catch {
       setLoadFailed(true);
@@ -90,6 +96,29 @@ export default function EditProfileScreen() {
   useEffect(() => {
     void loadProfile();
   }, [loadProfile]);
+
+  usePreventRemove((step > 0 || isDirty) && !allowPendingRemoval, ({ data }) => {
+    if (saving) {
+      setError('Your preferences are being saved. Please wait before leaving this screen.');
+      return;
+    }
+    if (step > 0) {
+      setStep((current) => Math.max(0, current - 1));
+      setLanguageQuery('');
+      setError('');
+      return;
+    }
+    pendingRemovalRef.current = () => navigation.dispatch(data.action);
+    setDiscardDialogVisible(true);
+  });
+
+  useEffect(() => {
+    if (!allowPendingRemoval) return;
+    const performRemoval = pendingRemovalRef.current;
+    pendingRemovalRef.current = null;
+    performRemoval?.();
+    setAllowPendingRemoval(false);
+  }, [allowPendingRemoval]);
 
   const filteredLanguages = useMemo(() => {
     const query = languageQuery.trim().toLocaleLowerCase();
@@ -113,6 +142,11 @@ export default function EditProfileScreen() {
     return Boolean(draft.speakingComfort);
   }, [draft, step]);
 
+  const isDirty = useMemo(() => {
+    if (!draft || !savedProfileDraft) return false;
+    return JSON.stringify(draft) !== JSON.stringify(savedProfileDraft);
+  }, [draft, savedProfileDraft]);
+
   function updateDraft(update: Partial<OnboardingDraft>) {
     setDraft((current) => current ? { ...current, ...update } : current);
     setError('');
@@ -135,8 +169,11 @@ export default function EditProfileScreen() {
     setError('');
     try {
       await updateLearnerPreferences(draft);
-      if (router.canGoBack()) router.back();
-      else router.replace('/profile');
+      pendingRemovalRef.current = () => {
+        if (router.canGoBack()) router.back();
+        else router.replace('/profile');
+      };
+      setAllowPendingRemoval(true);
     } catch {
       setError('We could not save your preferences. Your previously saved profile remains unchanged. Please retry.');
     } finally {
@@ -152,12 +189,21 @@ export default function EditProfileScreen() {
       setError('');
       return;
     }
-    setDiscardDialogVisible(true);
+    if (isDirty) {
+      pendingRemovalRef.current = () => {
+        if (router.canGoBack()) router.back();
+        else router.replace('/profile');
+      };
+      setDiscardDialogVisible(true);
+      return;
+    }
+    if (router.canGoBack()) router.back();
+    else router.replace('/profile');
   }
 
   function confirmDiscard() {
     setDiscardDialogVisible(false);
-    router.back();
+    setAllowPendingRemoval(true);
   }
 
   function renderChoice(

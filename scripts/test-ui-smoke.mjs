@@ -330,6 +330,10 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
     await page.getByRole('button', { name: 'Edit learning preferences' }).click();
     await page.getByRole('radio', { name: 'Improve communication at work', exact: true }).click();
+    await page.goBack();
+    await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor({ timeout: 10000 });
+    await page.getByRole('button', { name: 'Continue editing', exact: true }).click();
+    await page.getByRole('heading', { name: 'What do you want to speak English for?', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Cancel editing preferences' }).click();
     await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Discard changes', exact: true }).click();

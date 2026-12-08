@@ -26,6 +26,15 @@ test('settings Learning section exposes profile editing', () => {
   assert.doesNotMatch(settings, /Profile editing is not active/);
 });
 
+test('system navigation backs through preference steps and protects unsaved edits', () => {
+  assert.match(edit, /usePreventRemove/);
+  assert.match(edit, /step > 0 \|\| isDirty/);
+  assert.match(edit, /navigation\.dispatch\(data\.action\)/);
+  assert.match(edit, /allowPendingRemoval/);
+  assert.match(edit, /Discard profile changes\?/);
+  assert.match(edit, /Your preferences are being saved/);
+});
+
 test('preference editor covers every saved onboarding dimension', () => {
   assert.match(edit, /learningGoals/);
   assert.match(edit, /deadlines/);
