@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-08 (latest source checkpoint: b659707f9ead46aa89a0731d57ef8a668127f8e9)
+Updated: 2026-12-08 (latest source checkpoint: 81127cf9506aa46a861cd730555e6fd68adc47f3)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -8,34 +8,37 @@ Active branch: feat/android-frontend-foundation
 
 **Repository:** `buddyforstudydev-art/SpeakBuddy-`  
 **Active branch:** `feat/android-frontend-foundation`  
-**Current source commit:** `b659707f9ead46aa89a0731d57ef8a668127f8e9`  
-**Frontend programme:** 7/10 workstreams verified complete; FE-UX-30 remains IN PROGRESS  
+**Latest source commit:** `81127cf9506aa46a861cd730555e6fd68adc47f3`  
+**Frontend programme:** 8/10 workstreams verified complete; FE-UX-31 is IN PROGRESS  
 **Backend programme:** 11/50 (22%), paused by the approved frontend-first sequence
 
 ### Verified repository state
 
-- The development branch contains the Expo/React Native Android-first implementation. `main` remains the documentation-only baseline; do not switch or merge branches without approval.
-- Technology in the current source: Expo SDK 54, React Native 0.81.5, TypeScript, Expo Router, NativeWind and SQLite.
-- FE-UX-23 through FE-UX-29 are recorded as complete at their automated frontend CI acceptance scope.
-- FE-UX-30 is the active Pack Manager workstream. The real availability catalogue remains source-backed and installation/removal remain disabled.
-- This checkpoint adds a simulated offline/recovery state and a separate installed-pack removal confirmation preview. Both are presentation-only fixtures; no network, storage, download, install, delete or learner-record operation was added.
-- Recent profile-editor navigation fixes are present on the branch. They are not proof that the wider FE-UX-31 profile/settings task is complete.
-- The local developer working tree was not available for inspection through this repository connection. Do not reset, clean or overwrite any local/uncommitted work.
+- Android-first application: Expo SDK 54, React Native 0.81.5, TypeScript, Expo Router, NativeWind and local SQLite.
+- FE-UX-23 through FE-UX-30 are complete at the recorded automated frontend CI acceptance scope.
+- FE-UX-30 Pack Manager passed browser, backend regression and Android foundation workflows. Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) completed SUCCESS, all 79 steps passed, and debug APK artifact `speakbuddy-android-debug` (ID `16170763511`, 59,667,021 bytes) was uploaded. Artifact expiry: 15 December 2026 13:21:57 UTC.
+- FE-UX-31 is the active Profile, Settings, Privacy and Reminder UX workstream.
+- Current FE-UX-31 source checkpoint adds explicit checked-state semantics to profile-editor radio choices, corrects the reduced-motion unavailable fallback, and expands browser coverage for Settings, reminders, privacy-notice navigation and profile-choice accessibility.
+- No backend work or new learner-data persistence was started. Existing profile transaction, appearance preference, local reminder, export and delete services remain in place.
+- Physical Android acceptance remains separate: TalkBack, 200% font scale, notifications, keyboard/Back, offline/lifecycle and actual device behavior are not proven by browser or APK CI.
+- The local developer working tree was not available to inspect; preserve local/uncommitted changes when syncing.
 
-### Current verification
+### Current verification for FE-UX-31 source checkpoint
 
-- Backend regression: [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) — SUCCESS on `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
-- Browser UI smoke/responsive: [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) — SUCCESS on `b659707f9ead46aa89a0731d57ef8a668127f8e9`; screenshot artifact `speakbuddy-web-ui-smoke`, ID `16169909575`.
-- Android foundation: [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) — source checks, TypeScript, ESLint, regression tests, Android/web exports, native project generation and speech-module autolinking passed; Gradle debug APK assembly was still IN PROGRESS at this checkpoint. Do not claim an APK or task closeout until the run reports SUCCESS and the artifact is present.
-- Browser and backend regression results are final; Android packaging is the remaining automated FE-UX-30 gate.
-- Physical Android acceptance (TalkBack, 200% font scale, notification lifecycle, offline device behavior, keyboard/Back, storage pressure and native audio) remains separate and is not proven by CI.
+- Source commit: `81127cf9506aa46a861cd730555e6fd68adc47f3`.
+- Android foundation: [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502) — running.
+- Browser UI smoke/responsive: [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532) — running.
+- Backend regression: [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) — running.
+- Local data boundary: [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) — running.
+- Do not close FE-UX-31 from these code changes alone. Inspect results and continue the full Profile/Settings/Privacy/Reminder interaction audit.
 
 ### Exact next action
 
-1. Recheck Android workflow `48066294820` on commit `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
-2. If successful, verify the uploaded debug APK artifact and close FE-UX-30 in all tracking documents.
-3. Then begin FE-UX-31 — Profile, settings, privacy and reminder UX completion — auditing the existing screens and preserving the profile-navigation work already present.
-4. If Android packaging fails, inspect the failing step/log, fix the cause on this branch and rerun the required acceptance gates. Keep FE-UX-30 IN PROGRESS until all required gates pass.
+1. Verify all four workflows for `81127cf9506aa46a861cd730555e6fd68adc47f3`; fix any failing source or browser checks.
+2. Complete FE-UX-31 interaction coverage for profile save/discard, all Settings categories, reminder availability/permission/error states, privacy-notice navigation, local export/delete confirmations and accessibility.
+3. Keep native-only export/share and deletion controls correctly gated from the browser.
+4. Close FE-UX-31 only after required focused tests, responsive/axe browser journey, typecheck, lint, local-data boundary, regression and Android APK gates pass on one source revision.
+5. Then begin FE-UX-32 — frontend-wide design consistency and release acceptance.
 
 ## Read first
 1. `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md` — authoritative 10-workstream frontend sequence and current FE-UX-30/31/32 states.

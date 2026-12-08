@@ -659,3 +659,18 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - [TESTED] Browser UI smoke/responsive workflow [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) completed SUCCESS; screenshot artifact `16169909575`.
 - [IN PROGRESS] Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) passed source checks and reached Gradle debug APK assembly; APK assembly/upload had not completed at this checkpoint.
 - FE-UX-30 remains IN PROGRESS and frontend completion remains 7/10. Backend remains 11/50 (22%), paused.
+
+## 2026-12-08 — FE-UX-30 verified closeout
+
+- Marked FE-UX-30 Pack Manager UI complete for automated CI acceptance after the same source revision passed browser UI/responsive, backend regression and Android foundation workflows.
+- Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) completed SUCCESS with all 79 steps and uploaded `speakbuddy-android-debug` artifact ID `16170763511` (59,667,021 bytes).
+- FE-UX-30 is closed in the 10-workstream frontend tracker. Frontend progress is **8/10**; FE-UX-31 is now active. Backend remains paused at 11/50.
+
+## 2026-12-08 — FE-UX-31 profile and settings accessibility checkpoint
+
+- Added explicit `aria-checked` and checked accessibility state to the five-step profile editor's radio options.
+- Corrected the reduced-motion system preference failure state to say `Unavailable` rather than remain at `Checking system preference`.
+- Extended the browser learner journey to include Settings home/categories, Learning settings, Accessibility settings, browser-disabled reminder controls, Storage-to-Pack-Manager navigation and the privacy-notice details/return journey.
+- Extended profile editor and settings accessibility contracts. No new persistence or backend implementation was introduced.
+- Source commit: `81127cf9506aa46a861cd730555e6fd68adc47f3`.
+- Android [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502), browser [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532), backend regression [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) and local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) are the verification runs for this checkpoint.

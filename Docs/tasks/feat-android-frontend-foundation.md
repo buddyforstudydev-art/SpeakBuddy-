@@ -1889,7 +1889,7 @@ Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Frontend progre
 
 ## FE-UX-30 — Pack Manager offline and removal-preview acceptance
 
-**Status:** IN PROGRESS  
+**Status:** COMPLETE — automated frontend CI acceptance  
 **Checklist created:** 8 December 2026  
 **Branch:** `feat/android-frontend-foundation`  
 **Planning baseline:** `6c3bb3c1248f0efe54dd9728b61a450f7be3982a`
@@ -1902,10 +1902,10 @@ Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Frontend progre
 4. [IMPLEMENTED — NOT VERIFIED] Both preview journeys change UI state only; no network, storage, file, installer, preference or learner-record operations were added.
 5. [IMPLEMENTED — NOT VERIFIED] Extended Pack Manager contracts for offline and removal states and retained assertions against file/network operations.
 6. [TESTED] Browser E2E exercises offline recovery, removal confirmation, keep/cancel, confirmation, result, dialog accessibility and 390px overflow on source commit `b659707f9ead46aa89a0731d57ef8a668127f8e9` (workflow `48066295085` SUCCESS).
-7. [IN PROGRESS] Backend regression `48066294822` and browser workflow `48066295085` passed on `b659707f9ead46aa89a0731d57ef8a668127f8e9`; Android typecheck, ESLint, local-data and frontend regression suites, bundle exports, native generation and autolinking passed in workflow `48066294820`. Gradle APK assembly/upload is still pending.
-8. [NOT STARTED] Review any remaining CI failures and rerun after correction; do not mark the task TESTED while Android packaging is pending.
-9. [IN PROGRESS] Recorded the implementation checkpoint in the branch checklist, frontend tracker, implementation status, changelog, documentation index, frontend matrix and AI handoff; final verified closeout remains pending.
-10. [NOT STARTED] Close FE-UX-30 only when all automated acceptance on a consistent source revision passes. Keep device-only acceptance separately deferred.
+7. [TESTED] Backend regression `48066294822`, browser workflow `48066295085` and Android workflow `48066294820` all completed SUCCESS on `b659707f9ead46aa89a0731d57ef8a668127f8e9`. Android passed all 79 workflow steps and uploaded debug APK artifact `16170763511`.
+8. [TESTED] No required CI failures remain for the FE-UX-30 source revision.
+9. [TESTED] Synchronized the closeout across the branch checklist, frontend tracker, implementation status, changelog, documentation index, frontend matrix and AI handoff.
+10. [TESTED] FE-UX-30 closed for automated frontend CI acceptance. Physical device acceptance remains separately deferred.
 
 ### Acceptance criteria
 
@@ -1936,5 +1936,53 @@ This task is UI/UX and deterministic presentation-fixture work only. CI and brow
 - [TESTED] Browser E2E/responsive/axe workflow `48066295085` — SUCCESS; artifact `speakbuddy-web-ui-smoke`, ID `16169909575`.
 - [TESTED] Backend regression `48066294822` — SUCCESS.
 - [TESTED] Android foundation workflow `48066294820` passed TypeScript, ESLint, all configured regression tests, web/Android bundles, native generation and speech-module autolinking.
-- [IN PROGRESS] Gradle debug APK assembly and upload in workflow `48066294820`.
+- [TESTED] Android foundation workflow `48066294820` completed SUCCESS, 79/79 steps; APK artifact `speakbuddy-android-debug` ID `16170763511`, 59,667,021 bytes.
 - [OPEN] Close FE-UX-30 only after the Android workflow is SUCCESS and the debug APK artifact is present. Keep physical device acceptance deferred.
+
+
+---
+
+## FE-UX-31 — Profile, Settings, Privacy and Reminders — 8 December 2026
+
+**Status:** IN PROGRESS  
+**Source checkpoint:** `81127cf9506aa46a861cd730555e6fd68adc47f3`  
+**Frontend counter:** 8/10 completed
+
+### Audit findings and scope
+
+- Preserve the device-local profile, five-step editor, transactional updates, persisted appearance, local reminder scheduler, local export and delete workflows.
+- Fix profile-editor radio semantics so each choice exposes a real checked state to assistive technology.
+- When the reduced-motion preference read fails, present `Unavailable` rather than an indefinite loading value.
+- Exercise Settings home and all seven settings categories, including Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, and About & Licenses.
+- Validate the reminder's native-only availability boundary in browser builds; keep permission and scheduling behavior in the existing local reminder service.
+- Verify the current-build Privacy Notice can be reviewed from Settings, its details can be expanded, and navigation returns to Privacy & Data.
+- Complete privacy export/delete presentation and local-data recovery states without exposing native-only file/share actions in browser builds.
+- Keep audio, remote account, cloud sync, telemetry, AI speech settings and any other unintegrated features informational-only; do not add decorative toggles.
+
+### Ordered checklist
+
+1. [TESTED — BASELINE] Audit the existing Profile, Profile editor, Me hub, Settings home/sections, Privacy Notice, Reminder screen, local data use cases and test contracts.
+2. [IMPLEMENTED — NOT VERIFIED] Add explicit `aria-checked` and checked accessibility state to profile-editor radio options.
+3. [IMPLEMENTED — NOT VERIFIED] Display `Unavailable` when the system reduced-motion preference request rejects.
+4. [IMPLEMENTED — NOT VERIFIED] Extend profile editor UI contract coverage for radio semantics and selection.
+5. [IMPLEMENTED — NOT VERIFIED] Extend browser E2E for Settings home, Learning settings, Accessibility settings, Storage navigation, reminder unsupported state and privacy-notice round trip.
+6. [IN PROGRESS] Verify Android, browser, backend-regression and local-data boundary workflows on the same source revision.
+7. [NOT STARTED] Add/complete interaction coverage for profile load/save errors, input validation, five-step navigation, system Back, discard confirmation and persisted profile reload.
+8. [NOT STARTED] Complete reminder permission denial/blocked, schedule-missing, time-update, unsupported platform and retry/error presentation coverage.
+9. [NOT STARTED] Complete privacy local export preview, share cancellation/failure, delete cancel/confirm, deletion failure/recovery and return-to-onboarding coverage. Keep native-only controls out of browser.
+10. [NOT STARTED] Verify all Settings controls and capability notices are truthful, keyboard/touch accessible and responsive.
+11. [NOT STARTED] Close FE-UX-31 only after focused tests, typecheck, ESLint, browser responsive/axe, local data, backend regression and Android APK CI pass on a consistent source revision.
+12. [NOT STARTED] Synchronize project tracking and keep physical-device acceptance separate.
+
+### Verification workflows
+
+- Android foundation: [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502)
+- Browser UI smoke/responsive: [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532)
+- Backend regression: [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658)
+- Local data boundary: [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551)
+
+All four runs were in progress at the checkpoint. Do not claim FE-UX-31 complete until final results are verified.
+
+### Device-only gates
+
+TalkBack, 200% font scale, native share sheet, notification permission dialogs, actual local notification delivery, system Settings round-trip, hardware Back, process death and lifecycle behavior require Android device evidence; CI/browser checks do not prove them.

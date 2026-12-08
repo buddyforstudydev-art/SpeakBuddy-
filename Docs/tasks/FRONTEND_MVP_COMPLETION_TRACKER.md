@@ -29,8 +29,8 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 7/10**  
-**Current task:** FE-UX-30 — Content/model Pack Manager UI (IN PROGRESS)  
+**Implementation tasks completed: 8/10**  
+**Current task:** FE-UX-31 — Profile, Settings, Privacy and Reminder UX completion (IN PROGRESS)  
 **Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
@@ -44,8 +44,8 @@ The existing route and responsive test work remains valid baseline evidence, not
 | FE-UX-27 | Grammar, listening and pronunciation UI | COMPLETE | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
 | FE-UX-28 | Core vocabulary and spaced-review UI | COMPLETE | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
 | FE-UX-29 | Progress, streaks and weekly learning insights UI | COMPLETE | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
-| FE-UX-30 | Content/model Pack Manager UI | IN PROGRESS | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
-| FE-UX-31 | Profile, settings, privacy and reminder UX completion | NOT STARTED | Audit all existing screens; finish every setting interaction, permission/confirmation/error state, export/delete presentation and accessibility details |
+| FE-UX-30 | Content/model Pack Manager UI | COMPLETE | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
+| FE-UX-31 | Profile, settings, privacy and reminder UX completion | IN PROGRESS | Audit all existing screens; finish every setting interaction, permission/confirmation/error state, export/delete presentation and accessibility details |
 | FE-UX-32 | Frontend-wide design consistency and acceptance | NOT STARTED | Complete route/state E2E matrix, responsive verification, WCAG 2.2 A/AA browser checks, navigation/Back, keyboard, forms and visual regression baseline |
 
 ## 4. Detailed task acceptance
@@ -453,3 +453,51 @@ Frontend completion remains **7/10**; backend remains **11/50 (22%)**, paused.
 - Backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822): SUCCESS.
 - Android foundation [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820): source checks, typecheck, ESLint, regression suites, Android/web bundle exports, native generation and autolinking passed; Gradle debug APK assembly remained in progress.
 - Do not mark FE-UX-30 complete until Android workflow success and APK artifact upload are verified. Physical-device validation remains separate.
+
+## FE-UX-30 verified closeout — 8 December 2026
+
+**Status: COMPLETE for the automated frontend CI acceptance scope.** Frontend programme: **8/10 workstreams complete**.
+
+- Browser workflow [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085): SUCCESS.
+- Backend regression workflow [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822): SUCCESS.
+- Android foundation workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820): SUCCESS, all 79 steps passed.
+- Android debug artifact: `speakbuddy-android-debug`, ID `16170763511`, 59,667,021 bytes; expiry 15 December 2026 13:21:57 UTC.
+- The verified source revision was `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
+- Physical Android validation remains separate.
+
+## FE-UX-31 — Profile, Settings, Privacy and Reminders — active implementation checkpoint
+
+**Status: IN PROGRESS.** Frontend programme remains **8/10**.
+
+### Audited baseline
+
+- Profile summary is read-only and device-local. The dedicated five-step editor updates the existing learner profile transactionally and preserves onboarding/diagnostic state.
+- Settings home exposes Appearance, Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, and About & Licenses.
+- Appearance persists System/Dark/Light. Learning links to profile editing, daily reminders, progress and profile details.
+- Audio/speech controls are intentionally informational because the production speech runtime and approved voice packs are not connected.
+- Accessibility reads system text scaling and reduced-motion settings; it does not invent app-owned settings where none exist.
+- Privacy & Data exposes a local export preview/share flow and destructive local-data deletion confirmation on the installed app. Browser builds intentionally do not expose native-only share/delete controls.
+- Reminders use the existing device-local notification service; unsupported platforms and permission/recovery states must remain truthful.
+- About & Licenses presents build information and the current release-artifact review boundary.
+
+### Ordered checklist
+
+1. [TESTED — BASELINE] Audit Profile, five-step editing, all Settings sections, Privacy Notice, local export/delete use cases, reminder settings and current UI/test contracts.
+2. [IMPLEMENTED — NOT VERIFIED] Add explicit checked-state semantics for every profile-editor radio option.
+3. [IMPLEMENTED — NOT VERIFIED] Show a truthful `Unavailable` value when the reduced-motion system preference cannot be read.
+4. [IMPLEMENTED — NOT VERIFIED] Expand profile editor contract and browser checks for radio selection, save, discard, step navigation and system Back.
+5. [IMPLEMENTED — NOT VERIFIED] Expand Settings home and Learning/Accessibility/Storage route coverage and verify no fake app-owned controls are exposed.
+6. [IMPLEMENTED — NOT VERIFIED] Add browser acceptance for disabled native-only reminder controls and local privacy-notice details/return navigation.
+7. [NOT STARTED] Complete focused interaction coverage for profile load/save failures, invalid/empty form states, unsaved-change confirmation, reload persistence and settings navigation.
+8. [NOT STARTED] Complete reminder permission-denied, permission-blocked, reschedule, unsupported, schedule-missing and recoverable-error presentation checks.
+9. [NOT STARTED] Complete Privacy & Data export preview, share-sheet cancel/failure messaging, destructive deletion confirmation/cancel, deletion failure/recovery and re-onboarding checks. Keep native-only actions gated from web.
+10. [NOT STARTED] Verify About & Licenses and all informational-only capability boundaries without adding fake toggles.
+11. [IN PROGRESS] Run TypeScript, ESLint, focused profile/settings/reminder/local-data tests, browser E2E responsive/axe, local-data boundary, backend regression and Android foundation/APK workflows against one consistent source revision.
+12. [NOT STARTED] Synchronize documentation and close FE-UX-31 only after all required automated gates pass. Keep real-device TalkBack, 200% font scale, permission settings, notifications, hardware Back and lifecycle as separate device acceptance.
+
+### Current implementation checkpoint
+
+- Source commit: `81127cf9506aa46a861cd730555e6fd68adc47f3`.
+- Files changed: `app/profile/edit.tsx`, `app/settings/[section].tsx`, profile/settings contracts and `scripts/test-ui-smoke.mjs`.
+- Android [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502), browser [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532), backend regression [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) and local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) were running at this update.
+- No new data schema, persistence path, remote service or backend behavior was introduced.

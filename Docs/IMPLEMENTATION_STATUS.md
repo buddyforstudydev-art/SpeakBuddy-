@@ -1346,3 +1346,21 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Browser UI smoke/responsive [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) completed SUCCESS on this source commit; screenshot artifact `16169909575`.
 - Android foundation [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) passed source-level checks, TypeScript, ESLint, configured regression suites, Android/web bundle exports, native project generation and speech-module autolinking. Gradle debug APK assembly was still in progress at this update; no APK is claimed until the run and artifact are verified.
 - Physical-device acceptance remains separate and open. Backend implementation remains paused at 11/50 (22%).
+
+## FE-UX-30 verified closeout — 8 December 2026
+
+- FE-UX-30 — Content/model Pack Manager UI is **COMPLETE for the automated frontend CI acceptance scope**.
+- Browser UI smoke/responsive [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) and backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) completed SUCCESS on source commit `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
+- Android foundation [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) completed SUCCESS; all 79 workflow steps passed. Debug artifact `speakbuddy-android-debug`, ID `16170763511`, 59,667,021 bytes.
+- Frontend completion is now **8/10**. FE-UX-31 (Profile, Settings, Privacy and Reminder UX completion) is active. FE-UX-32 is next.
+- Backend implementation remains paused at 11/50 (22%). Physical device acceptance is separate.
+
+## FE-UX-31 implementation checkpoint — 8 December 2026
+
+- Source commit: `81127cf9506aa46a861cd730555e6fd68adc47f3`.
+- Profile editor radio options now expose checked state explicitly for screen-reader and browser accessibility semantics.
+- Accessibility settings now display `Unavailable` when the reduced-motion system preference query fails, instead of remaining on an indefinite checking label.
+- Expanded browser checks for Settings home and its categories, profile selection semantics, browser-unavailable reminder controls, read-only system accessibility preferences, storage-to-Pack-Manager navigation and the privacy notice details/return journey.
+- Focused profile/settings contracts were extended. No new persistence, remote service or learner-data operation was added.
+- Android [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502), browser [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532), backend regression [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) and local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) were running at this checkpoint.
+- FE-UX-31 remains IN PROGRESS; complete the entire interaction and accessibility audit before closing.

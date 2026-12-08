@@ -519,3 +519,18 @@ The Pack Manager inventory remains availability-only and source-backed: demonstr
 A visual transfer walkthrough now covers queued, preparing, offline/recovery, metered-network consent, waiting for Wi-Fi, insufficient storage, illustrative progress, pause/resume, verification, install preview, failure/retry and cancellation. A separate hypothetical installed-pack fixture demonstrates removal confirmation and the post-removal state. Both journeys are clearly labelled demo-only and perform no network, storage, file, installer or learner-data operation.
 
 Browser workflow [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) and backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) passed on source commit `b659707f9ead46aa89a0731d57ef8a668127f8e9`. Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) had passed source verification and was still assembling the debug APK. FE-UX-30 is not closed until Android packaging is successful and the artifact exists.
+
+## FE-UX-30 verified closeout — 8 December 2026
+
+Pack Manager now includes the source-backed availability catalogue and clearly labelled presentation-only transfer/removal previews, including offline recovery, metered-data confirmation, pause/resume, verification, failure/retry and safe cancellation/removal explanations. No real downloader, installer, file or network operation was added.
+
+- Browser workflow [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085): SUCCESS.
+- Backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822): SUCCESS.
+- Android foundation [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820): SUCCESS, 79/79 steps, debug APK artifact `16170763511`.
+- FE-UX-30 is complete for automated CI acceptance. Physical-device checks remain separate.
+
+## FE-UX-31 — Profile, Settings, Privacy and Reminders — active
+
+Current source checkpoint `81127cf9506aa46a861cd730555e6fd68adc47f3` adds proper profile-editor radio checked-state semantics and a truthful reduced-motion unavailable state. Browser coverage is expanded for Settings home/categories, Learning settings, the read-only Accessibility settings screen, unsupported browser reminder controls, Storage to Pack Manager navigation and the privacy-notice details/return journey.
+
+Existing profile read/edit transactions, persisted theme preference, device-local notification scheduling, local JSON export and local learner-data deletion are retained. Remaining acceptance includes complete interaction and recovery-path verification for all areas, mobile-only export/share and deletion confirmation surfaces, permission/error/unsupported reminder behavior, all settings routes, and WCAG 2.2 A/AA/responsive validation. Current verification runs: Android [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502), browser [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532), backend [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658), local-data [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551).
