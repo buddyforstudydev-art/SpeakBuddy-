@@ -47,7 +47,7 @@ test('Pronunciation readiness is accent-respectful and does not request micropho
   assert.match(pronunciation, /Start speaking/);
   assert.match(pronunciation, /Word-level clarity/);
   assert.match(pronunciation, /AppBottomSheet/);
-  assert.match(pronunciation, /No microphone permission is requested/);
+  assert.match(pronunciation, /microphone is not requested/i);
   assert.match(pronunciation, /Explore sample words/);
   assert.doesNotMatch(pronunciation, /requestRecordingPermission|startRecording|Audio\.Sound|pronunciationScore|phonemeScore/i);
 });
@@ -102,6 +102,6 @@ test('Pronunciation capture walkthrough is visual-only and never requests the mi
   assert.match(pronunciation, /Speaking attempt states/);
   assert.match(pronunciation, /NO AUDIO CAPTURE/);
   assert.match(pronunciation, /microphone is not requested/);
-  assert.match(pronunciation, /No recording buffer is created/);
+  assert.match(pronunciation, /no recording buffer is created/i);
   assert.doesNotMatch(pronunciation, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
 });
