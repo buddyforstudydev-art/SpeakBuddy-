@@ -102,6 +102,7 @@ test('required skipped activity is revisited and cannot produce a completed summ
   assert.equal(await service.getCompletedLessonPreviewSummary('intro-basics', started.attemptId), null);
   const revisited = await service.openLessonPreviewAttempt('intro-basics', ids);
   assert.equal(revisited.currentActivityId, ids[0]); assert.equal(revisited.activities[0].status, 'in_progress');
+  await assert.rejects(service.skipLessonPreviewActivity(revisited.attemptId, ids[0]), /No other unfinished activity is available/);
   const completed = await service.completeLessonPreviewActivity(revisited.attemptId, ids[0], ids[1]);
   assert.equal(completed.status, 'completed'); assert.equal(completed.activities.every((item) => item.status === 'completed'), true);
   assert.equal(await service.getSkippedRequiredActivityCount(started.attemptId), 0);
