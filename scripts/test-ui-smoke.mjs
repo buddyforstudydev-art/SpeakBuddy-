@@ -658,7 +658,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
 
       if (route.path === '/word/introduce') {
-        await page.getByRole('heading', { name: 'introduce', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'introduce', exact: true }).first().waitFor();
         await page.getByText('MEANING', { exact: true }).waitFor();
         await page.getByText('EXAMPLE IN CONTEXT', { exact: true }).waitFor();
         await page.getByText('Learning hint', { exact: true }).waitFor();
