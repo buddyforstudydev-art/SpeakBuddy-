@@ -43,6 +43,15 @@ const recallOptions: ReadonlyArray<{
   },
 ];
 
+const reviewStatusGuide = [
+  { label: 'New', description: 'Not yet introduced in the learner’s approved vocabulary path.' },
+  { label: 'Learning', description: 'Introduced; recall evidence is still developing.' },
+  { label: 'Due', description: 'Ready for review according to the approved schedule.' },
+  { label: 'Provisional', description: 'Evidence exists but does not yet meet the approved retention rule.' },
+  { label: 'Retained', description: 'Recall meets the approved retention criteria across the required checks.' },
+  { label: 'Needs relearning', description: 'Recall evidence suggests the word should be taught and practised again.' },
+] as const;
+
 const emptyChoiceCounts: Record<RecallChoice, number> = {
   again: 0,
   'getting-there': 0,
@@ -310,6 +319,18 @@ export default function VocabularyReviewScreen() {
             );
           })}
         </GlassCard>
+        <GlassCard style={styles.statusGuideCard}>
+          <AppText variant="h3">Production review states</AppText>
+          <AppText variant="caption" muted>
+            These are planned status meanings, not live states. No status, due date or retention result is assigned to this sample queue.
+          </AppText>
+          {reviewStatusGuide.map((item) => (
+            <View key={item.label} style={styles.statusGuideRow}>
+              <AppText variant="bodySmall" style={styles.statusGuideLabel}>{item.label}</AppText>
+              <AppText variant="caption" muted style={styles.statusGuideDescription}>{item.description}</AppText>
+            </View>
+          ))}
+        </GlassCard>
         <PrimaryButton label="Return to review" onPress={() => setShowQueue(false)} />
       </AppBottomSheet>
 
@@ -357,6 +378,10 @@ const styles = StyleSheet.create({
   feedbackCard: { gap: spacing.md },
   feedbackHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   queueCard: { gap: spacing.md },
+  statusGuideCard: { gap: spacing.md },
+  statusGuideRow: { gap: 3, paddingVertical: spacing.xs, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(128,128,128,0.25)' },
+  statusGuideLabel: { fontWeight: '700' },
+  statusGuideDescription: { lineHeight: 18 },
   queueRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   queueNumber: { width: 34, height: 34, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   queueCopy: { flex: 1, gap: 2 },
