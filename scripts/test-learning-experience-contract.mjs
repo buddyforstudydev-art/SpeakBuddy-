@@ -165,16 +165,20 @@ test('Lesson player supports safe read-only review without moving the saved acti
 });
 
 
-test('Vocabulary review exposes temporary recall controls after revealing meaning', () => {
+test('Vocabulary review exposes the guided temporary recall flow and truthful feedback', () => {
   assert.match(vocabularyReview, /Reveal meaning and example/);
+  assert.match(vocabularyReview, /Review again/);
+  assert.match(vocabularyReview, /Getting there/);
   assert.match(vocabularyReview, /I know it/);
-  assert.match(vocabularyReview, /Still learning/);
-  assert.match(vocabularyReview, /FRONT OF CARD/);
-  assert.match(vocabularyReview, /BACK OF CARD/);
+  assert.match(vocabularyReview, /RECALL FIRST/);
+  assert.match(vocabularyReview, /MEANING REVEALED/);
   assert.match(vocabularyReview, /Audio and IPA are not included/);
-  assert.match(vocabularyReview, /TEMPORARY RECALL CHOICES/);
-  assert.match(vocabularyReview, /do not update mastery, coverage, review dates/);
+  assert.match(vocabularyReview, /YOUR TEMPORARY RECALL CHOICES/);
+  assert.match(vocabularyReview, /do not update mastery, vocabulary coverage, review dates/);
   assert.match(vocabularyReview, /recallChoices/);
+  assert.match(vocabularyReview, /No learning record was saved/);
+  assert.match(vocabularyReview, /View sample review queue/);
+  assert.match(vocabularyReview, /Leave this sample review/);
 });
 
 test('Skill detail explains evidence requirements and avoids fabricated metrics', () => {
@@ -221,12 +225,13 @@ test('Me hub presents complete quick access to learner areas and device-local pr
 });
 
 
-test('Word detail has a full learning card and a truthful pronunciation availability sheet', () => {
+test('Word detail has a full learning card and links to both recall preview journeys', () => {
   assert.match(wordDetail, /SAMPLE WORD/);
   assert.match(wordDetail, /MEANING/);
   assert.match(wordDetail, /EXAMPLE IN CONTEXT/);
   assert.match(wordDetail, /Learning hint/);
-  assert.match(wordDetail, /Review sample words/);
+  assert.match(wordDetail, /Review this word/);
+  assert.match(wordDetail, /Review the five-word sample queue/);
   assert.match(wordDetail, /Pronunciation audio is not available/);
   assert.match(wordDetail, /AppBottomSheet/);
   assert.match(wordDetail, /No fabricated playback/);
