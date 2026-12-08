@@ -41,7 +41,7 @@ export default function WordDetailScreen() {
       <ScreenHeader
         eyebrow={'WORD DETAIL · SAMPLE · ' + entry.partOfSpeech.toUpperCase()}
         title={entry.word}
-        description="Meaning, usage, example and a short learning hint."
+        description="Explore the meaning, use it in context, then try recalling it without looking."
       />
 
       <GlassCard variant="raised" style={styles.wordHero}>
@@ -90,13 +90,26 @@ export default function WordDetailScreen() {
         <AppText variant="bodySmall" muted>{entry.learningHint}</AppText>
       </GlassCard>
 
-      <GlassCard style={styles.relatedCard}>
-        <AppText variant="h3">Keep practising this word</AppText>
+      <GlassCard style={styles.practiceCard}>
+        <View style={styles.practiceHeading}>
+          <Ionicons name="repeat-outline" size={20} color={colors.violet} />
+          <AppText variant="h3">Practise recalling this word</AppText>
+        </View>
         <AppText variant="bodySmall" muted>
-          You can revisit it in the sample recall session. Its review choice is temporary and does not change a real learning schedule.
+          Try a one-word recall preview. You will reveal the meaning and choose how familiar the word feels. Your choice stays in the temporary preview only.
         </AppText>
-        <PrimaryButton label="Review sample words" onPress={() => router.push('/words/review')} />
-        <PrimaryButton label="Explore more words" variant="secondary" onPress={() => router.replace('/(tabs)/words')} />
+        <PrimaryButton
+          label="Review this word"
+          onPress={() => router.push({ pathname: '/words/review', params: { wordId: entry.id } })}
+        />
+        <PrimaryButton
+          label="Review the five-word sample queue"
+          variant="secondary"
+          onPress={() => router.push('/words/review')}
+        />
+        <AppText variant="caption" muted>
+          No word is added to a persistent learner queue. The Core-3000 catalogue and approved review policy are not connected.
+        </AppText>
       </GlassCard>
 
       <AppBottomSheet
@@ -140,7 +153,8 @@ const styles = StyleSheet.create({
   exampleAccent: { width: 3, borderRadius: radius.pill },
   hintCard: { gap: spacing.sm },
   hintHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  relatedCard: { gap: spacing.md },
+  practiceCard: { gap: spacing.md },
+  practiceHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   audioInfoCard: { gap: spacing.md },
   infoRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   infoCopy: { flex: 1, gap: spacing.xs },
