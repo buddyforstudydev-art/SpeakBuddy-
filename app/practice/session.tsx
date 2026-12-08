@@ -109,7 +109,7 @@ export default function PracticeSessionPreviewScreen() {
           <AppText variant="bodyLarge">{paused ? 'Preview paused' : 'Conversation preview ready'}</AppText>
           <AppText variant="caption" muted>{paused ? 'Your temporary reply stays visible only in this open screen.' : 'Untimed · No microphone · No live AI'}</AppText>
         </View>
-        <View style={[styles.modePill, { backgroundColor: colors.glassStrong }]}>
+        <View style={[styles.modePill, { backgroundColor: colors.raised }]}>
           <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>{mode === 'free-talk' ? 'FREE TALK' : 'ROLE-PLAY'}</AppText>
         </View>
       </GlassCard>

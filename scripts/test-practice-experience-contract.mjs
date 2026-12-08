@@ -53,6 +53,10 @@ test('Role-play scenarios preserve application data, stable IDs and contextual d
   assert.match(rolePlay, /fixed example exchange/);
 });
 
+test('Conversation mode badge uses a semantic raised surface for accent-text contrast', () => {
+  assert.match(session, /styles\.modePill, \{ backgroundColor: colors\.raised \}/);
+});
+
 test('Session keeps Buddy turns scripted and learner text temporary', () => {
   assert.match(session, /getPracticeScenarioPreview/);
   assert.match(session, /FIXED SAMPLE PROMPT/);
