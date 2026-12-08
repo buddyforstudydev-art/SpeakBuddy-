@@ -12,6 +12,8 @@ const plan = read('../app/plan.tsx');
 const detail = read('../app/lesson/[lessonId].tsx');
 const player = read('../app/lesson/player/[lessonId].tsx');
 const activityPanel = read('../src/components/LessonActivityPanel.tsx');
+const vocabularyReview = read('../app/words/review.tsx');
+const skillDetail = read('../app/progress/skill/[skillId].tsx');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
 const progress = read('../app/(tabs)/progress.tsx');
 const previewRepository = read('../src/data/demoLearningRepository.ts');
@@ -149,4 +151,29 @@ test('Lesson player supports safe read-only review without moving the saved acti
   assert.match(player, /readOnly={isReviewingPrevious}/);
   assert.match(player, /Return to current activity/);
   assert.ok(player.includes('advanceLessonPreviewActivity(activeSession, activeActivity'), 'review mode must not replace the active attempt transition');
+});
+
+
+test('Vocabulary review exposes temporary recall controls after revealing meaning', () => {
+  assert.match(vocabularyReview, /Reveal meaning and example/);
+  assert.match(vocabularyReview, /I know it/);
+  assert.match(vocabularyReview, /Still learning/);
+  assert.match(vocabularyReview, /FRONT OF CARD/);
+  assert.match(vocabularyReview, /BACK OF CARD/);
+  assert.match(vocabularyReview, /Audio and IPA are not included/);
+  assert.match(vocabularyReview, /TEMPORARY RECALL CHOICES/);
+  assert.match(vocabularyReview, /do not update mastery, coverage, review dates/);
+  assert.match(vocabularyReview, /recallChoices/);
+});
+
+test('Skill detail explains evidence requirements and avoids fabricated metrics', () => {
+  assert.match(skillDetail, /NOT YET MEASURED/);
+  assert.match(skillDetail, /SKILL SCORE/);
+  assert.match(skillDetail, /WEEKLY CHANGE/);
+  assert.match(skillDetail, /MASTERY/);
+  assert.match(skillDetail, /Evidence needed for an insight/);
+  assert.match(skillDetail, /How skill insights work/);
+  assert.match(skillDetail, /Explore this practice area/);
+  assert.match(skillDetail, /does not prove English proficiency/);
+  assert.doesNotMatch(skillDetail, /score\s*[:=]\s*\d+|mastery\s*[:=]\s*\d+%/i);
 });

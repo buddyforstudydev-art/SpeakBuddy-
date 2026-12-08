@@ -16,14 +16,21 @@ import { radius, spacing } from '@/design-system/tokens';
 
 const reviewWords = getSampleVocabularyReviewSet(5);
 
+type RecallChoice = 'still-learning' | 'know-it';
+
 export default function VocabularyReviewScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [index, setIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [finished, setFinished] = useState(false);
+  const [recallChoices, setRecallChoices] = useState<Record<RecallChoice, number>>({
+    'still-learning': 0,
+    'know-it': 0,
+  });
   const word = reviewWords[index];
 
-  function nextWord() {
+  function chooseRecall(choice: RecallChoice) {
+    setRecallChoices((current) => ({ ...current, [choice]: current[choice] + 1 }));
     if (index >= reviewWords.length - 1) {
       setFinished(true);
       return;
@@ -36,6 +43,7 @@ export default function VocabularyReviewScreen() {
     setIndex(0);
     setRevealed(false);
     setFinished(false);
+    setRecallChoices({ 'still-learning': 0, 'know-it': 0 });
   }
 
   if (!reviewWords.length) {
@@ -57,7 +65,7 @@ export default function VocabularyReviewScreen() {
       <Screen>
         <ScreenHeader
           eyebrow="SAMPLE REVIEW FINISHED"
-          title={`You explored ${reviewWords.length} words.`}
+          title={'You explored ' + reviewWords.length + ' words.'}
           description="That completes this short vocabulary preview."
           trailing={
             <View style={[styles.completionIcon, { backgroundColor: colors.glassStrong }]}>
@@ -65,10 +73,32 @@ export default function VocabularyReviewScreen() {
             </View>
           }
         />
+        <GlassCard variant="raised" style={styles.resultCard}>
+          <AppText variant="caption" muted>YOUR TEMPORARY RECALL CHOICES</AppText>
+          <View style={styles.resultRow}>
+            <View style={[styles.resultIcon, { backgroundColor: colors.glassStrong }]}>
+              <Ionicons name="checkmark-circle-outline" size={22} color={colors.success} />
+            </View>
+            <View style={styles.resultCopy}>
+              <AppText variant="h3">I know it</AppText>
+              <AppText variant="caption" muted>{recallChoices['know-it']} sample choices</AppText>
+            </View>
+          </View>
+          <View style={[styles.separator, { backgroundColor: colors.border }]} />
+          <View style={styles.resultRow}>
+            <View style={[styles.resultIcon, { backgroundColor: colors.glassStrong }]}>
+              <Ionicons name="book-outline" size={22} color={colors.warning} />
+            </View>
+            <View style={styles.resultCopy}>
+              <AppText variant="h3">Still learning</AppText>
+              <AppText variant="caption" muted>{recallChoices['still-learning']} sample choices</AppText>
+            </View>
+          </View>
+        </GlassCard>
         <GlassCard variant="soft" style={styles.finishNote}>
           <AppText variant="h3">No learning record was saved</AppText>
           <AppText variant="bodySmall" muted>
-            These are demonstration words. Your choices do not update mastery, coverage, review dates or a spaced-repetition schedule.
+            These are demonstration words. Your recall choices were temporary and do not update mastery, coverage, review dates or a spaced-repetition schedule.
           </AppText>
         </GlassCard>
         <PrimaryButton label="Try the sample again" onPress={restartPreview} />
@@ -78,7 +108,7 @@ export default function VocabularyReviewScreen() {
   }
 
   return (
-    <Screen>
+    <Screen testID="vocabulary-review">
       <PrimaryButton
         size="compact"
         label="Back to Words"
@@ -89,18 +119,18 @@ export default function VocabularyReviewScreen() {
       <ScreenHeader
         eyebrow="VOCABULARY · SAMPLE REVIEW"
         title="Build your everyday word bank."
-        description="Look at each word, reveal its meaning and read the example in context."
+        description="Recall the word first, reveal its meaning, then choose how familiar it feels."
       />
       <GlassCard variant="soft" style={styles.finishNote}>
         <AppText variant="caption" muted>PREVIEW ONLY</AppText>
         <AppText variant="bodySmall" muted>
-          Five demonstration words, not the Core-3000 catalogue. Nothing is saved or scheduled for later.
+          Five demonstration words, not the Core-3000 catalogue. Your choices are temporary and are not scheduled for later.
         </AppText>
       </GlassCard>
 
       <ProgressBar
         value={((index + 1) / reviewWords.length) * 100}
-        label={`Sample word ${index + 1} of ${reviewWords.length}`}
+        label={'Sample word ' + (index + 1) + ' of ' + reviewWords.length}
         showValue={false}
       />
 
@@ -109,18 +139,25 @@ export default function VocabularyReviewScreen() {
           <View style={[styles.wordIcon, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="book-outline" size={22} color={colors.violet} />
           </View>
-          <AppText variant="caption" muted>WORD {index + 1}</AppText>
+          <View style={styles.wordMeta}>
+            <AppText variant="caption" muted>{'WORD ' + (index + 1) + ' OF ' + reviewWords.length}</AppText>
+            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>{revealed ? 'BACK OF CARD' : 'FRONT OF CARD'}</AppText>
+          </View>
         </View>
-        <AppText variant="display">{word.word}</AppText>
+        <AppText variant="h1" style={styles.wordTitle}>{word.word}</AppText>
         <AppText variant="bodySmall" muted>{word.partOfSpeech}</AppText>
+        <View style={[styles.audioNote, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="volume-mute-outline" size={18} color={colors.tertiary} />
+          <AppText variant="caption" muted>Audio and IPA are not included with these sample words.</AppText>
+        </View>
 
         {revealed ? (
           <View style={styles.reveal}>
             <View style={[styles.separator, { backgroundColor: colors.border }]} />
             <AppText variant="caption" muted>MEANING</AppText>
             <AppText variant="bodyLarge">{word.meaning}</AppText>
-            <AppText variant="caption" muted>EXAMPLE</AppText>
-            <AppText>{word.example}</AppText>
+            <AppText variant="caption" muted>EASY EXAMPLE</AppText>
+            <AppText variant="h3">“{word.example}”</AppText>
             <View style={[styles.hint, { backgroundColor: colors.glassStrong }]}>
               <Ionicons name="bulb-outline" size={18} color={colors.gold} />
               <View style={styles.hintCopy}>
@@ -137,13 +174,14 @@ export default function VocabularyReviewScreen() {
         {!revealed ? (
           <PrimaryButton label="Reveal meaning and example" onPress={() => setRevealed(true)} />
         ) : (
-          <PrimaryButton
-            label={index === reviewWords.length - 1 ? 'Finish sample review' : 'Next sample word'}
-            onPress={nextWord}
-          />
+          <>
+            <AppText variant="bodyLarge" style={styles.choicePrompt}>How familiar does this word feel?</AppText>
+            <PrimaryButton label="I know it" onPress={() => chooseRecall('know-it')} />
+            <PrimaryButton label="Still learning" variant="secondary" onPress={() => chooseRecall('still-learning')} />
+          </>
         )}
         <AppText variant="caption" muted style={styles.disclaimer}>
-          The preview keeps your place only while this screen remains open.
+          Your recall choice only guides this temporary preview. Nothing is saved or scheduled.
         </AppText>
       </View>
     </Screen>
@@ -153,13 +191,21 @@ export default function VocabularyReviewScreen() {
 const styles = StyleSheet.create({
   finishNote: { gap: spacing.xs },
   completionIcon: { width: 56, height: 56, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  wordCard: { gap: spacing.md },
-  wordTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  resultCard: { gap: spacing.md },
+  resultRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  resultIcon: { width: 42, height: 42, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  resultCopy: { flex: 1, gap: 2 },
+  wordCard: { gap: spacing.md, padding: spacing.xl },
+  wordTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   wordIcon: { width: 44, height: 44, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  wordMeta: { gap: 2 },
+  wordTitle: { textAlign: 'center' },
+  audioNote: { borderRadius: radius.md, padding: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   reveal: { gap: spacing.md },
   separator: { height: StyleSheet.hairlineWidth },
   hint: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, padding: spacing.md, borderRadius: radius.md },
   hintCopy: { flex: 1 },
   actions: { gap: spacing.sm },
+  choicePrompt: { textAlign: 'center' },
   disclaimer: { textAlign: 'center' },
 });
