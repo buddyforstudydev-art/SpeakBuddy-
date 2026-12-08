@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Platform, Pressable, ScrollView, StyleSheet, View, type ViewProps } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -13,6 +13,10 @@ type Props = PropsWithChildren<{
   description?: string;
   onClose: () => void;
 }>;
+
+const modalAccessibilityProps: Partial<ViewProps> = Platform.OS === 'web'
+  ? ({ role: 'dialog', 'aria-modal': true } as unknown as Partial<ViewProps>)
+  : { accessibilityViewIsModal: true };
 
 export function AppBottomSheet({
   visible,
@@ -40,9 +44,8 @@ export function AppBottomSheet({
           onPress={onClose}
         />
         <View
-          accessibilityRole="dialog"
+          {...modalAccessibilityProps}
           accessibilityLabel={title}
-          accessibilityViewIsModal
           style={[
             styles.sheet,
             {
