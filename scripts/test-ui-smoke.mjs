@@ -449,6 +449,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       { path: '/practice/pronunciation', name: 'Pronunciation readiness' },
       { path: '/practice/debate', name: 'Phase 2 Debate UI preview' },
       { path: '/practice/group-discussion', name: 'Phase 2 Group Discussion UI preview' },
+      { path: '/words', name: 'Vocabulary catalogue' },
       { path: '/word/introduce', name: 'Word detail' },
       { path: '/words/review', name: 'Vocabulary review' },
       { path: '/progress/skill/speaking', name: 'Skill detail' },
@@ -712,6 +713,35 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'You explored Free Talk.', exact: true }).waitFor();
       }
 
+      if (route.path === '/words') {
+        await page.getByRole('heading', { name: 'Words for everyday conversations.', exact: true }).waitFor();
+        await page.getByText('SAMPLE WORD BANK', { exact: true }).waitFor();
+        const filters = page.getByRole('radio');
+        assert.equal(await filters.count(), 4, 'the sample catalogue should expose four part-of-speech filters');
+        await page.getByRole('radio', { name: 'Verbs', exact: true }).click();
+        await page.getByText('5 sample words', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'vocabulary verb filter at 390px');
+        await assertAccessible(page, 'vocabulary verb filter at 390px');
+
+        await page.getByRole('radio', { name: 'Adjectives', exact: true }).click();
+        await page.getByText('2 sample words', { exact: true }).waitFor();
+        await page.getByRole('radio', { name: 'All words', exact: true }).click();
+
+        const search = page.getByRole('textbox', { name: 'Search sample vocabulary' });
+        await search.fill('confident');
+        await page.getByText('1 sample word', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Open word confident', exact: true }).waitFor();
+        await search.fill('no-such-sample-term');
+        await page.getByRole('heading', { name: 'No matching sample words', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Clear search and filters', exact: true }).click();
+        await page.getByText('8 sample words', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'vocabulary catalogue at 390px');
+        await assertAccessible(page, 'vocabulary catalogue at 390px');
+
+        await page.getByRole('button', { name: 'Start sample review', exact: true }).click();
+        await page.getByRole('heading', { name: 'Build your everyday word bank.', exact: true }).waitFor();
+      }
+
       if (route.path === '/word/introduce') {
         await page.getByRole('heading', { name: 'introduce', exact: true }).first().waitFor();
         await page.getByText('MEANING', { exact: true }).waitFor();
@@ -721,30 +751,66 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Pronunciation audio is not available', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('No fabricated playback', { exact: true }).waitFor();
-        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'word pronunciation info sheet at 390px');
         await assertAccessible(page, 'word pronunciation info sheet at 390px');
         await page.getByRole('button', { name: 'Understood', exact: true }).click();
-        await page.getByRole('button', { name: 'Review sample words', exact: true }).waitFor();
+
+        await page.getByRole('button', { name: 'Review this word', exact: true }).click();
+        await page.getByRole('heading', { name: 'Practise one word at a time.', exact: true }).waitFor();
+        await page.getByText('WORD 1 OF 1', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByRole('button', { name: 'Getting there', exact: true }).click();
+        await page.getByRole('heading', { name: 'You are building familiarity', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'View review summary', exact: true }).click();
+        await page.getByRole('heading', { name: 'You explored 1 word.', exact: true }).waitFor();
+        await page.getByText('No learning record was saved', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'single-word review summary at 390px');
+        await assertAccessible(page, 'single-word review summary at 390px');
       }
 
       if (route.path === '/words/review') {
         await page.getByRole('heading', { name: 'Build your everyday word bank.', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'View sample review queue', exact: true }).click();
+        await page.getByRole('heading', { name: 'Sample review queue', exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
+        await page.getByText('Current word', { exact: true }).waitFor();
+        await page.getByText('Upcoming in this preview', { exact: true }).first().waitFor();
+        await assertNoHorizontalOverflow(page, 'sample review queue sheet at 390px');
+        await assertAccessible(page, 'sample review queue sheet at 390px');
+        await page.getByRole('button', { name: 'Return to review', exact: true }).click();
+
+        await page.getByRole('button', { name: 'Exit sample vocabulary review', exact: true }).click();
+        await page.getByRole('heading', { name: 'Leave this sample review?', exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
+        await page.getByRole('button', { name: 'Keep reviewing', exact: true }).click();
+
         await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
         await page.getByText('MEANING', { exact: true }).waitFor();
-        await page.getByRole('button', { name: 'Still learning', exact: true }).click();
-        await page.getByRole('heading', { name: 'Build your everyday word bank.', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Review again', exact: true }).click();
+        await page.getByRole('heading', { name: 'Let’s revisit this word', exact: true }).waitFor();
+        await page.getByText('temporary preview session', { exact: false }).waitFor();
+        await page.getByRole('button', { name: 'Next sample word', exact: true }).click();
+
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByRole('button', { name: 'Getting there', exact: true }).click();
+        await page.getByRole('heading', { name: 'You are building familiarity', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next sample word', exact: true }).click();
+
         await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
         await page.getByRole('button', { name: 'I know it', exact: true }).click();
+        await page.getByRole('button', { name: 'Next sample word', exact: true }).click();
+
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByRole('button', { name: 'Review again', exact: true }).click();
+        await page.getByRole('button', { name: 'Next sample word', exact: true }).click();
+
         await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
         await page.getByRole('button', { name: 'I know it', exact: true }).click();
-        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
-        await page.getByRole('button', { name: 'Still learning', exact: true }).click();
-        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
-        await page.getByRole('button', { name: 'I know it', exact: true }).click();
+        await page.getByRole('button', { name: 'View review summary', exact: true }).click();
+
         await page.getByRole('heading', { name: 'You explored 5 words.', exact: true }).waitFor();
         await page.getByText('2 sample choices', { exact: true }).waitFor();
-        await page.getByText('3 sample choices', { exact: true }).waitFor();
+        await page.getByText('1 sample choices', { exact: true }).waitFor();
         await page.getByText('No learning record was saved', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'vocabulary review summary at 390px');
         await assertAccessible(page, 'vocabulary review summary at 390px');
