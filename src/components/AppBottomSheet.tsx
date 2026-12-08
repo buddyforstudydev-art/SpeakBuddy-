@@ -46,7 +46,7 @@ export function AppBottomSheet({
       <View
         style={styles.root}
         accessible
-        accessibilityRole="dialog"
+        role="dialog"
         accessibilityLabel={title}
       >
         <Pressable
