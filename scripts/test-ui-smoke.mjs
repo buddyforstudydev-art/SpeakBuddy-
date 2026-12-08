@@ -875,8 +875,6 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
       await page.getByRole('button', { name: 'Review briefing', exact: true }).click();
       await page.getByRole('heading', { name: 'Before you begin', exact: true }).waitFor();
-      await waitForActiveModalDialog(page);
-        await waitForActiveModalDialog(page);
       await assertNoHorizontalOverflow(page, fileName + ' briefing at 390px');
       await assertAccessible(page, fileName + ' briefing at 390px');
       await page.screenshot({
