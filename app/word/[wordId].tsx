@@ -82,6 +82,42 @@ export default function WordDetailScreen() {
         </GlassCard>
       </View>
 
+      <View style={styles.section}>
+        <AppText variant="caption" muted>RELATED WORD FORMS</AppText>
+        <GlassCard style={styles.contentCard}>
+          {entry.relatedForms.map((form) => (
+            <View key={form} style={styles.detailListRow}>
+              <View style={[styles.listDot, { backgroundColor: colors.violet }]} />
+              <AppText variant="bodySmall">{form}</AppText>
+            </View>
+          ))}
+        </GlassCard>
+      </View>
+
+      <View style={styles.section}>
+        <AppText variant="caption" muted>USEFUL PHRASES</AppText>
+        <GlassCard style={styles.contentCard}>
+          {entry.usefulPhrases.map((phrase) => (
+            <View key={phrase} style={styles.detailListRow}>
+              <View style={[styles.listDot, { backgroundColor: colors.gold }]} />
+              <AppText variant="bodySmall">{phrase}</AppText>
+            </View>
+          ))}
+        </GlassCard>
+      </View>
+
+      <GlassCard variant="soft" style={styles.languageCard}>
+        <View style={styles.hintHeading}>
+          <Ionicons name="language-outline" size={20} color={colors.info} />
+          <AppText variant="h3">Hindi learning help</AppText>
+        </View>
+        {entry.hindiExplanation === null ? (
+          <AppText variant="bodySmall" muted>
+            A reviewed Hindi explanation is not available for this sample word. The English meaning above is available; no unreviewed translation is shown.
+          </AppText>
+        ) : null}
+      </GlassCard>
+
       <GlassCard variant="soft" style={styles.hintCard}>
         <View style={styles.hintHeading}>
           <Ionicons name="bulb-outline" size={20} color={colors.gold} />
@@ -151,6 +187,9 @@ const styles = StyleSheet.create({
   contentCard: { gap: spacing.md },
   exampleCard: { flexDirection: 'row', alignItems: 'stretch', gap: spacing.md },
   exampleAccent: { width: 3, borderRadius: radius.pill },
+  detailListRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  listDot: { width: 6, height: 6, borderRadius: radius.pill },
+  languageCard: { gap: spacing.sm },
   hintCard: { gap: spacing.sm },
   hintHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   practiceCard: { gap: spacing.md },
