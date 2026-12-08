@@ -783,16 +783,42 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Everyday conversation', exact: true }).waitFor();
         assert.equal(await page.getByRole('button', { name: 'Play listening audio', exact: true }).isDisabled(), true);
         assert.equal(await page.getByRole('button', { name: 'Replay ten seconds', exact: true }).isDisabled(), true);
+
+        await page.getByRole('button', { name: 'Show transcript', exact: true }).click();
+        await page.getByRole('heading', { name: 'Transcript is not available', exact: true }).waitFor();
+        await page.getByText('No verified transcript is installed', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'listening transcript-unavailable sheet at 390px');
+        await assertAccessible(page, 'listening transcript-unavailable sheet at 390px');
+        await page.getByRole('button', { name: 'Close transcript information', exact: true }).click();
+
+        await page.getByRole('radio', { name: '0.75×', exact: true }).click();
+        assert.equal(await page.getByRole('radio', { checked: true }).count(), 1, 'listening preview speed must be mutually exclusive');
+        await page.getByText('Selected preview speed: 0.75×.', { exact: true }).waitFor();
+
         await page.getByRole('button', { name: 'Preview player control states', exact: true }).click();
         await page.getByRole('heading', { name: 'Listening player states', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Next player state', exact: true }).click();
         await page.getByRole('heading', { name: 'Playing state', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next player state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Paused state', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next player state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Interrupted playback', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next player state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Transcript unavailable', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next player state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Playback finished', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next player state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Audio file missing', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'listening missing-audio walkthrough state at 390px');
+        await assertAccessible(page, 'listening missing-audio walkthrough state at 390px');
+        await page.getByRole('button', { name: 'Restart player walkthrough', exact: true }).click();
+        await page.getByRole('heading', { name: 'Preparing player', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Close walkthrough', exact: true }).click();
+
         await page.getByRole('button', { name: 'Why is it unavailable?', exact: true }).click();
         await page.getByRole('heading', { name: 'Listening is not ready yet', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('What is needed?', { exact: true }).waitFor();
-        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'listening readiness bottom sheet at 390px');
         await assertAccessible(page, 'listening readiness bottom sheet at 390px');
         await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
@@ -800,18 +826,57 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
       if (route.path === '/practice/pronunciation') {
         await page.getByText('PHRASE TO PRACTISE', { exact: true }).waitFor();
-        await page.getByText('Word-level clarity', { exact: true }).waitFor();
+        await page.getByText('Word-level feedback preview', { exact: true }).waitFor();
+        await page.getByText('EXPECTED WORD 1', { exact: true }).waitFor();
+        await page.getByText('RECOGNIZED WORD', { exact: true }).first().waitFor();
+        await page.getByText('Confidence unavailable', { exact: true }).first().waitFor();
         assert.equal(await page.getByRole('button', { name: 'Start speaking', exact: true }).isDisabled(), true);
+
         await page.getByRole('button', { name: 'Preview speaking states', exact: true }).click();
         await page.getByRole('heading', { name: 'Speaking attempt states', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Next speaking state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Permission denied', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Preview permission granted', exact: true }).click();
+        await page.getByRole('heading', { name: 'Permission granted', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next speaking state', exact: true }).click();
         await page.getByRole('heading', { name: 'Ready to begin', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next speaking state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Listening state', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next speaking state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Endpointing', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next speaking state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Transcription complete', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next speaking state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Recognition unclear', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Retry this phrase', exact: true }).click();
+        await page.getByRole('heading', { name: 'Listening state', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'pronunciation retry state at 390px');
+        await assertAccessible(page, 'pronunciation retry state at 390px');
         await page.getByRole('button', { name: 'Close walkthrough', exact: true }).click();
+
+        await page.getByRole('button', { name: 'Preview word-level feedback states', exact: true }).click();
+        await page.getByRole('heading', { name: 'Word-level feedback states', exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
+        await page.getByText('Awaiting speech evidence', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next feedback state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Understood clearly', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next feedback state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Try this word again', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next feedback state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Recognition was unclear', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next feedback state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Accepted pronunciation variant', exact: true }).waitFor();
+        await page.getByText('teacher-reviewed, versioned variant list', { exact: false }).waitFor();
+        await page.getByRole('button', { name: 'Next feedback state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Practise this phrase', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'pronunciation accepted-variant feedback state at 390px');
+        await assertAccessible(page, 'pronunciation accepted-variant feedback state at 390px');
+        await page.getByRole('button', { name: 'Close feedback walkthrough', exact: true }).click();
+
         await page.getByRole('button', { name: 'How feedback works', exact: true }).click();
         await page.getByRole('heading', { name: 'How pronunciation feedback works', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('Approved word recognition', { exact: true }).waitFor();
-        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'pronunciation guide bottom sheet at 390px');
         await assertAccessible(page, 'pronunciation guide bottom sheet at 390px');
         await page.getByRole('button', { name: 'Understood', exact: true }).click();
@@ -898,7 +963,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
 
       if (route.path === '/practice/grammar') {
-        const options = page.getByRole('radio');
+        let options = page.getByRole('radio');
         assert.equal(await options.count(), 3, 'Grammar preview should expose three answer radios');
         assert.deepEqual(
           await Promise.all([0, 1, 2].map((index) => options.nth(index).getAttribute('aria-checked'))),
@@ -906,18 +971,43 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
           'Grammar answer radios should start with no option selected',
         );
 
-        await options.nth(1).click();
+        await options.nth(0).click();
+        assert.equal(await page.getByRole('radio', { checked: true }).count(), 1, 'Grammar selection must remain mutually exclusive');
+        await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
+        await page.getByText('Review the grammar pattern and try once more.', { exact: true }).waitFor();
+        assert.equal(await page.getByText('Sample answer:', { exact: false }).count(), 0, 'an incorrect grammar response must not immediately reveal the accepted answer');
+        await assertNoHorizontalOverflow(page, 'grammar retry state at 390px');
+        await assertAccessible(page, 'grammar retry state at 390px');
+        await page.getByRole('button', { name: 'Try this question again', exact: true }).click();
 
+        options = page.getByRole('radio');
         assert.deepEqual(
           await Promise.all([0, 1, 2].map((index) => options.nth(index).getAttribute('aria-checked'))),
-          ['false', 'true', 'false'],
-          'Selecting one Grammar answer should expose exactly one checked radio',
+          ['false', 'false', 'false'],
+          'Retrying a grammar question should clear its temporary selection',
         );
-        assert.equal(
-          await page.getByRole('radio', { checked: true }).count(),
-          1,
-          'Grammar selection must remain mutually exclusive',
-        );
+        await options.nth(1).click();
+        await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
+        await page.getByText('That completes the sample sentence.', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next sample question', exact: true }).click();
+
+        options = page.getByRole('radio');
+        await options.nth(0).click();
+        await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
+        await page.getByRole('button', { name: 'Try this question again', exact: true }).click();
+        options = page.getByRole('radio');
+        await options.nth(1).click();
+        await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
+        await page.getByRole('button', { name: 'Next sample question', exact: true }).click();
+
+        options = page.getByRole('radio');
+        await options.nth(0).click();
+        await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
+        await page.getByRole('button', { name: 'View preview summary', exact: true }).click();
+        await page.getByRole('heading', { name: 'You explored the sample questions.', exact: true }).waitFor();
+        await page.getByText('No grammar result was recorded', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'grammar preview completion at 390px');
+        await assertAccessible(page, 'grammar preview completion at 390px');
       }
     }
 
