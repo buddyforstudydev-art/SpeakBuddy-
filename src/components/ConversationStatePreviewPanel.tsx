@@ -196,7 +196,7 @@ export function ConversationStatePreviewPanel({ sampleCaption }: Props) {
 
 const styles = StyleSheet.create({
   container: { gap: spacing.md },
-  card: { gap: spacing.md, padding: spacing.lg },
+  card: { gap: spacing.md, padding: spacing.card },
   header: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   stateIcon: { width: 42, height: 42, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   headerCopy: { flex: 1, gap: 2 },
