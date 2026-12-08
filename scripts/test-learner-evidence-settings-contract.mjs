@@ -32,7 +32,8 @@ test('Word detail uses the application facade and does not imply unavailable aud
   assert.match(wordDetail, /MEANING/);
   assert.match(wordDetail, /EXAMPLE/);
   assert.match(wordDetail, /learningHint/);
-  assert.match(wordDetail, /spaced-review scheduling/);
+  assert.match(wordDetail, /review choice is temporary/);
+  assert.match(wordDetail, /does not change a real learning schedule/);
   assert.doesNotMatch(wordDetail, /playAudio|startRecording|pronunciationScore/i);
 });
 
@@ -58,8 +59,9 @@ test('Skill detail keeps the insufficient-evidence state and avoids estimated sc
   assert.match(skillDetail, /getSkillEvidenceStatusPreview/);
   assert.match(skillDetail, /ScreenHeader/);
   assert.match(skillDetail, /NOT YET MEASURED/);
-  assert.match(skillDetail, /There is not enough evidence yet/);
-  assert.match(skillDetail, /No percentage or proficiency level is estimated/);
+  assert.match(skillDetail, /insight is not ready yet/);
+  assert.match(skillDetail, /No skill percentage, level or mastery estimate has been calculated/);
+  assert.match(skillDetail, /NOT YET MEASURED/);
 });
 
 test('Me and Profile read the local learner profile and remain read-only', () => {
