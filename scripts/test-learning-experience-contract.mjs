@@ -276,6 +276,10 @@ test('Pack Manager presents release metadata gaps and a complete demo-only trans
     'verifying', 'installing', 'Simulate integrity failure', 'Retry demo attempt',
     'Confirm cancellation', 'Keep transfer', 'cancelled',
     'Confirming would delete temporary transfer data',
+    'offline', 'Simulate offline', 'Simulate connection restored',
+    'Preview pack removal', 'Remove downloaded pack?', 'Confirm sample removal',
+    'Keep this pack', 'Example optional speech pack', 'Sample pack removed · demo',
+    'No actual pack or file was removed',
   ]) {
     assert.ok(packManager.includes(token), 'missing Pack Manager requirement: ' + token);
   }

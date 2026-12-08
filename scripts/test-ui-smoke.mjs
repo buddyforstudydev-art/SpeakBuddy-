@@ -1054,6 +1054,12 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Queued', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Continue to preflight', exact: true }).click();
         await page.getByRole('heading', { name: 'Preparing', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Simulate offline', exact: true }).click();
+        await page.getByRole('heading', { name: 'Offline · demo', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'pack offline recovery demo at 390px');
+        await assertAccessible(page, 'pack offline recovery demo at 390px');
+        await page.getByRole('button', { name: 'Simulate connection restored', exact: true }).click();
+        await page.getByRole('heading', { name: 'Preparing', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Simulate low storage', exact: true }).click();
         await page.getByRole('heading', { name: 'Not enough storage', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Preview storage cleared', exact: true }).click();
@@ -1093,6 +1099,22 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Cancelled · demo', exact: true }).waitFor();
         await assertAccessible(page, 'pack cancellation demo at 390px');
         await page.getByRole('button', { name: 'Close walkthrough', exact: true }).click();
+
+        await page.getByRole('button', { name: 'Preview pack removal', exact: true }).click();
+        await page.getByRole('heading', { name: 'Remove downloaded pack?', exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
+        await page.getByText('Example optional speech pack', { exact: true }).waitFor();
+        await page.getByText('This is a hypothetical catalogue example, not a pack installed on this device. Confirming changes only this preview.', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'pack removal confirmation at 390px');
+        await assertAccessible(page, 'pack removal confirmation at 390px');
+        await page.getByRole('button', { name: 'Keep this pack', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview pack removal', exact: true }).click();
+        await page.getByRole('button', { name: 'Confirm sample removal', exact: true }).click();
+        await page.getByRole('heading', { name: 'Sample pack removed · demo', exact: true }).waitFor();
+        await page.getByText('No actual pack or file was removed. Learner progress, lesson history and profile settings remain unchanged.', { exact: true }).waitFor();
+        await assertAccessible(page, 'pack removal result at 390px');
+        await page.getByRole('button', { name: 'Close removal preview', exact: true }).click();
+
         await page.getByRole('button', { name: 'View details for Demonstration content', exact: true }).click();
         await page.getByRole('heading', { name: 'Demonstration content', exact: true }).last().waitFor();
         await waitForActiveModalDialog(page);

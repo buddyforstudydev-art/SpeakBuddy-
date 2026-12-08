@@ -123,8 +123,8 @@ test('All four routes provide an accessible route back into the learner journey'
   assert.match(packs, /Return to Settings/);
 });
 
-test('Pack manager transfer walkthrough exposes the guarded demo state machine without file or network operations', () => {
-  for (const state of ['Queued', 'Preparing', 'Downloading', 'Verifying', 'Ready to use']) {
+test('Pack manager transfer walkthrough exposes offline recovery and guarded demo states without file or network operations', () => {
+  for (const state of ['Queued', 'Preparing', 'Offline · demo', 'Downloading', 'Verifying', 'Ready to use']) {
     assert.ok(packs.includes("title: '" + state + "'"), 'missing pack transfer preview state: ' + state);
   }
   for (const transition of [
@@ -133,6 +133,9 @@ test('Pack manager transfer walkthrough exposes the guarded demo state machine w
     'Simulate low storage', 'Pause demo transfer', 'Resume demo transfer',
     'Continue to verification', 'Pass integrity preview', 'Simulate integrity failure',
     'Retry demo attempt', 'Confirm cancellation', 'Keep transfer', 'Restart walkthrough',
+    'Simulate offline', 'Simulate connection restored',
+    'Preview pack removal', 'Remove downloaded pack?', 'Confirm sample removal',
+    'Keep this pack', 'Example optional speech pack', 'Sample pack removed · demo',
   ]) {
     assert.ok(packs.includes(transition), 'missing guarded Pack Manager transition: ' + transition);
   }

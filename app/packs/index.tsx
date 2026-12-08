@@ -39,12 +39,15 @@ function getPackIcon(pack: LearnerPackAvailability): keyof typeof Ionicons.glyph
 }
 
 type TransferDemoState =
-  | 'queued' | 'preparing' | 'metered-confirmation' | 'waiting-for-wifi' | 'insufficient-storage'
+  | 'queued' | 'preparing' | 'offline' | 'metered-confirmation' | 'waiting-for-wifi' | 'insufficient-storage'
   | 'downloading' | 'paused' | 'verifying' | 'installing' | 'installed' | 'failed' | 'cancelling' | 'cancelled';
+
+type RemovalDemoState = 'confirming' | 'removed';
 
 const transferDemoStates: Record<TransferDemoState, { title: string; description: string; icon: keyof typeof Ionicons.glyphMap }> = {
   queued: { title: 'Queued', description: 'A learner-started request waits in the single-transfer queue. No pack file is being changed.', icon: 'time-outline' },
   preparing: { title: 'Preparing', description: 'A real app would check the signed manifest, app compatibility, dependencies and available storage before transfer.', icon: 'construct-outline' },
+  offline: { title: 'Offline · demo', description: 'This scripted state represents a missing connection. The app does not inspect connectivity or start a network request.', icon: 'wifi-outline' },
   'metered-confirmation': { title: 'Mobile-data confirmation', description: 'Mobile data is off by default. This choice applies to one transfer only and does not change a global setting.', icon: 'phone-portrait-outline' },
   'waiting-for-wifi': { title: 'Waiting for Wi-Fi', description: 'The default unmetered-network requirement is not met. A real transfer remains queued until Wi-Fi is available.', icon: 'wifi-outline' },
   'insufficient-storage': { title: 'Not enough storage', description: 'This is a scripted low-storage example. Device storage is not queried and no files are written.', icon: 'alert-circle-outline' },
@@ -65,6 +68,8 @@ export default function PackManagerScreen() {
   const [selectedPack, setSelectedPack] = useState<LearnerPackAvailability | null>(null);
   const [transferPreviewOpen, setTransferPreviewOpen] = useState(false);
   const [transferDemoState, setTransferDemoState] = useState<TransferDemoState>('queued');
+  const [removalPreviewOpen, setRemovalPreviewOpen] = useState(false);
+  const [removalDemoState, setRemovalDemoState] = useState<RemovalDemoState>('confirming');
   const [cancelReturnState, setCancelReturnState] = useState<TransferDemoState>('paused');
 
   const openTransferPreview = () => {
@@ -74,6 +79,10 @@ export default function PackManagerScreen() {
   const requestTransferCancel = () => {
     setCancelReturnState(transferDemoState);
     setTransferDemoState('cancelling');
+  };
+  const openRemovalPreview = () => {
+    setRemovalDemoState('confirming');
+    setRemovalPreviewOpen(true);
   };
 
   const visiblePacks = useMemo(() => {
@@ -211,6 +220,22 @@ export default function PackManagerScreen() {
         <PrimaryButton label="Preview transfer states" variant="secondary" onPress={openTransferPreview} />
       </GlassCard>
 
+      <GlassCard variant="soft" style={styles.transferPreviewCard}>
+        <View style={styles.transferPreviewHeading}>
+          <View style={[styles.packIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="trash-outline" size={22} color={colors.violet} />
+          </View>
+          <View style={styles.flex}>
+            <AppText variant="h3">Pack removal walkthrough</AppText>
+            <AppText variant="caption" muted>VISUAL DEMO · NO PACK IS INSTALLED OR REMOVED</AppText>
+          </View>
+        </View>
+        <AppText variant="bodySmall" muted>
+          Preview the confirmation and result for a hypothetical installed pack. This fixture is not an installed item on your device; learner progress and history remain separate.
+        </AppText>
+        <PrimaryButton label="Preview pack removal" variant="secondary" onPress={openRemovalPreview} />
+      </GlassCard>
+
       <GlassCard style={styles.releaseCard}>
         <AppText variant="h3">Before a pack can be released</AppText>
         {[
@@ -311,6 +336,16 @@ export default function PackManagerScreen() {
             <PrimaryButton label="Continue on Wi-Fi" onPress={() => setTransferDemoState('downloading')} />
             <PrimaryButton variant="secondary" label="Use mobile data" onPress={() => setTransferDemoState('metered-confirmation')} />
             <PrimaryButton variant="secondary" label="Simulate low storage" onPress={() => setTransferDemoState('insufficient-storage')} />
+            <PrimaryButton variant="secondary" label="Simulate offline" onPress={() => setTransferDemoState('offline')} />
+          </>
+        ) : null}
+        {transferDemoState === 'offline' ? (
+          <>
+            <GlassCard variant="soft" style={styles.detailCard}>
+              <AppText variant="h3">Connection unavailable</AppText>
+              <AppText variant="bodySmall" muted>This is a demonstration state only. Restore connectivity on your device outside this preview, then use the action below to continue the walkthrough.</AppText>
+            </GlassCard>
+            <PrimaryButton label="Simulate connection restored" onPress={() => setTransferDemoState('preparing')} />
           </>
         ) : null}
         {transferDemoState === 'metered-confirmation' ? (
@@ -365,6 +400,39 @@ export default function PackManagerScreen() {
         ) : null}
         {transferDemoState === 'cancelled' ? <PrimaryButton label="Restart walkthrough" onPress={() => setTransferDemoState('queued')} /> : null}
         <PrimaryButton variant="secondary" label="Close walkthrough" onPress={() => setTransferPreviewOpen(false)} />
+      </AppBottomSheet>
+
+      <AppBottomSheet
+        visible={removalPreviewOpen}
+        title="Remove downloaded pack?"
+        description="Interactive removal confirmation · demo only"
+        onClose={() => setRemovalPreviewOpen(false)}
+      >
+        <View style={[styles.demoOnlyTag, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="eye-outline" size={14} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>VISUAL DEMO ONLY · NO FILES CHANGED</AppText>
+        </View>
+        {removalDemoState === 'confirming' ? (
+          <>
+            <GlassCard variant="raised" style={styles.detailCard}>
+              <AppText variant="caption" muted>ILLUSTRATIVE INSTALLED-PACK FIXTURE</AppText>
+              <AppText variant="h3">Example optional speech pack</AppText>
+              <AppText variant="bodySmall" muted>This is a hypothetical catalogue example, not a pack installed on this device. Confirming changes only this preview.</AppText>
+              <AppText variant="bodySmall" muted>Removing a real content or model pack must not delete learner progress, lesson history or profile settings.</AppText>
+            </GlassCard>
+            <PrimaryButton label="Confirm sample removal" onPress={() => setRemovalDemoState('removed')} />
+            <PrimaryButton variant="secondary" label="Keep this pack" onPress={() => setRemovalPreviewOpen(false)} />
+          </>
+        ) : (
+          <>
+            <GlassCard variant="raised" style={styles.detailCard}>
+              <AppText variant="h3">Sample pack removed · demo</AppText>
+              <AppText variant="bodySmall" muted>No actual pack or file was removed. Learner progress, lesson history and profile settings remain unchanged.</AppText>
+            </GlassCard>
+            <PrimaryButton label="Restart removal preview" onPress={() => setRemovalDemoState('confirming')} />
+            <PrimaryButton variant="secondary" label="Close removal preview" onPress={() => setRemovalPreviewOpen(false)} />
+          </>
+        )}
       </AppBottomSheet>
       <PrimaryButton label="Return to Settings" variant="secondary" onPress={() => router.replace('/settings')} />
     </Screen>
