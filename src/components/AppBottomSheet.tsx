@@ -37,18 +37,15 @@ export function AppBottomSheet({
 
   return (
     <Modal
+      role="dialog"
+      accessibilityLabel={title}
       visible={visible}
       transparent
       animationType="slide"
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View
-        style={styles.root}
-        accessible
-        role="dialog"
-        accessibilityLabel={title}
-      >
+      <View style={styles.root>
         <Pressable
           style={StyleSheet.absoluteFill}
           accessibilityRole="button"
