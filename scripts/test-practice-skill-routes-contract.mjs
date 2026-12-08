@@ -7,6 +7,8 @@ function read(path) {
 }
 
 const grammar = read('../app/practice/grammar.tsx');
+const freeTalk = read('../app/practice/free-talk.tsx');
+const rolePlay = read('../app/practice/role-play.tsx');
 const listening = read('../app/practice/listening.tsx');
 const pronunciation = read('../app/practice/pronunciation.tsx');
 const packs = read('../app/packs/index.tsx');
