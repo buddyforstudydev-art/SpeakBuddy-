@@ -607,7 +607,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         assert.equal(await page.getByRole('button', { name: 'Preview scenario: Order a drink', exact: true }).count(), 0);
         await page.getByRole('button', { name: 'Preview scenario: Introduce yourself', exact: true }).click();
         await page.getByRole('heading', { name: 'Introduce yourself', exact: true }).last().waitFor();
-        await page.getByText('Meeting someone new at college', { exact: true }).waitFor();
+        await page.getByText('Meeting someone new at college', { exact: true }).last().waitFor();
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'role-play scenario details sheet at 390px');
         await assertAccessible(page, 'role-play scenario details sheet at 390px');

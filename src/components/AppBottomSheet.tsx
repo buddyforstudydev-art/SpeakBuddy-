@@ -40,6 +40,8 @@ export function AppBottomSheet({
           onPress={onClose}
         />
         <View
+          accessibilityRole="dialog"
+          accessibilityLabel={title}
           accessibilityViewIsModal
           style={[
             styles.sheet,
