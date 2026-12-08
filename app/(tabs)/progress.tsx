@@ -386,6 +386,7 @@ export default function ProgressScreen() {
       </AppText>
 
       <PrimaryButton label="Explore a sample lesson" onPress={() => router.push('/lesson/intro-basics')} />
+      <PrimaryButton label="Open weekly review" variant="secondary" onPress={() => router.push('/weekly-review')} />
       <PrimaryButton label="Open Practice" variant="secondary" onPress={() => router.navigate('/(tabs)/practice')} />
     </Screen>
   );
