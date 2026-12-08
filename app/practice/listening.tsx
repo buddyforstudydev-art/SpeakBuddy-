@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/AppText';
 import { AppBottomSheet } from '@/components/AppBottomSheet';
+import { AppBottomSheet } from '@/components/AppBottomSheet';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -29,6 +30,8 @@ const requirements = [
 export default function ListeningPracticeScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [showReadiness, setShowReadiness] = useState(false);
+  const [showPlayerWalkthrough, setShowPlayerWalkthrough] = useState(false);
+  const [playerStage, setPlayerStage] = useState(0);
 
   return (
     <Screen testID="listening-practice">
@@ -65,6 +68,7 @@ export default function ListeningPracticeScreen() {
           <AppText variant="caption" muted>Speed controls unlock with audio</AppText>
         </View>
         <PrimaryButton variant="secondary" label="Show transcript" disabled onPress={() => undefined} />
+        <PrimaryButton variant="secondary" label="Preview player control states" onPress={() => { setPlayerStage(0); setShowPlayerWalkthrough(true); }} />
         <AppText variant="caption" muted style={styles.disclaimer}>Playback, replay, captions and speed controls are displayed as a prototype. No reviewed audio file is bundled with this build.</AppText>
       </GlassCard>
 
@@ -95,6 +99,34 @@ export default function ListeningPracticeScreen() {
         </GlassCard>
         <PrimaryButton label="Open Pack Manager" onPress={() => { setShowReadiness(false); router.push('/packs'); }} />
       </AppBottomSheet>
+      <AppBottomSheet
+        visible={showPlayerWalkthrough}
+        title="Listening player states"
+        description="Visual walkthrough · no sound is produced"
+        onClose={() => setShowPlayerWalkthrough(false)}
+      >
+        <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="eye-outline" size={14} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>NO AUDIO PLAYBACK</AppText>
+        </View>
+        <GlassCard variant="raised" style={styles.sheetCard}>
+          <Ionicons name={['hourglass-outline', 'play-circle-outline', 'pause-circle-outline', 'checkmark-circle-outline'][playerStage] as keyof typeof Ionicons.glyphMap} size={30} color={colors.violet} />
+          <AppText variant="h3">{['Preparing player', 'Playing state', 'Paused state', 'Playback finished'][playerStage]}</AppText>
+          <AppText variant="bodySmall" muted>{[
+            'A real player checks that the verified offline audio file is available.',
+            'This demonstrates the visual playing state only. No sound is produced and the progress value does not advance.',
+            'This demonstrates the paused layout. No audio is playing.',
+            'This demonstrates the completed player state. No listening response or assessment is recorded.',
+          ][playerStage]}</AppText>
+        </GlassCard>
+        <ProgressBar value={playerStage * 33.333} label="Visual player state" showValue={false} />
+        <PrimaryButton
+          label={playerStage === 3 ? 'Restart player walkthrough' : 'Next player state'}
+          onPress={() => setPlayerStage((value) => value >= 3 ? 0 : value + 1)}
+        />
+        <PrimaryButton variant="secondary" label="Close walkthrough" onPress={() => setShowPlayerWalkthrough(false)} />
+      </AppBottomSheet>
+
     </Screen>
   );
 }
@@ -115,6 +147,7 @@ const styles = StyleSheet.create({
   secondaryControls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
   speedChip: { minHeight: 32, paddingHorizontal: spacing.md, borderWidth: 1, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   disclaimer: { textAlign: 'center' },
+  sheetCard: { gap: spacing.md, alignItems: 'flex-start' },
   section: { gap: spacing.md },
   plannedCard: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   number: { width: 34, height: 34, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
@@ -123,5 +156,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   requirementsCard: { gap: spacing.md },
   requirementRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  sheetCard: { gap: spacing.md },
+  sheetCard: { gap: spacing.md, alignItems: 'flex-start' },
 });

@@ -77,3 +77,31 @@ test('All four routes provide an accessible route back into the learner journey'
   assert.match(packs, /accessibilityLabel="Go back to the previous screen"/);
   assert.match(packs, /Return to Settings/);
 });
+
+
+test('Pack manager transfer walkthrough is local-only and exposes each expected installation state', () => {
+  for (const state of ['Queued', 'Preparing', 'Downloading', 'Verifying', 'Ready to use']) {
+    assert.ok(packs.includes("title: '" + state + "'"), 'missing pack transfer preview state: ' + state);
+  }
+  assert.match(packs, /VISUAL DEMO ONLY/);
+  assert.match(packs, /NO FILES ARE DOWNLOADED/);
+  assert.match(packs, /Next demo state/);
+  assert.match(packs, /Restart walkthrough/);
+});
+
+test('Listening player walkthrough explains visual playback states without producing sound', () => {
+  assert.match(listening, /Preview player control states/);
+  assert.match(listening, /Listening player states/);
+  assert.match(listening, /NO AUDIO PLAYBACK/);
+  assert.match(listening, /No sound is produced/);
+  assert.match(listening, /No listening response or assessment is recorded/);
+});
+
+test('Pronunciation capture walkthrough is visual-only and never requests the microphone', () => {
+  assert.match(pronunciation, /Preview speaking states/);
+  assert.match(pronunciation, /Speaking attempt states/);
+  assert.match(pronunciation, /NO AUDIO CAPTURE/);
+  assert.match(pronunciation, /microphone is not requested/);
+  assert.match(pronunciation, /No recording buffer is created/);
+  assert.doesNotMatch(pronunciation, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
+});

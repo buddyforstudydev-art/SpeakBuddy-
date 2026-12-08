@@ -706,6 +706,11 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Everyday conversation', exact: true }).waitFor();
         assert.equal(await page.getByRole('button', { name: 'Play listening audio', exact: true }).isDisabled(), true);
         assert.equal(await page.getByRole('button', { name: 'Replay ten seconds', exact: true }).isDisabled(), true);
+        await page.getByRole('button', { name: 'Preview player control states', exact: true }).click();
+        await page.getByRole('heading', { name: 'Listening player states', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next player state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Playing state', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Close walkthrough', exact: true }).click();
         await page.getByRole('button', { name: 'Why is it unavailable?', exact: true }).click();
         await page.getByRole('heading', { name: 'Listening is not ready yet', exact: true }).waitFor();
         await page.getByText('What is needed?', { exact: true }).waitFor();
@@ -718,6 +723,11 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('PHRASE TO PRACTISE', { exact: true }).waitFor();
         await page.getByText('Word-level clarity', { exact: true }).waitFor();
         assert.equal(await page.getByRole('button', { name: 'Start speaking', exact: true }).isDisabled(), true);
+        await page.getByRole('button', { name: 'Preview speaking states', exact: true }).click();
+        await page.getByRole('heading', { name: 'Speaking attempt states', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next speaking state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Ready to begin', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Close walkthrough', exact: true }).click();
         await page.getByRole('button', { name: 'How feedback works', exact: true }).click();
         await page.getByRole('heading', { name: 'How pronunciation feedback works', exact: true }).waitFor();
         await page.getByText('Approved word recognition', { exact: true }).waitFor();
@@ -734,6 +744,11 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('radio', { name: 'Included', exact: true }).click();
         await page.getByRole('button', { name: 'View details for Demonstration content', exact: true }).waitFor();
         await page.getByRole('button', { name: 'View details for Speech and AI model packs', exact: true }).waitFor({ state: 'detached' });
+        await page.getByRole('button', { name: 'Preview transfer states', exact: true }).click();
+        await page.getByRole('heading', { name: 'Offline pack transfer', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Next demo state', exact: true }).click();
+        await page.getByRole('heading', { name: 'Preparing', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Close walkthrough', exact: true }).click();
         await page.getByRole('button', { name: 'View details for Demonstration content', exact: true }).click();
         await page.getByRole('heading', { name: 'Demonstration content', exact: true }).waitFor();
         await page.getByText('AVAILABILITY', { exact: true }).waitFor();

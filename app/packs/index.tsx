@@ -7,6 +7,7 @@ import { AppText } from '@/components/AppText';
 import { AppBottomSheet } from '@/components/AppBottomSheet';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
+import { ProgressBar } from '@/components/ProgressBar';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
@@ -37,11 +38,21 @@ function getPackIcon(pack: LearnerPackAvailability): keyof typeof Ionicons.glyph
   return 'hardware-chip-outline';
 }
 
+const transferStages = [
+  { id: 'queued', title: 'Queued', description: 'The app is preparing a verified pack request.', icon: 'time-outline' as const },
+  { id: 'preparing', title: 'Preparing', description: 'Device compatibility and available storage are checked.', icon: 'construct-outline' as const },
+  { id: 'downloading', title: 'Downloading', description: 'A real downloader would show measured byte progress here.', icon: 'cloud-download-outline' as const },
+  { id: 'verifying', title: 'Verifying', description: 'A real installer would verify the signed manifest and each asset hash.', icon: 'shield-checkmark-outline' as const },
+  { id: 'installed', title: 'Ready to use', description: 'A verified pack would become available to supported offline features.', icon: 'checkmark-circle-outline' as const },
+] as const;
+
 export default function PackManagerScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [filter, setFilter] = useState<PackFilter>('all');
   const [query, setQuery] = useState('');
   const [selectedPack, setSelectedPack] = useState<LearnerPackAvailability | null>(null);
+  const [transferPreviewOpen, setTransferPreviewOpen] = useState(false);
+  const [transferStageIndex, setTransferStageIndex] = useState(0);
 
   const visiblePacks = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
@@ -161,6 +172,22 @@ export default function PackManagerScreen() {
         description="Download, pause, resume and remove actions remain unavailable until a verified pack registry, exact artifact metadata, licence review and Android installation checks are complete."
       />
 
+      <GlassCard variant="soft" style={styles.transferPreviewCard}>
+        <View style={styles.transferPreviewHeading}>
+          <View style={[styles.packIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name="git-branch-outline" size={22} color={colors.violet} />
+          </View>
+          <View style={styles.flex}>
+            <AppText variant="h3">Pack transfer walkthrough</AppText>
+            <AppText variant="caption" muted>VISUAL DEMO · NO FILES ARE DOWNLOADED</AppText>
+          </View>
+        </View>
+        <AppText variant="bodySmall" muted>
+          Explore the states a verified offline pack will show. This walkthrough changes only the screen; it does not create a download, use storage or install a model.
+        </AppText>
+        <PrimaryButton label="Preview transfer states" variant="secondary" onPress={() => { setTransferStageIndex(0); setTransferPreviewOpen(true); }} />
+      </GlassCard>
+
       <GlassCard style={styles.releaseCard}>
         <AppText variant="h3">Before a pack can be released</AppText>
         {[
@@ -215,6 +242,50 @@ export default function PackManagerScreen() {
         ) : null}
       </AppBottomSheet>
 
+      <AppBottomSheet
+        visible={transferPreviewOpen}
+        title="Offline pack transfer"
+        description="Visual walkthrough · no download is running"
+        onClose={() => setTransferPreviewOpen(false)}
+      >
+        <View style={[styles.demoOnlyTag, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="eye-outline" size={14} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>VISUAL DEMO ONLY</AppText>
+        </View>
+        <ProgressBar value={((transferStageIndex + 1) / transferStages.length) * 100} label={'Demo state ' + (transferStageIndex + 1) + ' of ' + transferStages.length} showValue={false} />
+        <GlassCard variant="raised" style={styles.transferStageCard}>
+          <View style={[styles.transferStageIcon, { backgroundColor: colors.glassStrong }]}>
+            <Ionicons name={transferStages[transferStageIndex].icon} size={25} color={transferStageIndex === transferStages.length - 1 ? colors.success : colors.violet} />
+          </View>
+          <AppText variant="caption" muted>{'STEP ' + (transferStageIndex + 1) + ' OF ' + transferStages.length}</AppText>
+          <AppText variant="h2">{transferStages[transferStageIndex].title}</AppText>
+          <AppText variant="bodySmall" muted>{transferStages[transferStageIndex].description}</AppText>
+          <AppText variant="caption" muted>Displayed for interface review only. No transfer or installation has occurred.</AppText>
+        </GlassCard>
+        <View style={styles.transferTimeline}>
+          {transferStages.map((stage, index) => {
+            const complete = index < transferStageIndex;
+            const active = index === transferStageIndex;
+            return (
+              <View key={stage.id} style={styles.transferTimelineRow}>
+                <Ionicons
+                  name={complete ? 'checkmark-circle' : active ? 'radio-button-on' : 'ellipse-outline'}
+                  size={18}
+                  color={complete ? colors.success : active ? colors.violet : colors.tertiary}
+                />
+                <AppText variant="bodySmall" style={{ color: active ? colors.violet : colors.text, fontWeight: active ? '700' : '400' }}>{stage.title}</AppText>
+              </View>
+            );
+          })}
+        </View>
+        {transferStageIndex < transferStages.length - 1 ? (
+          <PrimaryButton label="Next demo state" onPress={() => setTransferStageIndex((value) => Math.min(value + 1, transferStages.length - 1))} />
+        ) : (
+          <PrimaryButton label="Restart walkthrough" onPress={() => setTransferStageIndex(0)} />
+        )}
+        <PrimaryButton variant="secondary" label="Close walkthrough" onPress={() => setTransferPreviewOpen(false)} />
+      </AppBottomSheet>
+
       <PrimaryButton label="Return to Settings" variant="secondary" onPress={() => router.replace('/settings')} />
     </Screen>
   );
@@ -239,6 +310,13 @@ const styles = StyleSheet.create({
   cardFooter: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingTop: spacing.xs, borderTopWidth: StyleSheet.hairlineWidth },
   flex: { flex: 1 },
   releaseCard: { gap: spacing.md },
+  transferPreviewCard: { gap: spacing.md },
+  transferPreviewHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  transferStageCard: { gap: spacing.md, alignItems: 'flex-start' },
+  transferStageIcon: { width: 52, height: 52, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  transferTimeline: { gap: spacing.sm },
+  transferTimelineRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  demoOnlyTag: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   releaseRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   detailCard: { gap: spacing.md },
 });

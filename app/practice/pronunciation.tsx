@@ -24,6 +24,8 @@ const evidenceNeeds = [
 export default function PronunciationPracticeScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [showGuide, setShowGuide] = useState(false);
+  const [showCaptureWalkthrough, setShowCaptureWalkthrough] = useState(false);
+  const [captureStage, setCaptureStage] = useState(0);
   const phraseScenario = getPracticeScenarioPreview('role-play', 'ask-for-directions');
   const phrase = phraseScenario?.sampleLearnerReply ?? 'Could you help me, please?';
   const words = phrase.replace(/[?.!,]/g, '').split(/\s+/).filter(Boolean);
@@ -65,6 +67,7 @@ export default function PronunciationPracticeScreen() {
           {Array.from({ length: 25 }, (_, index) => <View key={index} style={[styles.waveBar, { height: [10, 18, 27, 14, 33, 19, 12][index % 7], backgroundColor: colors.border }]} />)}
         </View>
         <PrimaryButton label="Start speaking" disabled onPress={() => undefined} />
+        <PrimaryButton variant="secondary" label="Preview speaking states" onPress={() => { setCaptureStage(0); setShowCaptureWalkthrough(true); }} />
         <AppText variant="caption" muted style={styles.centerText}>The record control is shown for layout only. This preview does not request microphone permission or capture audio.</AppText>
       </GlassCard>
 
@@ -92,6 +95,35 @@ export default function PronunciationPracticeScreen() {
         </GlassCard>
         <AppText variant="caption" muted>Pronunciation feedback is not a test of whether you sound like one preferred accent. Accepted language varieties must be respected.</AppText>
         <PrimaryButton label="Understood" onPress={() => setShowGuide(false)} />
+      </AppBottomSheet>
+
+      <AppBottomSheet
+        visible={showCaptureWalkthrough}
+        title="Speaking attempt states"
+        description="Visual walkthrough · microphone is not requested"
+        onClose={() => setShowCaptureWalkthrough(false)}
+      >
+        <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="eye-outline" size={14} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>NO AUDIO CAPTURE</AppText>
+        </View>
+        <GlassCard variant="raised" style={styles.guideCard}>
+          <Ionicons name={['shield-checkmark-outline', 'mic-outline', 'radio-outline', 'text-outline', 'alert-circle-outline'][captureStage] as keyof typeof Ionicons.glyphMap} size={28} color={colors.violet} />
+          <AppText variant="h3">{['Permission explanation', 'Ready to begin', 'Listening state', 'Transcription state', 'Result unavailable'][captureStage]}</AppText>
+          <AppText variant="bodySmall" muted>{[
+            'A real speaking flow explains microphone use before requesting Android permission.',
+            'The learner explicitly starts only after permission is granted. No system permission prompt appears in this visual demo.',
+            'This is a simulated listening-state layout. The microphone remains off and no recording buffer is created.',
+            'A real speech engine would produce a transcript and confidence value. This screen generates neither.',
+            'No pronunciation result is available because no audio or speech evidence was captured.',
+          ][captureStage]}</AppText>
+        </GlassCard>
+        <ProgressBar value={captureStage * 25} label="Visual speaking state" showValue={false} />
+        <PrimaryButton
+          label={captureStage === 4 ? 'Restart walkthrough' : 'Next speaking state'}
+          onPress={() => setCaptureStage((value) => value >= 4 ? 0 : value + 1)}
+        />
+        <PrimaryButton variant="secondary" label="Close walkthrough" onPress={() => setShowCaptureWalkthrough(false)} />
       </AppBottomSheet>
 
       <View style={styles.footer}>
