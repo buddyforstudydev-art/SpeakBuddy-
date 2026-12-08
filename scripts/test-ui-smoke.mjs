@@ -92,6 +92,10 @@ function close(target) {
   });
 }
 
+async function waitForActiveModalDialog(page) {
+  await page.locator('[role="dialog"][aria-modal="true"]').last().waitFor({ state: 'visible' });
+}
+
 async function assertAccessible(page, label) {
   // These learner screens contain no embedded frames; legacy mode avoids Axe's helper-page
   // requirement while applying the same WCAG rules to the active document.
@@ -586,6 +590,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('radio', { name: 'Personal interests', exact: true }).click();
         await page.getByRole('button', { name: 'Preview topic: Share a small goal', exact: true }).click();
         await page.getByRole('heading', { name: 'Share a small goal', exact: true }).last().waitFor();
+        await waitForActiveModalDialog(page);
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'Free Talk topic details at 390px');
         await assertAccessible(page, 'Free Talk topic details at 390px');
@@ -607,6 +612,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         assert.equal(await page.getByRole('button', { name: 'Preview scenario: Order a drink', exact: true }).count(), 0);
         await page.getByRole('button', { name: 'Preview scenario: Introduce yourself', exact: true }).click();
         await page.getByRole('heading', { name: 'Introduce yourself', exact: true }).last().waitFor();
+        await waitForActiveModalDialog(page);
         await page.getByText('Meeting someone new at college', { exact: true }).last().waitFor();
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'role-play scenario details sheet at 390px');
@@ -618,6 +624,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       if (route.path.startsWith('/practice/session?')) {
         await page.getByRole('button', { name: 'Open session guide', exact: true }).click();
         await page.getByRole('heading', { name: 'Session guide', exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
         await assertAccessible(page, 'conversation session guide sheet at 390px');
         await page.getByRole('button', { name: 'Got it', exact: true }).click();
