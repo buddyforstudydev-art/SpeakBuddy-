@@ -239,12 +239,12 @@ export default function PracticeSessionPreviewScreen() {
             <AppText>{scenario.openingLine}</AppText>
           </View>
           {submittedReply ? (
-            <View style={styles.transcriptLine}>
+            <View style={[styles.transcriptLine, { borderTopColor: colors.border }]}>
               <AppText variant="caption" muted>YOU · TEMPORARY</AppText>
               <AppText>{submittedReply}</AppText>
             </View>
           ) : null}
-          <View style={styles.transcriptLine}>
+          <View style={[styles.transcriptLine, { borderTopColor: colors.border }]}>
             <AppText variant="caption" muted>BUDDY · FIXED EXAMPLE</AppText>
             <AppText>{scenario.sampleBuddyReply}</AppText>
           </View>
