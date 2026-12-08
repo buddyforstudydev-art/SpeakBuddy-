@@ -59,6 +59,7 @@ test('Free Talk, Role-play and Pack Manager radio filters expose the required ch
     assert.match(source, /accessibilityRole="radiogroup"/);
     assert.match(source, /accessibilityRole="radio"/);
     assert.match(source, /accessibilityState={{ checked: selected }}/);
+    assert.match(source, /aria-checked={selected}/);
   }
 });
 

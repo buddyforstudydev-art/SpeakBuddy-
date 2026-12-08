@@ -102,6 +102,7 @@ export default function RolePlayPreviewScreen() {
                 key={item.value}
                 accessibilityRole="radio"
                 accessibilityState={{ checked: selected }}
+                aria-checked={selected}
                 accessibilityLabel={item.label}
                 onPress={() => setFilter(item.value)}
                 style={[styles.filterChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}
