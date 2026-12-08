@@ -15,6 +15,7 @@ const activityPanel = read('../src/components/LessonActivityPanel.tsx');
 const vocabularyReview = read('../app/words/review.tsx');
 const skillDetail = read('../app/progress/skill/[skillId].tsx');
 const profileEditor = read('../app/profile/edit.tsx');
+const wordDetail = read('../app/word/[wordId].tsx');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
 const progress = read('../app/(tabs)/progress.tsx');
 const previewRepository = read('../src/data/demoLearningRepository.ts');
@@ -208,4 +209,16 @@ test('Me hub presents complete quick access to learner areas and device-local pr
   }
   assert.match(me, /quickLinks\.map/);
   assert.match(me, /accessibilityRole="button"/);
+});
+
+
+test('Word detail has a full learning card and a truthful pronunciation availability sheet', () => {
+  assert.match(wordDetail, /SAMPLE WORD/);
+  assert.match(wordDetail, /MEANING/);
+  assert.match(wordDetail, /EXAMPLE IN CONTEXT/);
+  assert.match(wordDetail, /Learning hint/);
+  assert.match(wordDetail, /Review sample words/);
+  assert.match(wordDetail, /Pronunciation audio is not available/);
+  assert.match(wordDetail, /AppBottomSheet/);
+  assert.match(wordDetail, /No fabricated playback/);
 });

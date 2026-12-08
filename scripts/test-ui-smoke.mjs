@@ -641,6 +641,20 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'You explored Free Talk.', exact: true }).waitFor();
       }
 
+      if (route.path === '/word/introduce') {
+        await page.getByRole('heading', { name: 'introduce', exact: true }).waitFor();
+        await page.getByText('MEANING', { exact: true }).waitFor();
+        await page.getByText('EXAMPLE IN CONTEXT', { exact: true }).waitFor();
+        await page.getByText('Learning hint', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Why is pronunciation audio unavailable?', exact: true }).click();
+        await page.getByRole('heading', { name: 'Pronunciation audio is not available', exact: true }).waitFor();
+        await page.getByText('No fabricated playback', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'word pronunciation info sheet at 390px');
+        await assertAccessible(page, 'word pronunciation info sheet at 390px');
+        await page.getByRole('button', { name: 'Understood', exact: true }).click();
+        await page.getByRole('button', { name: 'Review sample words', exact: true }).waitFor();
+      }
+
       if (route.path === '/words/review') {
         await page.getByRole('heading', { name: 'Build your everyday word bank.', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
