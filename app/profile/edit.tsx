@@ -69,7 +69,6 @@ export default function EditProfileScreen() {
   const [saving, setSaving] = useState(false);
   const [discardDialogVisible, setDiscardDialogVisible] = useState(false);
   const [error, setError] = useState('');
-  const [allowPendingRemoval, setAllowPendingRemoval] = useState(false);
   const pendingRemovalRef = useRef<(() => void) | null>(null);
   const navigation = useNavigation();
 
@@ -123,7 +122,7 @@ export default function EditProfileScreen() {
     if (!draft || !savedProfileDraft) return false;
     return JSON.stringify(draft) !== JSON.stringify(savedProfileDraft);
   }, [draft, savedProfileDraft]);
-  usePreventRemove((step > 0 || isDirty) && !allowPendingRemoval, ({ data }) => {
+  usePreventRemove(step > 0 || isDirty, ({ data }) => {
     if (saving) {
       setError('Your preferences are being saved. Please wait before leaving this screen.');
       return;
@@ -139,12 +138,11 @@ export default function EditProfileScreen() {
   });
 
   useEffect(() => {
-    if (!allowPendingRemoval) return;
+    if (isDirty || step > 0) return;
     const performRemoval = pendingRemovalRef.current;
     pendingRemovalRef.current = null;
     performRemoval?.();
-    setAllowPendingRemoval(false);
-  }, [allowPendingRemoval]);
+  }, [isDirty, step]);
 
 
   function updateDraft(update: Partial<OnboardingDraft>) {
@@ -169,11 +167,11 @@ export default function EditProfileScreen() {
     setError('');
     try {
       await updateLearnerPreferences(draft);
+      setSavedProfileDraft(draft);
       pendingRemovalRef.current = () => {
         if (router.canGoBack()) router.back();
         else router.replace('/profile');
       };
-      setAllowPendingRemoval(true);
     } catch {
       setError('We could not save your preferences. Your previously saved profile remains unchanged. Please retry.');
     } finally {
@@ -203,7 +201,9 @@ export default function EditProfileScreen() {
 
   function confirmDiscard() {
     setDiscardDialogVisible(false);
-    setAllowPendingRemoval(true);
+    if (savedProfileDraft) setDraft(savedProfileDraft);
+    setLanguageQuery('');
+    setError('');
   }
 
   function renderChoice(
