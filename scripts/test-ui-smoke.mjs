@@ -788,7 +788,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('MEANING', { exact: true }).waitFor();
         await page.getByRole('button', { name: 'Review again', exact: true }).click();
         await page.getByRole('heading', { name: 'Let’s revisit this word', exact: true }).waitFor();
-        await page.getByText('temporary preview session', { exact: false }).waitFor();
+        await page.getByText('Your choice is held only in this preview session.', { exact: true }).waitFor();
         await page.getByRole('button', { name: 'Next sample word', exact: true }).click();
 
         await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
@@ -809,8 +809,8 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'View review summary', exact: true }).click();
 
         await page.getByRole('heading', { name: 'You explored 5 words.', exact: true }).waitFor();
-        await page.getByText('2 sample choices', { exact: true }).waitFor();
-        await page.getByText('1 sample choices', { exact: true }).waitFor();
+        await page.getByText('2 responses', { exact: true }).first().waitFor();
+        await page.getByText('1 response', { exact: true }).waitFor();
         await page.getByText('No learning record was saved', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'vocabulary review summary at 390px');
         await assertAccessible(page, 'vocabulary review summary at 390px');
