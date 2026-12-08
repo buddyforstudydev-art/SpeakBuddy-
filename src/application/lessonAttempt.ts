@@ -156,10 +156,12 @@ export async function skipLessonPreviewActivity(attemptId: string, activityId: s
   if (current.status !== 'in_progress' || current.currentActivityId !== activityId) throw new Error('Only the active sample activity can be skipped.');
   const currentIndex = current.activities.findIndex((item) => item.activityId === activityId);
   if (currentIndex < 0) throw new Error('The sample activity is not part of this attempt.');
+  const nextCandidate = current.activities.slice(currentIndex + 1).find((item) => item.status !== 'completed')
+    ?? current.activities.find((item, index) => index !== currentIndex && item.status === 'skipped');
+  if (!nextCandidate) throw new Error('No other unfinished activity is available. Complete this activity to finish the preview.');
   const skipped = await applyEvent(attemptId, { type: 'activity_skipped', eventId: createEventId(attemptId, 'skipped-' + activityId), occurredAt: timestamp(), activityId });
-  const nextActivity = skipped.activities.slice(currentIndex + 1).find((item) => item.status !== 'completed')
-    ?? skipped.activities.find((item) => item.status === 'skipped');
-  if (!nextActivity) throw new Error('No sample activity remains available.');
+  const nextActivity = skipped.activities.find((item) => item.activityId === nextCandidate.activityId);
+  if (!nextActivity) throw new Error('The next sample activity could not be restored.');
   const revisitedSkippedActivity = nextActivity.status === 'skipped';
   const attempt = await applyEvent(attemptId, { type: 'activity_started', eventId: createEventId(attemptId, 'started-after-skip-' + nextActivity.activityId), occurredAt: timestamp(), activityId: nextActivity.activityId });
   return { attempt, activityId: nextActivity.activityId, revisitedSkippedActivity };
