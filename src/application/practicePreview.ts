@@ -8,7 +8,7 @@ import {
   isDemoGrammarAnswerCorrect,
 } from '@/data/demoPracticeLibrary';
 
-export type { DemoPracticeMode };
+export type { DemoPracticeMode, DemoPracticeScenario } from '@/data/demoPracticeRepository';
 
 export const getPracticeScenarioPreviews = getDemoPracticeScenarios;
 export const getPracticeScenarioPreview = getDemoPracticeScenario;

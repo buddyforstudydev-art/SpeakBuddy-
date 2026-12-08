@@ -159,7 +159,7 @@ export default function PracticeSessionPreviewScreen() {
               <AppText variant="bodyLarge">Your reply</AppText>
               <AppText variant="caption" muted>TEMPORARY TEXT</AppText>
             </View>
-            <AppText variant="caption" tabularNums muted>{learnerText.length}/280</AppText>
+            <AppText variant="caption" muted>{learnerText.length}/280</AppText>
           </View>
           <TextInput
             value={learnerText}
@@ -178,7 +178,7 @@ export default function PracticeSessionPreviewScreen() {
             ]}
           />
           <AppText variant="caption" muted>Choose a starter or write your own response.</AppText>
-          <View style={styles.quickReplies} accessibilityRole="group" accessibilityLabel="Suggested reply starters">
+          <View style={styles.quickReplies} accessibilityLabel="Suggested reply starters">
             {quickReplies.map((reply) => (
               <Pressable
                 key={reply}
@@ -234,7 +234,7 @@ export default function PracticeSessionPreviewScreen() {
             <Ionicons name="reader-outline" size={18} color={colors.violet} />
             <AppText variant="bodyLarge">Sample transcript</AppText>
           </View>
-          <View style={styles.transcriptLine}>
+          <View style={[styles.transcriptLine, { borderTopColor: colors.border }]}>
             <AppText variant="caption" muted>BUDDY</AppText>
             <AppText>{scenario.openingLine}</AppText>
           </View>
@@ -346,7 +346,7 @@ const styles = StyleSheet.create({
   actionRow: { gap: spacing.sm },
   transcriptCard: { gap: spacing.md },
   transcriptHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  transcriptLine: { gap: spacing.xs, paddingVertical: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  transcriptLine: { gap: spacing.xs, paddingVertical: spacing.sm, borderTopWidth: StyleSheet.hairlineWidth },
   exampleCard: { gap: spacing.md },
   exampleTurn: { borderRadius: radius.md, padding: spacing.md, gap: spacing.xs },
   controlRow: { gap: spacing.sm },
