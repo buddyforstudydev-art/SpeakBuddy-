@@ -123,14 +123,24 @@ test('All four routes provide an accessible route back into the learner journey'
   assert.match(packs, /Return to Settings/);
 });
 
-test('Pack manager transfer walkthrough is local-only and exposes each expected installation state', () => {
+test('Pack manager transfer walkthrough exposes the guarded demo state machine without file or network operations', () => {
   for (const state of ['Queued', 'Preparing', 'Downloading', 'Verifying', 'Ready to use']) {
     assert.ok(packs.includes("title: '" + state + "'"), 'missing pack transfer preview state: ' + state);
   }
+  for (const transition of [
+    'Continue to preflight', 'Continue on Wi-Fi', 'Use mobile data',
+    'Confirm mobile data for this transfer', 'Keep Wi-Fi only', 'Waiting for Wi-Fi',
+    'Simulate low storage', 'Pause demo transfer', 'Resume demo transfer',
+    'Continue to verification', 'Pass integrity preview', 'Simulate integrity failure',
+    'Retry demo attempt', 'Confirm cancellation', 'Keep transfer', 'Restart walkthrough',
+  ]) {
+    assert.ok(packs.includes(transition), 'missing guarded Pack Manager transition: ' + transition);
+  }
   assert.match(packs, /VISUAL DEMO ONLY/);
-  assert.match(packs, /NO FILES ARE DOWNLOADED/);
-  assert.match(packs, /Next demo state/);
-  assert.match(packs, /Restart walkthrough/);
+  assert.match(packs, /NO FILES OR NETWORK/);
+  assert.match(packs, /No pack was downloaded, verified or installed/);
+  assert.match(packs, /does not create, retain, delete or install a file/);
+  assert.doesNotMatch(packs, /FileSystem\.(download|write|delete)|fetch\(/);
 });
 
 test('Listening player walkthrough explains visual playback states without producing sound', () => {
