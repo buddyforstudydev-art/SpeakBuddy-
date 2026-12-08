@@ -485,7 +485,10 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await assertAccessible(page, 'lesson repeat panel at 390px');
         await page.screenshot({ path: join(output, 'lesson-repeat-390.png'), fullPage: true, animations: 'disabled' });
         await page.getByRole('button', { name: 'Skip for now', exact: true }).click();
-        await page.getByRole('heading', { name: 'Read a short introduction', exact: true }).waitFor();
+        await page.waitForTimeout(500);
+        console.log('Lesson player state after skip:', (await page.locator('body').innerText()).slice(0, 2800));
+        await page.screenshot({ path: join(output, 'lesson-after-skip-390.png'), fullPage: true, animations: 'disabled' });
+        await page.getByRole('heading', { name: 'Read a short introduction', exact: true }).waitFor({ timeout: 8000 });
         await page.getByText('Skipped for now. This required activity remains incomplete and must be revisited before the sample preview can finish.', { exact: true }).waitFor();
 
         await page.getByRole('button', { name: 'Continue text preview', exact: true }).click();
