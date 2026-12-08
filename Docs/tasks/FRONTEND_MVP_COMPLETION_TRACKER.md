@@ -29,8 +29,8 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 2/10**  
-**Current task:** FE-UX-25 — Complete lesson player UI (IN PROGRESS)  
+**Implementation tasks completed: 4/10**  
+**Current task:** FE-UX-27 — Grammar, listening and pronunciation UI (IN PROGRESS)  
 **Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
@@ -39,9 +39,9 @@ The existing route and responsive test work remains valid baseline evidence, not
 |---|---|---|---|
 | FE-UX-23 | First-launch and diagnostic experience | COMPLETE | Welcome, privacy, onboarding continuity, microphone explanation/permission, five-task assessment UI, interruption/retry and evidence-aware result states |
 | FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | COMPLETE | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
-| FE-UX-25 | Complete lesson player UI | IN PROGRESS | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
-| FE-UX-26 | AI Talk and role-play UI | NOT STARTED | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
-| FE-UX-27 | Grammar, listening and pronunciation UI | NOT STARTED | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
+| FE-UX-25 | Complete lesson player UI | COMPLETE | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
+| FE-UX-26 | AI Talk and role-play UI | COMPLETE | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
+| FE-UX-27 | Grammar, listening and pronunciation UI | IN PROGRESS | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
 | FE-UX-28 | Core vocabulary and spaced-review UI | NOT STARTED | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
 | FE-UX-29 | Progress, streaks and weekly learning insights UI | NOT STARTED | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
 | FE-UX-30 | Content/model Pack Manager UI | NOT STARTED | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
@@ -301,3 +301,34 @@ FE-UX-25 remains **IN PROGRESS** and overall frontend completion remains **2/10*
 - [OPEN] Final review of skip/not-assessable handling and close FE-UX-25 only after Android packaging and all acceptance criteria are reconciled.
 
 Frontend workstreams remain **2/10**; FE-UX-25 remains **IN PROGRESS**. Backend remains **11/50 (22%)**, paused.
+
+
+## FE-UX-25 and FE-UX-26 verification closeout — 8 December 2026
+
+**Frontend progress: 4/10 workstreams complete.** Current active workstream: **FE-UX-27 — Grammar, listening and pronunciation UI**.
+
+### FE-UX-25 — Complete lesson player UI
+
+- **Status: COMPLETE.**
+- Verified the six dedicated activity interfaces, activity-specific answer/retry behavior, safe previous-step review, pause/resume, confirmed exit, reload recovery, required-activity revisit after skip and evidence-aware summary behavior.
+- Browser UI smoke/responsive workflow [48023451457](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48023451457) completed SUCCESS on source commit `a17e7acab330440de95d0a07ec5abd742fe53b05`.
+- Backend regression workflow [48023451546](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48023451546) completed SUCCESS on the same commit.
+- Android foundation workflow [48023451416](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48023451416) completed SUCCESS on the same commit. Android debug APK artifact `speakbuddy-android-debug`, ID `16152860431`, 59,667,019 bytes.
+- Android debug CI build is verified; physical-device lifecycle, TalkBack, font scale, keyboard, Back, offline and microphone acceptance remain separate device gates.
+
+### FE-UX-26 — AI Talk and role-play UI
+
+- **Status: COMPLETE.**
+- Added A1–B2 preview-level selection to Free Talk and Role-play scenario setup, explicitly separated from the learner's assessed CEFR level and plan.
+- Added a conversation state workspace for permission prompt/denial, no input, listening, endpointing, post-utterance transcription, low-confidence repeat, tutor thinking/speaking, interruption, model unavailable, low memory, thermal limit and scripted fallback.
+- Added headset-gated interruption preview to communicate the half-duplex rule. Captions and dialogue remain authored samples.
+- Session summary retains the selected scenario, goal and preview level while clearly stating that no real session result or assessment was recorded.
+- Added browser coverage for level selection, session setup, the main turn lifecycle, recovery and fallback flows. WCAG checks identified and drove corrections to CEFR-chip contrast, the voice-state panel's list semantics and the demo label contrast; rules were not relaxed.
+- Backend regression [48029632596](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48029632596) completed SUCCESS on source commit `d3b2a92eed8c3036aa0aaeb8d447e410e686ed76`.
+- Browser UI smoke/responsive workflow [48029632469](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48029632469) completed SUCCESS on the same commit. Screenshot artifact ID `16154401629`.
+- Android foundation workflow [48029632382](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48029632382) completed SUCCESS on the same commit, including Gradle debug APK assembly and upload. Artifact `speakbuddy-android-debug`, ID `16154652794`, 59,667,030 bytes; expires 15 December 2026 09:41:30 UTC.
+- No microphone capture, STT, TTS, tutor LLM, audio playback, audio upload, cloud AI or remote learner service was added. The state controls demonstrate frontend states only; production audio/model adapters remain a later integration phase.
+- Physical-device speech, permission, half-duplex, barge-in, device resource, thermal, offline and lifecycle validation remains open for the appropriate native acceptance phase.
+
+No backend implementation was resumed. Backend tracker remains 11/50 (22%), paused.
+
