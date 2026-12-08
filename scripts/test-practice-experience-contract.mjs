@@ -41,7 +41,7 @@ test('Free Talk clearly presents a topic and keeps its existing stable scenario 
   assert.match(freeTalk, /daily-reflection/);
   assert.match(freeTalk, /AppBottomSheet/);
   assert.match(freeTalk, /Start this topic/);
-  assert.match(freeTalk, /scripted prompts and examples/i);
+  assert.match(freeTalk, /authored prompts and examples/i);
 });
 
 test('Role-play scenarios preserve application data, stable IDs and contextual details', () => {
