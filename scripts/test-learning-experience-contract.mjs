@@ -13,6 +13,7 @@ const detail = read('../app/lesson/[lessonId].tsx');
 const player = read('../app/lesson/player/[lessonId].tsx');
 const activityPanel = read('../src/components/LessonActivityPanel.tsx');
 const vocabularyReview = read('../app/words/review.tsx');
+const wordsScreen = read('../app/(tabs)/words.tsx');
 const skillDetail = read('../app/progress/skill/[skillId].tsx');
 const profileEditor = read('../app/profile/edit.tsx');
 const settings = read('../app/settings/[section].tsx');
@@ -210,6 +211,9 @@ test('Vocabulary word detail exposes related forms, useful phrases and honest Hi
   assert.match(vocabularyRepository, /relatedForms: string\[\]/);
   assert.match(vocabularyRepository, /usefulPhrases: string\[\]/);
   assert.match(vocabularyRepository, /hindiExplanation: null/);
+  assert.match(vocabularyRepository, /topic: 'Everyday communication'/);
+  assert.match(vocabularyRepository, /topic: 'Learning and growth'/);
+  assert.match(vocabularyRepository, /topic: 'Confidence and comfort'/);
   assert.match(vocabularyRepository, /relatedForms: \[\.\.\.entry\.relatedForms\]/);
   assert.match(vocabularyRepository, /usefulPhrases: \[\.\.\.entry\.usefulPhrases\]/);
   assert.match(wordDetail, /RELATED WORD FORMS/);
@@ -217,6 +221,11 @@ test('Vocabulary word detail exposes related forms, useful phrases and honest Hi
   assert.match(wordDetail, /Hindi learning help/);
   assert.match(wordDetail, /A reviewed Hindi explanation is not available for this sample word/);
   assert.match(wordDetail, /no unreviewed translation is shown/);
+  assert.match(wordsScreen, /CORE-3000 COVERAGE/);
+  assert.match(wordsScreen, /Not measured yet/);
+  assert.match(wordsScreen, /EXPLORE BY TOPIC/);
+  assert.match(wordsScreen, /CEFR level groupings will appear when the reviewed vocabulary curriculum is approved/);
+  assert.match(wordsScreen, /activeTopic === 'all' \|\| entry.topic === activeTopic/);
 });
 
 test('Skill detail explains evidence requirements and avoids fabricated metrics', () => {
