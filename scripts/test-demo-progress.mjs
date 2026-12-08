@@ -43,21 +43,13 @@ test('skill registry uses unique stable IDs and readable descriptions', () => {
 
 test('skill registry uses the seven product-defined competencies in stable order', () => {
   const skills = getDemoProgressOverview().skills;
-  assert.deepEqual(
-    skills.map((skill) => skill.id),
-    ['listening', 'fluency', 'pronunciation', 'grammar', 'vocabulary', 'interaction', 'discourse'],
+  assert.equal(
+    skills.map((skill) => skill.id).join(','),
+    'listening,fluency,pronunciation,grammar,vocabulary,interaction,discourse',
   );
-  assert.deepEqual(
-    skills.map((skill) => skill.name),
-    [
-      'Listening comprehension',
-      'Speaking fluency',
-      'Pronunciation and intelligibility',
-      'Grammar in use',
-      'Vocabulary',
-      'Interaction',
-      'Discourse and coherence',
-    ],
+  assert.equal(
+    skills.map((skill) => skill.name).join('|'),
+    'Listening comprehension|Speaking fluency|Pronunciation and intelligibility|Grammar in use|Vocabulary|Interaction|Discourse and coherence',
   );
   assert.ok(skills.every((skill) => skill.evidenceState === 'not-yet-measured'));
 });
