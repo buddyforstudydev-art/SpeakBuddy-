@@ -15,6 +15,7 @@ const summary = read('../app/practice/summary.tsx');
 const scenarios = read('../src/data/demoPracticeRepository.ts');
 const appDialog = read('../src/components/AppDialog.tsx');
 const appBottomSheet = read('../src/components/AppBottomSheet.tsx');
+const appBottomSheetWeb = read('../src/components/AppBottomSheet.web.tsx');
 const toastProvider = read('../src/components/ToastProvider.tsx');
 const settings = read('../app/settings/[section].tsx');
 
@@ -138,21 +139,29 @@ test('Shared confirmation dialog exposes accessible cancel and confirm actions',
   assert.match(appDialog, /confirmVariant/);
 });
 
-test('Shared bottom sheet exposes an accessible close action and scrollable content', () => {
+test('Native bottom sheet uses the platform modal and accessible close actions', () => {
   assert.match(appBottomSheet, /Modal/);
   assert.match(appBottomSheet, /animationType="slide"/);
   assert.match(appBottomSheet, /onRequestClose={onClose}/);
-  assert.match(appBottomSheet, /<Modal/);
-  assert.match(appBottomSheet, /Platform\.OS === 'web'/);
-  assert.match(appBottomSheet, /Platform\.OS === 'web' && !visible/);
-  assert.match(appBottomSheet, /Closed web sheets are unmounted/);
-  assert.match(appBottomSheet, /accessibilityViewIsModal: true/);
+  assert.match(appBottomSheet, /accessibilityViewIsModal/);
   assert.match(appBottomSheet, /accessibilityLabel={title}/);
-  assert.match(appBottomSheet, /role="dialog"/);
-  assert.match(appBottomSheet, /accessibilityLabel={title}/);
-  assert.doesNotMatch(appBottomSheet, /'aria-modal': true/);
   assert.match(appBottomSheet, /Close bottom sheet/);
   assert.match(appBottomSheet, /ScrollView/);
+  assert.doesNotMatch(appBottomSheet, /aria-modal|role="dialog"/);
+});
+
+test('Web bottom sheet renders a named modal dialog outside the React Native Modal wrapper', () => {
+  assert.match(appBottomSheetWeb, /createPortal/);
+  assert.match(appBottomSheetWeb, /document\.body/);
+  assert.match(appBottomSheetWeb, /role="dialog"/);
+  assert.match(appBottomSheetWeb, /aria-modal={true}/);
+  assert.match(appBottomSheetWeb, /accessibilityLabel={title}/);
+  assert.match(appBottomSheetWeb, /event\.key === 'Escape'/);
+  assert.match(appBottomSheetWeb, /focusableElements/);
+  assert.match(appBottomSheetWeb, /previousFocus\.focus\(\)/);
+  assert.doesNotMatch(appBottomSheetWeb, /<Modal/);
+  assert.match(appBottomSheetWeb, /Close bottom sheet/);
+  assert.match(appBottomSheetWeb, /ScrollView/);
 });
 
 
