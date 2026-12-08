@@ -1,7 +1,6 @@
 import {
   getDemoPracticeScenarios,
   getDemoPracticeScenario,
-  type DemoPracticeMode,
 } from '@/data/demoPracticeRepository';
 import {
   getDemoGrammarQuestions,
