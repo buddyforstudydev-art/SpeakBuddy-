@@ -3,6 +3,14 @@ import { isApprovedLessonVersion } from '../domain/streaks';
 import { summarizeLessonActivityCompletion } from '../domain/lessonActivityCompletion';
 import type { LessonAttemptSnapshot, LessonAttemptStatus } from '../domain/lessonAttemptLifecycle';
 
+export type VerifiedProgressTimelineItem = Readonly<{
+  attemptId: string;
+  status: LessonAttemptStatus;
+  lastEventAt: string;
+  assignedRequiredActivityCount: number;
+  completedRequiredActivityCount: number;
+}>;
+
 export type VerifiedProgressSummary = Readonly<{
   summaryVersion: '1.0';
   status: 'measured' | 'no_approved_activity';
@@ -17,13 +25,7 @@ export type VerifiedProgressSummary = Readonly<{
   activityCompletionRate: number | null;
   activityCompletionPercentage: number | null;
   latestApprovedAttemptEventAt: string | null;
-  recentApprovedAttempts: readonly Readonly<{
-    attemptId: string;
-    status: LessonAttemptStatus;
-    lastEventAt: string;
-    assignedRequiredActivityCount: number;
-    completedRequiredActivityCount: number;
-  }>[];
+  recentApprovedAttempts: readonly VerifiedProgressTimelineItem[];
   competencyStatus: 'not_measured';
   explanation: string;
 }>;
