@@ -453,6 +453,8 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       { path: '/word/introduce', name: 'Word detail' },
       { path: '/words/review', name: 'Vocabulary review' },
       { path: '/progress/skill/speaking', name: 'Skill detail' },
+      { path: '/progress/skill/interaction', name: 'Interaction skill detail' },
+      { path: '/progress/skill/discourse', name: 'Discourse skill detail' },
       { path: '/reminders', name: 'Daily reminder' },
       { path: '/packs', name: 'Pack Manager' },
       { path: '/settings/learning', name: 'Learning settings' },
@@ -817,6 +819,23 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
 
       if (route.path === '/(tabs)/progress' || route.path === '/progress') {
+        await page.getByText('PRACTICE MINUTES', { exact: true }).waitFor();
+        await page.getByText('VOCABULARY COVERAGE', { exact: true }).waitFor();
+        await page.getByText('Session duration tracking is not connected.', { exact: true }).waitFor();
+        await page.getByText('The approved Core-3000 catalogue and retained-word evidence are not connected.', { exact: true }).waitFor();
+        for (const competency of [
+          'Listening comprehension',
+          'Speaking fluency',
+          'Pronunciation and intelligibility',
+          'Grammar in use',
+          'Vocabulary',
+          'Interaction',
+          'Discourse and coherence',
+        ]) {
+          await page.getByText(competency, { exact: true }).waitFor();
+        }
+        await assertNoHorizontalOverflow(page, 'progress overview with seven competencies at 390px');
+        await assertAccessible(page, 'progress overview with seven competencies at 390px');
         const firstAttempt = page.getByRole('button', { name: /View sample attempt:/ }).first();
         if (await firstAttempt.count()) {
           await firstAttempt.click();
@@ -843,6 +862,17 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await assertAccessible(page, 'skill insight explanation sheet at 390px');
         await page.getByRole('button', { name: 'Got it', exact: true }).click();
         await page.getByRole('button', { name: 'Explore this practice area', exact: true }).waitFor();
+      }
+
+      if (route.path === '/progress/skill/interaction' || route.path === '/progress/skill/discourse') {
+        const isInteraction = route.path.endsWith('/interaction');
+        const expectedTitle = isInteraction ? 'Interaction' : 'Discourse and coherence';
+        await page.getByRole('heading', { name: expectedTitle, exact: true }).waitFor();
+        await page.getByText('NOT YET MEASURED', { exact: true }).waitFor();
+        await page.getByText('Evidence needed for an insight', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Explore this practice area', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, expectedTitle + ' skill detail at 390px');
+        await assertAccessible(page, expectedTitle + ' skill detail at 390px');
       }
 
       if (route.path === '/practice/listening') {
