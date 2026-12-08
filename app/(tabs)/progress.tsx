@@ -216,6 +216,33 @@ export default function ProgressScreen() {
 
       <View style={styles.section}>
         <SectionHeader
+          title="Learning insights"
+          description="Metrics appear when SpeakBuddy has a reliable source for them."
+        />
+        <View style={styles.insightGrid}>
+          <GlassCard variant="soft" style={styles.insightCard}>
+            <View style={styles.insightHeading}>
+              <Ionicons name="time-outline" size={19} color={colors.info} />
+              <AppText variant="caption" muted>PRACTICE MINUTES</AppText>
+            </View>
+            <AppText variant="h1">—</AppText>
+            <AppText variant="caption" muted>Not measured yet</AppText>
+            <AppText variant="bodySmall" muted>Session duration tracking is not connected. No time total is estimated from app opens.</AppText>
+          </GlassCard>
+          <GlassCard variant="soft" style={styles.insightCard}>
+            <View style={styles.insightHeading}>
+              <Ionicons name="book-outline" size={19} color={colors.info} />
+              <AppText variant="caption" muted>VOCABULARY COVERAGE</AppText>
+            </View>
+            <AppText variant="h1">—</AppText>
+            <AppText variant="caption" muted>Not measured yet</AppText>
+            <AppText variant="bodySmall" muted>The approved Core-3000 catalogue and retained-word evidence are not connected.</AppText>
+          </GlassCard>
+        </View>
+      </View>
+
+      <View style={styles.section}>
+        <SectionHeader
           title="Sample activity history"
           description="A local record of sample lesson activity. Preview completion is not an English assessment."
         />
@@ -366,6 +393,9 @@ export default function ProgressScreen() {
 
 const styles = StyleSheet.create({
   section: { gap: spacing.md },
+  insightGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  insightCard: { flexGrow: 1, flexBasis: 220, gap: spacing.sm },
+  insightHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   streakCard: { gap: spacing.md },
   skillRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   skillCopy: { flex: 1, gap: spacing.xs },
