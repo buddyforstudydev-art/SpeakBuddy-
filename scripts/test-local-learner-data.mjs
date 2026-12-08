@@ -434,7 +434,9 @@ test('privacy controls review export contents and require explicit destructive d
   assert.match(screen, /Review your local data export/);
   assert.match(screen, /Open share sheet/);
   assert.match(screen, /Delete all local learner data/);
-  assert.match(screen, /style: 'destructive'/);
+  assert.match(screen, /confirmVariant="danger"/);
+  assert.match(screen, /Keep my data/);
+  assert.match(screen, /AppDialog/);
   assert.match(screen, /Share\.share/);
   assert.match(screen, /router\.replace\('\/welcome'\)/);
 });
