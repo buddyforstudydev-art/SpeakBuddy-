@@ -55,7 +55,7 @@ test('skill registry uses the seven product-defined competencies in stable order
 });
 
 test('skill detail returns null for unknown identifiers', () => {
-  assert.equal(getDemoSkillDetail('speaking').name, 'Speaking');
+  assert.equal(getDemoSkillDetail('speaking').name, 'Speaking fluency');
   assert.equal(getDemoSkillDetail('unknown-skill'), null);
 });
 
@@ -65,10 +65,11 @@ test('progress overview and skill detail return defensive copies', () => {
   overview.skills[0].name = 'Mutated skill';
 
   const detail = getDemoSkillDetail('speaking');
+  assert.ok(detail);
   detail.description = 'Mutated description';
 
   const nextOverview = getDemoProgressOverview();
   const nextDetail = getDemoSkillDetail('speaking');
-  assert.equal(nextOverview.skills[0].name, 'Speaking');
+  assert.equal(nextOverview.skills[0].name, 'Listening comprehension');
   assert.notEqual(nextDetail.description, 'Mutated description');
 });
