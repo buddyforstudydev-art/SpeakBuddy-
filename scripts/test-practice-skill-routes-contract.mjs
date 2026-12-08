@@ -52,6 +52,14 @@ test('Pronunciation readiness is accent-respectful and does not request micropho
   assert.doesNotMatch(pronunciation, /requestRecordingPermission|startRecording|Audio\.Sound|pronunciationScore|phonemeScore/i);
 });
 
+test('Free Talk, Role-play and Pack Manager radio filters expose the required checked state', () => {
+  for (const source of [freeTalk, rolePlay, packs]) {
+    assert.match(source, /accessibilityRole="radiogroup"/);
+    assert.match(source, /accessibilityRole="radio"/);
+    assert.match(source, /accessibilityState={{ checked: selected }}/);
+  }
+});
+
 test('Pack Manager reports source-backed pack states without fake installation actions', () => {
   assert.match(packs, /getPackAvailability/);
   assert.match(packs, /Content availability/);

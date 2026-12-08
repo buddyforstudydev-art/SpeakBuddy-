@@ -101,7 +101,7 @@ export default function RolePlayPreviewScreen() {
               <Pressable
                 key={item.value}
                 accessibilityRole="radio"
-                accessibilityState={{ selected }}
+                accessibilityState={{ checked: selected }}
                 accessibilityLabel={item.label}
                 onPress={() => setFilter(item.value)}
                 style={[styles.filterChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}
