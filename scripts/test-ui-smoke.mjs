@@ -1198,7 +1198,8 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
       if (route.path === '/reminders') {
         await page.getByText('Local reminders require the installed app', { exact: true }).waitFor();
-        const reminderSwitch = page.getByRole('switch', { name: 'Daily practice reminder' });
+        const reminderSwitch = page.getByLabel('Daily practice reminder');
+        assert.equal(await reminderSwitch.count(), 1, 'reminder must expose one labelled native switch input');
         assert.equal(await reminderSwitch.isDisabled(), true, 'browser preview must not expose a native reminder switch as active');
         assert.equal(await page.getByRole('button', { name: 'Earlier · 15 min', exact: true }).isDisabled(), true);
         assert.equal(await page.getByRole('button', { name: 'Later · 15 min', exact: true }).isDisabled(), true);
