@@ -45,7 +45,7 @@ export function AppBottomSheet({
       statusBarTranslucent
       onRequestClose={onClose}
     >
-      <View style={styles.root>
+      <View style={styles.root}>
         <Pressable
           style={StyleSheet.absoluteFill}
           accessibilityRole="button"
