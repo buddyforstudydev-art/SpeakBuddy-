@@ -720,6 +720,11 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('SAMPLE WORD BANK', { exact: true }).waitFor();
         const filters = page.getByRole('radio');
         assert.equal(await filters.count(), 4, 'the sample catalogue should expose four part-of-speech filters');
+        await page.getByRole('radio', { name: 'Nouns', exact: true }).click();
+        await page.getByText('3 sample words', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'vocabulary noun filter at 390px');
+        await assertAccessible(page, 'vocabulary noun filter at 390px');
+
         await page.getByRole('radio', { name: 'Verbs', exact: true }).click();
         await page.getByText('5 sample words', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'vocabulary verb filter at 390px');
@@ -742,6 +747,21 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
         await page.getByRole('button', { name: 'Start sample review', exact: true }).click();
         await page.getByRole('heading', { name: 'Build your everyday word bank.', exact: true }).waitFor();
+
+        // Verify the wide-screen master/detail catalogue rather than only the compact list.
+        await page.setViewportSize({ width: 1280, height: 900 });
+        await page.goto(baseUrl + '/words', { waitUntil: 'networkidle', timeout: 45000 });
+        await page.getByRole('heading', { name: 'Words for everyday conversations.', exact: true }).waitFor();
+        await page.getByLabel('Vocabulary list and selected word').waitFor();
+        await page.getByRole('button', { name: 'Select word question', exact: true }).click();
+        await page.getByText('question', { exact: true }).last().waitFor();
+        await assertNoHorizontalOverflow(page, 'wide vocabulary master/detail at 1280px');
+        await assertAccessible(page, 'wide vocabulary master/detail at 1280px');
+        await page.screenshot({
+          path: join(output, 'vocabulary-master-detail-1280x900.png'),
+          fullPage: true,
+          animations: 'disabled',
+        });
       }
 
       if (route.path === '/word/introduce') {
