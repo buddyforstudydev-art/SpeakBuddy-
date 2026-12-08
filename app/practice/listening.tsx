@@ -53,7 +53,12 @@ export default function ListeningPracticeScreen() {
           </View>
           <View style={[styles.lockTag, { backgroundColor: colors.glassStrong }]}><Ionicons name="lock-closed-outline" size={13} color={colors.tertiary} /><AppText variant="caption" muted>LOCKED</AppText></View>
         </View>
-        <View style={styles.waveform} accessibilityLabel="Audio waveform unavailable because no audio file is installed">
+        <View
+          accessible
+          accessibilityRole="image"
+          accessibilityLabel="Audio waveform unavailable because no audio file is installed"
+          style={styles.waveform}
+        >
           {Array.from({ length: 28 }, (_, index) => <View key={index} style={[styles.waveBar, { height: [12, 20, 28, 18, 34, 24, 14, 30][index % 8], backgroundColor: colors.border }]} />)}
         </View>
         <ProgressBar value={0} label="Audio position unavailable" showValue={false} height={5} />

@@ -41,6 +41,12 @@ test('Listening readiness explains the missing assets and offers a real next rou
   assert.doesNotMatch(listening, /playAudio|Audio\.Sound|createAudioPlayer|requestRecordingPermission|startRecording|playbackObject/i);
 });
 
+test('Listening and pronunciation waveforms expose accessible image semantics and disabled labels retain contrast', () => {
+  assert.match(listening, /accessible\s+accessibilityRole="image"\s+accessibilityLabel="Audio waveform unavailable/);
+  assert.doesNotMatch(listening, /speedChip:[^\n]*opacity/);
+  assert.match(pronunciation, /accessible accessibilityRole="image" style=\{styles\.waveform\}/);
+});
+
 test('Pronunciation readiness is accent-respectful and does not request microphone access', () => {
   assert.match(pronunciation, /ScreenHeader/);
   assert.match(pronunciation, /not here to remove your natural accent/);

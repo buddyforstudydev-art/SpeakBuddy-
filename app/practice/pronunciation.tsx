@@ -64,7 +64,7 @@ export default function PronunciationPracticeScreen() {
           </View>
           <View style={[styles.notReadyTag, { backgroundColor: colors.glassStrong }]}><Ionicons name="lock-closed-outline" size={13} color={colors.tertiary} /><AppText variant="caption" muted>UNAVAILABLE</AppText></View>
         </View>
-        <View style={styles.waveform} accessibilityLabel="Microphone waveform inactive">
+        <View accessible accessibilityRole="image" style={styles.waveform} accessibilityLabel="Microphone waveform inactive">
           {Array.from({ length: 25 }, (_, index) => <View key={index} style={[styles.waveBar, { height: [10, 18, 27, 14, 33, 19, 12][index % 7], backgroundColor: colors.border }]} />)}
         </View>
         <PrimaryButton label="Start speaking" disabled onPress={() => undefined} />
