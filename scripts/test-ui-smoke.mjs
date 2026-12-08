@@ -622,6 +622,41 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'You explored Free Talk.', exact: true }).waitFor();
       }
 
+      if (route.path === '/words/review') {
+        await page.getByRole('heading', { name: 'Build your everyday word bank.', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByText('MEANING', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Still learning', exact: true }).click();
+        await page.getByRole('heading', { name: 'Build your everyday word bank.', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByRole('button', { name: 'I know it', exact: true }).click();
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByRole('button', { name: 'I know it', exact: true }).click();
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByRole('button', { name: 'Still learning', exact: true }).click();
+        await page.getByRole('button', { name: 'Reveal meaning and example', exact: true }).click();
+        await page.getByRole('button', { name: 'I know it', exact: true }).click();
+        await page.getByRole('heading', { name: 'You explored 5 words.', exact: true }).waitFor();
+        await page.getByText('2 sample choices', { exact: true }).waitFor();
+        await page.getByText('3 sample choices', { exact: true }).waitFor();
+        await page.getByText('No learning record was saved', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'vocabulary review summary at 390px');
+        await assertAccessible(page, 'vocabulary review summary at 390px');
+      }
+
+      if (route.path === '/progress/skill/speaking') {
+        await page.getByText('NOT YET MEASURED', { exact: true }).waitFor();
+        await page.getByText('SKILL SCORE', { exact: true }).waitFor();
+        await page.getByText('Evidence needed for an insight', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'How skill insights work', exact: true }).click();
+        await page.getByRole('heading', { name: 'How skill insights work', exact: true }).waitFor();
+        await page.getByText('Evidence before estimates', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'skill insight explanation sheet at 390px');
+        await assertAccessible(page, 'skill insight explanation sheet at 390px');
+        await page.getByRole('button', { name: 'Got it', exact: true }).click();
+        await page.getByRole('button', { name: 'Explore this practice area', exact: true }).waitFor();
+      }
+
       if (route.path === '/practice/listening') {
         await page.getByRole('heading', { name: 'Everyday conversation', exact: true }).waitFor();
         assert.equal(await page.getByRole('button', { name: 'Play listening audio', exact: true }).isDisabled(), true);
