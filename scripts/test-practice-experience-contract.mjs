@@ -10,6 +10,7 @@ const hub = read('../app/(tabs)/practice.tsx');
 const freeTalk = read('../app/practice/free-talk.tsx');
 const rolePlay = read('../app/practice/role-play.tsx');
 const session = read('../app/practice/session.tsx');
+const voicePreview = read('../src/components/ConversationStatePreviewPanel.tsx');
 const summary = read('../app/practice/summary.tsx');
 const scenarios = read('../src/data/demoPracticeRepository.ts');
 const appDialog = read('../src/components/AppDialog.tsx');
@@ -183,4 +184,46 @@ test('Free Talk topic library provides search, filters and topic details before 
   assert.match(freeTalk, /Start this topic/);
   assert.match(freeTalk, /no live microphone or AI tutor/i);
   assert.match(freeTalk, /FIXED TEXT PREVIEW/);
+});
+
+
+test('Free Talk and Role-play setup includes an explicit preview level without changing learner placement', () => {
+  for (const screen of [freeTalk, rolePlay]) {
+    assert.match(screen, /PRACTICE LEVEL/);
+    assert.match(screen, /A1.*A2.*B1.*B2/s);
+    assert.match(screen, /does not change your assessed level or learning plan/i);
+    assert.match(screen, /&level=/);
+  }
+});
+
+test('AI Talk voice workspace covers documented half-duplex turn and recovery states', () => {
+  for (const phase of [
+    'permission-prompt', 'permission-denied', 'no-input', 'listening',
+    'endpointing', 'transcribing', 'low-confidence', 'tutor-thinking',
+    'tutor-speaking', 'interrupted', 'model-unavailable', 'low-memory',
+    'thermal-limit', 'scripted-fallback',
+  ]) {
+    assert.ok(voicePreview.includes("'" + phase + "'"), 'missing conversation state ' + phase);
+  }
+  assert.match(voicePreview, /Half-duplex is active/);
+  assert.match(voicePreview, /headsetConnected/);
+  assert.match(voicePreview, /POST-UTTERANCE CAPTION/);
+  assert.match(voicePreview, /Recognition uncertainty is not a learner mistake/);
+  assert.match(voicePreview, /Continue with scripted fallback/);
+  assert.match(voicePreview, /never open the microphone|never open the microphone/i);
+  assert.ok(!['requestRecordingPermission', 'startRecording', 'uploadAudio', 'speechToText', 'fetch('].some((token) => voicePreview.includes(token)), 'state preview must not invoke microphone, model or remote services');
+});
+
+test('Conversation session passes the selected preview level and renders the voice-state workspace', () => {
+  assert.match(session, /params.level/);
+  assert.match(session, /ConversationStatePreviewPanel/);
+  assert.match(session, /Preview level/);
+  assert.match(session, /scenario.sampleBuddyReply/);
+});
+
+test('Conversation summary retains scenario context and labels level as preview-only', () => {
+  assert.match(summary, /Your session setup/);
+  assert.match(summary, /PREVIEW LEVEL/);
+  assert.match(summary, /not an assessed CEFR level/);
+  assert.match(summary, /No session result was recorded/);
 });
