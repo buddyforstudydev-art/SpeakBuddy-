@@ -101,7 +101,7 @@ test('Conversation session provides app-like controls, a guide sheet and an exit
   assert.match(session, /submittedReply/);
   assert.match(session, /learnerText/);
   assert.match(session, /not generated from your reply/i);
-  assert.doesNotMatch(session, /requestRecordingPermission|startRecording|uploadAudio|speechToText|fetch\\(/);
+  assert.ok(!['requestRecordingPermission', 'startRecording', 'uploadAudio', 'speechToText', 'fetch('].some((token) => session.includes(token)), 'conversation preview must not call production audio or remote services');
 });
 
 test('Role-play library has search, category filters, scenario details and a start action', () => {
