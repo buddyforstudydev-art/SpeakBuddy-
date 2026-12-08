@@ -157,7 +157,7 @@ test('Web bottom sheet renders a named modal dialog outside the React Native Mod
   assert.match(appBottomSheetWeb, /aria-modal={true}/);
   assert.match(appBottomSheetWeb, /accessibilityLabel={title}/);
   assert.match(appBottomSheetWeb, /event\.key === 'Escape'/);
-  assert.match(appBottomSheetWeb, /focusableElements/);
+  assert.match(appBottomSheetWeb, /getFocusableElements/);
   assert.match(appBottomSheetWeb, /previousFocus\.focus\(\)/);
   assert.doesNotMatch(appBottomSheetWeb, /<Modal/);
   assert.match(appBottomSheetWeb, /Close bottom sheet/);
