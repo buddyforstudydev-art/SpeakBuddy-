@@ -35,11 +35,13 @@ test('Practice hub keeps the five approved destinations and truthful capability 
 
 test('Free Talk clearly presents a topic and keeps its existing stable scenario route', () => {
   assert.match(freeTalk, /ScreenHeader/);
-  assert.match(freeTalk, /getPracticeScenarioPreview\('free-talk'\)/);
-  assert.match(freeTalk, /scenario\.openingLine/);
-  assert.match(freeTalk, /scenario\.objective/);
+  assert.match(freeTalk, /getPracticeScenarioPreviews\('free-talk'\)/);
+  assert.match(freeTalk, /selectedScenario\.openingLine/);
+  assert.match(freeTalk, /selectedScenario\.objective/);
   assert.match(freeTalk, /daily-reflection/);
-  assert.match(freeTalk, /A scripted example/i);
+  assert.match(freeTalk, /AppBottomSheet/);
+  assert.match(freeTalk, /Start this topic/);
+  assert.match(freeTalk, /scripted prompts and examples/i);
 });
 
 test('Role-play scenarios preserve application data, stable IDs and contextual details', () => {
@@ -59,7 +61,7 @@ test('Session keeps Buddy turns scripted and learner text temporary', () => {
   assert.match(session, /sampleLearnerReply/);
   assert.match(session, /sampleBuddyReply/);
   assert.match(session, /does not react to the text you entered/);
-  assert.match(session, /No microphone, recording, audio playback or live AI/);
+  assert.match(session, /No microphone, recording, audio playback, cloud sync or live AI is connected/);
   assert.ok(!['requestRecordingPermission', 'startRecording', 'uploadAudio', 'speechToText', 'fetch('].some((token) => session.includes(token)), 'conversation preview must not call production audio or remote services');
 });
 
@@ -92,7 +94,7 @@ test('Conversation session provides app-like controls, a guide sheet and an exit
     'Pause preview',
     'Resume preview',
     'Suggested reply starters',
-    'No microphone, recording, audio playback or live AI',
+    'No microphone, recording, audio playback, cloud sync or live AI is connected',
   ]) {
     assert.ok(session.includes(token), 'missing session experience element: ' + token);
   }
@@ -165,5 +167,6 @@ test('Free Talk topic library provides search, filters and topic details before 
   assert.match(freeTalk, /YOUR PRACTICE GOAL/);
   assert.match(freeTalk, /OPENING QUESTION/);
   assert.match(freeTalk, /Start this topic/);
-  assert.match(freeTalk, /No live microphone or AI tutor/);
+  assert.match(freeTalk, /no live microphone or AI tutor/i);
+  assert.match(freeTalk, /FIXED TEXT PREVIEW/);
 });
