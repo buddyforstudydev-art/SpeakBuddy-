@@ -661,6 +661,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Pronunciation audio is not available', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('No fabricated playback', { exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'word pronunciation info sheet at 390px');
         await assertAccessible(page, 'word pronunciation info sheet at 390px');
         await page.getByRole('button', { name: 'Understood', exact: true }).click();
@@ -696,6 +697,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
           await page.getByText('PREVIEW ATTEMPT', { exact: true }).waitFor();
         await waitForActiveModalDialog(page);
           await page.getByText('Typed responses are not stored.', { exact: false }).waitFor();
+          await waitForActiveModalDialog(page);
           await assertNoHorizontalOverflow(page, 'progress attempt detail sheet at 390px');
           await assertAccessible(page, 'progress attempt detail sheet at 390px');
           await page.getByRole('button', { name: 'Close attempt details', exact: true }).click();
@@ -710,6 +712,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'How skill insights work', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('Evidence before estimates', { exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'skill insight explanation sheet at 390px');
         await assertAccessible(page, 'skill insight explanation sheet at 390px');
         await page.getByRole('button', { name: 'Got it', exact: true }).click();
@@ -729,6 +732,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Listening is not ready yet', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('What is needed?', { exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'listening readiness bottom sheet at 390px');
         await assertAccessible(page, 'listening readiness bottom sheet at 390px');
         await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
@@ -747,6 +751,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'How pronunciation feedback works', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('Approved word recognition', { exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'pronunciation guide bottom sheet at 390px');
         await assertAccessible(page, 'pronunciation guide bottom sheet at 390px');
         await page.getByRole('button', { name: 'Understood', exact: true }).click();
@@ -769,6 +774,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Demonstration content', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('AVAILABILITY', { exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await page.getByRole('button', { name: 'Explore sample content', exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'pack detail bottom sheet at 390px');
         await assertAccessible(page, 'pack detail bottom sheet at 390px');
@@ -801,6 +807,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Audio services are not connected', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('Verified voice assets', { exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'Audio settings readiness sheet at 390px');
         await assertAccessible(page, 'Audio settings readiness sheet at 390px');
         await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
@@ -811,6 +818,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Licence and attribution status', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
         await page.getByText('Per-asset rights, licence and attribution review', { exact: true }).waitFor();
+        await waitForActiveModalDialog(page);
         await assertNoHorizontalOverflow(page, 'About licence sheet at 390px');
         await assertAccessible(page, 'About licence sheet at 390px');
         await page.getByRole('button', { name: 'Understood', exact: true }).click();
@@ -856,6 +864,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
       await page.getByRole('button', { name: 'Review briefing', exact: true }).click();
       await page.getByRole('heading', { name: 'Before you begin', exact: true }).waitFor();
+      await waitForActiveModalDialog(page);
         await waitForActiveModalDialog(page);
       await assertNoHorizontalOverflow(page, fileName + ' briefing at 390px');
       await assertAccessible(page, fileName + ' briefing at 390px');
