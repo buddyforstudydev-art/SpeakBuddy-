@@ -1,7 +1,7 @@
 # SpeakBuddy Documentation Index
 
 **Branch context:** `feat/android-frontend-foundation`  
-**Last updated:** 7 December 2026
+**Last updated:** 8 December 2026
 
 This index lists the product, architecture, engineering, QA and development-continuity documents currently used by the SpeakBuddy Android-first application.
 
@@ -28,6 +28,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 - [Implementation Status](IMPLEMENTATION_STATUS.md) — current milestone and verified progress.
 - [Roadmap Backlog](ROADMAP_BACKLOG.md) — future work, dependencies and deferred decisions.
 - [Change History](CHANGELOG.md) — meaningful source and documentation updates.
+- [Full MVP Frontend Completion Tracker](tasks/FRONTEND_MVP_COMPLETION_TRACKER.md) — authoritative FE-UX-23–FE-UX-32 execution sequence and frontend completion count.
 - [Current Branch Checklist](tasks/feat-android-frontend-foundation.md) — active branch work items and acceptance criteria.
 - [Android Studio and Device Deferred Work](ANDROID_STUDIO_DEFERRED_WORK.md) — tasks requiring Android Studio, SDK, emulator or physical hardware.
 - [Android Device Acceptance Runbook](ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md) — execution procedure for deferred device gates.
@@ -71,3 +72,7 @@ Active branch \`feat/android-frontend-foundation\`; source checkpoint \`f67f7a4b
 ## FE-UX-25 verification update — 7 December 2026
 
 Latest lesson-player source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Browser journey/recovery and backend regressions passed in [47887106772](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106772) and [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551). Android source checks and native project generation passed in [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576); APK assembly was pending at the last check. FE-UX-25 is still IN PROGRESS; overall frontend completion remains 2/10.
+
+## Current frontend checkpoint — 8 December 2026
+
+Branch `feat/android-frontend-foundation`, source commit `b659707f9ead46aa89a0731d57ef8a668127f8e9`. Frontend completion remains 7/10 while FE-UX-30 awaits Android debug APK packaging. Browser workflow [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) and backend regression workflow [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) completed SUCCESS. Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) had passed source checks, TypeScript, ESLint, regression suites, bundles and native generation; Gradle APK assembly was pending. See AI_HANDOFF.md for the exact next action.

@@ -439,3 +439,17 @@ Physical-device validation of TalkBack, high font scale, offline transitions, no
 **Next acceptance:** Focused content-pack and Pack Manager contracts, TypeScript, ESLint, browser responsive/accessibility checks, local-data boundaries, backend regression suite and Android debug APK build must pass on a consistent source revision before FE-UX-30 can close.
 
 Frontend completion remains **7/10**; backend remains **11/50 (22%)**, paused.
+
+## FE-UX-30 offline and pack-removal preview update — 8 December 2026
+
+**Status: IN PROGRESS — final Android debug APK acceptance pending.** Frontend completion remains **7/10**.
+
+- Added a distinct scripted Offline state with a connection-restored retry action.
+- Added a separate removal-confirmation preview for a hypothetical installed optional speech pack. The screen explicitly states that the fixture is not installed on this device and that learner progress, lesson history and profile settings remain unchanged.
+- Existing real pack availability records remain unchanged. Install/remove actions remain disabled for the actual catalogue; no production downloader, network, storage, file or native installer was added.
+- Added Pack Manager contract assertions and browser E2E for offline recovery, removal confirmation, keeping the pack, confirming the sample removal, the result state, responsive overflow and accessibility.
+- Source commit: `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
+- Browser UI smoke/responsive [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085): SUCCESS, screenshot artifact `16169909575`.
+- Backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822): SUCCESS.
+- Android foundation [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820): source checks, typecheck, ESLint, regression suites, Android/web bundle exports, native generation and autolinking passed; Gradle debug APK assembly remained in progress.
+- Do not mark FE-UX-30 complete until Android workflow success and APK artifact upload are verified. Physical-device validation remains separate.

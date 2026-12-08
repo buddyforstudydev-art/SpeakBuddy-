@@ -1897,14 +1897,14 @@ Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Frontend progre
 ### Ordered checklist
 
 1. [TESTED — BASELINE] Inspect the source-backed pack availability repository, Pack Manager screen, existing transfer walkthrough, product/UX requirements and current automated contracts.
-2. [IN PROGRESS] Add an explicit offline transfer preview and a safe retry path after simulated connectivity recovery. Keep it independent of device connectivity APIs and network operations.
-3. [NOT STARTED] Add a separate installed-pack removal confirmation preview. Identify the represented pack as an illustrative fixture, never as a real installed pack; explain that learner progress is preserved.
-4. [NOT STARTED] Ensure every preview action changes UI state only. Do not download, inspect storage, write/delete files, install/remove packs, change network preferences or update learner records.
-5. [NOT STARTED] Extend source contracts for required offline and pack-removal states and verify that no file/network operations are introduced.
-6. [NOT STARTED] Extend the browser learner journey to exercise offline recovery, the removal confirmation, cancellation, confirmation, accessible dialog states and responsive overflow.
-7. [NOT STARTED] Run the focused Pack Manager tests, full configured frontend regressions, typecheck, ESLint, browser accessibility/responsive workflow, local-data boundary, backend regression acceptance and Android debug APK build on one source revision.
-8. [NOT STARTED] Review failures and rerun only after correcting the underlying issue; do not mark the task TESTED while a required workflow is pending or failed.
-9. [NOT STARTED] Synchronize FE-UX-30 status, implementation evidence, branch checklist, frontend tracker, implementation status, changelog, documentation index, frontend matrix and AI handoff.
+2. [IMPLEMENTED — NOT VERIFIED] Added an explicit offline transfer preview and safe retry path after simulated connectivity recovery; no device connectivity API or network operation is used.
+3. [IMPLEMENTED — NOT VERIFIED] Added a separate installed-pack removal confirmation preview using a hypothetical fixture; the flow says that no real pack is installed/removed and that learner progress is preserved.
+4. [IMPLEMENTED — NOT VERIFIED] Both preview journeys change UI state only; no network, storage, file, installer, preference or learner-record operations were added.
+5. [IMPLEMENTED — NOT VERIFIED] Extended Pack Manager contracts for offline and removal states and retained assertions against file/network operations.
+6. [TESTED] Browser E2E exercises offline recovery, removal confirmation, keep/cancel, confirmation, result, dialog accessibility and 390px overflow on source commit `b659707f9ead46aa89a0731d57ef8a668127f8e9` (workflow `48066295085` SUCCESS).
+7. [IN PROGRESS] Backend regression `48066294822` and browser workflow `48066295085` passed on `b659707f9ead46aa89a0731d57ef8a668127f8e9`; Android typecheck, ESLint, local-data and frontend regression suites, bundle exports, native generation and autolinking passed in workflow `48066294820`. Gradle APK assembly/upload is still pending.
+8. [NOT STARTED] Review any remaining CI failures and rerun after correction; do not mark the task TESTED while Android packaging is pending.
+9. [IN PROGRESS] Recorded the implementation checkpoint in the branch checklist, frontend tracker, implementation status, changelog, documentation index, frontend matrix and AI handoff; final verified closeout remains pending.
 10. [NOT STARTED] Close FE-UX-30 only when all automated acceptance on a consistent source revision passes. Keep device-only acceptance separately deferred.
 
 ### Acceptance criteria
@@ -1929,3 +1929,12 @@ Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Frontend progre
 ### Verification boundary
 
 This task is UI/UX and deterministic presentation-fixture work only. CI and browser tests do not prove physical Android storage, network, installer, TalkBack, font-scale or device-lifecycle behavior.
+
+### FE-UX-30 current verification checkpoint — 8 December 2026
+
+- Source commit: `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
+- [TESTED] Browser E2E/responsive/axe workflow `48066295085` — SUCCESS; artifact `speakbuddy-web-ui-smoke`, ID `16169909575`.
+- [TESTED] Backend regression `48066294822` — SUCCESS.
+- [TESTED] Android foundation workflow `48066294820` passed TypeScript, ESLint, all configured regression tests, web/Android bundles, native generation and speech-module autolinking.
+- [IN PROGRESS] Gradle debug APK assembly and upload in workflow `48066294820`.
+- [OPEN] Close FE-UX-30 only after the Android workflow is SUCCESS and the debug APK artifact is present. Keep physical device acceptance deferred.

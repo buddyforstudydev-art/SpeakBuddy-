@@ -646,3 +646,16 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Backend regression workflow [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551) passed.
 - Android workflow [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576) passed code-level checks and native generation/autolinking; Gradle APK assembly remained in progress.
 - Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. FE-UX-25 remains IN PROGRESS.
+
+## 2026-12-08 — FE-UX-30 Pack Manager implementation checkpoint
+
+- Added a separate UI-only offline state and explicit recovery action to the Pack Manager transfer walkthrough.
+- Added a separate installed-pack removal confirmation/result preview. It uses a hypothetical fixture and makes clear that no pack is installed or removed; learner progress, lesson history and profile settings are preserved.
+- Kept the actual pack catalogue source-backed. Production lesson packs remain not integrated; speech/model packs remain blocked by runtime, exact-artifact metadata and redistribution review.
+- Expanded Pack Manager source-contract tests and browser E2E coverage for offline recovery, removal confirmation, cancel/keep, confirm and result states.
+- No downloader, network request, storage inspection, file operation, installer, scheduler or learner-record write/delete was introduced.
+- Source commit: `b659707f9ead46aa89a0731d57ef8a668127f8e9`, branch `feat/android-frontend-foundation`.
+- [TESTED] Backend regression workflow [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) completed SUCCESS.
+- [TESTED] Browser UI smoke/responsive workflow [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) completed SUCCESS; screenshot artifact `16169909575`.
+- [IN PROGRESS] Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) passed source checks and reached Gradle debug APK assembly; APK assembly/upload had not completed at this checkpoint.
+- FE-UX-30 remains IN PROGRESS and frontend completion remains 7/10. Backend remains 11/50 (22%), paused.

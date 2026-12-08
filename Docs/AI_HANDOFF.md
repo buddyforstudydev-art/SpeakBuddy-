@@ -1,27 +1,50 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-07 (latest source checkpoint: f279d9c491424fc5d8264936c1d815049f894f39)
+Updated: 2026-12-08 (latest source checkpoint: b659707f9ead46aa89a0731d57ef8a668127f8e9)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
+## CURRENT HANDOFF — 8 December 2026
+
+**Repository:** `buddyforstudydev-art/SpeakBuddy-`  
+**Active branch:** `feat/android-frontend-foundation`  
+**Current source commit:** `b659707f9ead46aa89a0731d57ef8a668127f8e9`  
+**Frontend programme:** 7/10 workstreams verified complete; FE-UX-30 remains IN PROGRESS  
+**Backend programme:** 11/50 (22%), paused by the approved frontend-first sequence
+
+### Verified repository state
+
+- The development branch contains the Expo/React Native Android-first implementation. `main` remains the documentation-only baseline; do not switch or merge branches without approval.
+- Technology in the current source: Expo SDK 54, React Native 0.81.5, TypeScript, Expo Router, NativeWind and SQLite.
+- FE-UX-23 through FE-UX-29 are recorded as complete at their automated frontend CI acceptance scope.
+- FE-UX-30 is the active Pack Manager workstream. The real availability catalogue remains source-backed and installation/removal remain disabled.
+- This checkpoint adds a simulated offline/recovery state and a separate installed-pack removal confirmation preview. Both are presentation-only fixtures; no network, storage, download, install, delete or learner-record operation was added.
+- Recent profile-editor navigation fixes are present on the branch. They are not proof that the wider FE-UX-31 profile/settings task is complete.
+- The local developer working tree was not available for inspection through this repository connection. Do not reset, clean or overwrite any local/uncommitted work.
+
+### Current verification
+
+- Backend regression: [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) — SUCCESS on `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
+- Browser UI smoke/responsive: [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) — SUCCESS on `b659707f9ead46aa89a0731d57ef8a668127f8e9`; screenshot artifact `speakbuddy-web-ui-smoke`, ID `16169909575`.
+- Android foundation: [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) — source checks, TypeScript, ESLint, regression tests, Android/web exports, native project generation and speech-module autolinking passed; Gradle debug APK assembly was still IN PROGRESS at this checkpoint. Do not claim an APK or task closeout until the run reports SUCCESS and the artifact is present.
+- Browser and backend regression results are final; Android packaging is the remaining automated FE-UX-30 gate.
+- Physical Android acceptance (TalkBack, 200% font scale, notification lifecycle, offline device behavior, keyboard/Back, storage pressure and native audio) remains separate and is not proven by CI.
+
+### Exact next action
+
+1. Recheck Android workflow `48066294820` on commit `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
+2. If successful, verify the uploaded debug APK artifact and close FE-UX-30 in all tracking documents.
+3. Then begin FE-UX-31 — Profile, settings, privacy and reminder UX completion — auditing the existing screens and preserving the profile-navigation work already present.
+4. If Android packaging fails, inspect the failing step/log, fix the cause on this branch and rerun the required acceptance gates. Keep FE-UX-30 IN PROGRESS until all required gates pass.
+
 ## Read first
-0. Docs/tasks/50-task-backend-completion-tracker.md — canonical six-page/50-task counter and next-task pointer; read this before continuing any implementation.
-0. Docs/LOCAL_REPOSITORY_DATA_CONTRACT_AUDIT.md — completed local repository audit and open findings R-01–R-06.
-1. Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_PRODUCT_BRIEF.md — Phase 2 planning defaults, learner journeys, architecture, safety gates and unresolved decisions (planning only; implementation gated).
-2. Docs/PHASE_2_DEBATE_AND_GROUP_DISCUSSION_UX_FLOW_INVENTORY.md — proposed screens, session states, recovery, accessibility and open UX decisions (planning only).
-3. Docs/PHASE_2_DECISION_REGISTER.md — source/proposal separation, open decisions, review sign-offs and implementation gates for P2-01.
-4. Docs/PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, qualitative learning evidence, content safety checklist and reviewer sign-off template (not approved content).
-1. Docs/Product & Engineering Documentation Pack.md — authoritative product and engineering source.
-2. Docs/UI-UX-Instructions.md — accepted visual system and five-tab navigation decision.
-3. Docs/FEATURES_AND_USER_FLOWS.md — five-answer onboarding, first-launch journey and phase boundaries.
-4. Docs/Diagnostic_Assessment_and_Learner_Placement_Specification.md — onboarding answers and proposed five-task diagnostic.
-5. Docs/Languages_Accessibility_and_Privacy_Specification.md — language support, microphone timing, audio handling and accessibility.
-6. Docs/Technical_Architecture_and_Database_Specification.md — SQLite and storage boundaries.
-7. Docs/TESTING_AND_ACCEPTANCE_CRITERIA.md — proposed test strategy and acceptance gates.
-8. Docs/DECISIONS/ADR-001-android-app-foundation.md — accepted foundation decisions.
-9. Docs/DECISIONS/ADR-002-android-speech-capture-spike.md — capture spike scope and constraints.
-10. Docs/SPEECH_RUNTIME_FEASIBILITY_SPIKE.md — native PCM capture proof, inference options and device test procedure.
-11. Docs/IMPLEMENTATION_STATUS.md — current milestone state and evidence.
+1. `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md` — authoritative 10-workstream frontend sequence and current FE-UX-30/31/32 states.
+2. `Docs/tasks/feat-android-frontend-foundation.md` — branch-specific checklist and current implementation/verification checkpoint.
+3. `Docs/IMPLEMENTATION_STATUS.md` — overall implementation status and verified evidence.
+4. `Docs/FRONTEND_COMPLETION_MATRIX.md` — route-by-route distinction between UI, demo fixtures, production dependencies and device gates.
+5. `Docs/ROADMAP_BACKLOG.md` — future work, dependencies and deferred decisions.
+6. `Docs/Product & Engineering Documentation Pack.md` and the relevant feature/architecture/UI specifications.
+7. `Docs/tasks/50-task-backend-completion-tracker.md` — paused backend tracker only; do not resume backend work during the approved frontend-first sequence.
 
 ## Approved decisions
 - Android-first React Native + Expo development build + TypeScript, using Expo Router.
@@ -34,11 +57,10 @@ Active branch: feat/android-frontend-foundation
 - The native microphone work is a development-only feasibility spike; it does not enable the learner diagnostic or AI Talk.
 
 ## Current code baseline
-Milestone 1 provides Expo configuration, package manifest and npm lockfile, strict TypeScript, NativeWind/Tailwind configuration, Expo Router root and five tabs, design tokens/theme hook and reusable UI primitives. Practice, Words, Progress and Me remain feature-incomplete.
+The active source is an Android-first Expo SDK 54 / React Native 0.81.5 application using TypeScript, Expo Router, NativeWind and local SQLite. The app has five learner tabs: Learn, Practice, Words, Progress and Me. SQLite remains the local source of truth.
 
-Milestone 2 includes welcome/privacy screens, five-answer onboarding, SQLite learner-profile persistence, startup and tab-route guards, and a transparent diagnostic briefing/deferral. Draft answers save after each step and resume at the first unanswered question. Speaking comfort is self-reported context, not a placement score.
+The full frontend sequence is tracked in `Docs/tasks/FRONTEND_MVP_COMPLETION_TRACKER.md`: FE-UX-23 through FE-UX-29 are complete at their recorded automated CI scope; FE-UX-30 (Pack Manager UI) is in progress pending its final Android debug APK gate; FE-UX-31 and FE-UX-32 remain next. The original detailed baseline notes below this handoff are historical and must not override the current task tracker above.
 
-Navigation decisions are centralized in src/navigation/guards.ts and are used by app/index.tsx and app/(tabs)/_layout.tsx. Pure regression coverage is in scripts/test-route-guards.mjs.
 
 ## Native SQLite QA harness
 A development-only route /dev/native-storage-check is linked from the Me tab in development builds. It opens only the isolated speakbuddy-native-qa.db and reuses the same learner repository SQL through createLearnerProfileRepository. It never opens or modifies speakbuddy.db.

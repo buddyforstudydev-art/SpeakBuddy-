@@ -1,6 +1,6 @@
 # SpeakBuddy — Frontend Completion Matrix and Integration Handoff
 
-**Updated:** 6 December 2026  
+**Updated:** 8 December 2026  
 **Branch:** `feat/android-frontend-foundation`  
 **Scope:** Android-first learner MVP only  
 **Authority:** Parent Product & Engineering Documentation Pack, accepted ADRs and companion specifications.
@@ -511,3 +511,11 @@ The two routes are text-only UI prototypes. No AI generation, microphone/audio, 
 - Frontend workstream counter is now **2/10**. Next: **FE-UX-25 — Complete lesson player UI**.
 - Physical-device acceptance remains deferred: install/restart, TalkBack, 200% font scale, microphone privacy, notification behavior, offline lifecycle and other device-specific checks have not been inferred from CI.
 - No real diagnostic, speech, assessment, adaptive-planning or backend capability was activated by these UI previews.
+
+## FE-UX-30 Pack Manager UI checkpoint — 8 December 2026
+
+The Pack Manager inventory remains availability-only and source-backed: demonstration content is bundled with the app, production lesson packs are not integrated, and speech/model packs remain blocked. No real install or delete action is exposed.
+
+A visual transfer walkthrough now covers queued, preparing, offline/recovery, metered-network consent, waiting for Wi-Fi, insufficient storage, illustrative progress, pause/resume, verification, install preview, failure/retry and cancellation. A separate hypothetical installed-pack fixture demonstrates removal confirmation and the post-removal state. Both journeys are clearly labelled demo-only and perform no network, storage, file, installer or learner-data operation.
+
+Browser workflow [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) and backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) passed on source commit `b659707f9ead46aa89a0731d57ef8a668127f8e9`. Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) had passed source verification and was still assembling the debug APK. FE-UX-30 is not closed until Android packaging is successful and the artifact exists.

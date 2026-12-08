@@ -1,6 +1,6 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-12-07
+Last updated: 2026-12-08
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
 Current scope: Milestones 0–3 and Android speech input feasibility spike.
@@ -1335,3 +1335,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Backend regression workflow [47887106551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106551) completed SUCCESS (11/11).
 - Android workflow [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576) passed TypeScript, ESLint, regression suites, Android/web exports, native project generation and local speech-module autolinking. Gradle debug APK assembly was still running at this checkpoint.
 - FE-UX-25 remains **IN PROGRESS** until APK assembly is complete and remaining acceptance has been reconciled. Frontend progress is **2/10**; backend progress remains **11/50 (22%)**, paused.
+
+## 8 December 2026 — current frontend implementation checkpoint
+
+- Active branch: `feat/android-frontend-foundation`; source commit: `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
+- FE-UX-23 through FE-UX-29 remain complete at the recorded automated frontend CI scope. FE-UX-30 remains IN PROGRESS; FE-UX-31 and FE-UX-32 are the remaining frontend workstreams.
+- Pack Manager now exposes a scripted offline/recovery state and an isolated pack-removal confirmation/result preview. The example is explicitly hypothetical; the actual catalogue continues to use the source-backed learner-pack availability repository.
+- No downloader, network call, storage query, file write/delete, installer, native scheduler or learner-record mutation was introduced.
+- Backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) completed SUCCESS on this source commit.
+- Browser UI smoke/responsive [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) completed SUCCESS on this source commit; screenshot artifact `16169909575`.
+- Android foundation [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) passed source-level checks, TypeScript, ESLint, configured regression suites, Android/web bundle exports, native project generation and speech-module autolinking. Gradle debug APK assembly was still in progress at this update; no APK is claimed until the run and artifact are verified.
+- Physical-device acceptance remains separate and open. Backend implementation remains paused at 11/50 (22%).
