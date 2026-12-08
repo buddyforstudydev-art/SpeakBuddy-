@@ -2,6 +2,7 @@ export type DemoVocabularyEntry = {
   id: string;
   word: string;
   partOfSpeech: string;
+  topic: 'Everyday communication' | 'Learning and growth' | 'Confidence and comfort';
   meaning: string;
   example: string;
   learningHint: string;
@@ -16,6 +17,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'introduce',
     word: 'introduce',
     partOfSpeech: 'verb',
+    topic: 'Everyday communication',
     meaning: 'To tell someone your name or present a person to someone else.',
     example: 'Let me introduce myself. My name is Asha.',
     learningHint: 'Useful when you meet someone for the first time.',
@@ -28,6 +30,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'practice',
     word: 'practice',
     partOfSpeech: 'noun / verb',
+    topic: 'Learning and growth',
     meaning: 'An activity done regularly to improve a skill.',
     example: 'I practise speaking English for ten minutes each day.',
     learningHint: 'Use it to talk about repeated learning activities.',
@@ -40,6 +43,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'confident',
     word: 'confident',
     partOfSpeech: 'adjective',
+    topic: 'Confidence and comfort',
     meaning: 'Feeling sure about your ability to do something.',
     example: 'I feel more confident when I prepare before a conversation.',
     learningHint: 'Often used with “feel”, “become” or “sound”.',
@@ -52,6 +56,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'explain',
     word: 'explain',
     partOfSpeech: 'verb',
+    topic: 'Everyday communication',
     meaning: 'To make an idea or situation easier to understand.',
     example: 'Could you explain that word again, please?',
     learningHint: 'A useful verb for asking for and giving information.',
@@ -64,6 +69,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'improve',
     word: 'improve',
     partOfSpeech: 'verb',
+    topic: 'Learning and growth',
     meaning: 'To make something better or become better.',
     example: 'I want to improve my spoken English.',
     learningHint: 'Can describe a skill, result or situation.',
@@ -76,6 +82,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'comfortable',
     word: 'comfortable',
     partOfSpeech: 'adjective',
+    topic: 'Confidence and comfort',
     meaning: 'Feeling relaxed and without difficulty in a situation.',
     example: 'I feel comfortable asking simple questions.',
     learningHint: 'Often followed by “with” or “doing something”.',
@@ -88,6 +95,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'question',
     word: 'question',
     partOfSpeech: 'noun',
+    topic: 'Everyday communication',
     meaning: 'A sentence or phrase used to ask for information.',
     example: 'May I ask you a question?',
     learningHint: 'Use it when you need information or clarification.',
@@ -100,6 +108,7 @@ const sampleWords: DemoVocabularyEntry[] = [
     id: 'answer',
     word: 'answer',
     partOfSpeech: 'noun / verb',
+    topic: 'Everyday communication',
     meaning: 'A response to a question or problem.',
     example: 'Please answer in one complete sentence.',
     learningHint: 'Can describe a spoken or written response.',
