@@ -124,7 +124,31 @@ test('Progress exposes local sample history without turning previews into profic
   assert.match(progress, /Preview completion is not an English assessment/);
   assert.match(progress, /completedActivityCount/);
   assert.match(progress, /NOT YET MEASURED/);
+  assert.match(progress, /PRACTICE MINUTES/);
+  assert.match(progress, /Session duration tracking is not connected/);
+  assert.match(progress, /VOCABULARY COVERAGE/);
+  assert.match(progress, /approved Core-3000 catalogue/);
+  assert.match(progress, /Learning insights/);
   assert.doesNotMatch(progress, /CEFR|mastery|proficiency score|assessment score/i);
+});
+
+test('Progress uses all seven product-defined competencies with honest not-measured states', () => {
+  const registry = read('../src/data/demoProgressRepository.ts');
+  for (const label of [
+    'Listening comprehension',
+    'Speaking fluency',
+    'Pronunciation and intelligibility',
+    'Grammar in use',
+    'Vocabulary',
+    'Interaction',
+    'Discourse and coherence',
+  ]) {
+    assert.ok(registry.includes(label), 'missing competency card: ' + label);
+  }
+  assert.match(skillDetail, /interaction: \[/);
+  assert.match(skillDetail, /discourse: \[/);
+  assert.match(skillDetail, /NOT YET MEASURED/);
+  assert.match(skillDetail, /No skill percentage, level or mastery estimate/);
 });
 
 test('Progress history refreshes on tab re-entry without duplicating the first load', () => {
