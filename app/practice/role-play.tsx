@@ -109,7 +109,7 @@ export default function RolePlayPreviewScreen() {
                 onPress={() => setFilter(item.value)}
                 style={[styles.filterChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}
               >
-                <AppText variant="bodySmall" style={{ color: selected ? colors.violet : colors.text, fontWeight: selected ? '700' : '500' }}>{item.label}</AppText>
+                <AppText variant="bodySmall" style={{ color: colors.text, fontWeight: selected ? '700' : '500' }}>{item.label}</AppText>
               </Pressable>
             );
           })}
