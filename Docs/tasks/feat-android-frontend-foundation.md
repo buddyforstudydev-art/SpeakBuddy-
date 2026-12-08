@@ -1884,3 +1884,48 @@ Frontend progress stays **2/10**. FE-UX-25 is not complete; no backend work is u
 - [OPEN] Final skip/not-assessable review and FE-UX-25 closeout remain pending.
 
 Source checkpoint: \`f279d9c491424fc5d8264936c1d815049f894f39\`. Frontend progress stays 2/10.
+
+---
+
+## FE-UX-30 — Pack Manager offline and removal-preview acceptance
+
+**Status:** IN PROGRESS  
+**Checklist created:** 8 December 2026  
+**Branch:** `feat/android-frontend-foundation`  
+**Planning baseline:** `6c3bb3c1248f0efe54dd9728b61a450f7be3982a`
+
+### Ordered checklist
+
+1. [TESTED — BASELINE] Inspect the source-backed pack availability repository, Pack Manager screen, existing transfer walkthrough, product/UX requirements and current automated contracts.
+2. [IN PROGRESS] Add an explicit offline transfer preview and a safe retry path after simulated connectivity recovery. Keep it independent of device connectivity APIs and network operations.
+3. [NOT STARTED] Add a separate installed-pack removal confirmation preview. Identify the represented pack as an illustrative fixture, never as a real installed pack; explain that learner progress is preserved.
+4. [NOT STARTED] Ensure every preview action changes UI state only. Do not download, inspect storage, write/delete files, install/remove packs, change network preferences or update learner records.
+5. [NOT STARTED] Extend source contracts for required offline and pack-removal states and verify that no file/network operations are introduced.
+6. [NOT STARTED] Extend the browser learner journey to exercise offline recovery, the removal confirmation, cancellation, confirmation, accessible dialog states and responsive overflow.
+7. [NOT STARTED] Run the focused Pack Manager tests, full configured frontend regressions, typecheck, ESLint, browser accessibility/responsive workflow, local-data boundary, backend regression acceptance and Android debug APK build on one source revision.
+8. [NOT STARTED] Review failures and rerun only after correcting the underlying issue; do not mark the task TESTED while a required workflow is pending or failed.
+9. [NOT STARTED] Synchronize FE-UX-30 status, implementation evidence, branch checklist, frontend tracker, implementation status, changelog, documentation index, frontend matrix and AI handoff.
+10. [NOT STARTED] Close FE-UX-30 only when all automated acceptance on a consistent source revision passes. Keep device-only acceptance separately deferred.
+
+### Acceptance criteria
+
+- The transfer walkthrough exposes a distinct offline state and an explicit recovery/retry action.
+- The removal preview exposes an accessible confirmation and both cancel/keep and confirm outcomes.
+- The removal example is labelled as a fixture; the application does not claim a real pack is installed or removed.
+- The confirmation explains that pack removal does not delete learner progress or history.
+- Catalogue availability continues to come from the existing source-backed repository; unavailable metadata remains unavailable rather than guessed.
+- Demo progress, connectivity and removal outcomes are never represented as measured device state.
+- No network, storage, downloader, native scheduler, installation, deletion, database or learner-progress behavior is added.
+- TypeScript, ESLint, targeted regression tests, browser responsive/accessibility checks, local-data boundary and Android CI pass before closure.
+
+### Files in scope
+
+- `app/packs/index.tsx`
+- `scripts/test-learning-experience-contract.mjs`
+- `scripts/test-practice-skill-routes-contract.mjs`
+- `scripts/test-ui-smoke.mjs`
+- This branch checklist and the synchronized project tracking documents
+
+### Verification boundary
+
+This task is UI/UX and deterministic presentation-fixture work only. CI and browser tests do not prove physical Android storage, network, installer, TalkBack, font-scale or device-lifecycle behavior.
