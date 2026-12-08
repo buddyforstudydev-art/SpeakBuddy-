@@ -16,6 +16,7 @@ const vocabularyReview = read('../app/words/review.tsx');
 const skillDetail = read('../app/progress/skill/[skillId].tsx');
 const profileEditor = read('../app/profile/edit.tsx');
 const wordDetail = read('../app/word/[wordId].tsx');
+const progressHome = read('../app/(tabs)/progress.tsx');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
 const progress = read('../app/(tabs)/progress.tsx');
 const previewRepository = read('../src/data/demoLearningRepository.ts');
@@ -221,4 +222,15 @@ test('Word detail has a full learning card and a truthful pronunciation availabi
   assert.match(wordDetail, /Pronunciation audio is not available/);
   assert.match(wordDetail, /AppBottomSheet/);
   assert.match(wordDetail, /No fabricated playback/);
+});
+
+
+test('Progress history cards open attempt detail and offer the correct lesson action', () => {
+  assert.match(progressHome, /View sample attempt:/);
+  assert.match(progressHome, /AppBottomSheet/);
+  assert.match(progressHome, /PREVIEW ATTEMPT/);
+  assert.match(progressHome, /Resume sample lesson/);
+  assert.match(progressHome, /Open lesson details/);
+  assert.match(progressHome, /Typed responses are not stored/);
+  assert.match(progressHome, /status === 'interrupted'/);
 });

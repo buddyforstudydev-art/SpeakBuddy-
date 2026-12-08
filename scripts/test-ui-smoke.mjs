@@ -677,6 +677,18 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await assertAccessible(page, 'vocabulary review summary at 390px');
       }
 
+      if (route.path === '/(tabs)/progress' || route.path === '/progress') {
+        const firstAttempt = page.getByRole('button', { name: /View sample attempt:/ }).first();
+        if (await firstAttempt.count()) {
+          await firstAttempt.click();
+          await page.getByText('PREVIEW ATTEMPT', { exact: true }).waitFor();
+          await page.getByText('Typed responses are not stored.', { exact: false }).waitFor();
+          await assertNoHorizontalOverflow(page, 'progress attempt detail sheet at 390px');
+          await assertAccessible(page, 'progress attempt detail sheet at 390px');
+          await page.getByRole('button', { name: 'Close attempt details', exact: true }).click();
+        }
+      }
+
       if (route.path === '/progress/skill/speaking') {
         await page.getByText('NOT YET MEASURED', { exact: true }).waitFor();
         await page.getByText('SKILL SCORE', { exact: true }).waitFor();

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
+import { AppBottomSheet } from '@/components/AppBottomSheet';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
@@ -63,6 +64,7 @@ export default function ProgressScreen() {
   const retryVerifiedProgress = verifiedProgress.retry;
   const [restDayBusy, setRestDayBusy] = useState(false);
   const [restDayError, setRestDayError] = useState<string | null>(null);
+  const [selectedHistoryItem, setSelectedHistoryItem] = useState<LessonPreviewHistoryItem | null>(null);
   const handleUseRestDay = useCallback(async () => {
     setRestDayBusy(true);
     setRestDayError(null);
@@ -249,22 +251,34 @@ export default function ProgressScreen() {
               : `Last active at: ${item.currentActivityTitle}`
             : null;
           return (
-            <GlassCard key={item.attemptId} variant="soft" style={styles.historyCard}>
-              <View style={styles.historyTitleRow}>
-                <View style={styles.historyCopy}>
-                  <AppText variant="h3">{item.lessonTitle}</AppText>
-                  <AppText variant="caption" style={{ color: colors.tertiary, fontWeight: '700' }}>
-                    {getAttemptStatusLabel(item.status)}
-                  </AppText>
+            <Pressable
+              key={item.attemptId}
+              accessibilityRole="button"
+              accessibilityLabel={'View sample attempt: ' + item.lessonTitle}
+              accessibilityHint="Opens the attempt details and available lesson action."
+              onPress={() => setSelectedHistoryItem(item)}
+              style={({ pressed }) => ({ opacity: pressed ? 0.84 : 1 })}
+            >
+              <GlassCard variant="soft" style={styles.historyCard}>
+                <View style={styles.historyTitleRow}>
+                  <View style={styles.historyCopy}>
+                    <AppText variant="h3">{item.lessonTitle}</AppText>
+                    <AppText variant="caption" style={{ color: colors.tertiary, fontWeight: '700' }}>
+                      {getAttemptStatusLabel(item.status)}
+                    </AppText>
+                  </View>
+                  <Ionicons name={getAttemptStatusIcon(item.status)} size={22} color={colors.tertiary} />
                 </View>
-                <Ionicons name={getAttemptStatusIcon(item.status)} size={22} color={colors.tertiary} />
-              </View>
-              <AppText variant="bodySmall" muted>
-                {item.completedActivityCount} of {item.totalActivityCount} sample activities completed
-              </AppText>
-              {currentActivityCopy ? <AppText variant="bodySmall" muted>{currentActivityCopy}</AppText> : null}
-              <AppText variant="caption" muted>Last activity {formatHistoryDate(item.lastEventAt)}</AppText>
-            </GlassCard>
+                <AppText variant="bodySmall" muted>
+                  {item.completedActivityCount} of {item.totalActivityCount} sample activities completed
+                </AppText>
+                {currentActivityCopy ? <AppText variant="bodySmall" muted>{currentActivityCopy}</AppText> : null}
+                <View style={[styles.historyFooter, { borderTopColor: colors.border }]}>
+                  <AppText variant="caption" muted>Last activity {formatHistoryDate(item.lastEventAt)}</AppText>
+                  <AppText variant="caption" style={{ color: colors.gold, fontWeight: '700' }}>View attempt</AppText>
+                </View>
+              </GlassCard>
+            </Pressable>
           );
         }) : null}
       </View>
@@ -298,6 +312,47 @@ export default function ProgressScreen() {
         ))}
       </View>
 
+      <AppBottomSheet
+        visible={selectedHistoryItem !== null}
+        title={selectedHistoryItem?.lessonTitle ?? 'Sample attempt'}
+        description={selectedHistoryItem ? getAttemptStatusLabel(selectedHistoryItem.status) : undefined}
+        onClose={() => setSelectedHistoryItem(null)}
+      >
+        {selectedHistoryItem ? (
+          <>
+            <GlassCard variant="soft" style={styles.historySheetCard}>
+              <AppText variant="caption" muted>PREVIEW ATTEMPT</AppText>
+              <AppText variant="h3">
+                {selectedHistoryItem.completedActivityCount} of {selectedHistoryItem.totalActivityCount} sample activities explored
+              </AppText>
+              {selectedHistoryItem.currentActivityTitle ? (
+                <ProfileValueRow
+                  label={selectedHistoryItem.status === 'abandoned' ? 'Ended during' : 'Last activity'}
+                  value={selectedHistoryItem.currentActivityTitle}
+                />
+              ) : null}
+              <ProfileValueRow label="Last updated" value={formatHistoryDate(selectedHistoryItem.lastEventAt)} />
+              <AppText variant="caption" muted>
+                Sample attempts do not produce an English score or verified proficiency evidence. Typed responses are not stored.
+              </AppText>
+            </GlassCard>
+            <PrimaryButton
+              label={selectedHistoryItem.status === 'in_progress' || selectedHistoryItem.status === 'interrupted'
+                ? 'Resume sample lesson'
+                : 'Open lesson details'}
+              onPress={() => {
+                const lessonId = selectedHistoryItem.lessonId;
+                const canResume = selectedHistoryItem.status === 'in_progress' || selectedHistoryItem.status === 'interrupted';
+                setSelectedHistoryItem(null);
+                if (canResume) router.push('/lesson/player/' + lessonId);
+                else router.push('/lesson/' + lessonId);
+              }}
+            />
+            <PrimaryButton variant="secondary" label="Close attempt details" onPress={() => setSelectedHistoryItem(null)} />
+          </>
+        ) : null}
+      </AppBottomSheet>
+
       <AppText variant="caption" muted style={styles.footerNote}>
         App opens and streaks are not proof of English ability. Skill insights appear only after relevant learning evidence is available.
       </AppText>
@@ -316,6 +371,8 @@ const styles = StyleSheet.create({
   evidenceNote: { gap: spacing.sm },
   noteHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   historyCard: { gap: spacing.sm },
+  historyFooter: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.sm, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
+  historySheetCard: { gap: spacing.md },
   historyTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   historyCopy: { flex: 1, gap: spacing.xs },
   emptyHistory: { gap: spacing.sm },
