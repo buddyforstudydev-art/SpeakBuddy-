@@ -28,6 +28,13 @@ export function AppBottomSheet({
   const insets = useSafeAreaInsets();
   const { colors } = useSpeakBuddyTheme();
 
+  // React Native Web keeps a closing Modal in the DOM during its exit animation.
+  // Multiple overlapping Modal instances can leave an inactive aria-modal node
+  // without a dialog role. Closed web sheets are unmounted to avoid that state.
+  if (Platform.OS === 'web' && !visible) {
+    return null;
+  }
+
   return (
     <Modal
       visible={visible}

@@ -143,6 +143,8 @@ test('Shared bottom sheet exposes an accessible close action and scrollable cont
   assert.match(appBottomSheet, /onRequestClose={onClose}/);
   assert.match(appBottomSheet, /<Modal/);
   assert.match(appBottomSheet, /Platform\.OS === 'web'/);
+  assert.match(appBottomSheet, /Platform\.OS === 'web' && !visible/);
+  assert.match(appBottomSheet, /Closed web sheets are unmounted/);
   assert.match(appBottomSheet, /accessibilityViewIsModal: true/);
   assert.match(appBottomSheet, /accessibilityLabel={title}/);
   assert.doesNotMatch(appBottomSheet, /'aria-modal': true|accessibilityRole: 'dialog'/);
