@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -14,10 +14,6 @@ type Props = PropsWithChildren<{
   onClose: () => void;
 }>;
 
-const modalAccessibilityProps = Platform.OS === 'web'
-  ? {}
-  : { accessibilityViewIsModal: true };
-
 export function AppBottomSheet({
   visible,
   title,
@@ -28,17 +24,8 @@ export function AppBottomSheet({
   const insets = useSafeAreaInsets();
   const { colors } = useSpeakBuddyTheme();
 
-  // React Native Web keeps a closing Modal in the DOM during its exit animation.
-  // Multiple overlapping Modal instances can leave an inactive aria-modal node
-  // without a dialog role. Closed web sheets are unmounted to avoid that state.
-  if (Platform.OS === 'web' && !visible) {
-    return null;
-  }
-
   return (
     <Modal
-      role="dialog"
-      accessibilityLabel={title}
       visible={visible}
       transparent
       animationType="slide"
@@ -53,7 +40,8 @@ export function AppBottomSheet({
           onPress={onClose}
         />
         <View
-          {...modalAccessibilityProps}
+          accessible
+          accessibilityViewIsModal
           accessibilityLabel={title}
           style={[
             styles.sheet,
