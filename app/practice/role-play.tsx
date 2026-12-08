@@ -15,6 +15,7 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 type ScenarioFilter = 'all' | 'everyday' | 'introductions';
+type PracticeLevel = 'A1' | 'A2' | 'B1' | 'B2';
 
 function matchesFilter(scenario: DemoPracticeScenario, filter: ScenarioFilter) {
   if (filter === 'all') return true;
@@ -27,6 +28,7 @@ export default function RolePlayPreviewScreen() {
   const scenarios = getPracticeScenarioPreviews('role-play');
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<ScenarioFilter>('all');
+  const [practiceLevel, setPracticeLevel] = useState<PracticeLevel>('A1');
   const [selectedScenario, setSelectedScenario] = useState<DemoPracticeScenario | null>(null);
 
   const filteredScenarios = useMemo(() => {
@@ -43,7 +45,7 @@ export default function RolePlayPreviewScreen() {
 
   function startSelectedScenario() {
     if (!selectedScenario) return;
-    const route = '/practice/session?mode=role-play&scenarioId=' + selectedScenario.id;
+    const route = '/practice/session?mode=role-play&scenarioId=' + selectedScenario.id + '&level=' + practiceLevel;
     setSelectedScenario(null);
     router.push(route);
   }
@@ -174,6 +176,14 @@ export default function RolePlayPreviewScreen() {
             <GlassCard variant="soft" style={styles.detailCard}>
               <AppText variant="caption" muted>YOUR PRACTICE GOAL</AppText>
               <AppText variant="bodyLarge">{selectedScenario.objective}</AppText>
+              <AppText variant="caption" muted>PRACTICE LEVEL</AppText>
+              <View style={styles.levelOptions} accessibilityRole="radiogroup" accessibilityLabel="Choose a preview practice level">
+                {(['A1', 'A2', 'B1', 'B2'] as const).map((level) => {
+                  const selected = practiceLevel === level;
+                  return <Pressable key={level} accessibilityRole="radio" accessibilityState={{ checked: selected }} aria-checked={selected} accessibilityLabel={level} onPress={() => setPracticeLevel(level)} style={[styles.levelChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}><AppText variant="bodySmall" style={{ color: selected ? colors.violet : colors.text, fontWeight: selected ? '700' : '500' }}>{level}</AppText></Pressable>;
+                })}
+              </View>
+              <AppText variant="caption" muted>This is a session preview setting. It does not change your assessed level or learning plan.</AppText>
               <AppText variant="caption" muted>OPENING LINE</AppText>
               <AppText variant="h3">{selectedScenario.openingLine}</AppText>
             </GlassCard>
@@ -213,4 +223,6 @@ const styles = StyleSheet.create({
   openRow: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sheetTag: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   detailCard: { gap: spacing.md },
+  levelOptions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  levelChip: { minWidth: 50, minHeight: 40, borderWidth: 1, borderRadius: radius.pill, justifyContent: 'center', alignItems: 'center', paddingHorizontal: spacing.md },
 });
