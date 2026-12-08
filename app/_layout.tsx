@@ -7,6 +7,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { subscribeToLocalNotificationNavigation } from '@/application/localNotificationNavigation';
 
 import { StatePanel } from '@/components/StatePanel';
+import { ToastProvider } from '@/components/ToastProvider';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { AppearancePreferenceProvider } from '@/design-system/AppearancePreferenceProvider';
 import { getLearnerProfile } from '@/application/learnerProfile';
@@ -204,7 +205,9 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AppearancePreferenceProvider>
-        <RootNavigator />
+        <ToastProvider>
+          <RootNavigator />
+        </ToastProvider>
       </AppearancePreferenceProvider>
     </SafeAreaProvider>
   );

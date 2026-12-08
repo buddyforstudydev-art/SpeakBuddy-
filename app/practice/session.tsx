@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
+import { useToast } from '@/components/ToastProvider';
 import { AppBottomSheet } from '@/components/AppBottomSheet';
 import { AppDialog } from '@/components/AppDialog';
 import { GlassCard } from '@/components/GlassCard';
@@ -22,6 +23,7 @@ function isPracticeMode(value: string | undefined): value is DemoPracticeMode {
 export default function PracticeSessionPreviewScreen() {
   const params = useLocalSearchParams<{ mode?: string; scenarioId?: string }>();
   const { colors } = useSpeakBuddyTheme();
+  const { showToast } = useToast();
   const mode = isPracticeMode(params.mode) ? params.mode : 'free-talk';
   const scenarioId = Array.isArray(params.scenarioId) ? params.scenarioId[0] : params.scenarioId;
   const scenario = getPracticeScenarioPreview(mode, scenarioId);
@@ -64,6 +66,7 @@ export default function PracticeSessionPreviewScreen() {
     if (!trimmed || submittedReply) return;
     setSubmittedReply(trimmed);
     setLearnerText('');
+    showToast('Sample response added to this preview.', { type: 'success' });
     setShowExample(false);
   }
 

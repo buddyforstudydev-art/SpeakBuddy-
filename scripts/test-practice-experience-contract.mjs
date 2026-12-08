@@ -14,6 +14,8 @@ const summary = read('../app/practice/summary.tsx');
 const scenarios = read('../src/data/demoPracticeRepository.ts');
 const appDialog = read('../src/components/AppDialog.tsx');
 const appBottomSheet = read('../src/components/AppBottomSheet.tsx');
+const toastProvider = read('../src/components/ToastProvider.tsx');
+const settings = read('../app/settings/[section].tsx');
 
 test('Practice hub keeps the five approved destinations and truthful capability states', () => {
   for (const route of [
@@ -132,4 +134,23 @@ test('Shared bottom sheet exposes an accessible close action and scrollable cont
   assert.match(appBottomSheet, /accessibilityViewIsModal/);
   assert.match(appBottomSheet, /Close bottom sheet/);
   assert.match(appBottomSheet, /ScrollView/);
+});
+
+
+test('Global toast host supports queued feedback, actions and accessible announcements', () => {
+  assert.match(toastProvider, /ToastProvider/);
+  assert.match(toastProvider, /showToast/);
+  assert.match(toastProvider, /dismissToast/);
+  assert.match(toastProvider, /actionLabel/);
+  assert.match(toastProvider, /setTimeout/);
+  assert.match(toastProvider, /accessibilityLiveRegion/);
+  assert.match(toastProvider, /items.length >= 4/);
+});
+
+test('Privacy data export and deletion use the shared confirmation dialog', () => {
+  assert.match(settings, /AppDialog/);
+  assert.match(settings, /Review your local data export/);
+  assert.match(settings, /Delete all local learner data/);
+  assert.match(settings, /confirmDeleteLocalData/);
+  assert.doesNotMatch(settings, /Alert\\.alert/);
 });

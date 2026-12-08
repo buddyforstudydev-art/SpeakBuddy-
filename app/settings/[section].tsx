@@ -1,10 +1,11 @@
 import Constants from 'expo-constants';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { AccessibilityInfo, Alert, Platform, Pressable, Share, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, Platform, Pressable, Share, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
+import { AppDialog } from '@/components/AppDialog';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
@@ -49,6 +50,10 @@ export default function SettingsSectionScreen() {
   const [dataBusy, setDataBusy] = useState(false);
   const [dataMessage, setDataMessage] = useState<string | null>(null);
   const [dataError, setDataError] = useState(false);
+  const [exportDialogVisible, setExportDialogVisible] = useState(false);
+  const [deleteDialogVisible, setDeleteDialogVisible] = useState(false);
+  const [exportJson, setExportJson] = useState<string | null>(null);
+  const [exportDescription, setExportDescription] = useState('');
 
   const loadProfile = useCallback(async () => {
     setProfileLoading(true);
@@ -107,23 +112,9 @@ export default function SettingsSectionScreen() {
         'The JSON excludes microphone audio, transcripts, typed answers and secrets.',
         'Choose a destination in the Android share sheet. SpeakBuddy does not upload this export.',
       ].join('\n');
-      Alert.alert('Review your local data export', description, [
-        { text: 'Cancel', style: 'cancel', onPress: () => setDataBusy(false) },
-        {
-          text: 'Open share sheet',
-          onPress: () => {
-            void Share.share({
-              title: 'SpeakBuddy local data export (JSON)',
-              message: exported.json,
-            }).then(() => {
-              setDataMessage('The share sheet closed. Check the destination app to confirm whether the JSON was saved or sent.');
-            }).catch(() => {
-              setDataError(true);
-              setDataMessage('The share sheet could not be opened. Your local data was not changed.');
-            }).finally(() => setDataBusy(false));
-          },
-        },
-      ], { cancelable: true, onDismiss: () => setDataBusy(false) });
+      setExportJson(exported.json);
+      setExportDescription(description);
+      setExportDialogVisible(true);
     } catch (error: unknown) {
       setDataError(true);
       setDataMessage(
@@ -131,33 +122,43 @@ export default function SettingsSectionScreen() {
           ? 'Your full local history exceeds the safe share-sheet size limit. No records were omitted or changed. Review your history on this device and try again only after reducing what is stored.'
           : 'The local export could not be prepared. Your learner data has not been changed.',
       );
+    } finally {
       setDataBusy(false);
     }
   }, []);
 
+  const handleOpenExportShareSheet = useCallback(() => {
+    if (!exportJson) return;
+    setExportDialogVisible(false);
+    setDataBusy(true);
+    void Share.share({
+      title: 'SpeakBuddy local data export (JSON)',
+      message: exportJson,
+    }).then(() => {
+      setDataMessage('The share sheet closed. Check the destination app to confirm whether the JSON was saved or sent.');
+    }).catch(() => {
+      setDataError(true);
+      setDataMessage('The share sheet could not be opened. Your local data was not changed.');
+    }).finally(() => {
+      setDataBusy(false);
+    });
+  }, [exportJson]);
+
   const handleDeleteLocalData = useCallback(() => {
-    Alert.alert(
-      'Delete all local learner data?',
-      'This permanently removes the learner profile, lesson activity history, practice streaks, protected rest days and reminder settings from this device. The daily reminder is cancelled first. The installed app and separately managed content files are not deleted. This cannot be undone.',
-      [
-        { text: 'Keep my data', style: 'cancel' },
-        {
-          text: 'Delete local data',
-          style: 'destructive',
-          onPress: () => {
-            setDataBusy(true);
-            setDataError(false);
-            setDataMessage(null);
-            void deleteLocalLearnerData().then(() => {
-              router.replace('/welcome');
-            }).catch(() => {
-              setDataError(true);
-              setDataMessage('Deletion did not complete. Your learner records were not intentionally cleared. SpeakBuddy attempted to restore your previous reminder setting; check the reminder status in Settings.');
-            }).finally(() => setDataBusy(false));
-          },
-        },
-      ],
-    );
+    setDeleteDialogVisible(true);
+  }, []);
+
+  const confirmDeleteLocalData = useCallback(() => {
+    setDeleteDialogVisible(false);
+    setDataBusy(true);
+    setDataError(false);
+    setDataMessage(null);
+    void deleteLocalLearnerData().then(() => {
+      router.replace('/welcome');
+    }).catch(() => {
+      setDataError(true);
+      setDataMessage('Deletion did not complete. Your learner records were not intentionally cleared. SpeakBuddy attempted to restore your previous reminder setting; check the reminder status in Settings.');
+    }).finally(() => setDataBusy(false));
   }, []);
 
   if (!section) {
@@ -413,6 +414,27 @@ export default function SettingsSectionScreen() {
       ) : null}
 
       <PrimaryButton label="Return to Settings" onPress={() => router.replace('/settings')} />
+
+      <AppDialog
+        visible={exportDialogVisible}
+        title="Review your local data export"
+        description={exportDescription}
+        confirmLabel="Open share sheet"
+        cancelLabel="Cancel"
+        confirmVariant="primary"
+        onCancel={() => { setExportDialogVisible(false); setExportJson(null); }}
+        onConfirm={handleOpenExportShareSheet}
+      />
+      <AppDialog
+        visible={deleteDialogVisible}
+        title="Delete all local learner data?"
+        description="This permanently removes the learner profile, lesson activity history, practice streaks, protected rest days and reminder settings from this device. The daily reminder is cancelled first. The installed app and separately managed content files are not deleted. This cannot be undone."
+        confirmLabel="Delete local data"
+        cancelLabel="Keep my data"
+        confirmVariant="danger"
+        onCancel={() => setDeleteDialogVisible(false)}
+        onConfirm={confirmDeleteLocalData}
+      />
     </Screen>
   );
 }
