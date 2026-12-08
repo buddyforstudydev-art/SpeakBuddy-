@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-08 (latest source checkpoint: 81127cf9506aa46a861cd730555e6fd68adc47f3)
+Updated: 2026-12-08 (latest source checkpoint: 09713526cd1b7786720cd3a5c4a8336ac8b9385e)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -8,7 +8,7 @@ Active branch: feat/android-frontend-foundation
 
 **Repository:** `buddyforstudydev-art/SpeakBuddy-`  
 **Active branch:** `feat/android-frontend-foundation`  
-**Latest source commit:** `81127cf9506aa46a861cd730555e6fd68adc47f3`  
+**Latest source commit:** `09713526cd1b7786720cd3a5c4a8336ac8b9385e`  
 **Frontend programme:** 8/10 workstreams verified complete; FE-UX-31 is IN PROGRESS  
 **Backend programme:** 11/50 (22%), paused by the approved frontend-first sequence
 
@@ -25,16 +25,17 @@ Active branch: feat/android-frontend-foundation
 
 ### Current verification for FE-UX-31 source checkpoint
 
-- Source commit: `81127cf9506aa46a861cd730555e6fd68adc47f3`.
-- Android foundation: [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502) — running.
-- Browser UI smoke/responsive: [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532) — running.
-- Backend regression: [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) — running.
-- Local data boundary: [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) — running.
+- Source commit: `09713526cd1b7786720cd3a5c4a8336ac8b9385e`.
+- Android foundation: [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000) — running on this source checkpoint.
+- Browser UI smoke/responsive: [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) — running on this source checkpoint.
+- Backend regression: [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) — running on this source checkpoint.
+- Local data boundary: [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) — SUCCESS on parent source 81127cf; subsequent changes are confined to browser automation.
+- The previous browser failures on 81127cf and b3aa2e were test-harness issues: the profile-editor test needed to wait for the editor heading before counting radios, and RN Web renders both a switch wrapper and labelled native input. The current test waits for the route and inspects the labelled input's disabled state. Verify this retry before treating the browser UI journey as passing.
 - Do not close FE-UX-31 from these code changes alone. Inspect results and continue the full Profile/Settings/Privacy/Reminder interaction audit.
 
 ### Exact next action
 
-1. Verify all four workflows for `81127cf9506aa46a861cd730555e6fd68adc47f3`; fix any failing source or browser checks.
+1. Verify Android, browser and backend workflows for `09713526cd1b7786720cd3a5c4a8336ac8b9385e`; fix any failing source or browser checks.
 2. Complete FE-UX-31 interaction coverage for profile save/discard, all Settings categories, reminder availability/permission/error states, privacy-notice navigation, local export/delete confirmations and accessibility.
 3. Keep native-only export/share and deletion controls correctly gated from the browser.
 4. Close FE-UX-31 only after required focused tests, responsive/axe browser journey, typecheck, lint, local-data boundary, regression and Android APK gates pass on one source revision.

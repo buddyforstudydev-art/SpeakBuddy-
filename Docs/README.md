@@ -80,3 +80,7 @@ Branch `feat/android-frontend-foundation`, source commit `b659707f9ead46aa89a073
 ## Frontend programme update — 8 December 2026
 
 FE-UX-30 is complete for automated CI acceptance: Android workflow [48066294820](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294820) passed all 79 steps and uploaded APK artifact `16170763511`; browser [48066295085](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066295085) and backend regression [48066294822](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48066294822) passed. Frontend progress is now 8/10. FE-UX-31 is active on source commit `81127cf9506aa46a861cd730555e6fd68adc47f3`; its Android, browser, backend-regression and local-data workflows are running. See `AI_HANDOFF.md` for exact verification and continuation details.
+
+## FE-UX-31 test-harness correction checkpoint — 8 December 2026
+
+Source revision 09713526cd1b7786720cd3a5c4a8336ac8b9385e includes the profile-editor render wait and a unique labelled-input selector for the unsupported web reminder control. Android [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) and backend [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) workflows are verifying this revision. FE-UX-31 remains in progress.

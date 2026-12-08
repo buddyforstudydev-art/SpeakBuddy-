@@ -497,7 +497,7 @@ Frontend completion remains **7/10**; backend remains **11/50 (22%)**, paused.
 
 ### Current implementation checkpoint
 
-- Source commit: `81127cf9506aa46a861cd730555e6fd68adc47f3`.
+- Source commit: `09713526cd1b7786720cd3a5c4a8336ac8b9385e`.
 - Files changed: `app/profile/edit.tsx`, `app/settings/[section].tsx`, profile/settings contracts and `scripts/test-ui-smoke.mjs`.
-- Android [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502), browser [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532), backend regression [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) and local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) were running at this update.
+- Android [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) and backend regression [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) are running on the corrected browser-test revision. Local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) passed on the parent source revision; the changes after it are confined to browser automation.
 - No new data schema, persistence path, remote service or backend behavior was introduced.

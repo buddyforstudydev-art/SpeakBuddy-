@@ -1945,7 +1945,7 @@ This task is UI/UX and deterministic presentation-fixture work only. CI and brow
 ## FE-UX-31 — Profile, Settings, Privacy and Reminders — 8 December 2026
 
 **Status:** IN PROGRESS  
-**Source checkpoint:** `81127cf9506aa46a861cd730555e6fd68adc47f3`  
+**Source checkpoint:** `09713526cd1b7786720cd3a5c4a8336ac8b9385e`  
 **Frontend counter:** 8/10 completed
 
 ### Audit findings and scope
@@ -1976,12 +1976,18 @@ This task is UI/UX and deterministic presentation-fixture work only. CI and brow
 
 ### Verification workflows
 
-- Android foundation: [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502)
-- Browser UI smoke/responsive: [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532)
-- Backend regression: [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658)
-- Local data boundary: [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551)
+- Android foundation: [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000)
+- Browser UI smoke/responsive: [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293)
+- Backend regression: [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127)
+- Local data boundary: [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) — SUCCESS on parent source; subsequent changes are browser test-only.
 
-All four runs were in progress at the checkpoint. Do not claim FE-UX-31 complete until final results are verified.
+The three workflows for the corrected source revision were running at the checkpoint. Do not claim FE-UX-31 complete until final results are verified.
+
+### Browser harness corrections
+
+- The profile editor test now waits for the editor heading before counting radio options.
+- The reminder unsupported-state test targets the unique labelled native input rather than matching both the React Native Web wrapper and input roles.
+- These are test-only corrections and do not change profile or reminder product behavior.
 
 ### Device-only gates
 

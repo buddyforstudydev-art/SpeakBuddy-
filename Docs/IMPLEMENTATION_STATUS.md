@@ -1364,3 +1364,12 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Focused profile/settings contracts were extended. No new persistence, remote service or learner-data operation was added.
 - Android [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502), browser [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532), backend regression [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) and local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) were running at this checkpoint.
 - FE-UX-31 remains IN PROGRESS; complete the entire interaction and accessibility audit before closing.
+
+## FE-UX-31 E2E correction checkpoint — 8 December 2026
+
+- Current source checkpoint: 09713526cd1b7786720cd3a5c4a8336ac8b9385e.
+- The browser learner journey exposed two selector/timing issues in the test harness. The profile editor radio-count assertion now waits for the editor heading. The unsupported reminder assertion now selects the single labelled native switch input, avoiding the duplicate visible wrapper/native-input role pair emitted by React Native Web.
+- No app behavior was weakened and no underlying reminder/profile service was changed for these test corrections.
+- New Android workflow [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser workflow [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) and backend regression [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) are running on this source revision.
+- The prior local data boundary acceptance [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) passed on parent source 81127cf; later changes are confined to browser automation.
+- FE-UX-31 remains IN PROGRESS.

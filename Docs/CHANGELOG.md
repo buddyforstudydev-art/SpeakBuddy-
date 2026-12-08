@@ -674,3 +674,11 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Extended profile editor and settings accessibility contracts. No new persistence or backend implementation was introduced.
 - Source commit: `81127cf9506aa46a861cd730555e6fd68adc47f3`.
 - Android [48117900502](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900502), browser [48117900532](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900532), backend regression [48117900658](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900658) and local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) are the verification runs for this checkpoint.
+
+## 2026-12-08 — FE-UX-31 E2E harness corrections
+
+- Added a route-render wait before checking the five-step profile editor radio controls.
+- Updated the unsupported browser reminder assertion to target the single labelled native input; React Native Web also exposes a visible wrapper with the same switch role.
+- No learner-facing behavior or underlying profile/reminder service was changed by these test corrections.
+- Source commit: 09713526cd1b7786720cd3a5c4a8336ac8b9385e.
+- Verification: Android [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293), backend [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127); results pending.
