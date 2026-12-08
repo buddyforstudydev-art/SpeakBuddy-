@@ -94,6 +94,11 @@ function close(target) {
 
 async function waitForActiveModalDialog(page) {
   await page.locator('[role="dialog"][aria-modal="true"]').last().waitFor({ state: 'visible' });
+  await page.waitForFunction(
+    () => document.querySelectorAll('[aria-modal="true"]:not([role="dialog"])').length === 0,
+    undefined,
+    { timeout: 10000 },
+  );
 }
 
 async function assertAccessible(page, label) {
