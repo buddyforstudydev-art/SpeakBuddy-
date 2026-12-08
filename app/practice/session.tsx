@@ -30,6 +30,7 @@ export default function PracticeSessionPreviewScreen() {
   const rawLevel = Array.isArray(params.level) ? params.level[0] : params.level;
   const practiceLevel = rawLevel && ['A1', 'A2', 'B1', 'B2'].includes(rawLevel) ? rawLevel : 'A1';
   const scenario = getPracticeScenarioPreview(mode, scenarioId);
+  const currentScenarioId = scenario?.id ?? scenarioId ?? '';
 
   const [learnerText, setLearnerText] = useState('');
   const [submittedReply, setSubmittedReply] = useState('');
@@ -61,7 +62,7 @@ export default function PracticeSessionPreviewScreen() {
 
   function finishPreview() {
     setShowExitDialog(false);
-    router.replace('/practice/summary?mode=' + mode + '&scenarioId=' + scenario.id + '&level=' + practiceLevel);
+    router.replace('/practice/summary?mode=' + mode + '&scenarioId=' + currentScenarioId + '&level=' + practiceLevel);
   }
 
   function addTemporaryReply() {
