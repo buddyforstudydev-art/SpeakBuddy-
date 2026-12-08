@@ -830,10 +830,16 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
 
       if (route.path === '/settings/privacy') {
-        await page.getByRole('button', { name: 'Delete all local learner data', exact: true }).click();
-        await page.getByRole('heading', { name: 'Delete all local learner data?', exact: true }).waitFor();
-        await page.getByRole('button', { name: 'Keep my data', exact: true }).click();
         await page.getByRole('heading', { name: 'Privacy & Data', exact: true }).waitFor();
+        await page.getByText('Use the installed app for data controls', { exact: true }).waitFor();
+        await page.getByText('The local JSON share and destructive deletion controls are available in the installed mobile app.', { exact: true }).waitFor();
+        assert.equal(
+          await page.getByRole('button', { name: 'Delete all local learner data', exact: true }).count(),
+          0,
+          'web must not expose native-only destructive local-data controls',
+        );
+        await assertNoHorizontalOverflow(page, 'Privacy & Data web state at 390px');
+        await assertAccessible(page, 'Privacy & Data web state at 390px');
       }
 
       if (route.path === '/practice/grammar') {
