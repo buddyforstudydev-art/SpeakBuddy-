@@ -345,8 +345,8 @@ export default function ProgressScreen() {
                 const lessonId = selectedHistoryItem.lessonId;
                 const canResume = selectedHistoryItem.status === 'in_progress' || selectedHistoryItem.status === 'interrupted';
                 setSelectedHistoryItem(null);
-                if (canResume) router.push('/lesson/player/' + lessonId);
-                else router.push('/lesson/' + lessonId);
+                if (canResume) router.push(`/lesson/player/${lessonId}`);
+                else router.push(`/lesson/${lessonId}`);
               }}
             />
             <PrimaryButton variant="secondary" label="Close attempt details" onPress={() => setSelectedHistoryItem(null)} />
