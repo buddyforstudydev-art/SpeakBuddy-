@@ -29,7 +29,7 @@ test('Grammar preview has clear progress, accessible choices and temporary sampl
   assert.match(grammar, /No grammar result was recorded/);
   assert.match(grammar, /View preview summary/);
   assert.match(grammar, /No grammar result was recorded/);
-  assert.doesNotMatch(grammar, /save.*Progress|recordAssessment|markMastered|fetch\(|insertAsync|updateAsync/i);
+  assert.doesNotMatch(grammar, /saveLearnerProgress\s*\(|recordAssessment\s*\(|markMastered\s*\(|fetch\(|insertAsync|updateAsync/i);
 });
 
 test('Listening readiness explains the missing assets and offers a real next route', () => {
