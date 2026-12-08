@@ -235,7 +235,7 @@ export default function PracticeSessionPreviewScreen() {
         <GlassCard style={styles.transcriptCard}>
           <View style={styles.transcriptHeader}>
             <Ionicons name="reader-outline" size={18} color={colors.violet} />
-            <AppText variant="bodyLarge">Sample transcript</AppText>
+            <AppText variant="h3">Sample transcript</AppText>
           </View>
           <View style={[styles.transcriptLine, { borderTopColor: colors.border }]}>
             <AppText variant="caption" muted>BUDDY</AppText>

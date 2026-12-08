@@ -69,6 +69,10 @@ test('Session keeps Buddy turns scripted and learner text temporary', () => {
   assert.ok(!['requestRecordingPermission', 'startRecording', 'uploadAudio', 'speechToText', 'fetch('].some((token) => session.includes(token)), 'conversation preview must not call production audio or remote services');
 });
 
+test('Conversation transcript title is exposed as a semantic section heading', () => {
+  assert.match(session, /<AppText variant="h3">Sample transcript<\/AppText>/);
+});
+
 test('Summary does not claim a real assessment, AI response or saved transcript', () => {
   assert.match(summary, /No session result was recorded/);
   assert.match(summary, /not saved, sent to an AI service or assessed/);
