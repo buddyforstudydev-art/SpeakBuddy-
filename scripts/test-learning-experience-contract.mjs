@@ -99,9 +99,9 @@ test('Lesson summary reports preview exploration, not learner performance or sav
   assert.match(summary, /getCompletedLessonPreviewSummary/);
   assert.match(summary, /No completed sample preview yet/);
   assert.match(summary, /completedActivityCount/);
-  assert.match(summary, /summary\.activities\.map/);
+  assert.match(summary, /completed\.activities\.map/);
   assert.match(summary, /Skipped · not counted as complete/);
-  assert.match(summary, /summary\.activities\.map/);
+  assert.match(summary, /completed\.activities\.map/);
   assert.doesNotMatch(summary, /CEFR|mastery|score\s*[:=]|\b\d+%/i);
 });
 
@@ -237,7 +237,7 @@ test('Lesson summary distinguishes completed preview exploration from learner as
   assert.match(summary, /getCompletedLessonPreviewSummary/);
   assert.match(summary, /No completed sample preview yet/);
   assert.match(summary, /completedActivityCount/);
-  assert.match(summary, /summary\.activities\.map/);
+  assert.match(summary, /completed\.activities\.map/);
   assert.match(summary, /Skipped · not counted as complete/);
   assert.match(summary, /Not assessed · Text-only preview/);
   assert.match(summary, /No learner result was recorded/);
