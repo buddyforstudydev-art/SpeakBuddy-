@@ -45,7 +45,7 @@ test('skill registry uses the seven product-defined competencies in stable order
   const skills = getDemoProgressOverview().skills;
   assert.equal(
     skills.map((skill) => skill.id).join(','),
-    'listening,fluency,pronunciation,grammar,vocabulary,interaction,discourse',
+    'listening,speaking,pronunciation,grammar,vocabulary,interaction,discourse',
   );
   assert.equal(
     skills.map((skill) => skill.name).join('|'),
