@@ -717,6 +717,16 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Close details', exact: true }).click();
       }
 
+      if (route.path === '/(tabs)/me' || route.path === '/me') {
+        await page.getByRole('heading', { name: 'Me', exact: true }).waitFor();
+        await page.getByText('Your learning profile', { exact: true }).waitFor();
+        for (const title of ['Progress', 'Daily reminders', 'Word review', 'Pack Manager', 'Privacy & Data', 'Settings']) {
+          await page.getByRole('button', { name: 'Open ' + title, exact: true }).waitFor();
+        }
+        await assertNoHorizontalOverflow(page, 'Me hub quick access at 390px');
+        await assertAccessible(page, 'Me hub quick access at 390px');
+      }
+
       if (route.path === '/profile/edit') {
         await page.getByRole('button', { name: 'Cancel editing preferences', exact: true }).click();
         await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor();

@@ -186,3 +186,25 @@ test('Profile preference editor confirms before discarding unsaved changes', () 
   assert.match(profileEditor, /Discard changes/);
   assert.match(profileEditor, /confirmDiscard/);
 });
+
+
+test('Me hub presents complete quick access to learner areas and device-local privacy', () => {
+  const me = read('../app/(tabs)/me.tsx');
+  for (const token of [
+    'Your learning profile',
+    'View full profile',
+    'Edit learning preferences',
+    'Progress',
+    'Daily reminders',
+    'Word review',
+    'Pack Manager',
+    'Privacy & Data',
+    'Settings',
+    'ON THIS DEVICE',
+    'no remote account, cloud sync or learner-data upload',
+  ]) {
+    assert.ok(me.includes(token), 'missing Me hub element: ' + token);
+  }
+  assert.match(me, /quickLinks\.map/);
+  assert.match(me, /accessibilityRole="button"/);
+});
