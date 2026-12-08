@@ -19,7 +19,7 @@ const settingsSection = read('../app/settings/[section].tsx');
 test('Words screen uses the sample vocabulary facade and labels the catalogue boundary', () => {
   assert.match(words, /searchVocabularyPreview/);
   assert.match(words, /SAMPLE WORD BANK/);
-  assert.match(words, /not the Core-3000 catalogue/);
+  assert.match(words, /not the Core-3000/);
   assert.match(words, /Search sample words or meanings/);
   assert.match(words, /Clear vocabulary search/);
   assert.match(words, /SAMPLE WORD/);
@@ -32,8 +32,8 @@ test('Word detail uses the application facade and does not imply unavailable aud
   assert.match(wordDetail, /MEANING/);
   assert.match(wordDetail, /EXAMPLE/);
   assert.match(wordDetail, /learningHint/);
-  assert.match(wordDetail, /review choice is temporary/);
-  assert.match(wordDetail, /does not change a real learning schedule/);
+  assert.match(wordDetail, /choice stays in the temporary preview only/);
+  assert.match(wordDetail, /No word is added to a persistent learner queue/);
   assert.doesNotMatch(wordDetail, /playAudio|startRecording|pronunciationScore/i);
 });
 
@@ -43,7 +43,7 @@ test('Sample vocabulary review remains temporary and does not write mastery or d
   assert.match(review, /setRevealed/);
   assert.match(review, /setFinished/);
   assert.match(review, /No learning record was saved/);
-  assert.match(review, /do not update mastery, coverage, review dates or a spaced-repetition schedule/);
+  assert.match(review, /do not update mastery, vocabulary coverage, review dates, reminders or a spaced-repetition schedule/);
   assert.doesNotMatch(review, /saveReview|updateMastery|nextReviewAt|persistReview/i);
 });
 
