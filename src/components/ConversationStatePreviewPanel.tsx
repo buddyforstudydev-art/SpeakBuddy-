@@ -83,12 +83,12 @@ export function ConversationStatePreviewPanel({ sampleCaption }: Props) {
             <AppText variant="bodyLarge">{details.label}</AppText>
           </View>
           <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
-            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>DEMO</AppText>
+            <AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>DEMO</AppText>
           </View>
         </View>
         <AppText variant="bodySmall" muted>{details.description}</AppText>
 
-        <View style={styles.journey} accessibilityRole="list" accessibilityLabel="Conversation turn sequence">
+        <View style={styles.journey} accessibilityLabel="Conversation turn sequence">
           {journey.map((item, index) => {
             const active = activeJourneyIndex >= index;
             return (
