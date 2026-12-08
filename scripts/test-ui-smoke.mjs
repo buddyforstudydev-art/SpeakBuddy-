@@ -573,6 +573,25 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('Your choice is temporary in this frontend preview.', { exact: false }).waitFor();
       }
 
+      if (route.path === '/practice/free-talk') {
+        const search = page.getByRole('textbox', { name: 'Search Free Talk topics' });
+        await search.fill('park');
+        await page.getByRole('button', { name: 'Preview topic: Describe a place you like', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Preview topic: Talk about something you enjoy', exact: true }).waitFor({ state: 'detached' });
+        await page.getByRole('button', { name: 'Clear Free Talk search', exact: true }).click();
+        await page.getByRole('radio', { name: 'Personal interests', exact: true }).click();
+        await page.getByRole('button', { name: 'Preview topic: Share a small goal', exact: true }).click();
+        await page.getByRole('heading', { name: 'Share a small goal', exact: true }).waitFor();
+        await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'Free Talk topic details at 390px');
+        await assertAccessible(page, 'Free Talk topic details at 390px');
+        await page.getByRole('button', { name: 'Start this topic', exact: true }).click();
+        await page.getByRole('heading', { name: 'Share a small goal', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'End conversation', exact: true }).click();
+        await page.getByRole('button', { name: 'End preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'You explored Free Talk.', exact: true }).waitFor();
+      }
+
       if (route.path === '/practice/role-play') {
         const search = page.getByRole('textbox', { name: 'Search role-play scenarios' });
         await search.fill('directions');

@@ -9,6 +9,7 @@ function read(path) {
 const hub = read('../app/(tabs)/practice.tsx');
 const freeTalk = read('../app/practice/free-talk.tsx');
 const rolePlay = read('../app/practice/role-play.tsx');
+const freeTalk = read('../app/practice/free-talk.tsx');
 const session = read('../app/practice/session.tsx');
 const summary = read('../app/practice/summary.tsx');
 const scenarios = read('../src/data/demoPracticeRepository.ts');
@@ -153,4 +154,17 @@ test('Privacy data export and deletion use the shared confirmation dialog', () =
   assert.match(settings, /Delete all local learner data/);
   assert.match(settings, /confirmDeleteLocalData/);
   assert.doesNotMatch(settings, /Alert\\.alert/);
+});
+
+
+test('Free Talk topic library provides search, filters and topic details before the session', () => {
+  assert.match(freeTalk, /Search Free Talk topics/);
+  assert.match(freeTalk, /Daily life/);
+  assert.match(freeTalk, /Personal interests/);
+  assert.match(freeTalk, /No matching topics/);
+  assert.match(freeTalk, /AppBottomSheet/);
+  assert.match(freeTalk, /YOUR PRACTICE GOAL/);
+  assert.match(freeTalk, /OPENING QUESTION/);
+  assert.match(freeTalk, /Start this topic/);
+  assert.match(freeTalk, /No live microphone or AI tutor/);
 });

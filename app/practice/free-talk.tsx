@@ -1,95 +1,199 @@
+import { useMemo, useState } from 'react';
+import { Pressable, StyleSheet, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
+import { AppBottomSheet } from '@/components/AppBottomSheet';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
-import { getPracticeScenarioPreview } from '@/application/practicePreview';
+import { getPracticeScenarioPreviews, type DemoPracticeScenario } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
+type TopicFilter = 'all' | 'daily-life' | 'personal';
+
+function matchesFilter(scenario: DemoPracticeScenario, filter: TopicFilter) {
+  if (filter === 'all') return true;
+  if (filter === 'daily-life') return scenario.id === 'daily-reflection' || scenario.id === 'describe-a-place';
+  return scenario.id === 'talk-about-a-hobby' || scenario.id === 'make-a-small-plan';
+}
+
 export default function FreeTalkPreviewScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const scenario = getPracticeScenarioPreview('free-talk');
+  const scenarios = getPracticeScenarioPreviews('free-talk');
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState<TopicFilter>('all');
+  const [selectedScenario, setSelectedScenario] = useState<DemoPracticeScenario | null>(null);
 
-  if (!scenario) {
-    return (
-      <Screen>
-        <StatePanel
-          state="empty"
-          title="Free Talk preview is unavailable"
-          description="Return to Practice to explore another available activity."
-          actionLabel="Back to Practice"
-          onAction={() => router.replace('/(tabs)/practice')}
-        />
-      </Screen>
-    );
+  const visibleScenarios = useMemo(() => {
+    const normalized = query.trim().toLocaleLowerCase();
+    return scenarios.filter((scenario) => (
+      matchesFilter(scenario, filter) &&
+      (!normalized || [scenario.title, scenario.setting, scenario.objective].some((value) => value.toLocaleLowerCase().includes(normalized)))
+    ));
+  }, [filter, query, scenarios]);
+
+  function startSelectedTopic() {
+    if (!selectedScenario) return;
+    const target = '/practice/session?mode=free-talk&scenarioId=' + selectedScenario.id;
+    setSelectedScenario(null);
+    router.push(target);
   }
 
   return (
-    <Screen>
-      <PrimaryButton
-        size="compact"
-        label="Back to Practice"
-        variant="ghost"
-        onPress={() => router.back()}
-        accessibilityLabel="Go back to Practice"
-      />
-
+    <Screen testID="free-talk-topics">
+      <PrimaryButton size="compact" label="Back to Practice" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to Practice" />
       <ScreenHeader
-        eyebrow="FREE TALK · TEXT PREVIEW"
+        eyebrow="FREE TALK · TOPIC LIBRARY"
         title="Start with something familiar."
-        description="Open conversation begins with one topic, one idea and room to express yourself."
+        description="Choose one idea, think of a sentence and explore a fixed example exchange."
       />
 
-      <GlassCard variant="raised" style={styles.topicCard}>
-        <View style={styles.topicTop}>
-          <View style={[styles.topicIcon, { backgroundColor: colors.glassStrong }]}>
-            <Ionicons name="chatbubble-ellipses-outline" size={22} color={colors.violet} />
-          </View>
-          <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
-            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SAMPLE TOPIC</AppText>
-          </View>
-        </View>
-        <AppText variant="caption" muted>YOUR TOPIC</AppText>
-        <AppText variant="h2">{scenario.title}</AppText>
-        <AppText variant="bodyLarge">{scenario.openingLine}</AppText>
-        <View style={styles.objective}>
-          <Ionicons name="flag-outline" size={17} color={colors.gold} />
-          <AppText variant="bodySmall" muted>{scenario.objective}</AppText>
-        </View>
-        <AppText variant="caption" muted>{scenario.setting}</AppText>
+      <GlassCard variant="soft" style={styles.notice}>
+        <Ionicons name="shield-checkmark-outline" size={19} color={colors.info} />
+        <AppText variant="bodySmall" muted>These topics use authored prompts and examples. There is no live microphone or AI tutor in this prototype.</AppText>
       </GlassCard>
 
-      <GlassCard variant="soft" style={styles.boundaryCard}>
-        <View style={styles.boundaryHeading}>
-          <Ionicons name="information-circle-outline" size={19} color={colors.info} />
-          <AppText variant="h3">A scripted example</AppText>
-        </View>
-        <AppText variant="bodySmall" muted>
-          Buddy will not listen or generate a reply in this build. You can write a temporary response and reveal a fixed example dialogue.
-        </AppText>
-      </GlassCard>
+      <View style={[styles.searchBox, { borderColor: colors.border, backgroundColor: colors.raised }]}>
+        <Ionicons name="search-outline" size={19} color={colors.tertiary} />
+        <TextInput
+          value={query}
+          onChangeText={setQuery}
+          placeholder="Search a topic or practice goal"
+          placeholderTextColor={colors.tertiary}
+          accessibilityLabel="Search Free Talk topics"
+          returnKeyType="search"
+          style={[styles.searchInput, { color: colors.text }]}
+        />
+        {query ? (
+          <Pressable accessibilityRole="button" accessibilityLabel="Clear Free Talk search" onPress={() => setQuery('')}>
+            <Ionicons name="close-circle" size={19} color={colors.tertiary} />
+          </Pressable>
+        ) : null}
+      </View>
 
-      <PrimaryButton
-        size="large"
-        label="Explore this conversation"
-        onPress={() => router.push('/practice/session?mode=free-talk&scenarioId=daily-reflection')}
-      />
+      <View style={styles.filterSection}>
+        <AppText variant="caption" muted>TOPIC GROUP</AppText>
+        <View style={styles.filters} accessibilityRole="radiogroup" accessibilityLabel="Free Talk topic group">
+          {([
+            { value: 'all', label: 'All topics' },
+            { value: 'daily-life', label: 'Daily life' },
+            { value: 'personal', label: 'Personal interests' },
+          ] as const).map((item) => {
+            const selected = filter === item.value;
+            return (
+              <Pressable
+                key={item.value}
+                accessibilityRole="radio"
+                accessibilityState={{ selected }}
+                accessibilityLabel={item.label}
+                onPress={() => setFilter(item.value)}
+                style={[styles.filterChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}
+              >
+                <AppText variant="bodySmall" style={{ color: selected ? colors.violet : colors.text, fontWeight: selected ? '700' : '500' }}>{item.label}</AppText>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <View style={styles.topicList}>
+        {visibleScenarios.map((scenario, index) => (
+          <Pressable
+            key={scenario.id}
+            accessibilityRole="button"
+            accessibilityLabel={'Preview topic: ' + scenario.title}
+            accessibilityHint="Opens the topic goal and sample conversation."
+            onPress={() => setSelectedScenario(scenario)}
+            style={({ pressed }) => ({ opacity: pressed ? 0.84 : 1 })}
+          >
+            <GlassCard variant={index === 0 ? 'raised' : 'default'} style={styles.topicCard}>
+              <View style={styles.topicTop}>
+                <View style={[styles.topicIcon, { backgroundColor: colors.glassStrong }]}>
+                  <Ionicons name="chatbubble-ellipses-outline" size={21} color={colors.gold} />
+                </View>
+                <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
+                  <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SCRIPTED PREVIEW</AppText>
+                </View>
+              </View>
+              <AppText variant="h3">{scenario.title}</AppText>
+              <View style={styles.settingRow}>
+                <Ionicons name="chatbubble-outline" size={15} color={colors.secondary} />
+                <AppText variant="bodySmall" muted>{scenario.setting}</AppText>
+              </View>
+              <AppText variant="bodySmall">{scenario.objective}</AppText>
+              <View style={[styles.openRow, { borderTopColor: colors.border }]}>
+                <AppText variant="bodySmall" style={{ color: colors.gold, fontWeight: '700' }}>View topic details</AppText>
+                <Ionicons name="arrow-forward" size={17} color={colors.gold} />
+              </View>
+            </GlassCard>
+          </Pressable>
+        ))}
+      </View>
+
+      {visibleScenarios.length === 0 ? (
+        <StatePanel
+          state="empty"
+          title="No matching topics"
+          description="Try another phrase or switch to All topics."
+          actionLabel="Show all topics"
+          onAction={() => { setQuery(''); setFilter('all'); }}
+        />
+      ) : null}
+
+      <AppBottomSheet
+        visible={selectedScenario !== null}
+        title={selectedScenario?.title ?? 'Topic details'}
+        description={selectedScenario?.setting}
+        onClose={() => setSelectedScenario(null)}
+      >
+        {selectedScenario ? (
+          <>
+            <View style={[styles.sheetTag, { backgroundColor: colors.glassStrong }]}>
+              <Ionicons name="eye-outline" size={15} color={colors.violet} />
+              <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>FIXED TEXT PREVIEW</AppText>
+            </View>
+            <GlassCard variant="soft" style={styles.detailCard}>
+              <AppText variant="caption" muted>YOUR PRACTICE GOAL</AppText>
+              <AppText variant="bodyLarge">{selectedScenario.objective}</AppText>
+              <AppText variant="caption" muted>OPENING QUESTION</AppText>
+              <AppText variant="h3">{selectedScenario.openingLine}</AppText>
+            </GlassCard>
+            <GlassCard style={styles.detailCard}>
+              <AppText variant="caption" muted>EXAMPLE RESPONSE</AppText>
+              <AppText>{selectedScenario.sampleLearnerReply}</AppText>
+              <AppText variant="caption" muted>BUDDY · FIXED SAMPLE LINE</AppText>
+              <AppText>{selectedScenario.sampleBuddyReply}</AppText>
+            </GlassCard>
+            <AppText variant="caption" muted>This example is written in advance and will not respond to your own words.</AppText>
+            <PrimaryButton size="large" label="Start this topic" onPress={startSelectedTopic} />
+          </>
+        ) : null}
+      </AppBottomSheet>
+
+      <PrimaryButton label="Return to Practice" variant="secondary" onPress={() => router.replace('/(tabs)/practice')} />
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
+  notice: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
+  searchBox: { minHeight: 52, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  searchInput: { flex: 1, minHeight: 48, fontSize: 16 },
+  filterSection: { gap: spacing.sm },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  filterChip: { minHeight: 40, borderWidth: 1, borderRadius: radius.pill, justifyContent: 'center', paddingHorizontal: spacing.md },
+  topicList: { gap: spacing.md },
   topicCard: { gap: spacing.md, padding: spacing.xl },
   topicTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  topicIcon: { width: 48, height: 48, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
+  topicIcon: { width: 46, height: 46, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   previewTag: { borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs },
-  objective: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  boundaryCard: { gap: spacing.sm },
-  boundaryHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  settingRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  openRow: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.md, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  sheetTag: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: spacing.md, paddingVertical: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  detailCard: { gap: spacing.md },
 });
