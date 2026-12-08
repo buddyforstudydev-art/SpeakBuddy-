@@ -523,7 +523,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         const quickResponse = page.getByRole('textbox', { name: 'Your sample response' });
         await quickResponse.fill('I live in Mumbai.');
         await page.reload();
-        await page.getByText('QUESTION', { exact: true }).last().waitFor({ timeout: 15000 });
+        await page.getByText('QUESTION', { exact: true }).first().waitFor({ timeout: 15000 });
         const resumedQuickResponse = page.getByRole('textbox', { name: 'Your sample response' });
         assert.equal(await resumedQuickResponse.inputValue(), '', 'an interrupted lesson should restore its activity position but not its temporary response');
         await assertNoHorizontalOverflow(page, 'resumed lesson activity at 390px');
