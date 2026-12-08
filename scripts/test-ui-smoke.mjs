@@ -718,8 +718,10 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       if (route.path === '/words') {
         await page.getByRole('heading', { name: 'Words for everyday conversations.', exact: true }).waitFor();
         await page.getByText('SAMPLE WORD BANK', { exact: true }).waitFor();
-        const filters = page.getByRole('radio');
+        const filters = page.getByRole('radiogroup', { name: 'Filter vocabulary by part of speech' }).getByRole('radio');
         assert.equal(await filters.count(), 4, 'the sample catalogue should expose four part-of-speech filters');
+        const topicFilters = page.getByRole('radiogroup', { name: 'Filter vocabulary by topic' }).getByRole('radio');
+        assert.equal(await topicFilters.count(), 4, 'the sample catalogue should expose four topic filters');
         await page.getByRole('radio', { name: 'Nouns', exact: true }).click();
         await page.getByText('3 sample words', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'vocabulary noun filter at 390px');
