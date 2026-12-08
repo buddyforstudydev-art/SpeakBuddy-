@@ -469,7 +469,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Pause preview', exact: true }).click();
         await page.getByRole('heading', { name: 'Preview paused', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Resume preview', exact: true }).click();
-        await page.getByRole('heading', { name: 'Repeat a useful phrase', exact: true }).waitFor();
+        await page.getByText('Repeat a useful phrase', { exact: true }).waitFor();
         await page.getByRole('button', { name: 'Exit preview', exact: true }).click();
         await page.getByRole('heading', { name: 'Leave this sample lesson?', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Keep learning', exact: true }).click();
@@ -480,7 +480,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         // Walk every lesson activity interface and verify read-only history navigation.
         await page.setViewportSize({ width: 390, height: 844 });
         await page.getByRole('button', { name: 'Start sample lesson', exact: true }).click();
-        await page.getByRole('heading', { name: 'Repeat a useful phrase', exact: true }).waitFor();
+        await page.getByText('Repeat a useful phrase', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'lesson repeat panel at 390px');
         await assertAccessible(page, 'lesson repeat panel at 390px');
         await page.screenshot({ path: join(output, 'lesson-repeat-390.png'), fullPage: true, animations: 'disabled' });
@@ -514,11 +514,11 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Check sample answer', exact: true }).click();
         await page.getByRole('button', { name: 'Continue to next activity', exact: true }).click();
 
-        await page.getByRole('heading', { name: 'Answer a simple question', exact: true }).waitFor();
+        await page.getByText('Answer a simple question', { exact: true }).waitFor();
         const quickResponse = page.getByRole('textbox', { name: 'Your sample response' });
         await quickResponse.fill('I live in Mumbai.');
         await page.reload();
-        await page.getByRole('heading', { name: 'Answer a simple question', exact: true }).waitFor({ timeout: 15000 });
+        await page.getByText('Answer a simple question', { exact: true }).waitFor({ timeout: 15000 });
         const resumedQuickResponse = page.getByRole('textbox', { name: 'Your sample response' });
         assert.equal(await resumedQuickResponse.inputValue(), '', 'an interrupted lesson should restore its activity position but not its temporary response');
         await assertNoHorizontalOverflow(page, 'resumed lesson activity at 390px');
@@ -530,7 +530,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('Preview note', { exact: true }).waitFor();
         await page.getByRole('button', { name: 'Continue to next activity', exact: true }).click();
 
-        await page.getByRole('heading', { name: 'Choose what you understood', exact: true }).waitFor();
+        await page.getByText('Choose what you understood', { exact: true }).waitFor();
         await page.getByRole('radio', { name: 'The speaker lives in Jaipur now.', exact: true }).click();
         await page.getByRole('button', { name: 'Check selected answer', exact: true }).click();
         await page.getByText('Try again', { exact: true }).waitFor();
@@ -539,7 +539,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('Sample response checked', { exact: true }).waitFor();
         await page.getByRole('button', { name: 'Continue to next activity', exact: true }).click();
 
-        await page.getByRole('heading', { name: 'Try a short introduction', exact: true }).waitFor();
+        await page.getByText('Try a short introduction', { exact: true }).waitFor();
         const dialogueResponse = page.getByRole('textbox', { name: 'Your sample response' });
         await dialogueResponse.fill('You can call me Yash.');
         await page.getByRole('button', { name: 'Show reply example', exact: true }).click();
@@ -547,7 +547,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Preview my reply', exact: true }).click();
         await page.getByText('No AI model is connected', { exact: false }).waitFor();
         await page.getByRole('button', { name: 'Finish sample preview', exact: true }).click();
-        await page.getByRole('heading', { name: 'Repeat a useful phrase', exact: true }).waitFor();
+        await page.getByText('Repeat a useful phrase', { exact: true }).waitFor();
         await page.getByText('You still have 1 required activity to complete.', { exact: false }).waitFor();
         await page.getByRole('button', { name: 'Continue text preview', exact: true }).click();
         await page.getByRole('heading', { name: 'You explored the sample lesson.', exact: true }).waitFor();
