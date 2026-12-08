@@ -321,7 +321,14 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.getByText('Speak confidently in everyday situations', { exact: true }).last().waitFor();
 
     await page.getByRole('button', { name: 'Edit learning preferences' }).click();
+    const goalRadios = page.getByRole('radio');
+    assert.ok(await goalRadios.count() >= 3, 'profile goal editor should expose the available radio choices');
+    assert.equal(await page.getByRole('radio', { checked: true }).count(), 1, 'exactly one saved profile goal should be checked');
+    for (const radio of await goalRadios.all()) {
+      assert.ok(['true', 'false'].includes(await radio.getAttribute('aria-checked')), 'each profile choice must expose aria-checked');
+    }
     await page.getByRole('radio', { name: 'Prepare for interviews and job opportunities', exact: true }).click();
+    assert.equal(await page.getByRole('radio', { checked: true }).count(), 1, 'profile goal selection must remain mutually exclusive');
     for (let step = 0; step < 4; step += 1) {
       await continueButton().click();
     }
@@ -461,6 +468,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       { path: '/progress/skill/discourse', name: 'Discourse skill detail' },
       { path: '/reminders', name: 'Daily reminder' },
       { path: '/packs', name: 'Pack Manager' },
+      { path: '/settings', name: 'Settings home' },
       { path: '/settings/learning', name: 'Learning settings' },
       { path: '/settings/audio', name: 'Audio settings' },
       { path: '/settings/accessibility', name: 'Accessibility settings' },
@@ -1146,6 +1154,57 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Your learning preferences.', exact: true }).waitFor();
       }
 
+      if (route.path === '/settings') {
+        await page.getByRole('heading', { name: 'Settings', exact: true }).waitFor();
+        for (const title of ['Appearance', 'Learning', 'Audio & Speech', 'Accessibility', 'Privacy & Data', 'Downloads & Storage', 'About & Licenses']) {
+          await page.getByRole('button', { name: 'Open ' + title + ' settings', exact: true }).waitFor();
+        }
+        await page.getByText('Device-local by design', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'Settings home at 390px');
+        await assertAccessible(page, 'Settings home at 390px');
+      }
+
+      if (route.path === '/settings/learning') {
+        for (const label of ['Learning goal', 'Target timeline', 'Daily practice', 'Native language', 'Speaking comfort (self-reported)']) {
+          await page.getByText(label, { exact: true }).waitFor();
+        }
+        for (const action of ['Edit learning preferences', 'Manage daily reminder', 'View practice progress', 'View full profile']) {
+          await page.getByRole('button', { name: action, exact: true }).waitFor();
+        }
+        await assertNoHorizontalOverflow(page, 'Learning settings at 390px');
+        await assertAccessible(page, 'Learning settings at 390px');
+      }
+
+      if (route.path === '/settings/accessibility') {
+        await page.getByText('System text scale', { exact: true }).waitFor();
+        await page.getByText('Reduce motion', { exact: true }).waitFor();
+        await page.getByText('System settings control these preferences', { exact: true }).waitFor();
+        assert.equal(await page.getByRole('switch').count(), 0, 'read-only Android system preferences must not be shown as app-owned toggles');
+        assert.equal(await page.getByRole('radio').count(), 0, 'read-only Android system preferences must not be shown as selectable app preferences');
+        const pageText = await page.locator('body').innerText();
+        assert.match(pageText, /Reduce motion[\s\S]*(Enabled|Disabled|Checking system preference|Unavailable)/);
+        await assertNoHorizontalOverflow(page, 'Accessibility settings at 390px');
+        await assertAccessible(page, 'Accessibility settings at 390px');
+      }
+
+      if (route.path === '/settings/storage') {
+        await page.getByRole('button', { name: 'Open Pack Manager', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Open Pack Manager', exact: true }).click();
+        await page.getByRole('heading', { name: 'Pack Manager', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Go back to the previous screen', exact: true }).click();
+        await page.getByRole('heading', { name: 'Downloads & Storage', exact: true }).waitFor();
+      }
+
+      if (route.path === '/reminders') {
+        await page.getByText('Local reminders require the installed app', { exact: true }).waitFor();
+        const reminderSwitch = page.getByRole('switch', { name: 'Daily practice reminder' });
+        assert.equal(await reminderSwitch.isDisabled(), true, 'browser preview must not expose a native reminder switch as active');
+        assert.equal(await page.getByRole('button', { name: 'Earlier · 15 min', exact: true }).isDisabled(), true);
+        assert.equal(await page.getByRole('button', { name: 'Later · 15 min', exact: true }).isDisabled(), true);
+        await assertNoHorizontalOverflow(page, 'Daily reminder unsupported web state at 390px');
+        await assertAccessible(page, 'Daily reminder unsupported web state at 390px');
+      }
+
       if (route.path === '/settings/audio') {
         await page.getByRole('heading', { name: 'Voice and speech controls', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Why are audio controls unavailable?', exact: true }).click();
@@ -1180,6 +1239,15 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         );
         await assertNoHorizontalOverflow(page, 'Privacy & Data web state at 390px');
         await assertAccessible(page, 'Privacy & Data web state at 390px');
+        await page.getByRole('button', { name: 'Review current privacy notice', exact: true }).click();
+        await page.getByRole('heading', { name: 'Your data, explained.', exact: true }).waitFor();
+        await page.getByText('CURRENT BUILD NOTICE · VERSION 0.1', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Review privacy details', exact: true }).click();
+        await page.getByText('What this means in practice', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'Privacy notice details at 390px');
+        await assertAccessible(page, 'Privacy notice details at 390px');
+        await page.getByRole('button', { name: 'Back to Privacy & Data', exact: true }).click();
+        await page.getByRole('heading', { name: 'Privacy & Data', exact: true }).waitFor();
       }
 
       if (route.path === '/practice/grammar') {

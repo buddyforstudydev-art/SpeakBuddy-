@@ -218,7 +218,8 @@ export default function EditProfileScreen() {
       <Pressable
         key={accessibilityLabel}
         accessibilityRole="radio"
-        accessibilityState={{ selected }}
+        accessibilityState={{ selected, checked: selected }}
+        aria-checked={selected}
         accessibilityLabel={accessibilityLabel}
         accessibilityHint="Selects this learning preference."
         hitSlop={4}

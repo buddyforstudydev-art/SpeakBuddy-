@@ -378,7 +378,7 @@ export default function SettingsSectionScreen() {
           <AppText muted>These values are read from your current Android system settings.</AppText>
           <GlassCard>
             <ProfileValueRow label="System text scale" value={`${Math.round(fontScale * 100)}%`} />
-            <ProfileValueRow label="Reduce motion" value={reduceMotion === null ? 'Checking system preference' : reduceMotion ? 'Enabled' : 'Disabled'} />
+            <ProfileValueRow label="Reduce motion" value={motionError ? 'Unavailable' : reduceMotion === null ? 'Checking system preference' : reduceMotion ? 'Enabled' : 'Disabled'} />
           </GlassCard>
           {motionError ? (
             <StatePanel state="notice" title="Some system preferences are unavailable" description="Android did not return the reduced-motion setting. SpeakBuddy will continue using the system defaults." />

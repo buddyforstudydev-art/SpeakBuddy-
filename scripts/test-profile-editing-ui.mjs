@@ -28,6 +28,9 @@ test('settings Learning section exposes profile editing', () => {
 
 test('system navigation backs through preference steps and protects unsaved edits', () => {
   assert.match(edit, /usePreventRemove/);
+  assert.match(edit, /accessibilityRole="radio"/);
+  assert.match(edit, /accessibilityState=\{\{ selected, checked: selected \}\}/);
+  assert.match(edit, /aria-checked=\{selected\}/);
   assert.match(edit, /step > 0 \|\| isDirty/);
   assert.match(edit, /navigation\.dispatch\(data\.action\)/);
   assert.match(edit, /setSavedProfileDraft\(draft\)/);

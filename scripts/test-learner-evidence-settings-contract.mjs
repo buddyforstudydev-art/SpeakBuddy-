@@ -86,6 +86,7 @@ test('Settings sections preserve real Android accessibility preferences and info
   assert.match(settingsSection, /fontScale/);
   assert.match(settingsSection, /AccessibilityInfo\.isReduceMotionEnabled/);
   assert.match(settingsSection, /reduceMotionChanged/);
+  assert.match(settingsSection, /motionError \? 'Unavailable'/);
   assert.match(settingsSection, /not connected|not implemented|unavailable/i);
   assert.doesNotMatch(settingsSection, /<Switch\b|Switch\s*\(/);
   assert.doesNotMatch(settingsSection, /fetch\(|axios\.|https?:\/\//);
