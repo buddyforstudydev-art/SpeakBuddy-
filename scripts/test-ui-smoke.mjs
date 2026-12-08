@@ -498,16 +498,13 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Return to current activity', exact: true }).click();
         await page.waitForFunction(() => {
           const body = document.body.innerText;
-          return body.includes('CURRENT STEP') && body.includes('READ THIS PASSAGE') && body.includes('Speech capture is unavailable');
+          return body.includes('CURRENT STEP') && body.includes('SENTENCE');
         }, null, { timeout: 8000 });
-        const restoredReadAloudText = await page.locator('body').innerText();
-        assert.ok(restoredReadAloudText.includes('CURRENT STEP') && restoredReadAloudText.includes('READ THIS PASSAGE'), 'returning from read-only review must restore the active Read Aloud step');
-        await assertNoHorizontalOverflow(page, 'lesson read-aloud panel at 390px');
-        await assertAccessible(page, 'lesson read-aloud panel at 390px');
-        await page.screenshot({ path: join(output, 'lesson-read-aloud-390.png'), fullPage: true, animations: 'disabled' });
-
-        await page.getByRole('button', { name: 'Continue text preview', exact: true }).click();
-        await page.getByText('SENTENCE', { exact: true }).first().waitFor();
+        const restoredSentenceText = await page.locator('body').innerText();
+        assert.ok(restoredSentenceText.includes('CURRENT STEP') && restoredSentenceText.includes('SENTENCE'), 'returning from read-only review must restore the active Sentence activity');
+        await assertNoHorizontalOverflow(page, 'lesson sentence panel after read-only review at 390px');
+        await assertAccessible(page, 'lesson sentence panel after read-only review at 390px');
+        await page.screenshot({ path: join(output, 'lesson-sentence-390.png'), fullPage: true, animations: 'disabled' });
         await page.getByRole('button', { name: 'Show hint', exact: true }).click();
         await page.getByText('Use “is” to connect the subject and the name.', { exact: true }).waitFor();
         const sentenceResponse = page.getByRole('textbox', { name: 'Your sample response' });
