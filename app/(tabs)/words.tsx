@@ -15,13 +15,35 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { shouldUseWordsMasterDetail } from '@/design-system/responsiveLayout';
 import { radius, spacing } from '@/design-system/tokens';
 
+const wordFilters = [
+  { id: 'all', label: 'All words' },
+  { id: 'noun', label: 'Nouns' },
+  { id: 'verb', label: 'Verbs' },
+  { id: 'adjective', label: 'Adjectives' },
+] as const;
+
+type WordFilter = (typeof wordFilters)[number]['id'];
+
+function matchesPartOfSpeech(partOfSpeech: string, filter: WordFilter): boolean {
+  if (filter === 'all') return true;
+  return partOfSpeech
+    .toLocaleLowerCase('en-US')
+    .split('/')
+    .map((part) => part.trim())
+    .includes(filter);
+}
+
 export default function WordsScreen() {
   const { colors } = useSpeakBuddyTheme();
   const { width } = useWindowDimensions();
   const masterDetail = shouldUseWordsMasterDetail(width);
   const [query, setQuery] = useState('');
+  const [activeFilter, setActiveFilter] = useState<WordFilter>('all');
   const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
-  const words = useMemo(() => searchVocabularyPreview(query), [query]);
+  const words = useMemo(
+    () => searchVocabularyPreview(query).filter((entry) => matchesPartOfSpeech(entry.partOfSpeech, activeFilter)),
+    [activeFilter, query],
+  );
   const selectedWord = useMemo(
     () => words.find((entry) => entry.id === selectedWordId) ?? words[0] ?? null,
     [selectedWordId, words],
@@ -32,7 +54,7 @@ export default function WordsScreen() {
       <ScreenHeader
         eyebrow="YOUR WORD SPACE"
         title="Words for everyday conversations."
-        description="Explore a small set of useful English words and examples."
+        description="Explore useful English words, meanings and examples. Start with the sample bank below."
       />
 
       <GlassCard variant="soft" style={styles.noticeCard}>
@@ -41,7 +63,7 @@ export default function WordsScreen() {
           <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>SAMPLE WORD BANK</AppText>
         </View>
         <AppText variant="bodySmall" muted>
-          A small demonstration set, not the Core-3000 catalogue. Coverage and spaced-review scheduling are not connected.
+          This is a small demonstration catalogue, not the Core-3000. Production coverage, proficiency tags and spaced-review dates are not available yet.
         </AppText>
       </GlassCard>
 
@@ -67,6 +89,36 @@ export default function WordsScreen() {
             <Ionicons name="close-circle" size={19} color={colors.secondary} />
           </Pressable>
         ) : null}
+      </View>
+
+      <View style={styles.filterSection}>
+        <AppText variant="caption" muted>FILTER BY PART OF SPEECH</AppText>
+        <View style={styles.filterRow} accessibilityRole="radiogroup" accessibilityLabel="Filter vocabulary by part of speech">
+          {wordFilters.map((filter) => {
+            const selected = activeFilter === filter.id;
+            return (
+              <Pressable
+                key={filter.id}
+                accessibilityRole="radio"
+                accessibilityLabel={filter.label}
+                accessibilityState={{ checked: selected }}
+                aria-checked={selected}
+                onPress={() => setActiveFilter(filter.id)}
+                style={[
+                  styles.filterChip,
+                  {
+                    backgroundColor: selected ? colors.glassStrong : colors.glass,
+                    borderColor: selected ? colors.violet : colors.border,
+                  },
+                ]}
+              >
+                <AppText variant="caption" style={{ color: colors.text, fontWeight: selected ? '700' : '500' }}>
+                  {filter.label}
+                </AppText>
+              </Pressable>
+            );
+          })}
+        </View>
       </View>
 
       <View style={styles.listHeader}>
@@ -137,7 +189,7 @@ export default function WordsScreen() {
                   <AppText variant="bodySmall" muted>{selectedWord.learningHint}</AppText>
                 </View>
                 <AppText variant="caption" muted>
-                  Audio, Core-3000 coverage and spaced-review scheduling are not connected.
+                  Audio, Core-3000 coverage and production review scheduling are not connected.
                 </AppText>
                 <PrimaryButton
                   label="Open full word detail"
@@ -174,20 +226,25 @@ export default function WordsScreen() {
       ) : (
         <StatePanel
           state="empty"
-          title="No sample words found"
-          description="Try another word or search for a different meaning."
-          actionLabel="Clear search"
-          onAction={() => setQuery('')}
+          title="No matching sample words"
+          description="Try another search or choose a different part of speech."
+          actionLabel="Clear search and filters"
+          onAction={() => {
+            setQuery('');
+            setActiveFilter('all');
+          }}
         />
       )}
 
       <GlassCard style={styles.reviewCard}>
         <View style={styles.reviewIcon}>
-          <Ionicons name="time-outline" size={22} color={colors.gold} />
+          <Ionicons name="layers-outline" size={22} color={colors.gold} />
         </View>
-        <AppText variant="h3">Sample word review</AppText>
-        <AppText muted>Explore five sample words. The Core-3000 catalogue and spaced-review schedule are not connected, so no due dates or mastery are calculated.</AppText>
-        <PrimaryButton label="Try sample word review" variant="secondary" onPress={() => router.push('/words/review')} />
+        <AppText variant="h3">Sample review queue</AppText>
+        <AppText muted>
+          Preview a short, ordered set of demonstration words. This is not a due queue: no review interval, mastery or future reminder is calculated.
+        </AppText>
+        <PrimaryButton label="Start sample review" variant="secondary" onPress={() => router.push('/words/review')} />
       </GlassCard>
     </Screen>
   );
@@ -207,6 +264,9 @@ const styles = StyleSheet.create({
   clearSearchButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   noticeCard: { gap: spacing.sm },
   noticeHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  filterSection: { gap: spacing.sm },
+  filterRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  filterChip: { minHeight: 40, borderWidth: 1, borderRadius: radius.pill, paddingHorizontal: spacing.md, alignItems: 'center', justifyContent: 'center' },
   listHeader: { gap: spacing.xs },
   masterDetail: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md },
   masterColumn: { flex: 0.9, minWidth: 230, gap: spacing.sm },
