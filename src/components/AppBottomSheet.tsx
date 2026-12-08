@@ -102,6 +102,6 @@ const styles = StyleSheet.create({
   heading: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md, paddingBottom: spacing.md },
   headingCopy: { flex: 1, gap: spacing.xs },
   closeButton: { width: 40, height: 40, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  scroll: { flexGrow: 0 },
+  scroll: { flexGrow: 0, flexShrink: 1 },
   content: { gap: spacing.md, paddingBottom: spacing.xl },
 });

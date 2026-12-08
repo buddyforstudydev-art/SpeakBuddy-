@@ -12,6 +12,8 @@ const rolePlay = read('../app/practice/role-play.tsx');
 const session = read('../app/practice/session.tsx');
 const summary = read('../app/practice/summary.tsx');
 const scenarios = read('../src/data/demoPracticeRepository.ts');
+const appDialog = read('../src/components/AppDialog.tsx');
+const appBottomSheet = read('../src/components/AppBottomSheet.tsx');
 
 test('Practice hub keeps the five approved destinations and truthful capability states', () => {
   for (const route of [
@@ -87,7 +89,7 @@ test('Conversation session provides app-like controls, a guide sheet and an exit
     'View sample transcript',
     'Pause preview',
     'Resume preview',
-    'Quick reply',
+    'Suggested reply starters',
     'No microphone, recording, audio playback or live AI',
   ]) {
     assert.ok(session.includes(token), 'missing session experience element: ' + token);
@@ -109,4 +111,25 @@ test('Role-play library has search, category filters, scenario details and a sta
   assert.match(rolePlay, /YOUR PRACTICE GOAL/);
   assert.match(rolePlay, /OPENING LINE/);
   assert.match(rolePlay, /Start this scenario/);
+});
+
+
+test('Shared confirmation dialog exposes accessible cancel and confirm actions', () => {
+  assert.match(appDialog, /Modal/);
+  assert.match(appDialog, /animationType="fade"/);
+  assert.match(appDialog, /accessibilityRole="alert"/);
+  assert.match(appDialog, /accessibilityViewIsModal/);
+  assert.match(appDialog, /onRequestClose={onCancel}/);
+  assert.match(appDialog, /confirmLabel/);
+  assert.match(appDialog, /cancelLabel/);
+  assert.match(appDialog, /confirmVariant/);
+});
+
+test('Shared bottom sheet exposes an accessible close action and scrollable content', () => {
+  assert.match(appBottomSheet, /Modal/);
+  assert.match(appBottomSheet, /animationType="slide"/);
+  assert.match(appBottomSheet, /onRequestClose={onClose}/);
+  assert.match(appBottomSheet, /accessibilityViewIsModal/);
+  assert.match(appBottomSheet, /Close bottom sheet/);
+  assert.match(appBottomSheet, /ScrollView/);
 });

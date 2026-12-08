@@ -573,6 +573,54 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('Your choice is temporary in this frontend preview.', { exact: false }).waitFor();
       }
 
+      if (route.path === '/practice/role-play') {
+        const search = page.getByRole('textbox', { name: 'Search role-play scenarios' });
+        await search.fill('directions');
+        assert.equal(await page.getByRole('button', { name: 'Preview scenario: Ask for directions', exact: true }).count(), 1);
+        assert.equal(await page.getByRole('button', { name: 'Preview scenario: Order a drink', exact: true }).count(), 0);
+        await page.getByRole('button', { name: 'Clear scenario search', exact: true }).click();
+        await page.getByRole('radio', { name: 'Introductions', exact: true }).click();
+        assert.equal(await page.getByRole('button', { name: 'Preview scenario: Introduce yourself', exact: true }).count(), 1);
+        assert.equal(await page.getByRole('button', { name: 'Preview scenario: Order a drink', exact: true }).count(), 0);
+        await page.getByRole('button', { name: 'Preview scenario: Introduce yourself', exact: true }).click();
+        await page.getByRole('heading', { name: 'Introduce yourself', exact: true }).waitFor();
+        await page.getByText('Meeting someone new at college', { exact: true }).waitFor();
+        await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'role-play scenario details sheet at 390px');
+        await assertAccessible(page, 'role-play scenario details sheet at 390px');
+        await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
+        await page.getByRole('heading', { name: 'Practise a real-life moment.', exact: true }).waitFor();
+      }
+
+      if (route.path.startsWith('/practice/session?')) {
+        await page.getByRole('button', { name: 'Open session guide', exact: true }).click();
+        await page.getByRole('heading', { name: 'Session guide', exact: true }).waitFor();
+        await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
+        await assertAccessible(page, 'conversation session guide sheet at 390px');
+        await page.getByRole('button', { name: 'Got it', exact: true }).click();
+
+        const response = page.getByRole('textbox', { name: 'Write a sample conversation reply' });
+        await response.fill('I went to college today.');
+        await page.getByRole('button', { name: 'Add response to preview', exact: true }).click();
+        await page.getByText('I went to college today.', { exact: true }).waitFor();
+        await page.getByText('NOT GENERATED FROM YOUR REPLY', { exact: true }).waitFor();
+
+        await page.getByRole('button', { name: 'View sample transcript', exact: true }).click();
+        await page.getByRole('heading', { name: 'Sample transcript', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Hide sample transcript', exact: true }).click();
+        await page.getByRole('button', { name: 'Pause preview', exact: true }).click();
+        await page.getByText('Preview paused', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Resume preview', exact: true }).click();
+        await page.getByText('Conversation preview ready', { exact: true }).waitFor();
+
+        await page.getByRole('button', { name: 'End conversation', exact: true }).click();
+        await page.getByRole('heading', { name: 'End this conversation preview?', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+        await page.getByRole('button', { name: 'End conversation', exact: true }).click();
+        await page.getByRole('button', { name: 'End preview', exact: true }).click();
+        await page.getByRole('heading', { name: 'You explored Free Talk.', exact: true }).waitFor();
+      }
+
       if (route.path === '/practice/grammar') {
         const options = page.getByRole('radio');
         assert.equal(await options.count(), 3, 'Grammar preview should expose three answer radios');
