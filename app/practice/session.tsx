@@ -12,6 +12,7 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
+import { ConversationStatePreviewPanel } from '@/components/ConversationStatePreviewPanel';
 import { getPracticeScenarioPreview, type DemoPracticeMode } from '@/application/practicePreview';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
@@ -21,11 +22,13 @@ function isPracticeMode(value: string | undefined): value is DemoPracticeMode {
 }
 
 export default function PracticeSessionPreviewScreen() {
-  const params = useLocalSearchParams<{ mode?: string; scenarioId?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; scenarioId?: string; level?: string }>();
   const { colors } = useSpeakBuddyTheme();
   const { showToast } = useToast();
   const mode = isPracticeMode(params.mode) ? params.mode : 'free-talk';
   const scenarioId = Array.isArray(params.scenarioId) ? params.scenarioId[0] : params.scenarioId;
+  const rawLevel = Array.isArray(params.level) ? params.level[0] : params.level;
+  const practiceLevel = rawLevel && ['A1', 'A2', 'B1', 'B2'].includes(rawLevel) ? rawLevel : 'A1';
   const scenario = getPracticeScenarioPreview(mode, scenarioId);
 
   const [learnerText, setLearnerText] = useState('');
@@ -58,7 +61,7 @@ export default function PracticeSessionPreviewScreen() {
 
   function finishPreview() {
     setShowExitDialog(false);
-    router.replace('/practice/summary?mode=' + mode);
+    router.replace('/practice/summary?mode=' + mode + '&scenarioId=' + scenario.id + '&level=' + practiceLevel);
   }
 
   function addTemporaryReply() {
@@ -92,7 +95,7 @@ export default function PracticeSessionPreviewScreen() {
       <ScreenHeader
         eyebrow={mode === 'free-talk' ? 'FREE TALK · SCRIPTED PREVIEW' : 'ROLE-PLAY · SCRIPTED PREVIEW'}
         title={scenario.title}
-        description={scenario.objective}
+        description={scenario.objective + ' · Preview level ' + practiceLevel}
         trailing={
           <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name="eye-outline" size={14} color={colors.violet} />
@@ -113,6 +116,8 @@ export default function PracticeSessionPreviewScreen() {
           <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>{mode === 'free-talk' ? 'FREE TALK' : 'ROLE-PLAY'}</AppText>
         </View>
       </GlassCard>
+
+      <ConversationStatePreviewPanel sampleCaption={scenario.sampleBuddyReply} />
 
       <GlassCard variant="raised" style={styles.promptCard}>
         <View style={styles.speakerRow}>
