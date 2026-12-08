@@ -585,7 +585,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Clear Free Talk search', exact: true }).click();
         await page.getByRole('radio', { name: 'Personal interests', exact: true }).click();
         await page.getByRole('button', { name: 'Preview topic: Share a small goal', exact: true }).click();
-        await page.getByRole('heading', { name: 'Share a small goal', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Share a small goal', exact: true }).last().waitFor();
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'Free Talk topic details at 390px');
         await assertAccessible(page, 'Free Talk topic details at 390px');
@@ -606,7 +606,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         assert.equal(await page.getByRole('button', { name: 'Preview scenario: Introduce yourself', exact: true }).count(), 1);
         assert.equal(await page.getByRole('button', { name: 'Preview scenario: Order a drink', exact: true }).count(), 0);
         await page.getByRole('button', { name: 'Preview scenario: Introduce yourself', exact: true }).click();
-        await page.getByRole('heading', { name: 'Introduce yourself', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Introduce yourself', exact: true }).last().waitFor();
         await page.getByText('Meeting someone new at college', { exact: true }).waitFor();
         await page.getByText('YOUR PRACTICE GOAL', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'role-play scenario details sheet at 390px');
