@@ -763,6 +763,25 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'Your learning preferences.', exact: true }).waitFor();
       }
 
+      if (route.path === '/settings/audio') {
+        await page.getByRole('heading', { name: 'Voice and speech controls', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Why are audio controls unavailable?', exact: true }).click();
+        await page.getByRole('heading', { name: 'Audio services are not connected', exact: true }).waitFor();
+        await page.getByText('Verified voice assets', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'Audio settings readiness sheet at 390px');
+        await assertAccessible(page, 'Audio settings readiness sheet at 390px');
+        await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
+      }
+
+      if (route.path === '/settings/about') {
+        await page.getByRole('button', { name: 'Review licence and attribution status', exact: true }).click();
+        await page.getByRole('heading', { name: 'Licence and attribution status', exact: true }).waitFor();
+        await page.getByText('Per-asset rights, licence and attribution review', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'About licence sheet at 390px');
+        await assertAccessible(page, 'About licence sheet at 390px');
+        await page.getByRole('button', { name: 'Understood', exact: true }).click();
+      }
+
       if (route.path === '/settings/privacy') {
         await page.getByRole('button', { name: 'Delete all local learner data', exact: true }).click();
         await page.getByRole('heading', { name: 'Delete all local learner data?', exact: true }).waitFor();

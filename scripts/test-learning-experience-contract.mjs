@@ -234,3 +234,22 @@ test('Progress history cards open attempt detail and offer the correct lesson ac
   assert.match(progressHome, /Typed responses are not stored/);
   assert.match(progressHome, /status === 'interrupted'/);
 });
+
+
+test('Audio settings disclose disabled voice controls and link to practice previews', () => {
+  assert.match(settings, /Voice and speech controls/);
+  assert.match(settings, /Buddy voice/);
+  assert.match(settings, /Speech speed/);
+  assert.match(settings, /Why are audio controls unavailable/);
+  assert.match(settings, /On-device speech pipeline/);
+  assert.match(settings, /Listening player preview/);
+  assert.match(settings, /Pronunciation practice preview/);
+});
+
+test('About and Licenses exposes an explicit asset attribution readiness sheet', () => {
+  assert.match(settings, /Review licence and attribution status/);
+  assert.match(settings, /Licence and attribution status/);
+  assert.match(settings, /None bundled in this learner build/);
+  assert.match(settings, /Per-asset rights, licence and attribution review/);
+  assert.match(settings, /No licence is inferred/);
+});

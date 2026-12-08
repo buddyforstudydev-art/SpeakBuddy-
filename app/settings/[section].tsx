@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
 import { AppDialog } from '@/components/AppDialog';
+import { AppBottomSheet } from '@/components/AppBottomSheet';
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
@@ -54,6 +55,8 @@ export default function SettingsSectionScreen() {
   const [deleteDialogVisible, setDeleteDialogVisible] = useState(false);
   const [exportJson, setExportJson] = useState<string | null>(null);
   const [exportDescription, setExportDescription] = useState('');
+  const [audioInfoVisible, setAudioInfoVisible] = useState(false);
+  const [licensingInfoVisible, setLicensingInfoVisible] = useState(false);
 
   const loadProfile = useCallback(async () => {
     setProfileLoading(true);
@@ -313,8 +316,60 @@ export default function SettingsSectionScreen() {
 
       {section === 'audio' ? (
         <>
-          <StatePanel state="notice" title="Learner audio is not connected yet" description="The production speaking pipeline, pronunciation analysis and generated voice playback are not integrated. Voice selection, speech speed and recording controls are unavailable." />
+          <GlassCard variant="raised" style={{ gap: 14 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <View style={{ width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.glassStrong }}>
+                <Ionicons name="volume-high-outline" size={22} color={colors.violet} />
+              </View>
+              <View style={{ flex: 1, gap: 3 }}>
+                <AppText variant="h3">Voice and speech controls</AppText>
+                <AppText variant="caption" muted>NOT CONNECTED IN THIS BUILD</AppText>
+              </View>
+              <Ionicons name="lock-closed-outline" size={18} color={colors.tertiary} />
+            </View>
+            <ProfileValueRow label="Buddy voice" value="Not configured" />
+            <ProfileValueRow label="Speech speed" value="Not available" />
+            <ProfileValueRow label="Speech playback" value="No voice pack installed" />
+            <ProfileValueRow label="Microphone capture" value="Not used in learner flows" />
+            <PrimaryButton label="Why are audio controls unavailable?" variant="secondary" onPress={() => setAudioInfoVisible(true)} />
+          </GlassCard>
+          <View style={{ gap: 10 }}>
+            <AppText variant="h3">Explore the current practice layouts</AppText>
+            <PrimaryButton label="Listening player preview" variant="secondary" onPress={() => router.push('/practice/listening')} />
+            <PrimaryButton label="Pronunciation practice preview" variant="secondary" onPress={() => router.push('/practice/pronunciation')} />
+          </View>
           <StatePanel state="notice" title="Microphone access is not used in normal learner flows" description="Development builds include a separate short microphone-capture feasibility screen. It requires an explicit action and Android permission; it is not a learner speaking feature." />
+          <AppBottomSheet
+            visible={audioInfoVisible}
+            title="Audio services are not connected"
+            description="These settings will become interactive when the approved on-device speech components are part of the learner app."
+            onClose={() => setAudioInfoVisible(false)}
+          >
+            <GlassCard variant="soft" style={{ gap: 12 }}>
+              <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                <Ionicons name="download-outline" size={19} color={colors.info} />
+                <View style={{ flex: 1, gap: 4 }}>
+                  <AppText variant="bodyLarge">Verified voice assets</AppText>
+                  <AppText variant="bodySmall" muted>Voice files need exact version, compatibility, integrity and redistribution metadata before they can be installed.</AppText>
+                </View>
+              </View>
+              <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                <Ionicons name="shield-checkmark-outline" size={19} color={colors.info} />
+                <View style={{ flex: 1, gap: 4 }}>
+                  <AppText variant="bodyLarge">On-device speech pipeline</AppText>
+                  <AppText variant="bodySmall" muted>Recording, recognition and generated speech must work locally and respect the Android permission and privacy contract.</AppText>
+                </View>
+              </View>
+              <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start' }}>
+                <Ionicons name="analytics-outline" size={19} color={colors.info} />
+                <View style={{ flex: 1, gap: 4 }}>
+                  <AppText variant="bodyLarge">Evidence-based pronunciation feedback</AppText>
+                  <AppText variant="bodySmall" muted>Word timing and confidence must be reliable before a result or pronunciation estimate is shown.</AppText>
+                </View>
+              </View>
+            </GlassCard>
+            <PrimaryButton label="Open Pack Manager" onPress={() => { setAudioInfoVisible(false); router.push('/packs'); }} />
+          </AppBottomSheet>
         </>
       ) : null}
 
@@ -402,14 +457,32 @@ export default function SettingsSectionScreen() {
       {section === 'about' ? (
         <>
           <AppText muted>SpeakBuddy is an Android-first, offline-first spoken-English learning application.</AppText>
-          <GlassCard>
+          <GlassCard style={{ gap: 10 }}>
             <ProfileValueRow label="Application" value="SpeakBuddy" />
             <ProfileValueRow label="Version" value={Constants.expoConfig?.version ?? 'Not available'} />
             <ProfileValueRow label="Runtime platform" value={Platform.OS} />
             <ProfileValueRow label="Learning profile" value="Device-local" />
             <ProfileValueRow label="Speech and AI inference" value="Not connected in this build" />
+            <ProfileValueRow label="Release channel" value="Development / prototype" />
+            <PrimaryButton label="Review licence and attribution status" variant="secondary" onPress={() => setLicensingInfoVisible(true)} />
           </GlassCard>
           <StatePanel state="notice" title="Licensing information" description="No third-party speech model or voice pack is distributed in this learner build. Model and content attributions must be completed for each approved release artifact before distribution." />
+          <AppBottomSheet
+            visible={licensingInfoVisible}
+            title="Licence and attribution status"
+            description="Release assets must be reviewed and recorded before distribution."
+            onClose={() => setLicensingInfoVisible(false)}
+          >
+            <GlassCard variant="soft" style={{ gap: 12 }}>
+              <ProfileValueRow label="Third-party speech models" value="None bundled in this learner build" />
+              <ProfileValueRow label="Voice assets" value="None bundled in this learner build" />
+              <ProfileValueRow label="Lesson audio" value="No reviewed audio files included" />
+              <ProfileValueRow label="Vocabulary examples" value="Demonstration sample content" />
+              <ProfileValueRow label="Required before release" value="Per-asset rights, licence and attribution review" />
+            </GlassCard>
+            <AppText variant="caption" muted>No licence is inferred from a tool, SDK or model name. The release team must document each exact dependency and asset version.</AppText>
+            <PrimaryButton label="Understood" onPress={() => setLicensingInfoVisible(false)} />
+          </AppBottomSheet>
         </>
       ) : null}
 
