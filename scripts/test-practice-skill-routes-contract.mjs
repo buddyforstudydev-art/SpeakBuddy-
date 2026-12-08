@@ -11,6 +11,7 @@ const listening = read('../app/practice/listening.tsx');
 const pronunciation = read('../app/practice/pronunciation.tsx');
 const packs = read('../app/packs/index.tsx');
 const packRepository = read('../src/data/learnerPackAvailability.ts');
+const packFacade = read('../src/application/packAvailability.ts');
 
 test('Grammar preview has clear progress, accessible choices and temporary sample feedback', () => {
   assert.match(grammar, /ScreenHeader/);
@@ -28,6 +29,10 @@ test('Grammar preview has clear progress, accessible choices and temporary sampl
 test('Listening readiness explains the missing assets and offers a real next route', () => {
   assert.match(listening, /ScreenHeader/);
   assert.match(listening, /What a lesson will include/);
+  assert.match(listening, /playControl/);
+  assert.match(listening, /Replay ten seconds/);
+  assert.match(listening, /AppBottomSheet/);
+  assert.match(listening, /Audio pack not installed/);
   assert.match(listening, /No listening audio is installed/);
   assert.match(listening, /router\.push\('\/packs'\)/);
   assert.match(listening, /Return to Practice/);
@@ -38,6 +43,10 @@ test('Pronunciation readiness is accent-respectful and does not request micropho
   assert.match(pronunciation, /ScreenHeader/);
   assert.match(pronunciation, /not here to remove your natural accent/);
   assert.match(pronunciation, /Reliable word timing/);
+  assert.match(pronunciation, /PHRASE TO PRACTISE/);
+  assert.match(pronunciation, /Start speaking/);
+  assert.match(pronunciation, /Word-level clarity/);
+  assert.match(pronunciation, /AppBottomSheet/);
   assert.match(pronunciation, /No microphone permission is requested/);
   assert.match(pronunciation, /Explore sample words/);
   assert.doesNotMatch(pronunciation, /requestRecordingPermission|startRecording|Audio\.Sound|pronunciationScore|phonemeScore/i);
@@ -49,7 +58,12 @@ test('Pack Manager reports source-backed pack states without fake installation a
   assert.match(packs, /BUNDLED PREVIEW/);
   assert.match(packs, /NOT INTEGRATED/);
   assert.match(packs, /BLOCKED/);
-  assert.match(packs, /Installation controls are not available/);
+  assert.match(packs, /Installation is not connected/);
+  assert.match(packs, /Search packs/);
+  assert.match(packs, /View details for/);
+  assert.match(packs, /AppBottomSheet/);
+  assert.match(packs, /Requirements still open/);
+  assert.match(packFacade, /LearnerPackAvailability/);
   assert.match(packRepository, /canInstall: false/);
   assert.match(packRepository, /canRemove: false/);
   assert.doesNotMatch(packs, /Download pack|Pause download|Resume download|Delete pack|installPack|downloadPack|removePack/i);
