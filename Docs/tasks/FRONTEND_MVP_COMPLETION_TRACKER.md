@@ -29,8 +29,8 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 6/10**  
-**Current task:** FE-UX-29 — Progress, streaks and weekly learning insights UI (IN PROGRESS)  
+**Implementation tasks completed: 7/10**  
+**Current task:** FE-UX-30 — Content/model Pack Manager UI (IN PROGRESS)  
 **Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
@@ -43,8 +43,8 @@ The existing route and responsive test work remains valid baseline evidence, not
 | FE-UX-26 | AI Talk and role-play UI | COMPLETE | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
 | FE-UX-27 | Grammar, listening and pronunciation UI | COMPLETE | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
 | FE-UX-28 | Core vocabulary and spaced-review UI | COMPLETE | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
-| FE-UX-29 | Progress, streaks and weekly learning insights UI | IN PROGRESS | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
-| FE-UX-30 | Content/model Pack Manager UI | NOT STARTED | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
+| FE-UX-29 | Progress, streaks and weekly learning insights UI | COMPLETE | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
+| FE-UX-30 | Content/model Pack Manager UI | IN PROGRESS | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
 | FE-UX-31 | Profile, settings, privacy and reminder UX completion | NOT STARTED | Audit all existing screens; finish every setting interaction, permission/confirmation/error state, export/delete presentation and accessibility details |
 | FE-UX-32 | Frontend-wide design consistency and acceptance | NOT STARTED | Complete route/state E2E matrix, responsive verification, WCAG 2.2 A/AA browser checks, navigation/Back, keyboard, forms and visual regression baseline |
 
@@ -406,4 +406,36 @@ Frontend completion remains **4/10** until FE-UX-28 is fully verified and closed
 **Next acceptance:** Run the focused progress summary tests, learning experience contracts, TypeScript, ESLint, browser responsive/accessibility checks and Android debug APK build against the new source checkpoint before closing FE-UX-29.
 
 Frontend completion remains **6/10**; backend remains **11/50 (22%)**, paused.
+## FE-UX-29 verification closeout — 8 December 2026
 
+**Status: COMPLETE for the frontend CI acceptance scope.** Frontend programme: **7/10 workstreams complete**.
+
+- The progress overview, seven competency cards and skill details, sample activity history, verified approved-lesson activity, practice consistency, weekly rest-day recovery, learning insights and weekly review entry point are implemented.
+- Added an approved-only recent activity timeline: eight most recent approved lesson attempts, state, last activity date and required-activity completion count. Preview/draft/unknown lesson versions are excluded. Sample preview history remains a separate section.
+- Practice minutes and Core-3000 vocabulary coverage remain not measured because their verified sources are not connected. No competency score, CEFR estimate, trend or mastery is fabricated.
+- Browser responsive/accessibility workflow [48054102341](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48054102341) completed **SUCCESS** on UI source checkpoint `5132fa1ec7b0644afcbffe8f182e471c25a40688`.
+- Local data boundary workflow [48054102271](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48054102271) completed **SUCCESS** on the same UI source checkpoint.
+- Backend regression [48054405343](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48054405343) and Android foundation [48054405453](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48054405453) completed **SUCCESS** on commit `4c9997190069c70a0fc3a1212b8a1f24b0fa01b7`. Android included the latest timeline UI and test correction and uploaded the debug APK.
+- Android artifact: `speakbuddy-android-debug`, artifact ID `16164290874` (download from the Android workflow run page).
+
+Physical-device validation of TalkBack, high font scale, offline transitions, notification lifecycle and storage pressure remains a separate device-acceptance activity.
+
+## FE-UX-30 — Content/model Pack Manager — implementation checkpoint
+
+**Status: IN PROGRESS.**
+
+### Existing catalogue and release gate
+
+- The catalogue distinguishes bundled demonstration content, production lesson packs not yet integrated, and speech/model packs blocked by runtime, artifact metadata and redistribution-review requirements.
+- Installation and removal stay disabled. This task does not introduce a downloader, scheduler, native installer, network request or file operation.
+
+### Added in this checkpoint
+
+- Added metadata rows for version, download size, storage requirement, app compatibility, licence/redistribution, attribution, dependencies and plan requirement. Unknown values are displayed as unavailable rather than invented.
+- Replaced the five-stage transfer mock with an interactive walkthrough covering queue, preflight, Wi-Fi default, one-transfer mobile-data confirmation, waiting for Wi-Fi, low-storage recovery, simulated download progress, pause, explicit resume, verification, installation preview, failure/retry and cancellation confirmation.
+- All progress and outcomes are explicitly labelled demo-only. The preview does not read actual storage, transfer bytes, retain partial files, delete files or install packs.
+- Expanded browser coverage for pack metadata, responsive/accessibility behavior and the full demo state journey. Added source-contract assertions for the no-I/O/no-install boundary.
+
+**Next acceptance:** Focused content-pack and Pack Manager contracts, TypeScript, ESLint, browser responsive/accessibility checks, local-data boundaries, backend regression suite and Android debug APK build must pass on a consistent source revision before FE-UX-30 can close.
+
+Frontend completion remains **7/10**; backend remains **11/50 (22%)**, paused.

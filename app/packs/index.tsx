@@ -38,13 +38,25 @@ function getPackIcon(pack: LearnerPackAvailability): keyof typeof Ionicons.glyph
   return 'hardware-chip-outline';
 }
 
-const transferStages = [
-  { id: 'queued', title: 'Queued', description: 'The app is preparing a verified pack request.', icon: 'time-outline' as const },
-  { id: 'preparing', title: 'Preparing', description: 'Device compatibility and available storage are checked.', icon: 'construct-outline' as const },
-  { id: 'downloading', title: 'Downloading', description: 'A real downloader would show measured byte progress here.', icon: 'cloud-download-outline' as const },
-  { id: 'verifying', title: 'Verifying', description: 'A real installer would verify the signed manifest and each asset hash.', icon: 'shield-checkmark-outline' as const },
-  { id: 'installed', title: 'Ready to use', description: 'A verified pack would become available to supported offline features.', icon: 'checkmark-circle-outline' as const },
-] as const;
+type TransferDemoState =
+  | 'queued' | 'preparing' | 'metered-confirmation' | 'waiting-for-wifi' | 'insufficient-storage'
+  | 'downloading' | 'paused' | 'verifying' | 'installing' | 'installed' | 'failed' | 'cancelling' | 'cancelled';
+
+const transferDemoStates: Record<TransferDemoState, { title: string; description: string; icon: keyof typeof Ionicons.glyphMap }> = {
+  queued: { title: 'Queued', description: 'A learner-started request waits in the single-transfer queue. No pack file is being changed.', icon: 'time-outline' },
+  preparing: { title: 'Preparing', description: 'A real app would check the signed manifest, app compatibility, dependencies and available storage before transfer.', icon: 'construct-outline' },
+  'metered-confirmation': { title: 'Mobile-data confirmation', description: 'Mobile data is off by default. This choice applies to one transfer only and does not change a global setting.', icon: 'phone-portrait-outline' },
+  'waiting-for-wifi': { title: 'Waiting for Wi-Fi', description: 'The default unmetered-network requirement is not met. A real transfer remains queued until Wi-Fi is available.', icon: 'wifi-outline' },
+  'insufficient-storage': { title: 'Not enough storage', description: 'This is a scripted low-storage example. Device storage is not queried and no files are written.', icon: 'alert-circle-outline' },
+  downloading: { title: 'Downloading', description: 'Illustrative progress only. No network request, byte counter or partial file exists in this walkthrough.', icon: 'cloud-download-outline' },
+  paused: { title: 'Paused', description: 'A real pause would preserve a validated partial checkpoint. This preview stores no bytes and resumes only after an explicit action.', icon: 'pause-circle-outline' },
+  verifying: { title: 'Verifying', description: 'A real installer checks the trusted release signature, asset sizes, SHA-256 hashes, schema and dependencies before installation.', icon: 'shield-checkmark-outline' },
+  installing: { title: 'Installing', description: 'A real installer stages and atomically promotes a verified pack while preserving the previous compatible version.', icon: 'layers-outline' },
+  installed: { title: 'Ready to use · demo', description: 'This is a scripted success screen only. No pack was downloaded, verified or installed on this device.', icon: 'checkmark-circle-outline' },
+  failed: { title: 'Transfer failed · demo', description: 'A scripted failure state. A real app would show a safe failure category and retry only transient errors within a bounded budget.', icon: 'alert-circle-outline' },
+  cancelling: { title: 'Confirm cancellation', description: 'Cancelling a real transfer stops its native job and removes its temporary partial file. Any previously installed pack remains untouched.', icon: 'trash-outline' },
+  cancelled: { title: 'Cancelled · demo', description: 'The preview transfer is cancelled. No temporary file existed and no installed pack was removed.', icon: 'close-circle-outline' },
+};
 
 export default function PackManagerScreen() {
   const { colors } = useSpeakBuddyTheme();
@@ -52,7 +64,17 @@ export default function PackManagerScreen() {
   const [query, setQuery] = useState('');
   const [selectedPack, setSelectedPack] = useState<LearnerPackAvailability | null>(null);
   const [transferPreviewOpen, setTransferPreviewOpen] = useState(false);
-  const [transferStageIndex, setTransferStageIndex] = useState(0);
+  const [transferDemoState, setTransferDemoState] = useState<TransferDemoState>('queued');
+  const [cancelReturnState, setCancelReturnState] = useState<TransferDemoState>('paused');
+
+  const openTransferPreview = () => {
+    setTransferDemoState('queued');
+    setTransferPreviewOpen(true);
+  };
+  const requestTransferCancel = () => {
+    setCancelReturnState(transferDemoState);
+    setTransferDemoState('cancelling');
+  };
 
   const visiblePacks = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
@@ -186,7 +208,7 @@ export default function PackManagerScreen() {
         <AppText variant="bodySmall" muted>
           Explore the states a verified offline pack will show. This walkthrough changes only the screen; it does not create a download, use storage or install a model.
         </AppText>
-        <PrimaryButton label="Preview transfer states" variant="secondary" onPress={() => { setTransferStageIndex(0); setTransferPreviewOpen(true); }} />
+        <PrimaryButton label="Preview transfer states" variant="secondary" onPress={openTransferPreview} />
       </GlassCard>
 
       <GlassCard style={styles.releaseCard}>
@@ -217,6 +239,17 @@ export default function PackManagerScreen() {
               <ProfileValueRow label="Installation" value={selectedPack.canInstall ? 'Available' : 'Not available in this build'} />
               <ProfileValueRow label="Removal" value={selectedPack.canRemove ? 'Available' : 'Not available in this build'} />
             </GlassCard>
+            <GlassCard variant="soft" style={styles.detailCard}>
+              <AppText variant="caption" muted>PACK METADATA</AppText>
+              <ProfileValueRow label="Pack version" value={selectedPack.id === 'preview-content' ? 'Bundled with this app build; no separate pack version' : 'Not pinned in a released pack manifest'} />
+              <ProfileValueRow label="Download size" value={selectedPack.id === 'preview-content' ? 'Bundled in the app; individual content size not measured' : 'Not measured'} />
+              <ProfileValueRow label="Storage required" value="Not measured; this screen does not query device storage" />
+              <ProfileValueRow label="App compatibility" value={selectedPack.id === 'preview-content' ? 'Available in this app build' : 'Not verified against a released compatibility manifest'} />
+              <ProfileValueRow label="Licence and redistribution" value={selectedPack.blockers.includes('redistribution-review-pending') ? 'Redistribution review pending' : 'Pack-level release evidence not shown here'} />
+              <ProfileValueRow label="Attribution" value="Not declared in learner-facing pack metadata" />
+              <ProfileValueRow label="Dependencies" value="Not declared in an approved pack manifest" />
+              <ProfileValueRow label="Plan requirement" value="Not assigned by a learner plan or approved pack manifest" />
+            </GlassCard>
             {selectedPack.blockers.length > 0 ? (
               <GlassCard style={styles.detailCard}>
                 <AppText variant="h3">Requirements still open</AppText>
@@ -246,47 +279,93 @@ export default function PackManagerScreen() {
       <AppBottomSheet
         visible={transferPreviewOpen}
         title="Offline pack transfer"
-        description="Visual walkthrough · no download is running"
+        description="Interactive visual walkthrough · no download is running"
         onClose={() => setTransferPreviewOpen(false)}
       >
-        <View style={[styles.demoOnlyTag, { backgroundColor: colors.glassStrong }]}>
+        <View style={[styles.demoOnlyTag, { backgroundColor: colors.glassStrong }]} >
           <Ionicons name="eye-outline" size={14} color={colors.violet} />
-          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>VISUAL DEMO ONLY</AppText>
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: "700" }}>VISUAL DEMO ONLY · NO FILES OR NETWORK</AppText>
         </View>
-        <ProgressBar value={((transferStageIndex + 1) / transferStages.length) * 100} label={'Demo state ' + (transferStageIndex + 1) + ' of ' + transferStages.length} showValue={false} />
         <GlassCard variant="raised" style={styles.transferStageCard}>
-          <View style={[styles.transferStageIcon, { backgroundColor: colors.glassStrong }]}>
-            <Ionicons name={transferStages[transferStageIndex].icon} size={25} color={transferStageIndex === transferStages.length - 1 ? colors.success : colors.violet} />
+          <View style={[styles.transferStageIcon, { backgroundColor: colors.glassStrong }]} >
+            <Ionicons
+              name={transferDemoStates[transferDemoState].icon}
+              size={25}
+              color={transferDemoState === 'installed' ? colors.success : transferDemoState === 'failed' || transferDemoState === 'insufficient-storage' ? colors.warning : colors.violet}
+            />
           </View>
-          <AppText variant="caption" muted>{'STEP ' + (transferStageIndex + 1) + ' OF ' + transferStages.length}</AppText>
-          <AppText variant="h2">{transferStages[transferStageIndex].title}</AppText>
-          <AppText variant="bodySmall" muted>{transferStages[transferStageIndex].description}</AppText>
-          <AppText variant="caption" muted>Displayed for interface review only. No transfer or installation has occurred.</AppText>
+          <AppText variant="caption" muted>DEMO STATE</AppText>
+          <AppText variant="h2">{transferDemoStates[transferDemoState].title}</AppText>
+          <AppText variant="bodySmall" muted>{transferDemoStates[transferDemoState].description}</AppText>
+          {transferDemoState === 'downloading' ? (
+            <>
+              <ProgressBar value={42} label="Illustrative download progress" showValue={false} />
+              <AppText variant="caption" muted>42% · SIMULATED PROGRESS · transferred bytes are not measured</AppText>
+            </>
+          ) : null}
+          <AppText variant="caption" muted>Every state in this walkthrough is a frontend fixture. It does not create, retain, delete or install a file.</AppText>
         </GlassCard>
-        <View style={styles.transferTimeline}>
-          {transferStages.map((stage, index) => {
-            const complete = index < transferStageIndex;
-            const active = index === transferStageIndex;
-            return (
-              <View key={stage.id} style={styles.transferTimelineRow}>
-                <Ionicons
-                  name={complete ? 'checkmark-circle' : active ? 'radio-button-on' : 'ellipse-outline'}
-                  size={18}
-                  color={complete ? colors.success : active ? colors.violet : colors.tertiary}
-                />
-                <AppText variant="bodySmall" style={{ color: active ? colors.violet : colors.text, fontWeight: active ? '700' : '400' }}>{stage.title}</AppText>
-              </View>
-            );
-          })}
-        </View>
-        {transferStageIndex < transferStages.length - 1 ? (
-          <PrimaryButton label="Next demo state" onPress={() => setTransferStageIndex((value) => Math.min(value + 1, transferStages.length - 1))} />
-        ) : (
-          <PrimaryButton label="Restart walkthrough" onPress={() => setTransferStageIndex(0)} />
-        )}
+        {transferDemoState === 'queued' ? <PrimaryButton label="Continue to preflight" onPress={() => setTransferDemoState('preparing')} /> : null}
+        {transferDemoState === 'preparing' ? (
+          <>
+            <PrimaryButton label="Continue on Wi-Fi" onPress={() => setTransferDemoState('downloading')} />
+            <PrimaryButton variant="secondary" label="Use mobile data" onPress={() => setTransferDemoState('metered-confirmation')} />
+            <PrimaryButton variant="secondary" label="Simulate low storage" onPress={() => setTransferDemoState('insufficient-storage')} />
+          </>
+        ) : null}
+        {transferDemoState === 'metered-confirmation' ? (
+          <>
+            <GlassCard variant="soft" style={styles.detailCard}>
+              <AppText variant="h3">One-transfer confirmation</AppText>
+              <AppText variant="bodySmall" muted>Pack size is not available in this preview. A real app must show a trusted size estimate before the learner confirms mobile data.</AppText>
+              <AppText variant="caption" muted>This does not enable mobile data for future downloads.</AppText>
+            </GlassCard>
+            <PrimaryButton label="Confirm mobile data for this transfer" onPress={() => setTransferDemoState('downloading')} />
+            <PrimaryButton variant="secondary" label="Keep Wi-Fi only" onPress={() => setTransferDemoState('waiting-for-wifi')} />
+          </>
+        ) : null}
+        {transferDemoState === 'waiting-for-wifi' ? <PrimaryButton label="Simulate Wi-Fi available" onPress={() => setTransferDemoState('preparing')} /> : null}
+        {transferDemoState === 'insufficient-storage' ? <PrimaryButton label="Preview storage cleared" onPress={() => setTransferDemoState('preparing')} /> : null}
+        {transferDemoState === 'downloading' ? (
+          <>
+            <PrimaryButton label="Pause demo transfer" variant="secondary" onPress={() => setTransferDemoState('paused')} />
+            <PrimaryButton label="Continue to verification" onPress={() => setTransferDemoState('verifying')} />
+            <PrimaryButton variant="secondary" label="Simulate network failure" onPress={() => setTransferDemoState('failed')} />
+          </>
+        ) : null}
+        {transferDemoState === 'paused' ? (
+          <>
+            <PrimaryButton label="Resume demo transfer" onPress={() => setTransferDemoState('downloading')} />
+            <PrimaryButton variant="secondary" label="Cancel demo transfer" onPress={requestTransferCancel} />
+          </>
+        ) : null}
+        {transferDemoState === 'verifying' ? (
+          <>
+            <PrimaryButton label="Pass integrity preview" onPress={() => setTransferDemoState('installing')} />
+            <PrimaryButton variant="secondary" label="Simulate integrity failure" onPress={() => setTransferDemoState('failed')} />
+          </>
+        ) : null}
+        {transferDemoState === 'installing' ? <PrimaryButton label="Complete install preview" onPress={() => setTransferDemoState('installed')} /> : null}
+        {transferDemoState === 'installed' ? <PrimaryButton label="Restart walkthrough" onPress={() => setTransferDemoState('queued')} /> : null}
+        {transferDemoState === 'failed' ? (
+          <>
+            <PrimaryButton label="Retry demo attempt" onPress={() => setTransferDemoState('preparing')} />
+            <PrimaryButton variant="secondary" label="Cancel demo transfer" onPress={requestTransferCancel} />
+          </>
+        ) : null}
+        {transferDemoState === 'cancelling' ? (
+          <>
+            <GlassCard variant="soft" style={styles.detailCard}>
+              <AppText variant="h3">Remove this partial transfer?</AppText>
+              <AppText variant="bodySmall" muted>Confirming would delete temporary transfer data in a real downloader. The installed version, if any, would remain available.</AppText>
+            </GlassCard>
+            <PrimaryButton label="Confirm cancellation" onPress={() => setTransferDemoState('cancelled')} />
+            <PrimaryButton variant="secondary" label="Keep transfer" onPress={() => setTransferDemoState(cancelReturnState)} />
+          </>
+        ) : null}
+        {transferDemoState === 'cancelled' ? <PrimaryButton label="Restart walkthrough" onPress={() => setTransferDemoState('queued')} /> : null}
         <PrimaryButton variant="secondary" label="Close walkthrough" onPress={() => setTransferPreviewOpen(false)} />
       </AppBottomSheet>
-
       <PrimaryButton label="Return to Settings" variant="secondary" onPress={() => router.replace('/settings')} />
     </Screen>
   );

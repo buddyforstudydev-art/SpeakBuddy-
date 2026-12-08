@@ -24,6 +24,7 @@ const verifiedProgressSummary = read('../src/application/progressSummary.ts');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
 const progress = read('../app/(tabs)/progress.tsx');
 const previewRepository = read('../src/data/demoLearningRepository.ts');
+const packManager = read('../app/packs/index.tsx');
 
 test('Today uses local goal data and a preview recommendation without fabricated learner metrics', () => {
   assert.match(today, /getDailyPracticeMinutes/);
@@ -263,6 +264,27 @@ test('Profile preference editor confirms before discarding unsaved changes', () 
 });
 
 
+test('Pack Manager presents release metadata gaps and a complete demo-only transfer lifecycle', () => {
+  for (const token of [
+    'PACK METADATA', 'Pack version', 'Download size', 'Storage required', 'App compatibility',
+    'Licence and redistribution', 'Attribution', 'Dependencies', 'Plan requirement',
+    'Not pinned in a released pack manifest',
+    'Not measured; this screen does not query device storage',
+    'VISUAL DEMO ONLY · NO FILES OR NETWORK',
+    'metered-confirmation', 'waiting-for-wifi', 'insufficient-storage',
+    'Pause demo transfer', 'Resume demo transfer', 'Continue to verification',
+    'verifying', 'installing', 'Simulate integrity failure', 'Retry demo attempt',
+    'Confirm cancellation', 'Keep transfer', 'cancelled',
+    'Confirming would delete temporary transfer data',
+  ]) {
+    assert.ok(packManager.includes(token), 'missing Pack Manager requirement: ' + token);
+  }
+  assert.match(packManager, /setTransferDemoState/);
+  assert.match(packManager, /setCancelReturnState/);
+  assert.match(packManager, /No pack was downloaded, verified or installed/);
+  assert.match(packManager, /does not create, retain, delete or install a file/);
+  assert.doesNotMatch(packManager, /FileSystem\.(download|write|delete)|fetch\(/);
+});
 test('Me hub presents complete quick access to learner areas and device-local privacy', () => {
   const me = read('../app/(tabs)/me.tsx');
   for (const token of [
