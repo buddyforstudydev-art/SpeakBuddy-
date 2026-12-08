@@ -332,3 +332,30 @@ Frontend workstreams remain **2/10**; FE-UX-25 remains **IN PROGRESS**. Backend 
 
 No backend implementation was resumed. Backend tracker remains 11/50 (22%), paused.
 
+## FE-UX-28 — vocabulary catalogue and recall journey implementation checkpoint — 8 December 2026
+
+**Task status: IN PROGRESS — current browser, local-data and Android verification pending.**  
+**Implementation source checkpoint:** `54f66c48efead2648b61c9ad376ea5556af3a251`
+
+### Implemented
+
+- Vocabulary catalogue search remains available and now has working All words, Nouns, Verbs and Adjectives filters with an explicit empty-result recovery action.
+- Wide layouts use a master/detail catalogue selection; compact layouts retain the dedicated word-detail route.
+- Word detail now offers both a single-word recall preview and the five-word sample queue.
+- Recall preview includes reveal-before-answer, three confidence choices (Review again, Getting there, I know it), per-choice explanatory feedback, next-word progression, a visible queue, exit confirmation and a session summary.
+- Review responses remain temporary. They do not write a learner record, assign review intervals, change mastery, or calculate vocabulary coverage.
+- Sample-bank and unavailable-audio boundaries remain visible; the sample words are not represented as the approved Core-3000 catalogue.
+
+### Verification added
+
+- Vocabulary contract tests cover search/filter semantics, one-word and five-word journeys, queue visibility, feedback, exit recovery and the no-persistence boundary.
+- Browser UI smoke now exercises vocabulary filtering, empty search recovery, word details, single-word recall, the five-word queue, feedback and summary accessibility at a compact viewport.
+- Local data and Android foundation workflows have been started against the updated branch. Do not close FE-UX-28 until browser, local-data, TypeScript/lint/regression and Android debug APK artifact checks all pass on a consistent source revision.
+
+### Current CI runs
+
+- Android foundation: [48047652552](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48047652552) — pending/in progress.
+- Local data boundary: [48047652599](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48047652599) — in progress.
+- Browser UI smoke/responsive: [48047652744](https://github.com/buddyforstudydev/SpeakBuddy-/actions/runs/48047652744) — in progress.
+
+Frontend completion remains **4/10** until FE-UX-28 is fully verified and closed. Backend remains **11/50 (22%)**, paused. No backend implementation was resumed.
