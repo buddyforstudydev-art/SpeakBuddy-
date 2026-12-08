@@ -75,3 +75,38 @@ test('scripted scenario records remain explicitly deterministic demo data', () =
     assert.ok(scenarios.includes(`id: '${id}'`), `missing stable scenario ID ${id}`);
   }
 });
+
+
+test('Conversation session provides app-like controls, a guide sheet and an exit dialog', () => {
+  for (const token of [
+    'AppBottomSheet',
+    'AppDialog',
+    'Session guide',
+    'End this conversation preview?',
+    'Add response to preview',
+    'View sample transcript',
+    'Pause preview',
+    'Resume preview',
+    'Quick reply',
+    'No microphone, recording, audio playback or live AI',
+  ]) {
+    assert.ok(session.includes(token), 'missing session experience element: ' + token);
+  }
+  assert.match(session, /showGuide/);
+  assert.match(session, /showExitDialog/);
+  assert.match(session, /submittedReply/);
+  assert.match(session, /learnerText/);
+  assert.match(session, /not generated from your reply/i);
+  assert.doesNotMatch(session, /requestRecordingPermission|startRecording|uploadAudio|speechToText|fetch\\(/);
+});
+
+test('Role-play library has search, category filters, scenario details and a start action', () => {
+  assert.match(rolePlay, /Search role-play scenarios/);
+  assert.match(rolePlay, /FILTER SCENARIOS/);
+  assert.match(rolePlay, /Show all scenarios/);
+  assert.match(rolePlay, /No matching scenarios/);
+  assert.match(rolePlay, /AppBottomSheet/);
+  assert.match(rolePlay, /YOUR PRACTICE GOAL/);
+  assert.match(rolePlay, /OPENING LINE/);
+  assert.match(rolePlay, /Start this scenario/);
+});
