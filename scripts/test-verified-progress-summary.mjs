@@ -161,6 +161,14 @@ test('counts only approved required activities and keeps preview attempts separa
   assert.ok(Math.abs(summary.activityCompletionRate - (2 / 3)) < 0.000001);
   assert.ok(Math.abs(summary.activityCompletionPercentage - (200 / 3)) < 0.000001);
   assert.equal(summary.latestApprovedAttemptEventAt, approvedComplete.lastEventAt);
+  assert.equal(summary.recentApprovedAttempts.length, 2);
+  assert.equal(summary.recentApprovedAttempts[0].attemptId, 'approved-complete');
+  assert.equal(summary.recentApprovedAttempts[0].status, 'completed');
+  assert.equal(summary.recentApprovedAttempts[0].assignedRequiredActivityCount, 1);
+  assert.equal(summary.recentApprovedAttempts[0].completedRequiredActivityCount, 1);
+  assert.equal(summary.recentApprovedAttempts[1].attemptId, 'approved-partial');
+  assert.equal(summary.recentApprovedAttempts[1].assignedRequiredActivityCount, 2);
+  assert.equal(summary.recentApprovedAttempts[1].completedRequiredActivityCount, 1);
   assert.equal(summary.competencyStatus, 'not_measured');
   assert.equal(Object.hasOwn(summary, 'cefrLevel'), false);
   assert.equal(Object.hasOwn(summary, 'mastery'), false);
@@ -183,6 +191,7 @@ test('preview-only and empty histories return an explicit no-approved-activity s
     assert.equal(summary.activityCompletionRate, null);
     assert.equal(summary.activityCompletionPercentage, null);
     assert.equal(summary.latestApprovedAttemptEventAt, null);
+    assert.deepEqual(JSON.parse(JSON.stringify(summary.recentApprovedAttempts)), []);
     assert.equal(summary.competencyStatus, 'not_measured');
   }
 });
@@ -207,6 +216,9 @@ test('abandoned and interrupted approved attempts preserve completed activity co
   assert.equal(summary.approvedLessonAttemptCount, 2);
   assert.equal(summary.interruptedLessonAttemptCount, 1);
   assert.equal(summary.abandonedLessonAttemptCount, 1);
+  assert.deepEqual(summary.recentApprovedAttempts.map((item) => item.status), ['abandoned', 'interrupted']);
+  assert.equal(summary.recentApprovedAttempts[0].assignedRequiredActivityCount, 1);
+  assert.equal(summary.recentApprovedAttempts[1].completedRequiredActivityCount, 1);
   assert.equal(summary.assignedRequiredActivityCount, 3);
   assert.equal(summary.completedRequiredActivityCount, 1);
   assert.equal(summary.pendingRequiredActivityCount, 2);
@@ -247,3 +259,17 @@ test('repository read failure rejects the projection rather than returning a par
   repositoryFailure = null;
   repositoryAttempts = [];
 });
+test('approved activity timeline is bounded to the eight most recent attempts', async () => {
+  const attempts = Array.from({ length: 11 }, (_, index) => createAttempt({
+    attemptId: 'approved-history-' + String(index).padStart(2, '0'),
+    lessonVersion: 'approved:timeline-' + index,
+    completedActivities: ['required-1'],
+    status: index % 2 === 0 ? 'completed' : 'in_progress',
+    minute: index * 5,
+  }));
+  const summary = await buildVerifiedProgressSummary(from(attempts));
+  assert.equal(summary.recentApprovedAttempts.length, 8);
+  assert.equal(summary.recentApprovedAttempts[0].attemptId, 'approved-history-10');
+  assert.equal(summary.recentApprovedAttempts[7].attemptId, 'approved-history-03');
+});
+

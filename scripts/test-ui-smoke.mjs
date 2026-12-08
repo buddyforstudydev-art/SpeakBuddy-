@@ -867,6 +867,8 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
 
       if (route.path === '/(tabs)/progress' || route.path === '/progress') {
+        await page.getByText('Verified activity timeline', { exact: true }).waitFor();
+        await page.getByText('No approved lesson activity yet', { exact: true }).waitFor();
         await page.getByText('PRACTICE MINUTES', { exact: true }).waitFor();
         await page.getByText('VOCABULARY COVERAGE', { exact: true }).waitFor();
         await page.getByText('Session duration tracking is not connected.', { exact: true }).waitFor();

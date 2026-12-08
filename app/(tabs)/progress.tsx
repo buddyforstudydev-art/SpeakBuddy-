@@ -13,7 +13,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getProgressOverviewPreview } from '@/application/progressPreview';
-import { getVerifiedProgressSummary } from '@/application/progressSummary';
+import { getVerifiedProgressSummary, type VerifiedProgressTimelineItem } from '@/application/progressSummary';
 import { getPracticeStreakSnapshot, claimWeeklyStreakRestDay } from '@/application/streaks';
 import { getLessonPreviewHistory, type LessonPreviewHistoryItem } from '@/application/lessonAttempt';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
@@ -43,6 +43,24 @@ function getAttemptStatusLabel(status: LessonPreviewHistoryItem['status']): stri
 }
 
 function getAttemptStatusIcon(status: LessonPreviewHistoryItem['status']) {
+  switch (status) {
+    case 'completed': return 'checkmark-circle-outline';
+    case 'abandoned': return 'close-circle-outline';
+    case 'interrupted': return 'pause-circle-outline';
+    case 'in_progress': return 'time-outline';
+  }
+}
+
+function getVerifiedAttemptStatusLabel(status: VerifiedProgressTimelineItem['status']): string {
+  switch (status) {
+    case 'completed': return 'COMPLETED LESSON';
+    case 'abandoned': return 'ENDED EARLY';
+    case 'interrupted': return 'PAUSED';
+    case 'in_progress': return 'IN PROGRESS';
+  }
+}
+
+function getVerifiedAttemptStatusIcon(status: VerifiedProgressTimelineItem['status']) {
   switch (status) {
     case 'completed': return 'checkmark-circle-outline';
     case 'abandoned': return 'close-circle-outline';
@@ -151,6 +169,49 @@ export default function ProgressScreen() {
           </>
         ) : null}
       </GlassCard>
+
+      <View style={styles.section}>
+        <SectionHeader
+          title="Verified activity timeline"
+          description="Recent attempts from approved lesson versions only. Sample previews are kept separate below."
+        />
+        {verifiedProgress.state.status === 'success' && verifiedProgress.state.value.recentApprovedAttempts.length === 0 ? (
+          <GlassCard variant="soft" style={styles.emptyHistory}>
+            <AppText variant="h3">No approved lesson activity yet</AppText>
+            <AppText variant="bodySmall" muted>
+              When you work through an approved lesson, its activity will appear here. Sample previews do not enter this timeline.
+            </AppText>
+          </GlassCard>
+        ) : null}
+        {verifiedProgress.state.status === 'success'
+          ? verifiedProgress.state.value.recentApprovedAttempts.map((item) => {
+            const statusLabel = getVerifiedAttemptStatusLabel(item.status);
+            const statusIcon = getVerifiedAttemptStatusIcon(item.status);
+            return (
+              <GlassCard key={item.attemptId} variant="soft" style={styles.timelineCard}>
+                <View style={styles.timelineRow}>
+                  <View style={[styles.timelineIcon, { backgroundColor: colors.glassStrong }]}>
+                    <Ionicons
+                      name={statusIcon}
+                      size={19}
+                      color={item.status === 'completed' ? colors.success : colors.info}
+                    />
+                  </View>
+                  <View style={styles.timelineCopy}>
+                    <AppText variant="bodyLarge">{statusLabel}</AppText>
+                    <AppText variant="caption" muted>Last activity · {formatHistoryDate(item.lastEventAt)}</AppText>
+                  </View>
+                </View>
+                <AppText variant="bodySmall" muted>
+                  {item.assignedRequiredActivityCount > 0
+                    ? item.completedRequiredActivityCount + ' of ' + item.assignedRequiredActivityCount + ' required activities completed'
+                    : 'No required activity count is available for this lesson attempt.'}
+                </AppText>
+              </GlassCard>
+            );
+          })
+          : null}
+      </View>
 
       <GlassCard variant="soft" style={styles.streakCard}>
         <View style={styles.noteHeader}>
@@ -403,6 +464,10 @@ const styles = StyleSheet.create({
   evidenceNote: { gap: spacing.sm },
   noteHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   historyCard: { gap: spacing.sm },
+  timelineCard: { gap: spacing.sm },
+  timelineRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  timelineIcon: { width: 38, height: 38, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  timelineCopy: { flex: 1, gap: 2 },
   historyFooter: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.sm, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   historySheetCard: { gap: spacing.md },
   historyTitleRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

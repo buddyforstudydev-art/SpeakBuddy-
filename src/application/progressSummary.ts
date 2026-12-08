@@ -1,7 +1,7 @@
 import { iterateAllLessonAttempts } from '../data/lessonAttemptRepository';
 import { isApprovedLessonVersion } from '../domain/streaks';
 import { summarizeLessonActivityCompletion } from '../domain/lessonActivityCompletion';
-import type { LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
+import type { LessonAttemptSnapshot, LessonAttemptStatus } from '../domain/lessonAttemptLifecycle';
 
 export type VerifiedProgressSummary = Readonly<{
   summaryVersion: '1.0';
@@ -17,6 +17,13 @@ export type VerifiedProgressSummary = Readonly<{
   activityCompletionRate: number | null;
   activityCompletionPercentage: number | null;
   latestApprovedAttemptEventAt: string | null;
+  recentApprovedAttempts: readonly Readonly<{
+    attemptId: string;
+    status: LessonAttemptStatus;
+    lastEventAt: string;
+    assignedRequiredActivityCount: number;
+    completedRequiredActivityCount: number;
+  }>[];
   competencyStatus: 'not_measured';
   explanation: string;
 }>;
@@ -41,6 +48,13 @@ export async function buildVerifiedProgressSummary(
   let completedRequiredActivityCount = 0;
   let pendingRequiredActivityCount = 0;
   let latestApprovedAttemptEventAt: string | null = null;
+  const recentApprovedAttempts: Array<{
+    attemptId: string;
+    status: LessonAttemptStatus;
+    lastEventAt: string;
+    assignedRequiredActivityCount: number;
+    completedRequiredActivityCount: number;
+  }> = [];
 
   for await (const attempt of attempts) {
     if (!isApprovedLessonVersion(attempt.lessonVersion)) continue;
@@ -83,6 +97,20 @@ export async function buildVerifiedProgressSummary(
     if (!Number.isFinite(lastEventTimestamp)) {
       throw new Error('Approved lesson activity contains an invalid event timestamp.');
     }
+    const requiredActivities = attempt.activities.filter((activity) => activity.required);
+    recentApprovedAttempts.push({
+      attemptId: attempt.attemptId,
+      status: attempt.status,
+      lastEventAt: new Date(lastEventTimestamp).toISOString(),
+      assignedRequiredActivityCount: requiredActivities.length,
+      completedRequiredActivityCount: requiredActivities.filter((activity) => activity.status === 'completed').length,
+    });
+    recentApprovedAttempts.sort((left, right) =>
+      Date.parse(right.lastEventAt) - Date.parse(left.lastEventAt) ||
+      left.attemptId.localeCompare(right.attemptId),
+    );
+    if (recentApprovedAttempts.length > 8) recentApprovedAttempts.pop();
+
     if (
       latestApprovedAttemptEventAt === null ||
       lastEventTimestamp > Date.parse(latestApprovedAttemptEventAt)
@@ -112,6 +140,7 @@ export async function buildVerifiedProgressSummary(
       ? null
       : activityCompletionRate * 100,
     latestApprovedAttemptEventAt,
+    recentApprovedAttempts,
     competencyStatus: 'not_measured',
     explanation: 'Activity completion reflects required activities in approved lessons only. It is not a skill score, CEFR estimate or proof of mastery.',
   };

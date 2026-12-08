@@ -29,8 +29,8 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 4/10**  
-**Current task:** FE-UX-27 — Grammar, listening and pronunciation UI (IN PROGRESS)  
+**Implementation tasks completed: 6/10**  
+**Current task:** FE-UX-29 — Progress, streaks and weekly learning insights UI (IN PROGRESS)  
 **Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
@@ -41,9 +41,9 @@ The existing route and responsive test work remains valid baseline evidence, not
 | FE-UX-24 | Learn, learning path, personalized plan and weekly review UI | COMPLETE | Today dashboard, plan cards with rationale, week navigation, weekly review, reschedule/edit states and adaptation explanation |
 | FE-UX-25 | Complete lesson player UI | COMPLETE | All six activity interfaces, instructions, answer states, progress, pause/resume, exit confirmation, feedback and lesson summary |
 | FE-UX-26 | AI Talk and role-play UI | COMPLETE | Free Talk, scenario setup, conversation workspace, captions/transcript presentation, listening/thinking/speaking states, interruption, retry and scripted fallback |
-| FE-UX-27 | Grammar, listening and pronunciation UI | IN PROGRESS | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
-| FE-UX-28 | Core vocabulary and spaced-review UI | NOT STARTED | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
-| FE-UX-29 | Progress, streaks and weekly learning insights UI | NOT STARTED | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
+| FE-UX-27 | Grammar, listening and pronunciation UI | COMPLETE | Interactive grammar exercises, audio/listening player, caption/replay/speed controls, word-level pronunciation result presentation and unavailable/error states |
+| FE-UX-28 | Core vocabulary and spaced-review UI | COMPLETE | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
+| FE-UX-29 | Progress, streaks and weekly learning insights UI | IN PROGRESS | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
 | FE-UX-30 | Content/model Pack Manager UI | NOT STARTED | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
 | FE-UX-31 | Profile, settings, privacy and reminder UX completion | NOT STARTED | Audit all existing screens; finish every setting interaction, permission/confirmation/error state, export/delete presentation and accessibility details |
 | FE-UX-32 | Frontend-wide design consistency and acceptance | NOT STARTED | Complete route/state E2E matrix, responsive verification, WCAG 2.2 A/AA browser checks, navigation/Back, keyboard, forms and visual regression baseline |
@@ -359,3 +359,51 @@ No backend implementation was resumed. Backend tracker remains 11/50 (22%), paus
 - Browser UI smoke/responsive: [48047652744](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48047652744) — in progress.
 
 Frontend completion remains **4/10** until FE-UX-28 is fully verified and closed. Backend remains **11/50 (22%)**, paused. No backend implementation was resumed.
+
+## FE-UX-27 and FE-UX-28 verification closeout — 8 December 2026
+
+**Frontend programme: 6/10 workstreams complete.** FE-UX-29 is now the active workstream.
+
+### FE-UX-27 — Grammar, listening and pronunciation
+
+- **Status: COMPLETE for the frontend CI acceptance scope.**
+- Grammar, listening and pronunciation preview screens and their unavailable/audio/speech boundaries are covered by the practice UI, route, accessibility and regression suites.
+- Android foundation workflow [48051068354](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48051068354) completed **SUCCESS** on commit `97ffeeb5cc16974308936090b7c0cfa3aa59c3d5`.
+- Browser UI/responsive workflow [48051068413](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48051068413) completed **SUCCESS** on the same commit.
+- Backend regression acceptance [48051068338](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48051068338) completed **SUCCESS** on the same commit; this was regression verification only and did not resume backend implementation.
+
+### FE-UX-28 — Core vocabulary and spaced-review UI
+
+- **Status: COMPLETE for the frontend CI acceptance scope.**
+- Verified the sample word catalogue, topic and part-of-speech filters, responsive master/detail presentation, detail pages, word forms, useful phrases, honest Hindi-help fallback, Core-3000 coverage boundary, CEFR availability notice, sample review queue, temporary confidence choices, review states guide, exit confirmation and session summary.
+- Vocabulary and review data remain sample-only. No Core-3000 coverage, reviewed Hindi translation, CEFR assignment, production recall interval, retention result or mastery is inferred.
+- The same Android, browser and regression workflows above passed on the exact same source commit, ensuring both tasks were checked against a consistent revision.
+
+### Android and browser artifacts
+
+- Android debug artifact: `speakbuddy-android-debug`, artifact ID `16164116430`, 59,667,011 bytes; SHA-256 `6840840808d9665197be928f87e07c048e14a1dd8d141a87892623461a601cd1`. Available from the Android workflow run page; expires 15 December 2026 11:48:50 UTC.
+- Browser screenshot artifact: `speakbuddy-web-ui-smoke`, artifact ID `16162953173`, 3,315,235 bytes. Available from the browser workflow run page; expires 15 December 2026 11:37:40 UTC.
+- These are CI debug artifacts, not a signed Play Store release. Physical-device acceptance for microphone, audio, TalkBack, 200% font scale, keyboard, Back, offline, notifications and lifecycle remains separate.
+
+## FE-UX-29 — progress, streaks and weekly learning insights — active implementation checkpoint
+
+**Task status: IN PROGRESS.**
+
+### Existing UI and evidence boundaries
+
+- Progress overview includes verified required-activity completion, practice consistency, weekly rest-day recovery, seven product-defined competency cards, skill-detail evidence requirements, weekly review, and local sample attempt history.
+- Practice-minute totals remain unavailable because session-duration measurement is not connected. Vocabulary coverage remains unavailable because the reviewed Core-3000 catalogue and retained-word evidence are not connected.
+- Competency scores, CEFR placement, trends and mastery remain unavailable until their evidence and measurement policies are approved. Sample lesson previews remain distinct from verified learning activity.
+
+### Added in this checkpoint
+
+- Extended the read-only verified progress summary with the eight most recent approved lesson attempts, ordered by latest activity time. Non-approved, preview, draft and unknown lesson versions are excluded.
+- Added an approved-only activity timeline to the Progress screen with attempt state, last activity date and required-activity completion counts.
+- Kept the timeline separate from sample preview history. The first-use state explicitly explains that previews do not enter the verified timeline.
+- Added regression coverage for approval filtering, ordering, attempt status, completion counts, empty history and the eight-attempt limit, plus browser coverage for the first-use timeline state.
+- No score, duration, weekly totals, competency level, retention or proficiency estimate is fabricated.
+
+**Next acceptance:** Run the focused progress summary tests, learning experience contracts, TypeScript, ESLint, browser responsive/accessibility checks and Android debug APK build against the new source checkpoint before closing FE-UX-29.
+
+Frontend completion remains **6/10**; backend remains **11/50 (22%)**, paused.
+

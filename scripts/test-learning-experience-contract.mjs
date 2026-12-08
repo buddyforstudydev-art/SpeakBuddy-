@@ -20,6 +20,7 @@ const settings = read('../app/settings/[section].tsx');
 const wordDetail = read('../app/word/[wordId].tsx');
 const vocabularyRepository = read('../src/data/demoVocabularyRepository.ts');
 const progressHome = read('../app/(tabs)/progress.tsx');
+const verifiedProgressSummary = read('../src/application/progressSummary.ts');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
 const progress = read('../app/(tabs)/progress.tsx');
 const previewRepository = read('../src/data/demoLearningRepository.ts');
@@ -131,6 +132,13 @@ test('Progress exposes local sample history without turning previews into profic
   assert.match(progress, /VOCABULARY COVERAGE/);
   assert.match(progress, /approved Core-3000 catalogue/);
   assert.match(progress, /Learning insights/);
+  assert.match(progress, /Verified activity timeline/);
+  assert.match(progress, /recentApprovedAttempts/);
+  assert.match(progress, /No approved lesson activity yet/);
+  assert.match(progress, /Sample previews do not enter this timeline/);
+  assert.match(verifiedProgressSummary, /recentApprovedAttempts/);
+  assert.match(verifiedProgressSummary, /isApprovedLessonVersion\(attempt\.lessonVersion\)/);
+  assert.match(verifiedProgressSummary, /recentApprovedAttempts\.length > 8/);
   assert.doesNotMatch(progress, /CEFR|mastery|proficiency score|assessment score/i);
 });
 
