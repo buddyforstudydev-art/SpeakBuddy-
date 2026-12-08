@@ -57,12 +57,12 @@ function setup() {
             id,
             title: 'Your first introduction',
             activities: [
-              { id: 'repeat-hello', title: 'Repeat a useful phrase' },
-              { id: 'read-intro', title: 'Read a short introduction' },
-              { id: 'complete-name', title: 'Complete the sentence' },
-              { id: 'quick-question', title: 'Answer a simple question' },
-              { id: 'listen-pick', title: 'Choose what you understood' },
-              { id: 'guided-dialogue', title: 'Try a short introduction' },
+              { id: 'repeat-hello', title: 'Repeat a useful phrase', type: 'repeat' },
+              { id: 'read-intro', title: 'Read a short introduction', type: 'read-aloud' },
+              { id: 'complete-name', title: 'Complete the sentence', type: 'sentence-completion' },
+              { id: 'quick-question', title: 'Answer a simple question', type: 'quick-fire-qa' },
+              { id: 'listen-pick', title: 'Choose what you understood', type: 'listen-and-pick' },
+              { id: 'guided-dialogue', title: 'Try a short introduction', type: 'guided-dialogue' },
             ],
           } : null,
         };
@@ -82,6 +82,34 @@ test('opens a new preview attempt and starts its first activity', async () => {
   assert.equal(snapshot.status, 'in_progress');
   assert.equal(snapshot.currentActivityId, 'greeting');
   assert.equal(attempts.size, 1);
+});
+
+test('required skipped activity is revisited and cannot produce a completed summary', async () => {
+  const { service, repository } = setup();
+  const ids = ['repeat-hello', 'read-intro', 'complete-name', 'quick-question', 'listen-pick', 'guided-dialogue'];
+  const started = await service.openLessonPreviewAttempt('intro-basics', ids);
+  assert.equal(await service.getCompletedLessonPreviewSummary('intro-basics', started.attemptId), null);
+  const skipped = await service.skipLessonPreviewActivity(started.attemptId, ids[0]);
+  assert.equal(skipped.activityId, ids[1]);
+  assert.equal(skipped.attempt.activities[0].status, 'skipped');
+  assert.equal(skipped.attempt.activities[0].completedAt, null);
+  assert.equal(await service.getSkippedRequiredActivityCount(started.attemptId), 1);
+  let current = skipped.attempt;
+  for (let index = 1; index < ids.length - 1; index += 1) current = await service.completeLessonPreviewActivity(current.attemptId, ids[index], ids[index + 1]);
+  await assert.rejects(service.completeLessonPreviewActivity(current.attemptId, ids[5], null), /Required lesson activities and assessment conditions must be complete first/);
+  const pending = await repository.loadLessonAttemptRecord(started.attemptId);
+  assert.equal(pending.status, 'in_progress'); assert.equal(pending.activities[0].status, 'skipped'); assert.equal(pending.activities[5].status, 'completed');
+  assert.equal(await service.getCompletedLessonPreviewSummary('intro-basics', started.attemptId), null);
+  const revisited = await service.openLessonPreviewAttempt('intro-basics', ids);
+  assert.equal(revisited.currentActivityId, ids[0]); assert.equal(revisited.activities[0].status, 'in_progress');
+  const completed = await service.completeLessonPreviewActivity(revisited.attemptId, ids[0], ids[1]);
+  assert.equal(completed.status, 'completed'); assert.equal(completed.activities.every((item) => item.status === 'completed'), true);
+  assert.equal(await service.getSkippedRequiredActivityCount(started.attemptId), 0);
+  const summary = await service.getCompletedLessonPreviewSummary('intro-basics', started.attemptId);
+  assert.equal(summary.lessonTitle, 'Your first introduction'); assert.equal(summary.completedActivityCount, 6); assert.equal(summary.totalActivityCount, 6);
+  assert.equal(summary.activities.every((item) => item.status === 'completed'), true);
+  assert.equal(await service.getCompletedLessonPreviewSummary('wrong-lesson', started.attemptId), null);
+  assert.equal(await service.getCompletedLessonPreviewSummary('intro-basics', 'missing-attempt'), null);
 });
 
 test('completes an activity and starts the next without persisting learner response data', async () => {

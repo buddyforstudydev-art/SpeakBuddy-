@@ -75,6 +75,9 @@ test('Lesson player exposes explicit pause, resume and confirmed exit states', (
 test('Lesson player retains temporary deterministic interactions and no real speech controls', () => {
   assert.match(player, /openLessonPreviewAttempt/);
   assert.match(player, /completeLessonPreviewActivity/);
+  assert.match(player, /skipLessonPreviewActivity/);
+  assert.match(player, /Skip for now/);
+  assert.match(player, /Skipping does not count as completion/);
   assert.match(player, /Restoring your sample lesson/);
   assert.match(player, /checkSampleSentenceAnswer/);
   assert.match(player, /getLessonPreviewActionLabel/);
@@ -93,8 +96,12 @@ test('Lesson player retains temporary deterministic interactions and no real spe
 test('Lesson summary reports preview exploration, not learner performance or saved progress', () => {
   assert.match(summary, /Sample activities explored/);
   assert.match(summary, /No learner result was recorded/);
-  assert.match(summary, /The six sample activities were explored in this walkthrough/);
-  assert.match(summary, /lesson\.activities\.map/);
+  assert.match(summary, /getCompletedLessonPreviewSummary/);
+  assert.match(summary, /No completed sample preview yet/);
+  assert.match(summary, /completedActivityCount/);
+  assert.match(summary, /summary\.activities\.map/);
+  assert.match(summary, /Skipped · not counted as complete/);
+  assert.match(summary, /summary\.activities\.map/);
   assert.doesNotMatch(summary, /CEFR|mastery|score\s*[:=]|\b\d+%/i);
 });
 
@@ -227,7 +234,11 @@ test('Word detail has a full learning card and a truthful pronunciation availabi
 
 
 test('Lesson summary distinguishes completed preview exploration from learner assessment', () => {
-  assert.match(summary, /The six sample activities were explored in this walkthrough/);
+  assert.match(summary, /getCompletedLessonPreviewSummary/);
+  assert.match(summary, /No completed sample preview yet/);
+  assert.match(summary, /completedActivityCount/);
+  assert.match(summary, /summary\.activities\.map/);
+  assert.match(summary, /Skipped · not counted as complete/);
   assert.match(summary, /Not assessed · Text-only preview/);
   assert.match(summary, /No learner result was recorded/);
   assert.doesNotMatch(summary, /so you can resume the preview/);

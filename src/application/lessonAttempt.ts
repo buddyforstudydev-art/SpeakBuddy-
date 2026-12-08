@@ -5,8 +5,9 @@ import {
   loadLessonAttemptRecord,
   startLessonAttemptRecord,
 } from '../data/lessonAttemptRepository';
-import type { LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
+import type { LessonActivityStatus, LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
 import { getLessonPreview } from './learningPreview';
+import type { DemoActivity } from './learningPreview';
 
 const PREVIEW_LESSON_VERSION = 'preview-v1';
 
@@ -116,10 +117,9 @@ export async function completeLessonPreviewActivity(
 
   const currentIndex = current.activities.findIndex((activity) => activity.activityId === activityId);
   if (currentIndex < 0) throw new Error('The current activity is not part of this lesson attempt.');
-  const expectedNextActivity = current.activities
-    .slice(currentIndex + 1)
-    .find((activity) => activity.status !== 'completed');
-  if (nextActivityId !== (expectedNextActivity?.activityId ?? null)) {
+  const expectedNextActivity = current.activities.slice(currentIndex + 1).find((activity) => activity.status !== 'completed');
+  const requestedAlreadyCompleted = nextActivityId !== null && current.activities.some((activity) => activity.activityId === nextActivityId && activity.status === 'completed');
+  if (nextActivityId !== (expectedNextActivity?.activityId ?? null) && !requestedAlreadyCompleted) {
     throw new Error('The next activity does not match the saved lesson sequence.');
   }
 
@@ -130,12 +130,12 @@ export async function completeLessonPreviewActivity(
     activityId,
   });
 
-  if (nextActivityId) {
+  if (expectedNextActivity) {
     return applyEvent(attemptId, {
       type: 'activity_started',
-      eventId: createEventId(attemptId, 'started-' + nextActivityId),
+      eventId: createEventId(attemptId, 'started-' + expectedNextActivity.activityId),
       occurredAt: timestamp(),
-      activityId: nextActivityId,
+      activityId: expectedNextActivity.activityId,
     });
   }
 
@@ -147,6 +147,52 @@ export async function completeLessonPreviewActivity(
   return attempt;
 }
 
+export type SkipLessonPreviewActivityResult = Readonly<{ attempt: LessonAttemptSnapshot; activityId: string; revisitedSkippedActivity: boolean }>;
+
+/** Records a required preview activity as skipped, never completed. */
+export async function skipLessonPreviewActivity(attemptId: string, activityId: string): Promise<SkipLessonPreviewActivityResult> {
+  const current = await loadLessonAttemptRecord(attemptId);
+  if (!current || current.lessonVersion !== PREVIEW_LESSON_VERSION) throw new Error('The sample lesson attempt could not be found.');
+  if (current.status !== 'in_progress' || current.currentActivityId !== activityId) throw new Error('Only the active sample activity can be skipped.');
+  const currentIndex = current.activities.findIndex((item) => item.activityId === activityId);
+  if (currentIndex < 0) throw new Error('The sample activity is not part of this attempt.');
+  const skipped = await applyEvent(attemptId, { type: 'activity_skipped', eventId: createEventId(attemptId, 'skipped-' + activityId), occurredAt: timestamp(), activityId });
+  const nextActivity = skipped.activities.slice(currentIndex + 1).find((item) => item.status !== 'completed')
+    ?? skipped.activities.find((item) => item.status === 'skipped');
+  if (!nextActivity) throw new Error('No sample activity remains available.');
+  const revisitedSkippedActivity = nextActivity.status === 'skipped';
+  const attempt = await applyEvent(attemptId, { type: 'activity_started', eventId: createEventId(attemptId, 'started-after-skip-' + nextActivity.activityId), occurredAt: timestamp(), activityId: nextActivity.activityId });
+  return { attempt, activityId: nextActivity.activityId, revisitedSkippedActivity };
+}
+
+/** Counts required preview activities which are still explicitly skipped. */
+export async function getSkippedRequiredActivityCount(attemptId: string): Promise<number> {
+  const attempt = await loadLessonAttemptRecord(attemptId);
+  if (!attempt || attempt.lessonVersion !== PREVIEW_LESSON_VERSION) throw new Error('The sample lesson attempt could not be found.');
+  return attempt.activities.filter((item) => item.required && item.status === 'skipped').length;
+}
+
+export type CompletedLessonPreviewSummary = Readonly<{
+  attemptId: string; lessonId: string; lessonTitle: string; completedActivityCount: number; totalActivityCount: number;
+  activities: readonly Readonly<{ id: string; title: string; type: DemoActivity['type']; status: LessonActivityStatus; required: boolean }>[];
+}>;
+
+/** Exposes a summary only for the matching completed local preview attempt. */
+export async function getCompletedLessonPreviewSummary(lessonId: string, attemptId: string | null | undefined): Promise<CompletedLessonPreviewSummary | null> {
+  if (!lessonId?.trim() || !attemptId?.trim()) return null;
+  const [attempt, lesson] = await Promise.all([loadLessonAttemptRecord(attemptId), Promise.resolve(getLessonPreview(lessonId))]);
+  if (!attempt || !lesson || attempt.lessonId !== lessonId || attempt.lessonVersion !== PREVIEW_LESSON_VERSION || attempt.status !== 'completed') return null;
+  if (attempt.activities.length !== lesson.activities.length || attempt.activities.some((item, index) => item.activityId !== lesson.activities[index]?.id)) {
+    throw new Error('The completed sample lesson does not match the current activity definition.');
+  }
+  if (attempt.activities.some((item) => item.required && item.status !== 'completed')) return null;
+  const activities = lesson.activities.map((activity) => {
+    const progress = attempt.activities.find((item) => item.activityId === activity.id);
+    if (!progress) throw new Error('A completed sample activity could not be found.');
+    return { id: activity.id, title: activity.title, type: activity.type, status: progress.status, required: progress.required };
+  });
+  return { attemptId: attempt.attemptId, lessonId: attempt.lessonId, lessonTitle: lesson.title, completedActivityCount: activities.filter((item) => item.status === 'completed').length, totalActivityCount: activities.length, activities };
+}
 
 export type ResumableLessonPreview = Readonly<{
   lessonId: string;

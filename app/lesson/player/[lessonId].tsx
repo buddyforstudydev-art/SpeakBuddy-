@@ -16,7 +16,7 @@ import {
   checkSampleSentenceAnswer,
   type DemoActivity,
 } from '@/application/learningPreview';
-import { openLessonPreviewAttempt, completeLessonPreviewActivity, abandonLessonPreviewAttempt } from '@/application/lessonAttempt';
+import { openLessonPreviewAttempt, completeLessonPreviewActivity, skipLessonPreviewActivity, getSkippedRequiredActivityCount, abandonLessonPreviewAttempt } from '@/application/lessonAttempt';
 import {
   advanceLessonPreviewActivity,
   canSubmitLessonPreviewActivity,
@@ -347,39 +347,32 @@ export default function LessonPlayerScreen() {
         ? null
         : activeLesson.activities[next.activityIndex]?.id ?? null;
       void completeLessonPreviewActivity(attemptId, activeActivity.id, nextActivityId)
-        .then(() => {
-          if (next.status === 'completed') {
-            router.replace(`/lesson/summary/${activeLesson.id}`);
+        .then((completedAttempt) => {
+          if (completedAttempt.status === 'completed') {
+            router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${completedAttempt.attemptId}`);
             return;
           }
-          setSession(next);
+          const savedNextIndex = activeLesson.activities.findIndex((item) => item.id === completedAttempt.currentActivityId);
+          setSession(createActiveLessonSession(activeLesson.id, activeLesson.activities.length, Math.max(0, savedNextIndex)));
           setShowHint(false);
           setShowExampleResponse(false);
           setReviewingActivityIndex(null);
           setPersistenceError(false);
         })
-        .catch(() => {
-          void openLessonPreviewAttempt(
-            activeLesson.id,
-            activeLesson.activities.map((item) => item.id),
-          ).then((restored) => {
+        .catch(async () => {
+          const skippedRequiredCount = await getSkippedRequiredActivityCount(attemptId).catch(() => 0);
+          try {
+            const restored = await openLessonPreviewAttempt(activeLesson.id, activeLesson.activities.map((item) => item.id));
             if (restored.status === 'completed') {
-              router.replace(`/lesson/summary/${activeLesson.id}`);
+              router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${restored.attemptId}`);
               return;
             }
-            const restoredIndex = restored.activities.findIndex(
-              (item) => item.activityId === restored.currentActivityId,
-            );
+            const restoredIndex = restored.activities.findIndex((item) => item.activityId === restored.currentActivityId);
+            const restoredSession = createActiveLessonSession(activeLesson.id, activeLesson.activities.length, Math.max(0, restoredIndex));
             setAttemptId(restored.attemptId);
-            setSession(createActiveLessonSession(
-              activeLesson.id,
-              activeLesson.activities.length,
-              Math.max(0, restoredIndex),
-            ));
+            setSession(skippedRequiredCount > 0 ? { ...restoredSession, feedback: { kind: 'info', message: `You still have ${skippedRequiredCount} required ${skippedRequiredCount === 1 ? 'activity' : 'activities'} to complete. ${skippedRequiredCount === 1 ? 'It was' : 'They were'} skipped earlier and remain incomplete; complete them before this sample preview can finish.` } } : restoredSession);
             setPersistenceError(false);
-          }).catch(() => {
-            setPersistenceError(true);
-          });
+          } catch { setPersistenceError(true); }
         })
         .finally(() => {
           actionLocked.current = false;
@@ -399,6 +392,30 @@ export default function LessonPlayerScreen() {
     actionLocked.current = false;
   }
 
+  function handleSkipActivity() {
+    if (actionLocked.current || activeSession.status !== 'active' || isReviewingPrevious) return;
+    if (!attemptId) { setPersistenceError(true); return; }
+    actionLocked.current = true;
+    void skipLessonPreviewActivity(attemptId, activeActivity.id)
+      .then((result) => {
+        const nextIndex = activeLesson.activities.findIndex((item) => item.id === result.activityId);
+        if (nextIndex < 0) throw new Error('The next sample activity is not part of this lesson.');
+        setAttemptId(result.attempt.attemptId);
+        setSession({ ...createActiveLessonSession(activeLesson.id, activeLesson.activities.length, nextIndex), feedback: { kind: 'info', message: result.revisitedSkippedActivity ? 'This required activity remains incomplete. It has been returned to you so you can complete it before the sample preview finishes.' : 'Skipped for now. This required activity remains incomplete and must be revisited before the sample preview can finish.' } });
+        setShowHint(false); setShowExampleResponse(false); setReviewingActivityIndex(null); setPersistenceError(false);
+      })
+      .catch(() => {
+        void openLessonPreviewAttempt(activeLesson.id, activeLesson.activities.map((item) => item.id))
+          .then((restored) => {
+            if (restored.status === 'completed') { router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${restored.attemptId}`); return; }
+            const index = restored.activities.findIndex((item) => item.activityId === restored.currentActivityId);
+            setAttemptId(restored.attemptId);
+            setSession({ ...createActiveLessonSession(activeLesson.id, activeLesson.activities.length, Math.max(0, index)), feedback: { kind: 'info', message: 'Your saved lesson position was restored. Continue this activity or try the skip action again.' } });
+            setPersistenceError(false);
+          }).catch(() => setPersistenceError(true));
+      })
+      .finally(() => { actionLocked.current = false; });
+  }
   function updateResponse(response: string) {
     setSession((current) => current ? updateLessonPreviewResponse(current, response) : current);
   }
@@ -503,6 +520,12 @@ export default function LessonPlayerScreen() {
             !shouldAdvanceLessonPreviewActivity(activeSession, activeActivity) &&
             !canSubmitLessonPreviewActivity(activeSession, activeActivity)}
         />
+        {!isReviewingPrevious ? (
+          <>
+            <PrimaryButton size="large" variant="secondary" label="Skip for now" onPress={handleSkipActivity} />
+            <AppText variant="caption" muted>Skipping does not count as completion. Required activities must be revisited before this preview can finish.</AppText>
+          </>
+        ) : null}
         <AppText variant="caption" muted style={styles.disclaimer}>
           Sample responses are temporary and are not saved, uploaded or used to estimate English proficiency. Activity position is saved locally so this preview can resume.
         </AppText>
