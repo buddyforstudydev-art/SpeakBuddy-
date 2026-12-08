@@ -52,7 +52,7 @@ const transferDemoStates: Record<TransferDemoState, { title: string; description
   paused: { title: 'Paused', description: 'A real pause would preserve a validated partial checkpoint. This preview stores no bytes and resumes only after an explicit action.', icon: 'pause-circle-outline' },
   verifying: { title: 'Verifying', description: 'A real installer checks the trusted release signature, asset sizes, SHA-256 hashes, schema and dependencies before installation.', icon: 'shield-checkmark-outline' },
   installing: { title: 'Installing', description: 'A real installer stages and atomically promotes a verified pack while preserving the previous compatible version.', icon: 'layers-outline' },
-  installed: { title: 'Ready to use · demo', description: 'This is a scripted success screen only. No pack was downloaded, verified or installed on this device.', icon: 'checkmark-circle-outline' },
+  installed: { title: 'Ready to use', description: 'This is a scripted success screen only. No pack was downloaded, verified or installed on this device.', icon: 'checkmark-circle-outline' },
   failed: { title: 'Transfer failed · demo', description: 'A scripted failure state. A real app would show a safe failure category and retry only transient errors within a bounded budget.', icon: 'alert-circle-outline' },
   cancelling: { title: 'Confirm cancellation', description: 'Cancelling a real transfer stops its native job and removes its temporary partial file. Any previously installed pack remains untouched.', icon: 'trash-outline' },
   cancelled: { title: 'Cancelled · demo', description: 'The preview transfer is cancelled. No temporary file existed and no installed pack was removed.', icon: 'close-circle-outline' },

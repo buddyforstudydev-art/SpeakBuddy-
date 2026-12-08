@@ -1076,7 +1076,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Pass integrity preview', exact: true }).click();
         await page.getByRole('heading', { name: 'Installing', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Complete install preview', exact: true }).click();
-        await page.getByRole('heading', { name: 'Ready to use · demo', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Ready to use', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Restart walkthrough', exact: true }).click();
         await page.getByRole('button', { name: 'Continue to preflight', exact: true }).click();
         await page.getByRole('button', { name: 'Continue on Wi-Fi', exact: true }).click();
