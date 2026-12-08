@@ -199,6 +199,6 @@ test('Vocabulary review provides queue, reveal, feedback, exit recovery and trut
   assert.match(wordReview, /Leave this sample review/);
   assert.match(wordReview, /Exit and discard preview/);
   assert.match(wordReview, /No learning record was saved/);
-  assert.match(wordReview, /does not update mastery, vocabulary coverage, review dates/);
+  assert.match(wordReview, /do not update mastery, vocabulary coverage, review dates/);
   assert.doesNotMatch(wordReview, /recordVocabularyReview\s*\(|saveVocabularyReview\s*\(|updateVocabularySchedule\s*\(|fetch\(|insertAsync|updateAsync/i);
 });
