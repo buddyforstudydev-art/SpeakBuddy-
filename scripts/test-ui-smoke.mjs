@@ -485,7 +485,14 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await assertAccessible(page, 'lesson repeat panel at 390px');
         await page.screenshot({ path: join(output, 'lesson-repeat-390.png'), fullPage: true, animations: 'disabled' });
         await page.getByRole('button', { name: 'Skip for now', exact: true }).click();
-        await page.getByText('READ THIS PASSAGE', { exact: true }).last().waitFor();
+        await page.waitForFunction(() => {
+          const body = document.body.innerText;
+          return body.includes('Speech capture is unavailable') || body.includes('Your saved lesson position was restored.') || body.includes('No other unfinished activity is available.');
+        }, null, { timeout: 8000 }).catch(() => undefined);
+        const postSkipText = await page.locator('body').innerText();
+        console.log('POST-SKIP LESSON STATE:', postSkipText.slice(-3500));
+        await page.screenshot({ path: join(output, 'lesson-after-skip-390.png'), fullPage: true, animations: 'disabled' });
+        assert.ok(postSkipText.includes('Speech capture is unavailable'), `Skip should open the Read Aloud activity. Current screen text:\n${postSkipText.slice(-3500)}`);
         await page.getByText('Skipped for now. This required activity remains incomplete and must be revisited before the sample preview can finish.', { exact: true }).waitFor();
 
         await page.getByRole('button', { name: 'Continue text preview', exact: true }).click();
