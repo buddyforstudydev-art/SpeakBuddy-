@@ -97,29 +97,6 @@ export default function EditProfileScreen() {
     void loadProfile();
   }, [loadProfile]);
 
-  usePreventRemove((step > 0 || isDirty) && !allowPendingRemoval, ({ data }) => {
-    if (saving) {
-      setError('Your preferences are being saved. Please wait before leaving this screen.');
-      return;
-    }
-    if (step > 0) {
-      setStep((current) => Math.max(0, current - 1));
-      setLanguageQuery('');
-      setError('');
-      return;
-    }
-    pendingRemovalRef.current = () => navigation.dispatch(data.action);
-    setDiscardDialogVisible(true);
-  });
-
-  useEffect(() => {
-    if (!allowPendingRemoval) return;
-    const performRemoval = pendingRemovalRef.current;
-    pendingRemovalRef.current = null;
-    performRemoval?.();
-    setAllowPendingRemoval(false);
-  }, [allowPendingRemoval]);
-
   const filteredLanguages = useMemo(() => {
     const query = languageQuery.trim().toLocaleLowerCase();
     return nativeLanguages.filter((language) => (
@@ -146,6 +123,29 @@ export default function EditProfileScreen() {
     if (!draft || !savedProfileDraft) return false;
     return JSON.stringify(draft) !== JSON.stringify(savedProfileDraft);
   }, [draft, savedProfileDraft]);
+  usePreventRemove((step > 0 || isDirty) && !allowPendingRemoval, ({ data }) => {
+    if (saving) {
+      setError('Your preferences are being saved. Please wait before leaving this screen.');
+      return;
+    }
+    if (step > 0) {
+      setStep((current) => Math.max(0, current - 1));
+      setLanguageQuery('');
+      setError('');
+      return;
+    }
+    pendingRemovalRef.current = () => navigation.dispatch(data.action);
+    setDiscardDialogVisible(true);
+  });
+
+  useEffect(() => {
+    if (!allowPendingRemoval) return;
+    const performRemoval = pendingRemovalRef.current;
+    pendingRemovalRef.current = null;
+    performRemoval?.();
+    setAllowPendingRemoval(false);
+  }, [allowPendingRemoval]);
+
 
   function updateDraft(update: Partial<OnboardingDraft>) {
     setDraft((current) => current ? { ...current, ...update } : current);
