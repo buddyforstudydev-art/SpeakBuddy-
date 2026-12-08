@@ -824,7 +824,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         for (const status of ['New', 'Learning', 'Due', 'Provisional', 'Retained', 'Needs relearning']) {
           await page.getByText(status, { exact: true }).waitFor();
         }
-        await page.getByText('No status, due date or retention result is assigned to this sample queue.', { exact: true }).waitFor();
+        await page.getByText('These are planned status meanings, not live states. No status, due date or retention result is assigned to this sample queue.', { exact: true }).waitFor();
         await assertNoHorizontalOverflow(page, 'sample review queue sheet at 390px');
         await assertAccessible(page, 'sample review queue sheet at 390px');
         await page.getByRole('button', { name: 'Return to review', exact: true }).click();
