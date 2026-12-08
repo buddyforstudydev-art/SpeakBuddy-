@@ -17,6 +17,7 @@ const skillDetail = read('../app/progress/skill/[skillId].tsx');
 const profileEditor = read('../app/profile/edit.tsx');
 const settings = read('../app/settings/[section].tsx');
 const wordDetail = read('../app/word/[wordId].tsx');
+const vocabularyRepository = read('../src/data/demoVocabularyRepository.ts');
 const progressHome = read('../app/(tabs)/progress.tsx');
 const summary = read('../app/lesson/summary/[lessonId].tsx');
 const progress = read('../app/(tabs)/progress.tsx');
@@ -203,6 +204,19 @@ test('Vocabulary review exposes the guided temporary recall flow and truthful fe
   assert.match(vocabularyReview, /No learning record was saved/);
   assert.match(vocabularyReview, /View sample review queue/);
   assert.match(vocabularyReview, /Leave this sample review/);
+});
+
+test('Vocabulary word detail exposes related forms, useful phrases and honest Hindi fallback', () => {
+  assert.match(vocabularyRepository, /relatedForms: string\[\]/);
+  assert.match(vocabularyRepository, /usefulPhrases: string\[\]/);
+  assert.match(vocabularyRepository, /hindiExplanation: null/);
+  assert.match(vocabularyRepository, /relatedForms: \[\.\.\.entry\.relatedForms\]/);
+  assert.match(vocabularyRepository, /usefulPhrases: \[\.\.\.entry\.usefulPhrases\]/);
+  assert.match(wordDetail, /RELATED WORD FORMS/);
+  assert.match(wordDetail, /USEFUL PHRASES/);
+  assert.match(wordDetail, /Hindi learning help/);
+  assert.match(wordDetail, /A reviewed Hindi explanation is not available for this sample word/);
+  assert.match(wordDetail, /no unreviewed translation is shown/);
 });
 
 test('Skill detail explains evidence requirements and avoids fabricated metrics', () => {
