@@ -205,6 +205,11 @@ test('Vocabulary review exposes the guided temporary recall flow and truthful fe
   assert.match(vocabularyReview, /No learning record was saved/);
   assert.match(vocabularyReview, /View sample review queue/);
   assert.match(vocabularyReview, /Leave this sample review/);
+  assert.match(vocabularyReview, /Production review states/);
+  for (const status of ['New', 'Learning', 'Due', 'Provisional', 'Retained', 'Needs relearning']) {
+    assert.ok(vocabularyReview.includes("label: '" + status + "'"), 'review status guide should include ' + status);
+  }
+  assert.match(vocabularyReview, /No status, due date or retention result is assigned to this sample queue/);
 });
 
 test('Vocabulary word detail exposes related forms, useful phrases and honest Hindi fallback', () => {
