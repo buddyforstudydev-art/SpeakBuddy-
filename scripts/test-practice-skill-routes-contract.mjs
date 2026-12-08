@@ -43,7 +43,8 @@ test('Listening readiness explains the missing assets and offers a real next rou
 
 test('Listening and pronunciation waveforms expose accessible image semantics and disabled labels retain contrast', () => {
   assert.match(listening, /accessible\s+accessibilityRole="image"\s+accessibilityLabel="Audio waveform unavailable/);
-  assert.doesNotMatch(listening, /speedChip:[^\n]*opacity/);
+  assert.match(listening, /styles\.speedChip, \{ backgroundColor: colors\.glass, borderColor: colors\.border \}/);
+  assert.doesNotMatch(listening, /backgroundColor: colors\.glass, borderColor: colors\.border, opacity:/);
   assert.match(pronunciation, /accessible accessibilityRole="image" style=\{styles\.waveform\}/);
 });
 

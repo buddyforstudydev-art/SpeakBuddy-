@@ -69,7 +69,7 @@ export default function ListeningPracticeScreen() {
           <Pressable accessibilityRole="button" accessibilityLabel="Replay audio" accessibilityState={{ disabled: true }} disabled style={[styles.roundControl, { backgroundColor: colors.glassStrong, opacity: 0.45 }]}><Ionicons name="refresh-outline" size={20} color={colors.tertiary} /></Pressable>
         </View>
         <View style={styles.secondaryControls}>
-          {['0.75×', '1.0×', '1.25×'].map((speed) => <View key={speed} style={[styles.speedChip, { backgroundColor: colors.glass, borderColor: colors.border, opacity: 0.55 }]}><AppText variant="caption" muted>{speed}</AppText></View>)}
+          {['0.75×', '1.0×', '1.25×'].map((speed) => <View key={speed} style={[styles.speedChip, { backgroundColor: colors.glass, borderColor: colors.border }]}><AppText variant="caption" muted>{speed}</AppText></View>)}
           <AppText variant="caption" muted>Speed controls unlock with audio</AppText>
         </View>
         <PrimaryButton variant="secondary" label="Show transcript" disabled onPress={() => undefined} />
