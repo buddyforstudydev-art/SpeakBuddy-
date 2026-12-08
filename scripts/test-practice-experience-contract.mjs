@@ -60,7 +60,7 @@ test('Session keeps Buddy turns scripted and learner text temporary', () => {
   assert.match(session, /sampleBuddyReply/);
   assert.match(session, /does not react to the text you entered/);
   assert.match(session, /No microphone, recording, audio playback or live AI/);
-  assert.doesNotMatch(session, /requestRecordingPermission|startRecording|uploadAudio|speechToText|fetch\(/);
+  assert.ok(!['requestRecordingPermission', 'startRecording', 'uploadAudio', 'speechToText', 'fetch('].some((token) => session.includes(token)), 'conversation preview must not call production audio or remote services');
 });
 
 test('Summary does not claim a real assessment, AI response or saved transcript', () => {
