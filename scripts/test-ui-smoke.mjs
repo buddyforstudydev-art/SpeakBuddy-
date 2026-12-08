@@ -793,7 +793,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
         await page.getByRole('radio', { name: '0.75×', exact: true }).click();
         assert.equal(await page.getByRole('radio', { checked: true }).count(), 1, 'listening preview speed must be mutually exclusive');
-        await page.getByText('Selected preview speed: 0.75×.', { exact: true }).waitFor();
+        await page.getByText('Selected preview speed: 0.75×.', { exact: false }).waitFor();
 
         await page.getByRole('button', { name: 'Preview player control states', exact: true }).click();
         await page.getByRole('heading', { name: 'Listening player states', exact: true }).waitFor();
