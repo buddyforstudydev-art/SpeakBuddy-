@@ -16,12 +16,14 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 const skillEvidence: Record<string, string[]> = {
-  speaking: ['Completed speaking activities with an approved speech-evidence contract.', 'Reliable speech recognition and transcript confidence.', 'Validated practice attempts that can be attributed to this skill.'],
+  speaking: ['Completed speaking activities with an approved speech-evidence contract.', 'Reliable speech recognition and transcript confidence.', 'Validated practice attempts across separate sessions.'],
   listening: ['Reviewed audio content with a verified transcript.', 'Completed listening activities using approved audio assets.', 'Evidence that distinguishes listening from reading a transcript.'],
-  vocabulary: ['Reviewed vocabulary content from an approved word catalogue.', 'Repeated retrieval in more than one learning context.', 'A reviewed retention policy before a word is marked mastered.'],
-  pronunciation: ['Approved speech recognition and word-level timing.', 'Accepted pronunciation variants and confidence checks.', 'Calibrated feedback that focuses on intelligibility, not accent removal.'],
+  vocabulary: ['Reviewed vocabulary content from an approved word catalogue.', 'Repeated independent retrieval in more than one learning context.', 'A reviewed retention policy before a word is marked mastered.'],
+  pronunciation: ['Approved speech recognition and word-level timing.', 'Accepted pronunciation variants and confidence checks.', 'Calibrated feedback focused on intelligibility, not accent imitation.'],
   grammar: ['Completed grammar activities from reviewed content.', 'Validated responses across more than one sentence pattern.', 'Feedback tied to the specific grammar concept practised.'],
   fluency: ['Multiple spoken attempts across separate sessions.', 'Evidence about pacing, pauses and connected speech.', 'Enough context to avoid estimating fluency from one short answer.'],
+  interaction: ['Relevant responses across multi-turn conversations.', 'Evidence of turn-taking, asking questions and maintaining an exchange.', 'Role-play or dialogue attempts with reviewed interaction criteria.'],
+  discourse: ['Extended explanations, opinions or storytelling tasks.', 'Evidence that ideas are organised and information is connected.', 'Reviewed descriptors for coherence and discourse structure.'],
 };
 
 const practiceRoute: Record<string, string> = {
@@ -31,6 +33,8 @@ const practiceRoute: Record<string, string> = {
   pronunciation: '/practice/pronunciation',
   grammar: '/practice/grammar',
   fluency: '/practice/free-talk',
+  interaction: '/practice/role-play',
+  discourse: '/practice/group-discussion',
 };
 
 export default function SkillDetailScreen() {
