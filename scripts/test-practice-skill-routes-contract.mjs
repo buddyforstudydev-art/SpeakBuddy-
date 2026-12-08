@@ -14,6 +14,9 @@ const pronunciation = read('../app/practice/pronunciation.tsx');
 const packs = read('../app/packs/index.tsx');
 const packRepository = read('../src/data/learnerPackAvailability.ts');
 const packFacade = read('../src/application/packAvailability.ts');
+const words = read('../app/(tabs)/words.tsx');
+const wordDetail = read('../app/word/[wordId].tsx');
+const wordReview = read('../app/words/review.tsx');
 
 test('Grammar preview has clear progress, accessible choices and temporary sample feedback', () => {
   assert.match(grammar, /ScreenHeader/);
@@ -120,7 +123,6 @@ test('All four routes provide an accessible route back into the learner journey'
   assert.match(packs, /Return to Settings/);
 });
 
-
 test('Pack manager transfer walkthrough is local-only and exposes each expected installation state', () => {
   for (const state of ['Queued', 'Preparing', 'Downloading', 'Verifying', 'Ready to use']) {
     assert.ok(packs.includes("title: '" + state + "'"), 'missing pack transfer preview state: ' + state);
@@ -151,4 +153,52 @@ test('Pronunciation capture walkthrough is visual-only and never requests the mi
   assert.match(pronunciation, /microphone is not requested/);
   assert.match(pronunciation, /no recording buffer is created/i);
   assert.doesNotMatch(pronunciation, /requestRecordingPermission|startRecording|uploadAudio|speechToText/);
+});
+
+test('Vocabulary catalogue exposes working part-of-speech filters and preserves the sample boundary', () => {
+  assert.match(words, /searchVocabularyPreview\(query\)/);
+  assert.match(words, /wordFilters/);
+  assert.match(words, /All words/);
+  assert.match(words, /Nouns/);
+  assert.match(words, /Verbs/);
+  assert.match(words, /Adjectives/);
+  assert.match(words, /matchesPartOfSpeech/);
+  assert.match(words, /accessibilityRole="radiogroup"/);
+  assert.match(words, /accessibilityRole="radio"/);
+  assert.match(words, /accessibilityState=\{\{ checked: selected \}\}/);
+  assert.match(words, /No matching sample words/);
+  assert.match(words, /Clear search and filters/);
+  assert.match(words, /Core-3000/);
+  assert.match(words, /not the Core-3000/);
+  assert.doesNotMatch(words, /fetch\(|saveLearnerProgress|markMastered|updateAsync|insertAsync/i);
+});
+
+test('Word detail can launch a one-word recall preview without persisting a queue entry', () => {
+  assert.match(wordDetail, /MEANING/);
+  assert.match(wordDetail, /EXAMPLE IN CONTEXT/);
+  assert.match(wordDetail, /Learning hint/);
+  assert.match(wordDetail, /Review this word/);
+  assert.match(wordDetail, /pathname: '\/words\/review', params: \{ wordId: entry\.id \}/);
+  assert.match(wordDetail, /Review the five-word sample queue/);
+  assert.match(wordDetail, /No word is added to a persistent learner queue/);
+  assert.doesNotMatch(wordDetail, /saveVocabulary|addToReviewQueue|scheduleReview|fetch\(/i);
+});
+
+test('Vocabulary review provides queue, reveal, feedback, exit recovery and truthful summary states', () => {
+  assert.match(wordReview, /getSampleVocabularyReviewSet/);
+  assert.match(wordReview, /Review again/);
+  assert.match(wordReview, /Getting there/);
+  assert.match(wordReview, /I know it/);
+  assert.match(wordReview, /Reveal meaning and example/);
+  assert.match(wordReview, /feedbackChoice/);
+  assert.match(wordReview, /Next sample word/);
+  assert.match(wordReview, /View review summary/);
+  assert.match(wordReview, /View sample review queue/);
+  assert.match(wordReview, /Sample review queue/);
+  assert.match(wordReview, /Reviewed in this preview/);
+  assert.match(wordReview, /Leave this sample review/);
+  assert.match(wordReview, /Exit and discard preview/);
+  assert.match(wordReview, /No learning record was saved/);
+  assert.match(wordReview, /does not update mastery, vocabulary coverage, review dates/);
+  assert.doesNotMatch(wordReview, /recordVocabularyReview\s*\(|saveVocabularyReview\s*\(|updateVocabularySchedule\s*\(|fetch\(|insertAsync|updateAsync/i);
 });
