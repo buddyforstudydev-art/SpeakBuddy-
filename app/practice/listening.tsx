@@ -4,7 +4,7 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { AppText } from '@/components/AppText';
 import { AppBottomSheet } from '@/components/AppBottomSheet';
-import { AppBottomSheet } from '@/components/AppBottomSheet';
+
 import { GlassCard } from '@/components/GlassCard';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProgressBar } from '@/components/ProgressBar';
@@ -156,5 +156,5 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   requirementsCard: { gap: spacing.md },
   requirementRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-  sheetCard: { gap: spacing.md, alignItems: 'flex-start' },
+
 });
