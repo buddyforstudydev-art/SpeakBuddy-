@@ -768,7 +768,16 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('heading', { name: 'introduce', exact: true }).first().waitFor();
         await page.getByText('MEANING', { exact: true }).waitFor();
         await page.getByText('EXAMPLE IN CONTEXT', { exact: true }).waitFor();
+        await page.getByText('RELATED WORD FORMS', { exact: true }).waitFor();
+        await page.getByText('introduces', { exact: true }).waitFor();
+        await page.getByText('introducing', { exact: true }).waitFor();
+        await page.getByText('USEFUL PHRASES', { exact: true }).waitFor();
+        await page.getByText('introduce yourself', { exact: true }).waitFor();
+        await page.getByText('Hindi learning help', { exact: true }).waitFor();
+        await page.getByText('A reviewed Hindi explanation is not available for this sample word.', { exact: false }).waitFor();
         await page.getByText('Learning hint', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'word detail with forms and phrases at 390px');
+        await assertAccessible(page, 'word detail with forms and phrases at 390px');
         await page.getByRole('button', { name: 'Why is pronunciation audio unavailable?', exact: true }).click();
         await page.getByRole('heading', { name: 'Pronunciation audio is not available', exact: true }).waitFor();
         await waitForActiveModalDialog(page);
