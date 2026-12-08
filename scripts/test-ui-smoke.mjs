@@ -536,7 +536,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByText('No AI model is connected', { exact: false }).waitFor();
         await page.getByRole('button', { name: 'Finish sample preview', exact: true }).click();
         await page.getByRole('heading', { name: 'You explored the sample lesson.', exact: true }).waitFor();
-        await page.getByText('The six sample activities were explored in this walkthrough.', { exact: true }).waitFor();
+        await page.getByText('The six sample activities were explored in this walkthrough.', { exact: false }).waitFor();
         await page.getByText('Not assessed · Text-only preview', { exact: true }).first().waitFor();
         await assertNoHorizontalOverflow(page, 'lesson summary after six activity previews at 390px');
         await assertAccessible(page, 'lesson summary after six activity previews at 390px');

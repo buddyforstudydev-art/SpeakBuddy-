@@ -93,7 +93,7 @@ test('Lesson player retains temporary deterministic interactions and no real spe
 test('Lesson summary reports preview exploration, not learner performance or saved progress', () => {
   assert.match(summary, /Sample activities explored/);
   assert.match(summary, /No learner result was recorded/);
-  assert.match(summary, /sample activity position was saved on this device/);
+  assert.match(summary, /The six sample activities were explored in this walkthrough/);
   assert.match(summary, /lesson\.activities\.map/);
   assert.doesNotMatch(summary, /CEFR|mastery|score\s*[:=]|\b\d+%/i);
 });
