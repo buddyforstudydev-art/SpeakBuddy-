@@ -13,7 +13,7 @@ const skills: DemoSkill[] = [
     evidenceState: 'not-yet-measured',
   },
   {
-    id: 'fluency',
+    id: 'speaking',
     name: 'Speaking fluency',
     description: 'Maintain connected speech, manage pauses and communicate ideas without excessive disruption.',
     evidenceState: 'not-yet-measured',
