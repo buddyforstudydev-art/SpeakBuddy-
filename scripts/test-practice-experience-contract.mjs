@@ -9,7 +9,6 @@ function read(path) {
 const hub = read('../app/(tabs)/practice.tsx');
 const freeTalk = read('../app/practice/free-talk.tsx');
 const rolePlay = read('../app/practice/role-play.tsx');
-const freeTalk = read('../app/practice/free-talk.tsx');
 const session = read('../app/practice/session.tsx');
 const summary = read('../app/practice/summary.tsx');
 const scenarios = read('../src/data/demoPracticeRepository.ts');
