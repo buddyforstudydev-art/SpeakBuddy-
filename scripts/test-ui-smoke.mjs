@@ -604,6 +604,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'Add response to preview', exact: true }).click();
         await page.getByText('I went to college today.', { exact: true }).waitFor();
         await page.getByText('NOT GENERATED FROM YOUR REPLY', { exact: true }).waitFor();
+        await page.getByText('Sample response added to this preview.', { exact: true }).waitFor();
 
         await page.getByRole('button', { name: 'View sample transcript', exact: true }).click();
         await page.getByRole('heading', { name: 'Sample transcript', exact: true }).waitFor();
@@ -619,6 +620,54 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await page.getByRole('button', { name: 'End conversation', exact: true }).click();
         await page.getByRole('button', { name: 'End preview', exact: true }).click();
         await page.getByRole('heading', { name: 'You explored Free Talk.', exact: true }).waitFor();
+      }
+
+      if (route.path === '/practice/listening') {
+        await page.getByRole('heading', { name: 'Everyday conversation', exact: true }).waitFor();
+        assert.equal(await page.getByRole('button', { name: 'Play listening audio', exact: true }).isDisabled(), true);
+        assert.equal(await page.getByRole('button', { name: 'Replay ten seconds', exact: true }).isDisabled(), true);
+        await page.getByRole('button', { name: 'Why is it unavailable?', exact: true }).click();
+        await page.getByRole('heading', { name: 'Listening is not ready yet', exact: true }).waitFor();
+        await page.getByText('What is needed?', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'listening readiness bottom sheet at 390px');
+        await assertAccessible(page, 'listening readiness bottom sheet at 390px');
+        await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
+      }
+
+      if (route.path === '/practice/pronunciation') {
+        await page.getByText('PHRASE TO PRACTISE', { exact: true }).waitFor();
+        await page.getByText('Word-level clarity', { exact: true }).waitFor();
+        assert.equal(await page.getByRole('button', { name: 'Start speaking', exact: true }).isDisabled(), true);
+        await page.getByRole('button', { name: 'How feedback works', exact: true }).click();
+        await page.getByRole('heading', { name: 'How pronunciation feedback works', exact: true }).waitFor();
+        await page.getByText('Approved word recognition', { exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'pronunciation guide bottom sheet at 390px');
+        await assertAccessible(page, 'pronunciation guide bottom sheet at 390px');
+        await page.getByRole('button', { name: 'Understood', exact: true }).click();
+      }
+
+      if (route.path === '/packs') {
+        await page.getByRole('textbox', { name: 'Search packs' }).fill('speech');
+        await page.getByRole('button', { name: 'View details for Speech and AI model packs', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'View details for Production lesson packs', exact: true }).waitFor({ state: 'detached' });
+        await page.getByRole('button', { name: 'Clear pack search', exact: true }).click();
+        await page.getByRole('radio', { name: 'Included', exact: true }).click();
+        await page.getByRole('button', { name: 'View details for Demonstration content', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'View details for Speech and AI model packs', exact: true }).waitFor({ state: 'detached' });
+        await page.getByRole('button', { name: 'View details for Demonstration content', exact: true }).click();
+        await page.getByRole('heading', { name: 'Demonstration content', exact: true }).waitFor();
+        await page.getByText('AVAILABILITY', { exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Explore sample content', exact: true }).waitFor();
+        await assertNoHorizontalOverflow(page, 'pack detail bottom sheet at 390px');
+        await assertAccessible(page, 'pack detail bottom sheet at 390px');
+        await page.getByRole('button', { name: 'Close details', exact: true }).click();
+      }
+
+      if (route.path === '/settings/privacy') {
+        await page.getByRole('button', { name: 'Delete all local learner data', exact: true }).click();
+        await page.getByRole('heading', { name: 'Delete all local learner data?', exact: true }).waitFor();
+        await page.getByRole('button', { name: 'Keep my data', exact: true }).click();
+        await page.getByRole('heading', { name: 'Privacy & Data', exact: true }).waitFor();
       }
 
       if (route.path === '/practice/grammar') {
