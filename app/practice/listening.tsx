@@ -27,11 +27,54 @@ const requirements = [
   'Offline playback with accessible replay and speech-rate controls.',
 ];
 
+const playbackSpeeds = ['0.75×', '1.0×', '1.25×'] as const;
+
+const playerStates = [
+  {
+    title: 'Preparing player',
+    description: 'A real player checks that the verified offline audio file and its matching transcript are available.',
+    icon: 'hourglass-outline' as const,
+  },
+  {
+    title: 'Playing state',
+    description: 'This demonstrates the visual playing state only. No sound is produced and no playback position advances.',
+    icon: 'play-circle-outline' as const,
+  },
+  {
+    title: 'Paused state',
+    description: 'This demonstrates the paused layout. Audio remains unavailable and nothing is playing.',
+    icon: 'pause-circle-outline' as const,
+  },
+  {
+    title: 'Interrupted playback',
+    description: 'The player can recover from an interrupted audio session. No interruption or audio system is active in this preview.',
+    icon: 'alert-circle-outline' as const,
+  },
+  {
+    title: 'Transcript unavailable',
+    description: 'Captions remain unavailable until a transcript is verified against the exact lesson audio.',
+    icon: 'document-text-outline' as const,
+  },
+  {
+    title: 'Playback finished',
+    description: 'This demonstrates the completed player state. No listening response or assessment is recorded.',
+    icon: 'checkmark-circle-outline' as const,
+  },
+  {
+    title: 'Audio file missing',
+    description: 'The lesson stays locked and offers Pack Manager rather than fabricating audio or a transcript.',
+    icon: 'cloud-offline-outline' as const,
+  },
+];
+
 export default function ListeningPracticeScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [showReadiness, setShowReadiness] = useState(false);
+  const [showTranscriptInfo, setShowTranscriptInfo] = useState(false);
   const [showPlayerWalkthrough, setShowPlayerWalkthrough] = useState(false);
   const [playerStage, setPlayerStage] = useState(0);
+  const [selectedSpeed, setSelectedSpeed] = useState<(typeof playbackSpeeds)[number]>('1.0×');
+  const currentPlayerState = playerStates[playerStage];
 
   return (
     <Screen testID="listening-practice">
@@ -40,7 +83,7 @@ export default function ListeningPracticeScreen() {
         eyebrow="LANGUAGE SKILLS"
         title="Listening"
         description="Build confidence understanding spoken English in everyday situations."
-        trailing={<View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}><Ionicons name="headset-outline" size={14} color={colors.violet} /><AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>COMING SOON</AppText></View>}
+        trailing={<View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}><Ionicons name="headset-outline" size={14} color={colors.violet} /><AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>COMING SOON</AppText></View>}
       />
 
       <GlassCard variant="raised" style={styles.playerCard}>
@@ -68,16 +111,34 @@ export default function ListeningPracticeScreen() {
           <Pressable accessibilityRole="button" accessibilityLabel="Play listening audio" accessibilityState={{ disabled: true }} disabled style={[styles.playControl, { backgroundColor: colors.tertiary }]}><Ionicons name="play" size={24} color={colors.background} /></Pressable>
           <Pressable accessibilityRole="button" accessibilityLabel="Replay audio" accessibilityState={{ disabled: true }} disabled style={[styles.roundControl, { backgroundColor: colors.glassStrong, opacity: 0.45 }]}><Ionicons name="refresh-outline" size={20} color={colors.tertiary} /></Pressable>
         </View>
-        <View style={styles.secondaryControls}>
-          {['0.75×', '1.0×', '1.25×'].map((speed) => <View key={speed} style={[styles.speedChip, { backgroundColor: colors.glass, borderColor: colors.border }]}><AppText variant="caption" muted>{speed}</AppText></View>)}
-          <AppText variant="caption" muted>Speed controls unlock with audio</AppText>
+        <View style={styles.speedSection}>
+          <AppText variant="caption" muted>PLAYBACK SPEED · PREVIEW SETTING</AppText>
+          <View style={styles.secondaryControls} accessibilityRole="radiogroup" accessibilityLabel="Preview playback speed">
+            {playbackSpeeds.map((speed) => {
+              const selected = selectedSpeed === speed;
+              return (
+                <Pressable
+                  key={speed}
+                  accessibilityRole="radio"
+                  accessibilityLabel={speed}
+                  accessibilityState={{ checked: selected }}
+                  aria-checked={selected}
+                  onPress={() => setSelectedSpeed(speed)}
+                  style={[styles.speedChip, { backgroundColor: selected ? colors.glassStrong : colors.glass, borderColor: selected ? colors.violet : colors.border }]}
+                >
+                  <AppText variant="caption" style={{ color: colors.text, fontWeight: selected ? '700' : '500' }}>{speed}</AppText>
+                </Pressable>
+              );
+            })}
+          </View>
+          <AppText variant="caption" muted>Selected preview speed: {selectedSpeed}. No audio is playing, so playback speed is not changed.</AppText>
         </View>
-        <PrimaryButton variant="secondary" label="Show transcript" disabled onPress={() => undefined} />
+        <PrimaryButton variant="secondary" label="Show transcript" onPress={() => setShowTranscriptInfo(true)} />
         <PrimaryButton variant="secondary" label="Preview player control states" onPress={() => { setPlayerStage(0); setShowPlayerWalkthrough(true); }} />
-        <AppText variant="caption" muted style={styles.disclaimer}>Playback, replay, captions and speed controls are displayed as a prototype. No reviewed audio file is bundled with this build.</AppText>
+        <AppText variant="caption" muted style={styles.disclaimer}>Playback, replay, captions and speed controls are shown as a prototype. No reviewed audio file or matching transcript is bundled with this build.</AppText>
       </GlassCard>
 
-      <StatePanel state="notice" title="No listening audio is installed" description="We keep playback disabled until the audio, transcript, source rights and offline pack are verified. The player above shows where those controls will appear." actionLabel="Open Pack Manager" onAction={() => router.push('/packs')} secondaryLabel="Why is it unavailable?" onSecondaryAction={() => setShowReadiness(true)} />
+      <StatePanel state="notice" title="No listening audio is installed" description="Playback remains disabled until the audio, transcript, source rights and offline pack are verified. The player above shows where those controls will appear." actionLabel="Open Pack Manager" onAction={() => router.push('/packs')} secondaryLabel="Why is it unavailable?" onSecondaryAction={() => setShowReadiness(true)} />
 
       <View style={styles.section}>
         <SectionHeader title="What a lesson will include" description="Planned listening experience." />
@@ -104,6 +165,22 @@ export default function ListeningPracticeScreen() {
         </GlassCard>
         <PrimaryButton label="Open Pack Manager" onPress={() => { setShowReadiness(false); router.push('/packs'); }} />
       </AppBottomSheet>
+
+      <AppBottomSheet
+        visible={showTranscriptInfo}
+        title="Transcript is not available"
+        description="Captions must match a reviewed lesson audio file."
+        onClose={() => setShowTranscriptInfo(false)}
+      >
+        <StatePanel
+          state="notice"
+          title="No verified transcript is installed"
+          description="No caption text is shown because there is no audio asset to verify it against. This avoids presenting invented or mismatched text as a real listening transcript."
+        />
+        <PrimaryButton label="Open Pack Manager" onPress={() => { setShowTranscriptInfo(false); router.push('/packs'); }} />
+        <PrimaryButton variant="secondary" label="Close transcript information" onPress={() => setShowTranscriptInfo(false)} />
+      </AppBottomSheet>
+
       <AppBottomSheet
         visible={showPlayerWalkthrough}
         title="Listening player states"
@@ -112,26 +189,20 @@ export default function ListeningPracticeScreen() {
       >
         <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
           <Ionicons name="eye-outline" size={14} color={colors.violet} />
-          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>NO AUDIO PLAYBACK</AppText>
+          <AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>NO AUDIO PLAYBACK</AppText>
         </View>
         <GlassCard variant="raised" style={styles.sheetCard}>
-          <Ionicons name={['hourglass-outline', 'play-circle-outline', 'pause-circle-outline', 'checkmark-circle-outline'][playerStage] as keyof typeof Ionicons.glyphMap} size={30} color={colors.violet} />
-          <AppText variant="h3">{['Preparing player', 'Playing state', 'Paused state', 'Playback finished'][playerStage]}</AppText>
-          <AppText variant="bodySmall" muted>{[
-            'A real player checks that the verified offline audio file is available.',
-            'This demonstrates the visual playing state only. No sound is produced and the progress value does not advance.',
-            'This demonstrates the paused layout. No audio is playing.',
-            'This demonstrates the completed player state. No listening response or assessment is recorded.',
-          ][playerStage]}</AppText>
+          <Ionicons name={currentPlayerState.icon} size={30} color={colors.violet} />
+          <AppText variant="h3">{currentPlayerState.title}</AppText>
+          <AppText variant="bodySmall" muted>{currentPlayerState.description}</AppText>
         </GlassCard>
-        <ProgressBar value={playerStage * 33.333} label="Visual player state" showValue={false} />
+        <ProgressBar value={(playerStage / (playerStates.length - 1)) * 100} label="Visual player state" showValue={false} />
         <PrimaryButton
-          label={playerStage === 3 ? 'Restart player walkthrough' : 'Next player state'}
-          onPress={() => setPlayerStage((value) => value >= 3 ? 0 : value + 1)}
+          label={playerStage === playerStates.length - 1 ? 'Restart player walkthrough' : 'Next player state'}
+          onPress={() => setPlayerStage((value) => value >= playerStates.length - 1 ? 0 : value + 1)}
         />
         <PrimaryButton variant="secondary" label="Close walkthrough" onPress={() => setShowPlayerWalkthrough(false)} />
       </AppBottomSheet>
-
     </Screen>
   );
 }
@@ -147,10 +218,9 @@ const styles = StyleSheet.create({
   waveBar: { width: 4, borderRadius: radius.pill },
   timeRow: { flexDirection: 'row', justifyContent: 'space-between' },
   playerControls: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: spacing.xl },
-  roundControl: { width: 42, height: 42, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
-  playControl: { width: 62, height: 62, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  speedSection: { gap: spacing.sm },
   secondaryControls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
-  speedChip: { minHeight: 32, paddingHorizontal: spacing.md, borderWidth: 1, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
+  speedChip: { minHeight: 36, minWidth: 54, paddingHorizontal: spacing.md, borderWidth: 1, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   disclaimer: { textAlign: 'center' },
   sheetCard: { gap: spacing.md, alignItems: 'flex-start' },
   section: { gap: spacing.md },
@@ -161,5 +231,4 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   requirementsCard: { gap: spacing.md },
   requirementRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
-
 });
