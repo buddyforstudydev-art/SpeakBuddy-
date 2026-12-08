@@ -9,11 +9,17 @@ import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
+import { getPracticeScenarioPreview } from '@/application/practicePreview';
 import { radius, spacing } from '@/design-system/tokens';
 
 export default function PracticeSummaryPreviewScreen() {
-  const params = useLocalSearchParams<{ mode?: string }>();
-  const mode = params.mode === 'role-play' ? 'Role-play' : 'Free Talk';
+  const params = useLocalSearchParams<{ mode?: string; scenarioId?: string; level?: string }>();
+  const practiceMode = params.mode === 'role-play' ? 'role-play' : 'free-talk';
+  const mode = practiceMode === 'role-play' ? 'Role-play' : 'Free Talk';
+  const scenarioId = Array.isArray(params.scenarioId) ? params.scenarioId[0] : params.scenarioId;
+  const rawLevel = Array.isArray(params.level) ? params.level[0] : params.level;
+  const practiceLevel = rawLevel && ['A1', 'A2', 'B1', 'B2'].includes(rawLevel) ? rawLevel : 'A1';
+  const scenario = getPracticeScenarioPreview(practiceMode, scenarioId);
   const { colors } = useSpeakBuddyTheme();
 
   return (
@@ -21,7 +27,7 @@ export default function PracticeSummaryPreviewScreen() {
       <ScreenHeader
         eyebrow="TEXT PREVIEW ENDED"
         title={`You explored ${mode}.`}
-        description="A short example can be a useful first step. Continue with another practice area when you are ready."
+        description={scenario ? scenario.title + ' · ' + scenario.objective : 'A short example can be a useful first step. Continue with another practice area when you are ready.'}
       />
 
       <GlassCard variant="raised" style={styles.summaryCard}>
@@ -35,6 +41,14 @@ export default function PracticeSummaryPreviewScreen() {
         <View style={[styles.demoTag, { backgroundColor: colors.glassStrong }]}>
           <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>DEMO ONLY</AppText>
         </View>
+      </GlassCard>
+
+      <GlassCard style={styles.availableCard}>
+        <AppText variant="h3">Your session setup</AppText>
+        <AppText variant="caption" muted>PREVIEW LEVEL</AppText>
+        <AppText variant="bodyLarge">{practiceLevel}</AppText>
+        {scenario ? <><AppText variant="caption" muted>SCENARIO</AppText><AppText>{scenario.setting}</AppText><AppText variant="caption" muted>SESSION GOAL</AppText><AppText>{scenario.objective}</AppText></> : null}
+        <AppText variant="caption" muted>This is the setup you selected for the preview, not an assessed CEFR level.</AppText>
       </GlassCard>
 
       <StatePanel
