@@ -321,6 +321,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.getByText('Speak confidently in everyday situations', { exact: true }).last().waitFor();
 
     await page.getByRole('button', { name: 'Edit learning preferences' }).click();
+    await page.getByRole('heading', { name: 'What do you want to speak English for?', exact: true }).waitFor({ timeout: 10000 });
     const goalRadios = page.getByRole('radio');
     assert.ok(await goalRadios.count() >= 3, 'profile goal editor should expose the available radio choices');
     assert.equal(await page.getByRole('radio', { checked: true }).count(), 1, 'exactly one saved profile goal should be checked');
