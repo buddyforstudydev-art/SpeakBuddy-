@@ -22,14 +22,93 @@ const evidenceNeeds = [
   { id: 'calibration', title: 'Careful feedback rules', description: 'Accepted Indian English variants and conservative handling of uncertain results.' },
 ];
 
+const captureStates = [
+  {
+    title: 'Permission explanation',
+    description: 'A real speaking flow explains microphone use before requesting Android permission.',
+    icon: 'shield-checkmark-outline' as const,
+  },
+  {
+    title: 'Permission denied',
+    description: 'If access is declined, explain how to continue without speaking or review the device permission later.',
+    icon: 'mic-off-outline' as const,
+  },
+  {
+    title: 'Permission granted',
+    description: 'The app may prepare the on-device speaking task after permission is granted. No system prompt is opened in this visual demo.',
+    icon: 'checkmark-circle-outline' as const,
+  },
+  {
+    title: 'Ready to begin',
+    description: 'The learner explicitly starts only after the permission and task instructions are clear. No microphone prompt appears here.',
+    icon: 'mic-outline' as const,
+  },
+  {
+    title: 'Listening state',
+    description: 'This is a simulated listening-state layout. The microphone remains off and no recording buffer is created.',
+    icon: 'radio-outline' as const,
+  },
+  {
+    title: 'Endpointing',
+    description: 'A real capture flow waits for the learner to finish the phrase or tap to finish. No audio is captured here.',
+    icon: 'hourglass-outline' as const,
+  },
+  {
+    title: 'Transcription complete',
+    description: 'A real on-device speech engine would return recognized words, timestamps and confidence after the utterance ends. This preview generates none.',
+    icon: 'text-outline' as const,
+  },
+  {
+    title: 'Recognition unclear',
+    description: 'When recognition confidence is low, ask the learner to repeat. Recognition uncertainty is not a pronunciation mistake.',
+    icon: 'help-circle-outline' as const,
+  },
+  {
+    title: 'Result unavailable',
+    description: 'No word-level result is available because no audio or speech evidence was captured.',
+    icon: 'alert-circle-outline' as const,
+  },
+];
+
+const wordFeedbackStates = [
+  {
+    title: 'Awaiting speech evidence',
+    description: 'No recognized word, word timestamp or confidence value is available in this preview. Nothing is marked right or wrong.',
+  },
+  {
+    title: 'Understood clearly',
+    description: 'This state is used only when the recognized word and timing provide sufficient evidence that the expected word was understood. It is not shown as a real learner result here.',
+  },
+  {
+    title: 'Try this word again',
+    description: 'A single expected word may be highlighted for another attempt when reliable word-level evidence supports it. No accent conformity or numeric score is used.',
+  },
+  {
+    title: 'Recognition was unclear',
+    description: 'Low recognition confidence means the system is uncertain. Ask for a repeat instead of labelling the word incorrectly pronounced.',
+  },
+  {
+    title: 'Accepted pronunciation variant',
+    description: 'A common Indian English variant can be accepted only when it is included in a teacher-reviewed, versioned variant list. This preview does not invent or display a specific unreviewed variant.',
+  },
+  {
+    title: 'Practise this phrase',
+    description: 'The learner can repeat the complete phrase and compare the next reliable word-level result. Phrase practice is not a phoneme-level diagnosis.',
+  },
+];
+
 export default function PronunciationPracticeScreen() {
   const { colors } = useSpeakBuddyTheme();
   const [showGuide, setShowGuide] = useState(false);
   const [showCaptureWalkthrough, setShowCaptureWalkthrough] = useState(false);
+  const [showFeedbackWalkthrough, setShowFeedbackWalkthrough] = useState(false);
   const [captureStage, setCaptureStage] = useState(0);
+  const [feedbackStage, setFeedbackStage] = useState(0);
   const phraseScenario = getPracticeScenarioPreview('role-play', 'ask-for-directions');
   const phrase = phraseScenario?.sampleLearnerReply ?? 'Could you help me, please?';
   const words = phrase.replace(/[?.!,]/g, '').split(/\s+/).filter(Boolean);
+  const currentCaptureState = captureStates[captureStage];
+  const currentFeedbackState = wordFeedbackStates[feedbackStage];
 
   return (
     <Screen testID="pronunciation-practice">
@@ -38,7 +117,7 @@ export default function PronunciationPracticeScreen() {
         eyebrow="LANGUAGE SKILLS"
         title="Pronunciation"
         description="Focus on being understood. SpeakBuddy is not here to remove your natural accent."
-        trailing={<View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}><Ionicons name="mic-outline" size={14} color={colors.violet} /><AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>PREVIEW</AppText></View>}
+        trailing={<View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}><Ionicons name="mic-outline" size={14} color={colors.violet} /><AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>PREVIEW</AppText></View>}
       />
 
       <GlassCard variant="raised" style={styles.phraseCard}>
@@ -53,7 +132,7 @@ export default function PronunciationPracticeScreen() {
         <View style={styles.wordChips}>
           {words.map((word, index) => <View key={word + index} style={[styles.wordChip, { backgroundColor: colors.glassStrong, borderColor: colors.border }]}><AppText variant="bodySmall">{word}</AppText></View>)}
         </View>
-        <AppText variant="caption" muted>Word highlighting will use validated timestamps when speech recognition is available.</AppText>
+        <AppText variant="caption" muted>Expected words are shown for practice. Word highlighting requires validated timestamps from on-device recognition.</AppText>
       </GlassCard>
 
       <GlassCard variant="soft" style={styles.recorderCard}>
@@ -73,14 +152,32 @@ export default function PronunciationPracticeScreen() {
       </GlassCard>
 
       <View style={styles.section}>
-        <SectionHeader title="Feedback preview" description="This is the result layout, not a real speaking evaluation." />
+        <SectionHeader title="Word-level feedback preview" description="Expected and recognized words stay separate; no result appears without speech evidence." />
         <GlassCard style={styles.feedbackCard}>
           <View style={styles.feedbackHeader}>
-            <AppText variant="bodyLarge">Word-level clarity</AppText>
-            <AppText variant="caption" style={{ color: colors.tertiary, fontWeight: '700' }}>NOT MEASURED</AppText>
+            <AppText variant="bodyLarge">Word comparison</AppText>
+            <AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>NOT MEASURED</AppText>
           </View>
-          {words.map((word, index) => <View key={word + index} style={[styles.wordResult, { borderTopColor: colors.border }]}><AppText variant="bodySmall">{word}</AppText><View style={[styles.uncertainPill, { backgroundColor: colors.glassStrong }]}><Ionicons name="remove-circle-outline" size={14} color={colors.tertiary} /><AppText variant="caption" muted>Awaiting speech evidence</AppText></View></View>)}
-          <StatePanel state="notice" title="No pronunciation score is available" description="A result will appear only after the app can recognize words reliably and apply reviewed feedback rules. No accent score is estimated." />
+          {words.map((word, index) => (
+            <View key={word + index} style={[styles.wordResult, { borderTopColor: colors.border }]}>
+              <View style={styles.wordComparison}>
+                <View style={styles.wordColumn}>
+                  <AppText variant="caption" muted>EXPECTED WORD {index + 1}</AppText>
+                  <AppText variant="bodySmall">{word}</AppText>
+                </View>
+                <View style={styles.wordColumn}>
+                  <AppText variant="caption" muted>RECOGNIZED WORD</AppText>
+                  <AppText variant="bodySmall" muted>Not available</AppText>
+                </View>
+              </View>
+              <View style={[styles.uncertainPill, { backgroundColor: colors.glassStrong }]}>
+                <Ionicons name="remove-circle-outline" size={14} color={colors.tertiary} />
+                <AppText variant="caption" muted>Confidence unavailable</AppText>
+              </View>
+            </View>
+          ))}
+          <StatePanel state="notice" title="No pronunciation score is available" description="A result appears only after on-device recognition returns reliable words, timestamps and confidence. No accent score or phoneme-level result is estimated." />
+          <PrimaryButton variant="secondary" label="Preview word-level feedback states" onPress={() => { setFeedbackStage(0); setShowFeedbackWalkthrough(true); }} />
         </GlassCard>
       </View>
 
@@ -94,7 +191,7 @@ export default function PronunciationPracticeScreen() {
         <GlassCard variant="soft" style={styles.guideCard}>
           {evidenceNeeds.map((item) => <View key={item.id} style={styles.evidenceRow}><Ionicons name="shield-checkmark-outline" size={19} color={colors.info} /><View style={styles.evidenceCopy}><AppText variant="bodyLarge">{item.title}</AppText><AppText variant="bodySmall" muted>{item.description}</AppText></View></View>)}
         </GlassCard>
-        <AppText variant="caption" muted>Pronunciation feedback is not a test of whether you sound like one preferred accent. Accepted language varieties must be respected.</AppText>
+        <AppText variant="caption" muted>Pronunciation feedback is not a test of whether you sound like one preferred accent. Accepted variants must be explicitly reviewed and maintained.</AppText>
         <PrimaryButton label="Understood" onPress={() => setShowGuide(false)} />
       </AppBottomSheet>
 
@@ -106,25 +203,48 @@ export default function PronunciationPracticeScreen() {
       >
         <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
           <Ionicons name="eye-outline" size={14} color={colors.violet} />
-          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>NO AUDIO CAPTURE</AppText>
+          <AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>NO AUDIO CAPTURE</AppText>
         </View>
         <GlassCard variant="raised" style={styles.guideCard}>
-          <Ionicons name={['shield-checkmark-outline', 'mic-outline', 'radio-outline', 'text-outline', 'alert-circle-outline'][captureStage] as keyof typeof Ionicons.glyphMap} size={28} color={colors.violet} />
-          <AppText variant="h3">{['Permission explanation', 'Ready to begin', 'Listening state', 'Transcription state', 'Result unavailable'][captureStage]}</AppText>
-          <AppText variant="bodySmall" muted>{[
-            'A real speaking flow explains microphone use before requesting Android permission.',
-            'The learner explicitly starts only after permission is granted. No system permission prompt appears in this visual demo.',
-            'This is a simulated listening-state layout. The microphone remains off and no recording buffer is created.',
-            'A real speech engine would produce a transcript and confidence value. This screen generates neither.',
-            'No pronunciation result is available because no audio or speech evidence was captured.',
-          ][captureStage]}</AppText>
+          <Ionicons name={currentCaptureState.icon} size={28} color={colors.violet} />
+          <AppText variant="h3">{currentCaptureState.title}</AppText>
+          <AppText variant="bodySmall" muted>{currentCaptureState.description}</AppText>
         </GlassCard>
-        <ProgressBar value={captureStage * 25} label="Visual speaking state" showValue={false} />
-        <PrimaryButton
-          label={captureStage === 4 ? 'Restart walkthrough' : 'Next speaking state'}
-          onPress={() => setCaptureStage((value) => value >= 4 ? 0 : value + 1)}
-        />
+        <ProgressBar value={(captureStage / (captureStates.length - 1)) * 100} label="Visual speaking state" showValue={false} />
+        {captureStage === 1 ? (
+          <PrimaryButton label="Preview permission granted" onPress={() => setCaptureStage(2)} />
+        ) : captureStage === 7 ? (
+          <PrimaryButton label="Retry this phrase" onPress={() => setCaptureStage(4)} />
+        ) : (
+          <PrimaryButton
+            label={captureStage === captureStates.length - 1 ? 'Restart walkthrough' : 'Next speaking state'}
+            onPress={() => setCaptureStage((value) => value >= captureStates.length - 1 ? 0 : value + 1)}
+          />
+        )}
         <PrimaryButton variant="secondary" label="Close walkthrough" onPress={() => setShowCaptureWalkthrough(false)} />
+      </AppBottomSheet>
+
+      <AppBottomSheet
+        visible={showFeedbackWalkthrough}
+        title="Word-level feedback states"
+        description="Illustrative presentation states · no speech result is generated"
+        onClose={() => setShowFeedbackWalkthrough(false)}
+      >
+        <View style={[styles.previewTag, { backgroundColor: colors.glassStrong }]}>
+          <Ionicons name="eye-outline" size={14} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.text, fontWeight: '700' }}>ILLUSTRATIVE ONLY</AppText>
+        </View>
+        <GlassCard variant="raised" style={styles.guideCard}>
+          <AppText variant="caption" muted>FEEDBACK STATE {feedbackStage + 1} OF {wordFeedbackStates.length}</AppText>
+          <AppText variant="h3">{currentFeedbackState.title}</AppText>
+          <AppText variant="bodySmall" muted>{currentFeedbackState.description}</AppText>
+        </GlassCard>
+        <ProgressBar value={(feedbackStage / (wordFeedbackStates.length - 1)) * 100} label="Word-level feedback state" showValue={false} />
+        <PrimaryButton
+          label={feedbackStage === wordFeedbackStates.length - 1 ? 'Restart feedback states' : 'Next feedback state'}
+          onPress={() => setFeedbackStage((value) => value >= wordFeedbackStates.length - 1 ? 0 : value + 1)}
+        />
+        <PrimaryButton variant="secondary" label="Close feedback walkthrough" onPress={() => setShowFeedbackWalkthrough(false)} />
       </AppBottomSheet>
 
       <View style={styles.footer}>
@@ -153,8 +273,10 @@ const styles = StyleSheet.create({
   section: { gap: spacing.md },
   feedbackCard: { gap: spacing.md },
   feedbackHeader: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm },
-  wordResult: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.sm, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: spacing.sm },
-  uncertainPill: { borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  wordResult: { borderTopWidth: StyleSheet.hairlineWidth, paddingTop: spacing.sm, gap: spacing.sm },
+  wordComparison: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md },
+  wordColumn: { flex: 1, minWidth: 110, gap: spacing.xs },
+  uncertainPill: { alignSelf: 'flex-start', borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   principleCard: { gap: spacing.md },
   noteHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   guideCard: { gap: spacing.md },
