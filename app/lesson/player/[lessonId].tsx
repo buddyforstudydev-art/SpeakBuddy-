@@ -404,7 +404,11 @@ export default function LessonPlayerScreen() {
         setSession({ ...createActiveLessonSession(activeLesson.id, activeLesson.activities.length, nextIndex), feedback: { kind: 'info', message: result.revisitedSkippedActivity ? 'This required activity remains incomplete. It has been returned to you so you can complete it before the sample preview finishes.' : 'Skipped for now. This required activity remains incomplete and must be revisited before the sample preview can finish.' } });
         setShowHint(false); setShowExampleResponse(false); setReviewingActivityIndex(null); setPersistenceError(false);
       })
-      .catch(() => {
+      .catch((error: unknown) => {
+        if (error instanceof Error && error.message === 'No other unfinished activity is available. Complete this activity to finish the preview.') {
+          setSession((current) => current ? { ...current, feedback: { kind: 'info', message: error.message } } : current);
+          return;
+        }
         void openLessonPreviewAttempt(activeLesson.id, activeLesson.activities.map((item) => item.id))
           .then((restored) => {
             if (restored.status === 'completed') { router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${restored.attemptId}`); return; }
