@@ -5,16 +5,26 @@ import { Redirect } from 'expo-router';
 import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { getLearnerProfile } from '@/application/learnerProfile';
+import { isLocalLearnerSessionActive } from '@/application/localLearnerSession';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { resolveInitialDestination, type InitialDestination } from '@/navigation/guards';
 
 export default function IndexRoute() {
   const { colors } = useSpeakBuddyTheme();
-  const loadProfile = useCallback(() => getLearnerProfile(), []);
+  const loadProfile = useCallback(async () => {
+    const [profile, sessionActive] = await Promise.all([
+      getLearnerProfile(),
+      isLocalLearnerSessionActive(),
+    ]);
+    return { profile, sessionActive };
+  }, []);
   const { state, retry } = useAsyncResource(loadProfile);
 
   if (state.status === 'success') {
-    const destination: InitialDestination = resolveInitialDestination(state.value);
+    const destination: InitialDestination = resolveInitialDestination(
+      state.value.profile,
+      state.value.sessionActive,
+    );
     return <Redirect href={destination} />;
   }
 
