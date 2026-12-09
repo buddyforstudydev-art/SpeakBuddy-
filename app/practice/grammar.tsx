@@ -115,6 +115,11 @@ export default function GrammarPracticeScreen() {
         onPress={() => router.replace('/(tabs)/practice')}
         accessibilityLabel="Return to Practice"
       />
+      <PrimaryButton
+        variant="secondary"
+        label="Explore Grammar in Use inside a Language World"
+        onPress={() => router.push('/language/mission/meet-someone-new/grammar')}
+      />
 
       <ScreenHeader
         eyebrow="LANGUAGE SKILLS · SAMPLE"

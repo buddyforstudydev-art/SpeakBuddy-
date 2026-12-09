@@ -81,11 +81,11 @@ export default function PracticeScreen() {
         <PracticeCategoryCard
           title="Grammar in Use"
           eyebrow="SENTENCE BUILDING"
-          description="Try sample questions with simple explanations."
-          accessibilityLabel="Open Grammar in Use sample exercises"
+          description="Explore the sentence patterns used in a real-life mission, then practise them with its target words."
+          accessibilityLabel="Open contextual Grammar in Use for the Meet someone new mission"
           icon="reader-outline"
           availability="preview"
-          onPress={() => router.push('/practice/grammar')}
+          onPress={() => router.push('/language/mission/meet-someone-new/grammar')}
         />
         <PracticeCategoryCard
           title="Listening"
@@ -117,6 +117,7 @@ export default function PracticeScreen() {
         </AppText>
       </GlassCard>
 
+      <PrimaryButton label="Explore Words + Grammar in Context" variant="secondary" onPress={() => router.push('/language')} />
       <PrimaryButton label="Return to Today" variant="secondary" onPress={() => router.navigate('/(tabs)/learn')} />
     </Screen>
   );

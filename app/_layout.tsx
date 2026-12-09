@@ -178,6 +178,13 @@ function RootStack({
         <Stack.Screen name="path" />
         <Stack.Screen name="plan" />
         <Stack.Screen name="weekly-review" />
+        <Stack.Screen name="language/index" />
+        <Stack.Screen name="language/[worldId]" />
+        <Stack.Screen name="language/mission/[missionId]" />
+        <Stack.Screen name="language/mission/[missionId]/words" />
+        <Stack.Screen name="language/mission/[missionId]/grammar" />
+        <Stack.Screen name="language/mission/[missionId]/phrases" />
+        <Stack.Screen name="language/mission/[missionId]/speak" />
         <Stack.Screen name="lesson/[lessonId]" />
         <Stack.Screen name="lesson/player/[lessonId]" />
         <Stack.Screen name="lesson/summary/[lessonId]" />

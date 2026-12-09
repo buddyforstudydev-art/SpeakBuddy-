@@ -132,7 +132,8 @@ export default function LearnScreen() {
 
       <LanguageWorldCard
         world={languageWorld}
-        onStartMission={(lessonId) => router.push(`/lesson/${lessonId}`)}
+        onStartMission={(missionId) => router.push(`/language/mission/${missionId}`)}
+        onBrowseWorld={(worldId) => router.push(`/language/${worldId}`)}
       />
 
       <View style={styles.section}>

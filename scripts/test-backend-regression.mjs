@@ -8,6 +8,8 @@ const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url))
 // These suites exercise implementation contracts only. Content validator tests do
 // not approve a canonical content schema, curriculum, production corpus or licence.
 const suites = [
+  { layer: 'domain-rules', script: 'scripts/test-language-learning-engine.mjs' },
+  { layer: 'application-integration', script: 'scripts/test-language-learning-ui.mjs' },
   { layer: 'security-config', script: 'scripts/test-workflow-security.mjs' },
   { layer: 'domain', script: 'scripts/test-application-result.mjs' },
   { layer: 'domain', script: 'scripts/test-lesson-activity-completion.mjs' },

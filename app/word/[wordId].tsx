@@ -39,7 +39,7 @@ export default function WordDetailScreen() {
       <PrimaryButton label="Back to Words" size="compact" variant="ghost" onPress={() => router.back()} accessibilityLabel="Go back to vocabulary" />
 
       <ScreenHeader
-        eyebrow={'WORD DETAIL · SAMPLE · ' + entry.partOfSpeech.toUpperCase()}
+        eyebrow={(('missionId' in entry && entry.missionId) ? 'MISSION WORD · WORLD 01 · SAMPLE · ' : 'WORD DETAIL · SAMPLE · ') + entry.partOfSpeech.toUpperCase()}
         title={entry.word}
         description="Explore the meaning, use it in context, then try recalling it without looking."
       />
@@ -138,6 +138,13 @@ export default function WordDetailScreen() {
           label="Review this word"
           onPress={() => router.push({ pathname: '/words/review', params: { wordId: entry.id } })}
         />
+        {'missionId' in entry && entry.missionId ? (
+          <PrimaryButton
+            variant="secondary"
+            label="See the grammar pattern using this word"
+            onPress={() => router.push('/language/mission/' + entry.missionId + '/grammar')}
+          />
+        ) : null}
         <PrimaryButton
           label="Review the five-word sample queue"
           variant="secondary"

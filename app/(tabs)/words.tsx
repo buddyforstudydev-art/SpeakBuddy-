@@ -64,10 +64,22 @@ export default function WordsScreen() {
   return (
     <Screen>
       <ScreenHeader
-        eyebrow="YOUR WORD SPACE"
-        title="Words for everyday conversations."
-        description="Explore useful English words, meanings and examples. Start with the sample bank below."
+        eyebrow="YOUR LANGUAGE SPACE"
+        title="Words that power real conversations."
+        description="Build vocabulary through situations, then use the same words with grammar patterns and speaking tasks."
       />
+
+      <GlassCard variant="raised" style={styles.noticeCard}>
+        <View style={styles.noticeHeading}>
+          <Ionicons name="git-merge-outline" size={18} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>ONE CONNECTED LEARNING LOOP</AppText>
+        </View>
+        <AppText variant="bodySmall" muted>
+          Learn words in a mission, notice the grammar that connects them, collect natural phrases and use everything in a speaking task.
+        </AppText>
+        <PrimaryButton label="Explore Language Worlds" onPress={() => router.push('/language')} />
+        <PrimaryButton variant="secondary" label="Open Grammar in Use in context" onPress={() => router.push('/language/mission/meet-someone-new/grammar')} />
+      </GlassCard>
 
       <GlassCard variant="soft" style={styles.noticeCard}>
         <View style={styles.noticeHeading}>

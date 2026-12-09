@@ -29,6 +29,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 - [Error Handling and Recovery](ERROR_HANDLING_AND_RECOVERY.md) — recoverable failures and lifecycle handling.
 - [API and Data Contracts](API_AND_DATA_CONTRACTS.md) — local/application data interfaces.
 - [Frontend to Backend Integration Handoff](FRONTEND_BACKEND_INTEGRATION_HANDOFF.md) — screen-to-service mapping, Language Worlds integration boundary and backend implementation sequence.
+- [Language Worlds Learning Architecture](LANGUAGE_WORLDS_LEARNING_ARCHITECTURE.md) — mission model, Words + Grammar in Use integration, routes, services and production gates.
 - [Frontend Acceptance Report](FRONTEND_ACCEPTANCE_REPORT.md) — automated frontend closeout, CI evidence and remaining device gates.
 - [Engineering Delivery Charter](ENGINEERING_DELIVERY_CHARTER.md) — end-to-end workstreams, accountable roles, execution sequence, external gates and definition of done.
 - [Testing and Acceptance Criteria](TESTING_AND_ACCEPTANCE_CRITERIA.md) — verification approach and gates.

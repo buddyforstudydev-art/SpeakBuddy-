@@ -11,7 +11,8 @@ import { radius, spacing } from '@/design-system/tokens';
 
 type Props = {
   world: DemoLanguageWorldPreview;
-  onStartMission: (lessonId: string) => void;
+  onStartMission: (missionId: string) => void;
+  onBrowseWorld?: (worldId: string) => void;
 };
 
 const focusIcons = {
@@ -116,9 +117,16 @@ export function LanguageWorldCard({ world, onStartMission }: Props) {
           label={firstAvailableMission ? 'Explore first mission' : 'Mission unavailable'}
           disabled={!firstAvailableMission}
           onPress={() => {
-            if (firstAvailableMission?.lessonId) onStartMission(firstAvailableMission.lessonId);
+            if (firstAvailableMission?.id) onStartMission(firstAvailableMission.id);
           }}
         />
+        {onBrowseWorld ? (
+          <PrimaryButton
+            variant="secondary"
+            label="Explore all missions in this world"
+            onPress={() => onBrowseWorld(world.id)}
+          />
+        ) : null}
 
         <AppText variant="caption" muted>{world.note}</AppText>
       </GlassCard>

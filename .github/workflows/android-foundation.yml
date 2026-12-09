@@ -107,6 +107,12 @@ jobs:
       - name: Learning experience UI contract regression tests
         run: npm run test:learning-experience-contract
 
+      - name: Language Worlds domain and content composition tests
+        run: npm run test:language-learning
+
+      - name: Language Worlds route and application contract tests
+        run: npm run test:language-learning-ui
+
       - name: First-launch and onboarding UI contract regression tests
         run: npm run test:first-launch-experience-contract
       - name: Diagnostic UI preview state contract tests

@@ -50,6 +50,16 @@ Do not add a learner REST/GraphQL API, cloud learner database, mandatory login, 
 | Pack Manager | Manifest client, transfer scheduler, verifier and atomic installer | Explicit download, resume, hash verification, compatibility checks, safe install/delete and interruption recovery | Availability and flow previews exist; production manifest/download/install are not connected. |
 | Profile, Settings, reminders and privacy | Existing local repositories and Android platform adapters | Persist local settings, handle permission and scheduling failures, preserve export/delete safeguards | Frontend and local foundations exist; Android device acceptance remains separate. |
 
+## 2.1 First integrated Words + Grammar in Use route slice
+
+**Status:** [IMPLEMENTED — NOT VERIFIED] on this branch checkpoint; preview content only.
+
+The first connected route set is being added under `app/language/**`: world directory/detail, mission hub, mission vocabulary, contextual Grammar in Use, useful phrase chunks and a speaking brief. The Learn world card now opens the mission rather than bypassing it to the lesson route. Words and Practice entry points link into the same mission; mission words appear in the shared Words search/detail/review preview.
+
+The application use cases are in `src/application/languageLearning.ts`; deterministic stage progression and grammar-answer normalization live in `src/domain/languageLearningEngine.ts`; the current preview data adapter is `src/data/languageWorldPreviewRepository.ts`. The first fixture links `name/from/study/enjoy` to four sentence patterns, natural phrase chunks and one speaking outcome.
+
+This implementation demonstrates the integrated learning method and its navigation/service boundary. It does not implement the canonical content schema, publish Core-3000 content, persist SRS outcomes, create learner mastery evidence, or activate speech/AI. See `LANGUAGE_WORLDS_LEARNING_ARCHITECTURE.md` for the full route model and production follow-on.
+
 ## 3. Language Worlds content behavior
 
 Every mission must connect the following parts in one context:

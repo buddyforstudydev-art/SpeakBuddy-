@@ -154,7 +154,8 @@ export default function LessonDetailScreen() {
         </View>
       </GlassCard>
 
-      <PrimaryButton size="large" label="Start sample lesson" onPress={() => router.push(`/lesson/player/${lesson.id}`)} />
+      <PrimaryButton size="large" label="Open connected Language World mission" onPress={() => router.push('/language/mission/meet-someone-new')} />
+      <PrimaryButton variant="secondary" size="large" label="Start sample lesson" onPress={() => router.push(`/lesson/player/${lesson.id}`)} />
     </Screen>
   );
 }

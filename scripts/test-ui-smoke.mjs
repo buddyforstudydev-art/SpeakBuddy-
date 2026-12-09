@@ -345,18 +345,45 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     });
 
     await page.getByRole('button', { name: 'Explore first mission', exact: true }).click();
-    await page.getByRole('heading', { name: 'Your first introduction', exact: true }).waitFor({ timeout: 15000 });
-    for (const section of ['VOCABULARY IN CONTEXT', 'GRAMMAR IN USE', 'USEFUL PHRASES', 'SPEAKING MISSION']) {
-      await page.getByText(section, { exact: true }).waitFor();
-    }
-    await assertNoHorizontalOverflow(page, 'Language World first mission at 390px');
-    await assertAccessible(page, 'Language World first mission at 390px');
+    await page.getByRole('heading', { name: 'Meet someone new', exact: true }).waitFor({ timeout: 15000 });
+    await page.getByRole('heading', { name: 'Your learning loop', exact: true }).waitFor();
+    await assertNoHorizontalOverflow(page, 'Language World mission hub at 390px');
+    await assertAccessible(page, 'Language World mission hub at 390px');
     await page.screenshot({
       path: join(output, 'language-world-mission-meet-someone-new-390x844.png'),
       fullPage: true,
       animations: 'disabled',
     });
-    await page.getByRole('button', { name: 'Go back', exact: true }).click();
+
+    await page.getByRole('button', { name: 'Open Words in context', exact: true }).click();
+    await page.getByRole('heading', { name: 'Words you can use here.', exact: true }).waitFor();
+    await assertNoHorizontalOverflow(page, 'Mission vocabulary at 390px');
+    await assertAccessible(page, 'Mission vocabulary at 390px');
+    await page.screenshot({ path: join(output, 'language-mission-words-390x844.png'), fullPage: true, animations: 'disabled' });
+    await page.getByRole('button', { name: 'Open the word name', exact: true }).click();
+    await page.getByRole('heading', { name: 'name', exact: true }).first().waitFor();
+    await page.getByRole('button', { name: 'See the grammar pattern using this word', exact: true }).click();
+    await page.getByRole('heading', { name: 'Introduce your name', exact: true }).waitFor();
+    await page.getByRole('radio', { name: 'is', exact: true }).click();
+    await page.getByRole('button', { name: 'Check sentence', exact: true }).click();
+    await page.getByText('That sentence works in this situation.', { exact: true }).waitFor();
+    await assertNoHorizontalOverflow(page, 'Contextual grammar at 390px');
+    await assertAccessible(page, 'Contextual grammar at 390px');
+    await page.screenshot({ path: join(output, 'language-mission-grammar-390x844.png'), fullPage: true, animations: 'disabled' });
+    await page.getByRole('button', { name: 'Use it with the mission words', exact: true }).click();
+    await page.getByRole('button', { name: 'Back to mission', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Natural phrases', exact: true }).click();
+    await page.getByRole('heading', { name: 'Say it naturally.', exact: true }).waitFor();
+    await assertAccessible(page, 'Mission phrases at 390px');
+    await page.screenshot({ path: join(output, 'language-mission-phrases-390x844.png'), fullPage: true, animations: 'disabled' });
+    await page.getByRole('button', { name: 'Use these phrases in speaking', exact: true }).click();
+    await page.getByRole('heading', { name: 'Make it your conversation.', exact: true }).waitFor();
+    await assertNoHorizontalOverflow(page, 'Mission speaking brief at 390px');
+    await assertAccessible(page, 'Mission speaking brief at 390px');
+    await page.screenshot({ path: join(output, 'language-mission-speaking-390x844.png'), fullPage: true, animations: 'disabled' });
+
+    await page.goto(baseUrl + '/language', { waitUntil: 'networkidle', timeout: 45000 });
+    await page.getByRole('button', { name: 'Back to Learn', exact: true }).click();
     await page.getByText('A little English, every day.', { exact: true }).waitFor({ timeout: 15000 });
 
     const tabs = [
@@ -546,6 +573,13 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       { path: '/practice/session?mode=free-talk&scenarioId=daily-reflection&level=A2', name: 'Conversation session' },
       { path: '/practice/summary?mode=free-talk', name: 'Conversation summary' },
       { path: '/practice/grammar', name: 'Grammar' },
+      { path: '/language', name: 'Language Worlds library' },
+      { path: '/language/everyday-english', name: 'Everyday English world' },
+      { path: '/language/mission/meet-someone-new', name: 'Meet someone new mission' },
+      { path: '/language/mission/meet-someone-new/words', name: 'Mission words' },
+      { path: '/language/mission/meet-someone-new/grammar', name: 'Mission Grammar in Use' },
+      { path: '/language/mission/meet-someone-new/phrases', name: 'Mission phrases' },
+      { path: '/language/mission/meet-someone-new/speak', name: 'Mission speaking brief' },
       { path: '/practice/listening', name: 'Listening availability' },
       { path: '/practice/pronunciation', name: 'Pronunciation readiness' },
       { path: '/practice/debate', name: 'Phase 2 Debate UI preview' },
