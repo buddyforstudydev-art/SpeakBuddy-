@@ -116,3 +116,14 @@ test('keyboard focus ring meets non-text contrast in both themes', () => {
     );
   }
 });
+
+
+test('selected radio indicator colour meets non-text contrast in both themes', () => {
+  for (const [themeName, theme] of Object.entries(colors)) {
+    const ratio = contrastRatio(theme.background, theme.gold);
+    assert.ok(
+      ratio >= 3,
+      themeName + ' selected radio indicator is ' + ratio.toFixed(2) + ':1; expected at least 3:1',
+    );
+  }
+});

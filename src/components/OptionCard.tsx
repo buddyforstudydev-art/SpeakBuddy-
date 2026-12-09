@@ -94,6 +94,6 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: radius.pill,
-    backgroundColor: '#0A0C12',
+    backgroundColor: colors.background,
   },
 });

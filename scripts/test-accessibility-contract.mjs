@@ -149,3 +149,9 @@ test('web controls show a theme-aware visible keyboard focus indicator', () => {
   assert.match(globalCss, /outline-offset:\s*3px/);
   assert.match(globalCss, /\.dark\s*\{/);
 });
+
+
+test('selected radio indicator uses the active theme background token for sufficient non-text contrast', () => {
+  assert.match(componentSources.optionCard, /backgroundColor: colors\.background/);
+  assert.doesNotMatch(componentSources.optionCard, /backgroundColor: '#0A0C12'/);
+});

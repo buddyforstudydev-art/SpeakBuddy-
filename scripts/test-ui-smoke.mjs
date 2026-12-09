@@ -105,6 +105,8 @@ async function waitForActiveModalDialog(page) {
 async function assertModalKeyboardLoop(page, label) {
   const dialog = page.locator('[role="dialog"][aria-modal="true"]').last();
   await dialog.waitFor({ state: 'visible' });
+  assert.equal(await dialog.getAttribute('aria-modal'), 'true', label + ' must be announced as modal');
+  assert.ok((await dialog.getAttribute('aria-label'))?.trim(), label + ' must expose an accessible name');
   const selector = 'button:not([disabled]), [role="button"]:not([aria-disabled="true"]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
   const count = await dialog.locator(selector).count();
   assert.ok(count >= 2, label + ' should expose at least two keyboard-operable controls');
