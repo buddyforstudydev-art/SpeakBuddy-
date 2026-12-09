@@ -56,9 +56,9 @@ function migrationBlocks() {
 }
 
 test('dictionary schema version and migration sequence match the implementation', () => {
-  assert.equal(currentVersion, 5);
+  assert.equal(currentVersion, 6);
   const migrations = migrationBlocks();
-  assert.deepEqual(migrations.map((migration) => migration.version), [1, 2, 3, 4, 5]);
+  assert.deepEqual(migrations.map((migration) => migration.version), [1, 2, 3, 4, 5, 6]);
 
   for (const migration of migrations) {
     const writes = [...migration.body.matchAll(/PRAGMA user_version\s*=\s*(\d+)\s*;/g)]
@@ -67,9 +67,9 @@ test('dictionary schema version and migration sequence match the implementation'
     assert.match(migration.body, /withTransactionAsync\s*\(/, 'v' + migration.version + ' must be transactional');
   }
 
-  assert.match(dictionary, /Observed schema version:\*\* 5/);
+  assert.match(dictionary, /Observed schema version:\*\* 6/);
   assert.match(dictionary, /database with no user version is treated as version 0/i);
-  assert.match(dictionary, /database version greater than `CURRENT_SCHEMA_VERSION = 5` is rejected/i);
+  assert.match(dictionary, /database version greater than `CURRENT_SCHEMA_VERSION = 6` is rejected/i);
   assert.match(dictionary, /PRAGMA journal_mode = WAL/);
   assert.match(dictionary, /PRAGMA foreign_keys = ON/);
   assert.match(dictionary, /not an encryption guarantee/i);
@@ -77,7 +77,7 @@ test('dictionary schema version and migration sequence match the implementation'
 
 test('dictionary contains every current table and every DDL column definition', () => {
   const statements = tableStatements();
-  assert.equal(statements.length, 7, 'The current schema must contain exactly seven CREATE TABLE blocks');
+  assert.equal(statements.length, 8, 'The current schema must contain exactly eight CREATE TABLE blocks');
 
   const tables = statements.map(tableColumns);
   assert.deepEqual(tables.map((table) => table.tableName).sort(), [
@@ -85,6 +85,7 @@ test('dictionary contains every current table and every DDL column definition', 
     'lesson_attempt_events',
     'lesson_attempts',
     'local_appearance_settings',
+    'local_learner_session',
     'local_reminder_settings',
     'streak_activity_events',
     'streak_rest_days',
@@ -144,6 +145,7 @@ test('dictionary records current ownership, export/deletion scope and unresolved
     'localReminderRepository',
     'streakRepository',
     'appearanceSettingsRepository',
+    'localLearnerSessionRepository',
     'localLearnerDataRepository',
     'lesson_attempt_events',
     'lesson_attempts',
