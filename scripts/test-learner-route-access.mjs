@@ -61,6 +61,13 @@ test('completed learners are sent through diagnostic before opening protected ro
   expectDecision(resolveLearnerRouteAccess(ready, '/practice/grammar'), 'allow', undefined);
 });
 
+test('signed-out local profiles cannot open protected routes but can access Welcome and Privacy', () => {
+  expectDecision(resolveLearnerRouteAccess(ready, '/(tabs)/learn', false, false), 'redirect', '/welcome');
+  expectDecision(resolveLearnerRouteAccess(ready, '/profile/edit', false, false), 'redirect', '/welcome');
+  expectDecision(resolveLearnerRouteAccess(ready, '/welcome', false, false), 'allow', undefined);
+  expectDecision(resolveLearnerRouteAccess(ready, '/privacy', false, false), 'allow', undefined);
+});
+
 test('only known same-app learner destinations can be resumed after setup', () => {
   assert.equal(normalizeLearnerReturnPath('/practice/grammar'), '/practice/grammar');
   assert.equal(normalizeLearnerReturnPath('/practice/debate'), '/practice/debate');
@@ -93,6 +100,7 @@ test('root navigation applies a route access guard before rendering protected sc
   assert.match(rootLayout, /useGlobalSearchParams/);
   assert.match(rootLayout, /getLearnerProfile\(\)/);
   assert.match(rootLayout, /resolveLearnerRouteAccess/);
+  assert.match(rootLayout, /isLocalLearnerSessionActive/);
   assert.match(rootLayout, /Opening your learning setup/);
   assert.match(rootLayout, /saved learner profile could not be read/i);
   assert.match(rootLayout, /router\.replace/);
