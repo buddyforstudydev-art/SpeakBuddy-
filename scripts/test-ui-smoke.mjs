@@ -330,6 +330,35 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       animations: 'disabled',
     });
 
+    // Capture and exercise the new integrated Language Worlds vertical slice.
+    const languageWorldPreview = page.getByTestId('language-world-preview');
+    await languageWorldPreview.scrollIntoViewIfNeeded();
+    await page.getByRole('heading', { name: 'Learn through real-life worlds', exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Everyday English', exact: true }).waitFor();
+    await page.getByText('FOUR PARTS OF EVERY MISSION', { exact: true }).waitFor();
+    await page.getByText('name · from · study · enjoy', { exact: true }).waitFor();
+    await assertNoHorizontalOverflow(page, 'Language World preview at 390px');
+    await assertAccessible(page, 'Language World preview at 390px');
+    await languageWorldPreview.screenshot({
+      path: join(output, 'language-world-everyday-english-390x844.png'),
+      animations: 'disabled',
+    });
+
+    await page.getByRole('button', { name: 'Explore first mission', exact: true }).click();
+    await page.getByRole('heading', { name: 'Your first introduction', exact: true }).waitFor({ timeout: 15000 });
+    for (const section of ['VOCABULARY IN CONTEXT', 'GRAMMAR IN USE', 'USEFUL PHRASES', 'SPEAKING MISSION']) {
+      await page.getByText(section, { exact: true }).waitFor();
+    }
+    await assertNoHorizontalOverflow(page, 'Language World first mission at 390px');
+    await assertAccessible(page, 'Language World first mission at 390px');
+    await page.screenshot({
+      path: join(output, 'language-world-mission-meet-someone-new-390x844.png'),
+      fullPage: true,
+      animations: 'disabled',
+    });
+    await page.getByRole('button', { name: 'Go back', exact: true }).click();
+    await page.getByText('A little English, every day.', { exact: true }).waitFor({ timeout: 15000 });
+
     const tabs = [
       { label: 'Practice and speaking', title: 'Practice with purpose.', file: 'practice' },
       { label: 'Vocabulary and review', title: 'Words for everyday conversations.', file: 'words' },
