@@ -1,6 +1,6 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-09 (backend continuation checkpoint: 01e222c93c5d826347c70385c748a25fc15a2e63)
+Updated: 2026-12-09 (local learner session implementation checkpoint: 7a0d17d5b1be2a86b727ac2c43d79ed740aafa57)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
@@ -8,7 +8,7 @@ Active branch: feat/android-frontend-foundation
 
 **Repository:** `buddyforstudydev-art/SpeakBuddy-`  
 **Active branch:** `feat/android-frontend-foundation`  
-**Code checkpoint:** `01e222c93c5d826347c70385c748a25fc15a2e63`  
+**Code checkpoint:** `7a0d17d5b1be2a86b727ac2c43d79ed740aafa57`  
 **Frontend programme:** 10/10 complete for automated CI acceptance  
 **Backend programme:** 11/50 (22%); independent backend engineering is active by explicit product-owner direction
 
@@ -24,6 +24,7 @@ The product owner has confirmed that a qualified curriculum/English editorial re
 - Task 10 — canonical content schema/editorial lifecycle approval — remains **BLOCKED** pending qualified curriculum/English editorial sign-off (review packet R1–R8). Do not implement a canonical production content schema, importer, publisher or content curriculum against that gate.
 - Task 02 — Android SQLite persistence/process-restart acceptance — remains **DEFERRED** for emulator/physical-device evidence.
 - Production assessment, placement, adaptive plans, Core-3000 corpus, speech models, tutor LLM, TTS, pronunciation scoring, pack release and production content import remain gated by their documented dependencies and rights approvals.
+- Device-local session resume/sign-out is implemented independently of remote authentication. The profile and learner records stay on the device; signing out does not delete or encrypt them. No password, email/OTP, OAuth, cloud identity or shared-device isolation is implemented.
 - Preserve the local-first boundary: SQLite remains the learner-data source of truth; no learner REST/GraphQL API, cloud learner DB, remote auth/sync, server-side AI, audio upload or transcript storage is introduced.
 
 ### Active independent increment — AI Runtime Lab URL hardening
@@ -37,6 +38,24 @@ Commit `01e222c93c5d826347c70385c748a25fc15a2e63` (`fix(runtime-lab): reject cre
 - The lab remains isolated from production learner data and production inference. No model artifact, source origin, licence or redistribution approval is introduced.
 
 **Verification:** AI Runtime Lab workflow [48254945034](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48254945034) is validating code checkpoint `01e222c93c5d826347c70385c748a25fc15a2e63`. At this handoff update, Node tests, TypeScript, Expo Doctor, Android SDK setup, native-module autolinking and Expo Prebuild have passed; Gradle debug APK assembly is in progress. Keep the increment **IMPLEMENTED — NOT VERIFIED** until the workflow completes successfully. Even a successful APK build does not close device-only downloader, hashing, restart, memory, thermal or performance acceptance.
+
+### Active independent increment — device-local learner session
+
+Commit: `7a0d17d5b1be2a86b727ac2c43d79ed740aafa57`
+
+- SQLite schema v6 adds `local_learner_session`, an app-local active/signed-out marker. Missing rows default to active to preserve existing installations.
+- Application use cases expose session-state read, end and resume. Resume requires an existing local learner profile; malformed session rows fail closed as typed `DATABASE_CORRUPT`.
+- Onboarding activates the session after its profile write. Welcome offers same-device resume for an existing profile. Me offers a confirmation-gated sign-out.
+- Root and tab navigation guards redirect signed-out profiles to Welcome. Welcome and Privacy remain public.
+- Sign-out preserves profile, preferences, reminders and lesson history. The marker is intentionally excluded from learner export and preserved by learner-data deletion.
+- This is local navigation state, not remote identity/authentication, password protection, encryption or shared-device isolation. The current product specs still do not authorize a remote login/signup provider.
+
+**Verification on this code checkpoint:**
+- Backend regression [48258220126](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48258220126): **SUCCESS** — TypeScript, ESLint and the complete backend regression matrix passed, including the new session tests.
+- Android foundation [48258220008](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48258220008): **IN PROGRESS** at the handoff update; native project generation, APK assembly and artifact upload are not yet confirmed.
+- Local data boundary [48257857431](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48257857431): **SUCCESS, 28/28 steps** on the immediately preceding session implementation checkpoint; it included schema v6 migrations, lifecycle, schema dictionary, profile/onboarding and learner export/deletion checks.
+
+Do not mark BL-53 TESTED until the Android foundation workflow completes successfully. Physical-device shared-device behavior, storage clearing, process restart, TalkBack and font-scale checks remain separate. This increment does not change the 50-task backend counter (11/50).
 
 ### Next actions
 
