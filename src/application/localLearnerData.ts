@@ -89,6 +89,7 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
       'Microphone audio and audio files',
       'Speech transcripts and typed practice answers',
       'Authentication credentials, because this build has no learner account',
+      'Device-local session state; it is app navigation metadata, not an identity or credential',
       'Cloud or remote activity, because this build has no learner sync',
       'Application binaries and separately managed content/model files',
     ];
