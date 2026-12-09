@@ -1942,53 +1942,45 @@ This task is UI/UX and deterministic presentation-fixture work only. CI and brow
 
 ---
 
-## FE-UX-31 — Profile, Settings, Privacy and Reminders — 8 December 2026
+## FE-UX-31 — Profile, Settings, Privacy and Reminders — verified closeout — 9 December 2026
 
-**Status:** IN PROGRESS  
-**Source checkpoint:** `09713526cd1b7786720cd3a5c4a8336ac8b9385e`  
-**Frontend counter:** 8/10 completed
+**Status:** COMPLETE for automated CI acceptance  
+**Verified source:** `8a9576d41feef4961c45e0f7bcad53a1f001af6f`  
+**Frontend counter:** 9/10 completed
 
-### Audit findings and scope
+### Completed acceptance
 
-- Preserve the device-local profile, five-step editor, transactional updates, persisted appearance, local reminder scheduler, local export and delete workflows.
-- Fix profile-editor radio semantics so each choice exposes a real checked state to assistive technology.
-- When the reduced-motion preference read fails, present `Unavailable` rather than an indefinite loading value.
-- Exercise Settings home and all seven settings categories, including Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, and About & Licenses.
-- Validate the reminder's native-only availability boundary in browser builds; keep permission and scheduling behavior in the existing local reminder service.
-- Verify the current-build Privacy Notice can be reviewed from Settings, its details can be expanded, and navigation returns to Privacy & Data.
-- Complete privacy export/delete presentation and local-data recovery states without exposing native-only file/share actions in browser builds.
-- Keep audio, remote account, cloud sync, telemetry, AI speech settings and any other unintegrated features informational-only; do not add decorative toggles.
-
-### Ordered checklist
-
-1. [TESTED — BASELINE] Audit the existing Profile, Profile editor, Me hub, Settings home/sections, Privacy Notice, Reminder screen, local data use cases and test contracts.
-2. [IMPLEMENTED — NOT VERIFIED] Add explicit `aria-checked` and checked accessibility state to profile-editor radio options.
-3. [IMPLEMENTED — NOT VERIFIED] Display `Unavailable` when the system reduced-motion preference request rejects.
-4. [IMPLEMENTED — NOT VERIFIED] Extend profile editor UI contract coverage for radio semantics and selection.
-5. [IMPLEMENTED — NOT VERIFIED] Extend browser E2E for Settings home, Learning settings, Accessibility settings, Storage navigation, reminder unsupported state and privacy-notice round trip.
-6. [IN PROGRESS] Verify Android, browser, backend-regression and local-data boundary workflows on the same source revision.
-7. [NOT STARTED] Add/complete interaction coverage for profile load/save errors, input validation, five-step navigation, system Back, discard confirmation and persisted profile reload.
-8. [NOT STARTED] Complete reminder permission denial/blocked, schedule-missing, time-update, unsupported platform and retry/error presentation coverage.
-9. [NOT STARTED] Complete privacy local export preview, share cancellation/failure, delete cancel/confirm, deletion failure/recovery and return-to-onboarding coverage. Keep native-only controls out of browser.
-10. [NOT STARTED] Verify all Settings controls and capability notices are truthful, keyboard/touch accessible and responsive.
-11. [NOT STARTED] Close FE-UX-31 only after focused tests, typecheck, ESLint, browser responsive/axe, local data, backend regression and Android APK CI pass on a consistent source revision.
-12. [NOT STARTED] Synchronize project tracking and keep physical-device acceptance separate.
+- Profile radio controls expose checked state; the five-step editor save, discard, normal Back navigation and persisted reload journey passed browser E2E.
+- Existing transaction/validation tests, Settings UI contracts and reduced-motion unavailable fallback passed.
+- All seven Settings categories, reminder unsupported browser state, Privacy Notice detail/return navigation and About/Licenses information were included in rendered route acceptance.
+- Local reminder service regression covered permission denial/blocking, rescheduling, missing schedules, unsupported platform and failure/reconciliation paths.
+- Local data export/deletion service regression and new native privacy-control UI contracts passed. Browser builds continue to hide/gate native-only share/delete operations.
+- No production speech/cloud/backend capability or new persistence schema was added.
 
 ### Verification workflows
 
-- Android foundation: [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000)
-- Browser UI smoke/responsive: [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293)
-- Backend regression: [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127)
-- Local data boundary: [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) — SUCCESS on parent source; subsequent changes are browser test-only.
+- Android foundation [48124541296](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541296): SUCCESS, 80/80 steps; APK artifact `16197848785`, 59,667,011 bytes.
+- Browser UI/responsive [48124541294](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541294): SUCCESS, 12/12 steps; screenshot artifact `16197357612`.
+- Backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327): SUCCESS, 11/11 steps.
+- Android APK SHA-256: `f84e2ebb1f0677e8dea0e8173446db571c650e6882e00246386fecc910a480d5`.
 
-The three workflows for the corrected source revision were running at the checkpoint. Do not claim FE-UX-31 complete until final results are verified.
+### Device-only gates remain open
 
-### Browser harness corrections
+Physical install/cold launch, TalkBack, 200% font scaling, native keyboard/system Back, notification permission and delivery, SQLite process-death recovery and privacy inspection are not proven by CI. Track them in the Android device acceptance runbook.
 
-- The profile editor test now waits for the editor heading before counting radio options.
-- The reminder unsupported-state test targets the unique labelled native input rather than matching both the React Native Web wrapper and input roles.
-- These are test-only corrections and do not change profile or reminder product behavior.
+---
 
-### Device-only gates
+## FE-UX-32 — Frontend-wide design consistency and release acceptance — IN PROGRESS
 
-TalkBack, 200% font scale, native share sheet, notification permission dialogs, actual local notification delivery, system Settings round-trip, hardware Back, process death and lifecycle behavior require Android device evidence; CI/browser checks do not prove them.
+**Starting source:** `8a9576d41feef4961c45e0f7bcad53a1f001af6f`  
+**Frontend counter:** 9/10 completed
+
+1. Audit shared design tokens, typography, spacing, color, radii, surfaces and component variants across all learner routes.
+2. Confirm every learner route's 390×844, 360×800, 768×1024 and 1280×900 layout, including long labels, empty/error/loading states and theme variants.
+3. Add keyboard/focus checks for tab order, visible focus, radio/checkbox controls, dialogs, form validation and accessibility announcements where supported by React Native Web.
+4. Exercise every primary action, Back/return path, retry, cancel/confirm and disabled/unavailable state without weakening existing accessibility assertions.
+5. Review text scaling and long-content behavior; document browser/native differences and leave actual 200% Android font scaling to device acceptance.
+6. Run full TypeScript, ESLint, browser route/viewport + axe WCAG 2.2 A/AA, backend regression and Android APK workflows on one revision.
+7. Publish screenshots, a design-consistency report, known limitations and required frontend-to-backend integration contracts.
+
+Physical-device checks remain governed by the Android device acceptance runbook. Backend feature implementation remains paused at 11/50 until frontend release acceptance and product-owner review.

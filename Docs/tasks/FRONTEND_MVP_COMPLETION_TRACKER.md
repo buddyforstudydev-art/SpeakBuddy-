@@ -29,8 +29,8 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 8/10**  
-**Current task:** FE-UX-31 — Profile, Settings, Privacy and Reminder UX completion (IN PROGRESS)  
+**Implementation tasks completed: 9/10**  
+**Current task:** FE-UX-32 — Frontend-wide design consistency and release acceptance (IN PROGRESS)  
 **Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
@@ -45,8 +45,8 @@ The existing route and responsive test work remains valid baseline evidence, not
 | FE-UX-28 | Core vocabulary and spaced-review UI | COMPLETE | Catalogue browsing, search/filter, word detail, coverage presentation, review queue, retrieval choices, feedback and review completion states |
 | FE-UX-29 | Progress, streaks and weekly learning insights UI | COMPLETE | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
 | FE-UX-30 | Content/model Pack Manager UI | COMPLETE | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
-| FE-UX-31 | Profile, settings, privacy and reminder UX completion | IN PROGRESS | Audit all existing screens; finish every setting interaction, permission/confirmation/error state, export/delete presentation and accessibility details |
-| FE-UX-32 | Frontend-wide design consistency and acceptance | NOT STARTED | Complete route/state E2E matrix, responsive verification, WCAG 2.2 A/AA browser checks, navigation/Back, keyboard, forms and visual regression baseline |
+| FE-UX-31 | Profile, settings, privacy and reminder UX completion | COMPLETE | Profile/editor, seven Settings categories, device-local reminder boundaries, privacy notice/export/delete safeguards and accessibility contracts verified at automated CI scope |
+| FE-UX-32 | Frontend-wide design consistency and acceptance | IN PROGRESS | Audit shared design consistency, complete route/state and responsive coverage, keyboard/focus acceptance, WCAG 2.2 A/AA, and visual baseline/report |
 
 ## 4. Detailed task acceptance
 
@@ -465,39 +465,29 @@ Frontend completion remains **7/10**; backend remains **11/50 (22%)**, paused.
 - The verified source revision was `b659707f9ead46aa89a0731d57ef8a668127f8e9`.
 - Physical Android validation remains separate.
 
-## FE-UX-31 — Profile, Settings, Privacy and Reminders — active implementation checkpoint
+## FE-UX-31 — Profile, Settings, Privacy and Reminders — verified closeout — 9 December 2026
 
-**Status: IN PROGRESS.** Frontend programme remains **8/10**.
+**Status: COMPLETE for automated frontend CI acceptance.** Frontend programme: **9/10 workstreams complete**.
 
-### Audited baseline
+### Verified implementation and coverage
 
-- Profile summary is read-only and device-local. The dedicated five-step editor updates the existing learner profile transactionally and preserves onboarding/diagnostic state.
-- Settings home exposes Appearance, Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, and About & Licenses.
-- Appearance persists System/Dark/Light. Learning links to profile editing, daily reminders, progress and profile details.
-- Audio/speech controls are intentionally informational because the production speech runtime and approved voice packs are not connected.
-- Accessibility reads system text scaling and reduced-motion settings; it does not invent app-owned settings where none exist.
-- Privacy & Data exposes a local export preview/share flow and destructive local-data deletion confirmation on the installed app. Browser builds intentionally do not expose native-only share/delete controls.
-- Reminders use the existing device-local notification service; unsupported platforms and permission/recovery states must remain truthful.
-- About & Licenses presents build information and the current release-artifact review boundary.
+- The device-local profile summary remains read-only. The dedicated five-step editor exposes explicit radio checked state, saves existing learner preferences transactionally, protects unsaved edits, supports normal Back navigation and restores the saved profile after a full browser reload.
+- Settings home and all seven settings categories were exercised. Accessibility values remain system-derived; a failed reduced-motion read is shown as `Unavailable`, not an indefinite loading state.
+- Unintegrated audio/speech, cloud, telemetry and model capabilities remain informational-only. Browser builds keep native reminder/share/delete operations disabled or unavailable rather than presenting false controls.
+- Reminder service regressions cover permission denial/blocking, unsupported platforms, missing/revoked schedules, time changes, failed persistence, reconciliation and retry/recovery semantics. Browser acceptance verifies the unsupported-platform state.
+- Privacy Notice details and return navigation are browser-tested. Native-only export/delete presentation has source-contract checks for the export review/cancel/share boundary, share errors, destructive confirmation/cancel and deletion recovery. Local-data service tests cover export allowlisting, size/cursor failures, reminder cancellation, transactional deletion failure and reminder restoration.
+- About & Licenses and informational capability boundaries are included in the rendered Settings route audit.
+- No new data schema, remote API, learner-data persistence path or backend feature implementation was introduced by this workstream.
 
-### Ordered checklist
+### Final verification — one consistent source revision
 
-1. [TESTED — BASELINE] Audit Profile, five-step editing, all Settings sections, Privacy Notice, local export/delete use cases, reminder settings and current UI/test contracts.
-2. [IMPLEMENTED — NOT VERIFIED] Add explicit checked-state semantics for every profile-editor radio option.
-3. [IMPLEMENTED — NOT VERIFIED] Show a truthful `Unavailable` value when the reduced-motion system preference cannot be read.
-4. [IMPLEMENTED — NOT VERIFIED] Expand profile editor contract and browser checks for radio selection, save, discard, step navigation and system Back.
-5. [IMPLEMENTED — NOT VERIFIED] Expand Settings home and Learning/Accessibility/Storage route coverage and verify no fake app-owned controls are exposed.
-6. [IMPLEMENTED — NOT VERIFIED] Add browser acceptance for disabled native-only reminder controls and local privacy-notice details/return navigation.
-7. [NOT STARTED] Complete focused interaction coverage for profile load/save failures, invalid/empty form states, unsaved-change confirmation, reload persistence and settings navigation.
-8. [NOT STARTED] Complete reminder permission-denied, permission-blocked, reschedule, unsupported, schedule-missing and recoverable-error presentation checks.
-9. [NOT STARTED] Complete Privacy & Data export preview, share-sheet cancel/failure messaging, destructive deletion confirmation/cancel, deletion failure/recovery and re-onboarding checks. Keep native-only actions gated from web.
-10. [NOT STARTED] Verify About & Licenses and all informational-only capability boundaries without adding fake toggles.
-11. [IN PROGRESS] Run TypeScript, ESLint, focused profile/settings/reminder/local-data tests, browser E2E responsive/axe, local-data boundary, backend regression and Android foundation/APK workflows against one consistent source revision.
-12. [NOT STARTED] Synchronize documentation and close FE-UX-31 only after all required automated gates pass. Keep real-device TalkBack, 200% font scale, permission settings, notifications, hardware Back and lifecycle as separate device acceptance.
+- Source commit: `8a9576d41feef4961c45e0f7bcad53a1f001af6f`.
+- Android foundation [48124541296](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541296): **SUCCESS, 80/80 steps**. Android debug artifact `speakbuddy-android-debug`, ID `16197848785`, 59,667,011 bytes, SHA-256 `f84e2ebb1f0677e8dea0e8173446db571c650e6882e00246386fecc910a480d5`.
+- Browser UI/responsive [48124541294](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541294): **SUCCESS, 12/12 steps**; responsive screenshot artifact `16197357612`.
+- Backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327): **SUCCESS, 11/11 steps**.
+- Browser tests passed the learner journey, profile save/reload and navigation checks, Settings/Privacy/Reminder journeys, route-level responsiveness, runtime-error checks and axe WCAG 2.2 A/AA scans.
+- TypeScript, ESLint, frontend regression/contract suites, Android/web bundle exports, native project generation and speech-module autolinking passed in the Android workflow.
 
-### Current implementation checkpoint
+### Deferred device-only acceptance
 
-- Source commit: `09713526cd1b7786720cd3a5c4a8336ac8b9385e`.
-- Files changed: `app/profile/edit.tsx`, `app/settings/[section].tsx`, profile/settings contracts and `scripts/test-ui-smoke.mjs`.
-- Android [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) and backend regression [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) are running on the corrected browser-test revision. Local-data boundary [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) passed on the parent source revision; the changes after it are confined to browser automation.
-- No new data schema, persistence path, remote service or backend behavior was introduced.
+The debug APK is a CI build artifact, not proof of physical-device release acceptance. Install/cold launch, TalkBack, 200% Android font scale, native keyboard and system Back behavior, Android notification permission/settings round-trip, real local notification delivery, SQLite process-death/restart behavior and device privacy inspection remain open in the Android device acceptance runbook.
