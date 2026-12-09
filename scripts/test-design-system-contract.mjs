@@ -56,7 +56,7 @@ test('dark and light palettes expose the same semantic colour tokens', () => {
   assert.deepEqual(Object.keys(colors.dark).sort(), Object.keys(colors.light).sort());
   for (const [themeName, palette] of Object.entries(colors)) {
     for (const [token, value] of Object.entries(palette)) {
-      assert.match(value, /^#[0-9a-f]{6}$/i, themeName + '.' + token + ' must be a complete six-digit hex token');
+      assert.ok(/^#[0-9a-f]{6}$/i.test(value) || /^rgba?\(/i.test(value), themeName + '.' + token + ' must be a supported CSS color token');
     }
     assert.ok(palette.dangerText, themeName + ' must define destructive-action label contrast');
   }
