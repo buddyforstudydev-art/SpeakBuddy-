@@ -39,6 +39,7 @@ const applicationError = {
 };
 const validator = compileModule('src/data/learnerProfileValidator.ts', {
   '../domain/applicationError': applicationError,
+  './localLearnerSessionRepository': { activateLocalLearnerSessionInTransaction: async () => {} },
   './onboarding': onboarding,
 });
 
@@ -65,6 +66,7 @@ function createRepository(database) {
     './database': { getDatabase: async () => database },
     './learnerProfileValidator': validator,
     '../domain/applicationError': applicationError,
+  './localLearnerSessionRepository': { activateLocalLearnerSessionInTransaction: async () => {} },
   });
   return repositoryModule.createLearnerProfileRepository(async () => database);
 }
@@ -135,6 +137,7 @@ test('saveOnboardingDraft rejects invalid values before opening SQLite and accep
     './database': { getDatabase: async () => database },
     './learnerProfileValidator': validator,
     '../domain/applicationError': applicationError,
+  './localLearnerSessionRepository': { activateLocalLearnerSessionInTransaction: async () => {} },
   });
   const repository = repositoryModule.createLearnerProfileRepository(async () => {
     connectionRequests += 1;
@@ -166,6 +169,7 @@ test('complete onboarding and preference editing reject malformed data before op
     './database': { getDatabase: async () => database },
     './learnerProfileValidator': validator,
     '../domain/applicationError': applicationError,
+  './localLearnerSessionRepository': { activateLocalLearnerSessionInTransaction: async () => {} },
   });
   const repository = repositoryModule.createLearnerProfileRepository(async () => {
     connectionRequests += 1;
