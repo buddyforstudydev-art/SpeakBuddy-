@@ -9,9 +9,11 @@
 
 ## 1. Execution decision
 
-The product owner has directed that the complete MVP frontend be finished first. The existing backend/content task programme is preserved but paused as the active implementation queue. Do not begin new backend, database, repository, model-runtime, content-pipeline, pack-delivery or native service implementation while this frontend programme is active.
+The frontend-first sequencing requirement has been satisfied: FE-UX-23 through FE-UX-32 are 10/10 complete for automated CI acceptance. The product owner has now explicitly directed completion of the remaining backend, integration, quality and release work. The backend programme is therefore active again on the same branch.
 
-This is a sequencing change only. It does not remove, defer or downgrade any feature that belongs to the original MVP.
+This authorization does not waive specialist or device gates. It does not approve a curriculum, assessment rubric, Hindi localization, content/model licence, production artifact, remote identity system or physical Android result. Engineering must continue every independent task while preserving honest BLOCKED and DEFERRED states for work that requires those approvals or environments.
+
+The MVP scope is not reduced. Do not add unapproved cloud accounts, learner REST APIs, cloud AI, audio upload, cloud sync, payments, admin CMS or real-person rooms as shortcuts.
 
 ## 2. Frontend-first implementation rules
 
@@ -29,8 +31,8 @@ This is a sequencing change only. It does not remove, defer or downgrade any fea
 
 ## 3. Frontend completion progress
 
-**Implementation tasks completed: 9/10**  
-**Current task:** FE-UX-32 — Frontend-wide design consistency and release acceptance (IN PROGRESS)  
+**Implementation tasks completed: 10/10**  
+**Current frontend status:** FE-UX-32 — Frontend-wide design consistency and release acceptance (COMPLETE for automated CI acceptance). No remaining frontend workstream is active; physical Android release acceptance remains open.  
 **Verified closeout:** FE-UX-23 and FE-UX-24 passed Android debug APK, browser smoke/responsive, TypeScript, ESLint and frontend regression gates in workflows `47863002782` and `47863002784`.
 
 The existing route and responsive test work remains valid baseline evidence, not proof that the full MVP UI is complete. The current route inventory contains 25 learner routes and the previous browser matrix covered 100 route/viewport combinations. Several routes still contain sample previews, unavailable states or non-production interactions.
@@ -46,7 +48,7 @@ The existing route and responsive test work remains valid baseline evidence, not
 | FE-UX-29 | Progress, streaks and weekly learning insights UI | COMPLETE | Evidence-aware overview, skill cards, history, practice consistency, recovery interaction, vocabulary coverage and weekly review layouts |
 | FE-UX-30 | Content/model Pack Manager UI | COMPLETE | Pack catalogue/detail, storage estimate, download progress, pause/resume/cancel, verification/install, retry, metered-network confirmation and delete flow |
 | FE-UX-31 | Profile, settings, privacy and reminder UX completion | COMPLETE | Profile/editor, seven Settings categories, device-local reminder boundaries, privacy notice/export/delete safeguards and accessibility contracts verified at automated CI scope |
-| FE-UX-32 | Frontend-wide design consistency and acceptance | IN PROGRESS | Audit shared design consistency, complete route/state and responsive coverage, keyboard/focus acceptance, WCAG 2.2 A/AA, and visual baseline/report |
+| FE-UX-32 | Frontend-wide design consistency and acceptance | COMPLETE | 30 learner routes × 4 viewport sizes; WCAG 2.2 A/AA, runtime/overflow checks, Language Worlds journey, screenshot baseline and acceptance report. Physical Android acceptance remains separate. |
 
 ## 4. Detailed task acceptance
 
@@ -127,27 +129,25 @@ The existing route and responsive test work remains valid baseline evidence, not
 
 ## 5. Frontend-to-backend handoff gate
 
-Backend implementation may resume only after FE-UX-23 through FE-UX-32 are completed and the following conditions are met:
+**Status: SATISFIED for automated frontend acceptance.**
 
-- Every MVP feature has its complete learner-facing screen and interaction flow.
-- No primary action is decorative or leads to an unexplained dead end.
-- Required screen states have been exercised through deterministic frontend fixtures.
-- Route, responsive, accessibility, typecheck and lint acceptance evidence is recorded.
-- UI contracts and required data shapes are documented for each feature.
-- Demo data, simulated speech/AI and illustrative assessment output cannot be mistaken for real learner results.
-- The product owner reviews the complete frontend journeys and explicitly authorizes the backend phase.
+- FE-UX-23 through FE-UX-32 are complete for automated source, browser and Android debug-build acceptance.
+- No primary learner route is claimed production-integrated merely because the UI is complete; sample and unavailable capability boundaries remain explicit.
+- The route/state contracts, responsive checks, WCAG 2.2 A/AA checks, screenshot evidence and backend integration handoff are recorded in the frontend acceptance report, completion matrix and frontend/backend integration handoff.
+- On 9 December 2026, the product owner explicitly authorized continuation through remaining backend, integration, quality and release work.
 
-The existing 50-task backend tracker remains authoritative for backend task counts and approval gates. It is paused as the active implementation queue; completed backend work is not reset or re-counted.
+The canonical 50-task backend tracker remains authoritative for its task count and acceptance gates. Its counter remains 11/50 at this checkpoint; later independent engineering increments must be reconciled into the existing tasks or explicitly added as non-counted engineering hardening rather than silently changing the denominator.
 
 ## 6. Current baseline
 
-- Active branch: `feat/android-frontend-foundation`.
-- Branch head at tracker creation: `816f4f5981f3b76b7c1f44f0b973c313c8149d90`.
-- Backend completion tracker remains 11/50 (22%); it is not the frontend completion percentage.
-- Latest Local data boundary acceptance: workflow `47851952743` SUCCESS.
-- Latest Backend regression acceptance: workflow `47851952609` SUCCESS.
-- Android foundation workflow `47851952641` was still running at the last status check; do not claim its result until verified.
-- Prior browser route matrix: 25 routes × 4 viewports = 100 route/viewport combinations; this is a baseline, not full interaction completion.
+- Active branch: feat/android-frontend-foundation.
+- Frontend automated acceptance: 10/10 workstreams complete, as recorded in Docs/FRONTEND_ACCEPTANCE_REPORT.md.
+- Latest frontend acceptance source: 74501a4ce7981d2ed0981586764b9dd541a2d2db; 30 learner routes across four viewport sizes plus the Language Worlds mission journey.
+- Android foundation workflow 48240235577: SUCCESS (80/80), APK artifact 16254741331.
+- Browser UI/responsive workflow 48240235576: SUCCESS (12/12), screenshot artifact 16252869979.
+- Backend regression workflow 48240235603: SUCCESS (11/11).
+- Backend completion tracker remains 11/50 (22%). The current product-owner direction authorizes the backend phase, but task-level specialist approvals and physical-device gates remain unchanged.
+- Subsequent local session and atomic onboarding work is implemented after the frontend closeout; current CI evidence is tracked in Docs/ENGINEERING_DELIVERY_CHARTER.md.
 - This tracker is an execution plan. No new learner feature is claimed complete by creating it.
 
 
