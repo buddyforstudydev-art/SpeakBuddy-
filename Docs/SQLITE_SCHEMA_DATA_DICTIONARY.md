@@ -14,7 +14,7 @@
 ### 1.1 File and runtime configuration — observed implementation
 
 - Learner database filename: `speakbuddy.db`.
-- Current schema version: `6` (`CURRENT_SCHEMA_VERSION in `src/data/database.ts`).
+- Current schema version: `6` (`CURRENT_SCHEMA_VERSION` in `src/data/database.ts`).
 - SQLite runtime: Expo SQLite (`expo-sqlite`).
 - Initialization executes `PRAGMA journal_mode = WAL;` and `PRAGMA foreign_keys = ON;`.
 - The learner database is opened through the cached `getDatabase()` initializer. Concurrent callers share the current initialization promise.
