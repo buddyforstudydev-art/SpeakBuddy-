@@ -27,11 +27,15 @@ function compileRepository(database) {
     throw new Error('Unexpected import: ' + specifier);
   };
   runInNewContext(compiled.outputText, { exports: module.exports, module, require, Object });
-  return module.exports.createLocalLearnerSessionRepository(async () => database);
+  return {
+    ...module.exports.createLocalLearnerSessionRepository(async () => database),
+    activateSessionInTransaction: module.exports.activateLocalLearnerSessionInTransaction,
+  };
 }
 
 function makeDatabase({ profile = true, sessionRow = null } = {}) {
   const state = { profile, sessionRow };
+  let transactionCalls = 0;
   const database = {
     async getFirstAsync(sql) {
       if (sql.includes('SELECT is_active')) {
@@ -49,6 +53,7 @@ function makeDatabase({ profile = true, sessionRow = null } = {}) {
       state.sessionRow = sql.includes('VALUES (1, 0, ?)') ? 0 : 1;
     },
     async withTransactionAsync(operation) {
+      transactionCalls += 1;
       const previous = { ...state };
       try {
         await operation();
@@ -58,7 +63,7 @@ function makeDatabase({ profile = true, sessionRow = null } = {}) {
       }
     },
   };
-  return { database, state };
+  return { database, state, getTransactionCalls: () => transactionCalls };
 }
 
 test('a missing session row defaults to active for existing installations', async () => {
@@ -89,6 +94,24 @@ test('resume does not create an active session when no local learner profile exi
   const repository = compileRepository(database);
   assert.equal(await repository.resumeSession(), false);
   assert.equal(state.sessionRow, 0);
+});
+
+test('transaction-scoped session activation does not start its own transaction', async () => {
+  const { database, state, getTransactionCalls } = makeDatabase({ profile: true, sessionRow: null });
+  const repository = compileRepository(database);
+  await repository.activateSessionInTransaction(database, '2026-12-09T00:00:00.000Z');
+  assert.equal(state.sessionRow, 1);
+  assert.equal(getTransactionCalls(), 0);
+});
+
+test('transaction-scoped activation refuses to overwrite a corrupt persisted marker', async () => {
+  const { database, state } = makeDatabase({ profile: true, sessionRow: 9 });
+  const repository = compileRepository(database);
+  await assert.rejects(
+    repository.activateSessionInTransaction(database, '2026-12-09T00:00:00.000Z'),
+    (error) => error.code === 'DATABASE_CORRUPT',
+  );
+  assert.equal(state.sessionRow, 9);
 });
 
 test('invalid persisted session state fails closed as local database corruption', async () => {
@@ -125,10 +148,13 @@ test('Welcome resumes the stored local profile without inventing account credent
 });
 
 
-test('onboarding completion activates the device-local learner session after profile persistence', () => {
+test('onboarding completion commits the profile and active session through one repository transaction', () => {
   const application = readFileSync(new URL('../src/application/learnerProfile.ts', import.meta.url), 'utf8');
+  const repository = readFileSync(new URL('../src/data/learnerProfileRepository.ts', import.meta.url), 'utf8');
   assert.match(application, /await finishOnboarding\(draft\)/);
-  assert.match(application, /await resumeLocalLearnerSession\(\)/);
+  assert.doesNotMatch(application, /resumeLocalLearnerSession/);
+  assert.match(repository, /await database\.withTransactionAsync\(async \(\) => \{/);
+  assert.match(repository, /activateLocalLearnerSessionInTransaction\(database, now\)/);
 });
 
 

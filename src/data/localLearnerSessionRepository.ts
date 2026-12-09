@@ -34,6 +34,29 @@ function parseSessionRow(value: unknown): SessionState {
 }
 
 /**
+ * Activates the device-local session within a caller-owned SQLite transaction.
+ *
+ * The helper deliberately does not open or commit a transaction. This lets
+ * onboarding commit the completed profile and its active-session marker as one
+ * atomic unit. An existing marker is validated before it can be replaced.
+ */
+export async function activateLocalLearnerSessionInTransaction(
+  database: SQLiteDatabase,
+  now: string,
+): Promise<void> {
+  const row = await database.getFirstAsync<unknown>(
+    'SELECT is_active FROM local_learner_session WHERE session_id = 1;',
+  );
+  if (row !== null) parseSessionRow(row);
+
+  await database.runAsync(
+    'INSERT INTO local_learner_session (session_id, is_active, updated_at) VALUES (1, 1, ?) ' +
+    'ON CONFLICT(session_id) DO UPDATE SET is_active = 1, updated_at = excluded.updated_at;',
+    now,
+  );
+}
+
+/**
  * The local session is a convenience state for this installation, not an
  * authenticated identity or a security boundary. Missing rows intentionally
  * mean active so existing installations upgrade without forcing a sign-out.
@@ -79,11 +102,7 @@ export function createLocalLearnerSessionRepository(
       );
       if (!profile) return;
 
-      await database.runAsync(
-        'INSERT INTO local_learner_session (session_id, is_active, updated_at) VALUES (1, 1, ?) ' +
-        'ON CONFLICT(session_id) DO UPDATE SET is_active = 1, updated_at = excluded.updated_at;',
-        now,
-      );
+      await activateLocalLearnerSessionInTransaction(database, now);
       resumed = true;
     });
 

@@ -8,6 +8,7 @@ import {
   parsePersistedLearnerProfileRow,
 } from './learnerProfileValidator';
 import { createApplicationError } from '../domain/applicationError';
+import { activateLocalLearnerSessionInTransaction } from './localLearnerSessionRepository';
 
 export type LearnerProfileState = {
   draft: OnboardingDraft;
@@ -96,6 +97,7 @@ export function createLearnerProfileRepository(
         now,
         now,
       );
+      await activateLocalLearnerSessionInTransaction(database, now);
     });
   }
 

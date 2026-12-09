@@ -55,6 +55,23 @@ function loadRepository(getDatabaseConnection) {
         isCompleteOnboardingDraft: complete,
       };
     }
+    if (specifier === './localLearnerSessionRepository') {
+      return {
+        activateLocalLearnerSessionInTransaction: async (database, now) => {
+          const existing = await database.getFirstAsync(
+            'SELECT is_active FROM local_learner_session WHERE session_id = 1;',
+          );
+          if (existing !== null && existing.is_active !== 0 && existing.is_active !== 1) {
+            throw new Error('invalid local learner session marker');
+          }
+          await database.runAsync(
+            'INSERT INTO local_learner_session (session_id, is_active, updated_at) VALUES (1, 1, ?) ' +
+            'ON CONFLICT(session_id) DO UPDATE SET is_active = 1, updated_at = excluded.updated_at;',
+            now,
+          );
+        },
+      };
+    }
     if (specifier === '../domain/applicationError') {
       return { createApplicationError: (descriptor) => ({ ...descriptor }) };
     }
@@ -64,11 +81,20 @@ function loadRepository(getDatabaseConnection) {
   return module.exports.createLearnerProfileRepository;
 }
 
-function createFakeDatabase({ failCompletionUpdate = false } = {}) {
+function createFakeDatabase({ failCompletionUpdate = false, failSessionActivation = false } = {}) {
   const calls = [];
   let inTransaction = false;
   let state = null;
   const database = {
+    async getFirstAsync(sql) {
+      calls.push({ kind: 'read', sql, inTransaction });
+      if (sql.includes('SELECT is_active')) {
+        return state && state.session_active !== undefined
+          ? { is_active: state.session_active }
+          : null;
+      }
+      throw new Error(`Unexpected read: ${sql}`);
+    },
     async runAsync(sql, ...args) {
       calls.push({ kind: 'query', sql, args, inTransaction });
       if (sql.startsWith('INSERT INTO learner_profile')) {
@@ -84,6 +110,11 @@ function createFakeDatabase({ failCompletionUpdate = false } = {}) {
       if (sql.startsWith('UPDATE learner_profile SET onboarding_completed = 1')) {
         if (failCompletionUpdate) throw new Error('simulated storage failure');
         if (state) state.onboarding_completed = 1;
+        return;
+      }
+      if (sql.startsWith('INSERT INTO local_learner_session')) {
+        if (failSessionActivation) throw new Error('simulated session activation failure');
+        if (state) state.session_active = 1;
         return;
       }
       throw new Error(`Unexpected SQL: ${sql}`);
@@ -120,8 +151,9 @@ test('completeOnboarding writes answers and completion marker in one transaction
   assert.equal(connectionRequests, 1);
   assert.equal(database.getState().goal, 'everyday');
   assert.equal(database.getState().onboarding_completed, 1);
-  assert.deepEqual(database.getCalls().map((call) => call.kind), ['begin', 'query', 'query', 'commit']);
-  assert.equal(database.getCalls().filter((call) => call.kind === 'query').every((call) => call.inTransaction), true);
+  assert.equal(database.getState().session_active, 1);
+  assert.deepEqual(database.getCalls().map((call) => call.kind), ['begin', 'query', 'query', 'read', 'query', 'commit']);
+  assert.equal(database.getCalls().filter((call) => call.kind === 'query' || call.kind === 'read').every((call) => call.inTransaction), true);
 });
 
 test('completion marker failure rolls back the onboarding draft upsert', async () => {
@@ -132,6 +164,20 @@ test('completion marker failure rolls back the onboarding draft upsert', async (
   await assert.rejects(repository.completeOnboarding(completeDraft), /simulated storage failure/);
   assert.equal(database.getState(), null);
   assert.deepEqual(database.getCalls().map((call) => call.kind), ['begin', 'query', 'query', 'rollback']);
+});
+
+test('session activation failure rolls back the completed profile and marker together', async () => {
+  const database = createFakeDatabase({ failSessionActivation: true });
+  const createRepository = loadRepository(async () => database);
+  const repository = createRepository(async () => database);
+
+  await assert.rejects(repository.completeOnboarding(completeDraft), /simulated session activation failure/);
+  assert.equal(database.getState(), null);
+  assert.deepEqual(database.getCalls().map((call) => call.kind), ['begin', 'query', 'query', 'read', 'query', 'rollback']);
+  assert.equal(
+    database.getCalls().filter((call) => call.kind === 'query' || call.kind === 'read').every((call) => call.inTransaction),
+    true,
+  );
 });
 
 test('standalone draft save remains a single upsert without completion', async () => {
