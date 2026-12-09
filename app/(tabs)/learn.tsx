@@ -10,9 +10,10 @@ import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
+import { LanguageWorldCard } from '@/components/LanguageWorldCard';
 import { getDailyPracticeMinutes } from '@/application/learnerProfile';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
-import { getTodayLearningPreview } from '@/application/learningPreview';
+import { getLanguageWorldPreview, getTodayLearningPreview } from '@/application/learningPreview';
 import { getResumableLessonPreview } from '@/application/lessonAttempt';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
@@ -25,6 +26,7 @@ export default function LearnScreen() {
   const resumable = useAsyncResource(loadResumableLesson);
   const dailyMinutes = state.status === 'success' ? state.value : 10;
   const snapshot = getTodayLearningPreview(dailyMinutes);
+  const languageWorld = getLanguageWorldPreview();
   const resumableLesson = resumable.state.status === 'success' ? resumable.state.value : null;
 
   if (state.status === 'error') {
@@ -127,6 +129,11 @@ export default function LearnScreen() {
         />
         <AppText variant="caption" muted>{snapshot.note}</AppText>
       </GlassCard>
+
+      <LanguageWorldCard
+        world={languageWorld}
+        onStartMission={(lessonId) => router.push(`/lesson/${lessonId}`)}
+      />
 
       <View style={styles.section}>
         <SectionHeader

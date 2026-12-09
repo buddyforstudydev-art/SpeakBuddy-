@@ -72,6 +72,61 @@ export default function LessonDetailScreen() {
 
       <View style={styles.section}>
         <SectionHeader
+          title="Language inside this mission"
+          description="Learn the words and pattern, notice useful phrases, then use them in your speaking task."
+        />
+        <GlassCard variant="soft" style={styles.languageFocusCard}>
+          <View style={styles.focusBlock}>
+            <AppText variant="caption" muted>VOCABULARY IN CONTEXT</AppText>
+            {lesson.languageFocus.vocabulary.map((item) => (
+              <View key={item.term} style={styles.vocabularyRow}>
+                <View style={styles.vocabularyCopy}>
+                  <AppText variant="bodyLarge" style={{ fontWeight: '700' }}>{item.term}</AppText>
+                  <AppText variant="caption" muted>{item.meaning}</AppText>
+                </View>
+                <View style={styles.exampleCopy}>
+                  <AppText variant="bodySmall">{item.example}</AppText>
+                </View>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.focusBlock}>
+            <AppText variant="caption" muted>GRAMMAR IN USE</AppText>
+            <AppText variant="h3">{lesson.languageFocus.grammar.pattern}</AppText>
+            <AppText variant="bodySmall" muted>{lesson.languageFocus.grammar.explanation}</AppText>
+            {lesson.languageFocus.grammar.examples.map((example) => (
+              <View key={example} style={[styles.examplePhrase, { backgroundColor: colors.glassStrong }]}>
+                <AppText variant="bodySmall">{example}</AppText>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.focusBlock}>
+            <AppText variant="caption" muted>USEFUL PHRASES</AppText>
+            {lesson.languageFocus.usefulPhrases.map((item) => (
+              <View key={item.phrase} style={styles.phraseRow}>
+                <AppText variant="bodyLarge" style={{ fontWeight: '700' }}>{item.phrase}</AppText>
+                <AppText variant="caption" muted>{item.purpose}</AppText>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.speakingMission}>
+            <Ionicons name="mic-outline" size={19} color={colors.violet} />
+            <View style={styles.speakingMissionCopy}>
+              <AppText variant="caption" muted>SPEAKING MISSION</AppText>
+              <AppText variant="bodyLarge">{lesson.languageFocus.speakingChallenge.prompt}</AppText>
+              <AppText variant="caption" muted>
+                Sentence starters: {lesson.languageFocus.speakingChallenge.sentenceStarters.join('  ·  ')}
+              </AppText>
+            </View>
+          </View>
+        </GlassCard>
+      </View>
+
+      <View style={styles.section}>
+        <SectionHeader
           title="Your sample lesson"
           description="Six activity patterns, presented as a text-only preview."
         />
@@ -112,6 +167,15 @@ const styles = StyleSheet.create({
   skillBlock: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   skillCopy: { flex: 1, gap: 2 },
   section: { gap: spacing.md },
+  languageFocusCard: { gap: spacing.section },
+  focusBlock: { gap: spacing.sm },
+  vocabularyRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: 'rgba(127,127,127,0.24)', paddingVertical: spacing.xs },
+  vocabularyCopy: { flex: 1, minWidth: 112, gap: 2 },
+  exampleCopy: { flex: 1, minWidth: 132, borderRadius: radius.sm, padding: spacing.sm, backgroundColor: 'rgba(127,127,127,0.08)' },
+  examplePhrase: { borderRadius: radius.sm, padding: spacing.sm },
+  phraseRow: { gap: 2, paddingVertical: spacing.xs },
+  speakingMission: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md, borderRadius: radius.md, padding: spacing.md, backgroundColor: 'rgba(127,127,127,0.08)' },
+  speakingMissionCopy: { flex: 1, gap: spacing.xs },
   activityRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xs },
   activityNumber: { width: 34, height: 34, borderRadius: radius.md, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   activityCopy: { flex: 1, gap: 2 },

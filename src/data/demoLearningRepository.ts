@@ -19,6 +19,51 @@ export type DemoActivity = {
   sampleResponse?: string;
 };
 
+export type DemoLanguageFocus = {
+  vocabulary: {
+    term: string;
+    meaning: string;
+    example: string;
+  }[];
+  grammar: {
+    pattern: string;
+    explanation: string;
+    examples: string[];
+  };
+  usefulPhrases: {
+    phrase: string;
+    purpose: string;
+  }[];
+  speakingChallenge: {
+    prompt: string;
+    sentenceStarters: string[];
+  };
+};
+
+export type DemoLanguageMission = {
+  id: string;
+  title: string;
+  objective: string;
+  availability: 'preview-available' | 'planned-not-authored';
+  lessonId?: string;
+};
+
+export type DemoLanguageWorldPreview = {
+  id: string;
+  number: number;
+  title: string;
+  subtitle: string;
+  levelLabel: string;
+  outcome: string;
+  focusAreas: {
+    id: 'vocabulary' | 'grammar' | 'phrases' | 'speaking';
+    label: string;
+    summary: string;
+  }[];
+  missions: DemoLanguageMission[];
+  note: string;
+};
+
 export type DemoLesson = {
   id: string;
   title: string;
@@ -26,6 +71,7 @@ export type DemoLesson = {
   skill: string;
   durationMinutes: number;
   recommendationReason: string;
+  languageFocus: DemoLanguageFocus;
   activities: DemoActivity[];
   demoOnly: true;
 };
@@ -58,6 +104,18 @@ function cloneActivity(activity: DemoActivity): DemoActivity {
 function cloneLesson(lesson: DemoLesson): DemoLesson {
   return {
     ...lesson,
+    languageFocus: {
+      vocabulary: lesson.languageFocus.vocabulary.map((item) => ({ ...item })),
+      grammar: {
+        ...lesson.languageFocus.grammar,
+        examples: [...lesson.languageFocus.grammar.examples],
+      },
+      usefulPhrases: lesson.languageFocus.usefulPhrases.map((item) => ({ ...item })),
+      speakingChallenge: {
+        ...lesson.languageFocus.speakingChallenge,
+        sentenceStarters: [...lesson.languageFocus.speakingChallenge.sentenceStarters],
+      },
+    },
     activities: lesson.activities.map(cloneActivity),
   };
 }
@@ -80,6 +138,27 @@ const introLesson: DemoLesson = {
   skill: 'Speaking foundations',
   durationMinutes: 6,
   recommendationReason: 'A short introduction is a useful first step for everyday conversations.',
+  languageFocus: {
+    vocabulary: [
+      { term: 'name', meaning: 'the word people use to identify you', example: 'My name is Asha.' },
+      { term: 'from', meaning: 'used to say where you come from', example: 'I am from Pune.' },
+      { term: 'study', meaning: 'to learn a subject', example: 'I study English.' },
+      { term: 'enjoy', meaning: 'to like doing something', example: 'I enjoy reading.' },
+    ],
+    grammar: {
+      pattern: 'Use “My name is…” and “I am from…”',
+      explanation: 'Use “is” after “my name” and “am” after “I” to introduce your name and where you come from.',
+      examples: ['My name is Asha.', 'I am from Pune.'],
+    },
+    usefulPhrases: [
+      { phrase: 'Nice to meet you.', purpose: 'A friendly response when you meet someone.' },
+      { phrase: 'What should I call you?', purpose: 'A polite way to ask someone’s name.' },
+    ],
+    speakingChallenge: {
+      prompt: 'Introduce yourself and share where you are from and one thing you enjoy.',
+      sentenceStarters: ['My name is…', 'I am from…', 'I enjoy…'],
+    },
+  },
   demoOnly: true,
   activities: [
     {
@@ -207,6 +286,43 @@ const learningPath: DemoWeek[] = [
   },
 ];
 
+const everydayEnglishWorldPreview: DemoLanguageWorldPreview = {
+  id: 'everyday-english',
+  number: 1,
+  title: 'Everyday English',
+  subtitle: 'Build confidence for your first real-life conversations.',
+  levelLabel: 'A1-TARGETED DESIGN PREVIEW',
+  outcome: 'Introduce yourself, say where you are from, and share one thing you enjoy.',
+  focusAreas: [
+    { id: 'vocabulary', label: 'Useful words', summary: 'name · from · study · enjoy' },
+    { id: 'grammar', label: 'Grammar in context', summary: '“My name is…” · “I am from…”' },
+    { id: 'phrases', label: 'Natural phrases', summary: '“Nice to meet you.”' },
+    { id: 'speaking', label: 'Speaking mission', summary: 'Give a short self-introduction.' },
+  ],
+  missions: [
+    {
+      id: 'meet-someone-new',
+      title: 'Meet someone new',
+      objective: 'Introduce yourself and share one personal detail.',
+      availability: 'preview-available',
+      lessonId: introLesson.id,
+    },
+    {
+      id: 'keep-the-conversation-going',
+      title: 'Keep the conversation going',
+      objective: 'Ask and answer a simple follow-up question.',
+      availability: 'planned-not-authored',
+    },
+    {
+      id: 'share-what-you-enjoy',
+      title: 'Share what you enjoy',
+      objective: 'Talk about one activity or interest.',
+      availability: 'planned-not-authored',
+    },
+  ],
+  note: 'This is a design and content preview, not an approved CEFR curriculum, an assessed learner level, or evidence of vocabulary mastery.',
+};
+
 export type DemoTodaySnapshot = {
   label: 'DEMO PREVIEW';
   dailyGoalMinutes: number;
@@ -242,6 +358,14 @@ export function getDemoPlanOverview(): {
     durationWeeks: 4,
     note: 'This is a fixed demonstration outline, not a personalized plan or proficiency estimate.',
     weeks: learningPath.map(cloneWeek),
+  };
+}
+
+export function getDemoLanguageWorldPreview(): DemoLanguageWorldPreview {
+  return {
+    ...everydayEnglishWorldPreview,
+    focusAreas: everydayEnglishWorldPreview.focusAreas.map((item) => ({ ...item })),
+    missions: everydayEnglishWorldPreview.missions.map((mission) => ({ ...mission })),
   };
 }
 

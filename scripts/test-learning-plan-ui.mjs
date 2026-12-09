@@ -12,6 +12,9 @@ const plan = read('../app/plan.tsx');
 const weekly = read('../app/weekly-review.tsx');
 const root = read('../app/_layout.tsx');
 const routes = read('./test-route-registry.mjs');
+const languageWorld = read('../src/data/demoLearningRepository.ts');
+const languageWorldCard = read('../src/components/LanguageWorldCard.tsx');
+const lessonDetail = read('../app/lesson/[lessonId].tsx');
 
 test('Today exposes the saved daily goal, resumable lesson, sample recommendation and weekly review', () => {
   assert.match(learn, /getDailyPracticeMinutes/);
@@ -65,4 +68,36 @@ test('plan and weekly review remain local-first and do not call remote services'
   assert.doesNotMatch(weekly, /fetch\s*\(|axios|WebSocket|http:\/\//);
   assert.doesNotMatch(plan, /fetch\s*\(|axios|WebSocket|http:\/\//);
   assert.doesNotMatch(pathScreen, /fetch\s*\(|axios|WebSocket|http:\/\//);
+});
+
+
+test('Language Worlds connects vocabulary, grammar, phrases and speaking in one A1-targeted preview', () => {
+  assert.match(learn, /getLanguageWorldPreview/);
+  assert.match(learn, /<LanguageWorldCard/);
+  assert.match(learn, /onStartMission=\{\(lessonId\) => router\.push/);
+  assert.match(languageWorld, /title: 'Everyday English'/);
+  assert.match(languageWorld, /levelLabel: 'A1-TARGETED DESIGN PREVIEW'/);
+  assert.match(languageWorld, /availability: 'preview-available'/);
+  assert.match(languageWorld, /availability: 'planned-not-authored'/);
+  assert.match(languageWorld, /'name'/);
+  assert.match(languageWorld, /'from'/);
+  assert.match(languageWorld, /pattern: 'Use/);
+  assert.match(languageWorld, /usefulPhrases:/);
+  assert.match(languageWorld, /speakingChallenge:/);
+  assert.match(languageWorldCard, /FOUR PARTS OF EVERY MISSION/);
+  assert.match(languageWorldCard, /MISSION PATH/);
+  assert.match(languageWorldCard, /SAMPLE PREVIEW AVAILABLE/);
+  assert.match(languageWorldCard, /world\.note/);
+  assert.match(lessonDetail, /VOCABULARY IN CONTEXT/);
+  assert.match(lessonDetail, /GRAMMAR IN USE/);
+  assert.match(lessonDetail, /USEFUL PHRASES/);
+  assert.match(lessonDetail, /SPEAKING MISSION/);
+  assert.match(lessonDetail, /languageFocus\.speakingChallenge/);
+});
+
+test('Language Worlds preview does not claim placement, vocabulary mastery or saved mission progress', () => {
+  assert.match(languageWorld, /not an approved CEFR curriculum, an assessed learner level, or evidence of vocabulary mastery/);
+  assert.match(languageWorldCard, /A1-TARGETED DESIGN PREVIEW/);
+  assert.doesNotMatch(languageWorldCard, /XP|mastery percentage|CEFR placement/);
+  assert.match(lessonDetail, /No microphone, audio playback, speech scoring or AI responses are connected/);
 });
