@@ -153,7 +153,7 @@ test('migration failure closes the handle and clears the rejected initialization
 
 test('unsupported and invalid schema versions close once and retain the schema error if close fails', async () => {
   for (const fixture of [
-    { version: 6, message: 'DATABASE_SCHEMA_VERSION_UNSUPPORTED' },
+    { version: 7, message: 'DATABASE_SCHEMA_VERSION_UNSUPPORTED' },
     { version: -1, message: 'DATABASE_SCHEMA_VERSION_INVALID' },
   ]) {
     const closeError = new Error('close failed');
