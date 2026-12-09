@@ -50,6 +50,12 @@ jobs:
           # Continue to test the resulting candidate even when advisories remain.
           # No --force flag is used and the candidate is never committed automatically.
 
+      - name: Deduplicate compatible packages without changing declared ranges
+        shell: bash
+        run: |
+          npm dedupe --no-fund
+          npm ls react-native --all > artifacts/dependency-remediation/react-native-tree.txt
+
       - name: Record candidate manifest and lockfile diff
         if: always()
         run: |
