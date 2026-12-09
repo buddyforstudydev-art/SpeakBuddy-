@@ -15,6 +15,7 @@ export const colors = {
     success: '#3DDC97',
     warning: '#FFB547',
     error: '#FF6B7A',
+    dangerText: '#0A0C12',
     info: '#5BB8FF',
   },
   light: {
@@ -33,6 +34,7 @@ export const colors = {
     success: '#0F6B41',
     warning: '#8A5300',
     error: '#B42335',
+    dangerText: '#FFFFFF',
     info: '#1A68A9',
   },
 } as const;

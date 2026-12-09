@@ -94,3 +94,25 @@ test('primary button label contrast meets WCAG AA in both themes', () => {
     );
   }
 });
+
+
+test('danger action label contrast meets WCAG AA in both themes', () => {
+  for (const [themeName, theme] of Object.entries(colors)) {
+    const ratio = contrastRatio(theme.dangerText, theme.error);
+    assert.ok(
+      meetsWcagAaTextContrast(theme.dangerText, theme.error),
+      themeName + ' danger button label is ' + ratio.toFixed(2) + ':1; expected at least 4.5:1',
+    );
+  }
+});
+
+test('keyboard focus ring meets non-text contrast in both themes', () => {
+  const focusRings = { dark: '#5BB8FF', light: '#1A68A9' };
+  for (const [themeName, theme] of Object.entries(colors)) {
+    const ratio = contrastRatio(focusRings[themeName], theme.background);
+    assert.ok(
+      ratio >= 3,
+      themeName + ' focus ring is ' + ratio.toFixed(2) + ':1; expected at least 3:1',
+    );
+  }
+});

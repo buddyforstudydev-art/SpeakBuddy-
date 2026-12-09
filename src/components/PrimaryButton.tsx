@@ -43,7 +43,7 @@ export function PrimaryButton({
     danger: {
       backgroundColor: colors.error,
       borderColor: 'transparent',
-      textColor: '#FFFFFF',
+      textColor: colors.dangerText,
     },
     ghost: {
       backgroundColor: 'transparent',
