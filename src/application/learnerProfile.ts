@@ -8,6 +8,7 @@ import {
 } from '@/data/learnerProfileRepository';
 import { presentLearnerProfile } from './profilePresentation';
 import type { LearnerProfileState } from '@/data/learnerProfileRepository';
+import { resumeLocalLearnerSession } from '@/application/localLearnerSession';
 
 export type { LearnerProfileState };
 
@@ -23,8 +24,10 @@ export function saveOnboardingDraft(draft: Parameters<typeof saveDraft>[0]): Pro
   return saveDraft(draft);
 }
 
-export function completeOnboarding(draft: Parameters<typeof finishOnboarding>[0]): Promise<void> {
-  return finishOnboarding(draft);
+export async function completeOnboarding(draft: Parameters<typeof finishOnboarding>[0]): Promise<void> {
+  await finishOnboarding(draft);
+  const resumed = await resumeLocalLearnerSession();
+  if (!resumed) throw new Error('The completed local learner profile could not start its session.');
 }
 
 export function updateLearnerPreferences(draft: Parameters<typeof saveLearnerPreferences>[0]): Promise<void> {
