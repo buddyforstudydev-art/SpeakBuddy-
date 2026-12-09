@@ -91,7 +91,9 @@ assert.match(wordsTab, /Explore Language Worlds/);
 assert.match(wordsTab, /Open Grammar in Use in context/);
 
 const practiceTab = read('app/(tabs)/practice.tsx');
-assert.match(practiceTab, /\/language\/mission\/meet-someone-new\/grammar/);
+assert.match(practiceTab, /router\.push\('\/practice\/grammar'\)/);
+const legacyGrammarRoute = read('app/practice/grammar.tsx');
+assert.match(legacyGrammarRoute, /\/language\/mission\/meet-someone-new\/grammar/);
 
 const wordDetail = read('app/word/[wordId].tsx');
 assert.match(wordDetail, /See the grammar pattern using this word/);
