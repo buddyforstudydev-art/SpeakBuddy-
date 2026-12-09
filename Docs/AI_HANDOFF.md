@@ -1,10 +1,53 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-08 (latest source checkpoint: 09713526cd1b7786720cd3a5c4a8336ac8b9385e)
+Updated: 2026-12-09 (backend continuation checkpoint: 01e222c93c5d826347c70385c748a25fc15a2e63)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
 
-## CURRENT HANDOFF — 8 December 2026
+## CURRENT HANDOFF — 9 December 2026
+
+**Repository:** `buddyforstudydev-art/SpeakBuddy-`  
+**Active branch:** `feat/android-frontend-foundation`  
+**Code checkpoint:** `01e222c93c5d826347c70385c748a25fc15a2e63`  
+**Frontend programme:** 10/10 complete for automated CI acceptance  
+**Backend programme:** 11/50 (22%); independent backend engineering is active by explicit product-owner direction
+
+### Current execution decision
+
+The frontend programme has reached 10/10 automated CI acceptance workstreams. The authoritative closeout is `Docs/FRONTEND_ACCEPTANCE_REPORT.md`; its verified app-source checkpoint is `74501a4ce7981d2ed0981586764b9dd541a2d2db`, with Android workflow 48240235577 (80/80), browser workflow 48240235576 (12/12) and backend regression workflow 48240235603 (11/11) successful. Physical-device acceptance is still open and must not be inferred from CI.
+
+The product owner has confirmed that a qualified curriculum/English editorial reviewer is not yet available and has directed development to continue on independent backend engineering without production content approval. This supersedes historical frontend-first instructions below that say backend implementation is paused. It does **not** waive product, curriculum, language, assessment, legal/licensing, security or device gates.
+
+### Current backend state
+
+- The 50-task backend tracker remains **11/50 (22%)**. An independent Runtime Lab hardening increment does not alter this count.
+- Task 10 — canonical content schema/editorial lifecycle approval — remains **BLOCKED** pending qualified curriculum/English editorial sign-off (review packet R1–R8). Do not implement a canonical production content schema, importer, publisher or content curriculum against that gate.
+- Task 02 — Android SQLite persistence/process-restart acceptance — remains **DEFERRED** for emulator/physical-device evidence.
+- Production assessment, placement, adaptive plans, Core-3000 corpus, speech models, tutor LLM, TTS, pronunciation scoring, pack release and production content import remain gated by their documented dependencies and rights approvals.
+- Preserve the local-first boundary: SQLite remains the learner-data source of truth; no learner REST/GraphQL API, cloud learner DB, remote auth/sync, server-side AI, audio upload or transcript storage is introduced.
+
+### Active independent increment — AI Runtime Lab URL hardening
+
+Commit `01e222c93c5d826347c70385c748a25fc15a2e63` (`fix(runtime-lab): reject credential-bearing manifest URLs`) updates the isolated `tools/ai-runtime-lab`:
+
+- Artifact-download and licence-reference URLs using HTTPS are rejected when they include embedded username/password credentials.
+- The shared readiness gate therefore rejects the manifest before the UI exposes an install action.
+- Signed HTTPS query parameters remain supported.
+- Regression coverage checks both validator rejection and install-readiness blocking.
+- The lab remains isolated from production learner data and production inference. No model artifact, source origin, licence or redistribution approval is introduced.
+
+**Verification:** AI Runtime Lab workflow [48254945034](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48254945034) is validating code checkpoint `01e222c93c5d826347c70385c748a25fc15a2e63`. At this handoff update, Node tests, TypeScript, Expo Doctor, Android SDK setup, native-module autolinking and Expo Prebuild have passed; Gradle debug APK assembly is in progress. Keep the increment **IMPLEMENTED — NOT VERIFIED** until the workflow completes successfully. Even a successful APK build does not close device-only downloader, hashing, restart, memory, thermal or performance acceptance.
+
+### Next actions
+
+1. Confirm the complete result of AI Runtime Lab workflow 48254945034; update the implementation status with the exact run evidence.
+2. Continue only with self-contained Runtime Lab/backend hardening that does not require approved curriculum, assessment policy, distributable model artifacts or production learner integration.
+3. Inspect source, dependency gates and tests before each change. Preserve the closed manifest/rights gates and keep the lab isolated.
+4. Keep the 50-task backend counter and all physical-device/legal/editorial gates unchanged unless their explicit acceptance evidence is obtained.
+
+---
+
+## HISTORICAL HANDOFF — 8 December 2026 (superseded by the 9 December checkpoint below)
 
 **Repository:** `buddyforstudydev-art/SpeakBuddy-`  
 **Active branch:** `feat/android-frontend-foundation`  
