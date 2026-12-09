@@ -102,3 +102,14 @@ test('Language Worlds preview does not claim placement, vocabulary mastery or sa
   assert.doesNotMatch(languageWorldCard, /XP|mastery percentage|CEFR placement/);
   assert.match(lessonDetail, /No microphone, audio playback, speech scoring or AI responses are connected/);
 });
+
+
+test('Learn and Path give the primary learning action and four-week journey a clear visual focal point', () => {
+  assert.match(learn, /heroTextColor/);
+  assert.match(learn, /backgroundColor: colors\.violet, borderColor: colors\.violet/);
+  assert.match(learn, /TODAY&apos;S SAMPLE STEP/);
+  assert.match(pathScreen, /YOUR FOUR-WEEK STARTER JOURNEY/);
+  assert.match(pathScreen, /Four weeks\. One small step at a time\./);
+  assert.match(pathScreen, /pathHeroWeeks/);
+  assert.match(pathScreen, /WEEK \{item\.number\}/);
+});

@@ -19,7 +19,9 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 export default function LearnScreen() {
-  const { colors } = useSpeakBuddyTheme();
+  const { colors, mode } = useSpeakBuddyTheme();
+  const heroTextColor = mode === 'light' ? '#FFFFFF' : '#0A0C12';
+  const heroMutedColor = mode === 'light' ? '#F3F0FF' : '#19142F';
   const loadDailyMinutes = useCallback(() => getDailyPracticeMinutes(10), []);
   const { state, retry } = useAsyncResource(loadDailyMinutes);
   const loadResumableLesson = useCallback(() => getResumableLessonPreview(), []);
@@ -97,28 +99,31 @@ export default function LearnScreen() {
         />
       ) : null}
 
-      <GlassCard variant="raised" style={styles.nextCard}>
+      <GlassCard
+        variant="raised"
+        style={{ ...styles.nextCard, backgroundColor: colors.violet, borderColor: colors.violet }}
+      >
         <View style={styles.cardTopline}>
           <View style={[styles.sampleBadge, { backgroundColor: colors.glassStrong }]}>
-            <Ionicons name="sparkles-outline" size={15} color={colors.violet} />
-            <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>
+            <Ionicons name="sparkles-outline" size={15} color={heroTextColor} />
+            <AppText variant="caption" style={{ color: heroTextColor, fontWeight: '700' }}>
               TODAY&apos;S SAMPLE STEP
             </AppText>
           </View>
-          <AppText variant="caption" muted>6 ACTIVITY PREVIEWS</AppText>
+          <AppText variant="caption" style={{ color: heroTextColor, fontWeight: '700' }}>6 ACTIVITY PREVIEWS</AppText>
         </View>
 
-        <AppText variant="h2">{snapshot.suggestedLesson.title}</AppText>
-        <AppText muted>{snapshot.suggestedLesson.recommendationReason}</AppText>
+        <AppText variant="h2" style={{ color: heroTextColor }}>{snapshot.suggestedLesson.title}</AppText>
+        <AppText style={{ color: heroMutedColor }}>{snapshot.suggestedLesson.recommendationReason}</AppText>
 
         <View style={styles.metaRow}>
           <View style={[styles.metaPill, { backgroundColor: colors.glassStrong }]}>
-            <Ionicons name="time-outline" size={16} color={colors.secondary} />
-            <AppText variant="bodySmall">{snapshot.suggestedLesson.durationMinutes} min</AppText>
+            <Ionicons name="time-outline" size={16} color={heroTextColor} />
+            <AppText variant="bodySmall" style={{ color: heroTextColor }}>{snapshot.suggestedLesson.durationMinutes} min</AppText>
           </View>
           <View style={[styles.metaPill, { backgroundColor: colors.glassStrong }]}>
-            <Ionicons name="chatbubble-ellipses-outline" size={16} color={colors.secondary} />
-            <AppText variant="bodySmall">Sample lesson</AppText>
+            <Ionicons name="chatbubble-ellipses-outline" size={16} color={heroTextColor} />
+            <AppText variant="bodySmall" style={{ color: heroTextColor }}>Sample lesson</AppText>
           </View>
         </View>
 
@@ -127,7 +132,7 @@ export default function LearnScreen() {
           label="Open sample lesson"
           onPress={() => router.push('/lesson/intro-basics')}
         />
-        <AppText variant="caption" muted>{snapshot.note}</AppText>
+        <AppText variant="caption" style={{ color: heroMutedColor }}>{snapshot.note}</AppText>
       </GlassCard>
 
       <LanguageWorldCard

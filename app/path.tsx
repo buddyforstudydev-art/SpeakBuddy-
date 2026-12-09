@@ -14,7 +14,9 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
 export default function LearningPathScreen() {
-  const { colors } = useSpeakBuddyTheme();
+  const { colors, mode } = useSpeakBuddyTheme();
+  const heroTextColor = mode === 'light' ? '#FFFFFF' : '#0A0C12';
+  const heroMutedColor = mode === 'light' ? '#F3F0FF' : '#19142F';
   const weeks = getLearningPathPreview();
   const [selectedWeek, setSelectedWeek] = useState(1);
   const week = weeks.find((item) => item.number === selectedWeek) ?? weeks[0];
@@ -27,6 +29,36 @@ export default function LearningPathScreen() {
         title="Build confidence step by step."
         description="Explore the four-week starter outline. A personalized plan will use reviewed curriculum and valid learning evidence when those services are available."
       />
+
+      <GlassCard
+        variant="raised"
+        style={{ ...styles.pathHero, backgroundColor: colors.violet, borderColor: colors.violet }}
+      >
+        <View style={styles.pathHeroTop}>
+          <View style={styles.pathHeroCopy}>
+            <AppText variant="caption" style={{ color: heroTextColor, fontWeight: '700' }}>YOUR FOUR-WEEK STARTER JOURNEY</AppText>
+            <AppText variant="h2" style={{ color: heroTextColor }}>Four weeks. One small step at a time.</AppText>
+            <AppText variant="bodySmall" style={{ color: heroMutedColor }}>
+              A visual outline for building everyday conversation confidence. This is a sample, not an assessed personal plan.
+            </AppText>
+          </View>
+          <View style={[styles.pathHeroIcon, { backgroundColor: colors.goldSurface }]}>
+            <Ionicons name="map-outline" size={29} color={colors.onAccent} />
+          </View>
+        </View>
+        <View style={styles.pathHeroWeeks}>
+          {weeks.map((item) => (
+            <View key={item.number} style={styles.pathHeroWeek}>
+              <View style={[styles.pathHeroWeekNumber, { backgroundColor: colors.goldSurface }]}>
+                <AppText variant="caption" style={{ color: colors.onAccent, fontWeight: '800' }}>
+                  {String(item.number).padStart(2, '0')}
+                </AppText>
+              </View>
+              <AppText variant="caption" style={{ color: heroTextColor, fontWeight: '700' }}>WEEK {item.number}</AppText>
+            </View>
+          ))}
+        </View>
+      </GlassCard>
 
       <StatePanel
         state="notice"
@@ -145,6 +177,13 @@ export default function LearningPathScreen() {
 }
 
 const styles = StyleSheet.create({
+  pathHero: { gap: spacing.lg, padding: spacing.xl },
+  pathHeroTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  pathHeroCopy: { flex: 1, gap: spacing.sm },
+  pathHeroIcon: { width: 60, height: 60, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
+  pathHeroWeeks: { flexDirection: 'row', justifyContent: 'space-between', gap: spacing.sm },
+  pathHeroWeek: { flex: 1, alignItems: 'center', gap: spacing.xs },
+  pathHeroWeekNumber: { width: 38, height: 38, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center' },
   weekPicker: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   weekTab: { flexGrow: 1, flexBasis: '44%', minWidth: 132, borderWidth: 1, borderRadius: radius.md, padding: spacing.md, gap: spacing.xs },
   weekCard: { gap: spacing.section },
