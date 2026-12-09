@@ -110,8 +110,10 @@ export function resolveLearnerRouteAccess(
   profile: Pick<LearnerProfileState, 'onboardingCompleted' | 'diagnosticStatus'> | null,
   pathname: string,
   privacyNoticeSeen = false,
+  sessionActive = true,
 ): LearnerRouteAccessDecision {
   if (publicPaths.has(pathname)) return { kind: 'allow' };
+  if (profile && !sessionActive) return { kind: 'redirect', destination: '/welcome' };
 
   if (pathname === '/onboarding') {
     if (profile?.onboardingCompleted) {
