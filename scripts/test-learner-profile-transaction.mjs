@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { test } from 'node:test';
@@ -13,7 +14,7 @@ const completeDraft = {
   speakingComfort: 'simple_sentences',
 };
 
-function loadRepository(getDatabaseConnection) {
+function loadRepository(getDatabaseConnection, sessionRepositoryOverride = null) {
   const source = readFileSync(new URL('../src/data/learnerProfileRepository.ts', import.meta.url), 'utf8');
   const compiled = ts.transpileModule(source, {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
@@ -56,7 +57,7 @@ function loadRepository(getDatabaseConnection) {
       };
     }
     if (specifier === './localLearnerSessionRepository') {
-      return {
+      return sessionRepositoryOverride ?? {
         activateLocalLearnerSessionInTransaction: async (database, now) => {
           const existing = await database.getFirstAsync(
             'SELECT is_active FROM local_learner_session WHERE session_id = 1;',
@@ -219,4 +220,144 @@ test('saving a later draft does not clear an existing completion marker', async 
   assert.equal(database.getState().onboarding_completed, 1);
   assert.equal(database.getState().daily_minutes, 15);
   assert.deepEqual(database.getCalls().map((call) => call.kind), ['query']);
+});
+
+
+function compileActualSessionRepository(database) {
+  const source = readFileSync(
+    new URL('../src/data/localLearnerSessionRepository.ts', import.meta.url),
+    'utf8',
+  );
+  const compiled = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  });
+  const module = { exports: {} };
+  runInNewContext(compiled.outputText, {
+    exports: module.exports,
+    module,
+    require: (specifier) => {
+      if (specifier === './database') return { getDatabase: async () => database };
+      if (specifier === '../domain/applicationError') {
+        return {
+          createApplicationError: (descriptor) => Object.assign(new Error(descriptor.safeMessageKey), descriptor),
+        };
+      }
+      throw new Error('Unexpected session repository import: ' + specifier);
+    },
+    Object,
+    Error,
+  });
+  return {
+    activateLocalLearnerSessionInTransaction:
+      module.exports.activateLocalLearnerSessionInTransaction,
+  };
+}
+
+function createRealSqliteDatabase() {
+  const sqlite = new DatabaseSync(':memory:');
+  sqlite.exec(`
+    PRAGMA foreign_keys = ON;
+    CREATE TABLE learner_profile (
+      learner_id INTEGER PRIMARY KEY NOT NULL CHECK (learner_id = 1),
+      goal TEXT,
+      goal_detail TEXT,
+      deadline TEXT,
+      daily_minutes INTEGER CHECK (daily_minutes IS NULL OR daily_minutes IN (5, 10, 15, 20, 30)),
+      native_language_code TEXT,
+      native_language_name TEXT,
+      speaking_comfort TEXT,
+      onboarding_completed INTEGER NOT NULL DEFAULT 0 CHECK (onboarding_completed IN (0, 1)),
+      onboarding_completed_at TEXT,
+      diagnostic_status TEXT NOT NULL DEFAULT 'not_started' CHECK (diagnostic_status IN ('not_started', 'deferred')),
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
+    CREATE TABLE local_learner_session (
+      session_id INTEGER PRIMARY KEY NOT NULL CHECK (session_id = 1),
+      is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+      updated_at TEXT NOT NULL
+    );
+  `);
+
+  const database = {
+    async getFirstAsync(sql, ...params) {
+      return sqlite.prepare(sql).get(...params) ?? null;
+    },
+    async runAsync(sql, ...params) {
+      const result = sqlite.prepare(sql).run(...params);
+      return { changes: Number(result.changes) };
+    },
+    async withTransactionAsync(operation) {
+      sqlite.exec('BEGIN IMMEDIATE;');
+      try {
+        await operation();
+        sqlite.exec('COMMIT;');
+      } catch (error) {
+        sqlite.exec('ROLLBACK;');
+        throw error;
+      }
+    },
+    readProfile() {
+      return sqlite.prepare('SELECT * FROM learner_profile WHERE learner_id = 1;').get() ?? null;
+    },
+    readSession() {
+      return sqlite.prepare('SELECT * FROM local_learner_session WHERE session_id = 1;').get() ?? null;
+    },
+    close() {
+      sqlite.close();
+    },
+    sqlite,
+  };
+  return database;
+}
+
+test('real SQLite commits the completed profile and active local session as one onboarding transaction', async () => {
+  const database = createRealSqliteDatabase();
+  try {
+    const actualSessionRepository = compileActualSessionRepository(database);
+    const repository = loadRepository(
+      async () => database,
+      actualSessionRepository,
+    )(async () => database);
+
+    await repository.completeOnboarding(completeDraft);
+
+    const savedProfile = database.readProfile();
+    const savedSession = database.readSession();
+    assert.equal(savedProfile.goal, 'everyday');
+    assert.equal(savedProfile.onboarding_completed, 1);
+    assert.equal(savedProfile.onboarding_completed_at !== null, true);
+    assert.equal(savedSession.is_active, 1);
+    assert.equal(savedSession.session_id, 1);
+  } finally {
+    database.close();
+  }
+});
+
+test('real SQLite rolls back the completed learner profile when session activation fails', async () => {
+  const database = createRealSqliteDatabase();
+  try {
+    const actualSessionRepository = compileActualSessionRepository(database);
+    const repository = loadRepository(
+      async () => database,
+      actualSessionRepository,
+    )(async () => database);
+
+    database.sqlite.exec(`
+      CREATE TRIGGER reject_local_session_activation
+      BEFORE INSERT ON local_learner_session
+      BEGIN
+        SELECT RAISE(ABORT, 'synthetic session activation failure');
+      END;
+    `);
+
+    await assert.rejects(
+      repository.completeOnboarding(completeDraft),
+      /synthetic session activation failure/,
+    );
+    assert.equal(database.readProfile(), null);
+    assert.equal(database.readSession(), null);
+  } finally {
+    database.close();
+  }
 });
