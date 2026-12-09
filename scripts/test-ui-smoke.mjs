@@ -393,7 +393,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.getByRole('button', { name: 'Check recalled word', exact: true }).click();
     await page.getByText('You recalled the target word.', { exact: true }).waitFor();
     await page.getByRole('button', { name: 'Next word', exact: true }).click();
-    await page.getByText('Used to show the place or origin where a person comes from.', { exact: true }).waitFor();
+    await page.getByRole('heading', { name: 'Used to show the place or origin where a person comes from.', exact: true }).waitFor();
     await assertNoHorizontalOverflow(page, 'Mission vocabulary retrieval at 390px');
     await assertAccessible(page, 'Mission vocabulary retrieval at 390px');
     await page.screenshot({ path: join(output, 'language-mission-retrieval-390x844.png'), fullPage: true, animations: 'disabled' });
