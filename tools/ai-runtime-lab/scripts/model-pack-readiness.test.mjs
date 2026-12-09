@@ -74,3 +74,31 @@ test('readiness refuses an invalid manifest rather than bypassing validation', (
   assert.equal(readiness.canInstall, false);
   assert.ok(readiness.blockers.includes('The model-pack manifest is invalid.'));
 });
+
+
+test('readiness rejects credential-bearing URLs before exposing an install action', () => {
+  const manifest = structuredClone(MODEL_PACK_MANIFEST);
+  const pack = manifest.packs[0];
+
+  pack.artifact = {
+    modelVersion: '1.0.0',
+    fileName: 'silero-vad.onnx',
+    sizeBytes: 1024,
+    sha256: 'a'.repeat(64),
+    downloadUrl: 'https://model-user:model-secret@example.invalid/silero-vad.onnx',
+  };
+  pack.license = {
+    declaredSpdx: 'MIT',
+    licenseUrl: null,
+    redistributionAllowed: true,
+    reviewStatus: 'approved',
+  };
+
+  const readiness = getModelPackReadiness(pack.id, manifest);
+  assert.equal(readiness.canInstall, false);
+  assert.equal(readiness.artifact, null);
+  assert.ok(readiness.blockers.includes('The model-pack manifest is invalid.'));
+  assert.ok(readiness.blockers.some((item) =>
+    item.includes('artifact.downloadUrl must not contain embedded credentials.'),
+  ));
+});

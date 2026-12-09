@@ -18,6 +18,26 @@ function isNullableString(value) {
   return value === null || isNonEmptyString(value);
 }
 
+function validateHttpsUrl(value, path, errors) {
+  if (!isNonEmptyString(value)) {
+    errors.push(path + ' must be an HTTPS URL or null.');
+    return;
+  }
+
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol !== 'https:') {
+      errors.push(path + ' must use HTTPS.');
+      return;
+    }
+    if (parsed.username !== '' || parsed.password !== '') {
+      errors.push(path + ' must not contain embedded credentials.');
+    }
+  } catch {
+    errors.push(path + ' must be a valid HTTPS URL.');
+  }
+}
+
 function validateArtifact(artifact, path, errors) {
   if (!artifact || typeof artifact !== 'object' || Array.isArray(artifact)) {
     errors.push(path + ' must be an object.');
@@ -56,16 +76,7 @@ function validateArtifact(artifact, path, errors) {
     errors.push(path + '.sha256 must be a 64-character hexadecimal SHA-256 digest or null.');
   }
   if (artifact.downloadUrl !== null) {
-    if (!isNonEmptyString(artifact.downloadUrl)) {
-      errors.push(path + '.downloadUrl must be an HTTPS URL or null.');
-    } else {
-      try {
-        const parsed = new URL(artifact.downloadUrl);
-        if (parsed.protocol !== 'https:') errors.push(path + '.downloadUrl must use HTTPS.');
-      } catch {
-        errors.push(path + '.downloadUrl must be a valid HTTPS URL.');
-      }
-    }
+    validateHttpsUrl(artifact.downloadUrl, path + '.downloadUrl', errors);
   }
 
   const configured = fields.map((field) => artifact[field] !== null);
@@ -91,16 +102,7 @@ function validateLicense(license, path, errors) {
   }
 
   if (license.licenseUrl !== null) {
-    if (!isNonEmptyString(license.licenseUrl)) {
-      errors.push(path + '.licenseUrl must be an HTTPS URL or null.');
-    } else {
-      try {
-        const parsed = new URL(license.licenseUrl);
-        if (parsed.protocol !== 'https:') errors.push(path + '.licenseUrl must use HTTPS.');
-      } catch {
-        errors.push(path + '.licenseUrl must be a valid HTTPS URL.');
-      }
-    }
+    validateHttpsUrl(license.licenseUrl, path + '.licenseUrl', errors);
   }
 
   if (

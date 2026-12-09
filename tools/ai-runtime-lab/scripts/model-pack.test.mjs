@@ -104,3 +104,24 @@ test('a complete artifact and explicitly approved redistribution licence pass va
   const result = validateModelPackManifest(manifest);
   assert.deepEqual(result, { valid: true, errors: [] });
 });
+
+
+test('manifest rejects embedded credentials in artifact and licence URLs', () => {
+  const artifactManifest = structuredClone(MODEL_PACK_MANIFEST);
+  artifactManifest.packs[0].artifact.downloadUrl =
+    'https://model-user:model-secret@example.invalid/model.onnx';
+
+  const artifactResult = validateModelPackManifest(artifactManifest);
+  assert.ok(artifactResult.errors.includes(
+    'packs[0].artifact.downloadUrl must not contain embedded credentials.',
+  ));
+
+  const licenceManifest = structuredClone(MODEL_PACK_MANIFEST);
+  licenceManifest.packs[0].license.licenseUrl =
+    'https://review-user:review-secret@example.invalid/licence';
+
+  const licenceResult = validateModelPackManifest(licenceManifest);
+  assert.ok(licenceResult.errors.includes(
+    'packs[0].license.licenseUrl must not contain embedded credentials.',
+  ));
+});

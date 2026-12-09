@@ -1,6 +1,6 @@
 # AI Runtime Lab — implementation status
 
-Updated: 4 December 2026
+Updated: 9 December 2026
 Location: tools/ai-runtime-lab/
 Branch: feat/android-frontend-foundation
 
@@ -59,3 +59,14 @@ npx expo run:android
 ```
 
 Do not mark runtime behavior as validated until the corresponding device evidence has been recorded. Do not claim that a model downloads or runs until an exact approved artifact has been installed and measured.
+
+## Security hardening increment 7 — manifest URL credential parity
+
+**Status: IMPLEMENTED — NOT VERIFIED (CI pending)**
+
+- Manifest preflight now rejects HTTPS artifact and licence URLs containing embedded username/password credentials.
+- The shared validator is used by the model readiness gate, so invalid URLs are blocked before the UI exposes installation and before the installer is invoked.
+- Query parameters remain supported for signed HTTPS delivery URLs; no artifact source or redistribution approval has been added.
+- The Android native downloader's existing HTTPS/user-info check remains defence in depth.
+- Regression tests cover both validator errors and the shared readiness/install-action gate.
+- This increment does not change the closed artifact/licence readiness gate, production learner app, content schema or model catalogue decisions.

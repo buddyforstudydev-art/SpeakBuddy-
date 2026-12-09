@@ -1,6 +1,16 @@
 # Changelog
 
 All notable project changes are documented here.
+## 9 December 2026 — AI Runtime Lab manifest URL hardening
+
+### Added
+- Manifest validation rejects embedded username/password credentials in artifact download URLs and licence-reference URLs.
+- Regression coverage verifies invalid URLs are blocked by both the manifest validator and the shared model-pack readiness gate before an install action can be offered.
+
+### Boundaries
+- Signed HTTPS query parameters remain supported. No download origin, model artifact, model licence or redistribution permission has been approved.
+- AI Runtime Lab remains isolated from production learner data and the learner application. Android transfer and hash behavior still require device acceptance.
+
 
 ## 5 December 2026 — FE-UX-07 / FE-UX-08 / FE-UX-09 verified closeout
 
