@@ -692,3 +692,15 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327): SUCCESS, 11/11.
 - Added profile reload persistence and explicit privacy-control review/confirmation contract coverage. No app data model or backend feature changed.
 - Frontend counter moves to **9/10**; FE-UX-32 is now active. Backend remains paused at 11/50 (22%). Device-only acceptance remains separate.
+
+## 2026-12-09 — FE-UX-32 accessibility and consistency checkpoint
+
+- Added web dialog keyboard focus management (initial focus, focus trap, Escape dismissal and focus restoration) and extended browser coverage for modal semantics and keyboard behavior.
+- Added explicit `:focus-visible` rings for light and dark themes.
+- Corrected destructive-action text contrast with theme-specific tokens and corrected selected radio-indicator contrast using the theme background token.
+- Extended source-level accessibility and theme-contrast assertions; accepted valid hex and RGBA theme tokens without weakening the color checks.
+- Browser UI/responsive [48228349669](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228349669) passed 12/12; screenshot artifact `16249430683`.
+- Backend regression [48228636013](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228636013) passed 11/11 on commit `939526d545bf5e3e9153dd9957fdb231f4b63728`.
+- Android foundation [48228635979](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228635979) passed 76/76 on the same commit and uploaded APK artifact `16249589104` (59,667,030 bytes; SHA-256 `37339787d13e51ad2a97f9807c70a378aa4bd1bad357dcf190ac45175c3e6f86`).
+- Browser validation was on the immediately preceding app-source checkpoint; the later change corrected only the palette test matcher for valid RGBA tokens.
+- FE-UX-32 remains IN PROGRESS. Frontend completion remains **9/10**; backend remains **11/50 (22%)**, paused. Physical Android device acceptance remains open.

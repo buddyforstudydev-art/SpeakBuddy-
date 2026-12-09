@@ -491,3 +491,34 @@ Frontend completion remains **7/10**; backend remains **11/50 (22%)**, paused.
 ### Deferred device-only acceptance
 
 The debug APK is a CI build artifact, not proof of physical-device release acceptance. Install/cold launch, TalkBack, 200% Android font scale, native keyboard and system Back behavior, Android notification permission/settings round-trip, real local notification delivery, SQLite process-death/restart behavior and device privacy inspection remain open in the Android device acceptance runbook.
+
+## FE-UX-32 — design consistency and accessibility checkpoint — 9 December 2026
+
+**Status: IN PROGRESS.** Frontend programme remains **9/10 workstreams complete**. FE-UX-32 is not closed by this checkpoint.
+
+### Implemented
+
+- Added a web-specific shared dialog implementation with initial focus, Tab/Shift+Tab focus trapping, Escape dismissal and focus restoration.
+- Added a visible `:focus-visible` ring with light/dark theme tokens.
+- Corrected destructive-action label contrast through theme-specific `dangerText` tokens.
+- Corrected the selected radio indicator to use the theme background token and added a non-text contrast assertion.
+- Extended accessibility source contracts and browser journeys to assert modal role/name, keyboard focus loop, visible focus, focus restoration and bottom-sheet keyboard behavior.
+- Preserved existing UI behavior and theme architecture; no backend, learner-data or native service changes were introduced.
+
+### Verification evidence
+
+- Browser UI/responsive [48228349669](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228349669): **SUCCESS, 12/12 steps**, on app-source checkpoint `dfb83b482215f84cf4d5afe7a2b499d23bb406e3`. Screenshot artifact `speakbuddy-web-ui-smoke`, ID `16249430683`, 3,381,669 bytes; expires 16 December 2026; SHA-256 `23d89f9b2c4b11e7d9a9996abd222f02462163450c3381f5e44801d0de6011e6`.
+- Backend regression [48228636013](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228636013): **SUCCESS, 11/11 steps**, on source commit `939526d545bf5e3e9153dd9957fdb231f4b63728`.
+- Android foundation [48228635979](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228635979): **SUCCESS, 76/76 steps**, on source commit `939526d545bf5e3e9153dd9957fdb231f4b63728`.
+- Android debug artifact: `speakbuddy-android-debug`, ID `16249589104`, 59,667,030 bytes; SHA-256 `37339787d13e51ad2a97f9807c70a378aa4bd1bad357dcf190ac45175c3e6f86`; expires 16 December 2026.
+- The browser workflow ran on the immediately preceding app-source checkpoint; the subsequent change through `939526d` corrected the palette-contract test to accept supported RGBA tokens. The app implementation was unchanged between those browser and latest Android/backend checkpoints.
+
+### Remaining before FE-UX-32 closeout
+
+- Finish the route-wide shared-component consistency audit and resolve any evidenced visual drift.
+- Complete the named screenshot baseline and concise frontend acceptance report.
+- Record the backend integration contracts required by the approved MVP.
+- Keep the 30-route/four-viewport automated coverage and all existing accessibility checks intact; do not weaken assertions to obtain a pass.
+- Preserve the separate physical-device gate: TalkBack, 200% native font scale, keyboard/system Back, notification settings and delivery, SQLite process-death/restart and privacy inspection.
+
+**Progress remains 9/10.** Backend implementation remains **11/50 (22%)**, paused pending FE-UX-32 acceptance and product-owner review. A successful CI APK is not physical-device approval.

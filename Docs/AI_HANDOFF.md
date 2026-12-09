@@ -2585,3 +2585,51 @@ Backend tracker: **11/50 (22%), paused**
 - Keep sample/demo experiences separate from production learner records and label illustrative outputs.
 - Do not activate speech/AI, remote accounts, cloud sync, model downloads, admin CMS, payments or production content not approved in the source specifications.
 - Do not treat the CI APK as a physical-device release approval.
+
+# Latest FE-UX-32 checkpoint — 9 December 2026
+
+## Repository state
+
+- Repository: `buddyforstudydev-art/SpeakBuddy-`
+- Active branch: `feat/android-frontend-foundation`
+- Latest verified source/branch head at this checkpoint: `939526d545bf5e3e9153dd9957fdb231f4b63728`
+- Frontend programme: **9/10 complete**; FE-UX-23 through FE-UX-31 are complete at the recorded automated CI acceptance scope. FE-UX-32 remains **IN PROGRESS**.
+- Backend implementation remains **11/50 (22%)**, paused. Do not resume backend implementation or merge/switch branches without explicit product-owner approval.
+
+## FE-UX-32 implementation completed so far
+
+- Added `src/components/AppDialog.web.tsx` for web dialog focus management: initial focus, Tab/Shift+Tab loop, Escape close and focus restoration.
+- Added shared visible-focus styling in `global.css`, with light/dark focus-ring tokens.
+- Added theme-specific `dangerText` values and applied them to destructive button labels.
+- Changed the selected `OptionCard` indicator to use the current theme background token; added contrast assertions.
+- Extended source accessibility contracts and the browser smoke journey for dialog accessible name/role, focus loop, visible focus and focus restoration; bottom-sheet keyboard behavior is covered as well.
+- Fixed the theme-contract assertion to accept both hex and supported RGBA palette values; the glass surface tokens legitimately use RGBA.
+- No backend feature, data-schema, learner-record, production speech/AI or native service implementation was added.
+
+## Latest CI evidence
+
+- Browser UI/responsive [48228349669](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228349669): SUCCESS, 12/12 steps, app-source checkpoint `dfb83b482215f84cf4d5afe7a2b499d23bb406e3`. Screenshot artifact ID `16249430683`, 3,381,669 bytes; SHA-256 `23d89f9b2c4b11e7d9a9996abd222f02462163450c3381f5e44801d0de6011e6`; expiry 16 December 2026.
+- Backend regression [48228636013](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228636013): SUCCESS, 11/11, commit `939526d545bf5e3e9153dd9957fdb231f4b63728`.
+- Android foundation [48228635979](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228635979): SUCCESS, 76/76, commit `939526d545bf5e3e9153dd9957fdb231f4b63728`.
+- Android APK artifact `speakbuddy-android-debug`, ID `16249589104`, 59,667,030 bytes; SHA-256 `37339787d13e51ad2a97f9807c70a378aa4bd1bad357dcf190ac45175c3e6f86`; expiry 16 December 2026.
+- Browser E2E ran on the immediately preceding app-source checkpoint. The later commit through `939526d` corrected only the palette test's supported-color matcher; app implementation was unchanged.
+
+## Continue FE-UX-32 — next actions
+
+1. Finish the shared-component consistency audit across learner routes: typography, spacing, surfaces, button/input/card variants, dialog/sheet treatment, disabled/loading/error/empty/unavailable/success states and light/dark themes.
+2. Use source evidence and existing route screenshots to fix only verified inconsistencies; avoid broad redesign or changing feature scope.
+3. Preserve the 30-route/four-viewport Playwright matrix, runtime-error checks and axe WCAG 2.2 A/AA assertions. Do not weaken or bypass tests.
+4. Produce the named screenshot baseline and concise frontend acceptance report.
+5. Document required backend contracts without implementing backend features in this phase.
+6. Keep frontend count at 9/10 until FE-UX-32 acceptance evidence is complete and recorded.
+
+## Physical-device acceptance remains separate
+
+The CI APK is a build artifact, not evidence of physical-device acceptance. Still required: install/cold launch, TalkBack navigation and announcements, 200% Android font scaling, native keyboard and system Back, notification permission/settings round-trip and real delivery, SQLite process-death/restart behavior, offline/lifecycle recovery and privacy inspection.
+
+## Guardrails
+
+- Continue only on `feat/android-frontend-foundation`; re-fetch HEAD before each write and use `expected_sha` for branch updates.
+- Keep demo/fixture content visibly distinct from real learner evidence.
+- Do not introduce backend services, AI runtime, remote accounts, cloud sync, production pack downloading/installing, payments or unapproved features.
+- Backend remains 11/50 (22%), paused pending the complete frontend gate and explicit product-owner review.
