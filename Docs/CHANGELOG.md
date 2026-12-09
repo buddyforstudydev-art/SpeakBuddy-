@@ -682,3 +682,13 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - No learner-facing behavior or underlying profile/reminder service was changed by these test corrections.
 - Source commit: 09713526cd1b7786720cd3a5c4a8336ac8b9385e.
 - Verification: Android [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293), backend [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127); results pending.
+
+
+## 2026-12-09 — FE-UX-31 verified closeout; FE-UX-32 opened
+
+- Closed FE-UX-31 for automated CI acceptance after browser, backend and Android foundation workflows passed on the same source revision `8a9576d41feef4961c45e0f7bcad53a1f001af6f`.
+- Android foundation [48124541296](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541296): SUCCESS, 80/80; debug APK artifact `16197848785`, 59,667,011 bytes.
+- Browser UI/responsive [48124541294](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541294): SUCCESS, 12/12; screenshot artifact `16197357612`.
+- Backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327): SUCCESS, 11/11.
+- Added profile reload persistence and explicit privacy-control review/confirmation contract coverage. No app data model or backend feature changed.
+- Frontend counter moves to **9/10**; FE-UX-32 is now active. Backend remains paused at 11/50 (22%). Device-only acceptance remains separate.
