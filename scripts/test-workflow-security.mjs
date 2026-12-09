@@ -24,9 +24,9 @@ for (const path of requiredWorkflows) {
     path + ' must not request write/admin token permissions',
   );
 
-  const checkoutCount = (source.match(/uses: actions\\/checkout@v4/g) ?? []).length;
+  const checkoutCount = (source.match(/uses: actions\/checkout@v4/g) ?? []).length;
   const secureCheckoutCount = (
-    source.match(/uses: actions\\/checkout@v4\\n        with:\\n          persist-credentials: false/g) ?? []
+    source.match(/uses: actions\/checkout@v4\n        with:\n          persist-credentials: false/g) ?? []
   ).length;
   assert.ok(checkoutCount > 0, path + ' must contain a checkout step');
   assert.equal(
