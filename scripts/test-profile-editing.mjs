@@ -36,6 +36,9 @@ function loadRepository(database) {
     module,
     require: (id) => {
       if (id === './database') return { getDatabase: async () => database };
+      if (id === './localLearnerSessionRepository') {
+        return { activateLocalLearnerSessionInTransaction: async () => {} };
+      }
       if (id === './learnerProfileValidator') {
         const allowedLanguages = {
           hi: ['Hindi', 'Hindi · हिन्दी'],
