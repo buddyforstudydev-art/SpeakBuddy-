@@ -25,6 +25,10 @@
 ## Current continuation task
 - `tasks/feat-android-frontend-foundation.md` — FE-UX-06 through FE-UX-09 are TESTED at source/automated-CI level; FE-UX-07/08/09 closeout evidence is workflow 47543376464 and APK artifact 15943411074. Physical-device acceptance remains deferred.
 
+## Security and release readiness
+- DEPENDENCY_SECURITY_AUDIT.md — current npm audit findings, failed candidate remediation evidence and SDK-compatible fix/verification procedure.
+- SECURITY_AND_PRIVACY.md — learner-data, runtime, network and privacy security boundaries.
+
 ## Engineering status and decisions
 - IMPLEMENTATION_STATUS.md — current milestone state and verification checklist.
 - VERIFIED_PROGRESS_SUMMARY.md — versioned local read model for approved lesson activity completion, explicit preview separation and non-proficiency interpretation.

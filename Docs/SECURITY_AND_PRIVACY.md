@@ -177,3 +177,7 @@ The active branch implements local export/delete controls for the existing Andro
 - **Not implemented:** downloaded pack deletion, filesystem asset cleanup, account/cloud deletion, backup restore and configurable retention policies.
 
 This is a local MVP data control, not a claim of completed legal retention policy or physical Android verification. Android share-sheet behavior, database failure/relaunch, notification cancellation and TalkBack acceptance remain AND-20a–AND-20f.
+
+## 14. Dependency security audit checkpoint — 9 December 2026
+
+The dependency remediation preview [48273377342](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48273377342) failed at `npm audit fix --package-lock-only`. Candidate install, typecheck, lint and backend regression steps were therefore skipped. The uploaded candidate audit report [16267579202](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48273377342/artifacts/16267579202) recorded 26 vulnerabilities (6 high, 20 moderate, no critical). npm's forced remediation plan proposed breaking Expo Router/React Native/Expo changes that do not match the current Expo SDK 54 baseline. No candidate lockfile was promoted. See `DEPENDENCY_SECURITY_AUDIT.md` for affected chains, decision and the required SDK-compatible verification procedure. This remains a production-release security gate.
