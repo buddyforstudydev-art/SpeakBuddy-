@@ -152,3 +152,11 @@ test('Words and Progress use the same clear feature hierarchy without inventing 
   assert.match(progress, /does not estimate English ability/);
   assert.match(progress, /backgroundColor: colors\.violet, borderColor: colors\.violet/);
 });
+
+
+test('Words featured mission action keeps accessible theme-aware contrast for the contextual grammar route', () => {
+  assert.match(words, /accessibilityLabel="Open Grammar in Use in context"/);
+  assert.match(words, /color: heroTextColor, fontWeight: '700'/);
+  assert.match(words, /loopSecondaryAction/);
+  assert.doesNotMatch(words, /variant="secondary"\s+label="Open Grammar in Use in context"/);
+});

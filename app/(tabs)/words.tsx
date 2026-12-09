@@ -88,7 +88,21 @@ export default function WordsScreen() {
           Learn words in a mission, notice the grammar that connects them, collect natural phrases and use everything in a speaking task.
         </AppText>
         <PrimaryButton label="Explore Language Worlds" onPress={() => router.push('/language')} />
-        <PrimaryButton variant="secondary" label="Open Grammar in Use in context" onPress={() => router.push('/language/mission/meet-someone-new/grammar')} />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Open Grammar in Use in context"
+          accessibilityHint="Opens the grammar pattern connected to the current mission words."
+          onPress={() => router.push('/language/mission/meet-someone-new/grammar')}
+          style={({ pressed }) => [
+            styles.loopSecondaryAction,
+            { backgroundColor: colors.glassStrong, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
+          ]}
+        >
+          <AppText variant="bodySmall" style={{ color: heroTextColor, fontWeight: '700' }}>
+            Open Grammar in Use in context
+          </AppText>
+          <Ionicons name="arrow-forward" size={18} color={heroTextColor} />
+        </Pressable>
       </GlassCard>
 
       <GlassCard variant="raised" style={styles.missionWordsCard}>
@@ -372,6 +386,7 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, minHeight: 48, fontSize: 16 },
   clearSearchButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   noticeCard: { gap: spacing.sm },
+  loopSecondaryAction: { minHeight: 52, borderWidth: 1, borderRadius: radius.md, paddingHorizontal: spacing.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   missionWordsCard: { gap: spacing.sm },
   missionWordRow: { minHeight: 56, borderWidth: 1, borderRadius: radius.md, padding: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   missionWordCopy: { flex: 1, gap: 2 },
