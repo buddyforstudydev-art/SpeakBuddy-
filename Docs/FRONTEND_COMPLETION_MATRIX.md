@@ -538,3 +538,29 @@ Existing profile read/edit transactions, persisted theme preference, device-loca
 ## FE-UX-31 current test checkpoint — 8 December 2026
 
 The current source revision is 09713526cd1b7786720cd3a5c4a8336ac8b9385e. Browser checks now wait for the profile editor to render before asserting its radio semantics, and target the labelled native reminder input rather than a duplicate React Native Web wrapper role. Android [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) and backend regression [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) are validating this checkpoint. FE-UX-31 remains open.
+
+
+## FE-UX-31 — verified closeout — 9 December 2026
+
+FE-UX-31 is **COMPLETE for automated CI acceptance** on source revision `8a9576d41feef4961c45e0f7bcad53a1f001af6f`.
+
+- Profile editor accessibility and save/reload/navigation acceptance passed. Settings routes and system-derived accessibility values were audited.
+- Reminder state behavior is covered by device-local reminder regression tests; the browser verifies the unsupported-platform state.
+- Privacy Notice navigation is browser-tested. Native export/delete safeguards are covered by UI contracts and local-data service tests; browser native-only controls remain gated.
+- Android foundation [48124541296](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541296): SUCCESS, 80/80, APK artifact `16197848785`.
+- Browser responsive/accessibility [48124541294](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541294): SUCCESS, 12/12, screenshot artifact `16197357612`.
+- Backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327): SUCCESS, 11/11.
+- Frontend progress is **9/10**. Physical Android device acceptance remains separate.
+
+## FE-UX-32 — Frontend-wide design consistency and release acceptance — active
+
+Current source checkpoint: `8a9576d41feef4961c45e0f7bcad53a1f001af6f`.
+
+The existing rendered browser matrix includes 30 learner routes at 390×844, 360×800, 768×1024 and 1280×900, checking runtime errors, horizontal overflow and axe WCAG 2.2 A/AA. FE-UX-32 extends this baseline with:
+
+- Shared token/component consistency across typography, spacing, surfaces, color, buttons, forms, cards, dialogs, sheets and state panels.
+- Keyboard order, visible focus, control semantics, dialog focus/close and form error announcements where supported on web.
+- Long-content, responsive density and theme consistency.
+- A named screenshot baseline and final report recording known limitations and required backend integration contracts.
+
+Do not infer actual Android 200% font scale, TalkBack, native keyboard/Back, notification, lifecycle or privacy acceptance from browser/CI results.

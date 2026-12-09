@@ -1373,3 +1373,16 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - New Android workflow [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser workflow [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) and backend regression [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) are running on this source revision.
 - The prior local data boundary acceptance [48117900551](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48117900551) passed on parent source 81127cf; later changes are confined to browser automation.
 - FE-UX-31 remains IN PROGRESS.
+
+
+## FE-UX-31 verified closeout and FE-UX-32 start — 9 December 2026
+
+- Verified feature branch: `feat/android-frontend-foundation`; source commit `8a9576d41feef4961c45e0f7bcad53a1f001af6f`.
+- FE-UX-31 (Profile, Settings, Privacy and Reminders) is **COMPLETE for automated CI acceptance**. Frontend progress is **9/10**; FE-UX-32 is now active.
+- Android foundation [48124541296](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541296): SUCCESS, 80/80 steps. Debug artifact `speakbuddy-android-debug`, ID `16197848785`, 59,667,011 bytes; SHA-256 `f84e2ebb1f0677e8dea0e8173446db571c650e6882e00246386fecc910a480d5`.
+- Browser UI/responsive [48124541294](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541294): SUCCESS, 12/12 steps; screenshot artifact `16197357612`.
+- Backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327): SUCCESS, 11/11 steps.
+- The browser suite validates the profile save/reload and normal Back flow, Settings/Privacy/Reminder routes, responsive layouts and axe WCAG 2.2 A/AA. TypeScript, ESLint, app regression contracts, Android/web bundles and native generation/autolinking passed.
+- FE-UX-32 starts from the current 30-route rendered audit and four viewport sizes. Focus shifts to shared design consistency, keyboard/focus behavior, long-content/text scaling, full state/action acceptance and named visual evidence.
+- Physical Android acceptance remains separate: install/cold launch, TalkBack, 200% font scale, native keyboard/Back, notification settings/delivery, SQLite process-death/restart and privacy inspection remain open.
+- Backend implementation remains paused at 11/50 (22%).
