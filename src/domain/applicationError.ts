@@ -42,7 +42,7 @@ export type ApplicationErrorCode =
   | 'UNKNOWN';
 
 export type ApplicationErrorContext = Readonly<{
-  feature?: 'onboarding' | 'learning' | 'lesson' | 'practice' | 'vocabulary' | 'progress' | 'speech' | 'packs' | 'profile' | 'settings';
+  feature?: 'onboarding' | 'learning' | 'lesson' | 'practice' | 'vocabulary' | 'progress' | 'speech' | 'packs' | 'profile' | 'settings' | 'session';
   route?: string;
   retryCount?: number;
   packId?: string;
@@ -81,7 +81,7 @@ const RECOVERABILITY_VALUES: readonly ApplicationErrorRecoverability[] = [
 ];
 const FEATURE_VALUES: readonly NonNullable<ApplicationErrorContext['feature']>[] = [
   'onboarding', 'learning', 'lesson', 'practice', 'vocabulary',
-  'progress', 'speech', 'packs', 'profile', 'settings',
+  'progress', 'speech', 'packs', 'profile', 'settings', 'session',
 ];
 const ERROR_KEYS = [
   'code', 'category', 'recoverability', 'retryable', 'correlationId',
