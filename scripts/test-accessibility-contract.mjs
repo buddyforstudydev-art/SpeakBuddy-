@@ -131,7 +131,7 @@ test('web confirmation dialogs trap keyboard focus, close on Escape and restore 
   assert.match(dialogWebSource, /event\.key === 'Escape'/);
   assert.match(dialogWebSource, /event\.key !== 'Tab'/);
   assert.match(dialogWebSource, /event\.shiftKey/);
-  assert.match(dialogWebSource, /previousFocus\.isConnected/);
+  assert.match(dialogWebSource, /previousFocus\?\.isConnected/);
   assert.match(dialogWebSource, /aria-modal=\{true\}/);
   assert.match(dialogWebSource, /role="dialog"/);
 });
@@ -140,7 +140,7 @@ test('web bottom sheets retain keyboard focus trap and focus restoration contrac
   assert.match(bottomSheetWebSource, /document\.addEventListener\('keydown'/);
   assert.match(bottomSheetWebSource, /event\.key === 'Escape'/);
   assert.match(bottomSheetWebSource, /event\.shiftKey/);
-  assert.match(bottomSheetWebSource, /previousFocus\.isConnected/);
+  assert.match(bottomSheetWebSource, /previousFocus\?\.isConnected/);
 });
 
 test('web controls show a theme-aware visible keyboard focus indicator', () => {
