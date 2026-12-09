@@ -18,6 +18,21 @@ import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
+const featureLinks = [
+  { id: 'worlds', title: 'Language Worlds', description: 'Explore connected learning missions', detail: 'PREVIEW', icon: 'globe-outline' as const, route: '/language' },
+  { id: 'path', title: 'Learning path', description: 'Browse the four-week sample outline', detail: 'SAMPLE', icon: 'map-outline' as const, route: '/path' },
+  { id: 'lesson', title: 'Lesson player', description: 'Try the six sample activity types', detail: 'INTERACTIVE PREVIEW', icon: 'play-circle-outline' as const, route: '/lesson/intro-basics' },
+  { id: 'free-talk', title: 'Free Talk', description: 'Explore scripted conversation practice', detail: 'SCRIPTED PREVIEW', icon: 'chatbubble-ellipses-outline' as const, route: '/practice/free-talk' },
+  { id: 'role-play', title: 'Role-play', description: 'Try a fixed real-life scenario', detail: 'SCRIPTED PREVIEW', icon: 'people-outline' as const, route: '/practice/role-play' },
+  { id: 'grammar', title: 'Grammar in Use', description: 'Practise a short grammar pattern', detail: 'SAMPLE', icon: 'reader-outline' as const, route: '/practice/grammar' },
+  { id: 'listening', title: 'Listening', description: 'Reviewed offline audio is not connected', detail: 'NOT CONNECTED', icon: 'headset-outline' as const, route: '/practice/listening' },
+  { id: 'pronunciation', title: 'Pronunciation', description: 'Speech feedback is not connected', detail: 'NOT CONNECTED', icon: 'mic-outline' as const, route: '/practice/pronunciation' },
+  { id: 'vocabulary', title: 'Vocabulary review', description: 'Explore five sample recall cards', detail: 'SAMPLE', icon: 'book-outline' as const, route: '/words/review' },
+  { id: 'weekly-review', title: 'Weekly review', description: 'Reflect on your available activity', detail: 'LOCAL ACTIVITY', icon: 'calendar-outline' as const, route: '/weekly-review' },
+  { id: 'debate', title: 'Debate', description: 'Explore a scripted future format', detail: 'PHASE 2 PREVIEW', icon: 'chatbubbles-outline' as const, route: '/practice/debate' },
+  { id: 'group-discussion', title: 'Group Discussion', description: 'Explore the scripted discussion flow', detail: 'PHASE 2 PREVIEW', icon: 'people-circle-outline' as const, route: '/practice/group-discussion' },
+] as const;
+
 const quickLinks = [
   { id: 'progress', title: 'Progress', description: 'Review learning evidence', icon: 'analytics-outline' as const, route: '/(tabs)/progress' },
   { id: 'reminders', title: 'Daily reminders', description: 'Manage your practice time', icon: 'notifications-outline' as const, route: '/reminders' },
@@ -128,6 +143,42 @@ export default function MeScreen() {
         </View>
       </View>
 
+      <View style={styles.section}>
+        <SectionHeader
+          title="Explore all features"
+          description="Open every learning area and see which experiences are previews or still awaiting their production service."
+        />
+        <View style={styles.featureGrid}>
+          {featureLinks.map((item) => (
+            <Pressable
+              key={item.id}
+              accessibilityRole="button"
+              accessibilityLabel={`Open ${item.title}`}
+              accessibilityHint={item.description}
+              onPress={() => router.push(item.route)}
+              style={({ pressed }) => [
+                styles.featurePressable,
+                { opacity: pressed ? 0.84 : 1 },
+              ]}
+            >
+              <GlassCard variant="soft" style={styles.featureCard}>
+                <View style={[styles.quickIcon, { backgroundColor: colors.glassStrong }]}>
+                  <Ionicons name={item.icon} size={21} color={colors.gold} />
+                </View>
+                <View style={styles.featureCopy}>
+                  <AppText variant="bodyLarge">{item.title}</AppText>
+                  <AppText variant="caption" muted>{item.description}</AppText>
+                  <AppText variant="caption" style={{ color: colors.tertiary, fontWeight: '700' }}>
+                    {item.detail}
+                  </AppText>
+                </View>
+                <Ionicons name="chevron-forward" size={17} color={colors.tertiary} />
+              </GlassCard>
+            </Pressable>
+          ))}
+        </View>
+      </View>
+
       <GlassCard variant="soft" style={styles.privacyNote}>
         <Ionicons name="lock-closed-outline" size={19} color={colors.info} />
         <View style={styles.privacyCopy}>
@@ -201,6 +252,10 @@ const styles = StyleSheet.create({
   quickLink: { flexBasis: '48%', flexGrow: 1, minWidth: 150, minHeight: 86, borderWidth: 1, borderRadius: radius.lg, padding: spacing.md, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   quickIcon: { width: 38, height: 38, borderRadius: radius.md, alignItems: 'center', justifyContent: 'center' },
   quickCopy: { flex: 1, gap: 2 },
+  featureGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  featurePressable: { flexBasis: '48%', flexGrow: 1, minWidth: 145 },
+  featureCard: { minHeight: 142, flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, padding: spacing.md },
+  featureCopy: { flex: 1, gap: 3 },
   privacyNote: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   privacyCopy: { flex: 1, gap: 2 },
   sessionCard: { gap: spacing.md },
