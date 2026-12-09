@@ -18,12 +18,13 @@ export default function MissionRetrievalScreen() {
   const { missionId } = useLocalSearchParams<{ missionId: string }>();
   const { colors } = useSpeakBuddyTheme();
   const mission = getLanguageMission(missionId);
+  const missionVocabulary = mission?.vocabulary ?? [];
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState('');
   const [checked, setChecked] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [finished, setFinished] = useState(false);
-  const word = mission?.vocabulary[index] ?? null;
+  const word = missionVocabulary[index] ?? null;
   const evaluation = checked && word
     ? checkVocabularyRecallAnswer(missionId, word.id, answer)
     : null;
@@ -33,7 +34,7 @@ export default function MissionRetrievalScreen() {
   }
 
   function nextPrompt() {
-    if (index >= mission.vocabulary.length - 1) {
+    if (index >= missionVocabulary.length - 1) {
       setFinished(true);
       return;
     }
