@@ -1,10 +1,11 @@
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
 import { GlassCard } from '@/components/GlassCard';
+import { AppDialog } from '@/components/AppDialog';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ProfileValueRow } from '@/components/ProfileValueRow';
 import { Screen } from '@/components/Screen';
@@ -12,6 +13,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getLearnerProfilePresentation } from '@/application/learnerProfile';
+import { endLocalLearnerSession } from '@/application/localLearnerSession';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
@@ -27,9 +29,26 @@ const quickLinks = [
 
 export default function MeScreen() {
   const { colors } = useSpeakBuddyTheme();
+  const [signOutDialogVisible, setSignOutDialogVisible] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState(false);
   const loadProfile = useCallback(() => getLearnerProfilePresentation(), []);
   const { state, retry } = useAsyncResource(loadProfile);
   const summary = state.status === 'success' ? state.value : null;
+
+  const confirmSignOut = useCallback(async () => {
+    setSignOutDialogVisible(false);
+    setSigningOut(true);
+    setSignOutError(false);
+    try {
+      await endLocalLearnerSession();
+      router.replace('/welcome');
+    } catch {
+      setSignOutError(true);
+    } finally {
+      setSigningOut(false);
+    }
+  }, []);
 
   return (
     <Screen testID="me-hub">
@@ -117,6 +136,40 @@ export default function MeScreen() {
         </View>
       </GlassCard>
 
+      <GlassCard variant="soft" style={styles.sessionCard}>
+        <View style={styles.sessionCopy}>
+          <AppText variant="h3">This device session</AppText>
+          <AppText variant="bodySmall" muted>
+            Sign out to return to Welcome. Your saved profile and learning history stay on this device.
+          </AppText>
+        </View>
+        <PrimaryButton
+          label={signingOut ? 'Signing out…' : 'Sign out on this device'}
+          variant="secondary"
+          disabled={signingOut}
+          onPress={() => setSignOutDialogVisible(true)}
+        />
+      </GlassCard>
+      {signOutError ? (
+        <StatePanel
+          state="error"
+          title="Could not sign out"
+          description="Your local session was not changed. Your saved learning data remains untouched. Try again."
+          actionLabel="Try again"
+          onAction={() => setSignOutDialogVisible(true)}
+        />
+      ) : null}
+      <AppDialog
+        visible={signOutDialogVisible}
+        title="Sign out on this device?"
+        description="This ends the current local session and returns to Welcome. Your profile, preferences, reminders and learning history remain on this device. This is not password protection: anyone with access to this unlocked device can resume the saved profile."
+        confirmLabel="Sign out"
+        confirmVariant="danger"
+        cancelLabel="Stay here"
+        onConfirm={() => { void confirmSignOut(); }}
+        onCancel={() => setSignOutDialogVisible(false)}
+      />
+
       {__DEV__ ? (
         <View style={styles.devTools}>
           <AppText variant="caption" muted>DEVELOPER TOOLS</AppText>
@@ -142,5 +195,7 @@ const styles = StyleSheet.create({
   quickCopy: { flex: 1, gap: 2 },
   privacyNote: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm },
   privacyCopy: { flex: 1, gap: 2 },
+  sessionCard: { gap: spacing.md },
+  sessionCopy: { gap: spacing.xs },
   devTools: { gap: spacing.sm },
 });
