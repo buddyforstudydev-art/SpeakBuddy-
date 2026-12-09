@@ -376,7 +376,30 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.getByRole('heading', { name: 'Say it naturally.', exact: true }).waitFor();
     await assertAccessible(page, 'Mission phrases at 390px');
     await page.screenshot({ path: join(output, 'language-mission-phrases-390x844.png'), fullPage: true, animations: 'disabled' });
-    await page.getByRole('button', { name: 'Use these phrases in speaking', exact: true }).click();
+    await page.getByRole('button', { name: 'Back to mission', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Guided sentence practice', exact: true }).click();
+    await page.getByRole('heading', { name: 'Build a sentence of your own.', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Use sentence starter My name is…', exact: true }).click();
+    await page.getByRole('button', { name: 'Check for mission words', exact: true }).click();
+    await page.getByText('You used mission vocabulary.', { exact: true }).waitFor();
+    await assertNoHorizontalOverflow(page, 'Guided sentence practice at 390px');
+    await assertAccessible(page, 'Guided sentence practice at 390px');
+    await page.screenshot({ path: join(output, 'language-mission-guided-practice-390x844.png'), fullPage: true, animations: 'disabled' });
+
+    await page.getByRole('button', { name: 'Back to mission', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Recall the words', exact: true }).click();
+    await page.getByRole('heading', { name: 'Bring the word back.', exact: true }).waitFor();
+    await page.getByRole('textbox', { name: 'Type your recalled vocabulary word' }).fill('name');
+    await page.getByRole('button', { name: 'Check recalled word', exact: true }).click();
+    await page.getByText('You recalled the target word.', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Next word', exact: true }).click();
+    await page.getByText('Used to show the place or origin where a person comes from.', { exact: true }).waitFor();
+    await assertNoHorizontalOverflow(page, 'Mission vocabulary retrieval at 390px');
+    await assertAccessible(page, 'Mission vocabulary retrieval at 390px');
+    await page.screenshot({ path: join(output, 'language-mission-retrieval-390x844.png'), fullPage: true, animations: 'disabled' });
+
+    await page.getByRole('button', { name: 'Back to mission', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Speak the mission', exact: true }).click();
     await page.getByRole('heading', { name: 'Make it your conversation.', exact: true }).waitFor();
     await assertNoHorizontalOverflow(page, 'Mission speaking brief at 390px');
     await assertAccessible(page, 'Mission speaking brief at 390px');
@@ -579,7 +602,9 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       { path: '/language/mission/meet-someone-new/words', name: 'Mission words' },
       { path: '/language/mission/meet-someone-new/grammar', name: 'Mission Grammar in Use' },
       { path: '/language/mission/meet-someone-new/phrases', name: 'Mission phrases' },
+      { path: '/language/mission/meet-someone-new/practice', name: 'Mission guided sentence practice' },
       { path: '/language/mission/meet-someone-new/speak', name: 'Mission speaking brief' },
+      { path: '/language/mission/meet-someone-new/retrieval', name: 'Mission active vocabulary recall' },
       { path: '/practice/listening', name: 'Listening availability' },
       { path: '/practice/pronunciation', name: 'Pronunciation readiness' },
       { path: '/practice/debate', name: 'Phase 2 Debate UI preview' },

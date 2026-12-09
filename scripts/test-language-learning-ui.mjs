@@ -12,7 +12,9 @@ const routeFiles = [
   'app/language/mission/[missionId]/words.tsx',
   'app/language/mission/[missionId]/grammar.tsx',
   'app/language/mission/[missionId]/phrases.tsx',
+  'app/language/mission/[missionId]/practice.tsx',
   'app/language/mission/[missionId]/speak.tsx',
+  'app/language/mission/[missionId]/retrieval.tsx',
 ];
 for (const path of routeFiles) assert.equal(existsSync(new URL('../' + path, import.meta.url)), true, 'missing route ' + path);
 
@@ -26,7 +28,7 @@ for (const [index, source] of routeSources.entries()) {
 }
 
 const mission = read(routeFiles[2]);
-for (const area of ["vocabulary: 'words'", "grammar: 'grammar'", "phrases: 'phrases'", "speaking: 'speak'"]) {
+for (const area of ["vocabulary: 'words'", "grammar: 'grammar'", "phrases: 'phrases'", "'guided-practice': 'practice'", "speaking: 'speak'", "retrieval: 'retrieval'"]) {
   assert.ok(mission.includes(area), 'mission hub must map ' + area);
 }
 assert.match(mission, /getLanguageMissionJourney/);
@@ -45,12 +47,24 @@ assert.match(grammarRoute, /Use it with the mission words/);
 assert.match(grammarRoute, /No learner result was saved/);
 assert.doesNotMatch(grammarRoute, /markMastered|recordAssessment|fetch\s*\(/i);
 
-const speakingRoute = read(routeFiles[6]);
+const guidedPracticeRoute = read(routeFiles[6]);
+assert.match(guidedPracticeRoute, /checkGuidedPracticeDraft/);
+assert.match(guidedPracticeRoute, /Write your guided practice sentence/);
+assert.match(guidedPracticeRoute, /only looks for target vocabulary/);
+assert.doesNotMatch(guidedPracticeRoute, /saveAttempt|recordMastery|fetch\\s*\\(/i);
+
+const speakingRoute = read(routeFiles[7]);
 assert.match(speakingRoute, /does not request microphone permission/);
 assert.match(speakingRoute, /Open the text-based guided lesson preview/);
 
+const retrievalRoute = read(routeFiles[8]);
+assert.match(retrievalRoute, /checkVocabularyRecallAnswer/);
+assert.match(retrievalRoute, /Type your recalled vocabulary word/);
+assert.match(retrievalRoute, /does not persist review history/);
+assert.doesNotMatch(retrievalRoute, /saveReview|markRetained|fetch\\s*\\(/i);
+
 const learningFacade = read('src/application/languageLearning.ts');
-for (const exported of ['getLanguageWorlds', 'getLanguageWorld', 'getLanguageMission', 'getLanguageMissionWords', 'getLanguageWord', 'getLanguageGrammarPattern', 'checkLanguageGrammarAnswer']) {
+for (const exported of ['getLanguageWorlds', 'getLanguageWorld', 'getLanguageMission', 'getLanguageMissionWords', 'getLanguageWord', 'getLanguageGrammarPattern', 'checkLanguageGrammarAnswer', 'checkGuidedPracticeDraft', 'checkVocabularyRecallAnswer']) {
   assert.ok(learningFacade.includes('function ' + exported), 'missing application use case ' + exported);
 }
 assert.doesNotMatch(learningFacade, /fetch\s*\(|getDatabase\s*\(|requestRecordingPermission/);

@@ -71,6 +71,21 @@ test('grammar answer evaluation normalizes case, whitespace and terminal punctua
   assert.equal(engine.normalizeLanguageAnswer('I am from Pune!'), 'i am from pune');
 });
 
+test('guided sentence preview checks target vocabulary presence, not grammar mastery', () => {
+  const accepted = engine.evaluateGuidedPracticeDraft('My name is Asha.', ['name', 'from']);
+  assert.equal(accepted.containsTargetLanguage, true);
+  assert.equal(accepted.matchedTargetWords[0], 'name');
+  const missing = engine.evaluateGuidedPracticeDraft('Hello there.', ['name', 'from']);
+  assert.equal(missing.containsTargetLanguage, false);
+  assert.equal(missing.matchedTargetWords.length, 0);
+});
+
+test('active recall normalizes case and punctuation without creating retention status', () => {
+  assert.equal(engine.evaluateVocabularyRecallAnswer(' NAME. ', 'name').isMatch, true);
+  assert.equal(engine.evaluateVocabularyRecallAnswer('from', 'name').isMatch, false);
+  assert.equal(engine.evaluateVocabularyRecallAnswer('   ', 'name').isMatch, false);
+});
+
 test('mission journey derives a next step without inventing an achievement score', () => {
   const first = engine.deriveMissionJourney();
   assert.equal(first.completedCount, 0);

@@ -37,7 +37,7 @@ Reusable content records should be independently versioned and referenced by imm
 | Local learner repositories | Existing lesson attempt, review and progress repositories | Persist attempts and recall outcomes only after approved definitions and write policies are integrated |
 | Native/media adapters | Existing speech capture feasibility module; no learner speech route calls it yet | Add permission, audio, STT/TTS/VAD and lifecycle adapters only after device, model and rights approval |
 
-The current service entry points are synchronous read/evaluation functions because the first slice reads deterministic in-app preview data. Production pack lookup, local attempt persistence and asynchronous failure states will use the existing `Result<T>` and async-resource patterns as their adapters become real.
+The current service entry points are synchronous read/evaluation functions because the first slice reads deterministic in-app preview data. Domain/application methods now cover mission navigation, pattern answers, guided draft vocabulary inclusion and exact word recall. Guided practice does not evaluate full grammar quality; recall does not calculate SRS retention. Production pack lookup, local attempt persistence and asynchronous failure states will use the existing `Result<T>` and async-resource patterns as their adapters become real.
 
 ## 4. First connected route set
 
@@ -47,7 +47,9 @@ The current service entry points are synchronous read/evaluation functions becau
 - `/language/mission/[missionId]/words` — searchable mission vocabulary and word-detail navigation.
 - `/language/mission/[missionId]/grammar` — contextual patterns, examples, exercise, retry and feedback.
 - `/language/mission/[missionId]/phrases` — phrase chunks and intended communicative use.
+- `/language/mission/[missionId]/practice` — guided sentence drafting; the current preview checks target-word presence only.
 - `/language/mission/[missionId]/speak` — speaking brief, sentence starters and transfer checklist.
+- `/language/mission/[missionId]/retrieval` — active word recall preview; no result is persisted or scheduled.
 
 Entry points now connect Learn's world card, Words tab, Practice's Grammar in Use card, mission word detail and existing lesson detail. The old six-activity lesson preview remains available as a separate preview experience; the connected route set does not pretend to provide recording or AI inference.
 
