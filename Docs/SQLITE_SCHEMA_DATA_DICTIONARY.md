@@ -1,8 +1,8 @@
 # SpeakBuddy SQLite schema and data dictionary
 
 **Document status:** Implementation-derived engineering reference  
-**Observed schema version:** 5  
-**Last verified against source:** 7 December 2026  
+**Observed schema version:** 6  
+**Last verified against source:** 9 December 2026  
 **Authoritative DDL:** `src/data/database.ts`  
 **Migration acceptance:** `scripts/test-database-migrations.mjs`  
 **Scope:** The current device-local SQLite database only. This document is not a new product, legal, privacy-retention or API contract approval.
@@ -14,11 +14,11 @@
 ### 1.1 File and runtime configuration — observed implementation
 
 - Learner database filename: `speakbuddy.db`.
-- Current schema version: `5` (`CURRENT_SCHEMA_VERSION` in `src/data/database.ts`).
+- Current schema version: `6` (`CURRENT_SCHEMA_VERSION in `src/data/database.ts`).
 - SQLite runtime: Expo SQLite (`expo-sqlite`).
 - Initialization executes `PRAGMA journal_mode = WAL;` and `PRAGMA foreign_keys = ON;`.
 - The learner database is opened through the cached `getDatabase()` initializer. Concurrent callers share the current initialization promise.
-- A database version greater than `CURRENT_SCHEMA_VERSION = 5` is rejected as unsupported; the app does not attempt an automatic downgrade.
+- A database version greater than `CURRENT_SCHEMA_VERSION = 6` is rejected as unsupported; the app does not attempt an automatic downgrade.
 - Initialization closes an acquired handle on PRAGMA, schema-version or migration failure. A close failure does not mask the original initialization error.
 - A rejected initializer clears only its own cached promise so a later call can retry.
 - `closeDatabase()` explicitly closes the learner database; `closeIsolatedDatabaseForTesting()` manages the separate development-only QA database. The QA database is not part of the learner production schema.
@@ -36,6 +36,7 @@ WAL is a journal mode, not an encryption guarantee. The current source does not 
 | `streak_activity_events` | v4 | `streakRepository`, written from lesson-attempt completion | One qualifying local practice activity event |
 | `streak_rest_days` | v4 | `streakRepository` | One protected local rest-day claim per ISO week |
 | `local_appearance_settings` | v5 | `appearanceSettingsRepository` | One application-level theme preference row, keyed by `setting_id = 1` |
+| `local_learner_session` | v6 | `localLearnerSessionRepository` | One device-local active/signed-out marker, keyed by `session_id = 1`; not authentication |
 
 Current source contains two explicitly named indexes. Primary-key and UNIQUE constraints also create SQLite-managed indexes; these are not included in the named-index list.
 
@@ -175,6 +176,22 @@ A missing row resolves to `system`. Invalid caller values are rejected before DB
 
 **Ownership boundary:** This is an application-level preference, not learner progress, activity or assessment data. It is deliberately not included in the learner export and is preserved by learner-data deletion. App-data clearing or reinstall is outside the learner-data deletion operation and removes local app preferences through platform storage lifecycle.
 
+### 2.8 `local_learner_session` — schema v6
+
+**Owner:** `src/data/localLearnerSessionRepository.ts` and `src/application/localLearnerSession.ts`.
+
+| Column | SQLite definition | Meaning / validation |
+|---|---|---|
+| `session_id` | `INTEGER PRIMARY KEY NOT NULL CHECK (session_id = 1)` | Fixed device-local session singleton key |
+| `is_active` | `INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1))` | Local navigation state: active (1) or signed out (0) |
+| `updated_at` | `TEXT NOT NULL` | Last local session-state update timestamp |
+
+**Observed behavior:** A missing row is interpreted as active for backwards compatibility with installations upgraded from schema v5. Sign-out upserts `is_active = 0`; resume verifies that the learner profile row exists before upserting `is_active = 1`. Invalid persisted state is surfaced as typed `DATABASE_CORRUPT` and is not silently repaired.
+
+**Security boundary:** This marker is not an authenticated identity, password, credential, encryption mechanism or shared-device isolation boundary. It only controls the app's normal navigation. A person with access to the unlocked device can resume the saved profile. Sign-out does not delete the learner profile, preferences, reminders or learning history.
+
+**Lifecycle:** The session marker is application navigation metadata. It is excluded from learner export and is intentionally preserved by learner-data deletion; permanent profile/progress deletion remains a separate operation.
+
 ## 3. Named indexes and relational constraints
 
 | Name | Definition | Purpose |
@@ -183,7 +200,7 @@ A missing row resolves to `system`. Invalid caller values are rejected before DB
 | `idx_streak_activity_events_date` | `streak_activity_events(activity_date DESC)` | Supports date-oriented streak history reads |
 
 Additional relational constraints:
-- `learner_profile.learner_id`, `local_reminder_settings.reminder_id` and `local_appearance_settings.setting_id` each enforce the single row key value 1.
+- `learner_profile.learner_id`, `local_reminder_settings.reminder_id`, `local_appearance_settings.setting_id` and `local_learner_session.session_id` each enforce the single row key value 1.
 - `lesson_attempt_events` uses a composite primary key and a cascading foreign key to the parent lesson attempt.
 - `streak_rest_days.iso_week` is UNIQUE in addition to the `local_date` primary key.
 - SQLite foreign key enforcement is explicitly enabled on every initialized connection.
@@ -200,6 +217,7 @@ Additional relational constraints:
 | Practice activity | `streakRepository` | Aggregated by date/timezone/kind/count | Deleted | Current writer records qualifying approved lesson activity |
 | Protected weekly rest day | `streakRepository` | Date/week/timezone/claimedAt | Deleted | One unique ISO week per record |
 | Appearance preference | `appearanceSettingsRepository` | Excluded | Preserved | App-level setting, not learner-owned data |
+| Device-local session marker | `localLearnerSessionRepository` | Excluded | Preserved | App navigation state only; not an account or credential |
 
 ### 4.1 Current learner-data deletion order
 
@@ -223,22 +241,23 @@ The entire SQL sequence runs in one `withTransactionAsync` transaction. An inter
 | 3 | `local_reminder_settings` | Yes |
 | 4 | `streak_activity_events`, `idx_streak_activity_events_date`, `streak_rest_days` | Yes |
 | 5 | `local_appearance_settings` | Yes |
+| 6 | `local_learner_session` | Yes |
 
 **Observed migration implementation:**
 - Versioned migration conditions are contiguous from 1 to 5. The current code applies each missing block sequentially.
 - Each version block creates its objects with `IF NOT EXISTS`, runs inside `withTransactionAsync`, and sets its own `PRAGMA user_version = n` before leaving that transaction.
 - A database with no user version is treated as version 0 and receives all migrations.
 - Invalid/negative schema versions are rejected.
-- A database version greater than `CURRENT_SCHEMA_VERSION = 5` is rejected as unsupported. The app does not attempt an automatic downgrade.
-- The migration test uses in-memory SQLite to exercise fresh creation, upgrades from every prior version v0–v5, preservation of the seeded rows, table/index parity, FK/check enforcement, idempotence, transactional rollback and future-version rejection.
+- A database version greater than `CURRENT_SCHEMA_VERSION = 6` is rejected as unsupported. The app does not attempt an automatic downgrade.
+- The migration test uses in-memory SQLite to exercise fresh creation, upgrades from every prior version v0–v6, preservation of the seeded rows, table/index parity, FK/check enforcement, idempotence, transactional rollback and future-version rejection.
 - General database initialization lifecycle tests additionally inject PRAGMA/version/migration failures, verify acquired handle cleanup and original-error preservation, and verify retry/close/reopen behaviour.
 
-**Compatibility rule evidenced by current code:** Existing schema upgrades are additive v1→v5. Current migration SQL does not contain a destructive table rebuild, row rewrite or DROP operation. That is a description of the existing migration set, not a promise that all future schema changes must forever be additive.
+**Compatibility rule evidenced by current code:** Existing schema upgrades are additive v1→v6. Current migration SQL does not contain a destructive table rebuild, row rewrite or DROP operation. That is a description of the existing migration set, not a promise that all future schema changes must forever be additive.
 
 ## 6. Verification sources
 
 - `src/data/database.ts` — authoritative DDL, named indexes, schema version and initialization/migration implementation.
-- `src/data/learnerProfileRepository.ts`, `src/data/learnerProfileValidator.ts`, `src/data/lessonAttemptRepository.ts`, `src/data/localReminderRepository.ts`, `src/data/streakRepository.ts`, `src/data/appearanceSettingsRepository.ts`, `src/data/localLearnerDataRepository.ts` — repository ownership and current access/lifecycle paths.
+- `src/data/learnerProfileRepository.ts`, `src/data/learnerProfileValidator.ts`, `src/data/lessonAttemptRepository.ts`, `src/data/localReminderRepository.ts`, `src/data/streakRepository.ts`, `src/data/appearanceSettingsRepository.ts`, `src/data/localLearnerDataRepository.ts`, `src/data/localLearnerSessionRepository.ts` — repository ownership and current access/lifecycle paths.
 - `scripts/test-database-migrations.mjs` — schema/migration acceptance.
 - `scripts/test-database-lifecycle.mjs` — initialization failure, cleanup, cache retry and close/reopen acceptance.
 - `scripts/test-local-learner-data.mjs` — export allowlist and transactional deletion acceptance.
