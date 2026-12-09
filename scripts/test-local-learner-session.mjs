@@ -123,3 +123,10 @@ test('Welcome resumes the stored local profile without inventing account credent
   assert.match(welcome, /getLearnerProfile/);
   assert.doesNotMatch(welcome, /password|email address|one.time code|OAuth/i);
 });
+
+
+test('onboarding completion activates the device-local learner session after profile persistence', () => {
+  const application = readFileSync(new URL('../src/application/learnerProfile.ts', import.meta.url), 'utf8');
+  assert.match(application, /await finishOnboarding\(draft\)/);
+  assert.match(application, /await resumeLocalLearnerSession\(\)/);
+});
