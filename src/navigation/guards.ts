@@ -4,13 +4,18 @@ export type InitialDestination = '/welcome' | '/onboarding' | '/diagnostic' | '/
 
 export function resolveInitialDestination(
   profile: Pick<LearnerProfileState, 'onboardingCompleted' | 'diagnosticStatus'> | null,
+  sessionActive = true,
 ): InitialDestination {
   if (!profile) return '/welcome';
+  if (!sessionActive) return '/welcome';
   if (!profile.onboardingCompleted) return '/onboarding';
   if (profile.diagnosticStatus === 'not_started') return '/diagnostic';
   return '/(tabs)/learn';
 }
 
-export function canEnterLearnerTabs(onboardingCompleted: boolean): boolean {
-  return onboardingCompleted;
+export function canEnterLearnerTabs(
+  onboardingCompleted: boolean,
+  sessionActive = true,
+): boolean {
+  return onboardingCompleted && sessionActive;
 }
