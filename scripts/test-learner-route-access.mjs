@@ -67,7 +67,8 @@ test('development preview can inspect setup screens only with an active existing
   expectDecision(resolveLearnerRouteAccess(needsDiagnostic, '/onboarding', false, true, true), 'allow', undefined);
   expectDecision(resolveLearnerRouteAccess(ready, '/onboarding', false, false, true), 'redirect', '/welcome');
   expectDecision(resolveLearnerRouteAccess(null, '/onboarding', false, true, true), 'redirect', '/privacy');
-  expectDecision(resolveLearnerRouteAccess(ready, '/onboarding', false, true, false), 'redirect', '/diagnostic');
+  expectDecision(resolveLearnerRouteAccess(needsDiagnostic, '/onboarding', false, true, false), 'redirect', '/diagnostic');
+  expectDecision(resolveLearnerRouteAccess(ready, '/onboarding', false, true, false), 'redirect', '/(tabs)/learn');
   expectDecision(resolveLearnerRouteAccess(ready, '/diagnostic', false, true, false), 'redirect', '/(tabs)/learn');
 });
 
