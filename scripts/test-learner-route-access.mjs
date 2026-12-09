@@ -76,6 +76,15 @@ test('only known same-app learner destinations can be resumed after setup', () =
   assert.equal(normalizeLearnerReturnPath('/progress/skill/speaking'), '/progress/skill/speaking');
   assert.equal(normalizeLearnerReturnPath('/profile/edit'), '/profile/edit');
   assert.equal(normalizeLearnerReturnPath('/weekly-review'), '/weekly-review');
+  assert.equal(normalizeLearnerReturnPath('/language'), '/language');
+  assert.equal(normalizeLearnerReturnPath('/language/everyday-english'), '/language/everyday-english');
+  assert.equal(normalizeLearnerReturnPath('/language/mission/meet-someone-new'), '/language/mission/meet-someone-new');
+  for (const stage of ['words', 'grammar', 'phrases', 'practice', 'speak', 'retrieval']) {
+    const destination = '/language/mission/meet-someone-new/' + stage;
+    assert.equal(normalizeLearnerReturnPath(destination), destination);
+  }
+  assert.equal(normalizeLearnerReturnPath('/language/mission/../settings'), null);
+  assert.equal(normalizeLearnerReturnPath('/language/mission/meet-someone-new/admin'), null);
   assert.equal(normalizeLearnerReturnPath('/practice'), '/(tabs)/practice');
   for (const unsafe of [
     'https://example.com',

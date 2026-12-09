@@ -29,6 +29,7 @@ const staticReturnPaths = new Set([
   '/path',
   '/plan',
   '/weekly-review',
+  '/language',
   '/practice/free-talk',
   '/practice/role-play',
   '/practice/session',
@@ -89,6 +90,14 @@ export function normalizeLearnerReturnPath(
 
   const lessonSummary = candidate.match(/^\/lesson\/summary\/([A-Za-z0-9_-]{1,100})$/);
   if (lessonSummary) return `/lesson/summary/${lessonSummary[1]}`;
+
+  const languageWorld = candidate.match(/^\/language\/([A-Za-z0-9_-]{1,100})$/);
+  if (languageWorld) return `/language/${languageWorld[1]}`;
+
+  const languageMission = candidate.match(
+    /^\/language\/mission\/([A-Za-z0-9_-]{1,100})(?:\/(words|grammar|phrases|practice|speak|retrieval))?$/,
+  );
+  if (languageMission) return candidate;
 
   const word = candidate.match(/^\/word\/([A-Za-z0-9_-]{1,100})$/);
   if (word) return `/word/${word[1]}`;
