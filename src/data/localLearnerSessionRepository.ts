@@ -3,7 +3,6 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 import { createApplicationError } from '../domain/applicationError';
 import { getDatabase } from './database';
 
-type SessionRow = { is_active: number };
 type SessionState = 'active' | 'signed_out';
 
 function sessionCorruptError() {
