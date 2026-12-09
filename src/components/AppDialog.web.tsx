@@ -47,6 +47,7 @@ export function AppDialog({
       : null;
     const dialog = document.getElementById(dialogId);
     if (!dialog) return;
+    const dialogElement = dialog as HTMLElement;
 
     const focusableSelector = [
       'button:not([disabled])',
@@ -58,11 +59,11 @@ export function AppDialog({
       '[tabindex]:not([tabindex="-1"])',
     ].join(', ');
     const getFocusableElements = () => Array.from(
-      dialog.querySelectorAll<HTMLElement>(focusableSelector),
+      dialogElement.querySelectorAll<HTMLElement>(focusableSelector),
     ).filter((element) => element.getAttribute('aria-hidden') !== 'true');
 
     const focusable = getFocusableElements();
-    (focusable[0] ?? dialog).focus();
+    (focusable[0] ?? dialogElement).focus();
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
@@ -75,16 +76,16 @@ export function AppDialog({
       const items = getFocusableElements();
       if (items.length === 0) {
         event.preventDefault();
-        dialog.focus();
+        dialogElement.focus();
         return;
       }
 
       const first = items[0];
       const last = items[items.length - 1];
-      if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+      if (event.shiftKey && (document.activeElement === first || !dialogElement.contains(document.activeElement))) {
         event.preventDefault();
         last.focus();
-      } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+      } else if (!event.shiftKey && (document.activeElement === last || !dialogElement.contains(document.activeElement))) {
         event.preventDefault();
         first.focus();
       }
