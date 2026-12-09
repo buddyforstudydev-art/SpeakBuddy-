@@ -130,3 +130,12 @@ test('onboarding completion activates the device-local learner session after pro
   assert.match(application, /await finishOnboarding\(draft\)/);
   assert.match(application, /await resumeLocalLearnerSession\(\)/);
 });
+
+
+test('local session operations are exposed through an application use-case boundary', () => {
+  const application = readFileSync(new URL('../src/application/localLearnerSession.ts', import.meta.url), 'utf8');
+  assert.match(application, /endLocalLearnerSession/);
+  assert.match(application, /isLocalLearnerSessionActive/);
+  assert.match(application, /resumeLocalLearnerSession/);
+  assert.doesNotMatch(application, /fetch\(|https?:\/\//i);
+});
