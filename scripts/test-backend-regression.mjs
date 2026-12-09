@@ -36,6 +36,7 @@ const suites = [
   { layer: 'repository-persistence', script: 'scripts/test-local-reminders.mjs' },
   { layer: 'repository-persistence', script: 'scripts/test-streaks.mjs' },
   { layer: 'repository-persistence', script: 'scripts/test-local-learner-data.mjs' },
+  { layer: 'repository-persistence', script: 'scripts/test-local-learner-session.mjs' },
   { layer: 'repository-persistence', script: 'scripts/test-appearance-settings.mjs' },
   { layer: 'repository-persistence', script: 'scripts/test-schema-data-dictionary.mjs' },
   { layer: 'application-integration', script: 'scripts/test-verified-progress-summary.mjs' },
