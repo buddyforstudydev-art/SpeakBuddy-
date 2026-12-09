@@ -81,11 +81,11 @@ export default function PracticeScreen() {
         <PracticeCategoryCard
           title="Grammar in Use"
           eyebrow="SENTENCE BUILDING"
-          description="Try a short Grammar in Use sample, then continue with contextual patterns from a Language World mission."
-          accessibilityLabel="Open Grammar in Use sample exercises"
+          description="Explore the sentence patterns used in a real-life mission, then practise them with its target words."
+          accessibilityLabel="Open contextual Grammar in Use for the Meet someone new mission"
           icon="reader-outline"
           availability="preview"
-          onPress={() => router.push('/practice/grammar')}
+          onPress={() => router.push('/language/mission/meet-someone-new/grammar')}
         />
         <PracticeCategoryCard
           title="Listening"
