@@ -319,6 +319,11 @@ test('settings UI explains the typed export-size failure and avoids raw storage 
   assert.match(screen, /The local export could not be prepared/);
 });
 
+test('learner-data deletion deliberately preserves the device-local session marker', () => {
+  const repository = readFileSync(new URL('../src/data/localLearnerDataRepository.ts', import.meta.url), 'utf8');
+  assert.doesNotMatch(repository, /DELETE FROM local_learner_session/);
+});
+
 test('deletes only learner-owned rows in a single SQLite transaction', async () => {
   const calls = [];
   let inTransaction = false;
