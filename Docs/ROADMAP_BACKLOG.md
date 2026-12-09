@@ -65,6 +65,7 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 | BL-25 | Tablet/foldable responsive navigation rail and master-detail layouts | TESTED | Phone bottom tabs, 768dp+ navigation rail, 1024dp+ vocabulary master/detail, responsive width helpers and route behavior passed workflow 47629933249. Physical fold/unfold, split-screen, TalkBack and font-scale acceptance remains DEFERRED under AND-21. |
 | BL-26 | Visual regression and automated UI test harness | TESTED — BROWSER E2E SCOPE | Playwright workflow 47658076938 passed Expo web export, Welcome/Privacy axe scans, five-question onboarding, diagnostic deferral, all five learner tabs, local profile read/edit/save/cancel, accessible-control and responsive overflow checks. Screenshot artifact 15991590588. Pixel-diff baselines are not implemented; native Android process-restart and device acceptance remain separate. |
 | BL-27 | Android device, native SQLite, accessibility and Runtime Lab native acceptance | DEFERRED | See Docs/ANDROID_STUDIO_DEFERRED_WORK.md; source development and CI continue independently |
+| BL-53 | Add device-local learner session resume, sign-out and protected-route enforcement | IMPLEMENTED — NOT VERIFIED | SQLite v6 session marker; existing profile resumes on Welcome; Me sign-out preserves learner data. This is not remote authentication or shared-device security. Automated CI pending. |
 
 ## Backlog policy
 
