@@ -46,3 +46,11 @@ test('a learner who deferred the diagnostic can enter Learn', () => {
   );
   assert.equal(canEnterLearnerTabs(true), true);
 });
+
+test('a signed-out local learner returns to Welcome without losing onboarding completion', () => {
+  const completed = { onboardingCompleted: true, diagnosticStatus: 'deferred' };
+  assert.equal(resolveInitialDestination(completed, false), '/welcome');
+  assert.equal(canEnterLearnerTabs(true, false), false);
+  assert.equal(resolveInitialDestination(completed, true), '/(tabs)/learn');
+  assert.equal(canEnterLearnerTabs(true, true), true);
+});
