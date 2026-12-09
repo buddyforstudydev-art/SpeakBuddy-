@@ -177,7 +177,7 @@ export default function LearningPathScreen() {
 }
 
 const styles = StyleSheet.create({
-  pathHero: { gap: spacing.lg, padding: spacing.xl },
+  pathHero: { gap: spacing.section, padding: spacing.xl },
   pathHeroTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   pathHeroCopy: { flex: 1, gap: spacing.sm },
   pathHeroIcon: { width: 60, height: 60, borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center' },
