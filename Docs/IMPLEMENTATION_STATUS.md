@@ -1386,3 +1386,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - FE-UX-32 starts from the current 30-route rendered audit and four viewport sizes. Focus shifts to shared design consistency, keyboard/focus behavior, long-content/text scaling, full state/action acceptance and named visual evidence.
 - Physical Android acceptance remains separate: install/cold launch, TalkBack, 200% font scale, native keyboard/Back, notification settings/delivery, SQLite process-death/restart and privacy inspection remain open.
 - Backend implementation remains paused at 11/50 (22%).
+
+## FE-UX-32 design consistency and accessibility checkpoint — 9 December 2026
+
+- Latest verified application source: `939526d545bf5e3e9153dd9957fdb231f4b63728` on `feat/android-frontend-foundation`.
+- Shared web dialog focus management, visible focus rings, destructive-action text contrast and selected-radio indicator contrast have been implemented with source and browser contract coverage.
+- Browser UI/responsive [48228349669](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228349669) passed 12/12 on app-source checkpoint `dfb83b482215f84cf4d5afe7a2b499d23bb406e3`; screenshot artifact `16249430683`.
+- Backend regression [48228636013](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228636013) passed 11/11 on `939526d545bf5e3e9153dd9957fdb231f4b63728`.
+- Android foundation [48228635979](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228635979) passed 76/76 on the same source and uploaded `speakbuddy-android-debug`, artifact `16249589104` (59,667,030 bytes; SHA-256 `37339787d13e51ad2a97f9807c70a378aa4bd1bad357dcf190ac45175c3e6f86`).
+- The later source revision after the browser checkpoint corrected the test matcher for supported RGBA theme values; application behavior was unchanged.
+- FE-UX-32 remains IN PROGRESS. Finish the shared-component route-wide audit, named screenshot baseline, acceptance report and backend integration-contract inventory before closing the frontend programme.
+- Frontend remains 9/10; backend remains 11/50 (22%), paused. Physical Android device checks are separate from CI and remain open.
