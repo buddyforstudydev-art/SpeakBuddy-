@@ -113,6 +113,7 @@ test('export allowlists fields and excludes internal IDs, audio references and r
     assert.equal(json.includes(forbidden), false);
   }
   assert.equal(json.includes('Speech transcripts and typed practice answers'), true);
+  assert.equal(json.includes('Device-local session state'), true);
 });
 
 test('cancels the local reminder before deleting learner records', async () => {
