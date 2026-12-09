@@ -61,7 +61,7 @@ export function OptionCard({
           },
         ]}
       >
-        {selected ? <View style={styles.indicatorDot} /> : null}
+        {selected ? <View style={[styles.indicatorDot, { backgroundColor: colors.background }]} /> : null}
       </View>
     </Pressable>
   );
@@ -94,6 +94,5 @@ const styles = StyleSheet.create({
     width: 7,
     height: 7,
     borderRadius: radius.pill,
-    backgroundColor: colors.background,
   },
 });
