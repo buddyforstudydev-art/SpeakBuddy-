@@ -2551,3 +2551,37 @@ Backend tracker: **11/50 (22%), paused**
 - Android workflow [47887106576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47887106576) passed TypeScript, ESLint, all registered regression tests, Android/web bundles, native project generation and local speech module autolinking. Gradle debug APK assembly was in progress at the last status check; do not assume an APK exists.
 - FE-UX-25 remains IN PROGRESS until native packaging and final acceptance checks complete. Frontend progress remains 2/10; backend remains 11/50 and paused.
 - The branch may have a newer docs-only HEAD; always inspect the actual branch head and latest run IDs before continuing.
+
+
+# Current handoff — FE-UX-31 closed; continue FE-UX-32 — 9 December 2026
+
+## Repository state
+
+- Repository: `buddyforstudydev-art/SpeakBuddy-`
+- Active branch: `feat/android-frontend-foundation`
+- Verified source revision at FE-UX-31 closeout: `8a9576d41feef4961c45e0f7bcad53a1f001af6f`
+- Frontend programme: **9/10 complete**. FE-UX-23 through FE-UX-31 are complete at the recorded automated CI acceptance scope. FE-UX-32 is active.
+- Backend implementation remains paused at **11/50 (22%)**. Do not resume backend work until the frontend release acceptance and product-owner review gate is met.
+
+## FE-UX-31 final CI evidence
+
+- Android foundation [48124541296](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541296): SUCCESS, 80/80 steps. APK artifact `speakbuddy-android-debug`, ID `16197848785`, 59,667,011 bytes; SHA-256 `f84e2ebb1f0677e8dea0e8173446db571c650e6882e00246386fecc910a480d5`.
+- Browser UI/responsive [48124541294](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541294): SUCCESS, 12/12 steps; screenshot artifact `16197357612`.
+- Backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327): SUCCESS, 11/11 steps.
+- These workflows ran against the same source commit. TypeScript, ESLint, focused regression/contract tests, Android/web bundles, native generation/autolinking and browser axe WCAG 2.2 A/AA/responsive checks passed.
+
+## Immediate next actions — FE-UX-32
+
+1. Audit shared design tokens and reusable components across all learner routes; identify visual drift rather than redesigning screens without evidence.
+2. Extend the existing 30-route/four-viewport browser matrix with keyboard/focus order, visible focus, dialog focus management, form errors, long labels and state transitions.
+3. Verify consistent typography, spacing, surfaces, color themes and component variants across loading/empty/error/unavailable/success states.
+4. Capture a named screenshot baseline and produce a concise frontend acceptance report.
+5. Record backend integration contracts required for the approved MVP, but do not implement backend features during the frontend-first phase.
+6. Keep TalkBack, 200% native font scale, Android keyboard/system Back, notification settings/delivery, SQLite process-death/restart and privacy inspection in the physical-device runbook.
+
+## Important constraints
+
+- Do not merge or switch to `main`; work only on `feat/android-frontend-foundation`.
+- Keep sample/demo experiences separate from production learner records and label illustrative outputs.
+- Do not activate speech/AI, remote accounts, cloud sync, model downloads, admin CMS, payments or production content not approved in the source specifications.
+- Do not treat the CI APK as a physical-device release approval.

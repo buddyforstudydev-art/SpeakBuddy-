@@ -84,3 +84,8 @@ FE-UX-30 is complete for automated CI acceptance: Android workflow [48066294820]
 ## FE-UX-31 test-harness correction checkpoint — 8 December 2026
 
 Source revision 09713526cd1b7786720cd3a5c4a8336ac8b9385e includes the profile-editor render wait and a unique labelled-input selector for the unsupported web reminder control. Android [48120673000](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673000), browser [48120673293](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673293) and backend [48120673127](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48120673127) workflows are verifying this revision. FE-UX-31 remains in progress.
+
+
+## Frontend programme checkpoint — 9 December 2026
+
+FE-UX-31 (Profile, Settings, Privacy and Reminders) is complete for automated CI acceptance on `8a9576d41feef4961c45e0f7bcad53a1f001af6f`. Android [48124541296](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541296) passed 80/80 and uploaded APK artifact `16197848785`; browser [48124541294](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541294) passed 12/12 with screenshot artifact `16197357612`; backend regression [48124541327](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48124541327) passed 11/11. Frontend progress is **9/10** and FE-UX-32 is active. Physical Android acceptance remains separate; backend implementation remains paused at 11/50 (22%). See `AI_HANDOFF.md` and `tasks/FRONTEND_MVP_COMPLETION_TRACKER.md`.
