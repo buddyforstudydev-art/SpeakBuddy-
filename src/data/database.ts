@@ -1,6 +1,6 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 
-const CURRENT_SCHEMA_VERSION = 5;
+const CURRENT_SCHEMA_VERSION = 6;
 
 let databasePromise: Promise<SQLiteDatabase> | null = null;
 let databaseClosePromise: Promise<void> | null = null;
@@ -169,6 +169,15 @@ async function initializeDatabase(databaseName: string): Promise<SQLiteDatabase>
         "CREATE TABLE IF NOT EXISTS local_appearance_settings (setting_id INTEGER PRIMARY KEY NOT NULL CHECK (setting_id = 1), color_scheme TEXT NOT NULL CHECK (color_scheme IN ('system', 'light', 'dark')), updated_at TEXT NOT NULL);",
       );
       await openedDatabase.execAsync('PRAGMA user_version = 5;');
+    });
+  }
+
+  if (version < 6) {
+    await openedDatabase.withTransactionAsync(async () => {
+      await openedDatabase.execAsync(
+        "CREATE TABLE IF NOT EXISTS local_learner_session (session_id INTEGER PRIMARY KEY NOT NULL CHECK (session_id = 1), is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)), updated_at TEXT NOT NULL);",
+      );
+      await openedDatabase.execAsync('PRAGMA user_version = 6;');
     });
   }
 
