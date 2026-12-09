@@ -76,7 +76,8 @@
     "test:responsive-layout": "node scripts/test-responsive-layout.mjs",
     "test:profile-editing": "node scripts/test-profile-editing.mjs",
     "test:profile-editing-ui": "node scripts/test-profile-editing-ui.mjs",
-    "test:phase-two-preview": "node scripts/test-phase-two-preview.mjs"
+    "test:phase-two-preview": "node scripts/test-phase-two-preview.mjs",
+    "test:workflow-security": "node scripts/test-workflow-security.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

@@ -26,6 +26,9 @@ on:
       - "Docs/CONTENT_REQUIREMENTS_RECONCILIATION.md"
       - ".github/workflows/backend-regression-acceptance.yml"
 
+permissions:
+  contents: read
+
 concurrency:
   group: speakbuddy-backend-regression-${{ github.ref }}
   cancel-in-progress: true
@@ -39,6 +42,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4

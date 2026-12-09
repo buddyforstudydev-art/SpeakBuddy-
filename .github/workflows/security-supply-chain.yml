@@ -1,0 +1,71 @@
+name: Security and supply-chain checks
+
+on:
+  push:
+    branches:
+      - feat/android-frontend-foundation
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/test-workflow-security.mjs"
+      - ".github/dependabot.yml"
+      - ".github/workflows/**"
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - "scripts/test-workflow-security.mjs"
+      - ".github/dependabot.yml"
+      - ".github/workflows/**"
+  schedule:
+    - cron: "17 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: speakbuddy-security-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Audit dependencies and publish CycloneDX SBOM
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Verify workflow least-privilege configuration
+        run: npm run test:workflow-security
+
+      - name: Generate CycloneDX software bill of materials
+        run: |
+          mkdir -p artifacts/security
+          npm sbom --sbom-format cyclonedx > artifacts/security/speakbuddy.cdx.json
+
+      - name: Audit production and development dependencies
+        run: npm audit --audit-level=high
+
+      - name: Upload CycloneDX SBOM
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: speakbuddy-cyclonedx-sbom
+          path: artifacts/security/speakbuddy.cdx.json
+          if-no-files-found: warn
+          retention-days: 30
