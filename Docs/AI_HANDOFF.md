@@ -2705,7 +2705,7 @@ This section supersedes older frontend/backend continuation notes above where th
 
 - Repository: `buddyforstudydev-art/SpeakBuddy-`.
 - Active branch: `feat/android-frontend-foundation` only.
-- Latest documentation commit: `48591cbe1b99c61cdf16cb5da47311dbd7331730` (security audit documentation). Do not switch branches, merge or deploy without explicit direction.
+- Security audit documentation was added in commit `48591cbe1b99c61cdf16cb5da47311dbd7331730`; later changelog/handoff and verification-evidence updates are on the same active branch. Do not switch branches, merge or deploy without explicit direction.
 - Language Worlds first-mission vertical slice is implemented as a clearly labelled preview: world → mission → words → Grammar in Use → phrases → guided practice → speaking brief → retrieval.
 - The Practice tab retains the legacy Grammar sample route and has a separate shortcut to contextual mission Grammar.
 - Learner route return-path allowlisting accepts only the Language World directory, one-segment world IDs and the defined mission stage names.
@@ -2715,7 +2715,7 @@ This section supersedes older frontend/backend continuation notes above where th
 
 - Backend regression [48277801131](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801131): SUCCESS on `c4dbfff00a4783bb7c236fa84687e5bc7b9d1862`.
 - Browser UI/responsive [48277618754](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277618754): SUCCESS on app-source checkpoint `2095dd65247fcb458b9d050198277f02da924eb7`; the later `c4dbfff` change was a test-only assertion update. Screenshot artifact `16271100862`.
-- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347): TypeScript, ESLint, all registered route/domain/application regression suites, SQLite migration checks, Android/web bundle exports, native project generation and speech-module autolinking passed. Gradle APK assembly was still in progress at the last check; no APK artifact may be claimed until upload succeeds.
+- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347): SUCCESS. TypeScript, ESLint, all registered route/domain/application regression suites, SQLite migration checks, Android/web bundle exports, native project generation, speech-module autolinking, Gradle APK assembly and artifact upload passed. APK artifact `16271930533`, 59,667,013 bytes; SHA-256 `388c4c4d3ddd960734e115228482931532e9bc1940ec11d461fb11dfe124ca07`.
 - Dependency remediation preview [48273377342](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48273377342): FAILED at `npm audit fix --package-lock-only`. Candidate artifact `16267579202` reported 26 vulnerabilities (6 high, 20 moderate, no critical). Candidate install and regression steps were skipped. See `Docs/DEPENDENCY_SECURITY_AUDIT.md`.
 
 ## Current constraints
@@ -2729,7 +2729,7 @@ This section supersedes older frontend/backend continuation notes above where th
 
 ## Next safe actions
 
-1. Re-check Android workflow `48277801347` and confirm APK assembly plus artifact upload before claiming a native build.
+1. Android workflow `48277801347` and APK artifact `16271930533` are verified for source checkpoint `c4dbfff`; physical-device acceptance remains open.
 2. Continue the dependency audit through an isolated SDK 54-compatible candidate; do not change the committed lockfile until `npm ci`, Expo Doctor, typecheck, lint, backend regressions, Android build and browser/responsive checks all pass on the exact candidate.
 3. Keep BE-02 blocked until the curriculum/English editorial approval is supplied. Do not bypass this gate with engineering assumptions.
 4. After the dependency candidate, choose only engineering tasks whose product/content/security inputs are already approved. Maintain the preview/production boundary.

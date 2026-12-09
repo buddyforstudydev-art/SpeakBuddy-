@@ -15,7 +15,7 @@ All notable project changes are documented here.
 ### Verification
 - Backend regression [48277801131](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801131): SUCCESS on source checkpoint `c4dbfff00a4783bb7c236fa84687e5bc7b9d1862`.
 - Browser UI/responsive [48277618754](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277618754): SUCCESS on app-source checkpoint `2095dd65247fcb458b9d050198277f02da924eb7`; screenshot artifact `16271100862`.
-- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347): TypeScript, ESLint, regression suites, Android/web bundle exports, native project generation and speech-module autolinking passed. Gradle APK assembly remained in progress at the last check; no APK artifact is claimed.
+- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347): SUCCESS. TypeScript, ESLint, regression suites, Android/web bundle exports, native project generation, speech-module autolinking, Gradle APK assembly and upload all passed. APK artifact `16271930533` (59,667,013 bytes; SHA-256 `388c4c4d3ddd960734e115228482931532e9bc1940ec11d461fb11dfe124ca07`).
 
 ### Boundaries
 - Language Worlds and its content remain visibly labelled design/sample preview. No reviewed curriculum, canonical content contract, production content pack, persistent mission completion, CEFR placement, mastery or Core-3000 coverage is claimed.

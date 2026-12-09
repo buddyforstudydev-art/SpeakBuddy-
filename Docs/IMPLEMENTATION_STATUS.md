@@ -1438,3 +1438,13 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - The session lifecycle is therefore accepted at automated regression/source scope. Physical Android process-restart, device sharing, TalkBack and real-device behavior remain separate acceptance gates.
 - This feature remains a single-device navigation session, not authentication, account isolation or security against another device user.
 - BE-02 remains blocked pending the curriculum/English editorial approval required by the content-schema gate. No production content contract, importer or pack was created by this checkpoint.
+
+
+## Android foundation CI closeout — 9 December 2026
+
+- Source checkpoint: `c4dbfff00a4783bb7c236fa84687e5bc7b9d1862` on `feat/android-frontend-foundation`.
+- Backend regression [48277801131](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801131): SUCCESS.
+- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347): SUCCESS. TypeScript, ESLint, all registered regression suites, SQLite migration checks, Android/web bundle exports, native project generation, local speech-module autolinking, Gradle debug APK assembly and upload all completed successfully.
+- Android debug APK artifact: `speakbuddy-android-debug`, ID `16271930533`, 59,667,013 bytes; SHA-256 `388c4c4d3ddd960734e115228482931532e9bc1940ec11d461fb11dfe124ca07`; expiry 16 December 2026.
+- Browser UI/responsive [48277618754](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277618754): SUCCESS on app-source checkpoint `2095dd65247fcb458b9d050198277f02da924eb7`; subsequent `c4dbfff` source delta was test-only.
+- Automated CI is complete for this source checkpoint. Physical Android installation, process restart, TalkBack, font scaling, notification delivery and real-device acceptance remain open.
