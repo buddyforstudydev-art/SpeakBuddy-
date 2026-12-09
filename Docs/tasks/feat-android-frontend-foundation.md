@@ -2009,3 +2009,18 @@ Physical-device checks remain governed by the Android device acceptance runbook.
 ### Physical-device gates remain separate
 
 Install/cold launch, TalkBack, 200% font scale, native keyboard/system Back, real notification behavior, SQLite process-death/restart, microphone lifecycle and device privacy inspection remain open under `ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`. CI APK packaging is not a substitute for physical-device verification.
+
+
+---
+
+## FE-UX-33 — Product experience completion across all learner tabs — 9 December 2026
+
+**Status:** IN PROGRESS  
+**Checklist:** `Docs/tasks/FE-UX-33-product-experience-completion.md`  
+**Source baseline:** `efadb7a609e7172ae04c8e6f3b93908365b3af45`
+
+- FE-UX-33A is selected first: provide a safe development-only way to inspect Welcome, Privacy, five-question Onboarding and Diagnostic while a completed local learner profile already exists.
+- The preview must not mutate saved learner data or relax production route guards.
+- The umbrella workstream then verifies and improves Learn, Practice, Words, Progress and Me, including every nested route and interaction.
+- Production diagnostic, CEFR placement, approved curriculum/content, Core-3000 spaced review, production speech/AI and pack installation remain gated by their existing product/editorial/security decisions.
+- The existing automated frontend programme remains 10/10; FE-UX-33 is additional work and must not rewrite prior completion evidence.
