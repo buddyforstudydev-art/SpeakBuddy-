@@ -55,6 +55,8 @@ Therefore:
 - Do not make signup mandatory for the offline MVP.
 - Do not add password storage or OAuth flows without an approved identity architecture.
 - A local learner profile is not a remote authenticated account.
+- The current device-local session flag only controls normal app navigation. Sign-out does not encrypt, lock or delete local records; anyone with access to the unlocked device can resume the profile. Do not describe it as authentication or shared-device isolation.
+- The session marker is app navigation metadata, excluded from learner export and preserved by the separate learner-data deletion operation.
 - Do not claim that reinstall/device transfer recovery is possible unless separately designed.
 - A future admin console requires distinct operator authentication, server-side role authorization, MFA recommendation, audit events and session revocation. UI-only role checks are insufficient.
 
