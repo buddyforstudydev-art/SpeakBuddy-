@@ -1,0 +1,79 @@
+name: Dependency remediation preview
+
+on:
+  push:
+    branches:
+      - feat/android-frontend-foundation
+    paths:
+      - ".github/workflows/dependency-remediation-preview.yml"
+      - "package.json"
+      - "package-lock.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: speakbuddy-dependency-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    name: Apply non-breaking audit fixes and verify the candidate lockfile
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.13.0
+          cache: npm
+
+      - name: Install the committed lockfile
+        run: npm ci
+
+      - name: Apply non-breaking npm security updates only
+        run: npm audit fix --package-lock-only --no-fund
+
+      - name: Reinstall from the candidate lockfile
+        run: npm ci
+
+      - name: Check candidate TypeScript and lint
+        run: |
+          npm run typecheck
+          npm run lint
+
+      - name: Run the candidate backend regression matrix
+        run: npm run test:backend-regression
+
+      - name: Record remaining high-severity audit findings without hiding the result
+        if: always()
+        run: |
+          mkdir -p artifacts/dependency-remediation
+          set +e
+          npm audit --audit-level=high > artifacts/dependency-remediation/audit.txt 2>&1
+          status=$?
+          set -e
+          echo "${status}" > artifacts/dependency-remediation/audit-exit-code.txt
+          if [ "${status}" -eq 0 ]; then
+            echo "No high or critical dependency advisories remain."
+          else
+            echo "High or critical advisories remain. Review audit.txt; no major dependency upgrade was forced."
+          fi
+          exit 0
+
+      - name: Upload candidate dependency lock and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: speakbuddy-dependency-remediation-candidate
+          path: |
+            package-lock.json
+            artifacts/dependency-remediation/**
+          if-no-files-found: error
+          retention-days: 7

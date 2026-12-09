@@ -8,6 +8,7 @@ const requiredWorkflows = [
   '.github/workflows/ui-smoke.yml',
   '.github/workflows/ai-runtime-lab.yml',
   '.github/workflows/security-supply-chain.yml',
+  '.github/workflows/dependency-remediation-preview.yml',
 ];
 
 for (const path of requiredWorkflows) {
