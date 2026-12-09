@@ -388,7 +388,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
 
     const tabs = [
       { label: 'Practice and speaking', title: 'Practice with purpose.', file: 'practice' },
-      { label: 'Vocabulary and review', title: 'Words for everyday conversations.', file: 'words' },
+      { label: 'Vocabulary and review', title: 'Words that power real conversations.', file: 'words' },
       { label: 'Learning progress', title: 'Progress that means something.', file: 'progress' },
       { label: 'Profile and settings', title: 'Me', file: 'me' },
     ];
@@ -852,7 +852,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
       }
 
       if (route.path === '/words') {
-        await page.getByRole('heading', { name: 'Words for everyday conversations.', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Words that power real conversations.', exact: true }).waitFor();
         await page.getByText('SAMPLE WORD BANK', { exact: true }).waitFor();
         const filters = page.getByRole('radiogroup', { name: 'Filter vocabulary by part of speech' }).getByRole('radio');
         assert.equal(await filters.count(), 4, 'the sample catalogue should expose four part-of-speech filters');
@@ -901,7 +901,7 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         // Verify the wide-screen master/detail catalogue rather than only the compact list.
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto(baseUrl + '/words', { waitUntil: 'networkidle', timeout: 45000 });
-        await page.getByRole('heading', { name: 'Words for everyday conversations.', exact: true }).waitFor();
+        await page.getByRole('heading', { name: 'Words that power real conversations.', exact: true }).waitFor();
         await page.getByLabel('Vocabulary list and selected word').waitFor();
         await page.getByRole('button', { name: 'Select word question', exact: true }).click();
         await page.getByText('question', { exact: true }).last().waitFor();

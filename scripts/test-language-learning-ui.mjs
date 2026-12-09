@@ -55,9 +55,15 @@ for (const exported of ['getLanguageWorlds', 'getLanguageWorld', 'getLanguageMis
 }
 assert.doesNotMatch(learningFacade, /fetch\s*\(|getDatabase\s*\(|requestRecordingPermission/);
 
+const wordsTabForMission = read('app/(tabs)/words.tsx');
+assert.match(wordsTabForMission, /getLanguageMissionWords/);
+assert.match(wordsTabForMission, /WORDS FROM THE CURRENT MISSION/);
+assert.match(wordsTabForMission, /Open all mission words/);
 const vocabularyFacade = read('src/application/vocabularyPreview.ts');
-assert.match(vocabularyFacade, /getLanguageMissionWords/);
-assert.match(vocabularyFacade, /getLanguageWord/);
+assert.match(vocabularyFacade, /searchDemoVocabulary/);
+assert.doesNotMatch(vocabularyFacade, /getLanguageMissionWords|getLanguageWord/);
+const wordDetailForMission = read('app/word/[wordId].tsx');
+assert.match(wordDetailForMission, /getLanguageWord\(wordId\) \?\? getVocabularyWordPreview\(wordId\)/);
 
 const learn = read('app/(tabs)/learn.tsx');
 const worldCard = read('src/components/LanguageWorldCard.tsx');

@@ -11,6 +11,7 @@ import { Screen } from '@/components/Screen';
 import { ScreenHeader } from '@/components/ScreenHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { getVocabularyWordPreview } from '@/application/vocabularyPreview';
+import { getLanguageWord } from '@/application/languageLearning';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { radius, spacing } from '@/design-system/tokens';
 
@@ -18,7 +19,7 @@ export default function WordDetailScreen() {
   const { wordId } = useLocalSearchParams<{ wordId: string }>();
   const { colors } = useSpeakBuddyTheme();
   const [showAudioInfo, setShowAudioInfo] = useState(false);
-  const entry = getVocabularyWordPreview(wordId);
+  const entry = getLanguageWord(wordId) ?? getVocabularyWordPreview(wordId);
 
   if (!entry) {
     return (

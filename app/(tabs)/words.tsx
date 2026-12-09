@@ -11,6 +11,7 @@ import { ScreenHeader } from '@/components/ScreenHeader';
 import { SectionHeader } from '@/components/SectionHeader';
 import { StatePanel } from '@/components/StatePanel';
 import { searchVocabularyPreview } from '@/application/vocabularyPreview';
+import { getLanguageMissionWords } from '@/application/languageLearning';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { shouldUseWordsMasterDetail } from '@/design-system/responsiveLayout';
 import { radius, spacing } from '@/design-system/tokens';
@@ -50,6 +51,7 @@ export default function WordsScreen() {
   const [activeFilter, setActiveFilter] = useState<WordFilter>('all');
   const [activeTopic, setActiveTopic] = useState<TopicFilter>('all');
   const [selectedWordId, setSelectedWordId] = useState<string | null>(null);
+  const missionWords = useMemo(() => getLanguageMissionWords('meet-someone-new'), []);
   const words = useMemo(
     () => searchVocabularyPreview(query)
       .filter((entry) => matchesPartOfSpeech(entry.partOfSpeech, activeFilter))
@@ -79,6 +81,36 @@ export default function WordsScreen() {
         </AppText>
         <PrimaryButton label="Explore Language Worlds" onPress={() => router.push('/language')} />
         <PrimaryButton variant="secondary" label="Open Grammar in Use in context" onPress={() => router.push('/language/mission/meet-someone-new/grammar')} />
+      </GlassCard>
+
+      <GlassCard variant="raised" style={styles.missionWordsCard}>
+        <View style={styles.noticeHeading}>
+          <Ionicons name="compass-outline" size={17} color={colors.violet} />
+          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>WORDS FROM THE CURRENT MISSION · PREVIEW</AppText>
+        </View>
+        <AppText variant="bodySmall" muted>
+          These four words support the Meet someone new mission. Open one to see its meaning and example, then connect it to the mission’s Grammar in Use patterns.
+        </AppText>
+        {missionWords.map((word) => (
+          <Pressable
+            key={word.id}
+            accessibilityRole="button"
+            accessibilityLabel={'Open mission word ' + word.word}
+            accessibilityHint="Opens this word with its mission context and related grammar."
+            onPress={() => router.push({ pathname: '/word/[wordId]', params: { wordId: word.id } })}
+            style={({ pressed }) => [
+              styles.missionWordRow,
+              { backgroundColor: colors.glass, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
+            ]}
+          >
+            <View style={styles.missionWordCopy}>
+              <AppText variant="bodyLarge" style={{ fontWeight: '700' }}>{word.word}</AppText>
+              <AppText variant="caption" muted>{word.meaning}</AppText>
+            </View>
+            <Ionicons name="chevron-forward" size={18} color={colors.tertiary} />
+          </Pressable>
+        ))}
+        <PrimaryButton label="Open all mission words" onPress={() => router.push('/language/mission/meet-someone-new/words')} />
       </GlassCard>
 
       <GlassCard variant="soft" style={styles.noticeCard}>
@@ -332,6 +364,9 @@ const styles = StyleSheet.create({
   searchInput: { flex: 1, minHeight: 48, fontSize: 16 },
   clearSearchButton: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   noticeCard: { gap: spacing.sm },
+  missionWordsCard: { gap: spacing.sm },
+  missionWordRow: { minHeight: 56, borderWidth: 1, borderRadius: radius.md, padding: spacing.sm, flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  missionWordCopy: { flex: 1, gap: 2 },
   noticeHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   coverageCard: { gap: spacing.sm },
   coverageTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
