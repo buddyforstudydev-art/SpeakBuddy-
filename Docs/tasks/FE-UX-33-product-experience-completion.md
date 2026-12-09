@@ -1,0 +1,78 @@
+# FE-UX-33 — Product experience completion across all learner tabs
+
+**Status:** IN PROGRESS  
+**Branch:** `feat/android-frontend-foundation`  
+**Planning date:** 9 December 2026  
+**Parent scope:** Android-first SpeakBuddy learner application  
+**Architecture guardrail:** Preserve offline-first, device-local learner data, existing five-tab navigation and preview/production boundaries.
+
+## Objective
+
+Turn the existing frontend foundation into a coherent, discoverable and testable learner experience. Work from the repository's approved product specifications and current source; do not restart completed frontend work or replace the existing architecture.
+
+The workstream covers first-launch discoverability, the Learn dashboard, all five tabs, nested learner routes, real interaction paths, empty/loading/error/unavailable states and quality verification. Implement available local functionality. Keep unavailable production services explicitly gated rather than simulating them.
+
+## Execution order and checklist
+
+### FE-UX-33A — First-launch journey and safe preview access
+
+- [ ] [IN PROGRESS] Provide a development-only entry from Me to inspect the actual Welcome → Privacy → five-question Onboarding → Diagnostic journey even when a completed local profile exists.
+- [ ] [NOT STARTED] Ensure preview navigation never overwrites, resets or deletes the saved learner profile, local session, lesson history, streaks or reminders.
+- [ ] [NOT STARTED] Preserve the normal production route guards and normal first-launch behavior.
+- [ ] [NOT STARTED] Add focused route/onboarding regression tests for preview mode and data isolation.
+- [ ] [NOT STARTED] Verify the preview can return to the existing learner session without changing local data.
+
+### FE-UX-33B — Learn dashboard and learning-path experience
+
+- [ ] [NOT STARTED] Improve visual hierarchy and primary-action clarity using existing theme tokens and reusable components.
+- [ ] [NOT STARTED] Make all available learning entry points discoverable: resume lesson, today's sample, Language Worlds, Words, contextual Grammar in Use, Practice, Path, Plan and Weekly Review.
+- [ ] [NOT STARTED] Keep sample path and mission content explicitly labelled; do not imply an assessed or personalized plan.
+
+### FE-UX-33C — Practice tab and speaking routes
+
+- [ ] [NOT STARTED] Verify every Practice card opens its intended route and every route has a useful next/back path.
+- [ ] [NOT STARTED] Keep Free Talk and Role-play scripted previews clearly separated from live AI/audio capability.
+- [ ] [NOT STARTED] Keep Listening, Pronunciation, Debate and Group Discussion unavailable/Phase 2 states accurate until dependencies are approved and implemented.
+
+### FE-UX-33D — Words and contextual grammar
+
+- [ ] [NOT STARTED] Verify search, part-of-speech/topic filters, word detail, mission-linked words and review navigation.
+- [ ] [NOT STARTED] Preserve the distinction between sample vocabulary/review and the approved Core-3000 catalogue or persistent spaced repetition.
+- [ ] [NOT STARTED] Ensure the first Language World mission connects words, Grammar in Use, phrases and speaking practice.
+
+### FE-UX-33E — Progress and learner profile
+
+- [ ] [NOT STARTED] Verify verified activity, sample history, skill details, weekly review and empty/error recovery paths.
+- [ ] [NOT STARTED] Verify Me, profile editing, settings, reminders, privacy/data and Pack Manager navigation.
+- [ ] [NOT STARTED] Do not manufacture scores, CEFR placement, learning minutes, vocabulary coverage, mastery or AI feedback.
+
+### FE-UX-33F — Cross-tab quality and release evidence
+
+- [ ] [NOT STARTED] Run TypeScript, ESLint, focused feature contracts and backend regression tests.
+- [ ] [NOT STARTED] Run browser route/viewport/accessibility checks and Android foundation/APK workflow on the exact source revision.
+- [ ] [NOT STARTED] Record physical-device checks separately; CI/browser success is not device acceptance.
+- [ ] [NOT STARTED] Update implementation status, frontend matrix, changelog, documentation index and AI handoff with verified evidence.
+
+## Acceptance criteria
+
+1. A developer can inspect the real first-launch screens from the Me tab without deleting or altering existing learner data.
+2. Normal production routing is unchanged.
+3. Every visible primary action in all five tabs leads to a valid route or a clearly explained, truthful unavailable state.
+4. Every implemented local preview is interactive and recoverable; no preview is represented as production AI, assessment or approved curriculum.
+5. Existing navigation, database schema, offline-first guarantees, privacy boundaries and automated accessibility assertions are preserved.
+6. Implementation and test status are reported separately using the project task-state vocabulary.
+
+## Current checkpoint
+
+- [SOURCE] Existing automated frontend programme: 10/10 workstreams completed for CI acceptance.
+- [SOURCE] Active code branch: `feat/android-frontend-foundation`.
+- [SOURCE] Latest branch head at task creation: `efadb7a609e7172ae04c8e6f3b93908365b3af45`.
+- [SOURCE] Existing frontend already contains Welcome, Privacy, five-question Onboarding, Diagnostic briefing, five tabs, Language Worlds, lesson player, Words, Practice, Progress, Me, Settings and Pack Manager routes.
+- [OPEN] A completed saved local profile can bypass the first-launch screens; current developer tools do not provide a safe non-destructive first-launch preview.
+- [OPEN] Production diagnostic, approved curriculum/content, adaptive plan generation, Core-3000 review integration, production speech/AI and pack installation remain gated in the backend/content handoff.
+
+## Change log
+
+| Date | Change |
+|---|---|
+| 9 December 2026 | Created workstream after product-owner request to complete the experience across all learner tabs. FE-UX-33A selected first. |
