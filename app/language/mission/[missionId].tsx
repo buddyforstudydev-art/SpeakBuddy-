@@ -16,7 +16,9 @@ const stageRoutes = {
   vocabulary: 'words',
   grammar: 'grammar',
   phrases: 'phrases',
+  'guided-practice': 'practice',
   speaking: 'speak',
+  retrieval: 'retrieval',
 } as const;
 
 export default function LanguageMissionScreen() {
@@ -90,7 +92,9 @@ export default function LanguageMissionScreen() {
             { id: 'vocabulary', title: 'Words in context', description: mission.vocabulary.length + ' mission words', icon: 'book-outline' as const },
             { id: 'grammar', title: 'Grammar in Use', description: mission.grammarPatterns.length + ' sentence patterns', icon: 'git-branch-outline' as const },
             { id: 'phrases', title: 'Natural phrases', description: mission.phrases.length + ' conversation chunks', icon: 'chatbubble-ellipses-outline' as const },
+            { id: 'guided-practice', title: 'Guided sentence practice', description: 'Build a sentence using target words', icon: 'create-outline' as const },
             { id: 'speaking', title: 'Speak the mission', description: 'Use the language in context', icon: 'mic-outline' as const },
+            { id: 'retrieval', title: 'Recall the words', description: 'Remember without looking', icon: 'layers-outline' as const },
           ]).map((area) => (
             <Pressable
               key={area.id}

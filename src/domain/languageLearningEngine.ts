@@ -57,6 +57,52 @@ export function evaluateGrammarAnswer(
   };
 }
 
+export type GuidedPracticeEvaluation = Readonly<{
+  containsTargetLanguage: boolean;
+  matchedTargetWords: readonly string[];
+  normalizedDraft: string;
+}>;
+
+export function evaluateGuidedPracticeDraft(
+  draft: string,
+  targetWords: readonly string[],
+): GuidedPracticeEvaluation {
+  if (typeof draft !== 'string' || !Array.isArray(targetWords)) {
+    throw new TypeError('A practice draft and target word list are required.');
+  }
+  const normalizedDraft = normalizeLanguageAnswer(draft);
+  const tokens = new Set(normalizedDraft.split(/[^a-z0-9'-]+/u).filter(Boolean));
+  const matchedTargetWords = targetWords.filter((word) => {
+    const normalizedWord = normalizeLanguageAnswer(word);
+    return normalizedWord.length > 0 && tokens.has(normalizedWord);
+  });
+  return {
+    containsTargetLanguage: matchedTargetWords.length > 0,
+    matchedTargetWords,
+    normalizedDraft,
+  };
+}
+
+export type VocabularyRecallEvaluation = Readonly<{
+  isMatch: boolean;
+  normalizedAnswer: string;
+}>;
+
+export function evaluateVocabularyRecallAnswer(
+  answer: string,
+  targetWord: string,
+): VocabularyRecallEvaluation {
+  if (typeof answer !== 'string' || typeof targetWord !== 'string') {
+    throw new TypeError('A recall answer and target word must be strings.');
+  }
+  const normalizedAnswer = normalizeLanguageAnswer(answer);
+  return {
+    isMatch: normalizedAnswer.length > 0 &&
+      normalizedAnswer === normalizeLanguageAnswer(targetWord),
+    normalizedAnswer,
+  };
+}
+
 export function deriveMissionJourney(
   completedStageIds: readonly LanguageMissionStageId[] = [],
 ): Readonly<{

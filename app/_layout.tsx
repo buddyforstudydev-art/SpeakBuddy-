@@ -184,7 +184,9 @@ function RootStack({
         <Stack.Screen name="language/mission/[missionId]/words" />
         <Stack.Screen name="language/mission/[missionId]/grammar" />
         <Stack.Screen name="language/mission/[missionId]/phrases" />
+        <Stack.Screen name="language/mission/[missionId]/practice" />
         <Stack.Screen name="language/mission/[missionId]/speak" />
+        <Stack.Screen name="language/mission/[missionId]/retrieval" />
         <Stack.Screen name="lesson/[lessonId]" />
         <Stack.Screen name="lesson/player/[lessonId]" />
         <Stack.Screen name="lesson/summary/[lessonId]" />

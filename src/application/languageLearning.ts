@@ -12,6 +12,8 @@ import {
 import {
   deriveMissionJourney,
   evaluateGrammarAnswer,
+  evaluateGuidedPracticeDraft,
+  evaluateVocabularyRecallAnswer,
   type LanguageMissionStageId,
 } from '@/domain/languageLearningEngine';
 
@@ -54,6 +56,22 @@ export function checkLanguageGrammarAnswer(
   const pattern = getLanguageGrammarPatternById(patternId);
   if (!pattern) return null;
   return evaluateGrammarAnswer(answer, pattern.acceptedAnswers);
+}
+
+export function checkGuidedPracticeDraft(missionId: string, draft: string) {
+  const mission = getLanguageMissionPreviewById(missionId);
+  if (!mission) return null;
+  return evaluateGuidedPracticeDraft(
+    draft,
+    mission.vocabulary.map((word) => word.word),
+  );
+}
+
+export function checkVocabularyRecallAnswer(missionId: string, wordId: string, answer: string) {
+  const mission = getLanguageMissionPreviewById(missionId);
+  const targetWord = mission?.vocabulary.find((word) => word.id === wordId);
+  if (!targetWord) return null;
+  return evaluateVocabularyRecallAnswer(answer, targetWord.word);
 }
 
 export function getLanguageMissionJourney(
