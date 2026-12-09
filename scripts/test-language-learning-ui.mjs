@@ -51,7 +51,7 @@ const guidedPracticeRoute = read(routeFiles[6]);
 assert.match(guidedPracticeRoute, /checkGuidedPracticeDraft/);
 assert.match(guidedPracticeRoute, /Write your guided practice sentence/);
 assert.match(guidedPracticeRoute, /only looks for target vocabulary/);
-assert.doesNotMatch(guidedPracticeRoute, /saveAttempt|recordMastery|fetch\\s*\\(/i);
+assert.doesNotMatch(guidedPracticeRoute, /saveAttempt|recordMastery|fetch\s*\(/i);
 
 const speakingRoute = read(routeFiles[7]);
 assert.match(speakingRoute, /does not request microphone permission/);
@@ -61,7 +61,7 @@ const retrievalRoute = read(routeFiles[8]);
 assert.match(retrievalRoute, /checkVocabularyRecallAnswer/);
 assert.match(retrievalRoute, /Type your recalled vocabulary word/);
 assert.match(retrievalRoute, /does not persist review history/);
-assert.doesNotMatch(retrievalRoute, /saveReview|markRetained|fetch\\s*\\(/i);
+assert.doesNotMatch(retrievalRoute, /saveReview|markRetained|fetch\s*\(/i);
 
 const learningFacade = read('src/application/languageLearning.ts');
 for (const exported of ['getLanguageWorlds', 'getLanguageWorld', 'getLanguageMission', 'getLanguageMissionWords', 'getLanguageWord', 'getLanguageGrammarPattern', 'checkLanguageGrammarAnswer', 'checkGuidedPracticeDraft', 'checkVocabularyRecallAnswer']) {
