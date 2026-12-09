@@ -243,3 +243,14 @@ test('Conversation summary retains scenario context and labels level as preview-
 test('legacy Grammar in Use route links learners into the contextual mission experience', () => {
   assert.match(legacyGrammar, /Explore Grammar in Use inside a Language World/);
 });
+
+
+test('Practice hub prioritizes core speaking and language skills before deferred Phase 2 formats', () => {
+  assert.match(hub, /START WITH A CONVERSATION/);
+  assert.match(hub, /Your voice, your pace/);
+  assert.match(hub, /Start Free Talk/);
+  assert.match(hub, /Explore real-life role-plays/);
+  assert.ok(hub.indexOf('title="Speak with confidence"') < hub.indexOf('title="Build your language skills"'));
+  assert.ok(hub.indexOf('title="Build your language skills"') < hub.indexOf('title="Explore advanced speaking formats"'));
+  assert.match(hub, /No microphone or live AI is connected/);
+});

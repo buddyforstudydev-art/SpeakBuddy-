@@ -13,7 +13,9 @@ import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { spacing } from '@/design-system/tokens';
 
 export default function PracticeScreen() {
-  const { colors } = useSpeakBuddyTheme();
+  const { colors, mode } = useSpeakBuddyTheme();
+  const heroTextColor = mode === 'light' ? '#FFFFFF' : '#0A0C12';
+  const heroMutedColor = mode === 'light' ? '#F3F0FF' : '#19142F';
 
   return (
     <Screen>
@@ -23,30 +25,36 @@ export default function PracticeScreen() {
         description="Choose one small activity and build confidence through regular use."
       />
 
-      <View style={styles.section}>
-        <SectionHeader
-          title="Explore advanced speaking formats"
-          description="Preview the planned Phase 2 learning experiences. These are text-only scripted UI prototypes, not live AI sessions."
+      <GlassCard
+        variant="raised"
+        style={{ ...styles.practiceHero, backgroundColor: colors.violet, borderColor: colors.violet }}
+      >
+        <View style={styles.heroTop}>
+          <View style={styles.heroCopy}>
+            <AppText variant="caption" style={{ color: heroTextColor, fontWeight: '700' }}>START WITH A CONVERSATION</AppText>
+            <AppText variant="h2" style={{ color: heroTextColor }}>Your voice, your pace.</AppText>
+            <AppText variant="bodySmall" style={{ color: heroMutedColor }}>
+              Begin with a guided text preview. Build confidence before moving into more challenging situations.
+            </AppText>
+          </View>
+          <View style={[styles.heroIcon, { backgroundColor: colors.goldSurface }]}>
+            <Ionicons name="chatbubbles-outline" size={27} color={colors.onAccent} />
+          </View>
+        </View>
+        <PrimaryButton
+          size="large"
+          label="Start Free Talk"
+          onPress={() => router.push('/practice/free-talk')}
         />
-        <PracticeCategoryCard
-          title="Debate"
-          eyebrow="BUILD AND DEFEND AN ARGUMENT"
-          description="Explore a structured debate flow with an opening response, counterargument and closing statement."
-          accessibilityLabel="Open the scripted Phase 2 Debate interface preview"
-          icon="chatbubbles-outline"
-          availability="preview"
-          onPress={() => router.push('/practice/debate')}
+        <PrimaryButton
+          variant="secondary"
+          label="Explore real-life role-plays"
+          onPress={() => router.push('/practice/role-play')}
         />
-        <PracticeCategoryCard
-          title="Group Discussion"
-          eyebrow="SHARE AND BUILD ON IDEAS"
-          description="Explore sequential discussion turns with three clearly labelled simulated participant roles."
-          accessibilityLabel="Open the scripted Phase 2 Group Discussion interface preview"
-          icon="people-circle-outline"
-          availability="preview"
-          onPress={() => router.push('/practice/group-discussion')}
-        />
-      </View>
+        <AppText variant="caption" style={{ color: heroMutedColor }}>
+          Text-only preview · No microphone or live AI is connected
+        </AppText>
+      </GlassCard>
 
       <View style={styles.section}>
         <SectionHeader
@@ -107,6 +115,31 @@ export default function PracticeScreen() {
         />
       </View>
 
+      <View style={styles.section}>
+        <SectionHeader
+          title="Explore advanced speaking formats"
+          description="Preview the planned Phase 2 learning experiences. These are text-only scripted UI prototypes, not live AI sessions."
+        />
+        <PracticeCategoryCard
+          title="Debate"
+          eyebrow="BUILD AND DEFEND AN ARGUMENT"
+          description="Explore a structured debate flow with an opening response, counterargument and closing statement."
+          accessibilityLabel="Open the scripted Phase 2 Debate interface preview"
+          icon="chatbubbles-outline"
+          availability="preview"
+          onPress={() => router.push('/practice/debate')}
+        />
+        <PracticeCategoryCard
+          title="Group Discussion"
+          eyebrow="SHARE AND BUILD ON IDEAS"
+          description="Explore sequential discussion turns with three clearly labelled simulated participant roles."
+          accessibilityLabel="Open the scripted Phase 2 Group Discussion interface preview"
+          icon="people-circle-outline"
+          availability="preview"
+          onPress={() => router.push('/practice/group-discussion')}
+        />
+      </View>
+
       <GlassCard variant="soft" style={styles.noteCard}>
         <View style={styles.noteHeading}>
           <Ionicons name="shield-checkmark-outline" size={19} color={colors.info} />
@@ -125,6 +158,10 @@ export default function PracticeScreen() {
 }
 
 const styles = StyleSheet.create({
+  practiceHero: { gap: spacing.md, padding: spacing.xl },
+  heroTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
+  heroCopy: { flex: 1, gap: spacing.sm },
+  heroIcon: { width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   section: { gap: spacing.md },
   noteCard: { gap: spacing.sm },
   noteHeading: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
