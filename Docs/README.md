@@ -5,6 +5,13 @@
 
 This index lists the product, architecture, engineering, QA and development-continuity documents currently used by the SpeakBuddy Android-first application.
 
+## Current programme checkpoint — 9 December 2026
+
+- Frontend automated acceptance is 10/10; physical Android acceptance remains open.
+- Backend implementation remains 11/50 TESTED. The content-schema task remains BLOCKED pending qualified curriculum/English editorial review.
+- The product owner has authorized continued backend and release engineering. Independent tasks are active; specialist, asset-rights and physical-device gates remain explicit.
+- See ENGINEERING_DELIVERY_CHARTER.md for accountable roles, next workstreams and decision gates. Latest local learner-session/SQLite verification is tracked in GitHub Actions runs 48266436732, 48266436737 and 48266436796.
+
 ## Source of truth and product specifications
 
 - [Product & Engineering Documentation Pack](Product%20%26%20Engineering%20Documentation%20Pack.md) — parent product and engineering requirements.
@@ -23,6 +30,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 - [API and Data Contracts](API_AND_DATA_CONTRACTS.md) — local/application data interfaces.
 - [Frontend to Backend Integration Handoff](FRONTEND_BACKEND_INTEGRATION_HANDOFF.md) — screen-to-service mapping, Language Worlds integration boundary and backend implementation sequence.
 - [Frontend Acceptance Report](FRONTEND_ACCEPTANCE_REPORT.md) — automated frontend closeout, CI evidence and remaining device gates.
+- [Engineering Delivery Charter](ENGINEERING_DELIVERY_CHARTER.md) — end-to-end workstreams, accountable roles, execution sequence, external gates and definition of done.
 - [Testing and Acceptance Criteria](TESTING_AND_ACCEPTANCE_CRITERIA.md) — verification approach and gates.
 
 ## Project tracking

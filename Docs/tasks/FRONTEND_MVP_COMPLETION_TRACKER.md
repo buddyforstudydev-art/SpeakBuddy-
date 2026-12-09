@@ -3,7 +3,7 @@
 **Repository:** `buddyforstudydev-art/SpeakBuddy-`  
 **Active branch:** `feat/android-frontend-foundation`  
 **Product scope:** Complete original SpeakBuddy MVP; no feature reduction  
-**Execution order:** Finish all learner-facing UI/UX and frontend implementation before starting the remaining backend work  
+**Execution order:** Frontend 10/10 automated closeout is complete; backend, integration, quality and release engineering are now active under the engineering delivery charter.  
 **Baseline date:** 7 December 2026  
 **Parent source:** `Docs/Product & Engineering Documentation Pack.md` (Draft v0.1, 24 November 2026)
 
