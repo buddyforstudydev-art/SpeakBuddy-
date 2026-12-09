@@ -87,9 +87,9 @@ test('dark theme semantic text colours meet WCAG AA on base and composited card 
 
 test('primary button label contrast meets WCAG AA in both themes', () => {
   for (const [themeName, theme] of Object.entries(colors)) {
-    const ratio = contrastRatio('#0A0C12', theme.goldSurface);
+    const ratio = contrastRatio(theme.onAccent, theme.goldSurface);
     assert.ok(
-      meetsWcagAaTextContrast('#0A0C12', theme.goldSurface),
+      meetsWcagAaTextContrast(theme.onAccent, theme.goldSurface),
       `${themeName} primary button label is ${ratio.toFixed(2)}:1; expected at least 4.5:1`,
     );
   }

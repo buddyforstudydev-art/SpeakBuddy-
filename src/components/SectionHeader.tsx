@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
-import { spacing } from '@/design-system/tokens';
+import { radius, spacing } from '@/design-system/tokens';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 
 type Props = {
@@ -66,6 +66,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: spacing.sm,
-    borderRadius: 12,
+    borderRadius: radius.sm,
   },
 });

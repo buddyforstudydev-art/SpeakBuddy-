@@ -61,3 +61,14 @@ test('dark and light palettes expose the same semantic colour tokens', () => {
     assert.ok(palette.dangerText, themeName + ' must define destructive-action label contrast');
   }
 });
+
+const sharedButtonSource = readFileSync(new URL('../src/components/PrimaryButton.tsx', import.meta.url), 'utf8');
+const sectionHeaderSource = readFileSync(new URL('../src/components/SectionHeader.tsx', import.meta.url), 'utf8');
+
+test('shared action components use semantic foreground and radius tokens', () => {
+  assert.match(sharedButtonSource, /textColor:\s*colors\.onAccent/);
+  assert.doesNotMatch(sharedButtonSource, /textColor:\s*['"]#0A0C12['"]/);
+  assert.match(sectionHeaderSource, /import \{ radius, spacing \} from ['"]@\/design-system\/tokens['"]/);
+  assert.match(sectionHeaderSource, /borderRadius:\s*radius\.sm/);
+  assert.doesNotMatch(sectionHeaderSource, /borderRadius:\s*12/);
+});

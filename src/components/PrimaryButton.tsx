@@ -33,7 +33,7 @@ export function PrimaryButton({
     primary: {
       backgroundColor: unavailable ? colors.tertiary : colors.goldSurface,
       borderColor: 'transparent',
-      textColor: '#0A0C12',
+      textColor: colors.onAccent,
     },
     secondary: {
       backgroundColor: colors.glassStrong,

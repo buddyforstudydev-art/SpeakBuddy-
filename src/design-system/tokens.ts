@@ -17,6 +17,7 @@ export const colors = {
     error: '#FF6B7A',
     dangerText: '#0A0C12',
     info: '#5BB8FF',
+    onAccent: '#0A0C12',
   },
   light: {
     background: '#F7F4EE',
@@ -36,6 +37,7 @@ export const colors = {
     error: '#B42335',
     dangerText: '#FFFFFF',
     info: '#1A68A9',
+    onAccent: '#0A0C12',
   },
 } as const;
 
