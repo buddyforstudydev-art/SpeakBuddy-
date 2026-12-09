@@ -250,6 +250,8 @@ function compileActualSessionRepository(database) {
   return {
     activateLocalLearnerSessionInTransaction:
       module.exports.activateLocalLearnerSessionInTransaction,
+    createLocalLearnerSessionRepository:
+      module.exports.createLocalLearnerSessionRepository,
   };
 }
 
@@ -357,6 +359,68 @@ test('real SQLite rolls back the completed learner profile when session activati
     );
     assert.equal(database.readProfile(), null);
     assert.equal(database.readSession(), null);
+  } finally {
+    database.close();
+  }
+});
+
+
+test('real SQLite signs out and resumes without deleting the learner profile', async () => {
+  const database = createRealSqliteDatabase();
+  try {
+    const actualSessionRepository = compileActualSessionRepository(database);
+    const profileRepository = loadRepository(
+      async () => database,
+      actualSessionRepository,
+    )(async () => database);
+    const sessionRepository = actualSessionRepository.createLocalLearnerSessionRepository(
+      async () => database,
+    );
+
+    await profileRepository.completeOnboarding(completeDraft);
+    assert.equal(await sessionRepository.isSessionActive(), true);
+
+    await sessionRepository.endSession();
+    assert.equal(await sessionRepository.isSessionActive(), false);
+    assert.equal(database.readProfile().onboarding_completed, 1);
+    assert.equal(database.readSession().is_active, 0);
+
+    assert.equal(await sessionRepository.resumeSession(), true);
+    assert.equal(await sessionRepository.isSessionActive(), true);
+    assert.equal(database.readProfile().goal, 'everyday');
+    assert.equal(database.readSession().is_active, 1);
+  } finally {
+    database.close();
+  }
+});
+
+test('real SQLite refuses to sign out or resume over a corrupt session marker', async () => {
+  const database = createRealSqliteDatabase();
+  try {
+    database.sqlite.exec(`
+      PRAGMA ignore_check_constraints = ON;
+      INSERT INTO local_learner_session (session_id, is_active, updated_at)
+      VALUES (1, 2, '2026-12-09T00:00:00.000Z');
+      PRAGMA ignore_check_constraints = OFF;
+    `);
+    const actualSessionRepository = compileActualSessionRepository(database);
+    const sessionRepository = actualSessionRepository.createLocalLearnerSessionRepository(
+      async () => database,
+    );
+
+    await assert.rejects(
+      sessionRepository.endSession(),
+      (error) => error.code === 'DATABASE_CORRUPT' &&
+        error.safeMessageKey === 'storage.localSessionCorrupt',
+    );
+    assert.equal(database.readSession().is_active, 2);
+
+    await assert.rejects(
+      sessionRepository.resumeSession(),
+      (error) => error.code === 'DATABASE_CORRUPT' &&
+        error.safeMessageKey === 'storage.localSessionCorrupt',
+    );
+    assert.equal(database.readSession().is_active, 2);
   } finally {
     database.close();
   }

@@ -80,6 +80,8 @@ export function createLocalLearnerSessionRepository(
     const database = await getDatabaseConnection();
     const now = new Date().toISOString();
     await database.withTransactionAsync(async () => {
+      // Do not silently repair an invalid persisted marker during sign-out.
+      await readSessionState(database);
       await database.runAsync(
         'INSERT INTO local_learner_session (session_id, is_active, updated_at) VALUES (1, 0, ?) ' +
         'ON CONFLICT(session_id) DO UPDATE SET is_active = 0, updated_at = excluded.updated_at;',
