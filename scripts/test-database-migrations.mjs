@@ -96,6 +96,7 @@ function seedExistingData(database, version) {
     streakEvent: false,
     restDay: false,
     appearance: false,
+    session: false,
   };
 
   if (version >= 1) {
@@ -146,6 +147,7 @@ function assertCurrentSchema(database) {
     'lesson_attempt_events',
     'lesson_attempts',
     'local_appearance_settings',
+    'local_learner_session',
     'local_reminder_settings',
     'streak_activity_events',
     'streak_rest_days',
@@ -160,7 +162,7 @@ function assertCurrentSchema(database) {
 
 test('schema versions are contiguous and match the versioned migration blocks', () => {
   assert.equal(Number.isSafeInteger(CURRENT_SCHEMA_VERSION), true);
-  assert.deepEqual(migrations.map((migration) => migration.version), [1, 2, 3, 4, 5]);
+  assert.deepEqual(migrations.map((migration) => migration.version), [1, 2, 3, 4, 5, 6]);
   assert.equal(migrations.at(-1).version, CURRENT_SCHEMA_VERSION);
   assert.match(
     source,
@@ -209,6 +211,7 @@ test('upgrades from every previous schema version preserve rows and produce the 
       assert.equal(count(database, 'streak_activity_events'), Number(seeded.streakEvent), 'Streak events survive upgrade from v' + startingVersion);
       assert.equal(count(database, 'streak_rest_days'), Number(seeded.restDay), 'Rest days survive upgrade from v' + startingVersion);
       assert.equal(count(database, 'local_appearance_settings'), Number(seeded.appearance), 'Appearance rows survive upgrade from v' + startingVersion);
+      assert.equal(count(database, 'local_learner_session'), Number(seeded.session), 'Session markers remain absent by default after upgrade from v' + startingVersion);
 
       const before = JSON.stringify({
         tables: tableNames(database),
