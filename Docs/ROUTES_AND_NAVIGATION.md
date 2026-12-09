@@ -8,6 +8,7 @@
 - [SOURCE] Android-first, offline-first, on-device inference. Core MVP features must work after required packs are downloaded.
 - [SOURCE] MVP has no cloud sync, no real-person rooms, and no server-side AI.
 - [OPEN] Authentication, account recovery, remote accounts, server API routing and admin web application are not defined. Do not build remote auth routes or claim user accounts exist without approval.
+- [IMPLEMENTED — DEVICE-LOCAL ONLY] A saved learner profile can be resumed from Welcome and signed out from Me. Protected learner routes require the local session marker to be active; public Welcome/Privacy routes remain reachable. This marker is not remote authentication or a shared-device security boundary.
 - [PROPOSED] Use typed navigation parameters and stable route IDs. Route names are implementation-neutral; map them to the selected React Native or Flutter navigation system after the framework decision.
 - Every screen must handle loading, empty, error, offline, permission-denied and low-resource states where applicable.
 
@@ -267,3 +268,13 @@ No content schema, review schedule or learning evidence is added by the two-pane
 - Settings applies changes immediately through NativeWind and restores the saved choice on app startup. First install defaults to System.
 - The selected radio is exposed with both native checked state and an explicit web aria-checked value.
 - See ADR-007, FE-UX-18 and BL-49. Android OS theme changes, app restart and TalkBack acceptance remains AND-23.
+
+
+## 17. Device-local learner session — 9 December 2026
+
+- Welcome checks for a saved learner profile. Existing learners can resume it on the current installation without re-entering onboarding answers.
+- A new learner still follows Welcome → Privacy → the five-question local onboarding flow.
+- Me offers a confirmation-gated **Sign out on this device** action.
+- Sign-out marks the local session inactive and returns to Welcome. It does not delete the profile, preferences, reminders or lesson history.
+- Root and tab navigation guards redirect a signed-out profile away from protected learner routes. Welcome and Privacy remain public.
+- The marker is local app navigation state, not a credential, account identity, password lock or protection from another person using an unlocked device. Remote signup/login and shared-device isolation remain open product/security decisions.
