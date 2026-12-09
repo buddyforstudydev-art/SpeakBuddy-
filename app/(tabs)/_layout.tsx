@@ -8,6 +8,7 @@ import { StatePanel } from '@/components/StatePanel';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { resolveResponsiveNavigation } from '@/design-system/responsiveLayout';
 import { hasCompletedOnboarding } from '@/application/learnerProfile';
+import { isLocalLearnerSessionActive } from '@/application/localLearnerSession';
 import { canEnterLearnerTabs } from '@/navigation/guards';
 import { resolveAndroidBackDecision } from '@/navigation/androidBackBehavior';
 
@@ -68,8 +69,11 @@ export default function TabLayout() {
     setLoadError(false);
     setReady(false);
     try {
-      const complete = await hasCompletedOnboarding();
-      if (!canEnterLearnerTabs(complete)) {
+      const [complete, sessionActive] = await Promise.all([
+        hasCompletedOnboarding(),
+        isLocalLearnerSessionActive(),
+      ]);
+      if (!canEnterLearnerTabs(complete, sessionActive)) {
         router.replace('/welcome');
         return;
       }
