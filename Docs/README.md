@@ -1,7 +1,7 @@
 # SpeakBuddy Documentation Index
 
 **Branch context:** `feat/android-frontend-foundation`  
-**Last updated:** 8 December 2026
+**Last updated:** 9 December 2026
 
 This index lists the product, architecture, engineering, QA and development-continuity documents currently used by the SpeakBuddy Android-first application.
 
@@ -22,6 +22,7 @@ This index lists the product, architecture, engineering, QA and development-cont
 - [Error Handling and Recovery](ERROR_HANDLING_AND_RECOVERY.md) — recoverable failures and lifecycle handling.
 - [API and Data Contracts](API_AND_DATA_CONTRACTS.md) — local/application data interfaces.
 - [Frontend to Backend Integration Handoff](FRONTEND_BACKEND_INTEGRATION_HANDOFF.md) — screen-to-service mapping, Language Worlds integration boundary and backend implementation sequence.
+- [Frontend Acceptance Report](FRONTEND_ACCEPTANCE_REPORT.md) — automated frontend closeout, CI evidence and remaining device gates.
 - [Testing and Acceptance Criteria](TESTING_AND_ACCEPTANCE_CRITERIA.md) — verification approach and gates.
 
 ## Project tracking

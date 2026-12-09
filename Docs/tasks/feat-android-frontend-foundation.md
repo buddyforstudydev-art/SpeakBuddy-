@@ -1984,3 +1984,28 @@ Physical install/cold launch, TalkBack, 200% font scaling, native keyboard/syste
 7. Publish screenshots, a design-consistency report, known limitations and required frontend-to-backend integration contracts.
 
 Physical-device checks remain governed by the Android device acceptance runbook. Backend feature implementation remains paused at 11/50 until frontend release acceptance and product-owner review.
+
+## FE-UX-32 — verified closeout — 9 December 2026
+
+**Status:** COMPLETE for automated frontend CI acceptance  
+**Verified source:** `74501a4ce7981d2ed0981586764b9dd541a2d2db`  
+**Frontend counter:** **10/10 completed**
+
+### Completed acceptance
+
+- Completed the final design/accessibility and route-acceptance pass without changing established navigation or the local-first architecture.
+- Added the Language Worlds preview to Learn and connected its first Everyday English mission to a lesson with vocabulary, grammar, phrases and speaking content together.
+- Later missions remain planned/not authored; sample content and unavailable runtime behavior remain explicit.
+- Added browser E2E assertions and screenshots for the world and first mission, including world → mission → Back.
+- Preserved route-matrix, layout, accessibility, contrast, content-validator and learner-domain regression coverage.
+- Added `Docs/FRONTEND_BACKEND_INTEGRATION_HANDOFF.md` and `Docs/FRONTEND_ACCEPTANCE_REPORT.md`.
+
+### Final CI evidence
+
+- Android [48240235577](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235577): **SUCCESS, 80/80**; APK artifact `16254741331`.
+- Browser [48240235576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235576): **SUCCESS, 12/12**; screenshot artifact `16252869979`.
+- Backend regression [48240235603](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235603): **SUCCESS, 11/11**.
+
+### Physical-device gates remain separate
+
+Install/cold launch, TalkBack, 200% font scale, native keyboard/system Back, real notification behavior, SQLite process-death/restart, microphone lifecycle and device privacy inspection remain open under `ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`. CI APK packaging is not a substitute for physical-device verification.

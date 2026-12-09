@@ -522,3 +522,23 @@ The debug APK is a CI build artifact, not proof of physical-device release accep
 - Preserve the separate physical-device gate: TalkBack, 200% native font scale, keyboard/system Back, notification settings and delivery, SQLite process-death/restart and privacy inspection.
 
 **Progress remains 9/10.** Backend implementation remains **11/50 (22%)**, paused pending FE-UX-32 acceptance and product-owner review. A successful CI APK is not physical-device approval.
+
+## FE-UX-32 verified closeout — 9 December 2026
+
+**Status: COMPLETE for automated frontend CI acceptance.** Frontend programme: **10/10 workstreams complete**.
+
+### Final source and verification
+
+- Verified source commit: `74501a4ce7981d2ed0981586764b9dd541a2d2db` on `feat/android-frontend-foundation`.
+- Android foundation [48240235577](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235577): **SUCCESS, 80/80 steps**; debug APK artifact `16254741331` (59,667,013-byte artifact; extracted APK 186,148,579 bytes).
+- Browser UI/responsive [48240235576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235576): **SUCCESS, 12/12 steps**; screenshot artifact `16252869979`.
+- Backend regression [48240235603](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235603): **SUCCESS, 11/11 steps**.
+- Preserved the 30-route/four-viewport route audit, runtime/overflow checks and WCAG 2.2 A/AA checks. Added Learn → Everyday English → Meet someone new → Back journey coverage, all four integrated learning sections and named screenshots.
+- Everyday English is an A1-targeted design/content preview. Future missions are marked planned/not authored. No production curriculum, learner placement, vocabulary mastery, persistent mission completion or connected speech/AI runtime is claimed.
+- The UI-to-service boundaries and implementation sequence are in `Docs/FRONTEND_BACKEND_INTEGRATION_HANDOFF.md`; full acceptance evidence and residual gates are in `Docs/FRONTEND_ACCEPTANCE_REPORT.md`.
+
+### Remaining release gates
+
+Physical Android acceptance remains open: install/cold launch, TalkBack, 200% font scale, keyboard/system Back, notification settings and delivery, SQLite process-death/restart, microphone lifecycle and device privacy inspection.
+
+**Frontend CI programme: 10/10 complete.** This is not production release approval. Backend feature implementation remains **11/50 (22%)** and begins after content/editorial and engineering gates are resolved.

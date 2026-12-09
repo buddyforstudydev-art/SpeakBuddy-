@@ -1,6 +1,6 @@
 # SpeakBuddy — Frontend Completion Matrix and Integration Handoff
 
-**Updated:** 8 December 2026  
+**Updated:** 9 December 2026  
 **Branch:** `feat/android-frontend-foundation`  
 **Scope:** Android-first learner MVP only  
 **Authority:** Parent Product & Engineering Documentation Pack, accepted ADRs and companion specifications.
@@ -564,3 +564,17 @@ The existing rendered browser matrix includes 30 learner routes at 390×844, 360
 - A named screenshot baseline and final report recording known limitations and required backend integration contracts.
 
 Do not infer actual Android 200% font scale, TalkBack, native keyboard/Back, notification, lifecycle or privacy acceptance from browser/CI results.
+
+## Frontend release acceptance closeout — 9 December 2026
+
+**FE-UX-32: COMPLETE for automated CI acceptance. Frontend programme: 10/10.**
+
+Verified on source `74501a4ce7981d2ed0981586764b9dd541a2d2db`:
+
+- Android foundation [48240235577](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235577): SUCCESS, 80/80; Android debug artifact `16254741331`.
+- Browser UI/responsive [48240235576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235576): SUCCESS, 12/12; screenshot artifact `16252869979`.
+- Backend regression [48240235603](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235603): SUCCESS, 11/11.
+- Preserved the 30-route/four-viewport responsive matrix and axe WCAG 2.2 A/AA checks. Added the Language Worlds world/mission E2E journey, overflow/accessibility checks and dedicated screenshots.
+- Added the screen-to-service integration handoff and production capability boundaries.
+
+Automated frontend acceptance is closed. Physical Android install/accessibility/font-scaling/notification/SQLite lifecycle/privacy gates remain open. Production curriculum/content, diagnostic, adaptive planning, vocabulary review, speech/AI runtime and pack installation are backend/content/native workstreams, not frontend CI scope. See `FRONTEND_ACCEPTANCE_REPORT.md` and `FRONTEND_BACKEND_INTEGRATION_HANDOFF.md`.

@@ -1397,3 +1397,17 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - The later source revision after the browser checkpoint corrected the test matcher for supported RGBA theme values; application behavior was unchanged.
 - FE-UX-32 remains IN PROGRESS. Finish the shared-component route-wide audit, named screenshot baseline, acceptance report and backend integration-contract inventory before closing the frontend programme.
 - Frontend remains 9/10; backend remains 11/50 (22%), paused. Physical Android device checks are separate from CI and remain open.
+
+## Current frontend closeout — 9 December 2026
+
+- Active branch: `feat/android-frontend-foundation`.
+- Verified frontend source: `74501a4ce7981d2ed0981586764b9dd541a2d2db`.
+- Frontend completion: **10/10 workstreams complete for automated CI acceptance**.
+- Android foundation [48240235577](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235577): SUCCESS, 80/80; debug APK artifact `16254741331`.
+- Browser UI/responsive [48240235576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235576): SUCCESS, 12/12; screenshot artifact `16252869979`.
+- Backend regression [48240235603](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235603): SUCCESS, 11/11.
+- Learn now demonstrates the Language Worlds method through World 01 — Everyday English and the integrated “Meet someone new” mission. This remains a design/content preview; reviewed curriculum and production content are not connected.
+- The Android debug APK is a CI artifact, not a signed production release or physical-device acceptance.
+- Device-only gates remain open in `ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
+- Backend implementation remains 11/50 (22%). The next workstream is BE-02, subject to the specialist approvals in `CONTENT_SCHEMA_APPROVAL_BRIEF.md` and `CURRICULUM_EDITORIAL_REVIEW_PACKET.md`.
+- See `FRONTEND_ACCEPTANCE_REPORT.md` and `FRONTEND_BACKEND_INTEGRATION_HANDOFF.md`.

@@ -704,3 +704,14 @@ FE-UX-10 is the last feature task recorded in this branch checklist. The reposit
 - Android foundation [48228635979](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48228635979) passed 76/76 on the same commit and uploaded APK artifact `16249589104` (59,667,030 bytes; SHA-256 `37339787d13e51ad2a97f9807c70a378aa4bd1bad357dcf190ac45175c3e6f86`).
 - Browser validation was on the immediately preceding app-source checkpoint; the later change corrected only the palette test matcher for valid RGBA tokens.
 - FE-UX-32 remains IN PROGRESS. Frontend completion remains **9/10**; backend remains **11/50 (22%)**, paused. Physical Android device acceptance remains open.
+
+## 2026-12-09 — Frontend automated acceptance closeout
+
+- Added the Language Worlds preview to Learn: World 01 — Everyday English, with vocabulary, grammar in context, natural phrases and a speaking goal joined inside one mission.
+- Connected the first mission to the lesson detail view and kept future missions explicitly planned/not authored.
+- Added browser E2E coverage for Learn → world → first mission → Back, with world and mission screenshot baselines and accessibility/overflow assertions.
+- Added `FRONTEND_BACKEND_INTEGRATION_HANDOFF.md` and `FRONTEND_ACCEPTANCE_REPORT.md`.
+- Android foundation [48240235577](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235577) passed 80/80 and uploaded debug APK artifact `16254741331`.
+- Browser UI/responsive [48240235576](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235576) passed 12/12 and uploaded screenshot artifact `16252869979`.
+- Backend regression [48240235603](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48240235603) passed 11/11.
+- FE-UX-32 is complete for automated CI acceptance; frontend programme is now **10/10**. Physical-device acceptance remains open. Production curriculum/content, diagnostic, adaptive learning, Core-3000, speech/AI and pack-delivery integrations remain separate backend/content/native work.
