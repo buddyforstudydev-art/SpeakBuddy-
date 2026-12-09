@@ -102,7 +102,7 @@ test('world and mission repository exposes preview content while planned mission
 test('mission vocabulary is searchable and returned as defensive copies', () => {
   const matches = data.getLanguageMissionVocabulary('from');
   assert.equal(matches.length, 2);
-  assert.deepEqual(matches.map((word) => word.id), ['world1-from', 'world1-enjoy']);
+  assert.equal(JSON.stringify(matches.map((word) => word.id)), JSON.stringify(['world1-from', 'world1-enjoy']));
   matches[0].word = 'mutated';
   assert.equal(data.getLanguageMissionWordById('world1-from').word, 'from');
   assert.equal(data.getLanguageMissionWordById('missing'), null);
