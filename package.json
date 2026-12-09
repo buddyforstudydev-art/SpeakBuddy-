@@ -63,6 +63,7 @@
     "test:local-reminders": "node scripts/test-local-reminders.mjs",
     "test:streaks": "node scripts/test-streaks.mjs",
     "test:local-learner-data": "node scripts/test-local-learner-data.mjs",
+    "test:local-learner-session": "node scripts/test-local-learner-session.mjs",
     "test:nativewind-theme-config": "node scripts/test-nativewind-theme-config.mjs",
     "test:database-migrations": "node scripts/test-database-migrations.mjs",
     "test:database-lifecycle": "node scripts/test-database-lifecycle.mjs",
