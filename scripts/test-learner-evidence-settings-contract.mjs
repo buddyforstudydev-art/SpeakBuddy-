@@ -113,3 +113,29 @@ test('native privacy controls require a review step and explicit confirmation be
   assert.match(settingsSection, /Deletion did not complete\. Your learner records were not intentionally cleared\./);
   assert.match(settingsSection, /router\.replace\('\/welcome'\)/);
 });
+
+
+test('Me exposes every learner feature in a discoverable directory with honest availability labels', () => {
+  const featureBlock = me.match(/const featureLinks = \[([\s\S]*?)\] as const;/);
+  assert.ok(featureBlock, 'Me must declare the feature directory');
+  for (const id of [
+    'worlds', 'path', 'lesson', 'free-talk', 'role-play', 'grammar',
+    'listening', 'pronunciation', 'vocabulary', 'weekly-review',
+    'debate', 'group-discussion',
+  ]) {
+    assert.ok(featureBlock[1].includes(`id: '${id}'`), `missing feature directory entry: ${id}`);
+  }
+  for (const route of [
+    '/language', '/path', '/lesson/intro-basics', '/practice/free-talk',
+    '/practice/role-play', '/practice/grammar', '/practice/listening',
+    '/practice/pronunciation', '/words/review', '/weekly-review',
+    '/practice/debate', '/practice/group-discussion',
+  ]) {
+    assert.ok(featureBlock[1].includes(`route: '${route}'`), `missing route: ${route}`);
+  }
+  assert.match(me, /Explore all features/);
+  assert.match(me, /onPress=\{\(\) => router\.push\(item\.route\)\}/);
+  assert.match(featureBlock[1], /NOT CONNECTED/);
+  assert.match(featureBlock[1], /PHASE 2 PREVIEW/);
+  assert.match(featureBlock[1], /SCRIPTED PREVIEW/);
+});
