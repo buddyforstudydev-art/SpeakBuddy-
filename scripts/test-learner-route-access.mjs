@@ -61,6 +61,16 @@ test('completed learners are sent through diagnostic before opening protected ro
   expectDecision(resolveLearnerRouteAccess(ready, '/practice/grammar'), 'allow', undefined);
 });
 
+test('development preview can inspect setup screens only with an active existing learner profile', () => {
+  expectDecision(resolveLearnerRouteAccess(ready, '/onboarding', false, true, true), 'allow', undefined);
+  expectDecision(resolveLearnerRouteAccess(ready, '/diagnostic', false, true, true), 'allow', undefined);
+  expectDecision(resolveLearnerRouteAccess(needsDiagnostic, '/onboarding', false, true, true), 'allow', undefined);
+  expectDecision(resolveLearnerRouteAccess(ready, '/onboarding', false, false, true), 'redirect', '/welcome');
+  expectDecision(resolveLearnerRouteAccess(null, '/onboarding', false, true, true), 'redirect', '/privacy');
+  expectDecision(resolveLearnerRouteAccess(ready, '/onboarding', false, true, false), 'redirect', '/diagnostic');
+  expectDecision(resolveLearnerRouteAccess(ready, '/diagnostic', false, true, false), 'redirect', '/(tabs)/learn');
+});
+
 test('signed-out local profiles cannot open protected routes but can access Welcome and Privacy', () => {
   expectDecision(resolveLearnerRouteAccess(ready, '/(tabs)/learn', false, false), 'redirect', '/welcome');
   expectDecision(resolveLearnerRouteAccess(ready, '/profile/edit', false, false), 'redirect', '/welcome');
@@ -107,6 +117,8 @@ test('only known same-app learner destinations can be resumed after setup', () =
 test('root navigation applies a route access guard before rendering protected screens', () => {
   assert.match(rootLayout, /usePathname\(\)/);
   assert.match(rootLayout, /useGlobalSearchParams/);
+  assert.match(rootLayout, /__DEV__ &&/);
+  assert.match(rootLayout, /previewMode/);
   assert.match(rootLayout, /getLearnerProfile\(\)/);
   assert.match(rootLayout, /resolveLearnerRouteAccess/);
   assert.match(rootLayout, /isLocalLearnerSessionActive/);

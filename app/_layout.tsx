@@ -34,8 +34,12 @@ function RootNavigator() {
   }), []);
 
   const pathname = usePathname();
-  const params = useGlobalSearchParams<{ noticeSeen?: string | string[] }>();
+  const params = useGlobalSearchParams<{ noticeSeen?: string | string[]; preview?: string | string[] }>();
   const shouldCheckLearner = requiresLearnerProfile(pathname);
+  const previewMode = __DEV__ && (
+    params.preview === '1' ||
+    (Array.isArray(params.preview) && params.preview.includes('1'))
+  );
   const noticeSeen = params.noticeSeen === '1' ||
     (Array.isArray(params.noticeSeen) && params.noticeSeen.includes('1'));
 
@@ -63,7 +67,7 @@ function RootNavigator() {
     ? state.value
     : null;
   const decision = snapshot?.error === null && snapshot
-    ? resolveLearnerRouteAccess(snapshot.profile, pathname, noticeSeen, snapshot.sessionActive)
+    ? resolveLearnerRouteAccess(snapshot.profile, pathname, noticeSeen, snapshot.sessionActive, previewMode)
     : null;
   const redirectDestination = decision?.kind === 'redirect'
     ? decision.destination

@@ -24,8 +24,9 @@ const tasks = [
 
 export default function DiagnosticScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const params = useLocalSearchParams<{ next?: string | string[] }>();
+  const params = useLocalSearchParams<{ next?: string | string[]; preview?: string | string[] }>();
   const next = normalizeLearnerReturnPath(params.next);
+  const previewMode = __DEV__ && params.preview === '1';
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
 
@@ -34,7 +35,7 @@ export default function DiagnosticScreen() {
     setSaving(true);
     setSaveError(false);
     try {
-      await deferDiagnostic();
+      if (!previewMode) await deferDiagnostic();
       router.replace(next ?? '/(tabs)/learn');
     } catch {
       setSaveError(true);
@@ -120,7 +121,9 @@ export default function DiagnosticScreen() {
           onPress={continueWithoutAssessment}
         />
         <AppText variant="caption" muted style={styles.caption}>
-          Your answers are saved on this device. You can explore the current sample learning experience without receiving a placement level.
+          {previewMode
+            ? 'Preview only: continuing returns to your existing learning space and does not change the saved diagnostic state.'
+            : 'Your answers are saved on this device. You can explore the current sample learning experience without receiving a placement level.'}
         </AppText>
       </View>
     </Screen>

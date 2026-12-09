@@ -11,6 +11,7 @@ const privacy = read('../app/privacy.tsx');
 const onboarding = read('../app/onboarding.tsx');
 const diagnostic = read('../app/diagnostic.tsx');
 const settings = read('../app/settings/[section].tsx');
+const me = read('../app/(tabs)/me.tsx');
 
 test('Welcome communicates the current product purpose and provides an accessible explainer', () => {
   assert.match(welcome, /Build confidence, one conversation at a time/);
@@ -78,4 +79,21 @@ test('Privacy notice can be revisited from Privacy & Data without reopening onbo
   assert.match(settings, /Review current privacy notice/);
   assert.match(settings, /returnTo: 'settings'/);
   assert.match(privacy, /router\.replace\('\/settings\/privacy'\)/);
+});
+
+
+test('Me exposes a development-only, non-destructive first-launch preview', () => {
+  assert.match(me, /\{__DEV__ \?\s*\(/);
+  assert.match(me, /Preview first-launch journey/);
+  assert.match(me, /router\.push\('\/welcome\?preview=1'\)/);
+  assert.match(welcome, /First-launch preview/);
+  assert.match(welcome, /saved learner profile and learning history stay unchanged/);
+  assert.match(privacy, /previewMode/);
+  assert.match(privacy, /preview: '1'/);
+  assert.match(onboarding, /if \(!previewMode\) await saveOnboardingDraft\(draft\)/);
+  assert.match(onboarding, /else if \(previewMode\)/);
+  assert.match(onboarding, /await completeOnboarding\(draft\)/);
+  assert.match(onboarding, /will not change your saved learner profile/);
+  assert.match(diagnostic, /if \(!previewMode\) await deferDiagnostic\(\)/);
+  assert.match(diagnostic, /does not change the saved diagnostic state/);
 });

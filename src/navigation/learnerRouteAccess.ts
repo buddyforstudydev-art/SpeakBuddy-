@@ -120,8 +120,17 @@ export function resolveLearnerRouteAccess(
   pathname: string,
   privacyNoticeSeen = false,
   sessionActive = true,
+  developmentPreview = false,
 ): LearnerRouteAccessDecision {
   if (publicPaths.has(pathname)) return { kind: 'allow' };
+  if (
+    developmentPreview &&
+    profile &&
+    sessionActive &&
+    (pathname === '/onboarding' || pathname === '/diagnostic')
+  ) {
+    return { kind: 'allow' };
+  }
   if (profile && !sessionActive) return { kind: 'redirect', destination: '/welcome' };
 
   if (pathname === '/onboarding') {

@@ -38,9 +38,12 @@ const steps = [
 
 export default function WelcomeScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const params = useLocalSearchParams<{ next?: string | string[] }>();
+  const params = useLocalSearchParams<{ next?: string | string[]; preview?: string | string[] }>();
   const next = normalizeLearnerReturnPath(params.next);
-  const privacyHref = next ? `/privacy?next=${encodeURIComponent(next)}` : '/privacy';
+  const previewMode = __DEV__ && params.preview === '1';
+  const privacyHref = previewMode
+    ? (next ? `/privacy?preview=1&next=${encodeURIComponent(next)}` : '/privacy?preview=1')
+    : next ? `/privacy?next=${encodeURIComponent(next)}` : '/privacy';
   const [showHowItWorks, setShowHowItWorks] = useState(false);
   const [savedProfile, setSavedProfile] = useState<Awaited<ReturnType<typeof getLearnerProfile>>>(null);
   const [sessionActive, setSessionActive] = useState(true);
@@ -164,7 +167,23 @@ export default function WelcomeScreen() {
       </View>
 
       <View style={styles.footer}>
-        {profileLoading ? (
+        {previewMode ? (
+          <>
+            <GlassCard style={styles.savedProfileCard}>
+              <View style={styles.promiseHeading}>
+                <Ionicons name="eye-outline" size={20} color={colors.violet} />
+                <AppText variant="h3">First-launch preview</AppText>
+              </View>
+              <AppText variant="bodySmall" muted>
+                Explore the new-learner journey without changing the profile already saved on this device.
+              </AppText>
+            </GlassCard>
+            <PrimaryButton label="Get started" size="large" onPress={() => router.push(privacyHref)} />
+            <AppText variant="caption" muted style={styles.caption}>
+              Preview only · Your saved learner profile and learning history stay unchanged
+            </AppText>
+          </>
+        ) : profileLoading ? (
           <StatePanel state="loading" title="Checking this device" description="Looking for a saved local learner profile." />
         ) : profileLoadError ? (
           <StatePanel

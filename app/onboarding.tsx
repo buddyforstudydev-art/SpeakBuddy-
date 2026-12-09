@@ -74,8 +74,9 @@ const minuteDescriptions: Record<number, string> = {
 
 export default function OnboardingScreen() {
   const { colors } = useSpeakBuddyTheme();
-  const params = useLocalSearchParams<{ next?: string | string[] }>();
+  const params = useLocalSearchParams<{ next?: string | string[]; preview?: string | string[] }>();
   const next = normalizeLearnerReturnPath(params.next);
+  const previewMode = __DEV__ && params.preview === '1';
   const [draft, setDraft] = useState<OnboardingDraft>(emptyOnboardingDraft);
   const [step, setStep] = useState(0);
   const [languageQuery, setLanguageQuery] = useState('');
@@ -87,6 +88,12 @@ export default function OnboardingScreen() {
   const loadDraft = useCallback(async () => {
     setLoading(true);
     setLoadFailed(false);
+    if (previewMode) {
+      setDraft(emptyOnboardingDraft);
+      setStep(0);
+      setLoading(false);
+      return;
+    }
     try {
       const profile = await getLearnerProfile();
       const nextDraft = profile?.draft ?? emptyOnboardingDraft;
@@ -97,7 +104,7 @@ export default function OnboardingScreen() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [previewMode]);
 
   useEffect(() => {
     void loadDraft();
@@ -135,9 +142,14 @@ export default function OnboardingScreen() {
     setError('');
     try {
       if (step < 4) {
-        await saveOnboardingDraft(draft);
+        if (!previewMode) await saveOnboardingDraft(draft);
         setStep((current) => current + 1);
         setLanguageQuery('');
+      } else if (previewMode) {
+        router.replace({
+          pathname: '/diagnostic',
+          params: { ...(next ? { next } : {}), preview: '1' },
+        });
       } else {
         await completeOnboarding(draft);
         router.replace(next ? { pathname: '/diagnostic', params: { next } } : '/diagnostic');
@@ -409,14 +421,16 @@ export default function OnboardingScreen() {
 
       <View style={styles.footer}>
         <PrimaryButton
-          label={step === 4 ? 'Save my answers' : 'Continue'}
+          label={step === 4 ? (previewMode ? 'Continue to diagnostic preview' : 'Save my answers') : 'Continue'}
           size="large"
           loading={saving}
           disabled={!valid || saving || loading}
           onPress={continueStep}
         />
         <AppText variant="caption" muted style={styles.caption}>
-          Your answers are saved on this device as you continue. Speaking comfort is self-reported and does not set a proficiency level.
+          {previewMode
+            ? 'Preview only: answers stay in temporary screen state and will not change your saved learner profile.'
+            : 'Your answers are saved on this device as you continue. Speaking comfort is self-reported and does not set a proficiency level.'}
         </AppText>
       </View>
     </Screen>

@@ -37,8 +37,9 @@ const noticeSections = [
 ];
 
 export default function PrivacyNoticeScreen() {
-  const params = useLocalSearchParams<{ returnTo?: string; next?: string | string[] }>();
+  const params = useLocalSearchParams<{ returnTo?: string; next?: string | string[]; preview?: string | string[] }>();
   const next = normalizeLearnerReturnPath(params.next);
+  const previewMode = __DEV__ && params.preview === '1';
   const { colors } = useSpeakBuddyTheme();
   const [showDetails, setShowDetails] = useState(false);
   const returningToSettings = params.returnTo === 'settings';
@@ -50,7 +51,11 @@ export default function PrivacyNoticeScreen() {
     }
     router.push({
       pathname: '/onboarding',
-      params: next ? { noticeSeen: '1', next } : { noticeSeen: '1' },
+      params: {
+        noticeSeen: '1',
+        ...(next ? { next } : {}),
+        ...(previewMode ? { preview: '1' } : {}),
+      },
     });
   }
 
@@ -135,7 +140,11 @@ export default function PrivacyNoticeScreen() {
           onPress={continueFromNotice}
         />
         {!returningToSettings ? (
-          <PrimaryButton label="Back to Welcome" variant="ghost" onPress={() => router.replace('/welcome')} />
+          <PrimaryButton
+            label="Back to Welcome"
+            variant="ghost"
+            onPress={() => router.replace(previewMode ? '/welcome?preview=1' : '/welcome')}
+          />
         ) : null}
         <AppText variant="caption" muted style={styles.footerNote}>
           Updated {noticeUpdated}. This is a current-build notice, not the final reviewed legal privacy policy.

@@ -173,6 +173,14 @@ export default function MeScreen() {
       {__DEV__ ? (
         <View style={styles.devTools}>
           <AppText variant="caption" muted>DEVELOPER TOOLS</AppText>
+          <PrimaryButton
+            label="Preview first-launch journey"
+            variant="ghost"
+            onPress={() => router.push('/welcome?preview=1')}
+          />
+          <AppText variant="caption" muted>
+            Opens Welcome, Privacy, the five onboarding questions and Diagnostic in a non-persistent preview.
+          </AppText>
           <PrimaryButton label="Open local storage checks" variant="ghost" onPress={() => router.push('/dev/native-storage-check')} />
           <PrimaryButton label="Open speech input feasibility" variant="ghost" onPress={() => router.push('/dev/speech-capture-check')} />
         </View>
