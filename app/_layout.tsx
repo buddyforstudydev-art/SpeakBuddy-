@@ -11,6 +11,7 @@ import { ToastProvider } from '@/components/ToastProvider';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import { AppearancePreferenceProvider } from '@/design-system/AppearancePreferenceProvider';
 import { getLearnerProfile } from '@/application/learnerProfile';
+import { isLocalLearnerSessionActive } from '@/application/localLearnerSession';
 import { useAsyncResource } from '@/hooks/useAsyncResource';
 import { getSafeAsyncResourceError } from '@/domain/asyncResourceErrorPolicy';
 import {
@@ -22,6 +23,7 @@ import {
 type RouteAccessSnapshot = {
   pathname: string;
   profile: Awaited<ReturnType<typeof getLearnerProfile>> | null;
+  sessionActive: boolean;
   error: 'terminal' | 'retryable' | null;
 };
 
@@ -39,16 +41,20 @@ function RootNavigator() {
 
   const loadRouteAccess = useCallback(async (): Promise<RouteAccessSnapshot> => {
     if (!shouldCheckLearner) {
-      return { pathname, profile: null, error: null };
+      return { pathname, profile: null, sessionActive: true, error: null };
     }
 
     try {
-      return { pathname, profile: await getLearnerProfile(), error: null };
+      const [profile, sessionActive] = await Promise.all([
+        getLearnerProfile(),
+        isLocalLearnerSessionActive(),
+      ]);
+      return { pathname, profile, sessionActive, error: null };
     } catch (error: unknown) {
       const safeError = getSafeAsyncResourceError(error);
       const terminal = safeError?.code === 'DATABASE_CORRUPT' ||
         safeError?.recoverability === 'terminal_for_feature';
-      return { pathname, profile: null, error: terminal ? 'terminal' : 'retryable' };
+      return { pathname, profile: null, sessionActive: false, error: terminal ? 'terminal' : 'retryable' };
     }
   }, [pathname, shouldCheckLearner]);
 
@@ -57,7 +63,7 @@ function RootNavigator() {
     ? state.value
     : null;
   const decision = snapshot?.error === null && snapshot
-    ? resolveLearnerRouteAccess(snapshot.profile, pathname, noticeSeen)
+    ? resolveLearnerRouteAccess(snapshot.profile, pathname, noticeSeen, snapshot.sessionActive)
     : null;
   const redirectDestination = decision?.kind === 'redirect'
     ? decision.destination
