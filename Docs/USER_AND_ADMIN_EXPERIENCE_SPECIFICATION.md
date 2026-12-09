@@ -482,7 +482,9 @@ Group into Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & 
 
 The user requested a signup/login journey, but the source architecture conflicts with assuming mandatory remote accounts: the MVP excludes cloud sync and does not specify an authentication backend, identity provider, account database or password recovery.
 
-**Recommended MVP behaviour:** no signup/login gate. Create a local learner profile through onboarding. Make the distinction explicit in the UI and documentation.
+**Recommended MVP behaviour:** no remote signup/login gate. Create a local learner profile through onboarding. Make the distinction explicit in the UI and documentation.
+
+**Current device-local session behavior:** Welcome can resume an existing profile stored on this device. Me can sign out of the local app session without deleting the profile or learning history. This is a navigation convenience, not account authentication: no password, email identity, OTP, provider token, cloud account or multi-user isolation is created. A person with access to the unlocked device can resume the saved profile. Data export and permanent learner-data deletion remain separate privacy actions.
 
 **Future account journey [OPEN; do not implement until approved]:**
 1. Welcome → optional account explanation.
