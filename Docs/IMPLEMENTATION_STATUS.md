@@ -1,6 +1,6 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-12-08
+Last updated: 2026-12-09
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
 Current scope: Milestones 0–3 and Android speech input feasibility spike.
@@ -1411,3 +1411,19 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Device-only gates remain open in `ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
 - Backend implementation remains 11/50 (22%). The next workstream is BE-02, subject to the specialist approvals in `CONTENT_SCHEMA_APPROVAL_BRIEF.md` and `CURRICULUM_EDITORIAL_REVIEW_PACKET.md`.
 - See `FRONTEND_ACCEPTANCE_REPORT.md` and `FRONTEND_BACKEND_INTEGRATION_HANDOFF.md`.
+
+
+## Device-local learner session — 9 December 2026
+
+**Status:** IMPLEMENTED — NOT VERIFIED (final backend and Android CI acceptance pending).
+
+- Added additive SQLite schema v6 table `local_learner_session` for a single device-local active/signed-out marker.
+- Existing installations upgrade without being signed out: a missing marker row is interpreted as active.
+- The application exposes `isLocalLearnerSessionActive`, `endLocalLearnerSession` and `resumeLocalLearnerSession` through a typed application boundary.
+- Completing local onboarding activates the session after the local learner profile has been persisted.
+- Welcome checks for a saved profile and offers a same-device resume action. Me exposes a confirmation-gated sign-out action.
+- Root route access and the learner tab layout require an active local session for protected routes. Welcome and Privacy remain public.
+- Sign-out preserves profile, learner preferences, reminders and lesson history. The session marker is excluded from the learner export and is not removed by learner-data deletion.
+- Invalid persisted session values fail closed as typed `DATABASE_CORRUPT`.
+- This is not password authentication, a remote identity, encryption or shared-device isolation. Password, OTP, OAuth, account recovery, cloud accounts and multi-user support remain unapproved/out of scope.
+- Production content, diagnostic scoring, speech/AI runtime and pack licensing gates are unchanged. Backend programme counter remains 11/50.
