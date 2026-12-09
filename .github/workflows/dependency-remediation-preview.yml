@@ -19,9 +19,9 @@ concurrency:
 
 jobs:
   preview:
-    name: Apply non-breaking audit fixes and verify the candidate lockfile
+    name: Test non-forced dependency remediation candidate
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 60
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,43 +37,120 @@ jobs:
       - name: Install the committed lockfile
         run: npm ci
 
-      - name: Apply non-breaking npm security updates only
-        run: npm audit fix --package-lock-only --no-fund
+      - name: Apply non-forced npm security updates
+        shell: bash
+        run: |
+          mkdir -p artifacts/dependency-remediation
+          set +e
+          npm audit fix --no-fund
+          status=$?
+          set -e
+          echo "${status}" > artifacts/dependency-remediation/fix-exit-code.txt
+          echo "Non-forced npm audit fix exit code: ${status}"
+          # Continue to test the resulting candidate even when advisories remain.
+          # No --force flag is used and the candidate is never committed automatically.
+
+      - name: Record candidate manifest and lockfile diff
+        if: always()
+        run: |
+          git diff -- package.json package-lock.json > artifacts/dependency-remediation/dependency-diff.patch
+          git diff --stat -- package.json package-lock.json > artifacts/dependency-remediation/dependency-diff-stat.txt
+          cp package.json artifacts/dependency-remediation/package.json
+          cp package-lock.json artifacts/dependency-remediation/package-lock.json
 
       - name: Reinstall from the candidate lockfile
         run: npm ci
+
+      - name: Check Expo configuration and dependency compatibility
+        run: npx expo-doctor
+
+      - name: Verify workflow security contract
+        run: npm run test:workflow-security
 
       - name: Check candidate TypeScript and lint
         run: |
           npm run typecheck
           npm run lint
 
-      - name: Run the candidate backend regression matrix
+      - name: Run the complete backend regression matrix
         run: npm run test:backend-regression
 
-      - name: Record remaining high-severity audit findings without hiding the result
+      - name: Export candidate Android bundle
+        run: npx expo export --platform android --output-dir dist/android
+
+      - name: Export candidate web bundle
+        run: npx expo export --platform web --output-dir dist/web
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Prepare Android SDK
+        run: |
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+
+      - name: Install Android SDK platform and native toolchain
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+
+      - name: Generate Android native project
+        run: npx expo prebuild --platform android --non-interactive --no-install
+
+      - name: Verify local speech module autolinking
+        run: |
+          npx expo-modules-autolinking resolve --platform android > "$RUNNER_TEMP/android-modules.json"
+          grep -q "SpeakBuddyAudioModule" "$RUNNER_TEMP/android-modules.json"
+
+      - name: Assemble candidate Android debug APK
+        run: |
+          cd android
+          for attempt in 1 2 3; do
+            echo "Gradle debug APK build attempt ${attempt}/3"
+            if ./gradlew assembleDebug --no-daemon --console=plain --stacktrace; then
+              exit 0
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              sleep "$((attempt * 20))"
+            fi
+          done
+          exit 1
+
+      - name: Record final candidate security audit
         if: always()
+        shell: bash
         run: |
           mkdir -p artifacts/dependency-remediation
           set +e
+          npm audit --json > artifacts/dependency-remediation/audit.json
+          json_status=$?
           npm audit --audit-level=high > artifacts/dependency-remediation/audit.txt 2>&1
-          status=$?
+          high_status=$?
           set -e
-          echo "${status}" > artifacts/dependency-remediation/audit-exit-code.txt
-          if [ "${status}" -eq 0 ]; then
-            echo "No high or critical dependency advisories remain."
-          else
-            echo "High or critical advisories remain. Review audit.txt; no major dependency upgrade was forced."
-          fi
-          exit 0
+          echo "${json_status}" > artifacts/dependency-remediation/audit-json-exit-code.txt
+          echo "${high_status}" > artifacts/dependency-remediation/audit-high-exit-code.txt
+          node -e "const a=require('./artifacts/dependency-remediation/audit.json'); const v=a.metadata?.vulnerabilities??{}; console.log(JSON.stringify({total:v.total??0,info:v.info??0,low:v.low??0,moderate:v.moderate??0,high:v.high??0,critical:v.critical??0},null,2))" > artifacts/dependency-remediation/audit-summary.json
 
-      - name: Upload candidate dependency lock and audit report
+      - name: Upload isolated candidate and verification evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: speakbuddy-dependency-remediation-candidate
           path: |
-            package-lock.json
             artifacts/dependency-remediation/**
+            package.json
+            package-lock.json
           if-no-files-found: error
           retention-days: 7
+
+      - name: Fail release gate if high or critical advisories remain
+        if: success()
+        shell: bash
+        run: |
+          status="$(cat artifacts/dependency-remediation/audit-high-exit-code.txt)"
+          if [ "$status" -ne 0 ]; then
+            echo "Candidate tests completed, but high/critical dependency advisories remain."
+            exit 1
+          fi
