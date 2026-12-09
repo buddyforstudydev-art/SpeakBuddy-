@@ -254,3 +254,11 @@ test('Practice hub prioritizes core speaking and language skills before deferred
   assert.ok(hub.indexOf('title="Build your language skills"') < hub.indexOf('title="Explore advanced speaking formats"'));
   assert.match(hub, /No microphone or live AI is connected/);
 });
+
+
+test('Practice hero secondary action uses explicit theme-aware text contrast on its violet surface', () => {
+  assert.match(hub, /accessibilityLabel="Explore real-life role-plays"/);
+  assert.match(hub, /color: heroTextColor, fontWeight: '700'/);
+  assert.match(hub, /secondaryHeroAction/);
+  assert.doesNotMatch(hub, /variant="secondary"\s*\n\s*label="Explore real-life role-plays"/);
+});

@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
 import { AppText } from '@/components/AppText';
@@ -46,11 +46,21 @@ export default function PracticeScreen() {
           label="Start Free Talk"
           onPress={() => router.push('/practice/free-talk')}
         />
-        <PrimaryButton
-          variant="secondary"
-          label="Explore real-life role-plays"
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Explore real-life role-plays"
+          accessibilityHint="Opens scripted role-play scenario previews."
           onPress={() => router.push('/practice/role-play')}
-        />
+          style={({ pressed }) => [
+            styles.secondaryHeroAction,
+            { backgroundColor: colors.glassStrong, borderColor: colors.border, opacity: pressed ? 0.82 : 1 },
+          ]}
+        >
+          <AppText variant="bodySmall" style={{ color: heroTextColor, fontWeight: '700' }}>
+            Explore real-life role-plays
+          </AppText>
+          <Ionicons name="arrow-forward" size={18} color={heroTextColor} />
+        </Pressable>
         <AppText variant="caption" style={{ color: heroMutedColor }}>
           Text-only preview · No microphone or live AI is connected
         </AppText>
@@ -159,6 +169,7 @@ export default function PracticeScreen() {
 
 const styles = StyleSheet.create({
   practiceHero: { gap: spacing.md, padding: spacing.xl },
+  secondaryHeroAction: { minHeight: 52, borderWidth: 1, borderRadius: 14, paddingHorizontal: spacing.xl, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm },
   heroTop: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   heroCopy: { flex: 1, gap: spacing.sm },
   heroIcon: { width: 56, height: 56, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
