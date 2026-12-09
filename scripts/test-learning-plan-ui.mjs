@@ -74,7 +74,8 @@ test('plan and weekly review remain local-first and do not call remote services'
 test('Language Worlds connects vocabulary, grammar, phrases and speaking in one A1-targeted preview', () => {
   assert.match(learn, /getLanguageWorldPreview/);
   assert.match(learn, /<LanguageWorldCard/);
-  assert.match(learn, /onStartMission=\{\(lessonId\) => router\.push/);
+  assert.match(learn, /onStartMission=\{\(missionId\) => router\.push\(`\/language\/mission\/\$\{missionId\}`\)\}/);
+  assert.match(learn, /onBrowseWorld=\{\(worldId\) => router\.push/);
   assert.match(languageWorld, /title: 'Everyday English'/);
   assert.match(languageWorld, /levelLabel: 'A1-TARGETED DESIGN PREVIEW'/);
   assert.match(languageWorld, /availability: 'preview-available'/);

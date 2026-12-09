@@ -54,7 +54,7 @@ Do not add a learner REST/GraphQL API, cloud learner database, mandatory login, 
 
 **Status:** [IMPLEMENTED — NOT VERIFIED] on this branch checkpoint; preview content only.
 
-The connected route set under `app/language/**` includes world directory/detail, mission hub, mission vocabulary, contextual Grammar in Use, useful phrase chunks, guided sentence practice, a speaking brief and active vocabulary recall. The Learn world card now opens the mission rather than bypassing it to the lesson route. Words and Practice entry points link into the same mission; mission words appear in the shared Words search/detail/review preview.
+The connected route set under `app/language/**` includes world directory/detail, mission hub, mission vocabulary, contextual Grammar in Use, useful phrase chunks, guided sentence practice, a speaking brief and active vocabulary recall. The Learn world card now opens the mission rather than bypassing it to the lesson route. Words and Practice entry points link into the same mission; mission target words appear in a separate contextual Words-tab section and resolve through the mission word-detail use case. The legacy sample dictionary and review preview remain isolated.
 
 The application use cases are in `src/application/languageLearning.ts`; deterministic stage progression and grammar-answer normalization live in `src/domain/languageLearningEngine.ts`; the current preview data adapter is `src/data/languageWorldPreviewRepository.ts`. The first fixture links `name/from/study/enjoy` to four sentence patterns, natural phrase chunks and one speaking outcome.
 
