@@ -101,6 +101,37 @@ async function waitForActiveModalDialog(page) {
   );
 }
 
+
+async function assertModalKeyboardLoop(page, label) {
+  const dialog = page.locator('[role="dialog"][aria-modal="true"]').last();
+  await dialog.waitFor({ state: 'visible' });
+  const selector = 'button:not([disabled]), [role="button"]:not([aria-disabled="true"]), a[href], input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const count = await dialog.locator(selector).count();
+  assert.ok(count >= 2, label + ' should expose at least two keyboard-operable controls');
+
+  const isFocused = async (index) => dialog.evaluate((element, args) => {
+    const items = Array.from(element.querySelectorAll(args.selector));
+    return document.activeElement === items[args.index];
+  }, { selector, index });
+
+  assert.equal(await isFocused(0), true, label + ' should move initial focus to the first dialog action');
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await isFocused(count - 1), true, label + ' should wrap Shift+Tab to the last action');
+  await page.keyboard.press('Tab');
+  assert.equal(await isFocused(0), true, label + ' should wrap Tab to the first action');
+  await page.keyboard.press('Tab');
+  const focusStyle = await page.evaluate(() => {
+    const style = getComputedStyle(document.activeElement);
+    return { width: Number.parseFloat(style.outlineWidth), style: style.outlineStyle };
+  });
+  assert.ok(
+    focusStyle.width >= 2 && focusStyle.style !== 'none',
+    label + ' should show a visible keyboard focus ring: ' + JSON.stringify(focusStyle),
+  );
+  await page.keyboard.press('Shift+Tab');
+  assert.equal(await isFocused(0), true, label + ' should return to the first action');
+}
+
 async function assertAccessible(page, label) {
   // These learner screens contain no embedded frames; legacy mode avoids Axe's helper-page
   // requirement while applying the same WCAG rules to the active document.
@@ -359,6 +390,16 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
     await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor({ timeout: 10000 });
     await page.getByRole('button', { name: 'Continue editing', exact: true }).click();
     await page.getByRole('heading', { name: 'What do you want to speak English for?', exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Cancel editing preferences' }).click();
+    await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor();
+    await assertModalKeyboardLoop(page, 'Profile discard confirmation');
+    await page.keyboard.press('Escape');
+    await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor({ state: 'hidden' });
+    assert.equal(
+      await page.getByRole('button', { name: 'Cancel editing preferences' }).evaluate((element) => element === document.activeElement),
+      true,
+      'closing the profile confirmation should restore focus to its trigger',
+    );
     await page.getByRole('button', { name: 'Cancel editing preferences' }).click();
     await page.getByRole('heading', { name: 'Discard profile changes?', exact: true }).waitFor();
     await page.getByRole('button', { name: 'Discard changes', exact: true }).click();
@@ -1231,8 +1272,18 @@ async function testFirstLaunchAndLearnerRoutes(browser, baseUrl) {
         await waitForActiveModalDialog(page);
         await page.getByText('Verified voice assets', { exact: true }).waitFor();
         await waitForActiveModalDialog(page);
+        await assertModalKeyboardLoop(page, 'Audio readiness bottom sheet');
         await assertNoHorizontalOverflow(page, 'Audio settings readiness sheet at 390px');
         await assertAccessible(page, 'Audio settings readiness sheet at 390px');
+        await page.keyboard.press('Escape');
+        await page.getByRole('heading', { name: 'Audio services are not connected', exact: true }).waitFor({ state: 'hidden' });
+        assert.equal(
+          await page.getByRole('button', { name: 'Why are audio controls unavailable?', exact: true }).evaluate((element) => element === document.activeElement),
+          true,
+          'closing the audio readiness sheet should restore focus to its trigger',
+        );
+        await page.getByRole('button', { name: 'Why are audio controls unavailable?', exact: true }).click();
+        await page.getByRole('heading', { name: 'Audio services are not connected', exact: true }).waitFor();
         await page.getByRole('button', { name: 'Close bottom sheet', exact: true }).last().click();
       }
 

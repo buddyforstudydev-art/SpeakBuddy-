@@ -1,3 +1,16 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --speakbuddy-focus-ring: #1A68A9;
+}
+
+.dark {
+  --speakbuddy-focus-ring: #5BB8FF;
+}
+
+:focus-visible {
+  outline: 3px solid var(--speakbuddy-focus-ring, #1A68A9);
+  outline-offset: 3px;
+}

@@ -120,3 +120,32 @@ test('all five learner tabs have explicit assistive-technology labels', () => {
     );
   }
 });
+
+
+const dialogWebSource = readFileSync(new URL('../src/components/AppDialog.web.tsx', import.meta.url), 'utf8');
+const bottomSheetWebSource = readFileSync(new URL('../src/components/AppBottomSheet.web.tsx', import.meta.url), 'utf8');
+const globalCss = readFileSync(new URL('../global.css', import.meta.url), 'utf8');
+
+test('web confirmation dialogs trap keyboard focus, close on Escape and restore the prior focus target', () => {
+  assert.match(dialogWebSource, /document\.addEventListener\('keydown'/);
+  assert.match(dialogWebSource, /event\.key === 'Escape'/);
+  assert.match(dialogWebSource, /event\.key !== 'Tab'/);
+  assert.match(dialogWebSource, /event\.shiftKey/);
+  assert.match(dialogWebSource, /previousFocus\.isConnected/);
+  assert.match(dialogWebSource, /aria-modal=\{true\}/);
+  assert.match(dialogWebSource, /role="dialog"/);
+});
+
+test('web bottom sheets retain keyboard focus trap and focus restoration contracts', () => {
+  assert.match(bottomSheetWebSource, /document\.addEventListener\('keydown'/);
+  assert.match(bottomSheetWebSource, /event\.key === 'Escape'/);
+  assert.match(bottomSheetWebSource, /event\.shiftKey/);
+  assert.match(bottomSheetWebSource, /previousFocus\.isConnected/);
+});
+
+test('web controls show a theme-aware visible keyboard focus indicator', () => {
+  assert.match(globalCss, /:focus-visible/);
+  assert.match(globalCss, /outline:\s*3px solid/);
+  assert.match(globalCss, /outline-offset:\s*3px/);
+  assert.match(globalCss, /\.dark\s*\{/);
+});
