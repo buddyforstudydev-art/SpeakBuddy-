@@ -72,7 +72,9 @@ function getVerifiedAttemptStatusIcon(status: VerifiedProgressTimelineItem['stat
 }
 
 export default function ProgressScreen() {
-  const { colors } = useSpeakBuddyTheme();
+  const { colors, mode } = useSpeakBuddyTheme();
+  const heroTextColor = mode === 'light' ? '#FFFFFF' : '#0A0C12';
+  const heroMutedColor = mode === 'light' ? '#F3F0FF' : '#19142F';
   const overview = getProgressOverviewPreview();
   const loadHistory = useCallback(() => getLessonPreviewHistory(8), []);
   const loadVerifiedProgress = useCallback(() => getVerifiedProgressSummary(), []);
@@ -128,12 +130,15 @@ export default function ProgressScreen() {
         description="See what you have practised and what you are ready to work on next."
       />
 
-      <GlassCard variant="soft" style={styles.evidenceNote}>
+      <GlassCard
+        variant="raised"
+        style={{ ...styles.evidenceNote, backgroundColor: colors.violet, borderColor: colors.violet }}
+      >
         <View style={styles.noteHeader}>
-          <Ionicons name="shield-checkmark-outline" size={19} color={colors.info} />
-          <AppText variant="h3">Evidence before scores</AppText>
+          <Ionicons name="shield-checkmark-outline" size={19} color={heroTextColor} />
+          <AppText variant="h3" style={{ color: heroTextColor }}>Evidence before scores</AppText>
         </View>
-        <AppText variant="bodySmall" muted>{overview.note}</AppText>
+        <AppText variant="bodySmall" style={{ color: heroMutedColor }}>{overview.note}</AppText>
       </GlassCard>
 
       <GlassCard variant="soft" style={styles.streakCard}>

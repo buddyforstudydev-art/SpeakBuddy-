@@ -44,7 +44,9 @@ function matchesPartOfSpeech(partOfSpeech: string, filter: WordFilter): boolean 
 }
 
 export default function WordsScreen() {
-  const { colors } = useSpeakBuddyTheme();
+  const { colors, mode } = useSpeakBuddyTheme();
+  const heroTextColor = mode === 'light' ? '#FFFFFF' : '#0A0C12';
+  const heroMutedColor = mode === 'light' ? '#F3F0FF' : '#19142F';
   const { width } = useWindowDimensions();
   const masterDetail = shouldUseWordsMasterDetail(width);
   const [query, setQuery] = useState('');
@@ -71,12 +73,18 @@ export default function WordsScreen() {
         description="Build vocabulary through situations, then use the same words with grammar patterns and speaking tasks."
       />
 
-      <GlassCard variant="raised" style={styles.noticeCard}>
+      <GlassCard
+        variant="raised"
+        style={{ ...styles.noticeCard, backgroundColor: colors.violet, borderColor: colors.violet }}
+      >
         <View style={styles.noticeHeading}>
-          <Ionicons name="git-merge-outline" size={18} color={colors.violet} />
-          <AppText variant="caption" style={{ color: colors.violet, fontWeight: '700' }}>ONE CONNECTED LEARNING LOOP</AppText>
+          <Ionicons name="git-merge-outline" size={18} color={heroTextColor} />
+          <AppText variant="caption" style={{ color: heroTextColor, fontWeight: '700' }}>ONE CONNECTED LEARNING LOOP</AppText>
         </View>
-        <AppText variant="bodySmall" muted>
+        <AppText variant="h3" style={{ color: heroTextColor }}>
+          Learn words. Notice patterns. Speak with purpose.
+        </AppText>
+        <AppText variant="bodySmall" style={{ color: heroMutedColor }}>
           Learn words in a mission, notice the grammar that connects them, collect natural phrases and use everything in a speaking task.
         </AppText>
         <PrimaryButton label="Explore Language Worlds" onPress={() => router.push('/language')} />

@@ -139,3 +139,16 @@ test('Me exposes every learner feature in a discoverable directory with honest a
   assert.match(featureBlock[1], /PHASE 2 PREVIEW/);
   assert.match(featureBlock[1], /SCRIPTED PREVIEW/);
 });
+
+
+test('Words and Progress use the same clear feature hierarchy without inventing learner metrics', () => {
+  assert.match(words, /Learn words\. Notice patterns\. Speak with purpose\./);
+  assert.match(words, /ONE CONNECTED LEARNING LOOP/);
+  assert.match(words, /CORE-3000 COVERAGE/);
+  assert.match(words, /Not measured yet/);
+  assert.match(words, /backgroundColor: colors\.violet, borderColor: colors\.violet/);
+  assert.match(progress, /Evidence before scores/);
+  assert.match(progress, /activityCompletionPercentage/);
+  assert.match(progress, /does not estimate English ability/);
+  assert.match(progress, /backgroundColor: colors\.violet, borderColor: colors\.violet/);
+});
