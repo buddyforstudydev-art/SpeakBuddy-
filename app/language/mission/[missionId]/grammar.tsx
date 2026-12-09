@@ -28,6 +28,8 @@ export default function MissionGrammarScreen() {
     return <Screen><StatePanel state="empty" title="Grammar content is unavailable" description="No contextual grammar patterns are installed for this mission." actionLabel="Browse worlds" onAction={() => router.replace('/language')} /></Screen>;
   }
 
+  const grammarPatterns = mission.grammarPatterns;
+
   if (complete) {
     return (
       <Screen testID="mission-grammar-complete">
@@ -36,7 +38,7 @@ export default function MissionGrammarScreen() {
           <Ionicons name="checkmark-circle-outline" size={31} color={colors.success} />
           <View style={styles.completeCopy}>
             <AppText variant="h3">Pattern practice explored</AppText>
-            <AppText variant="bodySmall" muted>{mission.grammarPatterns.length} contextual patterns reviewed.</AppText>
+            <AppText variant="bodySmall" muted>{grammarPatterns.length} contextual patterns reviewed.</AppText>
           </View>
         </GlassCard>
         <StatePanel state="notice" title="No learner result was saved" description="These are sample grammar interactions. They do not update grammar mastery, proficiency or your learning history." />
@@ -46,12 +48,12 @@ export default function MissionGrammarScreen() {
     );
   }
 
-  const pattern = mission.grammarPatterns[patternIndex];
+  const pattern = grammarPatterns[patternIndex];
   const evaluation = checked && selected ? checkLanguageGrammarAnswer(pattern.id, selected) : null;
   const isCorrect = evaluation?.isCorrect ?? false;
 
   function nextPattern() {
-    if (patternIndex === mission.grammarPatterns.length - 1) {
+    if (patternIndex === grammarPatterns.length - 1) {
       setComplete(true);
       return;
     }
@@ -68,7 +70,7 @@ export default function MissionGrammarScreen() {
         <AppText variant="caption" muted>WHY THIS PATTERN MATTERS</AppText>
         <AppText variant="bodyLarge">{mission.context}</AppText>
       </GlassCard>
-      <ProgressBar value={((patternIndex + 1) / mission.grammarPatterns.length) * 100} label={'Pattern ' + (patternIndex + 1) + ' of ' + mission.grammarPatterns.length} showValue={false} />
+      <ProgressBar value={((patternIndex + 1) / grammarPatterns.length) * 100} label={'Pattern ' + (patternIndex + 1) + ' of ' + grammarPatterns.length} showValue={false} />
       <GlassCard style={styles.patternCard}>
         <AppText variant="caption" muted>THE SENTENCE FRAME</AppText>
         <AppText variant="h2">{pattern.form}</AppText>
@@ -101,7 +103,7 @@ export default function MissionGrammarScreen() {
         {!checked ? (
           <PrimaryButton label="Check sentence" onPress={() => setChecked(true)} disabled={!selected} />
         ) : isCorrect ? (
-          <PrimaryButton label={patternIndex === mission.grammarPatterns.length - 1 ? 'Finish pattern practice' : 'Next pattern'} onPress={nextPattern} />
+          <PrimaryButton label={patternIndex === grammarPatterns.length - 1 ? 'Finish pattern practice' : 'Next pattern'} onPress={nextPattern} />
         ) : (
           <PrimaryButton label="Try this pattern again" onPress={() => { setSelected(null); setChecked(false); }} />
         )}
@@ -122,6 +124,7 @@ const styles = StyleSheet.create({
   options: { gap: spacing.sm },
   feedback: { borderWidth: 1, borderRadius: radius.md, padding: spacing.md, gap: spacing.sm },
   footer: { gap: spacing.sm },
+  disclaimer: { textAlign: 'center' },
   completeCard: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   completeCopy: { flex: 1, gap: spacing.xs },
 });

@@ -22,7 +22,7 @@ const focusIcons = {
   speaking: 'mic-outline',
 } as const;
 
-export function LanguageWorldCard({ world, onStartMission }: Props) {
+export function LanguageWorldCard({ world, onStartMission, onBrowseWorld }: Props) {
   const { colors } = useSpeakBuddyTheme();
   const firstAvailableMission = world.missions.find(
     (mission) => mission.availability === 'preview-available' && mission.lessonId,
