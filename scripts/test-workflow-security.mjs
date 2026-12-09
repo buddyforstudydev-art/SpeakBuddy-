@@ -24,17 +24,16 @@ for (const path of requiredWorkflows) {
     path + ' must not request write/admin token permissions',
   );
 
-  const checkoutSteps = [...source.matchAll(
-    /^      - name: Checkout\n        uses: actions\/checkout@v4\n([\s\S]*?)(?=^      - name: |^\s{0,6}jobs:|\s*$)/gm,
-  )];
-  assert.ok(checkoutSteps.length >= 1, path + ' must contain a checkout step');
-  for (const checkout of checkoutSteps) {
-    assert.match(
-      checkout[1],
-      /^        with:\n          persist-credentials: false\s*$/m,
-      path + ' checkout must not persist the GitHub token in the worktree',
-    );
-  }
+  const checkoutCount = (source.match(/uses: actions\\/checkout@v4/g) ?? []).length;
+  const secureCheckoutCount = (
+    source.match(/uses: actions\\/checkout@v4\\n        with:\\n          persist-credentials: false/g) ?? []
+  ).length;
+  assert.ok(checkoutCount > 0, path + ' must contain a checkout step');
+  assert.equal(
+    secureCheckoutCount,
+    checkoutCount,
+    path + ' every checkout must disable persisted GitHub credentials',
+  );
 }
 
 const dependabot = readFileSync(
