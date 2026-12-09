@@ -1427,3 +1427,14 @@ Workflow 47686545781 passed targeted tests and platform exports but remained stu
 - Invalid persisted session values fail closed as typed `DATABASE_CORRUPT`.
 - This is not password authentication, a remote identity, encryption or shared-device isolation. Password, OTP, OAuth, account recovery, cloud accounts and multi-user support remain unapproved/out of scope.
 - Production content, diagnostic scoring, speech/AI runtime and pack licensing gates are unchanged. Backend programme counter remains 11/50.
+
+
+## Local learner session automated acceptance checkpoint — 9 December 2026
+
+- Branch: `feat/android-frontend-foundation`; source checkpoint: `c4dbfff00a4783bb7c236fa84687e5bc7b9d1862`.
+- Backend regression [48277801131](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801131) completed SUCCESS.
+- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347) passed TypeScript, ESLint, route/domain/application regression tests, SQLite migrations, Android and web bundle exports, native project generation and local speech-module autolinking. APK assembly was still running; no APK artifact is claimed here.
+- Browser UI/responsive [48277618754](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277618754) completed SUCCESS on app-source checkpoint `2095dd65247fcb458b9d050198277f02da924eb7`; the later `c4dbfff` change was test-only.
+- The session lifecycle is therefore accepted at automated regression/source scope. Physical Android process-restart, device sharing, TalkBack and real-device behavior remain separate acceptance gates.
+- This feature remains a single-device navigation session, not authentication, account isolation or security against another device user.
+- BE-02 remains blocked pending the curriculum/English editorial approval required by the content-schema gate. No production content contract, importer or pack was created by this checkpoint.
