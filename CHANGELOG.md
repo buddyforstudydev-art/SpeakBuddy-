@@ -1,6 +1,21 @@
 # Changelog
 
 All notable project changes are documented here.
+
+## 9 December 2026 — Device-local learner session and resume
+
+### Added
+- Added additive SQLite v6 session marker with a backwards-compatible active default for existing installs.
+- Onboarding now activates the local learner session after the learner profile is saved.
+- Welcome can resume an existing local profile; Me offers confirmation-gated sign-out on this device.
+- Protected routes and learner tabs require an active local session. Sign-out preserves local profile, preferences, reminders and learning history.
+- Added session-state corruption, resume, sign-out, migration and navigation regression tests.
+
+### Boundaries
+- This is local navigation state, not remote login/signup, password authentication, encryption or shared-device security.
+- Remote identity, password/OTP/OAuth, recovery, cloud sync and multi-user data isolation remain unresolved and are not implemented.
+- Production content, assessment, speech/AI and model/pack licensing gates remain unchanged.
+
 ## 9 December 2026 — AI Runtime Lab manifest URL hardening
 
 ### Added
