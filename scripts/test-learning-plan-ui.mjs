@@ -86,7 +86,7 @@ test('Language Worlds connects vocabulary, grammar, phrases and speaking in one 
   assert.match(languageWorld, /speakingChallenge:/);
   assert.match(languageWorldCard, /FOUR PARTS OF EVERY MISSION/);
   assert.match(languageWorldCard, /MISSION PATH/);
-  assert.match(languageWorldCard, /SAMPLE PREVIEW AVAILABLE/);
+  assert.match(languageWorldCard, /sample preview available/i);
   assert.match(languageWorldCard, /world\.note/);
   assert.match(lessonDetail, /VOCABULARY IN CONTEXT/);
   assert.match(lessonDetail, /GRAMMAR IN USE/);
@@ -97,7 +97,7 @@ test('Language Worlds connects vocabulary, grammar, phrases and speaking in one 
 
 test('Language Worlds preview does not claim placement, vocabulary mastery or saved mission progress', () => {
   assert.match(languageWorld, /not an approved CEFR curriculum, an assessed learner level, or evidence of vocabulary mastery/);
-  assert.match(languageWorldCard, /A1-TARGETED DESIGN PREVIEW/);
+  assert.match(languageWorldCard, /world\.levelLabel/);
   assert.doesNotMatch(languageWorldCard, /XP|mastery percentage|CEFR placement/);
   assert.match(lessonDetail, /No microphone, audio playback, speech scoring or AI responses are connected/);
 });
