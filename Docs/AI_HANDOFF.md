@@ -2695,3 +2695,41 @@ The CI APK is a build artifact, not evidence of physical-device acceptance. Stil
 - Keep demo/fixture content visibly distinct from real learner evidence.
 - Do not introduce backend services, AI runtime, remote accounts, cloud sync, production pack downloading/installing, payments or unapproved features.
 - Backend remains 11/50 (22%), paused pending the complete frontend gate and explicit product-owner review.
+
+
+# Superseding continuation checkpoint — 9 December 2026
+
+This section supersedes older frontend/backend continuation notes above where their task counts or next-task instructions conflict with this checkpoint.
+
+## Active repository state
+
+- Repository: `buddyforstudydev-art/SpeakBuddy-`.
+- Active branch: `feat/android-frontend-foundation` only.
+- Latest documentation commit: `48591cbe1b99c61cdf16cb5da47311dbd7331730` (security audit documentation). Do not switch branches, merge or deploy without explicit direction.
+- Language Worlds first-mission vertical slice is implemented as a clearly labelled preview: world → mission → words → Grammar in Use → phrases → guided practice → speaking brief → retrieval.
+- The Practice tab retains the legacy Grammar sample route and has a separate shortcut to contextual mission Grammar.
+- Learner route return-path allowlisting accepts only the Language World directory, one-segment world IDs and the defined mission stage names.
+- The local learner session lifecycle is TESTED at automated regression scope; BL-53 and implementation status were updated accordingly.
+
+## Latest CI evidence
+
+- Backend regression [48277801131](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801131): SUCCESS on `c4dbfff00a4783bb7c236fa84687e5bc7b9d1862`.
+- Browser UI/responsive [48277618754](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277618754): SUCCESS on app-source checkpoint `2095dd65247fcb458b9d050198277f02da924eb7`; the later `c4dbfff` change was a test-only assertion update. Screenshot artifact `16271100862`.
+- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347): TypeScript, ESLint, all registered route/domain/application regression suites, SQLite migration checks, Android/web bundle exports, native project generation and speech-module autolinking passed. Gradle APK assembly was still in progress at the last check; no APK artifact may be claimed until upload succeeds.
+- Dependency remediation preview [48273377342](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48273377342): FAILED at `npm audit fix --package-lock-only`. Candidate artifact `16267579202` reported 26 vulnerabilities (6 high, 20 moderate, no critical). Candidate install and regression steps were skipped. See `Docs/DEPENDENCY_SECURITY_AUDIT.md`.
+
+## Current constraints
+
+- Backend programme counter remains 11/50 (22%) in the existing plan.
+- BE-02 canonical content contract remains BLOCKED pending curriculum/English editorial sign-off. Product-owner design direction alone is not the missing editorial acceptance.
+- Do not create a canonical production content schema, import/publish/install packs or replace preview repositories before BE-02 and required rights/editorial gates are closed.
+- The Language Worlds sample is not durable mission completion or verified learning evidence. Do not add mastery, CEFR, XP, proficiency, retention or Core-3000 claims.
+- Remote learner authentication, cloud sync, learner-data APIs, production STT/LLM/TTS, real-time rooms, payments and admin CMS remain out of scope.
+- Dependency audit findings are an open production-release security gate. Do not use `npm audit fix --force`, downgrade Expo or independently major-upgrade React Native/router. Follow `Docs/DEPENDENCY_SECURITY_AUDIT.md` and test an SDK 54-compatible candidate.
+
+## Next safe actions
+
+1. Re-check Android workflow `48277801347` and confirm APK assembly plus artifact upload before claiming a native build.
+2. Continue the dependency audit through an isolated SDK 54-compatible candidate; do not change the committed lockfile until `npm ci`, Expo Doctor, typecheck, lint, backend regressions, Android build and browser/responsive checks all pass on the exact candidate.
+3. Keep BE-02 blocked until the curriculum/English editorial approval is supplied. Do not bypass this gate with engineering assumptions.
+4. After the dependency candidate, choose only engineering tasks whose product/content/security inputs are already approved. Maintain the preview/production boundary.

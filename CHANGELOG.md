@@ -2,6 +2,34 @@
 
 All notable project changes are documented here.
 
+## 9 December 2026 — Language Worlds connected mission preview and release-gate audit
+
+### Added
+- Connected the Learn entry to the first Language World and its “Meet someone new” mission.
+- Added contextual mission routes for target words, Grammar in Use, natural phrases, guided sentence practice, speaking-task briefing and vocabulary retrieval.
+- Added a deterministic domain engine for authored-example answer normalization, target-word presence checks and mission-stage ordering. These checks do not calculate proficiency or mastery.
+- Added strict allowlisting for Language World and mission-stage deep links after local onboarding.
+- Preserved the existing Practice Grammar sample route and added a separate direct shortcut into the mission's contextual Grammar screen.
+- Added route, domain, journey and application-boundary regression coverage.
+
+### Verification
+- Backend regression [48277801131](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801131): SUCCESS on source checkpoint `c4dbfff00a4783bb7c236fa84687e5bc7b9d1862`.
+- Browser UI/responsive [48277618754](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277618754): SUCCESS on app-source checkpoint `2095dd65247fcb458b9d050198277f02da924eb7`; screenshot artifact `16271100862`.
+- Android foundation [48277801347](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48277801347): TypeScript, ESLint, regression suites, Android/web bundle exports, native project generation and speech-module autolinking passed. Gradle APK assembly remained in progress at the last check; no APK artifact is claimed.
+
+### Boundaries
+- Language Worlds and its content remain visibly labelled design/sample preview. No reviewed curriculum, canonical content contract, production content pack, persistent mission completion, CEFR placement, mastery or Core-3000 coverage is claimed.
+- Speaking remains a scripted/text-only preview; no microphone, speech upload, STT, LLM or TTS service is activated.
+- Physical Android/TalkBack/device acceptance remains separate.
+
+## 9 December 2026 — Dependency security audit gate
+
+- Recorded the failed lockfile-only remediation preview in `Docs/DEPENDENCY_SECURITY_AUDIT.md`.
+- The candidate audit reported 26 vulnerabilities (6 high, 20 moderate, no critical). The candidate was not promoted; install/typecheck/lint/backend candidate checks were skipped after the remediation command exited non-zero.
+- Forced npm remediation proposed breaking Expo Router/React Native/Expo changes outside the current SDK 54 baseline. No forced upgrade or broad override was applied.
+- High-severity dependency findings remain a production-release security gate.
+
+
 ## 9 December 2026 — Device-local learner session and resume
 
 ### Added
