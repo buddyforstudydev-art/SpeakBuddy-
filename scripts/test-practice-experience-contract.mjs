@@ -7,6 +7,7 @@ function read(path) {
 }
 
 const hub = read('../app/(tabs)/practice.tsx');
+const legacyGrammar = read('../app/practice/grammar.tsx');
 const freeTalk = read('../app/practice/free-talk.tsx');
 const rolePlay = read('../app/practice/role-play.tsx');
 const session = read('../app/practice/session.tsx');
@@ -23,7 +24,7 @@ test('Practice hub keeps the five approved destinations and truthful capability 
   for (const route of [
     '/practice/free-talk',
     '/practice/role-play',
-    '/practice/grammar',
+    '/language/mission/meet-someone-new/grammar',
     '/practice/listening',
     '/practice/pronunciation',
   ]) {
@@ -237,4 +238,8 @@ test('Conversation summary retains scenario context and labels level as preview-
   assert.match(summary, /PREVIEW LEVEL/);
   assert.match(summary, /not an assessed CEFR level/);
   assert.match(summary, /No session result was recorded/);
+});
+
+test('legacy Grammar in Use route links learners into the contextual mission experience', () => {
+  assert.match(legacyGrammar, /Explore Grammar in Use inside a Language World/);
 });
