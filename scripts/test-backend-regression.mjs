@@ -54,6 +54,7 @@ const suites = [
   { layer: 'application-integration', script: 'scripts/test-local-notification-navigation.mjs' },
   { layer: 'application-integration', script: 'scripts/test-learner-route-application-boundary.mjs' },
   { layer: 'native-lifecycle-contract', script: 'scripts/test-speech-capture-lifecycle-contract.mjs' },
+  { layer: 'application-contract', script: 'scripts/test-speech-capture-contract.mjs' },
 ];
 
 const identifiers = suites.map(({ script }) => script);

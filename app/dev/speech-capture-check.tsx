@@ -8,10 +8,10 @@ import { PrimaryButton } from '@/components/PrimaryButton';
 import { Screen } from '@/components/Screen';
 import { useSpeakBuddyTheme } from '@/design-system/theme';
 import {
-  capturePcmDiagnostics,
-  stopPcmCapture,
-  type PcmCaptureDiagnostics,
-} from '../../modules/speakbuddy-audio/index';
+  captureSpeechDiagnostics,
+  stopSpeechDiagnosticsCapture,
+} from '@/application/speechCaptureDiagnostics';
+import type { PcmCaptureDiagnostics } from '../../modules/speakbuddy-audio/types';
 
 export default function SpeechCaptureCheckScreen() {
   const { colors } = useSpeakBuddyTheme();
@@ -27,7 +27,7 @@ export default function SpeechCaptureCheckScreen() {
     mountedRef.current = true;
     return () => {
       mountedRef.current = false;
-      stopPcmCapture('screen_unmounted');
+      stopSpeechDiagnosticsCapture('screen_unmounted');
     };
   }, []);
 
@@ -64,7 +64,7 @@ export default function SpeechCaptureCheckScreen() {
       }
 
       setCapturing(true);
-      const captureResult = await capturePcmDiagnostics(4800);
+      const captureResult = await captureSpeechDiagnostics(4800);
       if (mountedRef.current) setResult(captureResult);
     } catch (caught) {
       if (mountedRef.current) {
@@ -80,7 +80,7 @@ export default function SpeechCaptureCheckScreen() {
   }, []);
 
   const stopCapture = useCallback(() => {
-    stopPcmCapture('user');
+    stopSpeechDiagnosticsCapture('user');
   }, []);
 
   if (!__DEV__) return <Redirect href="/welcome" />;

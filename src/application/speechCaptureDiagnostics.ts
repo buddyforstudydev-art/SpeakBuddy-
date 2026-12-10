@@ -1,0 +1,77 @@
+import { capturePcmDiagnostics as captureNativePcmDiagnostics, stopPcmCapture } from '../../modules/speakbuddy-audio';
+import type { PcmCaptureDiagnostics } from '../../modules/speakbuddy-audio/types';
+
+const FRAME_DURATION_MS = 30;
+const SAMPLE_RATE_HZ = 16_000;
+const FRAME_SAMPLES = 480;
+const STOP_REASONS = ['duration_reached', 'user', 'app_background', 'screen_unmounted', 'module_destroyed'] as const;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isFiniteNumber(value: unknown): value is number {
+  return typeof value === 'number' && Number.isFinite(value);
+}
+
+/** Rejects malformed native payloads before UI or application code can trust them. */
+export function validatePcmCaptureDiagnostics(
+  value: unknown,
+  expectedDurationMs: number,
+): PcmCaptureDiagnostics {
+  if (!Number.isSafeInteger(expectedDurationMs) ||
+      expectedDurationMs < 1_000 ||
+      expectedDurationMs > 5_000 ||
+      expectedDurationMs % FRAME_DURATION_MS !== 0) {
+    throw new RangeError('Capture duration must be 1000–5000 ms in 30 ms increments.');
+  }
+  if (!isRecord(value)) throw new TypeError('Native speech diagnostics returned an invalid result.');
+
+  const numericFields = [
+    'requestedDurationMs', 'wallDurationMs', 'sampleRateHz', 'channelCount',
+    'bitsPerSample', 'frameDurationMs', 'frameSamples', 'samplesCaptured',
+    'completeFramesCaptured', 'partialSamples', 'capturedAudioDurationMs', 'rms', 'peak',
+  ] as const;
+  if (numericFields.some((field) => !isFiniteNumber(value[field]))) {
+    throw new TypeError('Native speech diagnostics contained invalid measurements.');
+  }
+
+  const samples = value.samplesCaptured as number;
+  const sampleRate = value.sampleRateHz as number;
+  const rms = value.rms as number;
+  const peak = value.peak as number;
+  const stopReason = value.stopReason;
+  const valid =
+    value.requestedDurationMs === expectedDurationMs &&
+    value.wallDurationMs >= 0 &&
+    sampleRate === SAMPLE_RATE_HZ &&
+    value.channelCount === 1 &&
+    value.bitsPerSample === 16 &&
+    value.frameDurationMs === FRAME_DURATION_MS &&
+    value.frameSamples === FRAME_SAMPLES &&
+    Number.isSafeInteger(samples) && samples >= 0 &&
+    samples <= SAMPLE_RATE_HZ * expectedDurationMs / 1_000 &&
+    value.completeFramesCaptured === Math.floor(samples / FRAME_SAMPLES) &&
+    value.partialSamples === samples % FRAME_SAMPLES &&
+    Math.abs((value.capturedAudioDurationMs as number) - samples * 1_000 / sampleRate) < 0.01 &&
+    rms >= 0 && rms <= 1 &&
+    peak >= 0 && peak <= 1 &&
+    typeof value.privacySensitiveCapture === 'boolean' &&
+    STOP_REASONS.includes(stopReason as typeof STOP_REASONS[number]) &&
+    value.rawAudioPersisted === false &&
+    value.rawPcmReturnedToJavaScript === false;
+
+  if (!valid) throw new TypeError('Native speech diagnostics failed the PCM contract.');
+  return Object.freeze({ ...value }) as PcmCaptureDiagnostics;
+}
+
+export async function captureSpeechDiagnostics(
+  durationMs = 4_800,
+): Promise<PcmCaptureDiagnostics> {
+  const nativeResult: unknown = await captureNativePcmDiagnostics(durationMs);
+  return validatePcmCaptureDiagnostics(nativeResult, durationMs);
+}
+
+export function stopSpeechDiagnosticsCapture(reason: 'user' | 'screen_unmounted' = 'user'): boolean {
+  return stopPcmCapture(reason);
+}
