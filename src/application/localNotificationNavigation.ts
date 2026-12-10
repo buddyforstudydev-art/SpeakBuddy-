@@ -15,12 +15,20 @@ type Scheduler = {
 export function createLocalNotificationNavigationService(scheduler: Scheduler) {
   function subscribe(onNavigate: (destination: LocalNotificationDestination) => void): () => void {
     let active = true;
-    let lastHandledInteractionId: string | null = null;
+    const handledInteractionIds = new Set<string>();
+    const MAX_HANDLED_INTERACTIONS = 50;
 
     const deliver = (interaction: LocalNotificationInteraction | null) => {
-      if (!active || !interaction || interaction.destination !== 'learn' || !interaction.interactionId) return;
-      if (interaction.interactionId === lastHandledInteractionId) return;
-      lastHandledInteractionId = interaction.interactionId;
+      if (
+        !active || !interaction || interaction.destination !== 'learn' ||
+        typeof interaction.interactionId !== 'string' || !interaction.interactionId.trim()
+      ) return;
+      if (handledInteractionIds.has(interaction.interactionId)) return;
+      handledInteractionIds.add(interaction.interactionId);
+      if (handledInteractionIds.size > MAX_HANDLED_INTERACTIONS) {
+        const oldestInteractionId = handledInteractionIds.values().next().value;
+        if (oldestInteractionId !== undefined) handledInteractionIds.delete(oldestInteractionId);
+      }
       onNavigate(interaction.destination);
     };
 

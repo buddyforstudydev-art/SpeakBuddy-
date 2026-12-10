@@ -131,3 +131,27 @@ test('failed cold-start notification lookup is safely ignored', async () => {
   assert.deepEqual(navigations, []);
   unsubscribe();
 });
+
+
+test('deduplicates a previously handled notification even after newer interactions', () => {
+  const fake = createScheduler();
+  const service = loadService(fake.scheduler);
+  const navigations = [];
+  const unsubscribe = service.subscribe((destination) => navigations.push(destination));
+  fake.emit(learnInteraction);
+  fake.emit({ destination: 'learn', interactionId: 'notification-2:101:default' });
+  fake.emit(learnInteraction);
+  assert.deepEqual(navigations, ['learn', 'learn']);
+  unsubscribe();
+});
+
+test('rejects malformed notification interaction identifiers', () => {
+  const fake = createScheduler();
+  const service = loadService(fake.scheduler);
+  const navigations = [];
+  const unsubscribe = service.subscribe((destination) => navigations.push(destination));
+  fake.emit({ destination: 'learn', interactionId: { unexpected: true } });
+  fake.emit({ destination: 'learn', interactionId: '   ' });
+  assert.deepEqual(navigations, []);
+  unsubscribe();
+});
