@@ -60,7 +60,8 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 - [x] [ISOLATED RUNTIME LAB PASSED] Runtime Lab workflow 48600947524 passed on source checkpoint `64fec787b76370b0842ce4aa529caa1c2dbf0325`; this does not verify the learner app's Android package.
 - [x] [TYPECHECK AND LINT PASSED] On the first repair commit, Android workflow 48608488513 and backend workflow 48608488914 both passed TypeScript and ESLint.
 - [x] [STREAK REGRESSION TESTS PASSED] On test commit `f251db370537a4ccb523c7ac695ff9a410107f3a`, the Android foundation workflow reached and passed the streak/rest-day regression suite after the VM-backed assertions were corrected.
-- [ ] [LOCAL DATA REGRESSION ASSERTIONS BLOCKED] Android workflow 48608903842 and local-data workflow 48608903927 exposed two timing assertions in `scripts/test-local-learner-data.mjs`: concurrent deletion checked before the queued operation reached its delete stage, and exclusive snapshot serialization checked after only one microtask flush. The implementation queues both operations; replace timing assumptions with explicit start signals and re-verify.
+- [x] [LOCAL DATA CONCURRENCY TESTS PASSED] On commit `aa7c737b8c2defa452b695b7002331b1eccda807`, the local learner-data export/deletion suite passed, including concurrent delete sharing and serialized exclusive snapshots.
+- [ ] [REMAINING CONTRACT/REGRESSION ASSERTIONS] Android workflow 48609348871: one Pack Manager contract expects sentence-case wording while the UI exposes the all-caps "NO FILES OR NETWORK" label. Android/backend/local-data workflows also expose one stale session-mutation timing assertion and one async-resource contract that still expects the old `setState` code instead of the current guarded `setSnapshot` implementation.
 - [ ] [ANDROID PACKAGE PENDING] Re-run the full Android foundation workflow after the regression assertions are corrected; require successful Gradle debug APK assembly and artifact upload before marking the package tested.
 - [ ] [DEVICE ACCEPTANCE PENDING] Record physical-device checks separately; CI/browser success is not device acceptance.
 - [ ] [DOCS CLOSEOUT PENDING] Synchronize implementation status, frontend completion matrix, changelog, documentation index and AI handoff after Android workflow conclusion.
@@ -73,10 +74,11 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 1. [IMPLEMENTED — NOT VERIFIED] Narrow the validated `wallDurationMs` field to a number before comparing it in the native PCM diagnostics contract.
 2. [IMPLEMENTED — NOT VERIFIED] Preserve the `RestDayClaimResult` literal-union return type inside the coalesced asynchronous claim operation.
 3. [TESTED] Correct the VM-backed streak regression assertions to verify shared-promise identity and both returned status values without requiring distinct result objects or cross-realm prototype equality; streak regression suite passed in Android workflow 48608903842.
-4. [IN PROGRESS] Replace one-microtask timing assumptions in local learner-data concurrency tests with explicit signals for delete-operation start and first exclusive transaction start.
-5. [NOT STARTED] Re-fetch the feature-branch HEAD, apply only the local-data test corrections, and inspect the resulting diff.
-6. [NOT STARTED] Run TypeScript, lint, the affected speech/streak/local-data regression suites, backend regression acceptance, local-data boundary acceptance, and Android foundation acceptance on the resulting commit.
-7. [NOT STARTED] Record exact workflow results and update the project handoff/implementation documents; do not count a successful Runtime Lab workflow as learner-app acceptance.
+4. [TESTED] Replace one-microtask timing assumptions in local learner-data concurrency tests with explicit signals for delete-operation start and first exclusive transaction start; both affected learner-data assertions passed in Android/local-data workflows on `aa7c737`.
+5. [IN PROGRESS] Correct the remaining Pack Manager wording assertion, local-session transaction-start synchronization, and stale async-resource source-contract expectation without changing product behaviour.
+6. [NOT STARTED] Re-fetch the feature-branch HEAD, apply only these targeted test corrections, and inspect the resulting diff.
+7. [NOT STARTED] Run TypeScript, lint, the affected speech/streak/local-data/session/async-resource/Settings suites, backend regression acceptance, local-data boundary acceptance, and Android foundation acceptance on the resulting commit.
+8. [NOT STARTED] Record exact workflow results and update the project handoff/implementation documents; do not count a successful Runtime Lab workflow as learner-app acceptance.
 
 **Acceptance criteria**
 - `npm run typecheck` passes without suppressions or broad casts.
