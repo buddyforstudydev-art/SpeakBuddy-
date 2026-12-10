@@ -1,20 +1,20 @@
 # SpeakBuddy — Android Studio and device-only deferred work log
 
-**Updated:** 6 December 2026
+**Updated:** 11 December 2026
 **Branch:** feat/android-frontend-foundation
 **Purpose:** Keep Android Studio, emulator and physical-device acceptance tasks out of the active source-development queue. Source implementation, automated tests and GitHub CI continue independently.
 
 ## Current build available for later device testing
 
-- Latest completed workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47547477986
-- Result: SUCCESS (65 numbered steps: TypeScript, ESLint, configured regression suites including local reminders, Android/web exports, Expo Prebuild, native autolinking, Gradle APK assembly and artifact upload).
-- Artifact: `speakbuddy-android-debug` (artifact ID `15945285473`, 59,667,020 bytes).
-- Source commit: `46a87cb46878cfdf1ef1ee240eaae1e9a775fbb6` (FE-UX-10 local daily reminder source and TypeScript correction).
-- Artifact archive digest: `sha256:5154aea226523b703c6225ca68ad458a210fcb04e510eb780a3a028a2402c708`.
-- Artifact expiry: 12 December 2026 at 17:43:13 UTC.
+- Latest completed workflow: https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330.
+- Result: SUCCESS (82/82 numbered steps: TypeScript, ESLint, registered regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload).
+- Artifact: `speakbuddy-android-debug` (artifact ID `16435259494`, 59,666,348 bytes).
+- App/test checkpoint: `f41590802418a0b58022e5dbd5864af104b3faaa`.
+- Artifact archive digest: `sha256:fff3156238ec237cbf0401a03ed94d9ead5daf28f0e309fc6bed4d4c2f04343f`.
+- Artifact expiry: 17 December 2026 at 18:08:57 UTC.
 - Application ID: `com.speakbuddy.app`.
-- CI build and artifact upload are verified. Local installation, cold launch, real notification delivery and physical-device behaviour are not.
-- Execution instructions: `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
+- CI build and artifact upload are verified. Local installation, cold launch, reminders, process restart and physical-device behavior are not.
+- Execute the FE-UX-33 route and interaction checks plus existing Android gates in `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`.
 
 ## Deferred Android Studio / SDK / emulator / physical-device tasks
 
@@ -34,6 +34,22 @@
 | AND-12 | Test downloader Range resume, redirects, 200 reset, 206 Content-Range, 416 recovery and interruption | Runtime Lab Android build + controlled HTTPS host | DEFERRED | Headers, offsets, byte sizes and final hash |
 | AND-13 | Test tampered-file rejection and model-removal ordering | Runtime Lab Android build | DEFERRED | Hash mismatch blocked, file cleanup and registry result |
 | AND-14 | Inspect network traffic during normal learner flows for audio/transcript leakage | Emulator/device + local inspection tooling | DEFERRED | Redacted request inventory; never capture real speech |
+
+## AND-24 — FE-UX-33 cross-tab device acceptance
+
+**Status:** DEFERRED — source/CI and APK packaging passed; no physical-device evidence is recorded.
+
+| ID | Task | Required environment | Status | Evidence to record |
+|---|---|---|---|---|
+| AND-24a | Verify Me → development-only first-launch preview and confirm no saved learner/session/diagnostic data is overwritten | Android development build + synthetic existing profile | DEFERRED | Device/API, route sequence, pre/post synthetic state |
+| AND-24b | Verify all Practice destinations, their Back/return paths and truthful preview/unavailable states | Android device/emulator | DEFERRED | Route, control, expected/actual result |
+| AND-24c | Verify the Language World mission loop from Words through Grammar, phrases, guided practice, speaking brief and retrieval | Android device/emulator | DEFERRED | Route sequence, temporary-state behavior and return links |
+| AND-24d | Verify Progress, skill detail and Weekly Review with valid, empty and error/unavailable states; confirm no fabricated skill evidence | Android device/emulator with synthetic test history | DEFERRED | Evidence state, visible labels, retry/return behavior |
+| AND-24e | Verify Me quick links, Profile/Edit, Settings home and all seven Settings sections | Android device/emulator | DEFERRED | Route destinations, hardware Back and content state |
+| AND-24f | Verify Reminders, Privacy & Data and Pack Manager local boundaries, permissions, export/deletion previews and no-network/no-file behavior | Android device/emulator with synthetic data | DEFERRED | Permission state, export/deletion outcome, notification state and network/file observations |
+| AND-24g | Verify keyboard, minimum touch target, TalkBack, focus order and 200% font scale across the new and updated routes | Android + TalkBack + system display settings | DEFERRED | Device/API, route/control, spoken label/state, focus and clipping results |
+
+Do not close AND-24 from source contracts, browser tests or APK packaging alone. Record physical or emulator evidence and tested commit `f41590802418a0b58022e5dbd5864af104b3faaa`.
 
 ## Separate product, policy and licensing decisions
 
