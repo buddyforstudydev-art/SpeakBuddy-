@@ -36,7 +36,7 @@ function createDatabase(row = null) {
   };
 }
 
-function harness({ initial = { enabled: false, hour: 19, minute: 0, notificationId: null }, permission = { state: 'granted', canAskAgain: true }, supported = true, scheduled = [], failSave = false, failSaveCount = 0 } = {}) {
+function harness({ initial = { enabled: false, hour: 19, minute: 0, notificationId: null }, permission = { state: 'granted', canAskAgain: true }, supported = true, scheduled = [], failSave = false, failSaveCount = 0, beforeSchedule = async () => {} } = {}) {
   let saved = { ...initial };
   let currentPermission = { ...permission };
   let saveFailuresRemaining = failSave ? Number.POSITIVE_INFINITY : failSaveCount;
@@ -59,6 +59,7 @@ function harness({ initial = { enabled: false, hour: 19, minute: 0, notification
     async getPermission() { operations.push('permission-read'); return { ...currentPermission }; },
     async requestPermission() { operations.push('permission-request'); return { ...currentPermission }; },
     async schedule(hour, minute) {
+      await beforeSchedule(hour, minute);
       const id = 'scheduled-' + nextId++;
       operations.push(`schedule:${hour}:${minute}:${id}`);
       scheduledIds.add(id);
@@ -302,4 +303,50 @@ test('database v3, application-owned route handling and CI regression registrati
   assert.doesNotMatch(scheduler, /getExpoPushTokenAsync|pushToken|FCM/);
   assert.equal(pkg.scripts['test:local-reminders'], 'node scripts/test-local-reminders.mjs');
   assert.match(workflow, /npm run test:local-reminders/);
+});
+
+
+test('serializes overlapping reminder time changes and leaves the last requested time active', async () => {
+  let releaseFirstSchedule;
+  let firstScheduleStarted;
+  const firstStarted = new Promise((resolve) => { firstScheduleStarted = resolve; });
+  const app = harness({
+    initial: { enabled: true, hour: 19, minute: 0, notificationId: 'old' },
+    scheduled: ['old'],
+    beforeSchedule: async (hour, minute) => {
+      if (hour === 20) {
+        firstScheduleStarted();
+        await new Promise((resolve) => { releaseFirstSchedule = resolve; });
+      }
+    },
+  });
+
+  const first = app.service.updateTime({ hour: 20, minute: 0 });
+  await firstStarted;
+  const second = app.service.updateTime({ hour: 21, minute: 30 });
+  await Promise.resolve();
+  assert.equal(app.operations.filter((item) => item.startsWith('schedule:')).length, 0,
+    'the second mutation must wait while the first scheduler operation is pending');
+
+  releaseFirstSchedule();
+  await Promise.all([first, second]);
+
+  assert.equal(app.getSaved().hour, 21);
+  assert.equal(app.getSaved().minute, 30);
+  assert.equal(app.getScheduled().length, 1);
+  assert.equal(app.getScheduled()[0], app.getSaved().notificationId);
+  assert.ok(app.operations.indexOf('cancel:old') < app.operations.indexOf('save', app.operations.indexOf('cancel:old') + 1) || app.operations.includes('cancel:scheduled-2'));
+});
+
+test('a failed reminder mutation does not poison the queue for the next user action', async () => {
+  const app = harness({
+    initial: { enabled: true, hour: 19, minute: 0, notificationId: 'old' },
+    scheduled: ['old'],
+    failSaveCount: 1,
+  });
+  await assert.rejects(app.service.updateTime({ hour: 20, minute: 0 }), /synthetic database failure/);
+  const result = await app.service.updateTime({ hour: 21, minute: 0 });
+  assert.equal(result.status, 'updated');
+  assert.equal(app.getSaved().hour, 21);
+  assert.equal(app.getScheduled().length, 1);
 });

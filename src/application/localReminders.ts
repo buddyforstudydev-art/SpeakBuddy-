@@ -24,6 +24,14 @@ export type LocalReminderSnapshot = Readonly<{
 }>;
 
 export function createLocalReminderService(repository: Repository, scheduler: Scheduler) {
+  // Serialize OS scheduling and SQLite writes so overlapping user actions cannot
+  // persist stale notification IDs or cancel a newer reminder.
+  let mutationQueue: Promise<void> = Promise.resolve();
+  function serializeMutation<T>(operation: () => Promise<T>): Promise<T> {
+    const result = mutationQueue.then(operation, operation);
+    mutationQueue = result.then(() => undefined, () => undefined);
+    return result;
+  }
   async function getSnapshot(): Promise<LocalReminderSnapshot> {
     const settings = await repository.getSettings();
     if (!scheduler.isSupported()) {
@@ -37,7 +45,7 @@ export function createLocalReminderService(repository: Repository, scheduler: Sc
     };
   }
 
-  async function enable() {
+  async function enableUnsafe() {
     if (!scheduler.isSupported()) return { status: 'unsupported' as const };
     const permission = await scheduler.requestPermission();
     if (permission.state !== 'granted') {
@@ -61,7 +69,7 @@ export function createLocalReminderService(repository: Repository, scheduler: Sc
     return { status: 'enabled' as const, cleanupWarning };
   }
 
-  async function disable() {
+  async function disableUnsafe() {
     const current = await repository.getSettings();
     try {
       if (current.notificationId) await scheduler.cancel(current.notificationId);
@@ -113,7 +121,7 @@ export function createLocalReminderService(repository: Repository, scheduler: Sc
     return { status: 'disabled' as const };
   }
 
-  async function updateTime(time: LocalReminderTime) {
+  async function updateTimeUnsafe(time: LocalReminderTime) {
     if (!isValidReminderTime(time)) throw new RangeError('Invalid local reminder time.');
     const current = await repository.getSettings();
     if (!current.enabled) {
@@ -139,7 +147,12 @@ export function createLocalReminderService(repository: Repository, scheduler: Sc
     return { status: 'updated' as const, cleanupWarning };
   }
 
-  return { getSnapshot, enable, disable, updateTime };
+  return {
+    getSnapshot,
+    enable: () => serializeMutation(enableUnsafe),
+    disable: () => serializeMutation(disableUnsafe),
+    updateTime: (time: LocalReminderTime) => serializeMutation(() => updateTimeUnsafe(time)),
+  };
 }
 
 const service = createLocalReminderService(
