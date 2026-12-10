@@ -71,3 +71,24 @@ test('settings async export, share and deletion handlers avoid state updates aft
   assert.match(settings, /if \(mountedRef\.current\) router\.replace\('\/welcome'\)/);
   assert.match(settings, /if \(mountedRef\.current\) \{\s*setDataError\(true\)/);
 });
+
+
+test('profile editor loads ignore stale retry responses and invalidate requests on unmount', () => {
+  assert.match(edit, /const mountedRef = useRef\(false\)/);
+  assert.match(edit, /const loadRequestIdRef = useRef\(0\)/);
+  assert.match(edit, /const requestId = \+\+loadRequestIdRef\.current/);
+  assert.match(edit, /requestId !== loadRequestIdRef\.current/);
+  assert.match(edit, /requestId === loadRequestIdRef\.current/);
+  assert.match(edit, /mountedRef\.current = false/);
+  assert.match(edit, /loadRequestIdRef\.current \+= 1/);
+  assert.match(edit, /if \(!mountedRef\.current \|\| requestId !== loadRequestIdRef\.current\) return/);
+});
+
+test('profile editor serializes preference saves and avoids state updates after unmount', () => {
+  assert.match(edit, /const saveInFlightRef = useRef\(false\)/);
+  assert.match(edit, /saving \|\| saveInFlightRef\.current/);
+  assert.match(edit, /saveInFlightRef\.current = true/);
+  assert.match(edit, /saveInFlightRef\.current = false/);
+  assert.match(edit, /if \(mountedRef\.current\) \{/);
+  assert.match(edit, /if \(mountedRef\.current\) setSaving\(false\)/);
+});

@@ -70,13 +70,30 @@ export default function EditProfileScreen() {
   const [discardDialogVisible, setDiscardDialogVisible] = useState(false);
   const [error, setError] = useState('');
   const pendingRemovalRef = useRef<(() => void) | null>(null);
+  const mountedRef = useRef(false);
+  const loadRequestIdRef = useRef(0);
+  const saveInFlightRef = useRef(false);
   const navigation = useNavigation();
 
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      // Any unfinished read belongs to an editor instance that no longer exists.
+      loadRequestIdRef.current += 1;
+    };
+  }, []);
+
   const loadProfile = useCallback(async () => {
+    const requestId = ++loadRequestIdRef.current;
+    if (!mountedRef.current) return;
+
     setLoading(true);
     setLoadFailed(false);
     try {
       const profile = await getLearnerProfile();
+      if (!mountedRef.current || requestId !== loadRequestIdRef.current) return;
+
       if (!profile || !profile.onboardingCompleted) {
         setDraft(null);
         setLoadFailed(true);
@@ -86,14 +103,22 @@ export default function EditProfileScreen() {
       setSavedProfileDraft(profile.draft);
       setStep(0);
     } catch {
-      setLoadFailed(true);
+      if (mountedRef.current && requestId === loadRequestIdRef.current) {
+        setLoadFailed(true);
+      }
     } finally {
-      setLoading(false);
+      if (mountedRef.current && requestId === loadRequestIdRef.current) {
+        setLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
     void loadProfile();
+    return () => {
+      // A retry or a later screen visit must not be overwritten by this read.
+      loadRequestIdRef.current += 1;
+    };
   }, [loadProfile]);
 
   const filteredLanguages = useMemo(() => {
@@ -155,7 +180,7 @@ export default function EditProfileScreen() {
   }
 
   async function continueStep() {
-    if (!draft || !valid || saving) return;
+    if (!draft || !valid || saving || saveInFlightRef.current) return;
     if (step < 4) {
       setStep((current) => current + 1);
       setLanguageQuery('');
@@ -163,20 +188,28 @@ export default function EditProfileScreen() {
       return;
     }
 
+    // Set the ref synchronously: two taps in the same render frame must
+    // not start two SQLite preference updates.
+    saveInFlightRef.current = true;
     setSaving(true);
     setError('');
     try {
       await updateLearnerPreferences(draft);
-      setSavedProfileDraft(draft);
-      setStep(0);
-      pendingRemovalRef.current = () => {
-        if (router.canGoBack()) router.back();
-        else router.replace('/profile');
-      };
+      if (mountedRef.current) {
+        setSavedProfileDraft(draft);
+        setStep(0);
+        pendingRemovalRef.current = () => {
+          if (router.canGoBack()) router.back();
+          else router.replace('/profile');
+        };
+      }
     } catch {
-      setError('We could not save your preferences. Your previously saved profile remains unchanged. Please retry.');
+      if (mountedRef.current) {
+        setError('We could not save your preferences. Your previously saved profile remains unchanged. Please retry.');
+      }
     } finally {
-      setSaving(false);
+      saveInFlightRef.current = false;
+      if (mountedRef.current) setSaving(false);
     }
   }
 
