@@ -15,6 +15,14 @@ The dependency-remediation preview workflow [48273377342](https://github.com/bud
 - The candidate audit report recorded **26 vulnerabilities: 6 high and 20 moderate; no critical findings**.
 - The candidate is not the production lockfile and was not promoted to the active branch.
 
+## 1A. Latest committed-lockfile install snapshot — 10 December 2026
+
+CI locked-dependency installation workflow [48609348871](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48609348871) reported **30 vulnerabilities: 23 moderate, 6 high and 1 critical**.
+
+The package manifest and lockfile at the inspected checkpoint `aa7c737b8c2defa452b695b7002331b1eccda807` have the same Git blob hashes as the current development branch checkpoint when this note was added. The dependency set was therefore unchanged between that install report and this update.
+
+This is an npm install/audit summary, not a completed dependency-path or production-reachability assessment. The critical finding's package path and advisory details have not yet been reconciled against the 9 December candidate report above. Keep remediation **OPEN** until the committed lockfile is audited directly and each finding is classified. Do not infer that the earlier 26-finding candidate report represents the current lockfile.
+
 ## 2. Reported dependency chains
 
 | Finding | Reported chain / package | Severity | Remediation constraint |
