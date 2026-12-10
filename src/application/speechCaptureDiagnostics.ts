@@ -39,11 +39,15 @@ export function validatePcmCaptureDiagnostics(
   if (!isRecord(value)) throw new TypeError('Native speech diagnostics returned an invalid result.');
 
   const numericFields = [
-    'requestedDurationMs', 'wallDurationMs', 'sampleRateHz', 'channelCount',
+    'requestedDurationMs', 'sampleRateHz', 'channelCount',
     'bitsPerSample', 'frameDurationMs', 'frameSamples', 'samplesCaptured',
     'completeFramesCaptured', 'partialSamples', 'capturedAudioDurationMs', 'rms', 'peak',
   ] as const;
   if (numericFields.some((field) => !isFiniteNumber(value[field]))) {
+    throw new TypeError('Native speech diagnostics contained invalid measurements.');
+  }
+  const wallDurationMs = value.wallDurationMs;
+  if (!isFiniteNumber(wallDurationMs)) {
     throw new TypeError('Native speech diagnostics contained invalid measurements.');
   }
 
@@ -54,7 +58,7 @@ export function validatePcmCaptureDiagnostics(
   const stopReason = value.stopReason;
   const valid =
     value.requestedDurationMs === expectedDurationMs &&
-    value.wallDurationMs >= 0 &&
+    wallDurationMs >= 0 &&
     sampleRate === SAMPLE_RATE_HZ &&
     value.channelCount === 1 &&
     value.bitsPerSample === 16 &&
