@@ -165,3 +165,60 @@ test('local session operations are exposed through an application use-case bound
   assert.match(application, /resumeLocalLearnerSession/);
   assert.doesNotMatch(application, /fetch\(|https?:\/\//i);
 });
+
+
+test('overlapping session mutations commit in request order', async () => {
+  const { database, state } = makeDatabase({ profile: true, sessionRow: 1 });
+  let releaseSignOut;
+  const signOutGate = new Promise((resolve) => { releaseSignOut = resolve; });
+  const originalTransaction = database.withTransactionAsync.bind(database);
+  let transactionCount = 0;
+  database.withTransactionAsync = async (operation) => {
+    transactionCount += 1;
+    if (transactionCount === 1) await signOutGate;
+    return originalTransaction(operation);
+  };
+
+  const repository = compileRepository(database);
+  const signOut = repository.endSession();
+  const resume = repository.resumeSession();
+  await Promise.resolve();
+  assert.equal(transactionCount, 1, 'resume must wait behind the pending sign-out');
+  releaseSignOut();
+  await Promise.all([signOut, resume]);
+  assert.equal(state.sessionRow, 1, 'the later resume request must win');
+});
+
+test('session state reads wait for pending writes and observe the committed state', async () => {
+  const { database, state } = makeDatabase({ profile: true, sessionRow: 1 });
+  let releaseSignOut;
+  const signOutGate = new Promise((resolve) => { releaseSignOut = resolve; });
+  const originalTransaction = database.withTransactionAsync.bind(database);
+  database.withTransactionAsync = async (operation) => {
+    await signOutGate;
+    return originalTransaction(operation);
+  };
+
+  const repository = compileRepository(database);
+  const signOut = repository.endSession();
+  let readSettled = false;
+  const snapshot = repository.isSessionActive().then((value) => {
+    readSettled = true;
+    return value;
+  });
+  await Promise.resolve();
+  assert.equal(readSettled, false, 'read must not pass an in-flight session mutation');
+  releaseSignOut();
+  await signOut;
+  assert.equal(await snapshot, false);
+  assert.equal(state.sessionRow, 0);
+});
+
+test('a failed session mutation does not poison later queued operations', async () => {
+  const { database, state } = makeDatabase({ profile: true, sessionRow: 9 });
+  const repository = compileRepository(database);
+  await assert.rejects(repository.endSession(), (error) => error.code === 'DATABASE_CORRUPT');
+  state.sessionRow = 0;
+  assert.equal(await repository.resumeSession(), true);
+  assert.equal(state.sessionRow, 1);
+});

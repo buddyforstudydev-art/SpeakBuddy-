@@ -71,44 +71,58 @@ export function createLocalLearnerSessionRepository(
     return row === null ? 'active' : parseSessionRow(row);
   }
 
+  // Serialize session writes so a late sign-out cannot be overwritten by an
+  // earlier Resume operation (or vice versa) that was still waiting on SQLite.
+  let mutationQueue: Promise<void> = Promise.resolve();
+  function serializeMutation<T>(operation: () => Promise<T>): Promise<T> {
+    const result = mutationQueue.then(operation, operation);
+    mutationQueue = result.then(() => undefined, () => undefined);
+    return result;
+  }
+
   async function isSessionActive(): Promise<boolean> {
+    await mutationQueue;
     const database = await getDatabaseConnection();
     return (await readSessionState(database)) === 'active';
   }
 
   async function endSession(): Promise<void> {
-    const database = await getDatabaseConnection();
-    const now = new Date().toISOString();
-    await database.withTransactionAsync(async () => {
-      // Do not silently repair an invalid persisted marker during sign-out.
-      await readSessionState(database);
-      await database.runAsync(
-        'INSERT INTO local_learner_session (session_id, is_active, updated_at) VALUES (1, 0, ?) ' +
-        'ON CONFLICT(session_id) DO UPDATE SET is_active = 0, updated_at = excluded.updated_at;',
-        now,
-      );
+    return serializeMutation(async () => {
+      const database = await getDatabaseConnection();
+      const now = new Date().toISOString();
+      await database.withTransactionAsync(async () => {
+        // Do not silently repair an invalid persisted marker during sign-out.
+        await readSessionState(database);
+        await database.runAsync(
+          'INSERT INTO local_learner_session (session_id, is_active, updated_at) VALUES (1, 0, ?) ' +
+          'ON CONFLICT(session_id) DO UPDATE SET is_active = 0, updated_at = excluded.updated_at;',
+          now,
+        );
+      });
     });
   }
 
   async function resumeSession(): Promise<boolean> {
-    const database = await getDatabaseConnection();
-    let resumed = false;
-    const now = new Date().toISOString();
+    return serializeMutation(async () => {
+      const database = await getDatabaseConnection();
+      let resumed = false;
+      const now = new Date().toISOString();
 
-    await database.withTransactionAsync(async () => {
-      // Validate an existing marker before replacing it. A damaged row must not
-      // be silently repaired by a Resume tap.
-      await readSessionState(database);
-      const profile = await database.getFirstAsync<{ learner_id: number }>(
-        'SELECT learner_id FROM learner_profile WHERE learner_id = 1;',
-      );
-      if (!profile) return;
+      await database.withTransactionAsync(async () => {
+        // Validate an existing marker before replacing it. A damaged row must not
+        // be silently repaired by a Resume tap.
+        await readSessionState(database);
+        const profile = await database.getFirstAsync<{ learner_id: number }>(
+          'SELECT learner_id FROM learner_profile WHERE learner_id = 1;',
+        );
+        if (!profile) return;
 
-      await activateLocalLearnerSessionInTransaction(database, now);
-      resumed = true;
+        await activateLocalLearnerSessionInTransaction(database, now);
+        resumed = true;
+      });
+
+      return resumed;
     });
-
-    return resumed;
   }
 
   return { isSessionActive, endSession, resumeSession };
