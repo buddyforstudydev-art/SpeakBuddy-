@@ -205,8 +205,8 @@ export function createLessonAttemptRepository(
    * Streams the complete history without collecting all rows in a JavaScript
    * array. Callers must apply their own explicit output/processing budget.
    */
-  async function* iterateAllAttempts(): AsyncGenerator<LessonAttemptSnapshot, void, unknown> {
-    const database = await getDatabaseConnection();
+  async function* iterateAllAttempts(databaseOverride?: SQLiteDatabase): AsyncGenerator<LessonAttemptSnapshot, void, unknown> {
+    const database = databaseOverride ?? await getDatabaseConnection();
     for await (const row of database.getEachAsync<ResumableAttemptRow>(
       'SELECT snapshot_json FROM lesson_attempts ORDER BY last_event_at DESC',
     )) {

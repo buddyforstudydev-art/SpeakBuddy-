@@ -48,8 +48,8 @@ export function parsePersistedLocalReminderRow(value: unknown): LocalReminderSet
 }
 
 export function createLocalReminderRepository(getDatabaseConnection: () => Promise<SQLiteDatabase>) {
-  async function getSettings(): Promise<LocalReminderSettings> {
-    const database = await getDatabaseConnection();
+  async function getSettings(databaseOverride?: SQLiteDatabase): Promise<LocalReminderSettings> {
+    const database = databaseOverride ?? await getDatabaseConnection();
     const row = await database.getFirstAsync<unknown>(
       'SELECT enabled, hour, minute, notification_id FROM local_reminder_settings WHERE reminder_id = 1',
     );

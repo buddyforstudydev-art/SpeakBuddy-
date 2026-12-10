@@ -1,3 +1,5 @@
+import type { SQLiteDatabase } from 'expo-sqlite';
+
 import { createApplicationError } from '../domain/applicationError';
 import {
   getLearnerProfile,
@@ -7,15 +9,19 @@ import type { LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
 import { getLocalReminderSettings } from '../data/localReminderRepository';
 import { getStreakRecords } from '../data/streakRepository';
 import { disableDailyReminder, enableDailyReminder } from './localReminders';
-import { deleteAllLocalLearnerRecords } from '../data/localLearnerDataRepository';
+import {
+  deleteAllLocalLearnerRecords,
+  withLocalLearnerDataReadSnapshot,
+} from '../data/localLearnerDataRepository';
 
 const MAX_EXPORT_CHARACTERS = 2_000_000;
 
 type Dependencies = {
-  getProfile: typeof getLearnerProfile;
-  iterateAttempts: () => AsyncIterable<LessonAttemptSnapshot>;
-  getReminderSettings: typeof getLocalReminderSettings;
-  getStreakRecords: typeof getStreakRecords;
+  getProfile: (database?: SQLiteDatabase) => ReturnType<typeof getLearnerProfile>;
+  iterateAttempts: (database?: SQLiteDatabase) => AsyncIterable<LessonAttemptSnapshot>;
+  getReminderSettings: (database?: SQLiteDatabase) => ReturnType<typeof getLocalReminderSettings>;
+  getStreakRecords: (database?: SQLiteDatabase) => ReturnType<typeof getStreakRecords>;
+  withReadSnapshot?: <T>(read: (database: SQLiteDatabase) => Promise<T>) => Promise<T>;
   disableReminder: typeof disableDailyReminder;
   enableReminder: typeof enableDailyReminder;
   deleteLearnerRecords: typeof deleteAllLocalLearnerRecords;
@@ -46,111 +52,122 @@ export type LocalDataExportPreview = Readonly<{
 
 export function createLocalLearnerDataService(dependencies: Dependencies) {
   async function createExport(): Promise<{ json: string; preview: LocalDataExportPreview }> {
-    const [profile, reminder, streaks] = await Promise.all([
-      dependencies.getProfile(),
-      dependencies.getReminderSettings(),
-      dependencies.getStreakRecords(),
-    ]);
+    const collectSnapshot = async (database?: SQLiteDatabase): Promise<{
+      json: string;
+      preview: LocalDataExportPreview;
+    }> => {
+      // Every read uses the same transaction connection. The snapshot is
+      // established by the first SELECT and remains stable across the cursor.
+      const profile = await dependencies.getProfile(database);
+      const reminder = await dependencies.getReminderSettings(database);
+      const streaks = await dependencies.getStreakRecords(database);
 
-    const practiceDays = new Map<string, { localDate: string; timeZones: Set<string>; activityKinds: Set<string>; activityCount: number }>();
-    for (const activity of streaks.activities) {
-      const current = practiceDays.get(activity.localDate) ?? {
-        localDate: activity.localDate,
-        timeZones: new Set<string>(),
-        activityKinds: new Set<string>(),
-        activityCount: 0,
-      };
-      current.timeZones.add(activity.timeZone);
-      current.activityKinds.add(activity.kind);
-      current.activityCount += 1;
-      practiceDays.set(activity.localDate, current);
-    }
+      const practiceDays = new Map<string, { localDate: string; timeZones: Set<string>; activityKinds: Set<string>; activityCount: number }>();
+      for (const activity of streaks.activities) {
+        const current = practiceDays.get(activity.localDate) ?? {
+          localDate: activity.localDate,
+          timeZones: new Set<string>(),
+          activityKinds: new Set<string>(),
+          activityCount: 0,
+        };
+        current.timeZones.add(activity.timeZone);
+        current.activityKinds.add(activity.kind);
+        current.activityCount += 1;
+        practiceDays.set(activity.localDate, current);
+      }
 
-    const practiceConsistency = {
-      practiceDays: [...practiceDays.values()].map((day) => ({
-        localDate: day.localDate,
-        timeZones: [...day.timeZones],
-        activityKinds: [...day.activityKinds],
-        activityCount: day.activityCount,
-      })).sort((a, b) => a.localDate.localeCompare(b.localDate)),
-      protectedRestDays: streaks.restDays.map((day) => ({
-        localDate: day.localDate,
-        isoWeek: day.isoWeek,
-        timeZone: day.timeZone,
-        claimedAt: day.claimedAt,
-      })),
-    };
-    const reminderPreferences = {
-      enabled: reminder.enabled,
-      hour: reminder.hour,
-      minute: reminder.minute,
-    };
-    const excludedData = [
-      'Microphone audio and audio files',
-      'Speech transcripts and typed practice answers',
-      'Authentication credentials, because this build has no learner account',
-      'Device-local session state; it is app navigation metadata, not an identity or credential',
-      'Cloud or remote activity, because this build has no learner sync',
-      'Application binaries and separately managed content/model files',
-    ];
-
-    // Build the JSON incrementally from a SQLite async cursor. No unbounded
-    // getAllAsync array or complete attempt-snapshot array is materialized.
-    const prefix = JSON.stringify({
-      exportSchemaVersion: 1,
-      exportedAt: dependencies.now().toISOString(),
-      product: 'SpeakBuddy',
-      learnerProfile: profile ? {
-        ...profile.draft,
-        onboardingCompleted: profile.onboardingCompleted,
-        diagnosticStatus: profile.diagnosticStatus,
-      } : null,
-    }).slice(0, -1) + ',"lessonHistory":[';
-    const suffix = '],"reminderPreferences":' + JSON.stringify(reminderPreferences) +
-      ',"practiceConsistency":' + JSON.stringify(practiceConsistency) +
-      ',"excludedData":' + JSON.stringify(excludedData) + '}';
-    let lessonHistoryJson = '';
-    let historyCharacters = 0;
-    let attemptCount = 0;
-
-    for await (const attempt of dependencies.iterateAttempts()) {
-      const exportedAttempt = {
-        lessonId: attempt.lessonId,
-        lessonVersion: attempt.lessonVersion,
-        status: attempt.status,
-        startedAt: attempt.startedAt,
-        lastEventAt: attempt.lastEventAt,
-        activities: attempt.activities.map((activity) => ({
-          activityId: activity.activityId,
-          required: activity.required,
-          status: activity.status,
+      const practiceConsistency = {
+        practiceDays: [...practiceDays.values()].map((day) => ({
+          localDate: day.localDate,
+          timeZones: [...day.timeZones],
+          activityKinds: [...day.activityKinds],
+          activityCount: day.activityCount,
+        })).sort((a, b) => a.localDate.localeCompare(b.localDate)),
+        protectedRestDays: streaks.restDays.map((day) => ({
+          localDate: day.localDate,
+          isoWeek: day.isoWeek,
+          timeZone: day.timeZone,
+          claimedAt: day.claimedAt,
         })),
       };
-      const fragment = JSON.stringify(exportedAttempt);
-      const addedCharacters = fragment.length + (attemptCount > 0 ? 1 : 0);
-      if (prefix.length + historyCharacters + addedCharacters + suffix.length > MAX_EXPORT_CHARACTERS) {
-        throw localExportTooLarge();
+      const reminderPreferences = {
+        enabled: reminder.enabled,
+        hour: reminder.hour,
+        minute: reminder.minute,
+      };
+      const excludedData = [
+        'Microphone audio and audio files',
+        'Speech transcripts and typed practice answers',
+        'Authentication credentials, because this build has no learner account',
+        'Device-local session state; it is app navigation metadata, not an identity or credential',
+        'Cloud or remote activity, because this build has no learner sync',
+        'Application binaries and separately managed content/model files',
+      ];
+
+      // Stream lesson history from the same transaction connection; no
+      // unbounded getAllAsync array or complete attempt-snapshot array.
+      const prefix = JSON.stringify({
+        exportSchemaVersion: 1,
+        exportedAt: dependencies.now().toISOString(),
+        product: 'SpeakBuddy',
+        learnerProfile: profile ? {
+          ...profile.draft,
+          onboardingCompleted: profile.onboardingCompleted,
+          diagnosticStatus: profile.diagnosticStatus,
+        } : null,
+      }).slice(0, -1) + ',\"lessonHistory\":[';
+      const suffix = '],\"reminderPreferences\":' + JSON.stringify(reminderPreferences) +
+        ',\"practiceConsistency\":' + JSON.stringify(practiceConsistency) +
+        ',\"excludedData\":' + JSON.stringify(excludedData) + '}';
+      let lessonHistoryJson = '';
+      let historyCharacters = 0;
+      let attemptCount = 0;
+
+      for await (const attempt of dependencies.iterateAttempts(database)) {
+        const exportedAttempt = {
+          lessonId: attempt.lessonId,
+          lessonVersion: attempt.lessonVersion,
+          status: attempt.status,
+          startedAt: attempt.startedAt,
+          lastEventAt: attempt.lastEventAt,
+          activities: attempt.activities.map((activity) => ({
+            activityId: activity.activityId,
+            required: activity.required,
+            status: activity.status,
+          })),
+        };
+        const fragment = JSON.stringify(exportedAttempt);
+        const addedCharacters = fragment.length + (attemptCount > 0 ? 1 : 0);
+        if (prefix.length + historyCharacters + addedCharacters + suffix.length > MAX_EXPORT_CHARACTERS) {
+          throw localExportTooLarge();
+        }
+        lessonHistoryJson += (attemptCount > 0 ? ',' : '') + fragment;
+        historyCharacters += addedCharacters;
+        attemptCount += 1;
       }
-      lessonHistoryJson += (attemptCount > 0 ? ',' : '') + fragment;
-      historyCharacters += addedCharacters;
-      attemptCount += 1;
-    }
 
-    const json = prefix + lessonHistoryJson + suffix;
-    if (json.length > MAX_EXPORT_CHARACTERS) throw localExportTooLarge();
+      const json = prefix + lessonHistoryJson + suffix;
+      if (json.length > MAX_EXPORT_CHARACTERS) throw localExportTooLarge();
 
-    return {
-      json,
-      preview: {
-        profileIncluded: profile !== null,
-        lessonAttemptCount: attemptCount,
-        practiceDayCount: practiceDays.size,
-        protectedRestDayCount: streaks.restDays.length,
-        reminderEnabled: reminder.enabled,
-        reminderTime: String(reminder.hour).padStart(2, '0') + ':' + String(reminder.minute).padStart(2, '0'),
-        characterCount: json.length,
-      },
+      return {
+        json,
+        preview: {
+          profileIncluded: profile !== null,
+          lessonAttemptCount: attemptCount,
+          practiceDayCount: practiceDays.size,
+          protectedRestDayCount: streaks.restDays.length,
+          reminderEnabled: reminder.enabled,
+          reminderTime: String(reminder.hour).padStart(2, '0') + ':' + String(reminder.minute).padStart(2, '0'),
+          characterCount: json.length,
+        },
+      };
     };
+
+    // Production uses Expo's isolated native transaction. The no-wrapper path
+    // is retained only for pure service tests with injected in-memory readers.
+    return dependencies.withReadSnapshot
+      ? dependencies.withReadSnapshot((database) => collectSnapshot(database))
+      : collectSnapshot();
   }
   let deletionInFlight: Promise<void> | null = null;
 
@@ -211,6 +228,7 @@ const service = createLocalLearnerDataService({
   iterateAttempts: iterateAllLessonAttempts,
   getReminderSettings: getLocalReminderSettings,
   getStreakRecords,
+  withReadSnapshot: withLocalLearnerDataReadSnapshot,
   disableReminder: disableDailyReminder,
   enableReminder: enableDailyReminder,
   deleteLearnerRecords: deleteAllLocalLearnerRecords,

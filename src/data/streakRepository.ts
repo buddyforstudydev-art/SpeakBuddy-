@@ -115,11 +115,11 @@ export async function recordApprovedLessonActivity(
 }
 
 export function createStreakRepository(getDatabaseConnection: () => Promise<SQLiteDatabase>) {
-  async function getRecords(): Promise<{
+  async function getRecords(databaseOverride?: SQLiteDatabase): Promise<{
     activities: readonly StreakActivityRecord[];
     restDays: readonly StreakRestDayRecord[];
   }> {
-    const database = await getDatabaseConnection();
+    const database = databaseOverride ?? await getDatabaseConnection();
     const activityRows = await database.getAllAsync<ActivityRow>(
       'SELECT event_id, activity_date, time_zone, activity_kind, source_id FROM streak_activity_events ORDER BY activity_date DESC LIMIT ?',
       MAX_STREAK_ACTIVITY_RECORDS + 1,

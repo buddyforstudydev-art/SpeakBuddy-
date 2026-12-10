@@ -517,3 +517,180 @@ test('a rejected deletion releases the single-flight guard for a later retry', a
   await service.deleteLearnerData();
   assert.equal(deleteCalls, 2);
 });
+
+
+test('export executes every category read and the history cursor on one snapshot connection', async () => {
+  const transaction = { marker: 'exclusive-export-transaction' };
+  const events = [];
+  const dependencies = {
+    getProfile: async (database) => {
+      assert.equal(database, transaction);
+      events.push('profile');
+      return profile;
+    },
+    getReminderSettings: async (database) => {
+      assert.equal(database, transaction);
+      events.push('reminder');
+      return reminder;
+    },
+    getStreakRecords: async (database) => {
+      assert.equal(database, transaction);
+      events.push('streaks');
+      return streaks;
+    },
+    iterateAttempts: async function* (database) {
+      assert.equal(database, transaction);
+      events.push('attempts');
+      yield attempt;
+    },
+    withReadSnapshot: async (read) => {
+      events.push('snapshot-begin');
+      const value = await read(transaction);
+      events.push('snapshot-commit');
+      return value;
+    },
+    disableReminder: async () => undefined,
+    enableReminder: async () => ({ status: 'enabled' }),
+    deleteLearnerRecords: async () => undefined,
+    now: () => new Date('2026-12-06T10:00:00.000Z'),
+  };
+  const module = compile('src/application/localLearnerData.ts', {
+    './learnerProfile': { getLearnerProfile: async () => profile },
+    '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
+    '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
+    '../data/streakRepository': { getStreakRecords: async () => streaks },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
+    '../data/localLearnerDataRepository': {
+      deleteAllLocalLearnerRecords: async () => undefined,
+      withLocalLearnerDataReadSnapshot: async (read) => read(transaction),
+    },
+  });
+  const service = module.createLocalLearnerDataService(dependencies);
+  const exported = await service.createExport();
+
+  assert.deepEqual(events, [
+    'snapshot-begin',
+    'profile',
+    'reminder',
+    'streaks',
+    'attempts',
+    'snapshot-commit',
+  ]);
+  assert.equal(JSON.parse(exported.json).lessonHistory.length, 1);
+});
+
+test('local learner-data repository uses Expo exclusive transaction and returns the read result', async () => {
+  const transaction = { marker: 'transaction-connection' };
+  let exclusiveCalls = 0;
+  let normalCalls = 0;
+  const database = {
+    async withExclusiveTransactionAsync(operation) {
+      exclusiveCalls += 1;
+      await operation(transaction);
+    },
+    async withTransactionAsync() {
+      normalCalls += 1;
+      throw new Error('Non-exclusive transaction must not be used');
+    },
+  };
+  const module = compile('src/data/localLearnerDataRepository.ts', {
+    './database': { getDatabase: async () => database },
+  });
+  const repository = module.createLocalLearnerDataRepository(async () => database);
+  const value = await repository.withReadSnapshot(async (connection) => {
+    assert.equal(connection, transaction);
+    return { count: 17 };
+  });
+
+  assert.deepEqual(value, { count: 17 });
+  assert.equal(exclusiveCalls, 1);
+  assert.equal(normalCalls, 0);
+});
+
+test('local learner-data export fails safely when an exclusive snapshot is unavailable', async () => {
+  const database = {
+    async withTransactionAsync() {
+      throw new Error('A non-exclusive fallback must not be attempted');
+    },
+  };
+  const module = compile('src/data/localLearnerDataRepository.ts', {
+    './database': { getDatabase: async () => database },
+  });
+  const repository = module.createLocalLearnerDataRepository(async () => database);
+
+  await assert.rejects(
+    repository.withReadSnapshot(async () => 'must not run'),
+    (error) =>
+      error.code === 'DATABASE_READ_FAILED' &&
+      error.safeMessageKey === 'storage.localExportSnapshotUnavailable' &&
+      error.retryable === false,
+  );
+});
+
+test('exclusive snapshot failures never return a partially collected export', async () => {
+  const snapshotError = new Error('Injected snapshot transaction failure');
+  const module = compile('src/application/localLearnerData.ts', {
+    './learnerProfile': { getLearnerProfile: async () => profile },
+    '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () { yield attempt; } },
+    '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
+    '../data/streakRepository': { getStreakRecords: async () => streaks },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
+    '../data/localLearnerDataRepository': {
+      deleteAllLocalLearnerRecords: async () => undefined,
+      withLocalLearnerDataReadSnapshot: async (read) => {
+        await read({ marker: 'transaction' });
+        throw snapshotError;
+      },
+    },
+  });
+  const service = module.createLocalLearnerDataService({
+    getProfile: async () => profile,
+    getReminderSettings: async () => reminder,
+    getStreakRecords: async () => streaks,
+    iterateAttempts: async function* () { yield attempt; },
+    withReadSnapshot: async (read) => {
+      await read({ marker: 'transaction' });
+      throw snapshotError;
+    },
+    disableReminder: async () => undefined,
+    enableReminder: async () => ({ status: 'enabled' }),
+    deleteLearnerRecords: async () => undefined,
+    now: () => new Date('2026-12-06T10:00:00.000Z'),
+  });
+
+  await assert.rejects(service.createExport(), (error) => error === snapshotError);
+});
+
+test('exclusive export snapshots are serialized on one repository instance', async () => {
+  let active = 0;
+  let maximumActive = 0;
+  let releaseFirst;
+  const gate = new Promise((resolve) => { releaseFirst = resolve; });
+  const database = {
+    async withExclusiveTransactionAsync(operation) {
+      active += 1;
+      maximumActive = Math.max(maximumActive, active);
+      const current = active;
+      await operation({ current });
+      if (current === 1) await gate;
+      active -= 1;
+    },
+  };
+  const module = compile('src/data/localLearnerDataRepository.ts', {
+    './database': { getDatabase: async () => database },
+  });
+  const repository = module.createLocalLearnerDataRepository(async () => database);
+  const first = repository.withReadSnapshot(async (transaction) => transaction.current);
+  const second = repository.withReadSnapshot(async (transaction) => transaction.current);
+  await Promise.resolve();
+  assert.equal(maximumActive, 1);
+  releaseFirst();
+  assert.deepEqual(await Promise.all([first, second]), [1, 1]);
+  assert.equal(maximumActive, 1);
+});
