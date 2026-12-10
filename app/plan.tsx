@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 import { router } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -34,6 +35,16 @@ export default function PlanOverviewScreen() {
   const [rescheduledPreview, setRescheduledPreview] = useState(false);
   const loadDailyMinutes = useCallback(() => getDailyPracticeMinutes(10), []);
   const dailyMinutes = useAsyncResource(loadDailyMinutes);
+  const hasFocusedOnce = useRef(false);
+
+  useFocusEffect(useCallback(() => {
+    if (!hasFocusedOnce.current) {
+      hasFocusedOnce.current = true;
+      return;
+    }
+    dailyMinutes.retry();
+  }, [dailyMinutes.retry]));
+
   const week = plan.weeks.find((item) => item.number === selectedWeek) ?? plan.weeks[0];
 
   function toggleDay(dayId: number) {

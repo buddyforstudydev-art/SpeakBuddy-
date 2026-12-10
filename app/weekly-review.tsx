@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -34,6 +35,16 @@ export default function WeeklyReviewScreen() {
     return { progress, streak };
   }, []);
   const { state, retry } = useAsyncResource(loadReview);
+  const hasFocusedOnce = useRef(false);
+
+  useFocusEffect(useCallback(() => {
+    if (!hasFocusedOnce.current) {
+      hasFocusedOnce.current = true;
+      return;
+    }
+    retry();
+  }, [retry]));
+
   const selectedFocus = focusOptions.find((option) => option.id === focus) ?? focusOptions[0];
 
   return (

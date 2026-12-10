@@ -113,3 +113,23 @@ test('Learn and Path give the primary learning action and four-week journey a cl
   assert.match(pathScreen, /pathHeroWeeks/);
   assert.match(pathScreen, /WEEK \{item\.number\}/);
 });
+
+
+test('Today refreshes saved profile and resumable lesson data after returning to the tab', () => {
+  assert.match(learn, /useFocusEffect/);
+  assert.match(learn, /hasFocusedOnce/);
+  assert.match(learn, /retry\(\)/);
+  assert.match(learn, /resumable\.retry\(\)/);
+});
+
+test('Plan refreshes its saved daily-goal value after returning from profile editing', () => {
+  assert.match(plan, /useFocusEffect/);
+  assert.match(plan, /hasFocusedOnce/);
+  assert.match(plan, /dailyMinutes\.retry\(\)/);
+});
+
+test('Weekly review refreshes verified progress and streaks when revisited', () => {
+  assert.match(weekly, /useFocusEffect/);
+  assert.match(weekly, /hasFocusedOnce/);
+  assert.match(weekly, /retry\(\)/);
+});

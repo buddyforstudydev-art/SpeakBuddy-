@@ -1,4 +1,5 @@
-import { useCallback } from 'react';
+import { useCallback, useRef } from 'react';
+import { useFocusEffect } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,6 +27,16 @@ export default function LearnScreen() {
   const { state, retry } = useAsyncResource(loadDailyMinutes);
   const loadResumableLesson = useCallback(() => getResumableLessonPreview(), []);
   const resumable = useAsyncResource(loadResumableLesson);
+  const hasFocusedOnce = useRef(false);
+
+  useFocusEffect(useCallback(() => {
+    if (!hasFocusedOnce.current) {
+      hasFocusedOnce.current = true;
+      return;
+    }
+    retry();
+    resumable.retry();
+  }, [retry, resumable.retry]));
   const dailyMinutes = state.status === 'success' ? state.value : 10;
   const snapshot = getTodayLearningPreview(dailyMinutes);
   const languageWorld = getLanguageWorldPreview();
