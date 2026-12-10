@@ -116,6 +116,8 @@ Use only: `NOT STARTED`, `IN PROGRESS`, `IMPLEMENTED — NOT VERIFIED`, `TESTED`
 
 | BL-52 | Run full responsive accessibility matrix for every learner route | TESTED | Browser workflow 47673221408 completed SUCCESS (12/12 steps) on commit bd2dfd4386aa246606cd4dfca7bac2013edd9284. All 25 learner routes passed at 360×800, 390×844, 768×1024 and 1280×900 (100 route/viewport combinations), with axe WCAG 2.2 A/AA, runtime and horizontal-overflow checks. Screenshot artifact speakbuddy-web-ui-smoke ID 15997474099 (2,756,600 bytes). Physical Android/TalkBack/foldable acceptance remains separate. |
 
+| BL-54 | Reconcile current-lockfile npm advisories and prepare Expo SDK 54-compatible dependency remediation | NOT STARTED | CI locked-dependency install run [48609348871](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48609348871) reported 30 advisories (23 moderate, 6 high, 1 critical); package.json/package-lock.json were unchanged through the 10 Dec task checkpoint. Re-run npm audit against the committed lockfile, identify advisory IDs and direct/transitive paths, verify production reachability, and test only SDK 54-compatible changes in an isolated candidate. Do not use npm audit fix --force, broad unverified overrides or promote a candidate without full CI. See DEPENDENCY_SECURITY_AUDIT.md. |
+
 ## Backend engineering workstream
 
 | ID | Work item | Status | Dependency / notes |
