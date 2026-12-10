@@ -21,6 +21,7 @@ const privacy = readFileSync(new URL('../app/privacy.tsx', import.meta.url), 'ut
 const welcome = readFileSync(new URL('../app/welcome.tsx', import.meta.url), 'utf8');
 const onboarding = readFileSync(new URL('../app/onboarding.tsx', import.meta.url), 'utf8');
 const diagnostic = readFileSync(new URL('../app/diagnostic.tsx', import.meta.url), 'utf8');
+const me = readFileSync(new URL('../app/(tabs)/me.tsx', import.meta.url), 'utf8');
 
 const incomplete = { onboardingCompleted: false, diagnosticStatus: 'not_started' };
 const needsDiagnostic = { onboardingCompleted: true, diagnosticStatus: 'not_started' };
@@ -158,7 +159,7 @@ test('development first-launch preview is read-only and returns to the existing 
   assert.match(onboarding, /const previewMode = __DEV__ && params\.preview === '1'/);
   assert.match(onboarding, /if \(!previewMode\) await saveOnboardingDraft\(draft\)/);
   assert.match(onboarding, /\} else if \(previewMode\) \{/);
-  assert.match(onboarding, /params: \{ \Q\$\E\{\(next \? \{ next \} : \{\}\)\}, preview: '1' \}/);
+  assert.ok(onboarding.includes("params: { ...(next ? { next } : {}), preview: '1' }"));
   assert.match(onboarding, /await completeOnboarding\(draft\)/);
 
   assert.match(diagnostic, /const previewMode = __DEV__ && params\.preview === '1'/);
