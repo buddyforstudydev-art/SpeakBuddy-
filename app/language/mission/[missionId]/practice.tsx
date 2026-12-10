@@ -85,6 +85,7 @@ export default function MissionGuidedPracticeScreen() {
         </GlassCard>
       ) : null}
       <PrimaryButton label="Check for mission words" disabled={!draft.trim()} onPress={() => setChecked(true)} />
+      <PrimaryButton label="Use this in speaking" onPress={() => router.push('/language/mission/' + mission.id + '/speak')} />
       <PrimaryButton variant="secondary" label="Review the grammar patterns" onPress={() => router.push('/language/mission/' + mission.id + '/grammar')} />
       <AppText variant="caption" muted style={styles.disclaimer}>Preview only. Your draft is not saved to learner history or sent to a server.</AppText>
     </Screen>

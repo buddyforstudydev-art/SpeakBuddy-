@@ -64,7 +64,8 @@ export default function MissionSpeakingScreen() {
           <AppText variant="bodySmall" muted>This route is a speaking brief only. It does not request microphone permission, record audio, transcribe speech or create an assessed speaking result.</AppText>
         </View>
       </GlassCard>
-      <PrimaryButton size="large" label="Open the text-based guided lesson preview" onPress={() => router.push('/lesson/player/' + mission.lessonId)} />
+      <PrimaryButton size="large" label="Recall the mission words" onPress={() => router.push('/language/mission/' + mission.id + '/retrieval')} />
+      <PrimaryButton variant="secondary" label="Open the text-based guided lesson preview" onPress={() => router.push('/lesson/player/' + mission.lessonId)} />
       <AppText variant="caption" muted style={styles.disclaimer}>This rehearsal does not write a completion, mastery or streak record.</AppText>
     </Screen>
   );

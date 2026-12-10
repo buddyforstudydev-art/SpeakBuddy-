@@ -103,3 +103,13 @@ assert.match(lessonDetail, /Open connected Language World mission/);
 assert.match(lessonDetail, /Start sample lesson/);
 
 console.log('Language Worlds UI contract: routes, mission links, word/grammar integration and preview safeguards passed.');
+
+
+const phrasesRoute = read(routeFiles[5]);
+assert.match(grammarRoute, /Explore natural phrases/);
+assert.match(phrasesRoute, /Build your own sentence/);
+assert.match(phrasesRoute, /Use these phrases in speaking/);
+assert.match(guidedPracticeRoute, /Use this in speaking/);
+assert.match(speakingRoute, /Recall the mission words/);
+assert.match(retrievalRoute, /Use these words in speaking/);
+assert.match(retrievalRoute, /Return to mission/);

@@ -38,7 +38,8 @@ export default function MissionPhrasesScreen() {
           <AppText variant="caption" muted>Use it: {item.situation}</AppText>
         </GlassCard>
       ))}
-      <PrimaryButton label="Use these phrases in speaking" onPress={() => router.push('/language/mission/' + mission.id + '/speak')} />
+      <PrimaryButton label="Build your own sentence" onPress={() => router.push('/language/mission/' + mission.id + '/practice')} />
+      <PrimaryButton label="Use these phrases in speaking" variant="secondary" onPress={() => router.push('/language/mission/' + mission.id + '/speak')} />
     </Screen>
   );
 }

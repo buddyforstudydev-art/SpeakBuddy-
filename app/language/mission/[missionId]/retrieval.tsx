@@ -55,8 +55,9 @@ export default function MissionRetrievalScreen() {
             <AppText variant="bodySmall" muted>No retained-word status, review interval or mastery result was calculated.</AppText>
           </View>
         </GlassCard>
-        <PrimaryButton label="Try retrieval again" onPress={() => { setIndex(0); setAnswer(''); setChecked(false); setRevealed(false); setFinished(false); }} />
-        <PrimaryButton variant="secondary" label="Return to mission" onPress={() => router.replace('/language/mission/' + mission.id)} />
+        <PrimaryButton label="Use these words in speaking" onPress={() => router.push('/language/mission/' + mission.id + '/speak')} />
+        <PrimaryButton variant="secondary" label="Try retrieval again" onPress={() => { setIndex(0); setAnswer(''); setChecked(false); setRevealed(false); setFinished(false); }} />
+        <PrimaryButton variant="ghost" label="Return to mission" onPress={() => router.replace('/language/mission/' + mission.id)} />
       </Screen>
     );
   }

@@ -42,8 +42,9 @@ export default function MissionGrammarScreen() {
           </View>
         </GlassCard>
         <StatePanel state="notice" title="No learner result was saved" description="These are sample grammar interactions. They do not update grammar mastery, proficiency or your learning history." />
-        <PrimaryButton label="Practise speaking with these patterns" onPress={() => router.push('/language/mission/' + mission.id + '/speak')} />
-        <PrimaryButton label="Return to mission" variant="secondary" onPress={() => router.replace('/language/mission/' + mission.id)} />
+        <PrimaryButton label="Explore natural phrases" onPress={() => router.push('/language/mission/' + mission.id + '/phrases')} />
+        <PrimaryButton label="Practise speaking with these patterns" variant="secondary" onPress={() => router.push('/language/mission/' + mission.id + '/speak')} />
+        <PrimaryButton label="Return to mission" variant="ghost" onPress={() => router.replace('/language/mission/' + mission.id)} />
       </Screen>
     );
   }
