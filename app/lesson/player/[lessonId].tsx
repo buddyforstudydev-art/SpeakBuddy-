@@ -60,8 +60,24 @@ export default function LessonPlayerScreen() {
   const [reviewingActivityIndex, setReviewingActivityIndex] = useState<number | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const actionLocked = useRef(false);
+  const mountedRef = useRef(false);
+  const lessonGenerationRef = useRef(0);
+
+  function isCurrentGeneration(generation: number): boolean {
+    return mountedRef.current && lessonGenerationRef.current === generation;
+  }
 
   useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      lessonGenerationRef.current += 1;
+      actionLocked.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const generation = ++lessonGenerationRef.current;
     let active = true;
     setSession(null);
     setAttemptId(null);
@@ -87,7 +103,7 @@ export default function LessonPlayerScreen() {
 
     void openLessonPreviewAttempt(lessonKey, activityIds)
       .then((attempt) => {
-        if (!active) return;
+        if (!active || !isCurrentGeneration(generation)) return;
         if (attempt.status === 'completed') {
           router.replace(`/lesson/summary/${lessonKey}`);
           return;
@@ -103,13 +119,19 @@ export default function LessonPlayerScreen() {
         ));
       })
       .catch(() => {
-        if (active) setPersistenceError(true);
+        if (active && isCurrentGeneration(generation)) setPersistenceError(true);
       })
       .finally(() => {
-        if (active) setLoadingAttempt(false);
+        if (active && isCurrentGeneration(generation)) setLoadingAttempt(false);
       });
 
-    return () => { active = false; };
+    return () => {
+      active = false;
+      if (lessonGenerationRef.current === generation) {
+        lessonGenerationRef.current += 1;
+      }
+      actionLocked.current = false;
+    };
   }, [lessonKey, lessonActivityCount, loadAttempt]);
 
   useEffect(() => {
@@ -123,6 +145,7 @@ export default function LessonPlayerScreen() {
       return undefined;
     }
 
+    const generation = lessonGenerationRef.current;
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
       if (actionLocked.current) return true;
 
@@ -133,19 +156,25 @@ export default function LessonPlayerScreen() {
           { text: 'Keep learning', style: 'cancel' },
           {
             text: 'Save and exit',
-            onPress: () => router.replace(`/lesson/${lessonKey}`),
+            onPress: () => {
+              if (isCurrentGeneration(generation)) router.replace(`/lesson/${lessonKey}`);
+            },
           },
           {
             text: 'End attempt',
             style: 'destructive',
             onPress: () => {
-              if (actionLocked.current) return;
+              if (!isCurrentGeneration(generation) || actionLocked.current) return;
               actionLocked.current = true;
               void abandonLessonPreviewAttempt(attemptId)
-                .then(() => router.replace(`/lesson/${lessonKey}`))
-                .catch(() => setPersistenceError(true))
+                .then(() => {
+                  if (isCurrentGeneration(generation)) router.replace(`/lesson/${lessonKey}`);
+                })
+                .catch(() => {
+                  if (isCurrentGeneration(generation)) setPersistenceError(true);
+                })
                 .finally(() => {
-                  actionLocked.current = false;
+                  if (isCurrentGeneration(generation)) actionLocked.current = false;
                 });
             },
           },
@@ -175,6 +204,7 @@ export default function LessonPlayerScreen() {
 
   function confirmEndAttempt() {
     if (!attemptId || actionLocked.current) return;
+    const generation = lessonGenerationRef.current;
     Alert.alert(
       'End this sample attempt?',
       'You will no longer be able to resume this attempt. Your sample responses are temporary and are not saved.',
@@ -184,12 +214,17 @@ export default function LessonPlayerScreen() {
           text: 'End attempt',
           style: 'destructive',
           onPress: () => {
+            if (!isCurrentGeneration(generation) || actionLocked.current) return;
             actionLocked.current = true;
             void abandonLessonPreviewAttempt(attemptId)
-              .then(() => router.replace(`/lesson/${activeLesson.id}`))
-              .catch(() => setPersistenceError(true))
+              .then(() => {
+                if (isCurrentGeneration(generation)) router.replace(`/lesson/${activeLesson.id}`);
+              })
+              .catch(() => {
+                if (isCurrentGeneration(generation)) setPersistenceError(true);
+              })
               .finally(() => {
-                actionLocked.current = false;
+                if (isCurrentGeneration(generation)) actionLocked.current = false;
               });
           },
         },
@@ -335,6 +370,7 @@ export default function LessonPlayerScreen() {
   function handlePrimaryAction() {
     if (actionLocked.current || activeSession.status !== 'active') return;
     actionLocked.current = true;
+    const generation = lessonGenerationRef.current;
 
     if (shouldAdvanceLessonPreviewActivity(activeSession, activeActivity)) {
       if (!attemptId) {
@@ -348,6 +384,7 @@ export default function LessonPlayerScreen() {
         : activeLesson.activities[next.activityIndex]?.id ?? null;
       void completeLessonPreviewActivity(attemptId, activeActivity.id, nextActivityId)
         .then((completedAttempt) => {
+          if (!isCurrentGeneration(generation)) return;
           if (completedAttempt.status === 'completed') {
             router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${completedAttempt.attemptId}`);
             return;
@@ -360,9 +397,12 @@ export default function LessonPlayerScreen() {
           setPersistenceError(false);
         })
         .catch(async () => {
+          if (!isCurrentGeneration(generation)) return;
           const skippedRequiredCount = await getSkippedRequiredActivityCount(attemptId).catch(() => 0);
+          if (!isCurrentGeneration(generation)) return;
           try {
             const restored = await openLessonPreviewAttempt(activeLesson.id, activeLesson.activities.map((item) => item.id));
+            if (!isCurrentGeneration(generation)) return;
             if (restored.status === 'completed') {
               router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${restored.attemptId}`);
               return;
@@ -372,10 +412,12 @@ export default function LessonPlayerScreen() {
             setAttemptId(restored.attemptId);
             setSession(skippedRequiredCount > 0 ? { ...restoredSession, feedback: { kind: 'info', message: `You still have ${skippedRequiredCount} required ${skippedRequiredCount === 1 ? 'activity' : 'activities'} to complete. ${skippedRequiredCount === 1 ? 'It was' : 'They were'} skipped earlier and remain incomplete; complete them before this sample preview can finish.` } } : restoredSession);
             setPersistenceError(false);
-          } catch { setPersistenceError(true); }
+          } catch {
+            if (isCurrentGeneration(generation)) setPersistenceError(true);
+          }
         })
         .finally(() => {
-          actionLocked.current = false;
+          if (isCurrentGeneration(generation)) actionLocked.current = false;
         });
       return;
     }
@@ -396,8 +438,10 @@ export default function LessonPlayerScreen() {
     if (actionLocked.current || activeSession.status !== 'active' || isReviewingPrevious) return;
     if (!attemptId) { setPersistenceError(true); return; }
     actionLocked.current = true;
+    const generation = lessonGenerationRef.current;
     void skipLessonPreviewActivity(attemptId, activeActivity.id)
       .then((result) => {
+        if (!isCurrentGeneration(generation)) return;
         const nextIndex = activeLesson.activities.findIndex((item) => item.id === result.activityId);
         if (nextIndex < 0) throw new Error('The next sample activity is not part of this lesson.');
         setAttemptId(result.attempt.attemptId);
@@ -405,20 +449,26 @@ export default function LessonPlayerScreen() {
         setShowHint(false); setShowExampleResponse(false); setReviewingActivityIndex(null); setPersistenceError(false);
       })
       .catch((error: unknown) => {
+        if (!isCurrentGeneration(generation)) return;
         if (error instanceof Error && error.message === 'No other unfinished activity is available. Complete this activity to finish the preview.') {
           setSession((current) => current ? { ...current, feedback: { kind: 'info', message: error.message } } : current);
           return;
         }
         void openLessonPreviewAttempt(activeLesson.id, activeLesson.activities.map((item) => item.id))
           .then((restored) => {
+            if (!isCurrentGeneration(generation)) return;
             if (restored.status === 'completed') { router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${restored.attemptId}`); return; }
             const index = restored.activities.findIndex((item) => item.activityId === restored.currentActivityId);
             setAttemptId(restored.attemptId);
             setSession({ ...createActiveLessonSession(activeLesson.id, activeLesson.activities.length, Math.max(0, index)), feedback: { kind: 'info', message: 'Your saved lesson position was restored. Continue this activity or try the skip action again.' } });
             setPersistenceError(false);
-          }).catch(() => setPersistenceError(true));
+          }).catch(() => {
+            if (isCurrentGeneration(generation)) setPersistenceError(true);
+          });
       })
-      .finally(() => { actionLocked.current = false; });
+      .finally(() => {
+        if (isCurrentGeneration(generation)) actionLocked.current = false;
+      });
   }
   function updateResponse(response: string) {
     setSession((current) => current ? updateLessonPreviewResponse(current, response) : current);

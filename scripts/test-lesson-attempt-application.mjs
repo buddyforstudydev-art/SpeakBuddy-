@@ -74,6 +74,20 @@ function setup() {
   return { service: moduleContext.exports, attempts, repository };
 }
 
+
+test('lesson player scopes async load and action callbacks to the mounted lesson route', () => {
+  const player = readFileSync(new URL('../app/lesson/player/[lessonId].tsx', import.meta.url), 'utf8');
+  assert.match(player, /const mountedRef = useRef\(false\)/);
+  assert.match(player, /const lessonGenerationRef = useRef\(0\)/);
+  assert.match(player, /function isCurrentGeneration\(generation: number\)/);
+  assert.match(player, /mountedRef\.current && lessonGenerationRef\.current === generation/);
+  assert.match(player, /const generation = \+\+lessonGenerationRef\.current/);
+  assert.match(player, /if \(!isCurrentGeneration\(generation\)\) return/);
+  assert.match(player, /if \(isCurrentGeneration\(generation\)\) setPersistenceError\(true\)/);
+  assert.match(player, /if \(isCurrentGeneration\(generation\)\) actionLocked\.current = false/);
+  assert.match(player, /lessonGenerationRef\.current \+= 1/);
+});
+
 test('opens a new preview attempt and starts its first activity', async () => {
   const { service, attempts } = setup();
   const snapshot = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
