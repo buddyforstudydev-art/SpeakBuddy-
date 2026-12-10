@@ -25,13 +25,14 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 
 ### FE-UX-33B — Learn dashboard and learning-path experience
 
-- [ ] [NOT STARTED] Improve visual hierarchy and primary-action clarity using existing theme tokens and reusable components.
-- [ ] [NOT STARTED] Make all available learning entry points discoverable: resume lesson, today's sample, Language Worlds, Words, contextual Grammar in Use, Practice, Path, Plan and Weekly Review.
-- [ ] [NOT STARTED] Keep sample path and mission content explicitly labelled; do not imply an assessed or personalized plan.
+- [x] [IMPLEMENTED] Improve visual hierarchy and primary-action clarity using existing theme tokens and reusable components on Learn and Path.
+- [x] [IMPLEMENTED] Make learning entry points discoverable: resume lesson, today's sample, Language Worlds, mission, contextual Grammar in Use, Practice, Words, sample review, Progress, Path, Plan and Weekly Review. Me now also includes direct Plan, mission and contextual Grammar entries.
+- [x] [PRESERVED] Keep sample path and mission content explicitly labelled; do not imply an assessed or personalized plan.
 
 ### FE-UX-33C — Practice tab and speaking routes
 
-- [ ] [NOT STARTED] Verify every Practice card opens its intended route and every route has a useful next/back path.
+- [x] [ROUTE CONTRACTS ADDED] Practice hub exposes Free Talk, Role-play, Grammar, Listening, Pronunciation, Debate and Group Discussion at their intended routes.
+- [ ] [IN PROGRESS] Verify every Practice card opens its intended route and every route has a useful next/back path; route-return regression assertions added for all route families.
 - [ ] [NOT STARTED] Keep Free Talk and Role-play scripted previews clearly separated from live AI/audio capability.
 - [ ] [NOT STARTED] Keep Listening, Pronunciation, Debate and Group Discussion unavailable/Phase 2 states accurate until dependencies are approved and implemented.
 
@@ -78,3 +79,4 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 |---|---|
 | 9 December 2026 | Created workstream after product-owner request to complete the experience across all learner tabs. FE-UX-33A selected first. |
 | 10 December 2026 | Closed FE-UX-33A at source scope: Me development entry, temporary onboarding preview state, no draft/profile/diagnostic writes, active-session route guard and return to existing Learn session. Added focused source-contract regression coverage. Physical-device verification remains pending. |
+| 10 December 2026 | Expanded Me feature directory with direct Plan & schedule, Meet someone new mission and contextual Grammar routes. Marked FE-UX-33B source scope implemented; added route-return assertions for Free Talk, Role-play, Grammar and Phase 2 speaking routes. |

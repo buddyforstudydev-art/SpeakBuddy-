@@ -10,6 +10,9 @@ const hub = read('../app/(tabs)/practice.tsx');
 const legacyGrammar = read('../app/practice/grammar.tsx');
 const freeTalk = read('../app/practice/free-talk.tsx');
 const rolePlay = read('../app/practice/role-play.tsx');
+const phaseTwo = read('../src/components/PhaseTwoPracticePreview.tsx');
+const debateRoute = read('../app/practice/debate.tsx');
+const groupDiscussionRoute = read('../app/practice/group-discussion.tsx');
 const session = read('../app/practice/session.tsx');
 const voicePreview = read('../src/components/ConversationStatePreviewPanel.tsx');
 const summary = read('../app/practice/summary.tsx');
@@ -261,4 +264,22 @@ test('Practice hero secondary action uses explicit theme-aware text contrast on 
   assert.match(hub, /color: heroTextColor, fontWeight: '700'/);
   assert.match(hub, /secondaryHeroAction/);
   assert.doesNotMatch(hub, /variant="secondary"\s*\n\s*label="Explore real-life role-plays"/);
+});
+
+
+test('Every Practice destination has a recoverable route back to Practice or Today', () => {
+  assert.match(freeTalk, /Go back to Practice/);
+  assert.match(freeTalk, /Return to Practice/);
+  assert.match(rolePlay, /label="Back to Practice"/);
+  assert.match(rolePlay, /router\.back\(\)/);
+  assert.match(session, /Exit preview/);
+  assert.match(session, /End this conversation preview\?/);
+  assert.match(summary, /Explore another practice/);
+  assert.match(summary, /Return to Today/);
+  assert.match(legacyGrammar, /Return to Practice/);
+  assert.match(phaseTwo, /const returnToPractice = \(\) => router\.replace\('\/\(tabs\)\/practice'\)/);
+  assert.match(phaseTwo, /Exit preview/);
+  assert.match(phaseTwo, /Return to Practice/);
+  assert.match(debateRoute, /mode="debate"/);
+  assert.match(groupDiscussionRoute, /mode="group-discussion"/);
 });
