@@ -22,6 +22,13 @@
 - PHASE_2_DECISION_REGISTER.md — source-vs-proposal decision log, unresolved product/curriculum/assessment/privacy decisions and implementation gates for Phase 2.
 - PHASE_2_CURRICULUM_AND_CONTENT_REVIEW_WORKSHEET.md — proposed topic candidates, review template, qualitative evidence dimensions and curriculum/safety sign-off worksheet.
 
+## Current continuation task — 10 December 2026
+
+- `tasks/FE-UX-33-product-experience-completion.md` — active frontend workstream across all learner tabs. FE-UX-33A–33D are closed at source/automated-test scope; FE-UX-33E route review and FE-UX-33F release evidence are being verified. Physical Android acceptance remains separately open.
+- Current code/test checkpoint: `f41590802418a0b58022e5dbd5864af104b3faaa`.
+- Backend regression workflow [48610073400](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400) completed SUCCESS (47/47 suites). Android workflow [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330) passed all source/test/export steps and was at Gradle APK assembly; check the run for final package/artifact status.
+- The committed dependency tree has a newly observed npm audit summary of 30 advisories (23 moderate, 6 high, 1 critical); follow BL-54 and DEPENDENCY_SECURITY_AUDIT.md. No forced upgrades/overrides are approved.
+
 ## Current continuation task
 - `tasks/feat-android-frontend-foundation.md` — FE-UX-06 through FE-UX-09 are TESTED at source/automated-CI level; FE-UX-07/08/09 closeout evidence is workflow 47543376464 and APK artifact 15943411074. Physical-device acceptance remains deferred.
 
