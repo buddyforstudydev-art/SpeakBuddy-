@@ -27,7 +27,7 @@ const VERSION_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._+-]{0,127}$/;
 const FILE_NAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,199}$/;
 const SHA256_PATTERN = /^[a-f0-9]{64}$/i;
 
-function parseSafeFileUri(uri) {
+function parseSafeFileUri(uri, allowTrailingSlash = false) {
   if (typeof uri !== 'string' || uri.length === 0 || uri.length > 4096) {
     return null;
   }
@@ -91,7 +91,7 @@ export function isExpectedModelPackFileUri(
   }
 
   const file = parseSafeFileUri(fileUri);
-  const root = parseSafeFileUri(modelDirectoryUri);
+  const root = parseSafeFileUri(modelDirectoryUri, true);
   if (!file || !root) return false;
 
   const rootPath = root.decodedPath.replace(/\/+$/, '');
