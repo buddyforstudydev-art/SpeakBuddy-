@@ -5,7 +5,17 @@
 
 This index lists the product, architecture, engineering, QA and development-continuity documents currently used by the SpeakBuddy Android-first application.
 
-## Current programme checkpoint — 9 December 2026
+## Current continuation checkpoint — 10 December 2026
+
+- **Active development branch:** `feat/android-frontend-foundation`.
+- **Latest app/test source checkpoint:** `f41590802418a0b58022e5dbd5864af104b3faaa` (focused TypeScript and regression-test repair for FE-UX-33).
+- **Current frontend task:** [FE-UX-33 — Product experience completion across all learner tabs](tasks/FE-UX-33-product-experience-completion.md). First launch, Learn, Practice and Words/Grammar have source/test coverage; Progress/Profile/Settings route review is being verified. Physical-device checks remain separate.
+- **Backend regression:** workflow [48610073400](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400) completed SUCCESS (11/11 workflow steps; 47/47 registered regression suites).
+- **Android foundation:** workflow [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330) passed TypeScript, ESLint, learner route/settings/reminder/pack/data/session/async-resource regressions, Android and web bundle exports, native project generation and speech-module autolinking; debug APK assembly and artifact upload were still pending at this documentation checkpoint.
+- **Dependency security:** the latest locked-dependency install reported 30 advisories (23 moderate, 6 high, 1 critical). See [BL-54](ROADMAP_BACKLOG.md) and DEPENDENCY_SECURITY_AUDIT.md; no forced dependency upgrade is approved.
+- **Backend delivery remains 11/50 (22%)**; curriculum/schema, production AI, pack rights, physical-device and Phase 2 gates remain as documented.
+
+## Historical programme checkpoint — 9 December 2026
 
 - Frontend automated acceptance is 10/10; physical Android acceptance remains open.
 - Backend implementation remains 11/50 TESTED. The content-schema task remains BLOCKED pending qualified curriculum/English editorial review.
