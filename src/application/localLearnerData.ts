@@ -152,40 +152,55 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
       },
     };
   }
-  async function deleteLearnerData(): Promise<void> {
-    // Keep the prior reminder state so cross-system work can be reconciled if
-    // cancellation or the subsequent SQLite delete transaction fails.
-    const reminderBeforeDeletion = await dependencies.getReminderSettings();
+  let deletionInFlight: Promise<void> | null = null;
 
-    try {
-      // Do not delete learner data unless reminder shutdown has completed.
-      await dependencies.disableReminder();
-      await dependencies.deleteLearnerRecords();
-    } catch (originalError) {
-      if (reminderBeforeDeletion.enabled) {
-        try {
-          const restored = await dependencies.enableReminder();
-          if (restored.status !== 'enabled') {
-            throw new Error('The previous reminder could not be restored.');
+  function deleteLearnerData(): Promise<void> {
+    // Share one destructive operation across rapid repeated taps. This keeps
+    // reminder cancellation, SQLite deletion and any rollback reconciliation
+    // from interleaving with a second deletion request.
+    if (deletionInFlight) return deletionInFlight;
+
+    let operation!: Promise<void>;
+    operation = (async () => {
+      // Keep the prior reminder state so cross-system work can be reconciled if
+      // cancellation or the subsequent SQLite delete transaction fails.
+      const reminderBeforeDeletion = await dependencies.getReminderSettings();
+
+      try {
+        // Do not delete learner data unless reminder shutdown has completed.
+        await dependencies.disableReminder();
+        await dependencies.deleteLearnerRecords();
+      } catch (originalError) {
+        if (reminderBeforeDeletion.enabled) {
+          try {
+            const restored = await dependencies.enableReminder();
+            if (restored.status !== 'enabled') {
+              throw new Error('The previous reminder could not be restored.');
+            }
+          } catch {
+            // A device scheduler and SQLite cannot participate in one atomic
+            // commit. Surface an explicit typed recovery failure instead of
+            // claiming that cross-system deletion was rolled back atomically.
+            throw createApplicationError({
+              code: 'DATABASE_WRITE_FAILED',
+              category: 'database',
+              recoverability: 'retry',
+              retryable: true,
+              correlationId: 'learner-data-delete-reminder-reconciliation',
+              safeMessageKey: 'storage.learnerDataDeleteReminderReconciliationFailed',
+              context: { feature: 'settings' },
+            });
           }
-        } catch {
-          // A device scheduler and SQLite cannot participate in one atomic
-          // commit. Surface an explicit typed recovery failure instead of
-          // claiming that cross-system deletion was rolled back atomically.
-          throw createApplicationError({
-            code: 'DATABASE_WRITE_FAILED',
-            category: 'database',
-            recoverability: 'retry',
-            retryable: true,
-            correlationId: 'learner-data-delete-reminder-reconciliation',
-            safeMessageKey: 'storage.learnerDataDeleteReminderReconciliationFailed',
-            context: { feature: 'settings' },
-          });
         }
-      }
 
-      throw originalError;
-    }
+        throw originalError;
+      }
+    })().finally(() => {
+      if (deletionInFlight === operation) deletionInFlight = null;
+    });
+
+    deletionInFlight = operation;
+    return operation;
   }
 
   return { createExport, deleteLearnerData };

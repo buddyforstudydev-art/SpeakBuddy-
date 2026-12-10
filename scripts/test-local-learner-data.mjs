@@ -446,3 +446,74 @@ test('privacy controls review export contents and require explicit destructive d
   assert.match(screen, /Share\.share/);
   assert.match(screen, /router\.replace\('\/welcome'\)/);
 });
+
+
+test('concurrent delete requests share one destructive operation', async () => {
+  const calls = [];
+  let releaseDelete;
+  const deleteGate = new Promise((resolve) => { releaseDelete = resolve; });
+  const app = compile('src/application/localLearnerData.ts', {
+    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
+    '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
+    '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
+    '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
+  });
+  const service = app.createLocalLearnerDataService({
+    getProfile: async () => null,
+    iterateAttempts: async function* () {},
+    getReminderSettings: async () => reminder,
+    getStreakRecords: async () => ({ activities: [], restDays: [] }),
+    disableReminder: async () => { calls.push('disable-reminder'); },
+    enableReminder: async () => ({ status: 'enabled' }),
+    deleteLearnerRecords: async () => {
+      calls.push('delete-records');
+      await deleteGate;
+    },
+    now: () => new Date('2026-12-06T10:00:00.000Z'),
+  });
+
+  const first = service.deleteLearnerData();
+  const second = service.deleteLearnerData();
+  await Promise.resolve();
+  assert.deepEqual(calls, ['disable-reminder', 'delete-records']);
+  releaseDelete();
+  await Promise.all([first, second]);
+  assert.deepEqual(calls, ['disable-reminder', 'delete-records']);
+});
+
+test('a rejected deletion releases the single-flight guard for a later retry', async () => {
+  let deleteCalls = 0;
+  const app = compile('src/application/localLearnerData.ts', {
+    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
+    '../data/localReminderRepository': { getLocalReminderSettings: async () => ({ ...reminder, enabled: false }) },
+    '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
+    './localReminders': {
+      disableDailyReminder: async () => undefined,
+      enableDailyReminder: async () => ({ status: 'enabled' }),
+    },
+    '../data/localLearnerDataRepository': { deleteAllLocalLearnerRecords: async () => undefined },
+  });
+  const service = app.createLocalLearnerDataService({
+    getProfile: async () => null,
+    iterateAttempts: async function* () {},
+    getReminderSettings: async () => ({ ...reminder, enabled: false }),
+    getStreakRecords: async () => ({ activities: [], restDays: [] }),
+    disableReminder: async () => undefined,
+    enableReminder: async () => ({ status: 'enabled' }),
+    deleteLearnerRecords: async () => {
+      deleteCalls += 1;
+      if (deleteCalls === 1) throw new Error('temporary delete failure');
+    },
+    now: () => new Date('2026-12-06T10:00:00.000Z'),
+  });
+
+  await assert.rejects(service.deleteLearnerData(), /temporary delete failure/);
+  await service.deleteLearnerData();
+  assert.equal(deleteCalls, 2);
+});
