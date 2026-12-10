@@ -574,10 +574,13 @@ test('concurrent weekly rest-day claims share one application operation', async 
   assert.equal(first, second, 'both callers should observe the same in-flight promise');
   assert.equal(reads, 1, 'the repository should be read once for simultaneous taps');
   releaseRead();
-  assert.deepEqual(await Promise.all([first, second]), [
-    { status: 'claimed' },
-    { status: 'claimed' },
-  ]);
+  const results = await Promise.all([first, second]);
+  assert.deepEqual(
+    results.map((result) => result.status),
+    ['claimed', 'claimed'],
+    'both callers should observe the successful shared result',
+  );
+  assert.equal(results[0], results[1], 'both callers should receive the same coalesced result object');
   assert.equal(claims, 1, 'only one weekly claim should be attempted');
 });
 
@@ -607,7 +610,8 @@ test('a failed weekly rest-day claim releases the single-flight guard for retry'
   }, () => new Date('2026-12-06T10:00:00.000Z'), () => 'Asia/Kolkata');
 
   await assert.rejects(service.claimWeeklyRestDay(), /temporary streak read failure/);
-  assert.deepEqual(await service.claimWeeklyRestDay(), { status: 'claimed' });
+  const retryResult = await service.claimWeeklyRestDay();
+  assert.equal(retryResult.status, 'claimed');
   assert.equal(reads, 2);
 });
 
