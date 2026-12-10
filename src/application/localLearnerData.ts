@@ -1,9 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { createApplicationError } from '../domain/applicationError';
-import {
-  getLearnerProfile,
-} from './learnerProfile';
+import { loadLearnerProfile } from '../data/learnerProfileRepository';
 import { iterateAllLessonAttempts } from '../data/lessonAttemptRepository';
 import type { LessonAttemptSnapshot } from '../domain/lessonAttemptLifecycle';
 import { getLocalReminderSettings } from '../data/localReminderRepository';
@@ -17,7 +15,7 @@ import {
 const MAX_EXPORT_CHARACTERS = 2_000_000;
 
 type Dependencies = {
-  getProfile: (database?: SQLiteDatabase) => ReturnType<typeof getLearnerProfile>;
+  getProfile: (database?: SQLiteDatabase) => ReturnType<typeof loadLearnerProfile>;
   iterateAttempts: (database?: SQLiteDatabase) => AsyncIterable<LessonAttemptSnapshot>;
   getReminderSettings: (database?: SQLiteDatabase) => ReturnType<typeof getLocalReminderSettings>;
   getStreakRecords: (database?: SQLiteDatabase) => ReturnType<typeof getStreakRecords>;
@@ -224,7 +222,7 @@ export function createLocalLearnerDataService(dependencies: Dependencies) {
 }
 
 const service = createLocalLearnerDataService({
-  getProfile: getLearnerProfile,
+  getProfile: loadLearnerProfile,
   iterateAttempts: iterateAllLessonAttempts,
   getReminderSettings: getLocalReminderSettings,
   getStreakRecords,

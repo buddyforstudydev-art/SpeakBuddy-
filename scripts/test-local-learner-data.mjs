@@ -54,7 +54,7 @@ const streaks = {
 
 test('exports every local learner category as versioned JSON', async () => {
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => profile },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => profile },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => streaks },
@@ -90,7 +90,7 @@ test('exports every local learner category as versioned JSON', async () => {
 
 test('export allowlists fields and excludes internal IDs, audio references and response content', async () => {
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => profile },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => profile },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () { yield attempt; } },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => streaks },
@@ -119,7 +119,7 @@ test('export allowlists fields and excludes internal IDs, audio references and r
 test('cancels the local reminder before deleting learner records', async () => {
   const calls = [];
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -144,7 +144,7 @@ test('cancels the local reminder before deleting learner records', async () => {
 test('does not clear data when notification cancellation fails', async () => {
   const calls = [];
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -171,7 +171,7 @@ test('restores a previously enabled reminder when the learner-data delete transa
   const calls = [];
   let savedReminder = { ...reminder };
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -211,7 +211,7 @@ test('restores a previously enabled reminder when the learner-data delete transa
 test('surfaces a typed recovery error when a previously enabled reminder cannot be restored after deletion failure', async () => {
   const calls = [];
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -249,7 +249,7 @@ test('surfaces a typed recovery error when a previously enabled reminder cannot 
 test('rejects over-limit local exports without reading or returning a partial history', async () => {
   let visitedAttemptCount = 0;
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -285,7 +285,7 @@ test('rejects over-limit local exports without reading or returning a partial hi
 test('a cursor failure never returns a partial local export', async () => {
   const originalError = new Error('Injected cursor read failure');
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () { throw originalError; } },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -453,7 +453,7 @@ test('concurrent delete requests share one destructive operation', async () => {
   let releaseDelete;
   const deleteGate = new Promise((resolve) => { releaseDelete = resolve; });
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -489,7 +489,7 @@ test('concurrent delete requests share one destructive operation', async () => {
 test('a rejected deletion releases the single-flight guard for a later retry', async () => {
   let deleteCalls = 0;
   const app = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => null },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => ({ ...reminder, enabled: false }) },
     '../data/streakRepository': { getStreakRecords: async () => ({ activities: [], restDays: [] }) },
@@ -555,7 +555,7 @@ test('export executes every category read and the history cursor on one snapshot
     now: () => new Date('2026-12-06T10:00:00.000Z'),
   };
   const module = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => profile },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => profile },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => streaks },
@@ -633,7 +633,7 @@ test('local learner-data export fails safely when an exclusive snapshot is unava
 test('exclusive snapshot failures never return a partially collected export', async () => {
   const snapshotError = new Error('Injected snapshot transaction failure');
   const module = compile('src/application/localLearnerData.ts', {
-    './learnerProfile': { getLearnerProfile: async () => profile },
+    '../data/learnerProfileRepository': { loadLearnerProfile: async () => profile },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () { yield attempt; } },
     '../data/localReminderRepository': { getLocalReminderSettings: async () => reminder },
     '../data/streakRepository': { getStreakRecords: async () => streaks },
