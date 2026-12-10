@@ -260,3 +260,46 @@ test('Weekly Review handles loading, failure, empty evidence and temporary focus
   assert.match(weeklyReview, /Back to Today/);
   assert.doesNotMatch(weeklyReview, /saveLearningPlan|persistWeeklyFocus|fetch\s*\(/i);
 });
+
+
+test('Settings recovery, saved appearance choices and learning-preference routes remain explicit', () => {
+  assert.match(settingsSection, /Settings section unavailable/);
+  assert.match(settingsSection, /router\.replace\('\/settings'\)/);
+  assert.match(settingsSection, /appearance\.status === 'loading'/);
+  assert.match(settingsSection, /appearance\.status === 'error'/);
+  assert.match(settingsSection, /appearance\.reload\(\)/);
+  for (const preference of ["'system'", "'dark'", "'light'"]) {
+    assert.ok(settingsSection.includes('value: ' + preference), 'missing appearance choice ' + preference);
+  }
+  assert.match(settingsSection, /accessibilityRole="radio"/);
+  assert.match(settingsSection, /appearance\.updatePreference\(option\.value\)/);
+  assert.match(settingsSection, /profileLoading/);
+  assert.match(settingsSection, /profileError/);
+  assert.match(settingsSection, /No completed learner profile/);
+  assert.match(settingsSection, /Edit learning preferences/);
+  assert.match(settingsSection, /Manage daily reminder/);
+});
+
+test('Daily reminder exposes bounded time adjustments and recoverable permission or scheduling failures', () => {
+  assert.match(reminders, /shiftTime\(snapshot\.settings\.hour, snapshot\.settings\.minute, delta\)/);
+  assert.match(reminders, /updateDailyReminderTime\(time\)/);
+  assert.match(reminders, /permission-denied/);
+  assert.match(reminders, /cleanupWarning/);
+  assert.match(reminders, /Open app settings/);
+  assert.match(reminders, /Turn reminder on/);
+  assert.match(reminders, /onAction=\{\(\) => \{ setError\(false\); setLoading\(true\)/);
+  assert.match(reminders, /Reminder and practice streaks are separate/);
+});
+
+test('Pack Manager filters, search and transfer/removal previews cannot claim real downloads', () => {
+  assert.match(packs, /type PackFilter = 'all' \| 'included' \| 'unavailable'/);
+  assert.match(packs, /const visiblePacks = useMemo/);
+  assert.match(packs, /matchesFilter && matchesQuery/);
+  assert.match(packs, /setSelectedPack\(pack\)/);
+  assert.match(packs, /setTransferDemoState\('queued'\)/);
+  assert.match(packs, /setRemovalDemoState\('confirming'\)/);
+  assert.match(packs, /This is a scripted success screen only/);
+  assert.match(packs, /No pack was downloaded, verified or installed/);
+  assert.match(packs, /No network request/);
+  assert.match(packs, /No files or network/);
+});
