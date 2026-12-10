@@ -161,3 +161,24 @@ test('Words featured mission action keeps accessible theme-aware contrast for th
   assert.match(words, /loopSecondaryAction/);
   assert.doesNotMatch(words, /variant="secondary"\s+label="Open Grammar in Use in context"/);
 });
+
+
+test('Me quick links expose profile editing, progress, reminders, review, packs, privacy and settings', () => {
+  const quickBlock = me.match(/const quickLinks = \[([\s\S]*?)\] as const;/);
+  assert.ok(quickBlock, 'Me must declare quick links');
+  for (const [id, route] of [
+    ['progress', '/(tabs)/progress'],
+    ['reminders', '/reminders'],
+    ['vocabulary', '/words/review'],
+    ['packs', '/packs'],
+    ['privacy', '/settings/privacy'],
+    ['settings', '/settings'],
+  ]) {
+    assert.ok(quickBlock[1].includes(`id: '${id}'`), `missing Me quick link: ${id}`);
+    assert.ok(quickBlock[1].includes(`route: '${route}'`), `missing Me quick-link route: ${route}`);
+  }
+  assert.match(me, /router\.push\('\/profile'\)/);
+  assert.match(me, /router\.push\('\/profile\/edit'\)/);
+  assert.match(me, /Sign out on this device/);
+  assert.match(me, /Your profile, preferences and device-local learning settings/);
+});

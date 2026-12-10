@@ -44,9 +44,10 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 
 ### FE-UX-33E — Progress and learner profile
 
-- [ ] [NOT STARTED] Verify verified activity, sample history, skill details, weekly review and empty/error recovery paths.
-- [ ] [NOT STARTED] Verify Me, profile editing, settings, reminders, privacy/data and Pack Manager navigation.
-- [ ] [NOT STARTED] Do not manufacture scores, CEFR placement, learning minutes, vocabulary coverage, mastery or AI feedback.
+- [ ] [IN PROGRESS] Verify verified activity, sample history, skill details, weekly review and empty/error recovery paths.
+- [x] [ROUTE CONTRACTS ADDED] Me exposes profile view/edit, progress, reminders, review, packs, privacy/data and settings quick links; all feature routes have directory coverage.
+- [ ] [IN PROGRESS] Complete route-by-route verification for settings, reminders, privacy/data and Pack Manager; preserve empty/error recovery.
+- [x] [PRESERVED] Do not manufacture scores, CEFR placement, learning minutes, vocabulary coverage, mastery or AI feedback.
 
 ### FE-UX-33F — Cross-tab quality and release evidence
 
@@ -80,3 +81,4 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 | 9 December 2026 | Created workstream after product-owner request to complete the experience across all learner tabs. FE-UX-33A selected first. |
 | 10 December 2026 | Closed FE-UX-33A at source scope: Me development entry, temporary onboarding preview state, no draft/profile/diagnostic writes, active-session route guard and return to existing Learn session. Added focused source-contract regression coverage. Physical-device verification remains pending. |
 | 10 December 2026 | Expanded Me feature directory with direct Plan & schedule, Meet someone new mission and contextual Grammar routes. Marked FE-UX-33B source scope implemented; added route-return assertions for Free Talk, Role-play, Grammar and Phase 2 speaking routes. |
+| 10 December 2026 | Added Me quick-link regression coverage for profile editing, Progress, reminders, review, Pack Manager, Privacy & Data and Settings; FE-UX-33E remains in progress pending route-by-route verification. |
