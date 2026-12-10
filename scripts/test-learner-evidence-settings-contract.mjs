@@ -215,8 +215,8 @@ test('Settings, reminders and Pack Manager expose complete navigation and truthf
 
 
 test('Vocabulary search and both filter dimensions compose accessibly and recover from empty results', () => {
-  const partFilters = words.match(/const wordFilters = \\[([\\s\\S]*?)\\] as const;/);
-  const topicFilters = words.match(/const topicFilters = \\[([\\s\\S]*?)\\] as const;/);
+  const partFilters = words.match(/const wordFilters = \[([\s\S]*?)\] as const;/);
+  const topicFilters = words.match(/const topicFilters = \[([\s\S]*?)\] as const;/);
   assert.ok(partFilters, 'part-of-speech filters must be declared');
   assert.ok(topicFilters, 'topic filters must be declared');
   for (const id of ['all', 'noun', 'verb', 'adjective']) {
@@ -226,18 +226,18 @@ test('Vocabulary search and both filter dimensions compose accessibly and recove
     assert.ok(topicFilters[1].includes("id: '" + topic + "'"), 'missing topic filter: ' + topic);
   }
   assert.match(words, /function matchesPartOfSpeech/);
-  assert.match(words, /matchesPartOfSpeech\\(entry\\.partOfSpeech, activeFilter\\)/);
-  assert.match(words, /entry\\.topic === activeTopic/);
-  assert.match(words, /\\[activeFilter, activeTopic, query\\]/);
+  assert.match(words, /matchesPartOfSpeech\(entry\.partOfSpeech, activeFilter\)/);
+  assert.match(words, /entry\.topic === activeTopic/);
+  assert.match(words, /\[activeFilter, activeTopic, query\]/);
   assert.match(words, /accessibilityRole="radiogroup"/);
   assert.match(words, /accessibilityRole="radio"/);
-  assert.match(words, /accessibilityState=\\{\\{ checked: selected \\}\\}/);
+  assert.match(words, /accessibilityState=\{\{ checked: selected \}\}/);
   assert.match(words, /No matching sample words/);
-  assert.match(words, /setQuery\\(''\\)/);
-  assert.match(words, /setActiveFilter\\('all'\\)/);
-  assert.match(words, /setActiveTopic\\('all'\\)/);
+  assert.match(words, /setQuery\(''\)/);
+  assert.match(words, /setActiveFilter\('all'\)/);
+  assert.match(words, /setActiveTopic\('all'\)/);
   assert.ok(words.includes("router.push(`/word/${selectedWord.id}`)"));
-  assert.match(words, /router\\.push\\('\\/words\\/review'\\)/);
+  assert.match(words, /router\.push\('\/words\/review'\)/);
   assert.match(wordDetail, /Review this word/);
   assert.match(wordDetail, /See the grammar pattern using this word/);
   assert.match(wordDetail, /Review the five-word sample queue/);
