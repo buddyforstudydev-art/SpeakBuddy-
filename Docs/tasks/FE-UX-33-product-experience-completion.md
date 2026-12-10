@@ -62,13 +62,13 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 - [x] [STREAK REGRESSION TESTS PASSED] On test commit `f251db370537a4ccb523c7ac695ff9a410107f3a`, the Android foundation workflow reached and passed the streak/rest-day regression suite after the VM-backed assertions were corrected.
 - [x] [LOCAL DATA CONCURRENCY TESTS PASSED] On commit `aa7c737b8c2defa452b695b7002331b1eccda807`, the local learner-data export/deletion suite passed, including concurrent delete sharing and serialized exclusive snapshots.
 - [x] [SETTINGS/REMINDER/PRIVACY/PACK CONTRACTS TESTED] Android workflow 48610073330 passed the route/settings contract after matching the all-caps visual-only label. The session mutation test now uses an explicit transaction-start signal; async-resource contract tests now verify the current guarded `setSnapshot` flow.
-- [ ] [ANDROID PACKAGE IN PROGRESS] Android workflow 48610073330 has passed source checks, all registered regression steps, Android/web bundle exports, native project generation and speech-module autolinking. Gradle debug APK assembly and artifact upload are pending.
-- [ ] [DEVICE ACCEPTANCE PENDING] Record physical-device checks separately; CI/browser success is not device acceptance.
-- [ ] [DOCS CLOSEOUT PENDING] Synchronize implementation status, frontend completion matrix, changelog and AI handoff after Android workflow conclusion; README, INDEX, roadmap, dependency audit and this checklist have current continuation entries.
+- [x] [ANDROID PACKAGE TESTED] Android workflow [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330) completed SUCCESS, 82/82 steps, on app/test checkpoint `f41590802418a0b58022e5dbd5864af104b3faaa`. Uploaded `speakbuddy-android-debug` artifact ID `16435259494` (59,666,348 bytes; archive SHA-256 `fff3156238ec237cbf0401a03ed94d9ead5daf28f0e309fc6bed4d4c2f04343f`; expires 17 December 2026 18:08:57 UTC). This is a CI debug APK, not a signed release.
+- [ ] [DEVICE ACCEPTANCE PENDING] Install artifact `16435259494`, cold-launch and complete the device checks in `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`. CI/browser success is not device acceptance.
+- [x] [DOCS CLOSEOUT — CI CHECKPOINT] Synchronized implementation status, frontend completion matrix, changelog, AI handoff, README, INDEX, roadmap, dependency audit, Android Studio deferred-work log and this checklist with the verified APK evidence. Physical-device results remain open.
 
 #### FE-UX-33F.1 — Restore the TypeScript CI gate
 
-**Status:** IN PROGRESS
+**Status:** COMPLETE — automated source/regression and Android package acceptance
 
 **Ordered subtasks**
 1. [TESTED] Narrowed the validated `wallDurationMs` field before comparison; native speech diagnostics regression tests passed in Android workflow 48610073330.
@@ -78,7 +78,7 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 5. [TESTED] Corrected the Pack Manager label matcher, replaced session-queue timing assumptions with an explicit transaction-start signal, and aligned async-resource assertions with the guarded `setSnapshot` implementation. Android workflow 48610073330 passed all three suites.
 6. [TESTED] Re-fetched the active feature branch before each edit and limited changes to the two compiler-narrowing fixes and regression-test expectations/synchronization; no product behavior or schema changed.
 7. [TESTED — SOURCE/REGRESSION] Android workflow 48610073330 passed TypeScript, ESLint and all registered regression/contract steps. Backend workflow 48610073400 passed all 47/47 suites (11/11 workflow steps). Android APK packaging is tracked separately below.
-8. [IN PROGRESS] Record final Android APK artifact outcome, synchronize implementation status/changelog/front-end matrix/AI handoff, and preserve physical-device checks as a separate gate; do not count a Runtime Lab workflow as learner-app acceptance.
+8. [TESTED] Android workflow 48610073330 completed SUCCESS (82/82); APK artifact 16435259494 uploaded. Implementation status, frontend matrix, changelog, handoff, indexes, security backlog and device runbook are synchronized. Preserve physical-device checks as a separate gate; do not count a Runtime Lab workflow as learner-app acceptance.
 
 **Acceptance criteria**
 - `npm run typecheck` passes without suppressions or broad casts.
@@ -117,3 +117,4 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 | 10 December 2026 | Added explicit regression coverage for vocabulary search, both composable filter dimensions, accessible radio state, empty-result reset, word detail, mission-linked grammar and sample review routing. Closed FE-UX-33D at source/test scope; physical-device verification remains pending. |
 | 10 December 2026 | Added Weekly Review source-contract coverage for loading, error/retry, no-approved-evidence, preview separation, accessible temporary focus selection and route recovery. FE-UX-33E source verification expanded; physical-device checks remain open. |
 | 10 December 2026 | Closed FE-UX-33C at source/route-contract scope: Practice destinations, route recovery and preview/Phase 2 boundaries are covered by regression tests. Physical Android interaction and accessibility checks remain pending. Updated FE-UX-33F to distinguish passed browser/source checks from pending APK packaging and device acceptance. |
+| 11 December 2026 | Closed FE-UX-33F.1 after Android workflow 48610073330 passed 82/82 steps and uploaded debug APK artifact 16435259494 (59,666,348 bytes; archive SHA-256 fff3156238ec237cbf0401a03ed94d9ead5daf28f0e309fc6bed4d4c2f04343f). Backend regression 48610073400 passed 47/47 suites. APK is available for manual device acceptance; physical installation, cold launch, TalkBack, 200% font scale, SQLite restart and notification/device checks remain open. |
