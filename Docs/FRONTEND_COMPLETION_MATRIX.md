@@ -1,11 +1,21 @@
 # SpeakBuddy — Frontend Completion Matrix and Integration Handoff
 
-**Updated:** 9 December 2026  
+**Updated:** 10 December 2026  
 **Branch:** `feat/android-frontend-foundation`  
 **Scope:** Android-first learner MVP only  
 **Authority:** Parent Product & Engineering Documentation Pack, accepted ADRs and companion specifications.
 
 > A route or preview screen is not evidence that its production learning engine, content, persistence, model or device behaviour is complete. This matrix separates built UI, demonstration interactions, unavailable dependencies and release gates.
+
+## Current FE-UX-33 verification checkpoint — 10 December 2026
+
+- Current app/test source checkpoint: f41590802418a0b58022e5dbd5864af104b3faaa.
+- FE-UX-33A–33D are complete at source/automated-test scope; their physical Android checks remain open.
+- FE-UX-33E route review for Settings home and all seven sections, Reminders, Privacy & Data and Pack Manager passed the learner-evidence/settings contract step in Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330. The verified scope is the currently implemented local feature set and labelled previews; it does not imply production audio, AI, cloud sync or pack installation.
+- Backend regression workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400 passed all 47 registered suites.
+- Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330 passed TypeScript, ESLint, registered learner-flow/domain/UI regression tests, Android/web bundle exports, Expo native project generation and local speech-module autolinking. Gradle debug APK assembly and artifact upload were still pending at this checkpoint.
+- Source/test changes repaired compiler narrowing and test contracts; they did not change the UI product surface, persistence schema or offline-first architecture.
+- Physical Android runtime, TalkBack, 200% font scale, process restart, reminder delivery and install/pack/device validation remain separate acceptance gates.
 
 ## 1. Architecture boundary
 
