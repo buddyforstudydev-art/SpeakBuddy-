@@ -79,7 +79,8 @@
     "test:phase-two-preview": "node scripts/test-phase-two-preview.mjs",
     "test:workflow-security": "node scripts/test-workflow-security.mjs",
     "test:language-learning": "node scripts/test-language-learning-engine.mjs",
-    "test:language-learning-ui": "node scripts/test-language-learning-ui.mjs"
+    "test:language-learning-ui": "node scripts/test-language-learning-ui.mjs",
+    "test:speech-capture-lifecycle-contract": "node scripts/test-speech-capture-lifecycle-contract.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",

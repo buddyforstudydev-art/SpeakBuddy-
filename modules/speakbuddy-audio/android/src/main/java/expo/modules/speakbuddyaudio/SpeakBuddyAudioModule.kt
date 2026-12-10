@@ -196,6 +196,16 @@ class SpeakBuddyAudioModule : Module() {
     val session = activeCapture ?: return false
     session.stopReason.compareAndSet(null, reason)
     session.cancelled.set(true)
+
+    // AudioRecord.read(READ_BLOCKING) may otherwise remain blocked after the
+    // cancellation flag changes. Stopping the recorder interrupts the read so
+    // the capture coroutine can reach its cleanup/release path promptly.
+    try {
+      session.recorder.stop()
+    } catch (_: IllegalStateException) {
+      // Capture may not have started yet, or its finally block may have stopped it.
+    }
+
     return true
   }
 }
