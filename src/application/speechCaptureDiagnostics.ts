@@ -5,6 +5,15 @@ import { createApplicationError, type ApplicationError } from '../domain/applica
 const FRAME_DURATION_MS = 30;
 const SAMPLE_RATE_HZ = 16_000;
 const FRAME_SAMPLES = 480;
+let captureInFlight = false;
+
+class SpeechCaptureBusyError extends Error {
+  constructor() {
+    super('A speech capture is already in progress.');
+    this.name = 'SpeechCaptureBusyError';
+  }
+}
+
 const STOP_REASONS = ['duration_reached', 'user', 'app_background', 'screen_unmounted', 'module_destroyed'] as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -71,8 +80,14 @@ export async function captureSpeechDiagnostics(
   durationMs = 4_800,
 ): Promise<PcmCaptureDiagnostics> {
   validateCaptureDuration(durationMs);
-  const nativeResult: unknown = await captureNativePcmDiagnostics(durationMs);
-  return validatePcmCaptureDiagnostics(nativeResult, durationMs);
+  if (captureInFlight) throw new SpeechCaptureBusyError();
+  captureInFlight = true;
+  try {
+    const nativeResult: unknown = await captureNativePcmDiagnostics(durationMs);
+    return validatePcmCaptureDiagnostics(nativeResult, durationMs);
+  } finally {
+    captureInFlight = false;
+  }
 }
 
 export function stopSpeechDiagnosticsCapture(reason: 'user' | 'screen_unmounted' = 'user'): boolean {
@@ -80,6 +95,12 @@ export function stopSpeechDiagnosticsCapture(reason: 'user' | 'screen_unmounted'
 }
 
 export function normalizeSpeechCaptureError(error: unknown, correlationId: string): ApplicationError {
+  if (error instanceof SpeechCaptureBusyError) {
+    return createApplicationError({
+      code: 'AUDIO_CAPTURE_FAILED', category: 'lifecycle', recoverability: 'user_action',
+      correlationId, safeMessageKey: 'speech.capture.alreadyActive', context: { feature: 'speech' },
+    });
+  }
   if (error instanceof RangeError) {
     return createApplicationError({
       code: 'VALIDATION_FAILED', category: 'validation', recoverability: 'user_action',
@@ -101,6 +122,8 @@ export function normalizeSpeechCaptureError(error: unknown, correlationId: strin
 
 export function getSpeechCaptureErrorMessage(error: ApplicationError): string {
   switch (error.safeMessageKey) {
+    case 'speech.capture.alreadyActive':
+      return 'A microphone check is already running. Wait for it to finish before starting another.';
     case 'speech.capture.invalidDuration':
       return 'The requested capture duration is not supported.';
     case 'speech.capture.permissionDenied':

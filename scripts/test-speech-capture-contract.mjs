@@ -8,13 +8,14 @@ const source = readFileSync(new URL('../src/application/speechCaptureDiagnostics
 const compiled = ts.transpileModule(source, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 });
+let nativeCapture = async () => validResult();
 const module = { exports: {} };
 runInNewContext(compiled.outputText, {
   exports: module.exports,
   module,
   require: (specifier) => {
     if (specifier === '../../modules/speakbuddy-audio') {
-      return { capturePcmDiagnostics: async () => validResult(), stopPcmCapture: () => true };
+      return { capturePcmDiagnostics: (...args) => nativeCapture(...args), stopPcmCapture: () => true };
     }
     if (specifier === '../../modules/speakbuddy-audio/types') return {};
     if (specifier === '../domain/applicationError') return {
@@ -95,4 +96,25 @@ test('invalid duration is reported as a non-retryable user-action validation err
   const error = normalizeSpeechCaptureError(new RangeError('internal detail'), 'speech-test-3');
   assert.equal(error.code, 'VALIDATION_FAILED');
   assert.equal(error.recoverability, 'user_action');
+});
+
+
+test('prevents overlapping capture requests without disturbing the active request', async () => {
+  let resolveFirst;
+  nativeCapture = () => new Promise((resolve) => { resolveFirst = resolve; });
+  const first = captureSpeechDiagnostics();
+  await Promise.resolve();
+  await assert.rejects(captureSpeechDiagnostics(), /already in progress/i);
+  resolveFirst(validResult());
+  const result = await first;
+  assert.equal(result.stopReason, 'duration_reached');
+  nativeCapture = async () => validResult();
+});
+
+test('releases the single-flight guard after native capture failure', async () => {
+  nativeCapture = async () => { throw new Error('native failure'); };
+  await assert.rejects(captureSpeechDiagnostics(), /native failure/);
+  nativeCapture = async () => validResult();
+  const result = await captureSpeechDiagnostics();
+  assert.equal(result.samplesCaptured, 76800);
 });
