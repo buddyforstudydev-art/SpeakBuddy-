@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { router, useFocusEffect } from 'expo-router';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -88,19 +88,41 @@ export default function ProgressScreen() {
   const [restDayBusy, setRestDayBusy] = useState(false);
   const [restDayError, setRestDayError] = useState<string | null>(null);
   const [selectedHistoryItem, setSelectedHistoryItem] = useState<LessonPreviewHistoryItem | null>(null);
+  const mountedRef = useRef(false);
+  const restDayInFlightRef = useRef(false);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+    };
+  }, []);
+
   const handleUseRestDay = useCallback(async () => {
-    setRestDayBusy(true);
-    setRestDayError(null);
+    // React state updates are asynchronous. This synchronous guard closes the
+    // rapid double-tap window before the button's loading state is rendered.
+    if (restDayInFlightRef.current) return;
+    restDayInFlightRef.current = true;
+    if (mountedRef.current) {
+      setRestDayBusy(true);
+      setRestDayError(null);
+    }
+
     try {
       const result = await claimWeeklyStreakRestDay();
+      if (!mountedRef.current) return;
+
       if (result.status !== 'claimed') {
         setRestDayError('This rest day is no longer available. Refresh your progress and try again.');
       }
       retryStreak();
     } catch {
-      setRestDayError('The rest day could not be saved. Your learning history has not been changed.');
+      if (mountedRef.current) {
+        setRestDayError('The rest day could not be saved. Your learning history has not been changed.');
+      }
     } finally {
-      setRestDayBusy(false);
+      restDayInFlightRef.current = false;
+      if (mountedRef.current) setRestDayBusy(false);
     }
   }, [retryStreak]);
   const hasFocusedOnce = useRef(false);

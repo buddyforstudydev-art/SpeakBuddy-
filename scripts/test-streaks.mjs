@@ -539,6 +539,89 @@ test('application service applies recovery only after the domain policy allows i
   assert.equal(calls[0].localDate, '2026-12-05');
 });
 
+
+test('concurrent weekly rest-day claims share one application operation', async () => {
+  let releaseRead;
+  const readGate = new Promise((resolve) => { releaseRead = resolve; });
+  const records = {
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [],
+  };
+  let reads = 0;
+  let claims = 0;
+  const serviceModule = compile('src/application/streaks.ts', {
+    '../domain/streaks': domain,
+    '../data/streakRepository': {
+      getStreakRecords: async () => records,
+      claimStreakRestDay: async () => 'claimed',
+    },
+  });
+  const service = serviceModule.createStreakService({
+    async getRecords() {
+      reads += 1;
+      await readGate;
+      return records;
+    },
+    async claimRestDay(input) {
+      claims += 1;
+      records.restDays.push(restDay(input.localDate));
+      return 'claimed';
+    },
+  }, () => new Date('2026-12-06T10:00:00.000Z'), () => 'Asia/Kolkata');
+
+  const first = service.claimWeeklyRestDay();
+  const second = service.claimWeeklyRestDay();
+  assert.equal(first, second, 'both callers should observe the same in-flight promise');
+  assert.equal(reads, 1, 'the repository should be read once for simultaneous taps');
+  releaseRead();
+  assert.deepEqual(await Promise.all([first, second]), [
+    { status: 'claimed' },
+    { status: 'claimed' },
+  ]);
+  assert.equal(claims, 1, 'only one weekly claim should be attempted');
+});
+
+test('a failed weekly rest-day claim releases the single-flight guard for retry', async () => {
+  let reads = 0;
+  const records = {
+    activities: [activity('event-1', '2026-12-04')],
+    restDays: [],
+  };
+  const serviceModule = compile('src/application/streaks.ts', {
+    '../domain/streaks': domain,
+    '../data/streakRepository': {
+      getStreakRecords: async () => records,
+      claimStreakRestDay: async () => 'claimed',
+    },
+  });
+  const service = serviceModule.createStreakService({
+    async getRecords() {
+      reads += 1;
+      if (reads === 1) throw new Error('temporary streak read failure');
+      return records;
+    },
+    async claimRestDay(input) {
+      records.restDays.push(restDay(input.localDate));
+      return 'claimed';
+    },
+  }, () => new Date('2026-12-06T10:00:00.000Z'), () => 'Asia/Kolkata');
+
+  await assert.rejects(service.claimWeeklyRestDay(), /temporary streak read failure/);
+  assert.deepEqual(await service.claimWeeklyRestDay(), { status: 'claimed' });
+  assert.equal(reads, 2);
+});
+
+test('Progress rest-day action guards rapid taps and suppresses state updates after unmount', () => {
+  const progress = readFileSync(new URL('../app/(tabs)/progress.tsx', import.meta.url), 'utf8');
+  assert.match(progress, /const restDayInFlightRef = useRef\(false\)/);
+  assert.match(progress, /if \(restDayInFlightRef\.current\) return/);
+  assert.match(progress, /restDayInFlightRef\.current = true/);
+  assert.match(progress, /restDayInFlightRef\.current = false/);
+  assert.match(progress, /mountedRef\.current = false/);
+  assert.match(progress, /if \(!mountedRef\.current\) return/);
+  assert.match(progress, /if \(mountedRef\.current\) setRestDayBusy\(false\)/);
+});
+
 test('streak schema, application boundary and learner UI are registered', () => {
   const database = readFileSync(new URL('../src/data/database.ts', import.meta.url), 'utf8');
   const attemptRepository = readFileSync(new URL('../src/data/lessonAttemptRepository.ts', import.meta.url), 'utf8');

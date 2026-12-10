@@ -41,25 +41,41 @@ export function createStreakService(
     });
   }
 
-  async function claimWeeklyRestDay(): Promise<
-    { status: 'claimed' } |
-    { status: 'unavailable' | 'already-used' | 'activity-exists' }
-  > {
-    const context = getContext();
-    const records = await repository.getRecords();
-    const summary = buildStreakSummary({
-      activities: records.activities,
-      restDays: records.restDays,
-      today: context.today,
+  type RestDayClaimResult =
+    | { status: 'claimed' }
+    | { status: 'unavailable' | 'already-used' | 'activity-exists' };
+
+  let claimInFlight: Promise<RestDayClaimResult> | null = null;
+
+  function claimWeeklyRestDay(): Promise<RestDayClaimResult> {
+    // Coalesce concurrent taps into one read/claim operation. The repository
+    // still enforces the weekly uniqueness rule transactionally.
+    if (claimInFlight) return claimInFlight;
+
+    let operation!: Promise<RestDayClaimResult>;
+    operation = (async () => {
+      const context = getContext();
+      const records = await repository.getRecords();
+      const summary = buildStreakSummary({
+        activities: records.activities,
+        restDays: records.restDays,
+        today: context.today,
+      });
+      if (!summary.recoveryDate) return { status: 'unavailable' };
+
+      const status = await repository.claimRestDay({
+        localDate: summary.recoveryDate,
+        isoWeek: getIsoWeekKey(summary.recoveryDate),
+        timeZone: context.timeZone,
+        claimedAt: context.now,
+      });
+      return { status };
+    })().finally(() => {
+      if (claimInFlight === operation) claimInFlight = null;
     });
-    if (!summary.recoveryDate) return { status: 'unavailable' };
-    const status = await repository.claimRestDay({
-      localDate: summary.recoveryDate,
-      isoWeek: getIsoWeekKey(summary.recoveryDate),
-      timeZone: context.timeZone,
-      claimedAt: context.now,
-    });
-    return { status };
+
+    claimInFlight = operation;
+    return operation;
   }
 
   return { getSnapshot, claimWeeklyRestDay };
