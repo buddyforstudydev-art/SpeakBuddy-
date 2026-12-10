@@ -143,3 +143,32 @@ test('Welcome, Privacy, Onboarding and Diagnostic safely preserve a valid intern
   assert.match(diagnostic, /normalizeLearnerReturnPath/);
   assert.match(diagnostic, /router\.replace\(next \?\? '\/\(tabs\)\/learn'\)/);
 });
+
+
+test('development first-launch preview is read-only and returns to the existing learner session', () => {
+  assert.match(me, /\{__DEV__ \? \(/);
+  assert.match(me, /Preview first-launch journey/);
+  assert.match(me, /router\.push\('\/welcome\?preview=1'\)/);
+
+  assert.match(welcome, /const previewMode = __DEV__ && params\.preview === '1'/);
+  assert.match(welcome, /router\.push\(privacyHref\)/);
+  assert.match(privacy, /const previewMode = __DEV__ && params\.preview === '1'/);
+  assert.match(privacy, /previewMode \? \{ preview: '1' \} : \{\}/);
+
+  assert.match(onboarding, /const previewMode = __DEV__ && params\.preview === '1'/);
+  assert.match(onboarding, /if \(!previewMode\) await saveOnboardingDraft\(draft\)/);
+  assert.match(onboarding, /\} else if \(previewMode\) \{/);
+  assert.match(onboarding, /params: \{ \Q\$\E\{\(next \? \{ next \} : \{\}\)\}, preview: '1' \}/);
+  assert.match(onboarding, /await completeOnboarding\(draft\)/);
+
+  assert.match(diagnostic, /const previewMode = __DEV__ && params\.preview === '1'/);
+  assert.match(diagnostic, /if \(!previewMode\) await deferDiagnostic\(\)/);
+  assert.match(diagnostic, /router\.replace\(next \?\? '\/\(tabs\)\/learn'\)/);
+  assert.match(diagnostic, /does not change the saved diagnostic state/);
+
+  assert.match(rootLayout, /developmentPreview &&/);
+  assert.match(rootLayout, /profile &&/);
+  assert.match(rootLayout, /sessionActive/);
+  assert.match(rootLayout, /pathname === '\/onboarding' \|\| pathname === '\/diagnostic'/);
+  assert.match(rootLayout, /__DEV__ &&/);
+});

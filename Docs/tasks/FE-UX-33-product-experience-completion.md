@@ -16,11 +16,12 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 
 ### FE-UX-33A — First-launch journey and safe preview access
 
-- [ ] [IN PROGRESS] Provide a development-only entry from Me to inspect the actual Welcome → Privacy → five-question Onboarding → Diagnostic journey even when a completed local profile exists.
-- [ ] [NOT STARTED] Ensure preview navigation never overwrites, resets or deletes the saved learner profile, local session, lesson history, streaks or reminders.
-- [ ] [NOT STARTED] Preserve the normal production route guards and normal first-launch behavior.
-- [ ] [NOT STARTED] Add focused route/onboarding regression tests for preview mode and data isolation.
-- [ ] [NOT STARTED] Verify the preview can return to the existing learner session without changing local data.
+- [x] [IMPLEMENTED] Provide a development-only entry from Me to inspect Welcome → Privacy → five-question Onboarding → Diagnostic even when a completed local profile exists.
+- [x] [IMPLEMENTED] Preview onboarding does not save draft answers or complete/replace the existing learner profile; preview diagnostic does not defer or change saved diagnostic state.
+- [x] [IMPLEMENTED] Normal production route guards remain unchanged; preview access is development-only and requires an existing active local learner session.
+- [x] [TEST ADDED] Add focused route/onboarding regression assertions for preview mode and data-isolation guards.
+- [x] [IMPLEMENTED] Preview diagnostic returns to the existing learner space (or a validated internal return route) without changing local learner data.
+- [ ] [DEVICE CHECK PENDING] Confirm the above on a physical Android device using the runbook; CI source checks do not replace device verification.
 
 ### FE-UX-33B — Learn dashboard and learning-path experience
 
@@ -68,7 +69,7 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 - [SOURCE] Active code branch: `feat/android-frontend-foundation`.
 - [SOURCE] Latest branch head at task creation: `efadb7a609e7172ae04c8e6f3b93908365b3af45`.
 - [SOURCE] Existing frontend already contains Welcome, Privacy, five-question Onboarding, Diagnostic briefing, five tabs, Language Worlds, lesson player, Words, Practice, Progress, Me, Settings and Pack Manager routes.
-- [OPEN] A completed saved local profile can bypass the first-launch screens; current developer tools do not provide a safe non-destructive first-launch preview.
+- [CLOSED IN SOURCE] A development-only first-launch preview is available from Me. It uses temporary onboarding state and bypasses persistence/defer writes; root route access requires an existing active local learner profile. Physical-device confirmation remains open.
 - [OPEN] Production diagnostic, approved curriculum/content, adaptive plan generation, Core-3000 review integration, production speech/AI and pack installation remain gated in the backend/content handoff.
 
 ## Change log
@@ -76,3 +77,4 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 | Date | Change |
 |---|---|
 | 9 December 2026 | Created workstream after product-owner request to complete the experience across all learner tabs. FE-UX-33A selected first. |
+| 10 December 2026 | Closed FE-UX-33A at source scope: Me development entry, temporary onboarding preview state, no draft/profile/diagnostic writes, active-session route guard and return to existing Learn session. Added focused source-contract regression coverage. Physical-device verification remains pending. |
