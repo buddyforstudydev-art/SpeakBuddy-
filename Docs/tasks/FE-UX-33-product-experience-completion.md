@@ -32,31 +32,33 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 ### FE-UX-33C — Practice tab and speaking routes
 
 - [x] [ROUTE CONTRACTS ADDED] Practice hub exposes Free Talk, Role-play, Grammar, Listening, Pronunciation, Debate and Group Discussion at their intended routes.
-- [ ] [IN PROGRESS] Verify every Practice card opens its intended route and every route has a useful next/back path; route-return regression assertions added for all route families.
-- [ ] [NOT STARTED] Keep Free Talk and Role-play scripted previews clearly separated from live AI/audio capability.
-- [ ] [NOT STARTED] Keep Listening, Pronunciation, Debate and Group Discussion unavailable/Phase 2 states accurate until dependencies are approved and implemented.
+- [x] [SOURCE/ROUTE CONTRACTS TESTED] Verify Practice card destinations and route recovery paths for Free Talk, Role-play, Grammar, Listening, Pronunciation, Debate and Group Discussion.
+- [x] [PREVIEW BOUNDARIES TESTED] Keep Free Talk and Role-play scripted previews clearly separated from live AI/audio capability.
+- [x] [AVAILABILITY STATES TESTED] Keep Listening, Pronunciation, Debate and Group Discussion in truthful preview/Phase 2 states until dependencies are approved and implemented.
+- [ ] [DEVICE CHECK PENDING] Confirm every Practice route and recovery path on a physical Android device; verify touch, keyboard and screen-reader usability.
 
 ### FE-UX-33D — Words and contextual grammar
 
 - [x] [TESTED] Verify vocabulary search, combined part-of-speech/topic filters, word detail, mission-linked word routes and sample review navigation through focused source-contract assertions.
 - [x] [PRESERVED] Sample vocabulary and the temporary review queue remain separate from the approved Core-3000 catalogue, retained-word evidence and persistent spaced repetition.
 - [x] [IMPLEMENTED] Connect the first Language World mission as a navigable learning loop: Words → Grammar in Use → Natural phrases → Guided sentence practice → Speaking brief → Retrieval, with routes back to the mission and truthful preview boundaries.
-- [ ] [IN PROGRESS] Verify the connected mission loop on a physical Android device and confirm all controls remain usable with keyboard and screen reader.
+- [ ] [DEVICE CHECK PENDING] Verify the connected mission loop on a physical Android device and confirm all controls remain usable with keyboard and screen reader.
 
 ### FE-UX-33E — Progress and learner profile
 
-- [ ] [IN PROGRESS] Complete physical-device verification of verified activity, sample history, skill details, weekly review and empty/error recovery paths.
+- [ ] [DEVICE CHECK PENDING] Complete physical-device verification of verified activity, sample history, skill details, weekly review and empty/error recovery paths.
 - [x] [SOURCE CONTRACTS ADDED] Cover Progress evidence/sample separation, skill-detail evidence requirements, Weekly Review loading/error/empty states, retry, temporary focus selection and return navigation.
 - [x] [ROUTE CONTRACTS ADDED] Me exposes profile view/edit, progress, reminders, review, packs, privacy/data and settings quick links; all feature routes have directory coverage.
-- [ ] [IN PROGRESS] Complete route-by-route verification for settings, reminders, privacy/data and Pack Manager; preserve empty/error recovery.
+- [ ] [SOURCE/ROUTE REVIEW PENDING] Complete route-by-route review for settings, reminders, privacy/data and Pack Manager; automated route-directory coverage exists, but device interaction is not yet accepted.
 - [x] [PRESERVED] Do not manufacture scores, CEFR placement, learning minutes, vocabulary coverage, mastery or AI feedback.
 
 ### FE-UX-33F — Cross-tab quality and release evidence
 
-- [ ] [NOT STARTED] Run TypeScript, ESLint, focused feature contracts and backend regression tests.
-- [ ] [NOT STARTED] Run browser route/viewport/accessibility checks and Android foundation/APK workflow on the exact source revision.
-- [ ] [NOT STARTED] Record physical-device checks separately; CI/browser success is not device acceptance.
-- [ ] [NOT STARTED] Update implementation status, frontend matrix, changelog, documentation index and AI handoff with verified evidence.
+- [x] [SOURCE CONTRACTS PASSED] Focused Practice, vocabulary, learner-evidence, profile/settings and Weekly Review contracts passed in the Android foundation workflow.
+- [x] [BROWSER CHECKS PASSED] Browser route/viewport/accessibility smoke workflow completed successfully for the current UI source baseline.
+- [ ] [ANDROID PACKAGE PENDING] Android foundation workflow passed 77/82 steps at the latest check; Gradle debug APK assembly and artifact upload have not yet been confirmed.
+- [ ] [DEVICE ACCEPTANCE PENDING] Record physical-device checks separately; CI/browser success is not device acceptance.
+- [ ] [DOCS CLOSEOUT PENDING] Synchronize implementation status, frontend completion matrix, changelog, documentation index and AI handoff after Android workflow conclusion.
 
 ## Acceptance criteria
 
@@ -87,3 +89,4 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 | 10 December 2026 | Connected the first Language World mission into an explicit Words → Grammar → Phrases → Guided Practice → Speaking → Retrieval navigation loop. Added UI contract assertions for each transition; all interactions remain temporary previews and do not create progress or mastery records. |
 | 10 December 2026 | Added explicit regression coverage for vocabulary search, both composable filter dimensions, accessible radio state, empty-result reset, word detail, mission-linked grammar and sample review routing. Closed FE-UX-33D at source/test scope; physical-device verification remains pending. |
 | 10 December 2026 | Added Weekly Review source-contract coverage for loading, error/retry, no-approved-evidence, preview separation, accessible temporary focus selection and route recovery. FE-UX-33E source verification expanded; physical-device checks remain open. |
+| 10 December 2026 | Closed FE-UX-33C at source/route-contract scope: Practice destinations, route recovery and preview/Phase 2 boundaries are covered by regression tests. Physical Android interaction and accessibility checks remain pending. Updated FE-UX-33F to distinguish passed browser/source checks from pending APK packaging and device acceptance. |
