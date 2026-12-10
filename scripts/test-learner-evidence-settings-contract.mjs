@@ -15,6 +15,8 @@ const me = read('../app/(tabs)/me.tsx');
 const profile = read('../app/profile.tsx');
 const settingsHome = read('../app/settings/index.tsx');
 const settingsSection = read('../app/settings/[section].tsx');
+const reminders = read('../app/reminders.tsx');
+const packs = read('../app/packs/index.tsx');
 
 test('Words screen uses the sample vocabulary facade and labels the catalogue boundary', () => {
   assert.match(words, /searchVocabularyPreview/);
@@ -181,4 +183,32 @@ test('Me quick links expose profile editing, progress, reminders, review, packs,
   assert.match(me, /router\.push\('\/profile\/edit'\)/);
   assert.match(me, /Sign out on this device/);
   assert.match(me, /Your profile, preferences and device-local learning settings/);
+});
+
+
+test('Settings, reminders and Pack Manager expose complete navigation and truthful device capability states', () => {
+  const groups = settingsHome.match(/const groups = \[([\s\S]*?)\] as const;/);
+  assert.ok(groups, 'Settings must declare its navigable groups');
+  for (const id of ['appearance', 'learning', 'audio', 'accessibility', 'privacy', 'storage', 'about']) {
+    assert.ok(groups[1].includes("id: '" + id + "'"), 'missing Settings group: ' + id);
+    assert.ok(settingsSection.includes("section === '" + id + "'"), 'missing Settings section renderer: ' + id);
+  }
+  assert.match(settingsHome, /router\.push/);
+  assert.match(settingsSection, /accessibilityLabel="Go back to Settings"/);
+  assert.match(settingsSection, /Return to Settings/);
+  assert.match(settingsSection, /router\.push\('\/reminders'\)/);
+  assert.match(settingsSection, /router\.push\('\/packs'\)/);
+
+  assert.match(reminders, /getLocalReminderSnapshot/);
+  assert.match(reminders, /enableDailyReminder\(\)/);
+  assert.match(reminders, /disableDailyReminder\(\)/);
+  assert.match(reminders, /accessibilityRole="switch"/);
+  assert.match(reminders, /permission/);
+  assert.match(reminders, /Back to Settings/);
+
+  assert.match(packs, /getPackAvailability/);
+  assert.match(packs, /Search packs/);
+  assert.match(packs, /VISUAL DEMO ONLY/);
+  assert.match(packs, /NO FILES OR NETWORK/);
+  assert.match(packs, /Return to Settings/);
 });
