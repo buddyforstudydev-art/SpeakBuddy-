@@ -7,6 +7,8 @@ import {
 import { isAssetIntegritySupported } from '../modules/speakbuddy-asset-integrity';
 import { downloadModelPackResumable, isModelDownloaderSupported } from '../modules/speakbuddy-model-downloader';
 
+import { isExpectedModelPackFileUri } from './asset-install-record-validation.mjs';
+
 import {
   createInstallRecord,
   deleteInstallRecord,
@@ -302,16 +304,17 @@ export async function removeInstalledModelPack(
   const record = await getInstallRecord(packId, modelVersion);
   if (!record) return;
 
-  const finalFile = new File(record.fileUri);
-  const directory = finalFile.parentDirectory;
   const modelRoot = new Directory(Paths.document, MODEL_DIRECTORY);
-  const allowedPrefix = modelRoot.uri.replace(/\/+$/, '') + '/';
-
-  if (!record.fileUri.startsWith(allowedPrefix)) {
-    throw new Error('The registry file path is outside the Runtime Lab model directory.');
+  const modelDirectory = new Directory(modelRoot, packId);
+  if (!isExpectedModelPackFileUri(record.fileUri, modelRoot.uri, packId, record.fileName)) {
+    throw new Error('The registry file path is outside the expected Runtime Lab model-pack directory.');
   }
 
-  const partialFile = new File(directory, finalFile.name + '.part');
+  const finalFile = new File(modelDirectory, record.fileName);
+  if (finalFile.uri !== record.fileUri) {
+    throw new Error('The registry file URI does not match the expected model filename.');
+  }
+  const partialFile = new File(modelDirectory, record.fileName + '.part');
 
   if (record.state !== 'removing') {
     await transitionInstallRecord(packId, modelVersion, 'removing');

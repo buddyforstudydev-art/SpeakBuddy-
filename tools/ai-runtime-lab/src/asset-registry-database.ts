@@ -1,4 +1,5 @@
 import * as SQLite from 'expo-sqlite';
+import { Directory, Paths } from 'expo-file-system';
 
 import {
   assertAssetInstallTransition,
@@ -9,6 +10,10 @@ import {
   type MeasuredAsset,
 } from './asset-registry.mjs';
 import { requireInstallableModelPack } from './model-pack-readiness.mjs';
+import {
+  assertValidAssetInstallRow,
+  isExpectedModelPackFileUri,
+} from './asset-install-record-validation.mjs';
 import {
   isAssetIntegritySupported,
   measureAppPrivateFile,
@@ -51,7 +56,16 @@ export type AssetInstallRecord = {
 
 let databasePromise: Promise<SQLite.SQLiteDatabase> | null = null;
 
+function assertInstallRow(row: AssetInstallRow): void {
+  assertValidAssetInstallRow(row);
+  const modelDirectoryUri = new Directory(Paths.document, 'model-packs').uri;
+  if (!isExpectedModelPackFileUri(row.file_uri, modelDirectoryUri, row.pack_id, row.file_name)) {
+    throw new Error('The local model asset registry contains an unsafe file location.');
+  }
+}
+
 function mapInstallRow(row: AssetInstallRow): AssetInstallRecord {
+  assertInstallRow(row);
   return {
     packId: row.pack_id,
     modelVersion: row.model_version,
@@ -173,6 +187,7 @@ async function markInstallFailed(
     if (!row) {
       throw new Error('Install record not found: ' + packId + ' ' + modelVersion);
     }
+    assertInstallRow(row);
 
     if (row.state !== 'failed') {
       assertAssetInstallTransition(row.state, 'failed');
@@ -209,18 +224,15 @@ export function getConfiguredModelPack(packId: string) {
   };
 }
 
-function assertAppPrivateFileUri(fileUri: string): void {
-  if (typeof fileUri !== 'string' || !/^file:\/\//.test(fileUri)) {
-    throw new TypeError('Install destination must be an app-private file:// URI.');
-  }
-}
-
 export async function createInstallRecord(
   packId: string,
   fileUri: string,
 ): Promise<AssetInstallRecord> {
-  assertAppPrivateFileUri(fileUri);
   const configured = getConfiguredModelPack(packId);
+  const modelDirectoryUri = new Directory(Paths.document, 'model-packs').uri;
+  if (!isExpectedModelPackFileUri(fileUri, modelDirectoryUri, packId, configured.fileName)) {
+    throw new TypeError('Install destination must be the expected file inside its app-private model-pack directory.');
+  }
   const now = Date.now();
   const db = await getDatabase();
 
@@ -231,6 +243,7 @@ export async function createInstallRecord(
       configured.modelVersion,
     );
     if (existing) {
+      assertInstallRow(existing);
       throw new Error(
         'An install record already exists for ' + packId +
         ' version ' + configured.modelVersion + '.',
@@ -307,6 +320,7 @@ export async function transitionInstallRecord(
     if (!row) {
       throw new Error('Install record not found: ' + packId + ' ' + modelVersion);
     }
+    assertInstallRow(row);
 
     assertAssetInstallTransition(row.state, nextState);
 
@@ -393,6 +407,7 @@ export async function verifyInstallRecord(
       modelVersion,
     );
     if (!row) throw new Error('Install record disappeared during verification.');
+    assertInstallRow(row);
 
     assertAssetInstallTransition(row.state, 'verified');
     const finalCheck = verifyAssetIntegrity(toIntegrityRecord(row), measured);
@@ -491,6 +506,9 @@ export async function deleteInstallRecord(
       modelVersion,
     );
     if (!row) return;
+    if (!['planned', 'downloading', 'downloaded-unverified', 'verified', 'failed', 'removing'].includes(row.state)) {
+      throw new Error('The local model asset registry contains an invalid install state.');
+    }
     if (row.state !== 'removing') {
       throw new Error('An install record must enter removing state before it can be deleted.');
     }
