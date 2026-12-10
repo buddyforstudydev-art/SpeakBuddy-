@@ -12,6 +12,7 @@ import {
   stopSpeechDiagnosticsCapture,
 } from '@/application/speechCaptureDiagnostics';
 import type { PcmCaptureDiagnostics } from '../../modules/speakbuddy-audio/types';
+import { getSpeechCaptureErrorMessage, normalizeSpeechCaptureError } from '@/application/speechCaptureDiagnostics';
 
 export default function SpeechCaptureCheckScreen() {
   const { colors } = useSpeakBuddyTheme();
@@ -68,7 +69,8 @@ export default function SpeechCaptureCheckScreen() {
       if (mountedRef.current) setResult(captureResult);
     } catch (caught) {
       if (mountedRef.current) {
-        setError(caught instanceof Error ? caught.message : 'The native microphone check failed.');
+        const safeError = normalizeSpeechCaptureError(caught, 'speech-capture-check');
+        setError(getSpeechCaptureErrorMessage(safeError));
       }
     } finally {
       if (mountedRef.current) {

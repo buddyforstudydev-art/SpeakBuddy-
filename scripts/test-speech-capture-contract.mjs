@@ -17,11 +17,14 @@ runInNewContext(compiled.outputText, {
       return { capturePcmDiagnostics: async () => validResult(), stopPcmCapture: () => true };
     }
     if (specifier === '../../modules/speakbuddy-audio/types') return {};
+    if (specifier === '../domain/applicationError') return {
+      createApplicationError: (descriptor) => ({ retryable: descriptor.retryable ?? descriptor.recoverability === 'retry', ...descriptor }),
+    };
     throw new Error('Unexpected import: ' + specifier);
   },
-  Object, Array, Number, Math, TypeError, RangeError,
+  Object, Array, Number, Math, TypeError, RangeError, Error,
 });
-const { validatePcmCaptureDiagnostics, captureSpeechDiagnostics } = module.exports;
+const { validatePcmCaptureDiagnostics, captureSpeechDiagnostics, normalizeSpeechCaptureError, getSpeechCaptureErrorMessage } = module.exports;
 
 function validResult(overrides = {}) {
   return {
@@ -72,4 +75,24 @@ test('rejects unsafe privacy flags, invalid measurements and unknown stop reason
 test('application capture service validates the native response', async () => {
   const result = await captureSpeechDiagnostics();
   assert.equal(result.requestedDurationMs, 4800);
+});
+
+test('permission failures become actionable safe application errors without raw native messages', () => {
+  const error = normalizeSpeechCaptureError(new Error('SecurityException: microphone permission denied'), 'speech-test-1');
+  assert.equal(error.code, 'AUDIO_PERMISSION_DENIED');
+  assert.equal(error.recoverability, 'user_action');
+  assert.equal(getSpeechCaptureErrorMessage(error).includes('SecurityException'), false);
+});
+
+test('unexpected native failures are normalized to retryable safe errors', () => {
+  const error = normalizeSpeechCaptureError(new Error('private native stack and device detail'), 'speech-test-2');
+  assert.equal(error.code, 'AUDIO_CAPTURE_FAILED');
+  assert.equal(error.retryable, true);
+  assert.equal(getSpeechCaptureErrorMessage(error).includes('private native'), false);
+});
+
+test('invalid duration is reported as a non-retryable user-action validation error', () => {
+  const error = normalizeSpeechCaptureError(new RangeError('internal detail'), 'speech-test-3');
+  assert.equal(error.code, 'VALIDATION_FAILED');
+  assert.equal(error.recoverability, 'user_action');
 });

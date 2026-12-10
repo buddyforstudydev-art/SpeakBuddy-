@@ -1,5 +1,6 @@
 import { capturePcmDiagnostics as captureNativePcmDiagnostics, stopPcmCapture } from '../../modules/speakbuddy-audio';
 import type { PcmCaptureDiagnostics } from '../../modules/speakbuddy-audio/types';
+import { createApplicationError, type ApplicationError } from '../domain/applicationError';
 
 const FRAME_DURATION_MS = 30;
 const SAMPLE_RATE_HZ = 16_000;
@@ -76,4 +77,35 @@ export async function captureSpeechDiagnostics(
 
 export function stopSpeechDiagnosticsCapture(reason: 'user' | 'screen_unmounted' = 'user'): boolean {
   return stopPcmCapture(reason);
+}
+
+export function normalizeSpeechCaptureError(error: unknown, correlationId: string): ApplicationError {
+  if (error instanceof RangeError) {
+    return createApplicationError({
+      code: 'VALIDATION_FAILED', category: 'validation', recoverability: 'user_action',
+      correlationId, safeMessageKey: 'speech.capture.invalidDuration', context: { feature: 'speech' },
+    });
+  }
+  const message = error instanceof Error ? error.message.toLowerCase() : '';
+  if (message.includes('permission') || message.includes('securityexception')) {
+    return createApplicationError({
+      code: 'AUDIO_PERMISSION_DENIED', category: 'permission', recoverability: 'user_action',
+      correlationId, safeMessageKey: 'speech.capture.permissionDenied', context: { feature: 'speech' },
+    });
+  }
+  return createApplicationError({
+    code: 'AUDIO_CAPTURE_FAILED', category: 'lifecycle', recoverability: 'retry', retryable: true,
+    correlationId, safeMessageKey: 'speech.capture.failed', context: { feature: 'speech' },
+  });
+}
+
+export function getSpeechCaptureErrorMessage(error: ApplicationError): string {
+  switch (error.safeMessageKey) {
+    case 'speech.capture.invalidDuration':
+      return 'The requested capture duration is not supported.';
+    case 'speech.capture.permissionDenied':
+      return 'Microphone permission is unavailable. Check Android app permissions and try again.';
+    default:
+      return 'The microphone check could not be completed. Try again.';
+  }
 }
