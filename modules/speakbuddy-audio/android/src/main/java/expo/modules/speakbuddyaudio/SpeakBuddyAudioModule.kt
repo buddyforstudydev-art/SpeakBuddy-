@@ -199,7 +199,7 @@ class SpeakBuddyAudioModule : Module() {
 
     // AudioRecord.read(READ_BLOCKING) may otherwise remain blocked after the
     // cancellation flag changes. Stopping the recorder interrupts the read so
-    // the capture coroutine can reach its cleanup/release path promptly.
+    // the capture operation can reach its cleanup/release path promptly.
     try {
       session.recorder.stop()
     } catch (_: IllegalStateException) {
