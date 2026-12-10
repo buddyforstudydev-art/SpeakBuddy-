@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Alert, BackHandler, Platform, StyleSheet, View } from 'react-native';
+import { Alert, AppState, BackHandler, Platform, StyleSheet, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -16,7 +16,7 @@ import {
   checkSampleSentenceAnswer,
   type DemoActivity,
 } from '@/application/learningPreview';
-import { openLessonPreviewAttempt, completeLessonPreviewActivity, skipLessonPreviewActivity, getSkippedRequiredActivityCount, abandonLessonPreviewAttempt } from '@/application/lessonAttempt';
+import { openLessonPreviewAttempt, completeLessonPreviewActivity, skipLessonPreviewActivity, getSkippedRequiredActivityCount, abandonLessonPreviewAttempt, interruptLessonPreviewAttempt } from '@/application/lessonAttempt';
 import {
   advanceLessonPreviewActivity,
   canSubmitLessonPreviewActivity,
@@ -62,6 +62,10 @@ export default function LessonPlayerScreen() {
   const actionLocked = useRef(false);
   const mountedRef = useRef(false);
   const lessonGenerationRef = useRef(0);
+  const backgroundInterruptionRef = useRef(false);
+  const resumeInFlightRef = useRef(false);
+  const [backgroundInterrupted, setBackgroundInterrupted] = useState(false);
+  const [resumeBusy, setResumeBusy] = useState(false);
 
   function isCurrentGeneration(generation: number): boolean {
     return mountedRef.current && lessonGenerationRef.current === generation;
@@ -85,6 +89,9 @@ export default function LessonPlayerScreen() {
     setPersistenceError(false);
     setIsPaused(false);
     setExitConfirmation(false);
+    setBackgroundInterrupted(false);
+    backgroundInterruptionRef.current = false;
+    resumeInFlightRef.current = false;
     setShowHint(false);
     setShowExampleResponse(false);
     setReviewingActivityIndex(null);
@@ -133,6 +140,46 @@ export default function LessonPlayerScreen() {
       actionLocked.current = false;
     };
   }, [lessonKey, lessonActivityCount, loadAttempt]);
+
+
+  useEffect(() => {
+    if (
+      !attemptId ||
+      loadingAttempt ||
+      session?.status !== 'active'
+    ) {
+      return undefined;
+    }
+
+    const generation = lessonGenerationRef.current;
+    let lastAppState = AppState.currentState;
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      const enteredBackground = nextAppState === 'background' && lastAppState !== 'background';
+      lastAppState = nextAppState;
+      if (!enteredBackground || backgroundInterruptionRef.current || actionLocked.current) return;
+
+      // Set the ref synchronously so repeated background notifications cannot
+      // enqueue duplicate interruption events before SQLite responds.
+      backgroundInterruptionRef.current = true;
+      void interruptLessonPreviewAttempt(attemptId)
+        .then((interruptedAttempt) => {
+          if (!isCurrentGeneration(generation)) return;
+          if (interruptedAttempt?.status === 'interrupted') {
+            setBackgroundInterrupted(true);
+            setIsPaused(true);
+          } else {
+            backgroundInterruptionRef.current = false;
+          }
+        })
+        .catch(() => {
+          if (!isCurrentGeneration(generation)) return;
+          backgroundInterruptionRef.current = false;
+          setPersistenceError(true);
+        });
+    });
+
+    return () => subscription.remove();
+  }, [attemptId, lessonKey, loadingAttempt, session?.status]);
 
   useEffect(() => {
     if (
@@ -232,6 +279,54 @@ export default function LessonPlayerScreen() {
     );
   }
 
+
+  function resumePreview() {
+    if (resumeInFlightRef.current) return;
+    if (!backgroundInterrupted) {
+      setIsPaused(false);
+      return;
+    }
+    if (!attemptId) {
+      setPersistenceError(true);
+      return;
+    }
+
+    resumeInFlightRef.current = true;
+    const generation = lessonGenerationRef.current;
+    setResumeBusy(true);
+    void openLessonPreviewAttempt(activeLesson.id, activeLesson.activities.map((item) => item.id))
+      .then((attempt) => {
+        if (!isCurrentGeneration(generation)) return;
+        if (attempt.status === 'completed') {
+          router.replace(`/lesson/summary/${activeLesson.id}?attemptId=${attempt.attemptId}`);
+          return;
+        }
+        const restoredIndex = attempt.activities.findIndex(
+          (item) => item.activityId === attempt.currentActivityId,
+        );
+        setAttemptId(attempt.attemptId);
+        setSession(createActiveLessonSession(
+          activeLesson.id,
+          activeLesson.activities.length,
+          Math.max(0, restoredIndex),
+        ));
+        backgroundInterruptionRef.current = false;
+        setBackgroundInterrupted(false);
+        setPersistenceError(false);
+        setIsPaused(false);
+        setShowHint(false);
+        setShowExampleResponse(false);
+        setReviewingActivityIndex(null);
+      })
+      .catch(() => {
+        if (isCurrentGeneration(generation)) setPersistenceError(true);
+      })
+      .finally(() => {
+        resumeInFlightRef.current = false;
+        if (isCurrentGeneration(generation)) setResumeBusy(false);
+      });
+  }
+
   if (loadingAttempt) {
     return (
       <Screen>
@@ -323,7 +418,7 @@ export default function LessonPlayerScreen() {
           </View>
         ) : (
           <View style={styles.pauseActions}>
-            <PrimaryButton size="large" label="Resume preview" onPress={() => setIsPaused(false)} />
+            <PrimaryButton size="large" label="Resume preview" onPress={resumePreview} loading={resumeBusy} />
             <PrimaryButton size="large" variant="secondary" label="Exit preview" onPress={() => setExitConfirmation(true)} />
           </View>
         )}

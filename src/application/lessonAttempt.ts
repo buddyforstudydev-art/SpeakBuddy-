@@ -287,6 +287,44 @@ export async function getLessonPreviewHistory(limit = 8): Promise<readonly Lesso
   return history;
 }
 
+
+const interruptionOperations = new Map<string, Promise<LessonAttemptSnapshot | null>>();
+
+/**
+ * Marks a live sample attempt as interrupted when the app is backgrounded.
+ * This stores only a lifecycle event; the active activity position remains
+ * unchanged and temporary learner responses are not persisted.
+ */
+export function interruptLessonPreviewAttempt(
+  attemptId: string,
+): Promise<LessonAttemptSnapshot | null> {
+  const existing = interruptionOperations.get(attemptId);
+  if (existing) return existing;
+
+  let operation!: Promise<LessonAttemptSnapshot | null>;
+  operation = (async () => {
+    const current = await loadLessonAttemptRecord(attemptId);
+    if (!current || current.lessonVersion !== PREVIEW_LESSON_VERSION) {
+      throw new Error('The sample lesson attempt could not be found.');
+    }
+    if (current.status === 'interrupted') return current;
+    if (current.status !== 'in_progress') return null;
+
+    return applyEvent(attemptId, {
+      type: 'attempt_interrupted',
+      eventId: createEventId(attemptId, 'interrupted'),
+      occurredAt: timestamp(),
+    });
+  })().finally(() => {
+    if (interruptionOperations.get(attemptId) === operation) {
+      interruptionOperations.delete(attemptId);
+    }
+  });
+
+  interruptionOperations.set(attemptId, operation);
+  return operation;
+}
+
 /**
  * Ends a sample-preview attempt at the learner's explicit request.
  * This is a lifecycle state change, not a deletion operation. The attempt

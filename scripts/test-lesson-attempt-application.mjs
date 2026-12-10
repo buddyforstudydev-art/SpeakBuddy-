@@ -88,6 +88,77 @@ test('lesson player scopes async load and action callbacks to the mounted lesson
   assert.match(player, /lessonGenerationRef\.current \+= 1/);
 });
 
+
+test('background interruption preserves the active activity and resumes the same attempt', async () => {
+  const { service, attempts } = setup();
+  const activityIds = ['repeat-hello', 'read-intro', 'complete-name'];
+  const started = await service.openLessonPreviewAttempt('intro-basics', activityIds);
+  const interrupted = await service.interruptLessonPreviewAttempt(started.attemptId);
+  assert.equal(interrupted.status, 'interrupted');
+  assert.equal(interrupted.currentActivityId, 'repeat-hello');
+  assert.equal(interrupted.activities[0].status, 'in_progress');
+  assert.equal(interrupted.activities[1].status, 'not_started');
+
+  const resumed = await service.openLessonPreviewAttempt('intro-basics', activityIds);
+  assert.equal(resumed.attemptId, started.attemptId);
+  assert.equal(resumed.status, 'in_progress');
+  assert.equal(resumed.currentActivityId, 'repeat-hello');
+  assert.equal(attempts.size, 1);
+});
+
+test('concurrent background interruption requests share one persisted event', async () => {
+  const { service, attempts, repository } = setup();
+  const started = await service.openLessonPreviewAttempt('intro-basics', ['repeat-hello', 'read-intro']);
+  const originalLoad = repository.loadLessonAttemptRecord;
+  let releaseLoad;
+  let loadStarted;
+  const startedLoading = new Promise((resolve) => { loadStarted = resolve; });
+  const loadGate = new Promise((resolve) => { releaseLoad = resolve; });
+  let loads = 0;
+  repository.loadLessonAttemptRecord = async (attemptId) => {
+    loads += 1;
+    loadStarted();
+    await loadGate;
+    return originalLoad(attemptId);
+  };
+
+  const first = service.interruptLessonPreviewAttempt(started.attemptId);
+  await startedLoading;
+  const second = service.interruptLessonPreviewAttempt(started.attemptId);
+  assert.equal(first, second, 'simultaneous lifecycle requests should share one promise');
+  assert.equal(loads, 1);
+  releaseLoad();
+
+  const [one, two] = await Promise.all([first, second]);
+  assert.equal(one.status, 'interrupted');
+  assert.equal(two.status, 'interrupted');
+  assert.equal(attempts.get(started.attemptId).eventReceipts.length, 2,
+    'the interruption should add exactly one event after the initial activity-start event');
+});
+
+test('completed and abandoned attempts are not changed by background interruption', async () => {
+  const { service } = setup();
+  const completed = await service.openLessonPreviewAttempt('intro-basics', ['repeat-hello']);
+  await service.completeLessonPreviewActivity(completed.attemptId, 'repeat-hello', null);
+  assert.equal(await service.interruptLessonPreviewAttempt(completed.attemptId), null);
+
+  const abandoned = await service.openLessonPreviewAttempt('intro-basics', ['repeat-hello', 'read-intro']);
+  await service.abandonLessonPreviewAttempt(abandoned.attemptId);
+  assert.equal(await service.interruptLessonPreviewAttempt(abandoned.attemptId), null);
+});
+
+test('lesson player persists background interruption and resumes from the saved activity', () => {
+  const player = readFileSync(new URL('../app/lesson/player/[lessonId].tsx', import.meta.url), 'utf8');
+  assert.match(player, /AppState\.addEventListener\('change'/);
+  assert.match(player, /nextAppState === 'background'/);
+  assert.match(player, /interruptLessonPreviewAttempt\(attemptId\)/);
+  assert.match(player, /setBackgroundInterrupted\(true\)/);
+  assert.match(player, /function resumePreview\(\)/);
+  assert.match(player, /openLessonPreviewAttempt\(activeLesson\.id/);
+  assert.match(player, /onPress=\{resumePreview\}/);
+  assert.match(player, /loading=\{resumeBusy\}/);
+});
+
 test('opens a new preview attempt and starts its first activity', async () => {
   const { service, attempts } = setup();
   const snapshot = await service.openLessonPreviewAttempt('intro-basics', ['greeting', 'intro']);
