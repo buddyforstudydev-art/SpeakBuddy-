@@ -92,6 +92,7 @@ export default function LessonPlayerScreen() {
     setBackgroundInterrupted(false);
     backgroundInterruptionRef.current = false;
     resumeInFlightRef.current = false;
+    setResumeBusy(false);
     setShowHint(false);
     setShowExampleResponse(false);
     setReviewingActivityIndex(null);
@@ -398,8 +399,17 @@ export default function LessonPlayerScreen() {
           title={exitConfirmation ? 'Leave this sample lesson?' : 'Preview paused'}
           description={exitConfirmation
             ? 'Your current activity position is saved on this device. Your typed response and selected answer are not saved.'
-            : 'Take a break. Your current activity position is saved on this device. Your response remains temporary.'}
+            : backgroundInterrupted
+              ? 'SpeakBuddy saved this lesson as interrupted. Resume to continue from this activity; your typed response remains temporary.'
+              : 'Take a break. Your current activity position is saved on this device. Your response remains temporary.'}
         />
+        {persistenceError ? (
+          <StatePanel
+            state="error"
+            title="Your lesson could not be resumed"
+            description="Your saved activity position has not been changed. Retry to restore the interrupted lesson."
+          />
+        ) : null}
         <GlassCard variant="raised" style={styles.pauseCard}>
           <View style={[styles.pauseIcon, { backgroundColor: colors.glassStrong }]}>
             <Ionicons name={exitConfirmation ? 'exit-outline' : 'pause-circle-outline'} size={26} color={colors.gold} />

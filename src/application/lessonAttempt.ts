@@ -312,7 +312,7 @@ export function interruptLessonPreviewAttempt(
 
     return applyEvent(attemptId, {
       type: 'attempt_interrupted',
-      eventId: createEventId(attemptId, 'interrupted'),
+      eventId: createEventId(attemptId, 'interrupted-' + Math.random().toString(36).slice(2, 10)),
       occurredAt: timestamp(),
     });
   })().finally(() => {
