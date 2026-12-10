@@ -1,9 +1,20 @@
 # SpeakBuddy Implementation Status
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
 Current scope: Milestones 0–3 and Android speech input feasibility spike.
+
+## Current continuation — FE-UX-33 — 10 December 2026
+
+- Active frontend branch: feat/android-frontend-foundation. Latest app/test source checkpoint: f41590802418a0b58022e5dbd5864af104b3faaa.
+- FE-UX-33A–33D are complete at source/automated-test scope; each still has physical-device acceptance items where called out in the branch checklist.
+- FE-UX-33E Settings, Reminders, Privacy & Data and Pack Manager route review is TESTED at source/CI scope. Android learner-evidence/settings contract tests passed in workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330.
+- Backend regression workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400 completed SUCCESS: 47/47 registered suites and 11/11 workflow steps.
+- Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330 passed TypeScript, ESLint, all registered learner/domain/UI regressions, Android/web bundle exports, native project generation and local speech-module autolinking. At this status update, Gradle debug APK assembly was still running; artifact upload and final workflow conclusion were pending.
+- The TypeScript fixes in src/application/speechCaptureDiagnostics.ts and src/application/streaks.ts preserve their existing validation and result contracts. The streak, local learner-data, local session and async-resource test corrections affect test expectations/synchronization only. No SQLite schema or learner-facing production behavior was changed in this repair.
+- CI dependency output reported 30 advisories (23 moderate, 6 high, 1 critical) for the unchanged lockfile. Track reconciliation and compatible remediation separately under BL-54; do not use forced upgrades.
+- Physical Android/emulator, TalkBack, 200% text-scale, notification delivery, SQLite restart and shared-device acceptance remain open and must not be inferred from CI.
 
 ## Accepted decisions
 - Android-first React Native + Expo development build + TypeScript; Expo Router.
@@ -21,8 +32,8 @@ Current scope: Milestones 0–3 and Android speech input feasibility spike.
 | 2 — Welcome, privacy, onboarding, diagnostic | In progress — first slice and QA harness implemented | Five-answer onboarding and local draft persistence are implemented. Development-only SQLite recovery tests are available. The learner-facing diagnostic remains a briefing/deferral only |
 | 3 — Learn dashboard, Path and lesson activities | In progress — UI preview slice implemented | Today, fixed four-week path/plan preview and six activity-type lesson preview are in source. Sample lesson activity position/completion is now persisted locally; no adaptive plan, production curriculum, assessed learning progress or learner scoring is implemented |
 | 4 — Vocabulary, AI Talk and pronunciation | In progress — preview UI only | Sample vocabulary and scripted Free Talk/Role-play UI exist. Spaced review and VAD/STT/tutor LLM/TTS/pronunciation inference are not integrated |
-| 5 — Progress, profile and settings | In progress — local preference and history slices implemented | Progress now shows a read-only summary of required activity completion in approved lesson attempts, with sample preview history kept separate and competency skills still NOT YET MEASURED; Profile reads and edits local onboarding answers; Settings includes a persisted System/Dark/Light app preference plus actual system readouts and availability notices |
-| 6 — Quality, accessibility and Android release readiness | Automated source/browser/Android CI passed; device acceptance open | Browser workflow 47668615698 and Android workflow 47668675021 passed. Physical-device install, TalkBack, visual contrast, 200% font, SQLite restart and hardware acceptance remain open |
+| 5 — Progress, profile and settings | In progress — FE-UX-33 source/CI review | Progress now shows a read-only summary of required activity completion in approved lesson attempts, with sample preview history kept separate and competency skills still NOT YET MEASURED; Profile reads and edits local onboarding answers; Settings includes a persisted System/Dark/Light app preference plus actual system readouts and availability notices |
+| 6 — Quality, accessibility and Android release readiness | Source/browser and current Android regression checks passed; current APK packaging is in progress; device acceptance open | Browser workflow 47668615698 and Android workflow 47668675021 passed. Physical-device install, TalkBack, visual contrast, 200% font, SQLite restart and hardware acceptance remain open |
 
 ## Verification evidence
 - [x] Locked dependencies installed, Expo Doctor (18/18), TypeScript and ESLint in recorded CI runs.
