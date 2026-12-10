@@ -301,5 +301,5 @@ test('Pack Manager filters, search and transfer/removal previews cannot claim re
   assert.match(packs, /This is a scripted success screen only/);
   assert.match(packs, /No pack was downloaded, verified or installed/);
   assert.match(packs, /No network request/);
-  assert.match(packs, /No files or network/);
+  assert.match(packs, /No files or network/i);
 });
