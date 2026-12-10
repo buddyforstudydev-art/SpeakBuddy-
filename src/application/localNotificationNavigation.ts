@@ -17,6 +17,7 @@ export function createLocalNotificationNavigationService(scheduler: Scheduler) {
     let active = true;
     const handledInteractionIds = new Set<string>();
     const MAX_HANDLED_INTERACTIONS = 50;
+    let latestLiveInteractionId: string | null = null;
 
     const deliver = (interaction: LocalNotificationInteraction | null) => {
       if (
@@ -32,11 +33,20 @@ export function createLocalNotificationNavigationService(scheduler: Scheduler) {
       onNavigate(interaction.destination);
     };
 
-    const subscription = scheduler.addResponseListener(deliver);
+    const subscription = scheduler.addResponseListener((interaction) => {
+      if (interaction && typeof interaction.interactionId === 'string') {
+        latestLiveInteractionId = interaction.interactionId;
+      }
+      deliver(interaction);
+    });
     void scheduler.getLastResponse().then((interaction) => {
       if (!active || !interaction) return;
       deliver(interaction);
-      void scheduler.clearLastResponse().catch(() => undefined);
+      // A newer live tap may have replaced the OS last-response value while
+      // the cold-start lookup was pending. Do not clear that newer response.
+      if (!latestLiveInteractionId || latestLiveInteractionId === interaction.interactionId) {
+        void scheduler.clearLastResponse().catch(() => undefined);
+      }
     }).catch(() => undefined);
 
     return () => {

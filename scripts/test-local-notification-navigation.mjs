@@ -155,3 +155,30 @@ test('rejects malformed notification interaction identifiers', () => {
   assert.deepEqual(navigations, []);
   unsubscribe();
 });
+
+
+test('does not clear a newer live notification response after a stale cold-start lookup', async () => {
+  const fake = createScheduler({ deferredRead: true });
+  const service = loadService(fake.scheduler);
+  const navigations = [];
+  const unsubscribe = service.subscribe((destination) => navigations.push(destination));
+  fake.emit({ destination: 'learn', interactionId: 'notification-new:200:default' });
+  fake.resolveRead(learnInteraction);
+  await tick();
+  assert.deepEqual(navigations, ['learn', 'learn']);
+  assert.equal(fake.clearCalls, 0, 'stale cold-start cleanup must not clear the newer live response');
+  unsubscribe();
+});
+
+test('clears cold-start response when the live listener observed the same interaction', async () => {
+  const fake = createScheduler({ deferredRead: true });
+  const service = loadService(fake.scheduler);
+  const navigations = [];
+  const unsubscribe = service.subscribe((destination) => navigations.push(destination));
+  fake.emit(learnInteraction);
+  fake.resolveRead(learnInteraction);
+  await tick();
+  assert.deepEqual(navigations, ['learn']);
+  assert.equal(fake.clearCalls, 1);
+  unsubscribe();
+});
