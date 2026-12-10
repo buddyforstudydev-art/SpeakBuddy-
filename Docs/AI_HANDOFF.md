@@ -1,8 +1,59 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-10 (FE-UX-33 continuation; app/test checkpoint f41590802418a0b58022e5dbd5864af104b3faaa)
+Updated: 2026-12-11 (Android package verified; physical-device acceptance next)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
+
+## CURRENT HANDOFF — 11 December 2026
+
+**Repository:** `buddyforstudydev-art/SpeakBuddy-`  
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest app/test source checkpoint:** `f41590802418a0b58022e5dbd5864af104b3faaa`  
+**Latest remote documentation/branch commits:** see branch history; this does not change the app/test checkpoint.  
+**Current task:** Physical Android and FE-UX-33 cross-tab acceptance (AND-01 onward, AND-24).  
+**Backend regression:** 11/50 programme tracker; latest regression suite is green, but this does not advance the backend feature count.
+
+### Latest completed automated acceptance
+
+- Android foundation workflow [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330): **SUCCESS, 82/82 steps** on app/test checkpoint `f41590802418a0b58022e5dbd5864af104b3faaa`.
+- Debug APK artifact: [speakbuddy-android-debug — ID 16435259494](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330/artifacts/16435259494), 59,666,348 bytes.
+- Archive SHA-256: `fff3156238ec237cbf0401a03ed94d9ead5daf28f0e309fc6bed4d4c2f04343f`.
+- Artifact expiry: 17 December 2026 at 18:08:57 UTC. Download this artifact before expiry for device testing.
+- Backend regression [48610073400](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400): **SUCCESS, 47/47 suites, 11/11 workflow steps**.
+- Browser UI/responsive workflow [48598499987](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48598499987) passed on the earlier UI source baseline. The later changes were TypeScript/test/documentation focused; do not claim a fresh browser run on `f415908`.
+- The APK is a CI debug build, not a signed production release. Packaging success is not device acceptance.
+
+### Current frontend checkpoint
+
+- FE-UX-33A–33D complete at source/test scope.
+- FE-UX-33E Settings, Reminders, Privacy & Data and Pack Manager route/source contracts passed in Android workflow 48610073330.
+- FE-UX-33F.1 TypeScript and regression recovery is complete; Android package built and uploaded.
+- FE-UX-33 overall remains IN PROGRESS until physical Android acceptance is recorded. Checklist: `Docs/tasks/FE-UX-33-product-experience-completion.md`.
+- Physical device acceptance is tracked in `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`; FE-UX-33 cross-tab subchecks are grouped as AND-24 in `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+
+### Exact next work — manual device acceptance
+
+1. Download artifact 16435259494 from workflow 48610073330 and extract `app-debug.apk`.
+2. Connect an Android device with USB debugging enabled and install/update the app using the runbook's Windows PowerShell ADB commands. Application ID: `com.speakbuddy.app`.
+3. Record device model, Android/API, RAM tier, commit, theme, font scale and TalkBack state.
+4. Execute AND-01 cold install/launch and core route checks first; then continue through theme/keyboard/Back, TalkBack, synthetic SQLite restart/privacy and FE-UX-33 cross-tab AND-24 checks.
+5. Use synthetic learner data only. Do not share learner databases, real profile values, speech, transcripts or unredacted logs.
+6. Record each check as PASS/FAIL/NOT RUN with device details. Do not mark a physical gate complete based only on CI or browser tests. Fix defects in a focused commit, rerun the relevant automated checks and repeat the affected device case.
+
+### Remaining independent gates
+
+- Android device runtime, installation, process restart, migration recovery, notifications, TalkBack, 200% font scale and Tier L/Tier M speech feasibility remain deferred.
+- BL-54 dependency security review remains separate: current install reported 30 advisories (23 moderate, 6 high, 1 critical) for the unchanged lockfile. Re-run audit against the committed lockfile, reconcile advisory IDs and dependency paths/reachability, and test only Expo SDK 54-compatible remediation in an isolated candidate. No `npm audit fix --force`, broad overrides or major SDK upgrades.
+- Backend tracker remains 11/50. Canonical content/editorial schema (BE-02) remains BLOCKED pending qualified curriculum/English review. Production content import, diagnostic, adaptive plans, Core-3000, production speech/AI, pack distribution and Phase 2 AI remain gated.
+- Preserve Android-first/offline-first SQLite boundaries. Do not add remote learner auth, cloud sync, server AI, audio/transcript upload or real pack installation under this task.
+
+### Documentation and repository state
+
+- Updated for this checkpoint: `Docs/tasks/FE-UX-33-product-experience-completion.md`, `Docs/IMPLEMENTATION_STATUS.md`, `Docs/FRONTEND_COMPLETION_MATRIX.md`, `Docs/CHANGELOG.md`, `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`, `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`, `Docs/DEPENDENCY_SECURITY_AUDIT.md`, `Docs/ROADMAP_BACKLOG.md`, `Docs/README.md` and `Docs/INDEX.md`.
+- Active work stays on `feat/android-frontend-foundation`; do not restart setup or switch to `main`.
+- This continuation used connected GitHub APIs; no local repository checkout was available. Local uncommitted-file state is unknown.
+
+---
 
 ## CURRENT HANDOFF — 10 December 2026
 
