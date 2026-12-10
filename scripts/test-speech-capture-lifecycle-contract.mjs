@@ -24,3 +24,11 @@ test('capture cancellation remains bounded to supported lifecycle reasons', () =
   assert.match(source, /cancelActiveCapture\("app_background"\)/);
   assert.match(source, /cancelActiveCapture\("module_destroyed"\)/);
 });
+
+
+test('serializes recorder start, cancellation and final stop against lifecycle races', () => {
+  assert.match(source, /val recorderLock: Any = Any\(\)/);
+  assert.match(source, /synchronized\(session\.recorderLock\)\s*\{\s*if \(!session\.cancelled\.get\(\)\)\s*\{\s*recorder\.startRecording\(\)/);
+  assert.match(source, /synchronized\(session\.recorderLock\)\s*\{\s*session\.stopReason\.compareAndSet\(null, reason\)/);
+  assert.match(source, /synchronized\(session\.recorderLock\)\s*\{\s*if \(recorder\.recordingState == AudioRecord\.RECORDSTATE_RECORDING\)/);
+});
