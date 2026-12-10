@@ -56,10 +56,11 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 
 - [x] [SOURCE CONTRACTS PASSED] Focused Practice, vocabulary, learner-evidence, profile/settings and Weekly Review contracts passed in the Android foundation workflow.
 - [x] [BROWSER CHECKS PASSED] Browser route/viewport/accessibility smoke workflow completed successfully for the current UI source baseline.
-- [ ] [CI TYPECHECK BLOCKED] Android foundation workflow 48598499922 and backend regression workflow 48598499849 failed at TypeScript on source checkpoint `d0636fd9ccefaa75bceed8e1e02b3de4a0c28023`; the failures are TS18046 in `src/application/speechCaptureDiagnostics.ts` and TS2322 in `src/application/streaks.ts`. No later learner-app Android/backend workflow has verified a fix.
-- [x] [BROWSER CHECKS PASSED] Browser UI smoke/responsive workflow 48598499987 completed successfully on the same source checkpoint.
-- [x] [ISOLATED RUNTIME LAB PASSED] Runtime Lab workflow 48600947524 passed on current branch HEAD `64fec787b76370b0842ce4aa529caa1c2dbf0325`; this does not verify the learner app's Android package.
-- [ ] [ANDROID PACKAGE PENDING] Re-run the full Android foundation workflow after the TypeScript gate is repaired; require successful Gradle APK assembly and artifact upload before marking the package tested.
+- [x] [BROWSER CHECKS PASSED] Browser UI smoke/responsive workflow 48598499987 completed successfully on source checkpoint `d0636fd9ccefaa75bceed8e1e02b3de4a0c28023`.
+- [x] [ISOLATED RUNTIME LAB PASSED] Runtime Lab workflow 48600947524 passed on source checkpoint `64fec787b76370b0842ce4aa529caa1c2dbf0325`; this does not verify the learner app's Android package.
+- [x] [TYPECHECK AND LINT PASSED] On the first repair commit, Android workflow 48608488513 and backend workflow 48608488914 both passed TypeScript and ESLint.
+- [ ] [STREAK REGRESSION ASSERTIONS BLOCKED] Backend workflow 48608488914 then failed two assertions in the VM-backed single-flight tests: the first expected two distinct result objects despite the intentionally shared promise; the second used strict deep equality against a host-realm object. Production status values were correct.
+- [ ] [ANDROID PACKAGE PENDING] Re-run the full Android foundation workflow after the regression assertions are corrected; require successful Gradle debug APK assembly and artifact upload before marking the package tested.
 - [ ] [DEVICE ACCEPTANCE PENDING] Record physical-device checks separately; CI/browser success is not device acceptance.
 - [ ] [DOCS CLOSEOUT PENDING] Synchronize implementation status, frontend completion matrix, changelog, documentation index and AI handoff after Android workflow conclusion.
 
@@ -68,11 +69,12 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 **Status:** IN PROGRESS
 
 **Ordered subtasks**
-1. [IN PROGRESS] Narrow the validated `wallDurationMs` field to a number before comparing it in the native PCM diagnostics contract.
-2. [NOT STARTED] Preserve the `RestDayClaimResult` literal-union return type inside the coalesced asynchronous claim operation.
-3. [NOT STARTED] Re-fetch the feature-branch HEAD, apply only the two targeted fixes, and inspect the resulting diffs.
-4. [NOT STARTED] Run TypeScript, lint, the affected speech/streak regression suites, backend regression acceptance, and Android foundation acceptance on the resulting commit.
-5. [NOT STARTED] Record exact workflow results and update the project handoff/implementation documents; do not count a successful Runtime Lab workflow as learner-app acceptance.
+1. [IMPLEMENTED — NOT VERIFIED] Narrow the validated `wallDurationMs` field to a number before comparing it in the native PCM diagnostics contract.
+2. [IMPLEMENTED — NOT VERIFIED] Preserve the `RestDayClaimResult` literal-union return type inside the coalesced asynchronous claim operation.
+3. [IN PROGRESS] Correct the VM-backed streak regression assertions to verify shared-promise identity and both returned status values without requiring distinct result objects or cross-realm prototype equality.
+4. [NOT STARTED] Re-fetch the feature-branch HEAD, apply only the targeted assertion correction, and inspect the resulting diff.
+5. [NOT STARTED] Run TypeScript, lint, the affected speech/streak regression suites, backend regression acceptance, and Android foundation acceptance on the resulting commit.
+6. [NOT STARTED] Record exact workflow results and update the project handoff/implementation documents; do not count a successful Runtime Lab workflow as learner-app acceptance.
 
 **Acceptance criteria**
 - `npm run typecheck` passes without suppressions or broad casts.
