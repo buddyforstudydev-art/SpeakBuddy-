@@ -451,7 +451,9 @@ test('privacy controls review export contents and require explicit destructive d
 test('concurrent delete requests share one destructive operation', async () => {
   const calls = [];
   let releaseDelete;
+  let signalDeleteStarted;
   const deleteGate = new Promise((resolve) => { releaseDelete = resolve; });
+  const deleteStarted = new Promise((resolve) => { signalDeleteStarted = resolve; });
   const app = compile('src/application/localLearnerData.ts', {
     '../data/learnerProfileRepository': { loadLearnerProfile: async () => null },
     '../data/lessonAttemptRepository': { iterateAllLessonAttempts: async function* () {} },
@@ -472,6 +474,7 @@ test('concurrent delete requests share one destructive operation', async () => {
     enableReminder: async () => ({ status: 'enabled' }),
     deleteLearnerRecords: async () => {
       calls.push('delete-records');
+      signalDeleteStarted();
       await deleteGate;
     },
     now: () => new Date('2026-12-06T10:00:00.000Z'),
@@ -479,7 +482,8 @@ test('concurrent delete requests share one destructive operation', async () => {
 
   const first = service.deleteLearnerData();
   const second = service.deleteLearnerData();
-  await Promise.resolve();
+  assert.equal(first, second, 'concurrent callers should share the same destructive operation');
+  await deleteStarted;
   assert.deepEqual(calls, ['disable-reminder', 'delete-records']);
   releaseDelete();
   await Promise.all([first, second]);
@@ -671,12 +675,15 @@ test('exclusive export snapshots are serialized on one repository instance', asy
   let active = 0;
   let maximumActive = 0;
   let releaseFirst;
+  let signalFirstStarted;
   const gate = new Promise((resolve) => { releaseFirst = resolve; });
+  const firstStarted = new Promise((resolve) => { signalFirstStarted = resolve; });
   const database = {
     async withExclusiveTransactionAsync(operation) {
       active += 1;
       maximumActive = Math.max(maximumActive, active);
       const current = active;
+      if (current === 1) signalFirstStarted();
       await operation({ current });
       if (current === 1) await gate;
       active -= 1;
@@ -688,7 +695,7 @@ test('exclusive export snapshots are serialized on one repository instance', asy
   const repository = module.createLocalLearnerDataRepository(async () => database);
   const first = repository.withReadSnapshot(async (transaction) => transaction.current);
   const second = repository.withReadSnapshot(async (transaction) => transaction.current);
-  await Promise.resolve();
+  await firstStarted;
   assert.equal(maximumActive, 1);
   releaseFirst();
   assert.deepEqual(await Promise.all([first, second]), [1, 1]);
