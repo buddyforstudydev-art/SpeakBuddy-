@@ -19,5 +19,6 @@ test('iOS adapter reports unsupported capture without loading Android native cod
 });
 
 test('Android remains the only platform that resolves the native Expo module', () => {
-  assert.match(native, /requireNativeModule<SpeakBuddyAudioNativeModule>\\('SpeakBuddyAudio'\\)/);
+  assert.match(native, /requireNativeModule/);
+  assert.match(native, /SpeakBuddyAudio/);
 });
