@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, Switch, View } from 'react-native';
 import { router } from 'expo-router';
 
@@ -28,26 +28,46 @@ export default function RemindersScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  const mountedRef = useRef(false);
+  const snapshotRequestRef = useRef(0);
+  const actionInFlightRef = useRef(false);
 
-  const refresh = useCallback(async () => setSnapshot(await getLocalReminderSnapshot()), []);
-
-  useEffect(() => {
-    let active = true;
-    getLocalReminderSnapshot().then((value) => {
-      if (active) setSnapshot(value);
-    }).catch(() => {
-      if (active) setError(true);
-    }).finally(() => {
-      if (active) setLoading(false);
-    });
-    return () => { active = false; };
+  const refresh = useCallback(async () => {
+    const requestId = ++snapshotRequestRef.current;
+    const value = await getLocalReminderSnapshot();
+    if (mountedRef.current && requestId === snapshotRequestRef.current) {
+      setSnapshot(value);
+    }
+    return value;
   }, []);
 
+  useEffect(() => {
+    mountedRef.current = true;
+    void refresh().catch(() => {
+      if (mountedRef.current) setError(true);
+    }).finally(() => {
+      if (mountedRef.current) setLoading(false);
+    });
+    return () => {
+      mountedRef.current = false;
+      // Invalidate any read that resolves after this screen leaves the tree.
+      snapshotRequestRef.current += 1;
+    };
+  }, [refresh]);
+
   const handleEnabledChange = useCallback(async (enabled: boolean) => {
-    setBusy(true); setError(false); setMessage(null);
+    // Close the rapid-event window before React can render the busy state.
+    if (actionInFlightRef.current) return;
+    actionInFlightRef.current = true;
+    if (mountedRef.current) {
+      setBusy(true);
+      setError(false);
+      setMessage(null);
+    }
     try {
       const result = enabled ? await enableDailyReminder() : await disableDailyReminder();
       await refresh();
+      if (!mountedRef.current) return;
       if (result.status === 'permission-denied') {
         setMessage(result.canAskAgain
           ? 'Notifications were not enabled. You can try turning the reminder on again.'
@@ -60,19 +80,26 @@ export default function RemindersScreen() {
         setMessage(enabled ? 'Your daily reminder is on.' : 'Your daily reminder is off.');
       }
     } catch {
-      setError(true);
+      if (mountedRef.current) setError(true);
     } finally {
-      setBusy(false);
+      actionInFlightRef.current = false;
+      if (mountedRef.current) setBusy(false);
     }
   }, [refresh]);
 
   const handleTimeChange = useCallback(async (delta: number) => {
-    if (!snapshot) return;
+    if (!snapshot || actionInFlightRef.current) return;
+    actionInFlightRef.current = true;
     const time = shiftTime(snapshot.settings.hour, snapshot.settings.minute, delta);
-    setBusy(true); setError(false); setMessage(null);
+    if (mountedRef.current) {
+      setBusy(true);
+      setError(false);
+      setMessage(null);
+    }
     try {
       const result = await updateDailyReminderTime(time);
       await refresh();
+      if (!mountedRef.current) return;
       if (result.status === 'permission-denied') {
         setMessage('The time was not changed because notification permission is unavailable.');
       } else if (result.status === 'unsupported') {
@@ -83,20 +110,23 @@ export default function RemindersScreen() {
         setMessage(`Reminder time saved as ${formatReminderTime(time)}.`);
       }
     } catch {
-      setError(true);
+      if (mountedRef.current) setError(true);
     } finally {
-      setBusy(false);
+      actionInFlightRef.current = false;
+      if (mountedRef.current) setBusy(false);
     }
   }, [refresh, snapshot]);
 
   const openSystemSettings = useCallback(async () => {
     try {
       const result = await openLocalReminderSettings();
-      if (result.status === 'unsupported') {
+      if (mountedRef.current && result.status === 'unsupported') {
         setMessage('System notification settings are unavailable on this platform.');
       }
     } catch {
-      setMessage('Open Android Settings, find SpeakBuddy, then allow notifications.');
+      if (mountedRef.current) {
+        setMessage('Open Android Settings, find SpeakBuddy, then allow notifications.');
+      }
     }
   }, []);
 

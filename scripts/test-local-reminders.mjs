@@ -306,6 +306,29 @@ test('database v3, application-owned route handling and CI regression registrati
 });
 
 
+
+test('reminder screen serializes user actions before React busy state renders', () => {
+  const screen = readFileSync(new URL('../app/reminders.tsx', import.meta.url), 'utf8');
+  assert.match(screen, /import \{ useCallback, useEffect, useRef, useState \} from 'react'/);
+  assert.match(screen, /const actionInFlightRef = useRef\(false\)/);
+  assert.match(screen, /if \(actionInFlightRef\.current\) return/);
+  assert.match(screen, /actionInFlightRef\.current = true/);
+  assert.match(screen, /actionInFlightRef\.current = false/);
+  assert.match(screen, /disabled=\{busy \|\| !snapshot\.supported\}/);
+});
+
+test('reminder screen ignores stale snapshot reads and async callbacks after unmount', () => {
+  const screen = readFileSync(new URL('../app/reminders.tsx', import.meta.url), 'utf8');
+  assert.match(screen, /const mountedRef = useRef\(false\)/);
+  assert.match(screen, /const snapshotRequestRef = useRef\(0\)/);
+  assert.match(screen, /requestId === snapshotRequestRef\.current/);
+  assert.match(screen, /snapshotRequestRef\.current \+= 1/);
+  assert.match(screen, /mountedRef\.current = false/);
+  assert.match(screen, /if \(!mountedRef\.current\) return/);
+  assert.match(screen, /if \(mountedRef\.current\) setBusy\(false\)/);
+  assert.match(screen, /if \(mountedRef\.current\) \{/);
+});
+
 test('serializes overlapping reminder time changes and leaves the last requested time active', async () => {
   let releaseFirstSchedule;
   let firstScheduleStarted;
