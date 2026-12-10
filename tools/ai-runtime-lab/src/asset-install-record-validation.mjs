@@ -44,8 +44,9 @@ function parseSafeFileUri(uri, allowTrailingSlash = false) {
     return null;
   }
 
-  if (decodedPath.includes('\\') || decodedPath.includes('\0')) return null;
+  if (decodedPath.includes('\\') || decodedPath.includes(String.fromCharCode(0))) return null;
   const segments = decodedPath.split('/').slice(1);
+  if (allowTrailingSlash && decodedPath.endsWith('/')) segments.pop();
   if (segments.length === 0 || segments.some((segment) =>
     segment.length === 0 || segment === '.' || segment === '..'
   )) {
