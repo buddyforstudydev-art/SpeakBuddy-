@@ -2,6 +2,17 @@
 
 All dates use the project team's local working date. This file records material source and documentation changes; commit history remains the authoritative code history.
 
+## 2026-12-10 — FE-UX-33 cross-tab verification and regression recovery
+
+- Completed source review for Settings home and all seven Settings sections, local reminder permission/scheduling/recovery, Privacy & Data export/deletion boundaries and Pack Manager's filter/search plus explicitly visual-only transfer/removal previews.
+- Corrected TypeScript narrowing for native speech wall-duration diagnostics and preserved the RestDayClaimResult literal union in the coalesced rest-day claim operation.
+- Corrected streak single-flight assertions, local learner-data queue/snapshot timing tests, the session-mutation transaction-start assertion, async-resource stale-request contract assertions and the Pack Manager all-caps visual-only label matcher. These changes align tests with the current implementation and do not alter production data behavior.
+- Backend regression workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400 passed 47/47 suites (11/11 workflow steps).
+- Android workflow https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330 passed TypeScript, ESLint, all registered learner/domain/UI regression checks, Android/web bundles, native project generation and speech-module autolinking. Gradle APK assembly and artifact upload were still in progress at the time of this entry.
+- App/test source checkpoint: f41590802418a0b58022e5dbd5864af104b3faaa; focused code/test commits include d76bfd313444795cc2d58d94a10cfd521b5ad9e2, a0134caa4e00d564b7a8f7341ca01d0a96e688e0, f251db370537a4ccb523c7ac695ff9a410107f3a, aa7c737b8c2defa452b695b7002331b1eccda807 and f41590802418a0b58022e5dbd5864af104b3faaa.
+- Recorded the latest locked-dependency install result (30 advisories: 23 moderate, 6 high, 1 critical) as separate backlog item BL-54. No dependency upgrades, overrides or lockfile changes were introduced.
+- No SQLite schema, learner product behavior, production AI integration, remote service or cloud synchronization was changed. Physical-device validation remains open.
+
 ## 2026-12-04
 
 ### Content validation infrastructure — CONTENT-01
