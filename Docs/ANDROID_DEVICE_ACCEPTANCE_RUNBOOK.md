@@ -78,7 +78,7 @@ For each route, verify the page opens, the main heading is announced/readable, t
 | Vocabulary | Words, word detail, sample review | Sample catalogue is identified; no mastery or due-date claim |
 | Progress | Progress, each skill detail | Insufficient evidence remains “NOT YET MEASURED”; no zero-score placeholder |
 | Learner profile | Me, Profile | Values reflect local onboarding data and remain read-only |
-| Settings | Home and all six sections | Device/platform values are truthful; unavailable capabilities are informational |
+| Settings | Home and all seven sections | Device/platform values are truthful; unavailable capabilities are informational |
 | Packs | Pack Manager | Availability is described honestly; no unapproved model download is implied |
 
 Repeat route smoke checks after a cold launch, not only through Fast Refresh.
@@ -204,6 +204,8 @@ Do not include learner speech, transcripts, real names, phone numbers, accounts 
 | Offline / low-storage / lifecycle smoke tests | Pending | |
 | Tier L / Tier M audio feasibility (separate gate) | Blocked pending test devices | |
 | Privacy/network inspection | Pending | |
+
+**FE-UX-33 device evidence:** Complete the dedicated cross-tab acceptance section above and track the results in AND-24. The automated source and package acceptance is complete; physical route, touch, keyboard, focus and TalkBack behavior remains unverified until observed on a device.
 
 **Release rule:** do not report Android release readiness until required automated CI, native packaging, physical device and accessibility gates have evidence. A successful APK build alone is not release acceptance.
 
