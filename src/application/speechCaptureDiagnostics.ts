@@ -15,16 +15,17 @@ function isFiniteNumber(value: unknown): value is number {
 }
 
 /** Rejects malformed native payloads before UI or application code can trust them. */
+export function validateCaptureDuration(durationMs: number): void {
+  if (!Number.isSafeInteger(durationMs) || durationMs < 1_000 || durationMs > 5_000 || durationMs % FRAME_DURATION_MS !== 0) {
+    throw new RangeError('Capture duration must be 1000–5000 ms in 30 ms increments.');
+  }
+}
+
 export function validatePcmCaptureDiagnostics(
   value: unknown,
   expectedDurationMs: number,
 ): PcmCaptureDiagnostics {
-  if (!Number.isSafeInteger(expectedDurationMs) ||
-      expectedDurationMs < 1_000 ||
-      expectedDurationMs > 5_000 ||
-      expectedDurationMs % FRAME_DURATION_MS !== 0) {
-    throw new RangeError('Capture duration must be 1000–5000 ms in 30 ms increments.');
-  }
+  validateCaptureDuration(expectedDurationMs);
   if (!isRecord(value)) throw new TypeError('Native speech diagnostics returned an invalid result.');
 
   const numericFields = [
@@ -68,6 +69,7 @@ export function validatePcmCaptureDiagnostics(
 export async function captureSpeechDiagnostics(
   durationMs = 4_800,
 ): Promise<PcmCaptureDiagnostics> {
+  validateCaptureDuration(durationMs);
   const nativeResult: unknown = await captureNativePcmDiagnostics(durationMs);
   return validatePcmCaptureDiagnostics(nativeResult, durationMs);
 }
