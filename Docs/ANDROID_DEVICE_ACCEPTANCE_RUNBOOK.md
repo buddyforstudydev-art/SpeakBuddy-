@@ -1,20 +1,22 @@
 # SpeakBuddy — Android Device Acceptance Runbook
 
+**Updated:** 11 December 2026  
 **Branch:** `feat/android-frontend-foundation`  
-**Current branch head:** `bd2dfd4386aa246606cd4dfca7bac2013edd9284` (FE-UX-21 browser route-matrix test update)  
-**Latest completed app-source commit:** `52a1351d516fd9136776598681da24a7f68c4824`  
-**Latest completed Android APK workflow:** [47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021)  
-**Latest browser route-matrix workflow:** [47673221408](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221408)  
-**Pending Android retry:** [47673221449](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47673221449), attempt 2; Gradle APK assembly was still running at the last check.  
-**Status:** Manual/device acceptance not yet performed.
+**Latest verified app/test commit:** `f41590802418a0b58022e5dbd5864af104b3faaa`  
+**Latest completed Android APK workflow:** [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330) — SUCCESS, 82/82 steps  
+**APK artifact:** `speakbuddy-android-debug`, ID `16435259494`, 59,666,348 bytes  
+**Archive SHA-256:** `fff3156238ec237cbf0401a03ed94d9ead5daf28f0e309fc6bed4d4c2f04343f`  
+**Artifact expiry:** 17 December 2026 18:08:57 UTC  
+**Backend regression:** [48610073400](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400) — SUCCESS, 47/47 suites  
+**Status:** CI debug APK verified; manual/device acceptance not yet performed.
 
 This runbook is the execution record for FE-11 release readiness and the remaining FE-UX visual gates. Do not mark a check as passed from a source inspection, JavaScript export or CI compile. Record the actual Android device, OS version and observed outcome.
 
 ## 1. Get and install the debug APK
 
-The latest completed Android package was built by workflow [47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021) on app/test commit `52a1351d516fd9136776598681da24a7f68c4824`. All 78 workflow steps passed, including TypeScript, ESLint, registered regressions, Android/web exports, Expo Prebuild, native speech-module autolinking, Gradle APK assembly and artifact upload. Artifact `speakbuddy-android-debug` (ID `15996204278`, 59,667,029 bytes) expires 13 December 2026 at 16:04:09 UTC; archive SHA-256: `70e280ed442535e8f7d34d9d1dba0939d526c7965f18f9a10c5222e0cb202fdd`.
+The current APK was built by Android foundation workflow [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330) on app/test checkpoint `f41590802418a0b58022e5dbd5864af104b3faaa`. All 82 workflow steps passed: TypeScript, ESLint, registered learner/domain/UI regressions, Android and web bundle exports, Expo native project generation, local speech-module autolinking, Gradle debug APK assembly and artifact upload. Artifact `speakbuddy-android-debug` (ID `16435259494`, 59,666,348 bytes) expires 17 December 2026 at 18:08:57 UTC; archive SHA-256: `fff3156238ec237cbf0401a03ed94d9ead5daf28f0e309fc6bed4d4c2f04343f`.
 
-The current branch tip `bd2dfd4386aa246606cd4dfca7bac2013edd9284` only extends `scripts/test-ui-smoke.mjs`; no app source changed after the APK's app/test commit. Therefore artifact `15996204278` contains the current learner app. Android workflow `47673221449` is a rerun for that test-only commit: attempt 1 hit Maven Central HTTP 429 while resolving Gson 2.9.1; attempt 2 passed steps 1–72 and was still assembling the APK at the last check, with no new artifact yet. Prefer a newer artifact from that run only after it completes successfully. APK packaging is not device acceptance.
+The Android workflow is successful and the artifact is available for manual testing. Use this build rather than older APK artifacts. The package remains a CI debug build; successful packaging is not physical-device acceptance.
 
 1. Open [workflow 47668675021](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/47668675021).
 2. Confirm the workflow conclusion is SUCCESS and the `speakbuddy-android-debug` artifact (ID `15996204278`) is listed.
@@ -80,6 +82,23 @@ For each route, verify the page opens, the main heading is announced/readable, t
 | Packs | Pack Manager | Availability is described honestly; no unapproved model download is implied |
 
 Repeat route smoke checks after a cold launch, not only through Fast Refresh.
+
+## FE-UX-33 cross-tab acceptance
+
+Use synthetic/test data only. These checks are required in addition to the general route matrix above.
+
+- [ ] From Me, open the development-only first-launch preview and complete Welcome → Privacy → Onboarding → Diagnostic briefing; verify the preview does not overwrite the existing learner profile, saved onboarding draft, diagnostic state or active local session.
+- [ ] Open each Practice destination: Free Talk, Role-play, Grammar, Listening, Pronunciation, Debate and Group Discussion. Verify correct headings, Back/return paths and truthful preview/unavailable labels; no microphone or production AI is implied.
+- [ ] Complete the first Language World mission navigation loop: Words → contextual Grammar → Natural phrases → Guided sentence practice → Speaking brief → Retrieval; verify all back/return links and that temporary preview interactions do not create approved progress/mastery.
+- [ ] Check Progress, skill detail and Weekly Review with existing, empty and unavailable/error states. Verify preview activity remains separate from approved evidence; skills without valid evidence remain NOT YET MEASURED.
+- [ ] From Me, open Profile, Edit profile, Progress, Daily reminders, Word review, Pack Manager, Privacy & Data and Settings. Verify each destination and return route.
+- [ ] Open Settings home and all seven sections: Appearance, Learning, Audio & Speech, Accessibility, Privacy & Data, Downloads & Storage, About & Licenses. Confirm unavailable capabilities remain informational and no cloud account/sync control is implied.
+- [ ] In Privacy & Data, inspect export preview and share-sheet cancellation using synthetic data. Verify deletion confirmation, rollback/recovery where the approved test fixture allows it, and return/re-onboarding behavior without using real learner data.
+- [ ] In Pack Manager, test search, filters, availability details and transfer/removal previews. Verify no network request, file download, installation or actual pack deletion occurs.
+- [ ] In Daily reminders, test default-off state, permission allow/deny, time changes, disable/cancellation, app restart and notification tap routing to Learn.
+- [ ] Capture device/API, tested commit, route, theme, font scale, TalkBack status and pass/fail for each case. Record defects with redacted logs only.
+
+
 
 ## 4. Theme, text scaling, keyboard and interaction
 
@@ -174,7 +193,7 @@ Do not include learner speech, transcripts, real names, phone numbers, accounts 
 
 | Acceptance gate | Status | Evidence / defect reference |
 |---|---|---|
-| Debug APK builds and artifact is downloadable | Pending | |
+| Debug APK builds and artifact is downloadable | CI VERIFIED — workflow 48610073330, artifact 16435259494 | 
 | Physical install and cold launch | Pending | |
 | Light/dark visual QA | Pending | |
 | 200% font scaling | Pending | |
