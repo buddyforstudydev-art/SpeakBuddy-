@@ -21,6 +21,9 @@ import { radius, spacing } from '@/design-system/tokens';
 const featureLinks = [
   { id: 'worlds', title: 'Language Worlds', description: 'Explore connected learning missions', detail: 'PREVIEW', icon: 'globe-outline' as const, route: '/language' },
   { id: 'path', title: 'Learning path', description: 'Browse the four-week sample outline', detail: 'SAMPLE', icon: 'map-outline' as const, route: '/path' },
+  { id: 'plan', title: 'Plan & schedule', description: 'Explore a sample weekly practice rhythm', detail: 'INTERACTIVE PREVIEW', icon: 'calendar-outline' as const, route: '/plan' },
+  { id: 'world-01-mission', title: 'Meet someone new', description: 'Open the connected first Language World mission', detail: 'DESIGN PREVIEW', icon: 'chatbubble-outline' as const, route: '/language/mission/meet-someone-new' },
+  { id: 'contextual-grammar', title: 'Grammar in context', description: 'Open the grammar pattern from the first mission', detail: 'SAMPLE', icon: 'reader-outline' as const, route: '/language/mission/meet-someone-new/grammar' },
   { id: 'lesson', title: 'Lesson player', description: 'Try the six sample activity types', detail: 'INTERACTIVE PREVIEW', icon: 'play-circle-outline' as const, route: '/lesson/intro-basics' },
   { id: 'free-talk', title: 'Free Talk', description: 'Explore scripted conversation practice', detail: 'SCRIPTED PREVIEW', icon: 'chatbubble-ellipses-outline' as const, route: '/practice/free-talk' },
   { id: 'role-play', title: 'Role-play', description: 'Try a fixed real-life scenario', detail: 'SCRIPTED PREVIEW', icon: 'people-outline' as const, route: '/practice/role-play' },

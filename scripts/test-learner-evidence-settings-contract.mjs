@@ -119,17 +119,18 @@ test('Me exposes every learner feature in a discoverable directory with honest a
   const featureBlock = me.match(/const featureLinks = \[([\s\S]*?)\] as const;/);
   assert.ok(featureBlock, 'Me must declare the feature directory');
   for (const id of [
-    'worlds', 'path', 'lesson', 'free-talk', 'role-play', 'grammar',
-    'listening', 'pronunciation', 'vocabulary', 'weekly-review',
-    'debate', 'group-discussion',
+    'worlds', 'path', 'plan', 'world-01-mission', 'contextual-grammar',
+    'lesson', 'free-talk', 'role-play', 'grammar', 'listening',
+    'pronunciation', 'vocabulary', 'weekly-review', 'debate', 'group-discussion',
   ]) {
     assert.ok(featureBlock[1].includes(`id: '${id}'`), `missing feature directory entry: ${id}`);
   }
   for (const route of [
-    '/language', '/path', '/lesson/intro-basics', '/practice/free-talk',
-    '/practice/role-play', '/practice/grammar', '/practice/listening',
-    '/practice/pronunciation', '/words/review', '/weekly-review',
-    '/practice/debate', '/practice/group-discussion',
+    '/language', '/path', '/plan', '/language/mission/meet-someone-new',
+    '/language/mission/meet-someone-new/grammar', '/lesson/intro-basics',
+    '/practice/free-talk', '/practice/role-play', '/practice/grammar',
+    '/practice/listening', '/practice/pronunciation', '/words/review',
+    '/weekly-review', '/practice/debate', '/practice/group-discussion',
   ]) {
     assert.ok(featureBlock[1].includes(`route: '${route}'`), `missing route: ${route}`);
   }
