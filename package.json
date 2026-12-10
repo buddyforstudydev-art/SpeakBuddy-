@@ -81,7 +81,8 @@
     "test:language-learning": "node scripts/test-language-learning-engine.mjs",
     "test:language-learning-ui": "node scripts/test-language-learning-ui.mjs",
     "test:speech-capture-lifecycle-contract": "node scripts/test-speech-capture-lifecycle-contract.mjs",
-    "test:speech-capture-contract": "node scripts/test-speech-capture-contract.mjs"
+    "test:speech-capture-contract": "node scripts/test-speech-capture-contract.mjs",
+    "test:speech-capture-platform-adapters": "node scripts/test-speech-capture-platform-adapters.mjs"
   },
   "dependencies": {
     "@expo/metro-runtime": "~6.1.2",
