@@ -23,6 +23,7 @@ private const val MAX_CAPTURE_DURATION_MS = 5_000
 
 private data class CaptureSession(
   val recorder: AudioRecord,
+  val recorderLock: Any = Any(),
   val cancelled: AtomicBoolean = AtomicBoolean(false),
   val stopReason: AtomicReference<String?> = AtomicReference(null)
 )
@@ -121,8 +122,10 @@ class SpeakBuddyAudioModule : Module() {
     val startElapsedMs = SystemClock.elapsedRealtime()
 
     try {
-      if (!session.cancelled.get()) {
-        recorder.startRecording()
+      synchronized(session.recorderLock) {
+        if (!session.cancelled.get()) {
+          recorder.startRecording()
+        }
       }
 
       while (!session.cancelled.get() && totalSamples < targetSamples) {
@@ -154,8 +157,10 @@ class SpeakBuddyAudioModule : Module() {
       }
     } finally {
       try {
-        if (recorder.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
-          recorder.stop()
+        synchronized(session.recorderLock) {
+          if (recorder.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
+            recorder.stop()
+          }
         }
       } catch (_: IllegalStateException) {
         // The audio input may already have been stopped by an interruption.
@@ -194,16 +199,18 @@ class SpeakBuddyAudioModule : Module() {
 
   private fun cancelActiveCapture(reason: String): Boolean {
     val session = activeCapture ?: return false
-    session.stopReason.compareAndSet(null, reason)
-    session.cancelled.set(true)
+    synchronized(session.recorderLock) {
+      session.stopReason.compareAndSet(null, reason)
+      session.cancelled.set(true)
 
-    // AudioRecord.read(READ_BLOCKING) may otherwise remain blocked after the
-    // cancellation flag changes. Stopping the recorder interrupts the read so
-    // the capture operation can reach its cleanup/release path promptly.
-    try {
-      session.recorder.stop()
-    } catch (_: IllegalStateException) {
-      // Capture may not have started yet, or its finally block may have stopped it.
+      // Serialize stop with startRecording so a background/unmount cancellation
+      // cannot run just before startRecording and accidentally allow capture to start.
+      // AudioRecord.stop() also interrupts a blocking read so cleanup can proceed.
+      try {
+        session.recorder.stop()
+      } catch (_: IllegalStateException) {
+        // Capture may not have started yet, or its finally block may have stopped it.
+      }
     }
 
     return true
