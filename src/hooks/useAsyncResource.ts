@@ -16,19 +16,20 @@ export function useAsyncResource<T>(load: () => Promise<T>) {
     let active = true;
     setState({ status: 'loading' });
 
-    void Promise.resolve()
-      .then(load)
-      .then(
-        (value) => {
-          if (active) setState({ status: 'success', value });
-        },
-        (error: unknown) => {
-          const safeError = getSafeAsyncResourceError(error);
-          if (active) {
-            setState(safeError ? { status: 'error', error: safeError } : { status: 'error' });
-          }
-        },
-      );
+    void Promise.resolve().then(async () => {
+      // Effects are cleaned up before the first microtask in some fast
+      // navigation paths. Do not start storage/network work for a stale view.
+      if (!active) return;
+
+      try {
+        const value = await load();
+        if (active) setState({ status: 'success', value });
+      } catch (error: unknown) {
+        if (!active) return;
+        const safeError = getSafeAsyncResourceError(error);
+        setState(safeError ? { status: 'error', error: safeError } : { status: 'error' });
+      }
+    });
 
     return () => {
       active = false;

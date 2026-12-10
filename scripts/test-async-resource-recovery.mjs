@@ -124,3 +124,16 @@ test('Progress suppresses Retry for corruption and keeps it for unknown or retry
   assert.match(progressSource, /history\.state\.status === 'loading'/);
   assert.match(progressSource, /history\.state\.status === 'success' && history\.state\.value\.length === 0/);
 });
+
+
+test('useAsyncResource does not start the loader when its effect was cleaned up before the first microtask', () => {
+  assert.match(hookSource, /void Promise\.resolve\(\)\.then\(async \(\) => \{/);
+  assert.match(hookSource, /if \(!active\) return;[\s\S]*?const value = await load\(\)/);
+  assert.match(hookSource, /return \(\) => \{\s*active = false;/);
+});
+
+test('useAsyncResource ignores both success and error after an in-flight request becomes stale', () => {
+  assert.match(hookSource, /const value = await load\(\);\s*if \(active\) setState\(\{ status: 'success', value \}\)/);
+  assert.match(hookSource, /catch \(error: unknown\) \{\s*if \(!active\) return;\s*const safeError/);
+  assert.doesNotMatch(hookSource, /\.then\(load\)/);
+});
