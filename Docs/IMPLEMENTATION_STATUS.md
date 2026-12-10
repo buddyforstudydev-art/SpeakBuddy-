@@ -3,7 +3,7 @@
 Last updated: 2026-12-10
 Active branch: feat/android-frontend-foundation
 Baseline: bd1a0b4128a0f42385513e1df8966b046b432f80
-Current scope: Milestones 0–3 and Android speech input feasibility spike.
+Current scope: Android-first frontend continuation FE-UX-33, existing Milestones 0–6, and development-only Android speech input feasibility spike.
 
 ## Current continuation — FE-UX-33 — 10 December 2026
 
