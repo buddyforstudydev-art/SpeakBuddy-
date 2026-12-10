@@ -8,13 +8,19 @@ export type AsyncResourceState<T> =
   | { status: 'error'; error?: ApplicationError }
   | { status: 'success'; value: T };
 
+type AsyncResourceSnapshot<T> = Readonly<{
+  load: () => Promise<T>;
+  attempt: number;
+  state: AsyncResourceState<T>;
+}>;
+
 export function useAsyncResource<T>(load: () => Promise<T>) {
-  const [state, setState] = useState<AsyncResourceState<T>>({ status: 'loading' });
+  const [snapshot, setSnapshot] = useState<AsyncResourceSnapshot<T> | null>(null);
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
-    setState({ status: 'loading' });
+    setSnapshot({ load, attempt, state: { status: 'loading' } });
 
     void Promise.resolve().then(async () => {
       // Effects are cleaned up before the first microtask in some fast
@@ -23,11 +29,17 @@ export function useAsyncResource<T>(load: () => Promise<T>) {
 
       try {
         const value = await load();
-        if (active) setState({ status: 'success', value });
+        if (active) {
+          setSnapshot({ load, attempt, state: { status: 'success', value } });
+        }
       } catch (error: unknown) {
         if (!active) return;
         const safeError = getSafeAsyncResourceError(error);
-        setState(safeError ? { status: 'error', error: safeError } : { status: 'error' });
+        setSnapshot({
+          load,
+          attempt,
+          state: safeError ? { status: 'error', error: safeError } : { status: 'error' },
+        });
       }
     });
 
@@ -39,6 +51,14 @@ export function useAsyncResource<T>(load: () => Promise<T>) {
   const retry = useCallback(() => {
     setAttempt((current) => current + 1);
   }, []);
+
+  // Hide a result from a previous loader identity or retry generation during
+  // the render before the next effect runs. This prevents stale content from
+  // flashing when a route parameter or resource key changes.
+  const state: AsyncResourceState<T> =
+    snapshot?.load === load && snapshot.attempt === attempt
+      ? snapshot.state
+      : { status: 'loading' };
 
   return { state, retry };
 }

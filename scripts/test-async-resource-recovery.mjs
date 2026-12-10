@@ -137,3 +137,19 @@ test('useAsyncResource ignores both success and error after an in-flight request
   assert.match(hookSource, /catch \(error: unknown\) \{\s*if \(!active\) return;\s*const safeError/);
   assert.doesNotMatch(hookSource, /\.then\(load\)/);
 });
+
+
+test('useAsyncResource hides a previous result immediately when the loader identity changes', () => {
+  assert.match(hookSource, /type AsyncResourceSnapshot<T>/);
+  assert.match(hookSource, /load: \(\) => Promise<T>/);
+  assert.match(hookSource, /snapshot\?\.load === load/);
+  assert.match(hookSource, /snapshot\.attempt === attempt/);
+  assert.match(hookSource, /: \{ status: 'loading' \}/);
+});
+
+test('useAsyncResource hides a previous result immediately when retry generation changes', () => {
+  assert.match(hookSource, /const \[attempt, setAttempt\] = useState\(0\)/);
+  assert.match(hookSource, /snapshot\.attempt === attempt/);
+  assert.match(hookSource, /setAttempt\(\(current\) => current \+ 1\)/);
+  assert.match(hookSource, /state: \{ status: 'loading' \}/);
+});
