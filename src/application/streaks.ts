@@ -53,7 +53,7 @@ export function createStreakService(
     if (claimInFlight) return claimInFlight;
 
     let operation!: Promise<RestDayClaimResult>;
-    operation = (async () => {
+    operation = (async (): Promise<RestDayClaimResult> => {
       const context = getContext();
       const records = await repository.getRecords();
       const summary = buildStreakSummary({
