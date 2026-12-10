@@ -133,8 +133,8 @@ test('useAsyncResource does not start the loader when its effect was cleaned up 
 });
 
 test('useAsyncResource ignores both success and error after an in-flight request becomes stale', () => {
-  assert.match(hookSource, /const value = await load\(\);\s*if \(active\) setState\(\{ status: 'success', value \}\)/);
-  assert.match(hookSource, /catch \(error: unknown\) \{\s*if \(!active\) return;\s*const safeError/);
+  assert.match(hookSource, /const value = await load\(\);\s*if \(active\) \{\s*setSnapshot\(\{ load, attempt, state: \{ status: 'success', value \} \}\);\s*\}/);
+  assert.match(hookSource, /catch \(error: unknown\) \{\s*if \(!active\) return;\s*const safeError = getSafeAsyncResourceError\(error\);\s*setSnapshot\(/);
   assert.doesNotMatch(hookSource, /\.then\(load\)/);
 });
 
