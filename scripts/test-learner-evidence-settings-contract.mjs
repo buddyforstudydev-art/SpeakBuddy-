@@ -17,6 +17,7 @@ const settingsHome = read('../app/settings/index.tsx');
 const settingsSection = read('../app/settings/[section].tsx');
 const reminders = read('../app/reminders.tsx');
 const packs = read('../app/packs/index.tsx');
+const weeklyReview = read('../app/weekly-review.tsx');
 
 test('Words screen uses the sample vocabulary facade and labels the catalogue boundary', () => {
   assert.match(words, /searchVocabularyPreview/);
@@ -241,4 +242,21 @@ test('Vocabulary search and both filter dimensions compose accessibly and recove
   assert.match(wordDetail, /Review this word/);
   assert.match(wordDetail, /See the grammar pattern using this word/);
   assert.match(wordDetail, /Review the five-word sample queue/);
+});
+
+
+test('Weekly Review handles loading, failure, empty evidence and temporary focus selection', () => {
+  assert.match(weeklyReview, /useAsyncResource\(loadReview\)/);
+  assert.match(weeklyReview, /state="loading"/);
+  assert.match(weeklyReview, /state="error"/);
+  assert.match(weeklyReview, /onAction=\{retry\}/);
+  assert.match(weeklyReview, /There is no approved lesson evidence yet/);
+  assert.match(weeklyReview, /Sample lessons and preview interactions are kept separate/);
+  assert.match(weeklyReview, /accessibilityRole="button"/);
+  assert.match(weeklyReview, /accessibilityState=\{\{ selected \}\}/);
+  assert.match(weeklyReview, /Your choice is temporary in this frontend preview/);
+  assert.match(weeklyReview, /adaptive planning service is not connected/);
+  assert.match(weeklyReview, /Explore my learning path/);
+  assert.match(weeklyReview, /Back to Today/);
+  assert.doesNotMatch(weeklyReview, /saveLearningPlan|persistWeeklyFocus|fetch\s*\(/i);
 });

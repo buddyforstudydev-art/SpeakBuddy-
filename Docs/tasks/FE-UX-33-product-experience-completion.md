@@ -45,7 +45,8 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 
 ### FE-UX-33E — Progress and learner profile
 
-- [ ] [IN PROGRESS] Verify verified activity, sample history, skill details, weekly review and empty/error recovery paths.
+- [ ] [IN PROGRESS] Complete physical-device verification of verified activity, sample history, skill details, weekly review and empty/error recovery paths.
+- [x] [SOURCE CONTRACTS ADDED] Cover Progress evidence/sample separation, skill-detail evidence requirements, Weekly Review loading/error/empty states, retry, temporary focus selection and return navigation.
 - [x] [ROUTE CONTRACTS ADDED] Me exposes profile view/edit, progress, reminders, review, packs, privacy/data and settings quick links; all feature routes have directory coverage.
 - [ ] [IN PROGRESS] Complete route-by-route verification for settings, reminders, privacy/data and Pack Manager; preserve empty/error recovery.
 - [x] [PRESERVED] Do not manufacture scores, CEFR placement, learning minutes, vocabulary coverage, mastery or AI feedback.
@@ -85,3 +86,4 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 | 10 December 2026 | Added Me quick-link regression coverage for profile editing, Progress, reminders, review, Pack Manager, Privacy & Data and Settings; FE-UX-33E remains in progress pending route-by-route verification. |
 | 10 December 2026 | Connected the first Language World mission into an explicit Words → Grammar → Phrases → Guided Practice → Speaking → Retrieval navigation loop. Added UI contract assertions for each transition; all interactions remain temporary previews and do not create progress or mastery records. |
 | 10 December 2026 | Added explicit regression coverage for vocabulary search, both composable filter dimensions, accessible radio state, empty-result reset, word detail, mission-linked grammar and sample review routing. Closed FE-UX-33D at source/test scope; physical-device verification remains pending. |
+| 10 December 2026 | Added Weekly Review source-contract coverage for loading, error/retry, no-approved-evidence, preview separation, accessible temporary focus selection and route recovery. FE-UX-33E source verification expanded; physical-device checks remain open. |
