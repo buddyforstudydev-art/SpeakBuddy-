@@ -38,8 +38,8 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 
 ### FE-UX-33D — Words and contextual grammar
 
-- [ ] [NOT STARTED] Verify search, part-of-speech/topic filters, word detail, mission-linked words and review navigation.
-- [ ] [NOT STARTED] Preserve the distinction between sample vocabulary/review and the approved Core-3000 catalogue or persistent spaced repetition.
+- [x] [TESTED] Verify vocabulary search, combined part-of-speech/topic filters, word detail, mission-linked word routes and sample review navigation through focused source-contract assertions.
+- [x] [PRESERVED] Sample vocabulary and the temporary review queue remain separate from the approved Core-3000 catalogue, retained-word evidence and persistent spaced repetition.
 - [x] [IMPLEMENTED] Connect the first Language World mission as a navigable learning loop: Words → Grammar in Use → Natural phrases → Guided sentence practice → Speaking brief → Retrieval, with routes back to the mission and truthful preview boundaries.
 - [ ] [IN PROGRESS] Verify the connected mission loop on a physical Android device and confirm all controls remain usable with keyboard and screen reader.
 
@@ -84,3 +84,4 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 | 10 December 2026 | Expanded Me feature directory with direct Plan & schedule, Meet someone new mission and contextual Grammar routes. Marked FE-UX-33B source scope implemented; added route-return assertions for Free Talk, Role-play, Grammar and Phase 2 speaking routes. |
 | 10 December 2026 | Added Me quick-link regression coverage for profile editing, Progress, reminders, review, Pack Manager, Privacy & Data and Settings; FE-UX-33E remains in progress pending route-by-route verification. |
 | 10 December 2026 | Connected the first Language World mission into an explicit Words → Grammar → Phrases → Guided Practice → Speaking → Retrieval navigation loop. Added UI contract assertions for each transition; all interactions remain temporary previews and do not create progress or mastery records. |
+| 10 December 2026 | Added explicit regression coverage for vocabulary search, both composable filter dimensions, accessible radio state, empty-result reset, word detail, mission-linked grammar and sample review routing. Closed FE-UX-33D at source/test scope; physical-device verification remains pending. |
