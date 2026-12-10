@@ -56,9 +56,30 @@ The workstream covers first-launch discoverability, the Learn dashboard, all fiv
 
 - [x] [SOURCE CONTRACTS PASSED] Focused Practice, vocabulary, learner-evidence, profile/settings and Weekly Review contracts passed in the Android foundation workflow.
 - [x] [BROWSER CHECKS PASSED] Browser route/viewport/accessibility smoke workflow completed successfully for the current UI source baseline.
-- [ ] [ANDROID PACKAGE PENDING] Android foundation workflow passed 77/82 steps at the latest check; Gradle debug APK assembly and artifact upload have not yet been confirmed.
+- [ ] [CI TYPECHECK BLOCKED] Android foundation workflow 48598499922 and backend regression workflow 48598499849 failed at TypeScript on source checkpoint `d0636fd9ccefaa75bceed8e1e02b3de4a0c28023`; the failures are TS18046 in `src/application/speechCaptureDiagnostics.ts` and TS2322 in `src/application/streaks.ts`. No later learner-app Android/backend workflow has verified a fix.
+- [x] [BROWSER CHECKS PASSED] Browser UI smoke/responsive workflow 48598499987 completed successfully on the same source checkpoint.
+- [x] [ISOLATED RUNTIME LAB PASSED] Runtime Lab workflow 48600947524 passed on current branch HEAD `64fec787b76370b0842ce4aa529caa1c2dbf0325`; this does not verify the learner app's Android package.
+- [ ] [ANDROID PACKAGE PENDING] Re-run the full Android foundation workflow after the TypeScript gate is repaired; require successful Gradle APK assembly and artifact upload before marking the package tested.
 - [ ] [DEVICE ACCEPTANCE PENDING] Record physical-device checks separately; CI/browser success is not device acceptance.
 - [ ] [DOCS CLOSEOUT PENDING] Synchronize implementation status, frontend completion matrix, changelog, documentation index and AI handoff after Android workflow conclusion.
+
+#### FE-UX-33F.1 — Restore the TypeScript CI gate
+
+**Status:** IN PROGRESS
+
+**Ordered subtasks**
+1. [IN PROGRESS] Narrow the validated `wallDurationMs` field to a number before comparing it in the native PCM diagnostics contract.
+2. [NOT STARTED] Preserve the `RestDayClaimResult` literal-union return type inside the coalesced asynchronous claim operation.
+3. [NOT STARTED] Re-fetch the feature-branch HEAD, apply only the two targeted fixes, and inspect the resulting diffs.
+4. [NOT STARTED] Run TypeScript, lint, the affected speech/streak regression suites, backend regression acceptance, and Android foundation acceptance on the resulting commit.
+5. [NOT STARTED] Record exact workflow results and update the project handoff/implementation documents; do not count a successful Runtime Lab workflow as learner-app acceptance.
+
+**Acceptance criteria**
+- `npm run typecheck` passes without suppressions or broad casts.
+- The PCM diagnostics validator still rejects non-numeric and invalid measurements.
+- The weekly rest-day claim still returns only the declared status literals and coalesces concurrent claims.
+- Backend and Android workflows pass; Android APK artifact is uploaded.
+- No SQLite schema, learner data, production AI, cloud service, or product behavior is changed.
 
 ## Acceptance criteria
 
