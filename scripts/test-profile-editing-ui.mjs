@@ -52,3 +52,22 @@ test('preference editor covers every saved onboarding dimension', () => {
   assert.match(edit, /do not change a diagnostic result/);
   assert.match(edit, /generate a new learning plan/);
 });
+
+
+test('settings profile reads ignore stale retry results and invalidate on section exit', () => {
+  assert.match(settings, /const mountedRef = useRef\(false\)/);
+  assert.match(settings, /const profileRequestId = useRef\(0\)/);
+  assert.match(settings, /const requestId = \+\+profileRequestId\.current/);
+  assert.match(settings, /requestId === profileRequestId\.current/);
+  assert.match(settings, /profileRequestId\.current \+= 1/);
+  assert.match(settings, /if \(mountedRef\.current && requestId === profileRequestId\.current\)/);
+  assert.match(settings, /return \(\) => \{\s*profileRequestId\.current \+= 1;/);
+});
+
+test('settings async export, share and deletion handlers avoid state updates after unmount', () => {
+  assert.match(settings, /mountedRef\.current = false/);
+  assert.match(settings, /if \(!mountedRef\.current\) return/);
+  assert.match(settings, /if \(mountedRef\.current\) setDataBusy\(false\)/);
+  assert.match(settings, /if \(mountedRef\.current\) router\.replace\('\/welcome'\)/);
+  assert.match(settings, /if \(mountedRef\.current\) \{\s*setDataError\(true\)/);
+});

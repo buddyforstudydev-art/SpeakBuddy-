@@ -1,6 +1,6 @@
 import Constants from 'expo-constants';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform, Pressable, Share, View, useWindowDimensions } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 
@@ -57,21 +57,49 @@ export default function SettingsSectionScreen() {
   const [exportDescription, setExportDescription] = useState('');
   const [audioInfoVisible, setAudioInfoVisible] = useState(false);
   const [licensingInfoVisible, setLicensingInfoVisible] = useState(false);
+  const mountedRef = useRef(false);
+  const profileRequestId = useRef(0);
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      // Invalidate every in-flight profile read when this route unmounts.
+      profileRequestId.current += 1;
+    };
+  }, []);
 
   const loadProfile = useCallback(async () => {
+    const requestId = ++profileRequestId.current;
     setProfileLoading(true);
     setProfileError(false);
     try {
-      setProfile(await getLearnerProfilePresentation());
+      const result = await getLearnerProfilePresentation();
+      if (mountedRef.current && requestId === profileRequestId.current) {
+        setProfile(result);
+      }
     } catch {
-      setProfileError(true);
+      if (mountedRef.current && requestId === profileRequestId.current) {
+        setProfileError(true);
+      }
     } finally {
-      setProfileLoading(false);
+      if (mountedRef.current && requestId === profileRequestId.current) {
+        setProfileLoading(false);
+      }
     }
   }, []);
 
   useEffect(() => {
-    if (section === 'learning') void loadProfile();
+    if (section === 'learning') {
+      void loadProfile();
+    } else {
+      // Leaving the Learning section makes its outstanding result stale.
+      profileRequestId.current += 1;
+      setProfileLoading(false);
+    }
+    return () => {
+      profileRequestId.current += 1;
+    };
   }, [loadProfile, section]);
 
   useEffect(() => {
@@ -115,10 +143,12 @@ export default function SettingsSectionScreen() {
         'The JSON excludes microphone audio, transcripts, typed answers and secrets.',
         'Choose a destination in the Android share sheet. SpeakBuddy does not upload this export.',
       ].join('\n');
+      if (!mountedRef.current) return;
       setExportJson(exported.json);
       setExportDescription(description);
       setExportDialogVisible(true);
     } catch (error: unknown) {
+      if (!mountedRef.current) return;
       setDataError(true);
       setDataMessage(
         isApplicationError(error) && error.safeMessageKey === 'storage.localExportTooLarge'
@@ -126,7 +156,7 @@ export default function SettingsSectionScreen() {
           : 'The local export could not be prepared. Your learner data has not been changed.',
       );
     } finally {
-      setDataBusy(false);
+      if (mountedRef.current) setDataBusy(false);
     }
   }, []);
 
@@ -138,12 +168,16 @@ export default function SettingsSectionScreen() {
       title: 'SpeakBuddy local data export (JSON)',
       message: exportJson,
     }).then(() => {
-      setDataMessage('The share sheet closed. Check the destination app to confirm whether the JSON was saved or sent.');
+      if (mountedRef.current) {
+        setDataMessage('The share sheet closed. Check the destination app to confirm whether the JSON was saved or sent.');
+      }
     }).catch(() => {
-      setDataError(true);
-      setDataMessage('The share sheet could not be opened. Your local data was not changed.');
+      if (mountedRef.current) {
+        setDataError(true);
+        setDataMessage('The share sheet could not be opened. Your local data was not changed.');
+      }
     }).finally(() => {
-      setDataBusy(false);
+      if (mountedRef.current) setDataBusy(false);
     });
   }, [exportJson]);
 
@@ -157,11 +191,15 @@ export default function SettingsSectionScreen() {
     setDataError(false);
     setDataMessage(null);
     void deleteLocalLearnerData().then(() => {
-      router.replace('/welcome');
+      if (mountedRef.current) router.replace('/welcome');
     }).catch(() => {
-      setDataError(true);
-      setDataMessage('Deletion did not complete. Your learner records were not intentionally cleared. SpeakBuddy attempted to restore your previous reminder setting; check the reminder status in Settings.');
-    }).finally(() => setDataBusy(false));
+      if (mountedRef.current) {
+        setDataError(true);
+        setDataMessage('Deletion did not complete. Your learner records were not intentionally cleared. SpeakBuddy attempted to restore your previous reminder setting; check the reminder status in Settings.');
+      }
+    }).finally(() => {
+      if (mountedRef.current) setDataBusy(false);
+    });
   }, []);
 
   if (!section) {
