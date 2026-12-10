@@ -1,8 +1,66 @@
 # SpeakBuddy — AI Development Handoff
 
-Updated: 2026-12-09 (local learner session implementation checkpoint: 7a0d17d5b1be2a86b727ac2c43d79ed740aafa57)
+Updated: 2026-12-10 (FE-UX-33 continuation; app/test checkpoint f41590802418a0b58022e5dbd5864af104b3faaa)
 Repository: buddyforstudydev-art/SpeakBuddy-
 Active branch: feat/android-frontend-foundation
+
+## CURRENT HANDOFF — 10 December 2026
+
+**Repository:** `buddyforstudydev-art/SpeakBuddy-`  
+**Active branch:** `feat/android-frontend-foundation`  
+**Latest app/test source checkpoint:** `f41590802418a0b58022e5dbd5864af104b3faaa`  
+**Current frontend task:** `FE-UX-33` — cross-tab learner experience and release evidence  
+**Checklist:** `Docs/tasks/FE-UX-33-product-experience-completion.md` — 27/34 checklist items checked; 7 open  
+**Backend programme:** 11/50 (22%); specialist-gated content/production work remains blocked or deferred as recorded below.
+
+### Repository and continuation state
+
+- Continue on the existing branch `feat/android-frontend-foundation`; do not restart setup or switch to `main`.
+- The active frontend checklist `Docs/tasks/FE-UX-33-product-experience-completion.md` supersedes older “next task” notes in historical handoff sections below.
+- FE-UX-33A–33D are complete at source/automated-test scope. Physical Android confirmation remains open for the journeys listed in the task checklist.
+- FE-UX-33E route review is TESTED at source/CI scope for Settings home and all seven Settings sections, daily reminders, local Privacy & Data, and Pack Manager's filters/search plus visual-only transfer/removal previews. Do not present preview screens as production pack delivery.
+- FE-UX-33F source/regression checks are green. The latest Android package workflow is still the final automated gate; check its current result before assuming an APK exists.
+
+### Completed work in this continuation
+
+- Reconstructed branch, stack, task state and prior CI failures from GitHub. The active app architecture remains React Native + Expo SDK 54 + TypeScript + Expo Router + NativeWind + SQLite, Android-first and offline-first.
+- Fixed TypeScript TS18046 in `src/application/speechCaptureDiagnostics.ts` by explicitly narrowing the validated wall-duration measurement.
+- Fixed TS2322 in `src/application/streaks.ts` by preserving the declared `RestDayClaimResult` return union in the coalesced asynchronous operation.
+- Corrected the streak concurrency assertions to verify shared result identity and status, not two distinct objects.
+- Replaced timing assumptions in local learner-data delete/snapshot and local-session transaction tests with explicit start signals.
+- Corrected the Pack Manager visual-only label contract to match the actual all-caps source text.
+- Updated async-resource stale-request assertions to verify the current guarded `setSnapshot` implementation.
+- Completed the source review and route verification for all FE-UX-33E surfaces. No production UI behavior or database schema was changed by the regression recovery.
+
+### Verification evidence
+
+- Backend regression workflow [48610073400](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073400): **SUCCESS**, 47/47 registered suites, 11/11 workflow steps.
+- Android foundation workflow [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330), source/test checkpoint `f41590802418a0b58022e5dbd5864af104b3faaa`: TypeScript and ESLint passed; all registered learner, domain, persistence, Settings, route, accessibility-contract and async-resource regression steps passed; Android and web bundles exported; native project generation and local speech-module autolinking passed. At the time this handoff section was written, Gradle debug APK assembly was still running and artifact upload had not started. Check the workflow link for final status.
+- Browser UI/responsive workflow [48598499987](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48598499987): passed on earlier UI source checkpoint `d0636fd9ccefaa75bceed8e1e02b3de4a0c28023`. The later changes were type/test-only; nevertheless, do not claim a fresh browser run on `f415908`.
+- Isolated AI Runtime Lab workflow [48600947524](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48600947524): passed; it does not verify learner app packaging or production AI.
+- Earlier intermediate failed runs are retained as history; use the final successful backend and latest Android workflow above as the current evidence.
+
+### Blockers and deferred work
+
+- Android APK assembly/upload: **IN PROGRESS at handoff authoring time**. If successful, record artifact ID, size and workflow result in the task checklist, implementation status and changelog. If failed, inspect the Gradle job logs before making source changes.
+- Physical Android/emulator verification remains open: install/launch, process restart/SQLite persistence, reminder permission/delivery/reboot/Doze/tap routing, navigation, keyboard, TalkBack, 200% font scale, visual contrast and device hardware checks. Follow `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md` and `Docs/ANDROID_STUDIO_DEFERRED_WORK.md`.
+- Dependency security follow-up BL-54 is separate. Locked-dependency installation reported **30 advisories (23 moderate, 6 high, 1 critical)** while `package.json` and `package-lock.json` remained unchanged. `Docs/DEPENDENCY_SECURITY_AUDIT.md` records the result. Re-run audit and map advisory IDs/dependency paths/reachability; test only SDK 54-compatible fixes in an isolated candidate. No `npm audit fix --force`, major Expo/React Native upgrade, broad overrides or lockfile changes are approved by this task.
+- Backend completion remains 11/50. BE-02 canonical schema/editorial approval remains BLOCKED pending qualified curriculum/English review; do not implement the dependent importer/content registry/content packs until that gate is approved.
+- Production diagnostic/placement, adaptive plans, Core-3000, STT/VAD/LLM/TTS/pronunciation, cloud account/sync, transcript/audio upload, pack distribution/installation and Phase 2 AI remain gated. Do not introduce remote learner services or real AI inference under this frontend task.
+
+### Exact next actions
+
+1. Check the final status of Android workflow [48610073330](https://github.com/buddyforstudydev-art/SpeakBuddy-/actions/runs/48610073330). Confirm Gradle APK assembly and upload; record the artifact metadata if present.
+2. Finish FE-UX-33F closeout in the branch checklist, `Docs/IMPLEMENTATION_STATUS.md`, `Docs/FRONTEND_COMPLETION_MATRIX.md` and `Docs/CHANGELOG.md`, accurately separating CI build acceptance from physical-device acceptance.
+3. Verify these documentation changes and update this handoff with the final Android workflow/artifact outcome. Report the live branch HEAD from GitHub; the app/test checkpoint remains `f415908`.
+4. The next product-side acceptance task after a verified APK is **physical Android device acceptance** using `Docs/ANDROID_DEVICE_ACCEPTANCE_RUNBOOK.md`. Do not claim device completion from CI.
+5. Handle BL-54 dependency-audit remediation as an independent task and preserve its SDK compatibility and full-CI gates.
+
+### Working-copy visibility
+
+This continuation used the connected GitHub repository and branch APIs. No local repository checkout or local Git working tree was available to inspect, so local uncommitted-file status is **unknown**; do not infer that no local changes exist. The remote branch commits listed in GitHub are the verified source of truth.
+
+---
 
 ## CURRENT HANDOFF — 9 December 2026
 
