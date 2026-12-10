@@ -170,19 +170,24 @@ test('local session operations are exposed through an application use-case bound
 test('overlapping session mutations commit in request order', async () => {
   const { database, state } = makeDatabase({ profile: true, sessionRow: 1 });
   let releaseSignOut;
+  let signalSignOutStarted;
   const signOutGate = new Promise((resolve) => { releaseSignOut = resolve; });
+  const signOutStarted = new Promise((resolve) => { signalSignOutStarted = resolve; });
   const originalTransaction = database.withTransactionAsync.bind(database);
   let transactionCount = 0;
   database.withTransactionAsync = async (operation) => {
     transactionCount += 1;
-    if (transactionCount === 1) await signOutGate;
+    if (transactionCount === 1) {
+      signalSignOutStarted();
+      await signOutGate;
+    }
     return originalTransaction(operation);
   };
 
   const repository = compileRepository(database);
   const signOut = repository.endSession();
   const resume = repository.resumeSession();
-  await Promise.resolve();
+  await signOutStarted;
   assert.equal(transactionCount, 1, 'resume must wait behind the pending sign-out');
   releaseSignOut();
   await Promise.all([signOut, resume]);
