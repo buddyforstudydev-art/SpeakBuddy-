@@ -167,9 +167,10 @@ test('development first-launch preview is read-only and returns to the existing 
   assert.match(diagnostic, /router\.replace\(next \?\? '\/\(tabs\)\/learn'\)/);
   assert.match(diagnostic, /does not change the saved diagnostic state/);
 
-  assert.match(rootLayout, /developmentPreview &&/);
+  assert.match(routeAccessSource, /developmentPreview &&/);
+  assert.match(routeAccessSource, /sessionActive/);
+  assert.match(routeAccessSource, /pathname === '\/onboarding' \|\| pathname === '\/diagnostic'/);
   assert.match(rootLayout, /profile &&/);
   assert.match(rootLayout, /sessionActive/);
-  assert.match(rootLayout, /pathname === '\/onboarding' \|\| pathname === '\/diagnostic'/);
   assert.match(rootLayout, /__DEV__ &&/);
 });
