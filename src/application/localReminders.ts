@@ -33,6 +33,8 @@ export function createLocalReminderService(repository: Repository, scheduler: Sc
     return result;
   }
   async function getSnapshot(): Promise<LocalReminderSnapshot> {
+    // Observe a committed reminder state, never the gap between OS and SQLite mutations.
+    await mutationQueue;
     const settings = await repository.getSettings();
     if (!scheduler.isSupported()) {
       return { settings, supported: false, permission: 'unsupported', canAskAgain: false, scheduled: false, active: false };

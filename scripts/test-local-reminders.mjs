@@ -36,7 +36,7 @@ function createDatabase(row = null) {
   };
 }
 
-function harness({ initial = { enabled: false, hour: 19, minute: 0, notificationId: null }, permission = { state: 'granted', canAskAgain: true }, supported = true, scheduled = [], failSave = false, failSaveCount = 0, beforeSchedule = async () => {} } = {}) {
+function harness({ initial = { enabled: false, hour: 19, minute: 0, notificationId: null }, permission = { state: 'granted', canAskAgain: true }, supported = true, scheduled = [], failSave = false, failSaveCount = 0, beforeSchedule = async () => {}, beforeCancel = async () => {} } = {}) {
   let saved = { ...initial };
   let currentPermission = { ...permission };
   let saveFailuresRemaining = failSave ? Number.POSITIVE_INFINITY : failSaveCount;
@@ -66,7 +66,7 @@ function harness({ initial = { enabled: false, hour: 19, minute: 0, notification
       return id;
     },
     async isScheduled(id) { return scheduledIds.has(id); },
-    async cancel(id) { operations.push('cancel:' + id); scheduledIds.delete(id); },
+    async cancel(id) { await beforeCancel(id); operations.push('cancel:' + id); scheduledIds.delete(id); },
     async openAppSettings() { operations.push('open-app-settings'); },
   };
   const module = compileModule('src/application/localReminders.ts', {
@@ -349,4 +349,36 @@ test('a failed reminder mutation does not poison the queue for the next user act
   assert.equal(result.status, 'updated');
   assert.equal(app.getSaved().hour, 21);
   assert.equal(app.getScheduled().length, 1);
+});
+
+
+test('snapshot waits for an in-flight disable and observes the committed disabled state', async () => {
+  let releaseCancel;
+  let cancelStarted;
+  const started = new Promise((resolve) => { cancelStarted = resolve; });
+  const app = harness({
+    initial: { enabled: true, hour: 8, minute: 0, notificationId: 'old' },
+    scheduled: ['old'],
+    beforeCancel: async () => {
+      cancelStarted();
+      await new Promise((resolve) => { releaseCancel = resolve; });
+    },
+  });
+
+  const disabling = app.service.disable();
+  await started;
+  let snapshotResolved = false;
+  const snapshotPromise = app.service.getSnapshot().then((snapshot) => {
+    snapshotResolved = true;
+    return snapshot;
+  });
+  await Promise.resolve();
+  assert.equal(snapshotResolved, false, 'snapshot must not report the transient cancelled-but-still-enabled state');
+
+  releaseCancel();
+  await disabling;
+  const snapshot = await snapshotPromise;
+  assert.equal(snapshot.settings.enabled, false);
+  assert.equal(snapshot.settings.notificationId, null);
+  assert.equal(snapshot.active, false);
 });
